@@ -264,21 +264,55 @@ func PaintFlowers(col uint32, seed uint32, frame int) *Img {
 	return m
 }
 
+// PaintTallGrass: a full clump of broad, pointed leaves that fills its tile,
+// so a patch of them reads as one deep leafy mass. Two rows of blades, the
+// back row taller and darker; the second frame sways the tips.
 func PaintTallGrass(seed uint32, frame int) *Img {
-	m := e.NewImage(20, 18)
+	// painted at double size like the other props: 36x32, halved on screen
+	// to a clump that covers its whole tile
+	m := e.NewImage(36, 32)
 	r := e.NewRand(uint64(seed))
-	for i := 0; i < 9; i++ {
-		x := 2 + r.Intn(16)
-		h := 6 + r.Intn(9)
-		lean := r.Intn(3) - 1
-		if frame == 1 {
-			lean++
-		}
-		c := oakRamp[1+r.Intn(3)]
+	leaf := func(bx, h, lean int, dark, mid, lite uint32) {
 		for y := 0; y < h; y++ {
-			m.Set(x+lean*y/h*2, 17-y, c)
+			t := float64(y) / float64(h)
+			wd := 6
+			switch {
+			case t > 0.88:
+				wd = 2
+			case t > 0.7:
+				wd = 4
+			}
+			x := bx + int(float64(lean)*t*t*5)
+			c := mid
+			if t < 0.3 {
+				c = dark
+			} else if t > 0.66 {
+				c = lite
+			}
+			for k := 0; k < wd; k++ {
+				cc := c
+				if k < 2 && wd > 2 {
+					cc = e.Lighten(c, 0.14)
+				} else if k >= wd-2 && wd > 2 {
+					cc = e.Shade(c, 0.9)
+				}
+				m.Set(x+k-wd/2, 31-y, cc)
+			}
 		}
 	}
+	sway := 0
+	if frame == 1 {
+		sway = 1
+	}
+	for i := 0; i < 5; i++ {
+		bx := 5 + i*7 + r.Intn(2)
+		leaf(bx, 22+r.Intn(7), sway+r.Intn(3)-1, oakRamp[0], oakRamp[1], oakRamp[2])
+	}
+	for i := 0; i < 4; i++ {
+		bx := 8 + i*7 + r.Intn(2)
+		leaf(bx, 14+r.Intn(5), sway+r.Intn(3)-1, oakRamp[1], oakRamp[2], oakRamp[3])
+	}
+	m.Outline(e.Shade(oakRamp[0], 0.7))
 	return m
 }
 

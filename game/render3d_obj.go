@@ -296,7 +296,9 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 		}
 		if a == w.Player && a.Sheet != nil && !a.Sleeping {
 			// never lost behind scenery: a faint silhouette shows through
-			s.r.Sprite(img, px, py, d, e.SpriteOpt{Behind: 0xfff0f4ff, BehindA: 110, NoZWrite: true, Light: opt.Light, Flash: opt.Flash, DepthBias: 0.0005})
+			// tall things (walls, trees), but grass, counters and fences
+			// simply cover the legs as they would
+			s.r.Sprite(img, px, py, d, e.SpriteOpt{Behind: 0xfff0f4ff, BehindA: 90, NoZWrite: true, Light: opt.Light, Flash: opt.Flash, DepthBias: 0.0005, ClipBottom: img.H * 9 / 20})
 		}
 	}
 }

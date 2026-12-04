@@ -799,15 +799,26 @@ func (w *World) wilderness(m *Map, sd uint32) {
 			if occupied(x, y) || keep[y*m.W+x] || m.At(x, y+1) == TDirt || m.At(x, y-1) == TDirt || m.At(x+1, y) == TDirt || m.At(x-1, y) == TDirt || m.At(x, y+1) == TCliff {
 				continue
 			}
-			n := e.FBM(float64(x)*0.08, float64(y)*0.08, 3, sd+40)
+			// Woods grow as solid masses with clean edges, trees packed in
+			// staggered rows (every other tile, so paths still thread
+			// through), and the valley's rim is a wall of trees. Between
+			// the woods lie open meadows with only the odd lone tree.
+			n := e.FBM(float64(x)*0.07, float64(y)*0.07, 3, sd+40)
+			rim := x < 3 || y < 3 || x >= m.W-3 || y >= m.H-3
+			lattice := y%2 == 0 && x%2 == (y/2)%2
 			density := 0.0
-			if inVillage(x, y) {
-				density = 0.015
+			switch {
+			case inVillage(x, y):
+				density = 0.012
 				if t == TPlateau {
-					density = 0.03
+					density = 0.025
 				}
-			} else {
-				density = 0.25 + (n-0.4)*0.9
+			case (n > 0.5 || rim) && lattice:
+				density = 0.94
+			case n > 0.46 && lattice:
+				density = 0.45 // the ragged fringe of a wood
+			default:
+				density = 0.008
 			}
 			if x > 26 && x < 52 && y > 54 && y < 74 {
 				density = 0.01 // around the farm
@@ -835,6 +846,23 @@ func (w *World) wilderness(m *Map, sd uint32) {
 				continue
 			}
 			v := r.Float()
+			// meadow plants come in patches, not sprinkled evenly
+			gn := e.ValueNoise(float64(x)*0.16, float64(y)*0.16, sd+61)
+			fn := e.ValueNoise(float64(x)*0.13, float64(y)*0.13, sd+62)
+			switch {
+			case gn > 0.66 && !inVillage(x, y):
+				g := w.put(m, OGrass, x, y, 0, 0, withPlant(&Art{Frames: []*Img{PaintTallGrass(uint32(x*9+y), 0), PaintTallGrass(uint32(x*9+y), 1)}, OX: 18, OY: 31}, plantGrass))
+				g.AnimRate = 0.8 + r.Float()*0.5
+				g.Anim = r.Float() * 5
+				continue
+			case fn > 0.72 && v < 0.4:
+				col := []uint32{0xe05a7a, 0xf0d040, 0xf4f0f0, 0xa060e0, 0x6a9ae8}[int(fn*997)%5]
+				f := w.put(m, OFlowers, x, y, 0, 0, withPlant(&Art{Frames: []*Img{PaintFlowers(col, uint32(x*5+y), 0), PaintFlowers(col, uint32(x*5+y), 1)}, OX: 12, OY: 16}, plantFlower))
+				f.AnimRate = 1 + r.Float()
+				f.Flat = true
+				f.Anim = r.Float() * 5
+				continue
+			}
 			switch {
 			case v < 0.012:
 				o := w.put(m, OBush, x, y, 1, 1, withPlant(single(PaintBush(uint32(x*7+y), r.Chance(0.3)), 17, 25), plantBush))
@@ -842,16 +870,6 @@ func (w *World) wilderness(m *Map, sd uint32) {
 			case v < 0.018:
 				o := w.put(m, ORock, x, y, 1, 1, single(PaintRock(uint32(x*3+y), 0, false), 16, 25))
 				o.HP, o.MaxHP = 30, 30
-			case v < 0.05 && !inVillage(x, y) || v < 0.03:
-				col := []uint32{0xe05a7a, 0xf0d040, 0xf4f0f0, 0xa060e0, 0x6a9ae8}[r.Intn(5)]
-				f := w.put(m, OFlowers, x, y, 0, 0, withPlant(&Art{Frames: []*Img{PaintFlowers(col, uint32(x*5+y), 0), PaintFlowers(col, uint32(x*5+y), 1)}, OX: 12, OY: 16}, plantFlower))
-				f.AnimRate = 1 + r.Float()
-				f.Flat = true
-				f.Anim = r.Float() * 5
-			case v < 0.11:
-				g := w.put(m, OGrass, x, y, 0, 0, withPlant(&Art{Frames: []*Img{PaintTallGrass(uint32(x*9+y), 0), PaintTallGrass(uint32(x*9+y), 1)}, OX: 10, OY: 17}, plantGrass))
-				g.AnimRate = 0.8 + r.Float()*0.5
-				g.Anim = r.Float() * 5
 			}
 		}
 	}

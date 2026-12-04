@@ -20,14 +20,15 @@ type cmetrics struct {
 }
 
 func chibiMetrics(l *Look) cmetrics {
-	m := cmetrics{fw: 32, fh: 32, headW: 14, headH: 13, torsoW: 9, torsoH: 7, legH: 5}
+	// handheld-trainer proportions: a big round head on a sturdy little body
+	m := cmetrics{fw: 32, fh: 32, headW: 15, headH: 14, torsoW: 10, torsoH: 8, legH: 5}
 	switch l.Build {
 	case 0:
-		m.torsoW = 8
+		m.torsoW = 9
 	case 2:
-		m.torsoW = 10
-	case 3:
 		m.torsoW = 11
+	case 3:
+		m.torsoW = 12
 	}
 	switch l.Height {
 	case 0:
@@ -37,11 +38,11 @@ func chibiMetrics(l *Look) cmetrics {
 		m.torsoH = 7
 	}
 	if l.Child {
-		m.headW, m.headH, m.torsoW, m.torsoH, m.legH = 13, 12, 7, 5, 3
+		m.headW, m.headH, m.torsoW, m.torsoH, m.legH = 14, 13, 8, 6, 3
 	}
 	if raceBig(l.Race) {
 		m.fw, m.fh = 40, 40
-		m.headW, m.headH = 15, 14
+		m.headW, m.headH = 16, 15
 		m.torsoW += 5
 		m.torsoH += 3
 		m.legH += 2
@@ -304,7 +305,8 @@ func chibiLegs(img *Img, m cmetrics, dir int, p Pose, cx, tx0, tx1, hipY, feet i
 		}
 		return
 	}
-	lw := (tx1 - tx0 - 1) / 2
+	// two legs with a dark parting between them
+	lw := (tx1 - tx0 - 2) / 2
 	liftL, liftR := sc(p.LegA), sc(p.LegB)
 	if dir == DirUp {
 		liftL, liftR = liftR, liftL
@@ -789,9 +791,10 @@ func chibiHair(img *Img, l *Look, dir, x0, x1, top, y1, eyeY, cx int) {
 		} else if l.Hair == HairBob || l.Hair == HairCurly {
 			bottom = y1 + 1
 		}
-		for y := top; y <= bottom; y++ {
+		// the dome carries the top; below it the hair falls full and rounded
+		for y := top + 2; y <= bottom; y++ {
 			inset := 0
-			if y > y1-2 {
+			if y > y1-2 || y == bottom {
 				inset = 1
 			}
 			if long && y > y1+3 {
