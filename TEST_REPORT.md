@@ -1,4 +1,4 @@
-# Test report — v0.1.0
+# Test report — v0.3.0-pre
 
 Environment:
 - **Automated tests** run on Linux (headless), on the same game code that ships in the exe.
@@ -40,6 +40,35 @@ Environment:
 | Save/load + recovery | Test 6; Windows self-test reports `save/load: ok` | **Passed** |
 | Performance | `TestFrameBudget`: 4.6–4.8 ms per frame (update + render) on a single cloud core | **Passed** |
 
+## Everwoven systems (`game/everwoven_test.go`, `game/sin_test.go`)
+
+| Requirement | Test | Result |
+|---|---|---|
+| Survival needs fall over time and food, drink and the well restore them | `TestNeedsFallAndAreRestored` | **Passed** |
+| Equipment changes the sprite and the defence | `TestEquipmentChangesSpriteAndDefence` | **Passed** |
+| Grip, carry and throw props | `TestCarryAndThrowProps` | **Passed** |
+| Grip a person, restrain, hand in to the Wardens, prisoner persists in a save | `TestGripCarryHandInAndPrisonPersists` | **Passed** |
+| The world lives without the player: 12 years of courtship, marriage, births, deaths; two seeds, two histories | `TestWorldLivesWithoutThePlayer` | **Passed** |
+| Families persist across saves | `TestFamiliesPersistAcrossSave` | **Passed** |
+| Every person has a different magic profile | `TestMagicProfilesDiffer` | **Passed** |
+| Deep, different history per world; ruins tell theirs; books teach it | `TestWorldHasADeepAndDifferentHistory` | **Passed** |
+| Finding a relic is recorded | `TestFindingARelicIsRecorded` | **Passed** |
+| Crafting: stations, materials, timing, masterwork, skill, persistence | `TestCraftingAtStations` | **Passed** |
+| Typed conversation answers from real knowledge (whereabouts, family, heard news, deaths, insults, hostility, no romance with children, scholars teach history, gibberish admitted) | `TestTypedConversationIsGrounded` | **Passed** |
+| Character sheet equips and unequips real gear | `TestCharacterSheetEquips` | **Passed** |
+| The realm lives: wars, rulers, parties over six years; news arrives later, never the same day; villagers only know delivered news; realm survives saves | `TestRealmLivesAndNewsTravels` | **Passed** |
+| Illness: the sick take to bed, medicine helps and is remembered, it survives saves, the player can catch it, fever comes from a plague town | `TestIllnessSpreadsAndIsTreated` | **Passed** |
+| Romance: no children, refusals, courtship, ring and proposal, Restday wedding, shared home and bed, a child, persistence, separation | `TestPlayerRomanceAndFamily` | **Passed** |
+| Wounds land on every body part; a helm protects the head; bleeding and bandages; arm wounds weaken; iron arm; healing | `TestWoundsByBodyPart` | **Passed** |
+| The scholar writes seasonal chronicles of only what she knows; they persist | `TestScholarWritesChronicles` | **Passed** |
+| Eleven peoples paint and differ (size, health, armour, learning, Hollowing resistance, village wariness) | `TestElevenPeoples` | **Passed** |
+| SIN commands change the real world and persist | `TestSinCommandsChangeTheRealWorld` | **Passed** |
+| SIN undo/redo | `TestSinUndoAndRedo` | **Passed** |
+| SIN hourly rewind and alternate realities | `TestSinRewindAndRealities` | **Passed** |
+| SIN possession and the life viewer | `TestSinPossessionAndLifeViewer` | **Passed** |
+
+Visual checks for the new systems come from scripted screenshots: `-script craft` (workbench, recipes, timing bar), `-script talk` (typed conversation, character sheet, iron arm), `-script realm` (realm map, chronicle, realm talk, bookshelf, an open book), `-script create` (new peoples), `-script sin`, `-script vistas`.
+
 ## Windows self-test (GitHub Actions, clean `windows-latest`)
 
 ```
@@ -69,6 +98,8 @@ exit code: 0
 - Frame rate on an actual mid-range Windows PC.
 - Hand-played balance of the prologue and the Hollow Alpha fight.
 - The arrest dialog and the 'resist' option in the real UI.
+- Typing into the conversation window with a non-US keyboard layout.
+- Hand-played pacing of the realm simulation over many in-game years.
 
 ## Known issues
 

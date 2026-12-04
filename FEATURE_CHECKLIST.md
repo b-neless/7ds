@@ -11,43 +11,43 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Windowed / borderless fullscreen, F11 / Alt+Enter | Done | |
 | VSync (DWM) and frame cap 30/60/120/144/unlimited | Done | |
 | Keyboard + mouse, full rebinding | Done | Bindings saved in `settings.json` |
-| XInput controller | Partial | Mapped and loaded on CI; **not tested with a physical controller** |
+| XInput controller | Partial | Mapped and loaded on CI, including SIN's letter picker and conversation suggestions; **not tested with a physical controller** |
 | Audio (waveOut) | Partial | Fails gracefully with no device (CI); **not yet heard on real hardware** |
 | Application icon | Done | Painted by the game's icon painter; embedded as a Windows resource (`tools/mkrsrc` → `.syso`) and set on the window |
-| GitHub Actions build + Windows self-test + release on tag | Done | |
+| GitHub Actions build + Windows self-test + release on every passing push to main | Done | The README's download link always points to the newest passing build |
 | Code signing | Not started | Unsigned: SmartScreen will warn |
 | Godot engine | Changed | Godot could not be installed in the build environment; a custom Go engine gives the same single-exe result and headless testability |
 
 ## World and presentation
 | Feature | Status | Notes |
 |---|---|---|
-| Elevated 3/4 top-down camera, smooth follow, look-ahead, zoom, shake | Done | 1×/2× zoom |
+| Elevated 3/4 top-down camera, smooth follow, look-ahead, zoom, shake | Done | DS-style perspective lens (toggle in settings) |
 | 3/4 buildings with walls, roofs, unique styles per building | Done | 13 buildings, all different |
 | Roof fade when entering; walk behind buildings/trees; see-through canopies | Done | |
 | Interiors seamless with exteriors | Done | Same map; roof cutaway |
 | Multiple floors | Partial | Tavern upper floor (stairs portal) |
 | Underground level | Partial | One procedurally carved mine level |
-| Elevation (plateau, cliffs, stairs) | Partial | One plateau; visual cliffs, no multi-height rendering |
+| Elevation (plateau, cliffs, stairs) | Partial | Plateau with cliff faces and stairs; one height level |
 | Rivers, bridges, sand banks, animated water | Done | |
 | Organic terrain borders, cobbles, planks, farmland | Done | Baked per pixel with noise |
 | Day/night, dynamic lighting, lamps, windows glow, fires | Done | |
 | Weather: clear, cloudy, rain, storm with lightning, fog | Done | |
 | Sun-angle tree shadows, blob shadows | Done | |
 | Particles: smoke, embers, leaves, fireflies, birds, splashes, sparks | Done | |
-| Seasons, snow | Not started | |
+| Seasons, snow | Done | Four seasons with palettes, falling and lying snow, dormant crops in winter |
 | Environmental destruction | Partial | Trees felled, rocks mined, grass burnt, water frozen; no building destruction |
-| Biomes | Partial | ~7 (meadow, forest, pine forest, river, farmland, plateau, mine) of the 25 targeted |
-| Additional regions/kingdoms | Not started | The east road is a dead end for now |
+| Biomes | Partial | ~7 walkable in the valley; 16 on the continent map (sea, coast, plains, forest, pine, hills, mountains, snow, tundra, desert, savanna, marsh, jungle, ashlands, Hollowed land, lakes) |
+| Additional regions/kingdoms | Partial | Five kingdoms and ~35 towns simulated and on the realm map; **not walkable yet** |
 
 ## Characters
 | Feature | Status | Notes |
 |---|---|---|
 | Procedural character sprites (face, eyes, hair, beard, outfit, hats, race features) | Done | 4 directions, ~28 animations |
-| Distinct silhouettes per character | Done | Builds, heights, Stoneborn are visibly larger |
+| Distinct silhouettes per character | Done | Builds, heights; Stoneborn and giants are larger; ears, horns, tails, wings |
 | 8-direction sprites | Changed | 8-direction movement with 4-direction sprites (DS-style) |
 | Animated portraits for dialogue | Done | Talking mouth + moods |
 | Character creation: name, race, body, height, skin, hair, eyes, beard, outfit, colours, headwear, marking, cloak, background, magic | Done | |
-| 5 playable races with distinct mechanics | Partial | Sylph glide over water, Stoneborn size/strength/mining, Duskborn night regen, Lumen light/heal, Human growth; no flight/transformations |
+| 11 playable races with distinct mechanics | Partial | Looks, lifespans, coming of age, magic leanings, stats and passive gifts for all 11; village attitudes per race. Active racial abilities only for Sylph (glide); no flight or transformations |
 
 ## Living NPC simulation (see NPC_SIMULATION.md)
 | Feature | Status |
@@ -65,28 +65,32 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Reactions: rain shelter, wolves, fire, crime, magic, bells, festivals | Done |
 | Simulation tiers (near/regional/other maps) | Done |
 | Blocked-path recovery | Done |
-| NPC-initiated approaches to the player | Partial | Greetings and quest markers; they don't walk up to you yet |
-| Romance | Not started |
+| NPC-initiated approaches to the player | Partial | Greetings, quest markers, spouses' news; they don't walk up to you yet |
+| Romance | Done | Villager courtship and marriage; player romance with adults (see below) |
 
 ## Player systems
 | Feature | Status | Notes |
 |---|---|---|
-| Contextual interaction wheel (~16 options) | Done | Talk, day, rumours, trade, give, compliment, apologise, threaten, spar, lessons, directions, rent, quests… |
+| Contextual interaction wheel (~20 options) + typed conversation | Done | Talk, say anything, day, rumours, trade, give, compliment, apologise, threaten, spar, lessons, directions, rent, quests, courtship |
 | Real-time melee: combos, heavy, dodge, block/parry, hitstop, knockback | Done | |
-| 8 weapon types | Partial | Sword, greatsword, dagger, axe, pickaxe, hammer, spear, staff, fists |
+| Weapon types | Done | Sword, greatsword, dagger, axe, pickaxe, hammer, war hammer, spear, staff, wand, bow, crossbow, fists, relic blade |
 | Innate magic: 6 affinities × 2 spells with environment effects and mastery | Done | |
 | Valor (Arcana+Vigor+Resolve), base/equipped/temporary, Insight readings with suppression | Done | |
 | Diminishing returns vs weak enemies | Done | |
 | Warden ranks | Partial | Rank 1 via the prologue; higher ranks defined but no exams yet |
 | Crime: theft, trespass, assault, vandalism; 5 notoriety levels; fines, jail, resisting, knights | Done | |
 | Sparring duels | Done | |
-| Inventory with categories, hotbar, equipment comparison | Done | Item count is ~39, not 1000 |
+| Inventory with categories, 10-slot hotbar, equipment slots, character sheet | Done | About 70 items, not 1000 |
 | Shops with dynamic prices, relationship discounts, refusal | Done | |
 | Mining, logging, fishing, harvesting | Done | |
-| Crafting stations / recipes | Not started | NPCs produce goods; the player can't craft yet |
+| Crafting stations / recipes | Done | 31 recipes at anvil, furnace, oven, stove and workbench; timing game, skills, masterworks |
 | Building / settlements | Not started | |
 | Companions / party | Not started | |
 | Mounts, swimming, climbing, gliding | Partial | Sylph water-glide only |
+| Carrying and gripping props and people, restraints | Done | Hand prisoners to the Wardens; prisoners persist |
+| Survival needs | Partial | Hunger, thirst, energy, hygiene with 4 difficulty settings; no temperature |
+| Wounds by body part, bleeding, scars, lost limbs, prosthetics | Done | |
+| Illness | Done | Colds, fevers, the wasting fever; contagion, healers, medicine |
 
 ## Content and story
 | Feature | Status | Notes |
@@ -98,6 +102,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Enemy types | Partial | Grey wolf, Hollow wolf, Hollow Alpha, Kingsbridge knight |
 | Journal (quests, people, codex, chronicle), world map with fog of war, minimap | Done | |
 | Achievements | Not started | |
+| Books and libraries | Done | Books compiled from the generated history; the scholar writes seasonal chronicles |
 | Multiplayer | Not started | Not advertised |
 
 ## Saving and settings
@@ -105,7 +110,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 |---|---|
 | 3 slots, versioned JSON, atomic write, `.bak` recovery | Done |
 | Persists NPC positions, needs, memories, relationships, knowledge, inventories, stocks, terrain changes, quests, crime | Done |
-| Off-screen time | Changed: time does not pass while the game is closed (bounded, deterministic, explained in-game docs) |
+| Off-screen time | Changed: time does not pass while the game is closed (bounded, deterministic) |
 | Settings: display, scale, VSync, frame cap, 4 volume sliders, shake, reduce flashing, name tags, text speed, day length, fire spread, FPS counter | Done |
 | Colour-blind indicators, subtitles options, NPC density | Not started |
 
@@ -116,37 +121,37 @@ How the current build measures against the full Everwoven specification (*The Li
 | Area | Status | Where it lands |
 |---|---|---|
 | One-click Windows exe from GitHub (no installer, zip or runtime) | Done | Release link in README; built and self-tested by CI |
-| Diamond/Pearl presentation (16 px tiles, chibi sprites, elevation, DS camera) | Not started (current look is the old 32 px style) | M1 prototype, M2 rollout |
-| Layered sprites with visible armour, cloaks and injuries | Partial (held items and hats only) | M2, M4 |
-| Terraria-style hotbar, HUD with gold coin | Partial (5-slot hotbar, gold shown) | M2 |
-| Carrying objects, downed state, gripping and carrying characters, restraints | Not started | M4 |
-| Survival needs: hunger, thirst, fatigue, hygiene, temperature | Partial (player stamina/health; NPCs have hunger/energy) | M4 |
+| Diamond/Pearl presentation (16 px tiles, chibi sprites, elevation, DS camera) | Done for the valley | M1, M2 |
+| Layered sprites with visible armour, cloaks and injuries | Done (helmets, armour, cloaks, shields, sheathed weapons, bandages, lost and iron arms) | M2, M4 |
+| Terraria-style hotbar, HUD with gold coin | Done (10 slots, wheel, number keys) | M2 |
+| Carrying objects, downed state, gripping and carrying characters, restraints | Done | M4 |
+| Survival needs: hunger, thirst, fatigue, hygiene, temperature | Partial (all but temperature) | M4 |
 | Persistent NPC identity, memory, relationships, schedules | Done at village scale | M3 extends to a continent |
 | Simulation levels of detail (4 levels) | Partial (3 tiers inside one village) | M3 |
 | Chunked world streaming, very large world | Not started | M3, M6 |
-| Calendar: months, seasons, years | Not started | M3 |
+| Calendar: months, seasons, years | Done | M3 |
 | Data-driven content and mod folder | Not started | M3 |
-| Continent, kingdoms, 25 biomes, generated settlements | Not started (one village, ~7 local biomes) | M6, then M11 |
-| World history generation and chronicle | Partial (event log and chronicle of play only) | M6, M12 |
-| World map with fog of war, markers, notes | Partial (fog of war; no markers or notes) | M6 |
+| Continent, kingdoms, 25 biomes, generated settlements | Partial (generated continent, 5 kingdoms, ~35 settlements, 16 biomes, simulated and mapped; only the valley is walkable) | M6, then M11 |
+| World history generation and chronicle | Done (deep history, live chronicle, remote news marked known only when it arrives) | M6, M12 |
+| World map with fog of war, markers, notes | Partial (valley map with fog of war; realm map of known places and wars; no player markers or notes) | M6 |
 | Travel: horses, carts, boats, swimming, climbing, flight | Partial (Sylph water-glide only) | M6, M9 |
-| Families, genetics, childhood, ageing, death, inheritance, descendants | Not started | M7 |
-| Romance and marriage (adults only) | Not started | M7 |
-| NPC knowledge with sources, rumour distortion, lies and secrets | Partial (witness and gossip spreading; no lies or distortion) | M8 |
-| Typed natural-language conversation (offline) | Not started | M8 |
-| Regional fame and rankings | Not started | M8 |
-| 11 races with lifespans and racial powers | Partial (5 races) | M9 |
-| Magic profiles and 40 disciplines, training, schools, transformations | Partial (6 affinities × 2 spells) | M9 |
-| Injuries by body location, missing limbs, prosthetics | Not started | M4, M9 |
-| Seven original relics | Not started | M9 |
-| Banks, regional prices, businesses, hundreds of jobs | Partial (13 working occupations, shop prices) | M10 |
-| Crafting with quality, cooking/fishing minigames | Not started | M10 |
+| Families, genetics, childhood, ageing, death, inheritance, descendants | Done | M7 |
+| Romance and marriage (adults only) | Done | M7 |
+| NPC knowledge with sources, rumour distortion, lies and secrets | Partial (witnesses, gossip, news that travels with delay; no lies or distortion) | M8 |
+| Typed natural-language conversation (offline) | Done (intent reader grounded in each villager's knowledge; no generative model) | M8 |
+| Regional fame and rankings | Partial (fame in Thistledown and Hearthmoor; ranking of renowned adventurers) | M8 |
+| 11 races with lifespans and racial powers | Partial (11 races with lifespans and passive gifts; few active powers) | M9 |
+| Magic profiles and 40 disciplines, training, schools, transformations | Partial (every person has a magic profile with rare gifts; 6 affinities × 2 spells for the player) | M9 |
+| Injuries by body location, missing limbs, prosthetics | Done | M4, M9 |
+| Seven original relics | Partial (all seven exist with histories and effects; one is findable in the valley) | M9 |
+| Banks, regional prices, businesses, hundreds of jobs | Partial (13 working occupations, shop prices that move with wars and plagues; no banks) | M10 |
+| Crafting with quality, cooking/fishing minigames | Partial (crafting timing game with masterworks; fishing is timed; no cooking minigame) | M10 |
 | Housing, building and functional furniture | Partial (NPCs use furniture; player can't build) | M10 |
 | Crime, witnesses, wanted levels | Done at village scale | M11 adds evidence and investigations |
 | Prisons with prison life and escapes | Partial (a cell and sentences) | M11 |
-| Kingdoms, politics, wars, guilds, adventuring parties | Not started | M11 |
-| Event engine, generated quests, books, libraries | Partial (7 emergent request types) | M12 |
-| SIN: activation, console, editors, god mode, spawning | Not started | M5 |
-| SIN: history and fate editors, rewind, alternate realities | Not started | M13 |
+| Kingdoms, politics, wars, guilds, adventuring parties | Partial (simulated at realm scale; you can't join them yet) | M11 |
+| Event engine, generated quests, books, libraries | Partial (7 emergent request types; generated library) | M12 |
+| SIN: activation, console, editors, god mode, spawning | Done | M5 |
+| SIN: history and fate editors, rewind, alternate realities | Done | M13 |
 | Accessibility (text size, colour-blind, subtitles) | Partial (shake, flashing, rebinding, volumes) | M14 |
 | macOS and Linux builds | Not started | M14 |

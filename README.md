@@ -2,7 +2,7 @@
 
 An original pixel-art fantasy life RPG about a world that keeps living without you. Wake up in a rented room above the Gilded Kettle tavern. The village of Thistledown is already busy: the baker has been up since half past four, the smith is hammering, the Wardens are walking their rounds and the bard is tuning up for tonight.
 
-> Status: **pre-alpha.** What you can play today is one fully simulated village (Thistledown) with its interiors, a mine, a prologue questline and the core systems. The long-term design (a whole continent, family life across generations, the SIN world-administration system, a Diamond/Pearl-style visual overhaul) is planned in [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) and not built yet. [FEATURE_CHECKLIST.md](FEATURE_CHECKLIST.md) and [TEST_REPORT.md](TEST_REPORT.md) give an honest breakdown.
+> Status: **pre-alpha.** One valley is playable: the village of Thistledown with its interiors, a mine, the countryside and a prologue questline, inside a generated continent whose kingdoms, towns and history are simulated every day but can't be walked to yet. The long-term plan is in [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md); [FEATURE_CHECKLIST.md](FEATURE_CHECKLIST.md) and [TEST_REPORT.md](TEST_REPORT.md) give an honest breakdown of what is done.
 
 ## Download and play
 
@@ -24,37 +24,44 @@ Saves, settings, screenshots and crash logs go to `%APPDATA%\Everwoven\`. Saves 
 |---|---|---|
 | Move | WASD / arrows | Left stick / d-pad |
 | Run | Shift | Left trigger |
-| Interact / talk | E | A |
-| Attack (hold for heavy) | J / left click | X |
+| Interact / talk (then *Say something...* to type) | E | A |
+| Attack (hold for heavy) · throw what you carry | J / left click | X |
 | Dodge roll | Space | B |
 | Block (tap for parry) | L / right click | LB |
 | Cast spell / secondary | Q / F | Y / RB |
 | Insight (read Valor) | V (hold) | Right trigger |
-| Inventory · Journal · Map | I · U · M | Back · R-stick · L-stick |
-| Hotbar items | 1–5 | — |
-| Zoom | Z / mouse wheel | — |
+| Grip, carry, set down (props and people) | G | RB + A |
+| Use the selected hotbar item | R | — |
+| Hotbar | 1–0 / mouse wheel | — |
+| Inventory · Journal · Map (Left/Right: the realm) · Character | I · U · M · C | Back · R-stick · L-stick · — |
+| Zoom | Z / Shift + wheel | — |
 | Pause | Esc | Start |
 | Fullscreen · Screenshot | F11 or Alt+Enter · F12 | — |
 
 ## What's in this build
 
-- **A living village.** 18 named villagers, each with a home, a bed, a job, a daily schedule, needs, emotions, personality, likes, family, friends and rivals. They:
-  - walk real paths;
-  - reserve chairs, beds and workstations;
-  - eat real food from real pantries;
-  - buy bread, deliver fish to the tavern and forge tools from ingots;
-  - shelter from rain and gossip with each other;
-  - remember what you did.
-- **World reactivity.** Crimes are seen by actual witnesses, who shout, confront you or run to tell a Warden. Notoriety has 5 levels, with fines, cells and Kingsbridge knights. Wolves cause panic and the alarm spreads by voice. Fire spreads through grass and villagers fetch buckets from the well.
-- **Combat and magic.**
-  - Real-time combat: combos, charged heavies, dodge rolls with i-frames, block and parry, hitstop and knockback, and telegraphed wolf lunges.
-  - Six innate magic affinities, each with two spells that change the world: fire burns, frost makes rivers walkable, gusts snuff fires, stone raises walls, lightning arcs through water, light burns corruption.
-- **Progression.** Valor = Arcana + Vigor + Resolve. It grows from real fights, with diminishing returns against weak foes, and from training, lessons, prayer and books.
-- **A prologue questline** ending in a boss in the old mine, plus personal requests that come from the simulation itself (an empty ore crate, a wolf raid, a bare pantry).
-- **Presentation.** Elevated three-quarter top-down view, roofs that fade when you step inside, day/night, weather, real-time lighting, shadows, animated water, particles and an original synthesized soundtrack. *(This look is being replaced: see the roadmap.)*
-- **Menus.** Character creation (5 races, 5 backgrounds, 6 magic affinities, full appearance), settings, rebinding, controller support, 3 save slots with atomic writes and backup recovery.
+**A world that lives without you**
+- 18 named villagers, each with a home, bed, job, schedule, needs, emotions, personality, likes, family, friends and rivals. They work real jobs with real goods, shelter from rain, gossip, and remember what you did.
+- Families over generations: villagers court, marry, have children who inherit looks and magic, grow up, take jobs, grow old and die; newcomers settle when houses stand empty. Over twelve simulated years with nobody playing, every world writes a different history.
+- Illness: colds in winter, and fevers that come up the road from sick towns. The sick take to bed, it spreads through households, healers make rounds, and it can kill the old and the very young.
+- A continent beyond the valley: five kingdoms and thirty-odd towns, simulated daily. Rulers die and heirs quarrel, wars are declared and fought, towns grow, empty or catch fevers, guilds rise and fall, adventuring parties set out and come back (or don't). News reaches Thistledown days later, by herald, caravan or traveller, and the village only knows what has arrived.
+- A deep generated past: the weaving of the world, old realms, the Dominion and its Burning, seven relics passed hand to hand. Ruins on the ridge, books in the Archive, and old people's stories tell it, sometimes in disagreement.
 
-Every sprite, tile, building, sound and song is generated by the game's own code at startup. There are no external assets.
+**You**
+- Eleven peoples to be born as: Human, Sylph, Stoneborn, Duskborn, Lumen, Wildkin, Faelorn, Cinderkin, Wyrmblood, Giant and the rare Hollowborn, each with its own look, lifespan, gifts and place in people's opinions.
+- Survival needs (hunger, thirst, energy, hygiene; four difficulty settings), a 10-slot hotbar, and equipment you can see on your sprite.
+- Wounds by body part (head, body, arm, leg), bleeding, bandages, scars, and on Harsh, lost limbs and forged iron arms.
+- Grip and carry anything light, including people: carry the injured to the chapel, or carry off a thief, restrained with rope, to the Warden Post.
+- Crafting at the anvil, furnace, oven, stove and workbench: 31 recipes with a timing game, skills and masterworks.
+- Talk to anyone by typing. Villagers answer from what they actually know: where someone is right now, their family, what they heard, old stories, wars far away.
+- Romance and marriage between adults, at the chapel on Restday; you share your spouse's home and can raise children in the village.
+- Real-time combat and six innate magic affinities whose spells change the world (fire burns grass, frost freezes rivers, gusts snuff fires...). Valor grows from real fights.
+- Crime with real witnesses, notoriety, fines, cells and pursuing knights.
+- A prologue questline with a boss in the old mine, and personal requests that come from the simulation itself. There is no required main story after that: the valley is yours to live in.
+
+**SIN**: a hidden world-administration system (\` or F1, then type SIN; on a controller, LB+RB+Back). A command console and panels for god mode, spawning, editing people and their fates, time, weather, crime, the wider realm, history, undo/redo, hourly rewind and alternate realities. It only changes the world through the same systems the simulation uses.
+
+**Presentation**: an elevated three-quarter view in the spirit of the Nintendo DS era (16-pixel tiles, chibi sprites, rounded terrain edges, cliffs, a slight perspective lens), four seasons with snow, day and night, weather, lighting and an original synthesized soundtrack. Every sprite, tile, building, sound and song is generated by the game's own code at startup: there are no external assets.
 
 ## Build from source
 
@@ -67,7 +74,7 @@ GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-H windowsgui -s -w" -o E
 # Headless simulation + screenshots (Linux/macOS)
 go run ./cmd/everwoven -script tour -out shots
 
-# Acceptance tests (living-world, combat, magic, saves, performance)
+# Acceptance tests (living world, realm, families, illness, combat, magic, SIN, saves, performance)
 go test ./... -count=1
 ```
 

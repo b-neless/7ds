@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.3.0-pre — the living realm
+
+Visuals
+- Diamond/Pearl-style presentation: 16-pixel autotiled terrain with rounded edges and shorelines, cliffs and stairs, chibi sprites with outlines, hip-roofed buildings, a slight perspective lens (can be turned off), four seasons with seasonal palettes and snow.
+- Layered sprites show equipment (helmets, armour, cloaks, shields, sheathed weapons), head bandages and lost or iron arms.
+
+The world lives
+- Calendar (four 10-day seasons, years since the Age of Embers).
+- Life simulation: courtship, marriage, children who inherit looks and magic, growing up, ageing, death, inheritance, migration. Runs with or without the player.
+- Deep generated history: creation, old realms, the Dominion, seven relics, Hearthmoor, Thistledown, the peoples; ruins on the ridge.
+- The wider realm: a generated continent with five kingdoms and their towns, simulated daily (successions, civil wars, wars, sackings, plagues, guilds, adventuring parties). News travels to the village with delays.
+- Illness: colds, fevers and the wasting fever from the road; contagion, healers, medicine, deaths.
+- A library compiled from the real history; the village scholar writes a new chronicle every season.
+
+The player
+- Survival needs (hunger, thirst, energy, hygiene), four difficulty settings, a 10-slot hotbar, starter kit.
+- Equipment slots and 21 pieces of gear plus seven relics with real effects.
+- Grip and carry props and people; restrain with rope; hand prisoners to the Wardens; prisoners persist.
+- Crafting at five kinds of station: 31 recipes, timing game, skills, masterworks, owner fees.
+- Typed natural-language conversation grounded in what each villager knows.
+- Character sheet (C).
+- Romance, marriage and children (adults only).
+- Wounds by body part, bleeding, bandages, scars, lost limbs and iron arms.
+- Eleven peoples (six new), with looks, lifespans, gifts and social standing.
+- Regional renown and a ranking of famous adventurers.
+
+SIN
+- Hidden activation, command console with suggestions, panels (dashboard, player, god mode, people, items, world and time, crime, simulation, history and fate, save and reality), possession, life viewer, fate editor, undo/redo, hourly rewind, named backups and alternate realities, realm and illness commands.
+
+Fixes
+- Generating history no longer disturbs the world's random stream (villager behaviour stays seeded).
+- Backspace no longer closes the SIN key panel; unsupported "…" glyphs replaced.
+- Raiding wolves hunt by scent, so a raid always finds the village.
+
 ## 0.2.0-pre — Everwoven
 
 - The game is now called **Everwoven**: window, title screen, credits, exe (`Everwoven.exe`) and save folder (`%APPDATA%\Everwoven`, with old saves copied over automatically).
