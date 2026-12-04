@@ -62,6 +62,10 @@ type PlayerData struct {
 	Fame                                            map[string]float64
 	Lore                                            map[string]bool
 	Skills                                          map[string]float64
+	Sick                                            *Illness `json:",omitempty"`
+	ImmuneUntil                                     int
+	Exposure                                        float64
+	ExposureKind                                    int
 	RentDays                                        int
 	Heard                                           map[int]bool
 	Glow                                            float64

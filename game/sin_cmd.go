@@ -482,6 +482,7 @@ func init() {
 		p.HP, p.St, p.MP, p.KO = p.MaxHP, p.MaxSt, p.MaxMP, false
 		p.P.Needs = Needs{100, 100, 100, 100}
 		p.P.Injury = Injuries{Scars: p.P.Injury.Scars, LostArmL: p.P.Injury.LostArmL, LostArmR: p.P.Injury.LostArmR}
+		c.w.Cure(p)
 		c.w.RefreshLook(p)
 		return "Fully healed.", nil
 	})
@@ -884,7 +885,35 @@ func init() {
 		if x.NPC != nil {
 			x.NPC.Injured = false
 		}
+		c.w.Cure(x)
 		return x.Name + " is healed.", nil
+	})
+	npcSimple("npc sicken", "npc sicken <name> [cold|fever|wasting]", "Make someone ill (it can spread).", func(c *sinCtx, x *Actor, r []string) (string, error) {
+		kind := 1
+		if len(r) > 0 {
+			switch strings.ToLower(r[0]) {
+			case "cold":
+				kind = 0
+			case "fever":
+				kind = 1
+			case "wasting", "plague":
+				kind = 2
+			default:
+				return "", errors.New("illness must be cold, fever or wasting")
+			}
+		}
+		if x.NPC != nil {
+			x.NPC.ImmuneUntil = 0
+			x.NPC.Sick = nil
+		}
+		if x.P != nil {
+			x.P.ImmuneUntil = 0
+			x.P.Sick = nil
+		}
+		if !c.w.Sicken(x, kind, "an unseen hand") {
+			return "", errors.New("they can't fall ill")
+		}
+		return x.Name + " has " + IllnessNames[kind] + ".", nil
 	})
 	npcSimple("npc kill", "npc kill <name>", "End a life (permanent; can be undone with /undo).", func(c *sinCtx, x *Actor, r []string) (string, error) {
 		if x == c.w.Player || x.NPC == nil || x.NPC.Dead {

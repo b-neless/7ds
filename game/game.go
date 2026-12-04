@@ -345,6 +345,7 @@ func (w *World) updatePlayerPassive(dt float64) {
 	w.updatePlayerNeeds(a, w.gameMinutes(dt))
 	if w.Tick%30 == 0 {
 		w.checkRelics()
+		w.playerExposure(30 * dt)
 	}
 }
 
@@ -428,7 +429,7 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		if a.Cb.Slow > 0 {
 			speed *= 0.6
 		}
-		speed *= a.P.NeedSpeed()
+		speed *= a.P.NeedSpeed() * a.P.SickSpeed()
 		if a.P.Injury.Leg > 0 {
 			speed *= 0.7
 		}
@@ -647,6 +648,18 @@ func (g *Game) UseItem(id ItemID) {
 	case it.Food > 0 || it.Heal > 0 || it.Mana > 0 || it.Drink > 0:
 		a.Inv.Take(id, 1)
 		a.P.eat(it)
+		if a.P.Sick != nil && (id == IPotion || id == IHerb) {
+			if id == IPotion {
+				w.Treat(a, 0.45)
+			} else {
+				w.Treat(a, 0.2)
+			}
+			if a.P.Sick == nil {
+				w.Toast("The medicine has cleared it up.", 0xa0ffa0)
+			} else {
+				w.Toast("You feel a little better.", 0xa0ffa0)
+			}
+		}
 		a.HP = math.Min(a.MaxHP, a.HP+it.Heal+it.Food*0.3)
 		a.St = math.Min(a.MaxSt, a.St+it.Food)
 		a.MP = math.Min(a.MaxMP, a.MP+it.Mana)

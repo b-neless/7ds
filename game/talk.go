@@ -387,6 +387,22 @@ func (w *World) GiveGift(npc *Actor, id ItemID) string {
 		}
 	}
 	name := Items[id].Name
+	if n.Sick != nil && (id == IPotion || id == IHerb) {
+		strength := 0.45
+		if id == IHerb {
+			strength = 0.2
+		}
+		ill := n.Sick.Name()
+		w.Treat(npc, strength)
+		r.Aff = math.Min(100, r.Aff+12)
+		r.Trust = math.Min(100, r.Trust+8)
+		n.Remember(w, MemHelped, p.ID, 0.8, "brought me medicine when I was ill")
+		w.Emit(npc.Map, PHeart, npc.X, npc.Y-34, 0, 3, 0)
+		if n.Sick == nil {
+			return "Oh, that's done it. I feel human again. Thank you."
+		}
+		return "For " + ill + "? You're kind. I feel a little better already."
+	}
 	switch {
 	case liked:
 		r.Aff = math.Min(100, r.Aff+15)

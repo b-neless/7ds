@@ -51,6 +51,9 @@ func (w *World) updatePlayerNeeds(a *Actor, dm float64) {
 		if a.Running {
 			k = 1.6
 		}
+		if p.Sick != nil {
+			k *= 1 + p.Sick.Sev // illness wears you out
+		}
 		n.Energy = math.Max(0, n.Energy-energyPerHour*h*k)
 	}
 	hyg := hygienePerHour

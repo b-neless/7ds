@@ -287,6 +287,9 @@ func (m *CharacterMenu) Draw(g *Game, fb *Img) {
 	if inj.LostArmL || inj.LostArmR {
 		hurts = append(hurts, "lost an arm")
 	}
+	if p.Sick != nil {
+		hurts = append(hurts, "ill with "+p.Sick.Name())
+	}
 	if inj.Scars > 0 {
 		hurts = append(hurts, fmt.Sprintf("%d scars", inj.Scars))
 	}

@@ -160,6 +160,7 @@ func (w *World) newDay() {
 	w.applySeason(false)
 	w.lifeDay()
 	w.realmDay()
+	w.diseaseDay()
 	for _, a := range w.Actors {
 		if a.NPC != nil {
 			a.NPC.decayMemories()
@@ -342,6 +343,7 @@ func (w *World) spawnCaravan() {
 	a.X, a.Y = tileCenter(OverW-2, 45)
 	w.Actors = append(w.Actors, a)
 	w.Caravan = a
+	w.CaravanDay = w.dayIndex()
 	w.ByName[a.Name] = a
 	ev := w.NewEvent(EvCaravan, a, nil, "east road", 0.5, false)
 	n.Knows[ev.ID] = true

@@ -49,6 +49,7 @@ const (
 	ITime
 	IVillage
 	IRealm
+	ISickness
 	IUnknown
 )
 
@@ -233,6 +234,8 @@ func (w *World) Understand(u *utter, npc *Actor) (Intent, *Actor) {
 		return IAboutPerson, who
 	case u.any("think of me", "think about me", "like me", "about me", "trust me", "know me", "who am i", "know who i am", "hate me", "opinion of me", "feel about me", "friends"):
 		return IAboutMe, nil
+	case u.any("sick", "ill", "illness", "fever", "disease", "plague", "sickness", "cough", "coughing", "healthy") && w.realmPlaceIn(u) == "" && !u.any("how are you", "you feeling", "are you ill", "are you sick"):
+		return ISickness, nil
 	case u.any("war", "wars", "kingdom", "kingdoms", "realm", "guild", "guilds", "adventurers", "adventuring", "army", "armies", "battle", "plague", "sickness", "kingsbridge", "abroad", "far away", "outside world", "other lands", "neighbours", "border") || w.realmPlaceIn(u) != "":
 		return IRealm, nil
 	case u.any("history", "legend", "legends", "story", "stories", "old days", "ancient", "relic", "relics", "thread", "threads", "loom", "ruins", "tower", "war", "wars", "king", "queen", "ruler", "rules", "founded", "past", "lore", "myth", "tale", "tales", "long ago"):
@@ -251,7 +254,7 @@ func (w *World) Understand(u *utter, npc *Actor) (Intent, *Actor) {
 		return IDoing, nil
 	case u.any("job", "work", "do for a living", "profession", "what do you do", "occupation", "trade", "craft"):
 		return IJob, nil
-	case u.any("how are you", "feel", "feeling", "mood", "okay", "ok", "alright", "how is it going", "how goes", "happy", "sad", "tired", "hungry", "well"):
+	case u.any("how are you", "feel", "feeling", "mood", "are you ill", "are you sick", "okay", "ok", "alright", "how is it going", "how goes", "happy", "sad", "tired", "hungry", "well"):
 		return IMood, nil
 	case u.any("dream", "dreams", "ambition", "goal", "goals", "wish", "hope", "future", "plans", "want in life", "aspire"):
 		return IAmbition, nil
@@ -415,6 +418,8 @@ func (w *World) Converse(npc *Actor, said string) (string, string) {
 		return say(w.villageTalk(npc))
 	case IRealm:
 		return say(w.realmTalk(npc, u))
+	case ISickness:
+		return say(w.sicknessTalk(npc))
 	}
 	// not understood
 	if child {
@@ -521,6 +526,17 @@ func (w *World) jobTalk(npc *Actor) string {
 
 func (w *World) moodTalk(npc *Actor) string {
 	n := npc.NPC
+	if s := n.Sick; s != nil {
+		switch {
+		case s.Kind == 0:
+			return "Full of cold. *sniff* I'll live."
+		case s.Sev > 0.7:
+			return "Bad. Very bad. I can barely lift my head."
+		case s.Treated:
+			return "I've " + s.Name() + ", but Elsie's been in to see me. I'm mending."
+		}
+		return "I've got " + s.Name() + ". Keep your distance."
+	}
 	mood, _ := n.Mood()
 	why := ""
 	if m := n.recentStrongMemory(); m != nil {
@@ -578,6 +594,14 @@ func (w *World) whereIs(npc, who *Actor) string {
 	}
 	if who.CarriedBy != nil {
 		return "Last I saw, " + fn + " was being carried off by " + firstName(who.CarriedBy.Name) + "!"
+	}
+	if wn.Sick.bedridden() {
+		home := "at home"
+		if wn.Home != nil {
+			home = "at " + wn.Home.Name
+		}
+		ill := wn.Sick.Name()
+		return fn + "'s ill in bed " + home + ". " + strings.ToUpper(ill[:1]) + ill[1:] + ", poor thing."
 	}
 	if who.Map == npc.Map && dist(who.X, who.Y, npc.X, npc.Y) < 9*TS {
 		return pickStr(w, fn+"'s right over there.", "Just there, look.", "Turn around!")
@@ -666,6 +690,9 @@ func (w *World) aboutPerson(npc, who *Actor) string {
 	}
 	if wn.Jailed {
 		parts = append(parts, "They're locked up at the moment.")
+	}
+	if wn.Sick != nil {
+		parts = append(parts, "They're down with "+wn.Sick.Name()+" just now.")
 	}
 	// one thing the speaker heard about them
 	var best *Event
@@ -1281,7 +1308,7 @@ func (w *World) realmTalk(npc *Actor, u *utter) string {
 	switch {
 	case u.any("war", "wars", "battle", "army", "armies", "fighting", "border"):
 		topic = []string{"war", "War", "Battle", "battle", "sacked", "Peace", "raiders", "Raiders", "blows"}
-	case u.any("plague", "sickness", "fever", "disease", "sick"):
+	case u.any("plague", "sickness", "fever", "disease", "sick", "ill", "illness"):
 		topic = []string{"sickness", "fever"}
 	case u.any("guild", "guilds"):
 		topic = []string{"guild", "Company", "Brotherhood", "Order", "Circle", "Collegium", "Society", "Sisters", "Hands"}
@@ -1343,6 +1370,47 @@ func (w *World) realmTalk(npc *Actor, u *utter) string {
 		bits = append(bits, "Quiet on the roads, for once.")
 	case len(bits) == 0:
 		bits = append(bits, pickStr(w, "News from outside comes with the caravan. Ask Corin when he's in.", "I don't hear much from beyond the valley. Marta at the Kettle might."))
+	}
+	return strings.Join(bits, " ")
+}
+
+// sicknessTalk: who this villager knows is ill, and any word of sickness
+// from outside.
+func (w *World) sicknessTalk(npc *Actor) string {
+	n := npc.NPC
+	seen := map[int]bool{}
+	var ill []string
+	for _, ev := range w.Events {
+		if ev.Kind != EvSick || !n.Knows[ev.ID] || seen[ev.Who] {
+			continue
+		}
+		seen[ev.Who] = true
+		if a := w.actorByID(ev.Who); a != nil && a.NPC != nil && a.NPC.Sick != nil && !a.NPC.Dead && a != npc {
+			ill = append(ill, fmt.Sprintf("%s (%s)", firstName(a.Name), a.NPC.Sick.Name()))
+		}
+	}
+	var bits []string
+	if n.Sick != nil {
+		bits = append(bits, "I'm ill myself, with "+n.Sick.Name()+".")
+	}
+	switch len(ill) {
+	case 0:
+		if n.Sick == nil {
+			bits = append(bits, "Everyone's well, as far as I know. Touch wood.")
+		}
+	default:
+		bits = append(bits, "Ill just now: "+joinAnd(ill)+". Elsie's doing the rounds.")
+	}
+	var news *Event
+	for _, ev := range w.Events {
+		if ev.Kind == EvRealm && n.Knows[ev.ID] && (strings.Contains(ev.Text, "fever") || strings.Contains(ev.Text, "sickness")) {
+			if news == nil || ev.Day > news.Day {
+				news = ev
+			}
+		}
+	}
+	if news != nil {
+		bits = append(bits, "And from outside: "+news.Text)
 	}
 	return strings.Join(bits, " ")
 }

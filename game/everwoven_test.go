@@ -668,3 +668,76 @@ func TestRealmLivesAndNewsTravels(t *testing.T) {
 		t.Fatal("realm changed across save/load")
 	}
 }
+
+// Illness: the sick take to bed, it spreads at home, medicine helps, it
+// comes up the road from a sick town, and it survives a save.
+func TestIllnessSpreadsAndIsTreated(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	runUntil(w, 11, 1)
+	bram := w.ByName["Bram Ironvale"]
+	if !w.Sicken(bram, 1, "test") {
+		t.Fatal("could not make Bram ill")
+	}
+	bram.NPC.Sick.Sev = 0.6
+	w.chooseActivity(bram)
+	if bram.NPC.Act == nil || bram.NPC.Act.Kind != ActSleep {
+		t.Fatalf("a fevered smith should be in bed, is %v", bram.NPC.Act)
+	}
+	// medicine from the player
+	w.Player.Inv.Add(IPotion, 1)
+	aff := bram.NPC.R(w.Player.ID).Aff
+	sev := bram.NPC.Sick.Sev
+	r := w.GiveGift(bram, IPotion)
+	if bram.NPC.Sick != nil && bram.NPC.Sick.Sev >= sev {
+		t.Fatalf("medicine did nothing (%q)", r)
+	}
+	if bram.NPC.R(w.Player.ID).Aff <= aff {
+		t.Fatal("bringing medicine didn't endear you")
+	}
+	// it survives a save
+	w.Sicken(w.ByName["Marta Hollis"], 2, "test")
+	if err := g.Save(1); err != nil {
+		t.Fatal(err)
+	}
+	if err := g.Load(1); err != nil {
+		t.Fatal(err)
+	}
+	w = g.W
+	if w.ByName["Marta Hollis"].NPC.Sick == nil || w.ByName["Marta Hollis"].NPC.Sick.Kind != 2 {
+		t.Fatal("illness lost on load")
+	}
+	// the player catches it from close contact, and medicine helps
+	m := w.ByName["Marta Hollis"]
+	w.Teleport(w.Player, m.Map, m.X+10, m.Y)
+	w.playerExposure(120)
+	if w.Player.P.Exposure <= 0 {
+		t.Fatal("no exposure standing next to a sick person")
+	}
+	w.Sicken(w.Player, 0, "test")
+	w.Player.Inv.Add(IPotion, 1)
+	g.UseItem(IPotion)
+	if w.Player.P.Sick != nil {
+		t.Fatal("a potion should clear a cold")
+	}
+	// fever comes up the road from a sick Kingsbridge and spreads
+	ks := w.Realm.S("Kingsbridge")
+	ks.Plague = 200
+	cases := 0
+	for d := 0; d < 40; d++ {
+		w.CaravanDay = w.dayIndex()
+		w.Clock += 1440
+		w.newDay()
+		for _, a := range w.Actors {
+			if a.NPC != nil && a.NPC.Sick != nil && a.NPC.Sick.Kind == 2 && a != m {
+				cases++
+			}
+		}
+		if cases > 0 {
+			break
+		}
+	}
+	if cases == 0 {
+		t.Fatal("forty days of caravans from a plague town brought no fever")
+	}
+}

@@ -138,6 +138,7 @@ const (
 	EvDiscovery
 	EvLegend
 	EvRealm
+	EvSick
 )
 
 type Event struct {
@@ -201,26 +202,28 @@ type NPC struct {
 
 // NPCLife is the persistent life and legal record of a person.
 type NPCLife struct {
-	Born       int // calendar day index of birth (negative: before the game)
-	Dead       bool
-	DeathCause string
-	DeathDay   int
-	Jailed     bool
-	JailUntil  float64
-	Bounty     int
-	Spouse     int
-	Parents    [2]int
-	Children   []int
-	Courting   int
-	Expecting  float64 // game minutes until a baby arrives (0: none)
-	Surname    string
-	Ambition   string
-	Fame       float64
-	Frozen     bool // SIN: frozen in place
-	Immortal   bool
-	Fate       []*Fate
-	Extra      bool // not part of the original roster (born, arrived or created)
-	Magic      MagicProfile
+	Born        int // calendar day index of birth (negative: before the game)
+	Dead        bool
+	DeathCause  string
+	DeathDay    int
+	Jailed      bool
+	JailUntil   float64
+	Bounty      int
+	Spouse      int
+	Parents     [2]int
+	Children    []int
+	Courting    int
+	Expecting   float64 // game minutes until a baby arrives (0: none)
+	Surname     string
+	Ambition    string
+	Fame        float64
+	Frozen      bool // SIN: frozen in place
+	Immortal    bool
+	Fate        []*Fate
+	Extra       bool // not part of the original roster (born, arrived or created)
+	Magic       MagicProfile
+	Sick        *Illness `json:",omitempty"`
+	ImmuneUntil int      `json:",omitempty"`
 }
 
 // Block is part of a daily schedule.

@@ -1899,6 +1899,11 @@ func (m *SleepMenu) Update(g *Game) bool {
 			w.StandUp(a)
 			a.HP, a.St, a.MP = a.MaxHP, a.MaxSt, a.MaxMP
 			a.P.Needs.Energy = 100
+			if s := a.P.Sick; s != nil {
+				// a night in bed is the best medicine
+				s.Days--
+				s.Sev = math.Max(0, s.Sev-0.1)
+			}
 			w.Toast("You wake up rested. "+WeekDays[w.WeekDay()]+", "+w.DateString()+".", 0xffe0a0)
 			if a.P.RentDays > 0 && c == 0 {
 				a.P.RentDays--

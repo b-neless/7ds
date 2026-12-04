@@ -127,6 +127,9 @@ func (g *Game) drawHUD(fb *Img) {
 	if pd.Needs.Energy < 20 && w.Survival > 0 {
 		st = append(st, "exhausted")
 	}
+	if pd.Sick != nil {
+		st = append(st, "ill: "+pd.Sick.Name())
+	}
 	if p.Hauling != nil || p.CarryingActor != nil {
 		st = append(st, "carrying")
 	}

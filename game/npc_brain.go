@@ -119,6 +119,7 @@ func (w *World) updateNPC(a *Actor, dt float64) {
 		w.runActivity(a, dt, dm)
 	}
 	w.ambientSocial(a)
+	w.sickAmbient(a)
 	// wardens on duty notice monsters by themselves
 	if n.Role == RoleWarden && !a.Sleeping && (w.Tick+a.ID)%30 == 0 && n.Act != nil && n.Act.Kind != ActRespond && n.Act.Kind != ActPursue {
 		if m := w.monsterNear(a, 9*TS); m != nil {
@@ -305,6 +306,8 @@ func (w *World) chooseActivity(a *Actor) {
 	switch {
 	case n.Injured:
 		act = w.planHeal(a)
+	case n.Sick.bedridden():
+		act = w.planSleep(a)
 	case n.Needs[NEnergy] < 6 && blk != ActWork:
 		act = w.planSleep(a)
 	case n.Needs[NHunger] < 20 && blk != ActSleep:
@@ -370,7 +373,7 @@ func (w *World) reconsider(a *Actor) {
 			return
 		}
 	case ActSleep:
-		if blk != ActSleep && n.Needs[NEnergy] > 50 {
+		if blk != ActSleep && n.Needs[NEnergy] > 50 && !n.Sick.bedridden() {
 			cur.Done = true
 			return
 		}
@@ -386,6 +389,10 @@ func (w *World) reconsider(a *Actor) {
 			cur.Done = true
 			return
 		}
+	}
+	if n.Sick.bedridden() && cur.Kind != ActSleep && cur.Kind != ActEat {
+		cur.Done = true // too ill to be up
+		return
 	}
 	if n.Needs[NHunger] < 18 && cur.Kind != ActEat && cur.Kind != ActTavern && cur.Kind != ActSleep {
 		cur.Done = true
