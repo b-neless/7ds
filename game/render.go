@@ -213,7 +213,7 @@ func (g *Game) collectLights(m *Map, vx0, vy0, vw, vh float64) {
 			}
 			if m.Under && (a.Inv.Count(ITorch) > 0 || a.P.Race == Lumen) {
 				add(a.X, a.Y-14, 150, 0xffc080, 0.9)
-			} else if m.Under || (a.P.Race == Duskborn && w.IsNight()) {
+			} else if m.Under || ((a.P.Race == Duskborn || a.P.Race == Hollowborn) && w.IsNight()) {
 				add(a.X, a.Y-14, 70, 0xc0c8e0, 0.45)
 			}
 		}

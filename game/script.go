@@ -30,6 +30,15 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		press(e.AConfirm)
 		ticks(30)
 		shot("create")
+		if cm, ok := g.UI.top().(*CreateMenu); ok {
+			for i, r := range []Race{Wildkin, Cinderkin, Wyrmblood} {
+				cm.idx["Race"] = int(r)
+				cm.idx["Skin"] = 0
+				cm.dirty = true
+				ticks(3)
+				shot(fmt.Sprintf("create_race%d", i))
+			}
+		}
 	case "tour", "day", "smoke":
 		ticks(30)
 		shot("00_title")

@@ -19,10 +19,16 @@ const (
 	Stoneborn
 	Duskborn
 	Lumen
+	Wildkin
+	Faelorn
+	Cinderkin
+	Wyrmblood
+	Giant
+	Hollowborn
 	NumRaces
 )
 
-var RaceNames = [NumRaces]string{"Human", "Sylph", "Stoneborn", "Duskborn", "Lumen"}
+var RaceNames = [NumRaces]string{"Human", "Sylph", "Stoneborn", "Duskborn", "Lumen", "Wildkin", "Faelorn", "Cinderkin", "Wyrmblood", "Giant", "Hollowborn"}
 
 var RaceBlurb = [NumRaces]string{
 	"Adaptable. Learns every weapon and school of magic a little faster.",
@@ -30,6 +36,12 @@ var RaceBlurb = [NumRaces]string{
 	"Giant-kin, carved from mountain stock. Huge, tough and strong; mines and lifts with ease.",
 	"Shadow-blooded. Regenerate in darkness and wield a corrupting dusk aura.",
 	"Light-touched. Heal faster, purify corruption and shine in the dark.",
+	"Beastfolk with fox or wolf ears and a tail. Fast, tireless runners with keen senses; trusted by trappers and fishers.",
+	"The old woodland people: long-lived, long-eared, slow to trust. Magic comes easily, and the forest heals them.",
+	"Horned and ember-skinned, the Cinderkin were born in the Burning of the Weave. Fire-gifted, and blamed for it.",
+	"Dragon-blooded, with horns and scales. Natural armour and great strength; children think they're wonderful.",
+	"True giants of the northern hills. Enormous, strong and gentle; slow on their feet, hard to knock down.",
+	"Rare. Touched by the Hollowing in the womb: pale, violet-veined, unafraid of the blight. Feared by most.",
 }
 
 var raceSkins = [NumRaces][]uint32{
@@ -38,6 +50,12 @@ var raceSkins = [NumRaces][]uint32{
 	{0xb7a58f, 0x9a9a8c, 0xc49a7c, 0x8c7f72},
 	{0xb7a2c9, 0x8f86a8, 0xc9b6b0, 0x7d6a8c},
 	{0xffecd0, 0xf6dcc0, 0xfff4e4, 0xe8cfa8},
+	{0xf4c99f, 0xe2ad80, 0xc78c5e, 0xa66d43, 0x7d4e2e},
+	{0xf6efe0, 0xe8dcc8, 0xd8c8a8, 0xc8d8c0},
+	{0xd07a5a, 0xb85a48, 0x8a4a4a, 0x6a3a3a, 0xc89070},
+	{0xb8c8a8, 0x9ab08a, 0xc8b898, 0x8aa0a0},
+	{0xe2ad80, 0xc78c5e, 0xa66d43, 0xf4c99f},
+	{0xd8d0e8, 0xc0b8d8, 0xe8e0f0},
 }
 
 func RaceSkins(r Race) []uint32 { return raceSkins[r] }
@@ -604,7 +622,7 @@ func drawHead(img *Img, l *Look, m metrics, dir int, p Pose, cx, top int, skin u
 			img.Set(rx+2, eyeY+2, tc)
 			img.Set(rx+1, eyeY+3, tc)
 		case 4:
-			mc := map[Race]uint32{Human: 0xb83c3c, Sylph: 0x3c9a5a, Stoneborn: 0xd9a23a, Duskborn: 0x8a4ad0, Lumen: 0xf0c040}[l.Race]
+			mc := raceMarkColor(l.Race)
 			img.Set(cx-1, top+2, e.Hex(mc))
 			img.Set(cx, top+2, e.Hex(mc))
 			img.Set(lx, eyeY+2, e.Hex(mc))

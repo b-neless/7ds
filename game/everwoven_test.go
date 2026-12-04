@@ -950,3 +950,65 @@ func TestScholarWritesChronicles(t *testing.T) {
 		t.Fatal("written books lost on load")
 	}
 }
+
+// Eleven peoples: each paints, lives as long as its kind, has its gift, and
+// is met with the village's opinions of its kind.
+func TestElevenPeoples(t *testing.T) {
+	if NumRaces != 11 {
+		t.Fatalf("%d races, want 11", NumRaces)
+	}
+	for r := Race(0); r < NumRaces; r++ {
+		if RaceNames[r] == "" || RaceBlurb[r] == "" || len(RaceSkins(r)) == 0 || lifespan(r) <= adultAge(r) {
+			t.Fatalf("race %d is missing data", r)
+		}
+		l := Look{Race: r, Skin: RaceSkins(r)[0], HairC: 0x804020, Top: TopTunic}
+		if NewSheet(l) == nil {
+			t.Fatalf("%s doesn't paint", RaceNames[r])
+		}
+	}
+	hp := map[Race]float64{}
+	for _, r := range []Race{Human, Giant, Faelorn, Hollowborn, Cinderkin, Wyrmblood, Wildkin} {
+		g := &Game{Set: DefaultSettings(), SaveDir: t.TempDir(), In: &e.Input{}, R: &Renderer{}}
+		g.UI = newUI(g)
+		pd := NewPlayerData()
+		pd.Race = r
+		pd.Look = Look{Race: r, Skin: RaceSkins(r)[0], Top: TopTunic}
+		g.StartNew("Test", pd, 5)
+		p := g.W.Player
+		hp[r] = p.MaxHP
+		switch r {
+		case Giant:
+			if !p.Big {
+				t.Fatal("a giant isn't big")
+			}
+		case Hollowborn:
+			marta := g.W.ByName["Marta Hollis"]
+			if marta.NPC.R(p.ID).Aff >= 0 || marta.NPC.R(p.ID).Fear <= 0 {
+				t.Fatal("the village isn't wary of the Hollowborn")
+			}
+			hw := g.W.SpawnWolf(g.W.Over, p.X+300, p.Y, true, false, false)
+			if raceDamageTaken(p, hw) >= 1 {
+				t.Fatal("Hollowborn take full damage from the Hollowing")
+			}
+		case Wyrmblood:
+			if p.P.ArmourValue() <= 0 {
+				t.Fatal("no natural armour for scales")
+			}
+		case Faelorn:
+			a0 := p.P.Arcana
+			g.W.Grow(p, "arcana", 1, 0)
+			gain := p.P.Arcana - a0
+			pd2 := NewPlayerData()
+			p.P = pd2
+			pd2.Race = Stoneborn
+			pd2.Arcana = a0
+			g.W.Grow(p, "arcana", 1, 0)
+			if gain <= pd2.Arcana-a0 {
+				t.Fatal("Faelorn don't learn magic faster")
+			}
+		}
+	}
+	if hp[Giant] <= hp[Human] || hp[Faelorn] >= hp[Human] {
+		t.Fatalf("racial health doesn't differ: %v", hp)
+	}
+}

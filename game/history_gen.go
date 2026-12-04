@@ -82,6 +82,10 @@ func (w *World) GenerateHistory() {
 	h.add(-9000, HGeneral, 5, "The Loom-Mother wove the world from seven threads: flame, frost, wind, stone, lightning, radiance, and the unthread that holds the gaps between. So the world is called Everwoven.")
 	h.add(-8200, HGeneral, 4, "The first Stoneborn woke in the roots of the mountains, carved by the stone thread; the first Sylph were blown from the wind thread like seeds.")
 	h.add(-7600, HGeneral, 3, "Humans came down from the cold north, each born with a loose thread of the weave in them: the first innate magic.")
+	h.add(-7200, HGeneral, 3, "The Faelorn woke beneath the first forests. They are the oldest people still walking, and say they remember the Loom-Mother's hands.")
+	h.add(-5800, HGeneral, 3, "The Wildkin clans came out of the northern steppes, where people and beasts had shared one thread so long they began to share a shape.")
+	h.add(-4100, HGeneral, 2, "The giants of the northern hills and the Stoneborn swore the Cairn Peace, the oldest treaty still kept.")
+	h.add(-900, HGeneral, 2, "The Wyrmblood houses trace their line to the last dragons, who married into the Dominion's oldest families before they vanished.")
 	// the old realms
 	type realm struct {
 		name     string
@@ -125,6 +129,7 @@ func (w *World) GenerateHistory() {
 	empire := "the " + h.name(2) + " Dominion"
 	h.add(-1150+r.Intn(200), HFounding, 4, fmt.Sprintf("%s rose and united the valleys under one law and one road.", strings.ToUpper(empire[:5])+empire[5:]))
 	h.add(-300+r.Intn(100), HGeneral, 3, fmt.Sprintf("The Dominion's mage-engineers built the great roads and the watchtowers whose ruins still stand along them."))
+	h.add(6, HGeneral, 3, "In the years after the Burning, horned children were born to families who had stood too near the fire: the first Cinderkin. They have been blamed for it ever since.")
 	h.add(0, HDisaster, 5, fmt.Sprintf("The Burning of the Weave: the Dominion's archmages tried to spin a new thread and set the sky alight. %s fell in a season. The Age of Embers began.", strings.ToUpper(empire[:1])+empire[1:]))
 	// relics
 	w.Relics = nil
@@ -149,6 +154,7 @@ func (w *World) GenerateHistory() {
 	}
 	// the Hollowing and the kingdom of Hearthmoor
 	hollow := 90 + r.Intn(300)
+	h.add(hollow+12, HGeneral, 2, "The first Hollowborn child was born in a village the Hollowing had passed through. The priests called it a curse; the child grew up kind.")
 	h.add(hollow, HDisaster, 4, "The Hollowing first appeared: a violet blight that twists beasts and stone. Some blame the unthread loosed in the Burning; others the Hollow Loom.").Disputed = true
 	hm := 120 + r.Intn(200)
 	founder := h.person()

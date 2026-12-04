@@ -115,6 +115,7 @@ func (g *Game) StartNew(name string, pd *PlayerData, seed uint64) {
 		pd.Age = 18
 	}
 	w.StarterKit(p)
+	w.applyRaceAttitudes()
 	w.StartMainQuest()
 	g.attach(w)
 	g.State = StPlay
@@ -347,6 +348,7 @@ func (w *World) updatePlayerPassive(dt float64) {
 	if w.Tick%30 == 0 {
 		w.checkRelics()
 		w.playerExposure(30 * dt)
+		w.raceRegen(w.Player, 30*dt)
 	}
 }
 

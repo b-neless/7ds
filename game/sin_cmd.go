@@ -230,11 +230,12 @@ func parseItem(s string) (ItemID, error) {
 
 func parseRace(s string) (Race, error) {
 	q := norm(s)
-	syn := map[string]Race{"human": Human, "sylph": Sylph, "fairy": Sylph, "elf": Sylph, "stoneborn": Stoneborn, "giant": Stoneborn, "duskborn": Duskborn, "demon": Duskborn, "vampire": Duskborn, "lumen": Lumen, "celestial": Lumen, "angel": Lumen, "goddess": Lumen}
+	syn := map[string]Race{"human": Human, "sylph": Sylph, "fairy": Sylph, "stoneborn": Stoneborn, "duskborn": Duskborn, "vampire": Duskborn, "lumen": Lumen, "celestial": Lumen, "angel": Lumen, "goddess": Lumen,
+		"wildkin": Wildkin, "beastfolk": Wildkin, "beast": Wildkin, "faelorn": Faelorn, "elf": Faelorn, "elves": Faelorn, "cinderkin": Cinderkin, "demon": Cinderkin, "wyrmblood": Wyrmblood, "dragon": Wyrmblood, "dragonblood": Wyrmblood, "giant": Giant, "hollowborn": Hollowborn}
 	if r, ok := syn[q]; ok {
 		return r, nil
 	}
-	return 0, fmt.Errorf("unknown race \"%s\" (human, sylph/fairy, stoneborn/giant, duskborn/demon, lumen/celestial)", s)
+	return 0, fmt.Errorf("unknown race \"%s\" (human, sylph/fairy, stoneborn, duskborn/vampire, lumen/celestial, wildkin/beastfolk, faelorn/elf, cinderkin/demon, wyrmblood/dragon, giant, hollowborn)", s)
 }
 
 func parseAff(s string) (int, error) {
@@ -549,7 +550,7 @@ func init() {
 		p.P.Look.Race = r
 		sk := RaceSkins(r)
 		p.P.Look.Skin = sk[0]
-		p.Big = r == Stoneborn
+		p.Big = raceBig(r)
 		p.Size = 5
 		if p.Big {
 			p.Size = 7
@@ -1015,7 +1016,7 @@ func init() {
 		l.Race = race
 		l.Skin = RaceSkins(race)[0]
 		x.Sheet = NewSheet(l)
-		x.Big = race == Stoneborn
+		x.Big = raceBig(race)
 		return x.Name + " is now " + RaceNames[race] + ".", nil
 	})
 	npcSimple("npc set-age", "npc set-age <name> <years>", "Change someone's age (children grow up, elders grey).", func(c *sinCtx, x *Actor, r []string) (string, error) {

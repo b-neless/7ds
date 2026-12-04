@@ -365,6 +365,7 @@ func (w *World) Damage(src, t *Actor, dmg, dx, dy, knock float64, magic bool) {
 		dmg = t.HP + t.MaxHP
 	}
 	if t.P != nil {
+		dmg *= raceDamageTaken(t, src)
 		if t.P.Equip[SlotCloak] == IRelicVeil && src != nil && src.Mon != nil && src.Mon.Corrupt {
 			dmg *= 0.5
 		}

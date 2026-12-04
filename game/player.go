@@ -166,6 +166,7 @@ func (w *World) Grow(a *Actor, stat string, amt float64, targetValor float64) {
 	if p == nil {
 		return
 	}
+	amt *= growthFactor(p.Race, stat)
 	v := w.ValorOf(a)
 	if targetValor > 0 {
 		ratio := targetValor / math.Max(v, 1)
@@ -253,6 +254,8 @@ func (w *World) NewPlayer(name string, pd *PlayerData) *Actor {
 		pd.Vigor += 2
 		pd.Arcana += 2
 		pd.Resolve += 2
+	default:
+		racialStats(a, pd)
 	}
 	a.Coins = 40
 	switch pd.Background {

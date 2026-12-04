@@ -36,8 +36,8 @@ type Fate struct {
 	Done   bool
 }
 
-var raceLifespan = [NumRaces]float64{Human: 78, Sylph: 150, Stoneborn: 320, Duskborn: 210, Lumen: 130}
-var raceAdult = [NumRaces]float64{Human: 16, Sylph: 20, Stoneborn: 40, Duskborn: 25, Lumen: 18}
+var raceLifespan = [NumRaces]float64{Human: 78, Sylph: 150, Stoneborn: 320, Duskborn: 210, Lumen: 130, Wildkin: 70, Faelorn: 600, Cinderkin: 160, Wyrmblood: 260, Giant: 180, Hollowborn: 90}
+var raceAdult = [NumRaces]float64{Human: 16, Sylph: 20, Stoneborn: 40, Duskborn: 25, Lumen: 18, Wildkin: 14, Faelorn: 50, Cinderkin: 20, Wyrmblood: 30, Giant: 24, Hollowborn: 16}
 
 func lifespan(r Race) float64 { return raceLifespan[r] }
 func adultAge(r Race) float64 { return raceAdult[r] }
@@ -89,6 +89,12 @@ func (w *World) rollMagic(r Race, parents ...*MagicProfile) MagicProfile {
 	}
 	if p.Affinity < 0 && rng.Chance(0.25+p.Potential) {
 		p.Affinity = rng.Intn(int(NumAff))
+		if lean := raceAffinity[r]; len(lean) > 0 && rng.Chance(0.6) {
+			p.Affinity = lean[rng.Intn(len(lean))]
+		}
+	}
+	if r == Faelorn || r == Hollowborn {
+		p.Potential = math.Min(1, p.Potential*1.3+0.05)
 	}
 	p.Capacity = 20 + p.Potential*180
 	p.Control = math.Min(1, rng.Float()*0.5+p.Potential*0.5)
@@ -584,7 +590,10 @@ func (w *World) migration(alive []*Actor) {
 		home = w.buildingNamed("The Gilded Kettle")
 	}
 	r := w.Rng
-	race := []Race{Human, Human, Human, Sylph, Stoneborn, Duskborn, Lumen}[r.Intn(7)]
+	race := []Race{Human, Human, Human, Human, Sylph, Stoneborn, Duskborn, Lumen, Wildkin, Wildkin, Faelorn, Cinderkin, Wyrmblood, Giant}[r.Intn(14)]
+	if r.Chance(0.01) {
+		race = Hollowborn // very rarely, one of them comes looking for a quiet life
+	}
 	skins := RaceSkins(race)
 	l := Look{Race: race, Build: r.Intn(4), Height: r.Intn(3), Skin: skins[r.Intn(len(skins))], Hair: r.Intn(int(NumHair)),
 		HairC: HairColors[r.Intn(len(HairColors))], Eye: EyeColors[r.Intn(len(EyeColors))], Top: []int{TopTunic, TopVest, TopCoat, TopJerkin, TopDress}[r.Intn(5)],
@@ -617,7 +626,7 @@ type PersonSpec struct {
 // SpawnPerson creates a fully simulated, persistent person.
 func (w *World) SpawnPerson(s PersonSpec) *Actor {
 	a := &Actor{ID: w.NewID(), Name: s.Name, Kind: KNPC, Map: w.Over, Speed: 54, Inv: NewInv(), Coins: 10 + w.Rng.Intn(30), Size: 5}
-	if s.Look.Race == Stoneborn {
+	if raceBig(s.Look.Race) {
 		a.Size, a.Big = 7, true
 	}
 	a.Sheet = NewSheet(s.Look)
@@ -755,7 +764,7 @@ func (w *World) recreatePerson(as ActorSave) *Actor {
 		l = *as.Look
 	}
 	a := &Actor{ID: as.ID, Name: as.Name, Kind: KNPC, Map: w.Over, Speed: 54, Inv: NewInv(), Size: 5}
-	if l.Race == Stoneborn {
+	if raceBig(l.Race) {
 		a.Size, a.Big = 7, true
 	}
 	a.Sheet = NewSheet(l)

@@ -78,7 +78,7 @@ func initGear() {
 
 // ArmourValue sums worn armour.
 func (p *PlayerData) ArmourValue() float64 {
-	t := 0.0
+	t := naturalArmour(p.Race)
 	for _, id := range p.Equip {
 		if id != INone && Items[id] != nil {
 			t += Items[id].Armour

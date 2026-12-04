@@ -39,7 +39,7 @@ func chibiMetrics(l *Look) cmetrics {
 	if l.Child {
 		m.headW, m.headH, m.torsoW, m.torsoH, m.legH = 11, 10, 7, 4, 3
 	}
-	if l.Race == Stoneborn {
+	if raceBig(l.Race) {
 		m.fw, m.fh = 40, 40
 		m.headW, m.headH = 14, 12
 		m.torsoW += 5
@@ -108,6 +108,9 @@ func paintChibi(l *Look, dir int, p Pose) *Img {
 	// ---- behind the body: wings, cape, back weapon
 	if l.Race == Sylph || l.Race == Lumen {
 		chibiWings(img, l, dir, cx, shoulderY, p)
+	}
+	if dir != DirUp {
+		paintTail(img, l, dir, cx, hipY, p)
 	}
 	if l.Cape && dir != DirUp {
 		cc := e.Hex(l.CapeC)
@@ -208,6 +211,9 @@ func paintChibi(l *Look, dir int, p Pose) *Img {
 		}
 	}
 
+	if dir == DirUp {
+		paintTail(img, l, dir, cx, hipY, p)
+	}
 	// ---- head, face, hair, headwear
 	chibiHead(img, l, m, dir, p, cx, headTop, skin)
 
@@ -484,7 +490,7 @@ func chibiHead(img *Img, l *Look, m cmetrics, dir int, p Pose, cx, top int, skin
 	}
 	dark := e.Hex(0x2a2030)
 	iris := e.Mix(e.Hex(l.Eye), dark, 0.35)
-	if l.Race == Duskborn && l.Mark == 4 {
+	if (l.Race == Duskborn && l.Mark == 4) || l.Race == Hollowborn {
 		iris = e.Hex(0xd060ff)
 	}
 	if dir != DirUp {
@@ -569,7 +575,7 @@ func chibiHead(img *Img, l *Look, m cmetrics, dir int, p Pose, cx, top int, skin
 			img.Set(x0+2, eyeY+2, e.Hex(0x3a5a8a))
 			img.Set(x0+2, eyeY+3, e.Hex(0x3a5a8a))
 		case 4:
-			mc := map[Race]uint32{Human: 0x3a5a8a, Sylph: 0x4ac08a, Stoneborn: 0x8a6a4a, Duskborn: 0xb050f0, Lumen: 0xf0c040}[l.Race]
+			mc := raceMarkColor(l.Race)
 			img.Set(x0+2, eyeY+2, e.Hex(mc))
 			if !side {
 				img.Set(x1-2, eyeY+2, e.Hex(mc))
@@ -597,6 +603,7 @@ func chibiHead(img *Img, l *Look, m cmetrics, dir int, p Pose, cx, top int, skin
 			img.Set(x0+5, top-2, hc)
 		}
 	}
+	paintRaceFeatures(img, l, dir, x0, x1, top, y1, eyeY, cx)
 	chibiHat(img, l, dir, x0, x1, top, y1, eyeY, cx)
 	if l.Race == Lumen && l.Hat != HatHelm {
 		hc := e.WithAlpha(0xffe070, 200)
