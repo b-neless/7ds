@@ -231,15 +231,15 @@ var workTalk = map[Role][]string{
 var replies = []string{"Is that so?", "Hm. Fair enough.", "Ha! Good for you.", "Mm-hm.", "You don't say.", "Can't argue with that.", "Truly?", "Well, well."}
 
 var specialPairs = map[[2]string][][]string{
-	{"Pip Hollis", "Lark"}: {{"L-Lark! I saved you the best bowl.", "Aw, Pip. You're sweet.", "It's n-nothing! Just stew!"}, {"Your song last night was... um. Good.", "Only good?", "G-great! I mean great!"}},
-	{"Bram Ironvale", "Elsie Ironvale"}: {{"Bea's been asking about the Wardens again.", "She gets that from you, you know.", "Hah. Stubborn as iron."}, {"You smell of smoke, love.", "And you smell of mint. Fair trade."}},
-	{"Marta Hollis", "Oswin Pell"}: {{"Your scales are rigged, Oswin.", "And your ale's watered, Marta.", "Watered! I'll water YOU."}, {"Buying any spice this week?", "At your prices? I'd sooner cook with dirt."}},
-	{"Hettie Crumb", "Oswin Pell"}: {{"Flour at that price? It's robbery!", "Take it or leave it, Hettie.", "I'll leave YOU, is what I'll do."}},
-	{"Kael Dunmore", "Mira Venn"}: {{"Keep your dusk-tricks to yourself, scholar.", "And you keep your fear to yourself, Warden.", "Hmph."}},
-	{"Mira Venn", "Brother Aldo"}: {{"The Dawn didn't carve the old glyphs, Brother.", "Perhaps not. But it reads them better than we do.", "That isn't even an argument."}},
-	{"Tobin Reed", "Kael Dunmore"}: {{"Your turn to clean the cells, Kael.", "Says who?", "Says the roster. Which you wrote."}},
-	{"Bea Ironvale", "Tam Fairweather"}: {{"Let's go see the wolves!", "Nan says no.", "Nan says no to everything!"}, {"I bet I can climb the well.", "I bet you'll fall in."}},
-	{"Nanette Fairweather", "Marta Hollis"}: {{"Did you see what Hettie wore to chapel?", "I did. I'm still recovering.", "Ha! Wicked woman."}},
+	{"Pip Hollis", "Lark"}:                   {{"L-Lark! I saved you the best bowl.", "Aw, Pip. You're sweet.", "It's n-nothing! Just stew!"}, {"Your song last night was... um. Good.", "Only good?", "G-great! I mean great!"}},
+	{"Bram Ironvale", "Elsie Ironvale"}:      {{"Bea's been asking about the Wardens again.", "She gets that from you, you know.", "Hah. Stubborn as iron."}, {"You smell of smoke, love.", "And you smell of mint. Fair trade."}},
+	{"Marta Hollis", "Oswin Pell"}:           {{"Your scales are rigged, Oswin.", "And your ale's watered, Marta.", "Watered! I'll water YOU."}, {"Buying any spice this week?", "At your prices? I'd sooner cook with dirt."}},
+	{"Hettie Crumb", "Oswin Pell"}:           {{"Flour at that price? It's robbery!", "Take it or leave it, Hettie.", "I'll leave YOU, is what I'll do."}},
+	{"Kael Dunmore", "Mira Venn"}:            {{"Keep your dusk-tricks to yourself, scholar.", "And you keep your fear to yourself, Warden.", "Hmph."}},
+	{"Mira Venn", "Brother Aldo"}:            {{"The Dawn didn't carve the old glyphs, Brother.", "Perhaps not. But it reads them better than we do.", "That isn't even an argument."}},
+	{"Tobin Reed", "Kael Dunmore"}:           {{"Your turn to clean the cells, Kael.", "Says who?", "Says the roster. Which you wrote."}},
+	{"Bea Ironvale", "Tam Fairweather"}:      {{"Let's go see the wolves!", "Nan says no.", "Nan says no to everything!"}, {"I bet I can climb the well.", "I bet you'll fall in."}},
+	{"Nanette Fairweather", "Marta Hollis"}:  {{"Did you see what Hettie wore to chapel?", "I did. I'm still recovering.", "Ha! Wicked woman."}},
 	{"Captain Rhea Stonehart", "Tobin Reed"}: {{"Your stance was sloppy this morning.", "Sorry, Captain.", "Don't be sorry. Be better."}},
 }
 
@@ -507,7 +507,10 @@ func (w *World) eventText(ev *Event, teller *Actor) string {
 	case EvDiscovery:
 		return who + " found something remarkable: " + ev.Text
 	case EvLegend:
-		return "Have you heard the tale of " + who + "? " + ev.Text
+		if ev.Who == 0 {
+			return "There's an old story: " + ev.Text
+		}
+		return "Have you heard about " + who + "? " + ev.Text
 	}
 	return ev.Text
 }

@@ -76,20 +76,20 @@ type Actor struct {
 	Hauling       *Object // a prop held in both arms
 	CarryingActor *Actor  // a person over the shoulder
 	CarriedBy     *Actor
-	Downed        bool    // at 0 HP in a non-lethal fight: crawling, can be gripped
+	Downed        bool // at 0 HP in a non-lethal fight: crawling, can be gripped
 	DownT         float64
 	Restrained    bool
 	Invisible     float64 // >0: unseen (admin power or magic)
-	Valor    float64
-	Removed  bool
-	Ghost    bool
-	lastX    float64
-	lastY    float64
-	PathFail bool
-	Talking  *Actor
-	Big      bool
-	res      []*Spot
-	ghostEnd bool
+	Valor         float64
+	Removed       bool
+	Ghost         bool
+	lastX         float64
+	lastY         float64
+	PathFail      bool
+	Talking       *Actor
+	Big           bool
+	res           []*Spot
+	ghostEnd      bool
 }
 
 func (a *Actor) Pos() (float64, float64) { return a.X, a.Y }

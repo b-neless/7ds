@@ -130,9 +130,9 @@ func (w *World) witnessCrime(a *Actor, st *Stimulus) {
 		return
 	}
 	shout := map[CrimeKind][]string{
-		CrimeTheft:   {"Thief! THIEF!", "Hey! Put that back!", "Stop, thief!"},
-		CrimeAssault: {"Help! Wardens!", "Murder! Help!", "Somebody stop them!"},
-		CrimeVandal:  {"Oi! What are you doing?!", "Stop that!"},
+		CrimeTheft:    {"Thief! THIEF!", "Hey! Put that back!", "Stop, thief!"},
+		CrimeAssault:  {"Help! Wardens!", "Murder! Help!", "Somebody stop them!"},
+		CrimeVandal:   {"Oi! What are you doing?!", "Stop that!"},
 		CrimeTrespass: {"Get out of my house!", "You've no business here!"},
 	}[st.Crime]
 	if shout == nil {

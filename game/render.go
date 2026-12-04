@@ -223,6 +223,9 @@ func (g *Game) collectLights(m *Map, vx0, vy0, vw, vh float64) {
 		if a.Held == HTorch {
 			add(a.X, a.Y-16, 110, 0xffb060, flick(a.ID))
 		}
+		if a.P != nil && a.P.Equip[SlotOff] == IRelicLantern {
+			add(a.X, a.Y-16, 170, 0xb0e0ff, 0.9)
+		}
 	}
 	for _, p := range w.Parts {
 		if p.Glow && p.Map == m && len(R.lights) < 90 && p.Kind != PFirefly {

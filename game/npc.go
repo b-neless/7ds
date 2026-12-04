@@ -69,7 +69,7 @@ type Rel struct {
 	Resent  float64
 	Loyal   float64
 	Family  bool
-	Romance int // 0 none, 1 crush, 2 courting, 3 engaged, 4 married, 5 former
+	Romance int    // 0 none, 1 crush, 2 courting, 3 engaged, 4 married, 5 former
 	Kin     string // e.g. "parent", "child", "sibling", "spouse", "mentor"
 }
 
@@ -140,57 +140,57 @@ const (
 )
 
 type Event struct {
-	ID     int
-	Kind   EvKind
-	Who    int
-	Victim int
-	Day    int
-	Clock  float64
-	Sal    float64
-	Text   string
-	Place  string
-	Crime  bool
+	ID      int
+	Kind    EvKind
+	Who     int
+	Victim  int
+	Day     int
+	Clock   float64
+	Sal     float64
+	Text    string
+	Place   string
+	Crime   bool
 	Counted bool
 }
 
 type NPC struct {
-	Role      Role
-	Title     string
-	Age       int
-	Pron      string
-	Tr        Traits
-	Likes     []ItemID
-	Dislikes  []ItemID
-	Home      *Building
-	Work      *Building
-	Bed       *Object
-	BedSpot   int
-	Sched     []Block
-	Needs     [NumNeeds]float64
-	Emo       Emotions
-	Rel       map[int]*Rel
-	Mem       []*Memory
-	Knows     map[int]bool
-	Told      map[int]map[int]bool
-	Act       *Activity
-	Stack     []*Activity
-	think     float64
-	Tier      int
-	Shift     int
-	Patrol    []pt
-	PatrolI   int
-	Greeted   map[int]float64
-	ConvCool  float64
-	Conv      *Conv
-	Injured   bool
-	Quest     *Quest
-	ReportEv  *Event
-	Faction   string
-	Bio       string
+	Role         Role
+	Title        string
+	Age          int
+	Pron         string
+	Tr           Traits
+	Likes        []ItemID
+	Dislikes     []ItemID
+	Home         *Building
+	Work         *Building
+	Bed          *Object
+	BedSpot      int
+	Sched        []Block
+	Needs        [NumNeeds]float64
+	Emo          Emotions
+	Rel          map[int]*Rel
+	Mem          []*Memory
+	Knows        map[int]bool
+	Told         map[int]map[int]bool
+	Act          *Activity
+	Stack        []*Activity
+	think        float64
+	Tier         int
+	Shift        int
+	Patrol       []pt
+	PatrolI      int
+	Greeted      map[int]float64
+	ConvCool     float64
+	Conv         *Conv
+	Injured      bool
+	Quest        *Quest
+	ReportEv     *Event
+	Faction      string
+	Bio          string
 	LastDecision string
-	History   []string
-	Busy      float64
-	Hometown  string
+	History      []string
+	Busy         float64
+	Hometown     string
 	ApproachCool float64
 	graveDay     int
 	relayT       float64

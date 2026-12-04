@@ -41,6 +41,15 @@ func (w *World) spellPower(a *Actor) float64 {
 	if p.Race == Duskborn && w.IsNight() {
 		pw *= 1.2
 	}
+	if p.Weapon == IWand && a.Inv.Count(IWand) > 0 {
+		pw *= 1.15
+	}
+	if p.Equip[SlotRing] == IRelicLoom {
+		pw *= 1.35
+	}
+	if p.Equip[SlotNeck] == ICirclet || p.Equip[SlotHead] == ICirclet {
+		pw *= 1.08
+	}
 	return pw
 }
 

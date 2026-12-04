@@ -126,7 +126,7 @@ type Look struct {
 }
 
 type metrics struct {
-	fw, fh, cx, feet                      int
+	fw, fh, cx, feet                       int
 	headW, headH, torsoW, torsoH, legH, aw int
 }
 

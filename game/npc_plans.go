@@ -26,9 +26,9 @@ func use(an Anim, h Held, dur float64, fx func(*World, *Actor) bool) *Step {
 func useTick(an Anim, h Held, dur float64, tick func(*World, *Actor, float64), fx func(*World, *Actor) bool) *Step {
 	return &Step{Kind: SUse, Anim: an, Held: h, Dur: dur, Fx: fx, Tick: tick}
 }
-func waitS(dur float64) *Step                       { return &Step{Kind: SWait, Dur: dur} }
-func sayS(t string) *Step                           { return &Step{Kind: SSay, Text: t} }
-func fxS(f func(*World, *Actor) bool) *Step         { return &Step{Kind: SFx, Fx: f} }
+func waitS(dur float64) *Step               { return &Step{Kind: SWait, Dur: dur} }
+func sayS(t string) *Step                   { return &Step{Kind: SSay, Text: t} }
+func fxS(f func(*World, *Actor) bool) *Step { return &Step{Kind: SFx, Fx: f} }
 
 func newAct(k ActKind, label string, steps ...*Step) *Activity {
 	return &Activity{Kind: k, Label: label, Steps: steps, Interruptible: true}

@@ -23,9 +23,9 @@ type UI struct {
 
 func newUI(g *Game) *UI { return &UI{g: g} }
 
-func (u *UI) reset()          { u.stack = nil }
-func (u *UI) open(p Panel)    { u.stack = append(u.stack, p); u.g.W.Sound("ui", nil) }
-func (u *UI) Modal() bool     { return len(u.stack) > 0 }
+func (u *UI) reset()       { u.stack = nil }
+func (u *UI) open(p Panel) { u.stack = append(u.stack, p); u.g.W.Sound("ui", nil) }
+func (u *UI) Modal() bool  { return len(u.stack) > 0 }
 func (u *UI) top() Panel {
 	if len(u.stack) == 0 {
 		return nil
@@ -967,7 +967,9 @@ func (m *SettingsMenu) Update(g *Game) bool {
 		m.l.sel = c
 	}
 	if d != 0 {
-		step := func(v *float64, st, lo, hi float64) { *v = math.Max(lo, math.Min(hi, math.Round((*v+st*float64(d))*100)/100)) }
+		step := func(v *float64, st, lo, hi float64) {
+			*v = math.Max(lo, math.Min(hi, math.Round((*v+st*float64(d))*100)/100))
+		}
 		switch m.l.sel {
 		case 0:
 			s.Fullscreen = !s.Fullscreen
@@ -1456,8 +1458,9 @@ func (m *ShopMenu) Draw(g *Game, fb *Img) {
 // Journal, map, notices, sleep, arrest
 
 type JournalMenu struct {
-	tab int
-	l   list
+	tab   int
+	l     list
+	chron []*HistEntry
 }
 
 func (m *JournalMenu) Name() string { return "journal" }
@@ -1530,10 +1533,31 @@ func (m *JournalMenu) rows(g *Game) []string {
 		}
 		sort.Strings(r)
 	case 3:
-		for i := len(w.Log) - 1; i >= 0 && len(r) < 200; i-- {
-			if !strings.Contains(w.Log[i], " talked (") {
-				r = append(r, w.Log[i])
+		// the world chronicle as you know it: history you have learned,
+		// news that has reached you, and your own deeds
+		m.chron = m.chron[:0]
+		pd := w.Player.P
+		for i := len(w.History) - 1; i >= 0; i-- {
+			h := w.History[i]
+			mine := false
+			for _, id := range h.Who {
+				if id == w.Player.ID {
+					mine = true
+				}
 			}
+			if h.Ancient && pd.Lore[h.Text] || !h.Ancient && (h.Importance >= 2 || mine) {
+				m.chron = append(m.chron, h)
+			}
+		}
+		for _, h := range m.chron {
+			t := h.Text
+			if len(t) > 30 {
+				t = t[:29] + "…"
+			}
+			r = append(r, h.DateString()+": "+t)
+		}
+		if len(r) == 0 {
+			r = append(r, "(read books or ask around)")
 		}
 	}
 	return r
@@ -1641,7 +1665,19 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 			fb.Text(dx, 96+i*10, l, uiInk, 1)
 		}
 	case 3:
-		fb.Text(dx, 72, "Things you have seen and heard.", uiInk2, 1)
+		fb.Text(dx, 72, "The chronicle as you know it.", uiInk2, 1)
+		if m.l.sel < len(m.chron) {
+			h := m.chron[m.l.sel]
+			fb.Text(dx, 88, h.DateString(), uiSel, 1)
+			y := 100
+			for _, l := range e.Wrap(h.Text, 290) {
+				fb.Text(dx, y, l, uiInk, 1)
+				y += 10
+			}
+			if h.Disputed {
+				fb.Text(dx, y+4, "(Accounts of this disagree.)", uiInk2, 1)
+			}
+		}
 	}
 }
 

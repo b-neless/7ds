@@ -564,7 +564,6 @@ func (w *World) react(a *Actor, st *Stimulus) {
 	}
 }
 
-
 func (w *World) planInvestigate(a *Actor, m *Map, x, y float64) *Activity {
 	act := newAct(ActInvestigate, "investigating a disturbance", runTo(m, x, y), useTick(AnIdle, HSpear, 8, func(w *World, a *Actor, dm float64) {
 		if w.Rng.Chance(dm * 0.6) {

@@ -13,11 +13,11 @@ type node struct {
 
 type nodeHeap []*node
 
-func (h nodeHeap) Len() int            { return len(h) }
-func (h nodeHeap) Less(i, j int) bool  { return h[i].f < h[j].f }
-func (h nodeHeap) Swap(i, j int)       { h[i], h[j] = h[j], h[i]; h[i].idx = i; h[j].idx = j }
-func (h *nodeHeap) Push(x any)         { n := x.(*node); n.idx = len(*h); *h = append(*h, n) }
-func (h *nodeHeap) Pop() any           { old := *h; n := old[len(old)-1]; *h = old[:len(old)-1]; return n }
+func (h nodeHeap) Len() int           { return len(h) }
+func (h nodeHeap) Less(i, j int) bool { return h[i].f < h[j].f }
+func (h nodeHeap) Swap(i, j int)      { h[i], h[j] = h[j], h[i]; h[i].idx = i; h[j].idx = j }
+func (h *nodeHeap) Push(x any)        { n := x.(*node); n.idx = len(*h); *h = append(*h, n) }
+func (h *nodeHeap) Pop() any          { old := *h; n := old[len(old)-1]; *h = old[:len(old)-1]; return n }
 
 // pathScratch is reused between searches to avoid allocations.
 type pathScratch struct {
@@ -65,7 +65,7 @@ func (w *World) FindPath(a *Actor, m *Map, sx, sy, gx, gy int, avoid *pt) []pt {
 		scratch[m] = ps
 	}
 	ps.stamp += 2
-	open := ps.stamp     // marks "seen this search"
+	open := ps.stamp // marks "seen this search"
 	closed := ps.stamp + 1
 	start, goal := sy*m.W+sx, gy*m.W+gx
 	h := func(i int) float32 {

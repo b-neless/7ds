@@ -64,16 +64,16 @@ type ActorSave struct {
 }
 
 type PlayerSave struct {
-	Name string
-	PD   *PlayerData
-	Map  string
-	X, Y float64
-	HP   float64
-	St   float64
-	MP   float64
+	Name                string
+	PD                  *PlayerData
+	Map                 string
+	X, Y                float64
+	HP                  float64
+	St                  float64
+	MP                  float64
 	MaxHP, MaxSt, MaxMP float64
-	Coins int
-	Inv  map[ItemID]int
+	Coins               int
+	Inv                 map[ItemID]int
 }
 
 type ObjSave struct {
@@ -97,24 +97,25 @@ type BldSave struct {
 }
 
 type SaveData struct {
-	Version  int
-	Meta     SaveMeta
-	Seed     uint64
-	Clock    float64
-	NextID   int
-	Weather  Weather
-	Player   PlayerSave
-	NPCs     []ActorSave
-	Objects  []ObjSave
-	Blds     []BldSave
-	Tiles    map[string]string
-	Events   []*Event
-	Quests   []*Quest
-	Crime    CrimeState
-	Notices  []string
-	Admin    *AdminState
-	DayOffset int
-	History   []*HistEntry
+	Version     int
+	Meta        SaveMeta
+	Seed        uint64
+	Clock       float64
+	NextID      int
+	Weather     Weather
+	Player      PlayerSave
+	NPCs        []ActorSave
+	Objects     []ObjSave
+	Blds        []BldSave
+	Tiles       map[string]string
+	Events      []*Event
+	Quests      []*Quest
+	Crime       CrimeState
+	Notices     []string
+	Admin       *AdminState
+	RelicsFound []string
+	DayOffset   int
+	History     []*HistEntry
 }
 
 // buildSave captures the whole world as save data.
@@ -176,6 +177,11 @@ func (g *Game) buildSave() (*SaveData, error) {
 	}
 	for _, b := range w.Buildings {
 		sd.Blds = append(sd.Blds, BldSave{Name: b.Name, Map: b.Map.ID, Stock: b.Stock, Locked: b.Locked, Till: b.Till})
+	}
+	for _, rl := range w.Relics {
+		if rl.Found {
+			sd.RelicsFound = append(sd.RelicsFound, rl.Name)
+		}
 	}
 	return sd, nil
 }
@@ -258,6 +264,13 @@ func (g *Game) loadSave(sd *SaveData) error {
 	}
 	w.Clock = sd.Clock
 	w.DayOffset = sd.DayOffset
+	for _, n := range sd.RelicsFound {
+		for _, rl := range w.Relics {
+			if rl.Name == n {
+				rl.Found = true
+			}
+		}
+	}
 	if sd.Admin != nil {
 		w.Admin = sd.Admin
 		for _, ci := range w.Admin.Custom {

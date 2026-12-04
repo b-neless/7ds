@@ -365,6 +365,9 @@ func (w *World) Damage(src, t *Actor, dmg, dx, dy, knock float64, magic bool) {
 		dmg = t.HP + t.MaxHP
 	}
 	if t.P != nil {
+		if t.P.Equip[SlotCloak] == IRelicVeil && src != nil && src.Mon != nil && src.Mon.Corrupt {
+			dmg *= 0.5
+		}
 		dmg *= 1 - math.Min(0.6, t.P.ArmourValue()/100)
 		if w.Admin.On(CheatGod) && t == w.Player {
 			dmg = 0
@@ -576,20 +579,20 @@ const (
 )
 
 type Monster struct {
-	State    MState
-	T        float64
-	Target   *Actor
-	HomeX    float64
-	HomeY    float64
-	Corrupt  bool
-	Alpha    bool
-	Dmg      float64
-	Angle    float64
-	LX, LY   float64
-	Raid     bool
-	Hit      bool
-	shoutT   float64
-	Boss     bool
+	State   MState
+	T       float64
+	Target  *Actor
+	HomeX   float64
+	HomeY   float64
+	Corrupt bool
+	Alpha   bool
+	Dmg     float64
+	Angle   float64
+	LX, LY  float64
+	Raid    bool
+	Hit     bool
+	shoutT  float64
+	Boss    bool
 }
 
 var wolfSheets map[int]*WolfSheet

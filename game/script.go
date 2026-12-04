@@ -121,6 +121,14 @@ func RunScript(g *Game, name string, shot func(string)) error {
 			ticks(40)
 			shot(v.name)
 		}
+		for _, o := range w.Over.Objects {
+			if o.Kind == ORuin {
+				w.Teleport(p, w.Over, o.X+10, o.Y+40)
+				g.Cam.init = false
+				ticks(40)
+				shot("v11_ruins")
+			}
+		}
 		for w.Hour() < 21.5 {
 			w.Step(1.0 / 60)
 		}

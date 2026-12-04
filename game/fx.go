@@ -22,16 +22,16 @@ const (
 var WeatherNames = []string{"Clear", "Cloudy", "Rain", "Storm", "Fog"}
 
 type Weather struct {
-	Kind     WeatherKind
-	Rain     float64 // 0..1 current intensity
-	Fog      float64
-	Cloud    float64
-	Wind     float64
-	Snow     float64 // 0..1 snowfall intensity
-	ForceSnow bool   // snow regardless of season (admin weather)
-	next     float64 // game minutes until next change
-	boltT    float64
-	Forced   bool
+	Kind      WeatherKind
+	Rain      float64 // 0..1 current intensity
+	Fog       float64
+	Cloud     float64
+	Wind      float64
+	Snow      float64 // 0..1 snowfall intensity
+	ForceSnow bool    // snow regardless of season (admin weather)
+	next      float64 // game minutes until next change
+	boltT     float64
+	Forced    bool
 }
 
 func NewWeather() *Weather { return &Weather{Kind: WClear, next: 240, Wind: 0.3} }
@@ -333,17 +333,17 @@ func (w *World) updateFires(dt float64) {
 
 // Projectile is a magic bolt or thrown object.
 type Projectile struct {
-	Map      *Map
-	X, Y     float64
-	VX, VY   float64
-	Owner    *Actor
-	Kind     int
-	Dmg      float64
-	Life     float64
-	Radius   float64
-	Col      uint32
-	Pierce   int
-	hit      map[*Actor]bool
+	Map    *Map
+	X, Y   float64
+	VX, VY float64
+	Owner  *Actor
+	Kind   int
+	Dmg    float64
+	Life   float64
+	Radius float64
+	Col    uint32
+	Pierce int
+	hit    map[*Actor]bool
 }
 
 // Stimulus is something NPCs can perceive: crimes, fires, monsters, magic.

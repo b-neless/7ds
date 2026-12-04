@@ -38,19 +38,19 @@ type Settings struct {
 
 // Windows virtual-key codes are used as the canonical key IDs.
 const (
-	VKBack   = 0x08
-	VKTab    = 0x09
-	VKEnter  = 0x0D
-	VKShift  = 0x10
-	VKCtrl   = 0x11
-	VKEsc    = 0x1B
-	VKSpace  = 0x20
-	VKLeft   = 0x25
-	VKUp     = 0x26
-	VKRight  = 0x27
-	VKDown   = 0x28
-	VKF11    = 0x7A
-	VKF12    = 0x7B
+	VKBack  = 0x08
+	VKTab   = 0x09
+	VKEnter = 0x0D
+	VKShift = 0x10
+	VKCtrl  = 0x11
+	VKEsc   = 0x1B
+	VKSpace = 0x20
+	VKLeft  = 0x25
+	VKUp    = 0x26
+	VKRight = 0x27
+	VKDown  = 0x28
+	VKF11   = 0x7A
+	VKF12   = 0x7B
 )
 
 func DefaultBindings() [e.NumActions][]int {

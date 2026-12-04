@@ -15,43 +15,43 @@ const (
 
 // Game is the whole application: menus, the running world and the UI.
 type Game struct {
-	W         *World
-	In        *e.Input
-	Mix       *e.Mixer
-	Set       *Settings
-	Cam       Camera
-	R         *Renderer
-	Time      float64
-	State     int
-	UI        *UI
-	Quit      bool
-	SaveDir   string
-	Headless  bool
-	menuW     *World
-	menuCam   Camera
-	skipTo    float64
-	skipMsg   string
-	skipDone  func()
-	fade      float64
-	Applied   bool
-	stepT     float64
-	FPS       float64
-	Slot      int
-	interact  *Interactable
-	fishT     float64
-	koT       float64
-	portalCD  float64
-	Shot      bool
-	tutorial  float64
-	grip      *gripState
-	gripHint  string
+	W                    *World
+	In                   *e.Input
+	Mix                  *e.Mixer
+	Set                  *Settings
+	Cam                  Camera
+	R                    *Renderer
+	Time                 float64
+	State                int
+	UI                   *UI
+	Quit                 bool
+	SaveDir              string
+	Headless             bool
+	menuW                *World
+	menuCam              Camera
+	skipTo               float64
+	skipMsg              string
+	skipDone             func()
+	fade                 float64
+	Applied              bool
+	stepT                float64
+	FPS                  float64
+	Slot                 int
+	interact             *Interactable
+	fishT                float64
+	koT                  float64
+	portalCD             float64
+	Shot                 bool
+	tutorial             float64
+	grip                 *gripState
+	gripHint             string
 	undo, redo, timeline []*snapshot
-	undoUsed        bool
-	timelineInTests bool
-	observe         *Actor
-	reality         string
-	freecam         bool
-	Sin       *SinUI
+	undoUsed             bool
+	timelineInTests      bool
+	observe              *Actor
+	reality              string
+	freecam              bool
+	Sin                  *SinUI
 }
 
 func NewGame(set *Settings, saveDir string, mix *e.Mixer) *Game {
@@ -343,6 +343,9 @@ func (w *World) updatePlayerPassive(dt float64) {
 	}
 	w.updatePlayerStats(a, dt)
 	w.updatePlayerNeeds(a, w.gameMinutes(dt))
+	if w.Tick%30 == 0 {
+		w.checkRelics()
+	}
 }
 
 func (g *Game) updatePlayer(dt float64, modal bool) {
@@ -434,6 +437,9 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		}
 		if a.P.Equip[SlotBody] == IPlateArmour {
 			speed *= 0.92
+		}
+		if a.P.Equip[SlotNeck] == IRelicHarp {
+			speed *= 1.2
 		}
 		if w.Admin.On(CheatInfStamina) {
 			a.St = a.MaxSt

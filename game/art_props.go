@@ -9,8 +9,8 @@ import (
 // Art holds a prop's animation frames and the anchor offset (the pixel in
 // the sprite that sits on the object's base point in the world).
 type Art struct {
-	Frames []*Img
-	OX, OY int
+	Frames  []*Img
+	OX, OY  int
 	Native  bool // painted for the 16px grid
 	half    *Art
 	Plant   int // plant kind for seasonal recolouring (0 = not a plant)
@@ -18,7 +18,9 @@ type Art struct {
 }
 
 // nativeArt wraps art painted directly for the 16px grid.
-func nativeArt(ox, oy int, frames ...*Img) *Art { return &Art{Frames: frames, OX: ox, OY: oy, Native: true} }
+func nativeArt(ox, oy int, frames ...*Img) *Art {
+	return &Art{Frames: frames, OX: ox, OY: oy, Native: true}
+}
 
 func single(img *Img, ox, oy int) *Art { return &Art{Frames: []*Img{img}, OX: ox, OY: oy} }
 

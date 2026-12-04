@@ -55,6 +55,19 @@ func initGear() {
 	d(ICrossbow, "Crossbow", CatWeapon, 95, "Slow to load, hits hard at range.").Weapon = &Weapon{Dmg: 19, Reach: 190, Speed: 0.6, Knock: 120, Held: HStaff, Style: "Crossbow", Ranged: true}
 	d(IHammerWar, "War hammer", CatWeapon, 110, "Crushes armour. Big knockback.").Weapon = &Weapon{Dmg: 20, Reach: 28, Speed: 0.75, Knock: 280, Held: HHammer, Style: "War hammer"}
 	d(IWand, "Willow wand", CatWeapon, 60, "Spells cost much less; weak in melee.").Weapon = &Weapon{Dmg: 5, Reach: 22, Speed: 1.3, Knock: 40, Held: HBook, Style: "Wand"}
+	// the seven relics (see the world history for their stories)
+	rel := func(id ItemID, name string, slot EquipSlot, armour float64, desc string, look func(l *Look)) *ItemDef {
+		Items[id] = &ItemDef{Name: name, Cat: CatQuest, Price: 0, Slot: slot, Armour: armour, Desc: desc, Look: look}
+		return Items[id]
+	}
+	rel(IRelicEmber, "The Emberspindle", SlotNone, 0, "A sword spun from the thread of flame. Relic.", nil).Weapon = &Weapon{Dmg: 38, Reach: 32, Speed: 1.05, Knock: 180, Held: HSword, Style: "Relic blade"}
+	Items[IRelicEmber].Cat = CatWeapon
+	rel(IRelicLantern, "The Rimelight Lantern", SlotOff, 6, "Blue glass holding a winter night. Lights the dark; stills what it touches. Relic.", func(l *Look) { l.Shield, l.ShieldC = true, 0x80c8f0 })
+	rel(IRelicHarp, "The Galeharp", SlotNeck, 2, "Strung with braided air. Your feet are light while you carry it (+20% speed). Relic.", nil)
+	rel(IRelicCrown, "The Rootcrown", SlotHead, 15, "Living rock grown in a night. The earth shields you. Relic.", func(l *Look) { l.Hat, l.HatC = HatCirclet, 0x8a7a5a })
+	rel(IRelicEye, "The Stormglass Eye", SlotNeck, 0, "Through it you see the true flow of magic: Insight never lies. Relic.", nil)
+	rel(IRelicVeil, "The Dawnveil", SlotCloak, 8, "Woven from the first light. Corruption burns away from its hem (half damage from the Hollowing). Relic.", func(l *Look) { l.Cape, l.CapeC = true, 0xfff0c0 })
+	rel(IRelicLoom, "The Hollow Loom", SlotRing, 0, "A black shuttle that unpicks threads. Your spells bite deeper, but it hungers (-20 max health). Relic.", nil)
 	for id := ILeatherCap; id < NumItems; id++ {
 		if Items[id] != nil {
 			Items[id].Icon = paintGearIcon(id)
@@ -223,6 +236,40 @@ func paintGearIcon(id ItemID) *Img {
 	case IWand:
 		m.Line(3, 14, 12, 3, e.Hex(0xb08860))
 		m.FillRect(11, 1, 3, 3, e.Hex(0xa0f0c0))
+	case IRelicEmber:
+		m.Line(3, 13, 12, 2, e.Hex(0xff9a30))
+		m.Line(4, 13, 13, 3, e.Hex(0xffe060))
+		m.FillRect(2, 11, 4, 4, e.Hex(0xd8b048))
+	case IRelicLantern:
+		m.FillRect(5, 4, 6, 9, e.Hex(0x80c8f0))
+		m.FillRect(4, 3, 8, 1, e.Hex(0x3a3a44))
+		m.FillRect(4, 13, 8, 1, e.Hex(0x3a3a44))
+		m.FillRect(7, 6, 2, 4, e.Hex(0xe0f8ff))
+	case IRelicHarp:
+		m.Line(4, 13, 4, 3, e.Hex(0xd8b048))
+		m.Line(4, 3, 12, 8, e.Hex(0xd8b048))
+		for x := 5; x < 12; x += 2 {
+			m.VLine(x, 4+(x-4)/2, 13, e.Hex(0xc0f0ff))
+		}
+	case IRelicCrown:
+		m.FillRect(2, 8, 12, 5, e.Hex(0x8a7a5a))
+		for x := 2; x < 14; x += 4 {
+			m.FillRect(x, 4, 2, 4, e.Hex(0x8a7a5a))
+		}
+		m.Set(7, 10, e.Hex(0x6ad06a))
+	case IRelicEye:
+		m.FillCircle(8, 8, 6, e.Hex(0x7a8aa8))
+		m.FillCircle(8, 8, 4, e.Hex(0xc0e0ff))
+		m.FillCircle(8, 8, 2, e.Hex(0x3050c0))
+		m.Set(6, 6, e.Hex(0xffffff))
+	case IRelicVeil:
+		for y := 2; y < 15; y++ {
+			m.FillRect(8-(3+y/3), y, 2*(3+y/3), 1, e.Hex(0xfff0c0))
+		}
+		m.FillRect(6, 2, 4, 2, e.Hex(0xf0c848))
+	case IRelicLoom:
+		m.FillEllipse(3, 6, 10, 5, e.Hex(0x1a1420))
+		m.Line(2, 8, 14, 8, e.Hex(0xa060ff))
 	}
 	m.Outline(cOutline)
 	return m

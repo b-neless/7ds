@@ -55,22 +55,22 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			r.Aff += 2
 			n.Remember(w, MemMet, p.ID, 0.2, "introduced themselves")
 			intro := map[Role]string{
-				RoleInnkeeper: "Marta Hollis. I run the Kettle, which means I know everyone's business. Pleased to meet you!",
-				RoleCook:      "I'm P-Pip. I cook here. The stew's mine. If it's bad, it's Aunt Marta's.",
-				RoleBard:      "Lark, at your service. Bard, Sylph, and occasional heartbreaker.",
-				RoleSmith:     "Bram Ironvale. Smith. Need something forged, come by the smithy.",
-				RoleHerbalist: "I'm Elsie. Bram's wife, Bea's mum, and the village's poultice-maker.",
-				RoleChild:     "I'm " + firstName(npc.Name) + "! Are you an adventurer? Do you have a sword? Can I hold it?",
-				RoleBaker:     "Hettie Crumb. Ovens on the west side of the square. Don't come before seven.",
-				RoleMerchant:  "Oswin Pell, purveyor of fine and necessary goods. Very reasonable prices.",
-				RolePriest:    "I am Brother Aldo, keeper of the Chapel of the Dawn. You are welcome there, always.",
-				RoleScholar:   "Mira Venn. I keep the Archive. You may stare; everyone does.",
-				RoleWarden:    firstName(npc.Name) + ". Warden of Thistledown. Keep the peace and we'll get along.",
-				RoleFarmer:    "Gil Barrow. The fields south of the square are mine. Mind the fences.",
-				RoleFisher:    "...Wen. I fish.",
-				RoleElder:     "Nanette Fairweather, but everyone calls me Nan. Come here, let me look at you.",
+				RoleInnkeeper:  "Marta Hollis. I run the Kettle, which means I know everyone's business. Pleased to meet you!",
+				RoleCook:       "I'm P-Pip. I cook here. The stew's mine. If it's bad, it's Aunt Marta's.",
+				RoleBard:       "Lark, at your service. Bard, Sylph, and occasional heartbreaker.",
+				RoleSmith:      "Bram Ironvale. Smith. Need something forged, come by the smithy.",
+				RoleHerbalist:  "I'm Elsie. Bram's wife, Bea's mum, and the village's poultice-maker.",
+				RoleChild:      "I'm " + firstName(npc.Name) + "! Are you an adventurer? Do you have a sword? Can I hold it?",
+				RoleBaker:      "Hettie Crumb. Ovens on the west side of the square. Don't come before seven.",
+				RoleMerchant:   "Oswin Pell, purveyor of fine and necessary goods. Very reasonable prices.",
+				RolePriest:     "I am Brother Aldo, keeper of the Chapel of the Dawn. You are welcome there, always.",
+				RoleScholar:    "Mira Venn. I keep the Archive. You may stare; everyone does.",
+				RoleWarden:     firstName(npc.Name) + ". Warden of Thistledown. Keep the peace and we'll get along.",
+				RoleFarmer:     "Gil Barrow. The fields south of the square are mine. Mind the fences.",
+				RoleFisher:     "...Wen. I fish.",
+				RoleElder:      "Nanette Fairweather, but everyone calls me Nan. Come here, let me look at you.",
 				RoleWoodcutter: "Dorrin. Woodcutter. I live up by the trees.",
-				RoleTraveller: "Corin Vale, caravan master! Kingsbridge to the coast and every pothole between.",
+				RoleTraveller:  "Corin Vale, caravan master! Kingsbridge to the coast and every pothole between.",
 			}[n.Role]
 			if intro == "" {
 				intro = "Pleased to meet you."

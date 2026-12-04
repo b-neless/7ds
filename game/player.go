@@ -43,45 +43,46 @@ var RankNames = []string{"Unranked", "Iron Warden", "Bronze Warden", "Silver War
 var RankValor = []float64{0, 60, 150, 400, 1000, 2500, 6000}
 
 type PlayerData struct {
-	Race       Race
-	Look       Look
-	Background int
-	Aff        Affinity
-	Arcana     float64
-	Vigor      float64
-	Resolve    float64
-	Mastery    float64
-	Weapon     ItemID
-	Hotbar     [10]ItemID
-	HotSel     int
-	Needs      Needs
-	Equip      [NumSlots]ItemID
+	Race                                            Race
+	Look                                            Look
+	Background                                      int
+	Aff                                             Affinity
+	Arcana                                          float64
+	Vigor                                           float64
+	Resolve                                         float64
+	Mastery                                         float64
+	Weapon                                          ItemID
+	Hotbar                                          [10]ItemID
+	HotSel                                          int
+	Needs                                           Needs
+	Equip                                           [NumSlots]ItemID
 	warnHunger, warnThirst, warnEnergy, warnHygiene bool
-	Injury     Injuries
-	Age        float64 // years
-	Fame       map[string]float64
-	RentDays   int
-	Heard      map[int]bool
-	Glow       float64
-	GlowC      uint32
-	Insight    bool
-	Suppress   bool
-	Rank       int
-	Kills      int
-	Days       int
-	Codex      map[string]bool
-	TrainToday float64
-	PrayDay    int
-	ReadBooks  map[int]bool
-	Deaths     int
-	SleepTo    float64
-	Fast       int
-	FlowerOn   bool
-	Title      string
-	TempValor  float64
-	TempT      float64
-	Combo      int
-	Recent     map[ActorKind]float64
+	Injury                                          Injuries
+	Age                                             float64 // years
+	Fame                                            map[string]float64
+	Lore                                            map[string]bool
+	RentDays                                        int
+	Heard                                           map[int]bool
+	Glow                                            float64
+	GlowC                                           uint32
+	Insight                                         bool
+	Suppress                                        bool
+	Rank                                            int
+	Kills                                           int
+	Days                                            int
+	Codex                                           map[string]bool
+	TrainToday                                      float64
+	PrayDay                                         int
+	ReadBooks                                       map[int]bool
+	Deaths                                          int
+	SleepTo                                         float64
+	Fast                                            int
+	FlowerOn                                        bool
+	Title                                           string
+	TempValor                                       float64
+	TempT                                           float64
+	Combo                                           int
+	Recent                                          map[ActorKind]float64
 }
 
 func NewPlayerData() *PlayerData {
@@ -96,6 +97,14 @@ func (w *World) PlayerValor(a *Actor) (base, equip, temp float64) {
 	base = p.Arcana + p.Vigor + p.Resolve
 	if p.Weapon != INone {
 		equip = Items[p.Weapon].Weapon.Dmg * 1.5
+	}
+	for _, id := range p.Equip {
+		if id != INone && Items[id] != nil {
+			equip += Items[id].Armour * 1.2
+			if id >= IRelicEmber && id <= IRelicLoom {
+				equip += 120
+			}
+		}
 	}
 	if p.TempT > 0 {
 		temp = p.TempValor
@@ -362,6 +371,8 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		return "Drink and wash at the well"
 	case ONotice:
 		return "Read the notice board"
+	case ORuin:
+		return "Examine the ruins"
 	case OAltar:
 		return "Pray"
 	case OBookshelf:
@@ -427,6 +438,9 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		return "You drink deep and splash your face. Thirst quenched, stamina restored."
 	case ONotice:
 		return "notices"
+	case ORuin:
+		p.Codex["place:Ruined watchtower"] = true
+		return w.ruinLore(a)
 	case OAltar:
 		a.PlayAnim(AnPray, HNone, 2)
 		if p.PrayDay != w.Day() {
@@ -443,16 +457,25 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 				w.CrimeEvent(a, CrimeTrespass, o, nil)
 			}
 		}
-		if !p.ReadBooks[o.ID] {
+		first := !p.ReadBooks[o.ID]
+		if first {
 			p.ReadBooks[o.ID] = true
 			w.Grow(a, "arcana", 1.2, 0)
 			p.Codex["Old magic"] = true
-			return pickStr(w, "You read about the Hollowing: a violet blight older than the kingdom. (+Arcana)",
-				"A treatise on innate magic: every soul is born with one gift. (+Arcana)",
-				"An almanac of Thistledown: the mine was sealed forty years ago after 'the singing stones'. (+Arcana)",
-				"A Warden's manual: Valor measures potential, not victory. (+Arcana)")
 		}
-		return "You've already read these."
+		if h := w.LoreFor(a); h != nil {
+			p.LearnLore(h)
+			txt := h.Text
+			if h.Disputed && w.Rng.Chance(0.5) {
+				txt += " (This book tells it differently from the chapel's annals.)"
+			}
+			msg := "From a history (" + h.DateString() + "): " + txt
+			if first {
+				msg += " (+Arcana)"
+			}
+			return msg
+		}
+		return "You've read everything on these shelves."
 	case OSign:
 		return o.Label()
 	case OGrave:

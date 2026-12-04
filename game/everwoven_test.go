@@ -2,6 +2,7 @@ package game
 
 import (
 	"fmt"
+	"strings"
 	"testing"
 
 	e "github.com/b-neless/7ds/engine"
@@ -318,4 +319,85 @@ func TestMagicProfilesDiffer(t *testing.T) {
 		t.Error("some people should have no innate magic")
 	}
 	t.Logf("%d people, affinities %s, strongest potential %.2f", n, fmt.Sprint(affs), maxP)
+}
+
+func TestWorldHasADeepAndDifferentHistory(t *testing.T) {
+	a := GenerateWorld(101)
+	b := GenerateWorld(202)
+	ancient := func(w *World) (n int, earliest int) {
+		earliest = 1 << 30
+		for _, h := range w.History {
+			if h.Ancient {
+				n++
+				if h.Year < earliest {
+					earliest = h.Year
+				}
+			}
+		}
+		return
+	}
+	na, ea := ancient(a)
+	nb, _ := ancient(b)
+	if na < 40 || nb < 40 {
+		t.Fatalf("history too thin: %d / %d entries", na, nb)
+	}
+	if StartYear-ea < 5000 {
+		t.Fatalf("history should span thousands of years, earliest %d", ea)
+	}
+	if len(a.Relics) != 7 {
+		t.Fatalf("expected seven relics, got %d", len(a.Relics))
+	}
+	same := 0
+	hb := map[string]bool{}
+	for _, h := range b.History {
+		hb[h.Text] = true
+	}
+	for _, h := range a.History {
+		if hb[h.Text] {
+			same++
+		}
+	}
+	if same > na/2 {
+		t.Fatalf("two seeds share too much history (%d of %d)", same, na)
+	}
+	// the ruins know their story; books teach history
+	w := newTestWorld(t)
+	var ruin, shelf *Object
+	for _, o := range w.Over.Objects {
+		if o.Kind == ORuin {
+			ruin = o
+		}
+		if o.Kind == OBookshelf && shelf == nil {
+			shelf = o
+		}
+	}
+	if ruin == nil {
+		t.Fatal("no ruins in the world")
+	}
+	if msg := w.UseObject(w.Player, ruin); !strings.Contains(msg, "watchtower") {
+		t.Fatalf("ruins should tell their history: %q", msg)
+	}
+	before := len(w.Player.P.Lore)
+	w.UseObject(w.Player, shelf)
+	if len(w.Player.P.Lore) <= before {
+		t.Fatal("reading a bookshelf should teach some history")
+	}
+}
+
+func TestFindingARelicIsRecorded(t *testing.T) {
+	w := newTestWorld(t)
+	w.Player.Inv.Add(IRelicEye, 1)
+	w.checkRelics()
+	if !w.Relics[4].Found {
+		t.Fatal("relic not marked found")
+	}
+	found := false
+	for _, h := range w.History {
+		if strings.Contains(h.Text, "found the Stormglass Eye") {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatal("discovery not in the chronicle")
+	}
 }

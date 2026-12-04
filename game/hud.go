@@ -379,6 +379,9 @@ func (g *Game) drawOverlays(fb *Img, m *Map, vx, vy, zoom float64) {
 			real := w.realValor(a)
 			shown := w.ValorOf(a)
 			acc := e.Clamp(1-p.P.Arcana/120, 0.05, 0.5)
+			if p.P.Equip[SlotNeck] == IRelicEye {
+				acc = 0
+			}
 			n := shown * (1 + (e.Rnd01(a.ID, int(g.Time/2), 3)-0.5)*acc)
 			s := fmt.Sprintf("~%.0f", n)
 			if real > shown*2 && p.P.Arcana > 40 {

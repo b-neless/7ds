@@ -223,13 +223,13 @@ type questDef struct {
 }
 
 var personal = map[string]questDef{
-	"Bram Ironvale|ore":        {"Ore for the Forge", "Bram's out of iron. Bring him 3 iron ore from the Old Mine.", IIronOre, 3, 45, "fetch"},
-	"Hettie Crumb|flour":       {"Flour Run", "Hettie's nearly out of flour. Bring her 2 sacks (Oswin sells them).", IFlour, 2, 22, "fetch"},
-	"Gil Barrow|wolves":        {"Wolves at the Fence", "Wolves raided Gil's farm. Kill 2 wolves to make them think twice.", INone, 2, 40, "wolves"},
+	"Bram Ironvale|ore":         {"Ore for the Forge", "Bram's out of iron. Bring him 3 iron ore from the Old Mine.", IIronOre, 3, 45, "fetch"},
+	"Hettie Crumb|flour":        {"Flour Run", "Hettie's nearly out of flour. Bring her 2 sacks (Oswin sells them).", IFlour, 2, 22, "fetch"},
+	"Gil Barrow|wolves":         {"Wolves at the Fence", "Wolves raided Gil's farm. Kill 2 wolves to make them think twice.", INone, 2, 40, "wolves"},
 	"Nanette Fairweather|grave": {"Flowers for Harl", "Old Nan can't climb chapel hill as often as she'd like. Leave wildflowers on Harl's grave.", INone, 1, 15, "grave"},
-	"Dorrin Ashby|timber":      {"Timber!", "Dorrin needs 4 timber for a fence. Fell some trees with an axe.", IWood, 4, 30, "fetch"},
-	"Marta Hollis|fish":        {"Trout for the Pot", "The Kettle's pantry is empty. Bring Marta 3 river trout.", IFish, 3, 26, "fetch"},
-	"Lark|crystal":             {"A Song in Stone", "Lark wants a glimmer crystal to inlay their lute. They grow in the mine.", ICrystal, 1, 55, "fetch"},
+	"Dorrin Ashby|timber":       {"Timber!", "Dorrin needs 4 timber for a fence. Fell some trees with an axe.", IWood, 4, 30, "fetch"},
+	"Marta Hollis|fish":         {"Trout for the Pot", "The Kettle's pantry is empty. Bring Marta 3 river trout.", IFish, 3, 26, "fetch"},
+	"Lark|crystal":              {"A Song in Stone", "Lark wants a glimmer crystal to inlay their lute. They grow in the mine.", ICrystal, 1, 55, "fetch"},
 }
 
 func (w *World) offerQuest(giver, key string) *Quest {

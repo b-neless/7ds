@@ -7,21 +7,21 @@ import (
 // BStyle describes a building's look. Every building in the world gets its
 // own style, so no two houses are identical.
 type BStyle struct {
-	Wall      int // 0 plaster+timber, 1 stone, 2 planks, 3 brick
-	WallC     uint32
-	TrimC     uint32
-	Roof      int // 0 shingle, 1 thatch, 2 slate
-	RoofC     uint32
-	Facade    int // facade height in tiles (2 or 3)
-	Chimney   int // tile offset, -1 none
-	Sign      int // 0 none, else icon id
-	Tower     bool
-	Shutters  uint32
-	Flowers   bool
-	Lanterns  bool
-	Inner     int // interior wall style 0 plaster 1 wood 2 stone
-	InnerC    uint32
-	Seed      uint32
+	Wall     int // 0 plaster+timber, 1 stone, 2 planks, 3 brick
+	WallC    uint32
+	TrimC    uint32
+	Roof     int // 0 shingle, 1 thatch, 2 slate
+	RoofC    uint32
+	Facade   int // facade height in tiles (2 or 3)
+	Chimney  int // tile offset, -1 none
+	Sign     int // 0 none, else icon id
+	Tower    bool
+	Shutters uint32
+	Flowers  bool
+	Lanterns bool
+	Inner    int // interior wall style 0 plaster 1 wood 2 stone
+	InnerC   uint32
+	Seed     uint32
 }
 
 const (
@@ -37,14 +37,14 @@ const (
 
 // ExteriorArt is a painted building exterior plus hotspots the renderer uses.
 type ExteriorArt struct {
-	Img       *Img
-	OX, OY    int      // image offset relative to the footprint's top-left pixel
-	Windows   [][4]int // window rects in image coordinates
-	Doors     [][4]int
-	ChimneyX  int
-	ChimneyY  int
-	Lanterns  [][2]int
-	Native    bool // painted for the 16px grid
+	Img      *Img
+	OX, OY   int      // image offset relative to the footprint's top-left pixel
+	Windows  [][4]int // window rects in image coordinates
+	Doors    [][4]int
+	ChimneyX int
+	ChimneyY int
+	Lanterns [][2]int
+	Native   bool // painted for the 16px grid
 }
 
 const bOver = 6

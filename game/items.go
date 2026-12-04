@@ -71,6 +71,13 @@ const (
 	ICrossbow
 	IHammerWar
 	IWand
+	IRelicEmber
+	IRelicLantern
+	IRelicHarp
+	IRelicCrown
+	IRelicEye
+	IRelicVeil
+	IRelicLoom
 	NumItems
 )
 

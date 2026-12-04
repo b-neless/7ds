@@ -256,6 +256,11 @@ func GenerateWorld(seed uint64) *World {
 	w.autoPath(m, 90, 22)
 	w.wilderness(m, sd)
 
+	w.GenerateHistory()
+	w.placeRuins(m)
+	if mine := w.Maps["mine"]; mine != nil {
+		w.hideRelic(mine)
+	}
 	w.applySeason(true)
 	return w
 }

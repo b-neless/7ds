@@ -49,21 +49,21 @@ func (t Tile) IsWater() bool { return t == TWater || t == TDeep }
 
 // Map is one walkable area: the overworld, an upper floor, or a mine level.
 type Map struct {
-	ID, Name   string
-	W, H       int
-	T          []Tile
-	Bld        []int16
-	Block      []uint8
-	Indoor     bool
-	Under      bool
-	Ground     *Img
-	WaterPx    []bool
-	Objects    []*Object
-	Portals    []*Portal
-	Explored   []bool
-	Seed       uint32
-	dirty      [][4]int
-	Height     []uint8
+	ID, Name string
+	W, H     int
+	T        []Tile
+	Bld      []int16
+	Block    []uint8
+	Indoor   bool
+	Under    bool
+	Ground   *Img
+	WaterPx  []bool
+	Objects  []*Object
+	Portals  []*Portal
+	Explored []bool
+	Seed     uint32
+	dirty    [][4]int
+	Height   []uint8
 }
 
 func NewMap(id, name string, w, h int, fill Tile) *Map {
@@ -127,12 +127,12 @@ func (m *Map) PortalAt(tx, ty int) *Portal {
 
 // Portal links a tile on one map to a tile on another (stairs, cave mouths).
 type Portal struct {
-	From       *Map
-	TX, TY     int
-	To         *Map
-	ToX, ToY   int
-	Dir        int
-	Name       string
+	From     *Map
+	TX, TY   int
+	To       *Map
+	ToX, ToY int
+	Dir      int
+	Name     string
 }
 
 // ---------------------------------------------------------------------------
@@ -299,6 +299,7 @@ const (
 	OGarden
 	ORockWall
 	OFire
+	ORuin
 	NumObjKinds
 )
 
@@ -332,39 +333,39 @@ type Spot struct {
 }
 
 type Object struct {
-	ID        int
-	Kind      ObjKind
-	Map       *Map
-	X, Y      float64
-	TX, TY    int
-	TW, TH    int
-	Art       *Art
-	Over      *Img // drawn over occupants (bed blanket, chair back)
-	OverY     int
-	Flat      bool
-	Bld       int
-	Owner     *Actor
-	Spots     []*Spot
-	Lit       bool
-	HP        float64
-	MaxHP     float64
-	Growth    float64
-	Stage     int
-	Var       int
-	Items     map[ItemID]int
-	Light     float64
-	LightC    uint32
-	Hidden    bool
-	Respawn   float64
-	Table     *Object
-	Anim      float64
-	AnimRate  float64
-	HitT      float64
-	Name      string
-	Portal    *Portal
-	Life      float64
-	SortDY    float64
-	Steam     bool
+	ID       int
+	Kind     ObjKind
+	Map      *Map
+	X, Y     float64
+	TX, TY   int
+	TW, TH   int
+	Art      *Art
+	Over     *Img // drawn over occupants (bed blanket, chair back)
+	OverY    int
+	Flat     bool
+	Bld      int
+	Owner    *Actor
+	Spots    []*Spot
+	Lit      bool
+	HP       float64
+	MaxHP    float64
+	Growth   float64
+	Stage    int
+	Var      int
+	Items    map[ItemID]int
+	Light    float64
+	LightC   uint32
+	Hidden   bool
+	Respawn  float64
+	Table    *Object
+	Anim     float64
+	AnimRate float64
+	HitT     float64
+	Name     string
+	Portal   *Portal
+	Life     float64
+	SortDY   float64
+	Steam    bool
 }
 
 func (o *Object) Label() string {
@@ -406,50 +407,52 @@ func (o *Object) Release(a *Actor) {
 // World
 
 type World struct {
-	Seed      uint64
-	Maps      map[string]*Map
-	MapList   []*Map
-	Buildings []*Building
-	Actors    []*Actor
-	Player    *Actor
-	Clock     float64
-	DayOffset int // calendar day the game started on
-	History   []*HistEntry
-	Admin     *AdminState
-	Survival  int // survival difficulty index (see SurvivalNames)
-	startPop  int
-	Possessed *Actor // SIN possession: the NPC under the player's control
-	lastSeason int
-	Weather   *Weather
-	Rng       *e.Rand
-	nextID    int
-	Events    []*Event
-	Crime     *CrimeState
-	Quests    []*Quest
-	Parts     []*Particle
-	Projs     []*Projectile
-	Fires     []*FireCell
-	Floaters  []*Floater
-	Log       []string
-	Sfx       func(name string, x, y float64, m *Map, vol float32)
-	Shake     float64
-	Hitstop   int
-	Flash     float64
-	objByID   map[int]*Object
-	ByName    map[string]*Actor
-	Over      *Map // overworld
-	Notices   []string
-	DayLen    float64 // real seconds per game day
-	Tick      int
-	Festival  bool
-	Caravan   *Actor
-	Messages  []Toast
-	Spawns    float64
-	wolfT     float64
-	thaw      []thawCell
+	Seed        uint64
+	Maps        map[string]*Map
+	MapList     []*Map
+	Buildings   []*Building
+	Actors      []*Actor
+	Player      *Actor
+	Clock       float64
+	DayOffset   int // calendar day the game started on
+	History     []*HistEntry
+	Admin       *AdminState
+	Survival    int // survival difficulty index (see SurvivalNames)
+	startPop    int
+	Possessed   *Actor // SIN possession: the NPC under the player's control
+	Relics      []*Relic
+	Ruler       string
+	lastSeason  int
+	Weather     *Weather
+	Rng         *e.Rand
+	nextID      int
+	Events      []*Event
+	Crime       *CrimeState
+	Quests      []*Quest
+	Parts       []*Particle
+	Projs       []*Projectile
+	Fires       []*FireCell
+	Floaters    []*Floater
+	Log         []string
+	Sfx         func(name string, x, y float64, m *Map, vol float32)
+	Shake       float64
+	Hitstop     int
+	Flash       float64
+	objByID     map[int]*Object
+	ByName      map[string]*Actor
+	Over        *Map // overworld
+	Notices     []string
+	DayLen      float64 // real seconds per game day
+	Tick        int
+	Festival    bool
+	Caravan     *Actor
+	Messages    []Toast
+	Spawns      float64
+	wolfT       float64
+	thaw        []thawCell
 	alarmRunner *Actor
 	NoSpread    bool
-	evtT      float64
+	evtT        float64
 }
 
 type Toast struct {
@@ -460,8 +463,8 @@ type Toast struct {
 
 func (w *World) NewID() int { w.nextID++; return w.nextID }
 
-func (w *World) Hour() float64 { return math.Mod(w.Clock, 1440) / 60 }
-func (w *World) Day() int      { return int(w.Clock/1440) + 1 }
+func (w *World) Hour() float64   { return math.Mod(w.Clock, 1440) / 60 }
+func (w *World) Day() int        { return int(w.Clock/1440) + 1 }
 func (w *World) Minute() float64 { return w.Clock }
 
 func (w *World) TimeString() string {
@@ -473,7 +476,7 @@ func (w *World) TimeString() string {
 
 var WeekDays = []string{"Moonday", "Tideday", "Wyndsday", "Thornsday", "Fireday", "Starday", "Restday"}
 
-func (w *World) WeekDay() int { return (w.Day() - 1) % 7 }
+func (w *World) WeekDay() int    { return (w.Day() - 1) % 7 }
 func (w *World) IsRestDay() bool { return w.WeekDay() == 6 }
 
 // Daylight returns 0 (night) .. 1 (full day).
@@ -626,4 +629,6 @@ func (w *World) BuildingAt(m *Map, px, py float64) *Building {
 
 func dist(ax, ay, bx, by float64) float64 { return math.Hypot(ax-bx, ay-by) }
 
-func tileCenter(tx, ty int) (float64, float64) { return float64(tx*TS + TS/2), float64(ty*TS + TS/2 + 6) }
+func tileCenter(tx, ty int) (float64, float64) {
+	return float64(tx*TS + TS/2), float64(ty*TS + TS/2 + 6)
+}

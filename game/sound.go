@@ -74,10 +74,10 @@ func initAudio() {
 	add("splash", e.NoiseBurst(0.3, 0.005, 0.4, 0.8, 0.2, 18))
 	add("talk", e.Tone(e.Square, 420, 420, 0.03, 0.001, 0.06), e.Tone(e.Square, 480, 480, 0.03, 0.001, 0.06), e.Tone(e.Square, 380, 380, 0.03, 0.001, 0.06))
 	loops = map[string]*e.Sound{
-		"rain":   e.LoopNoise(4, 0.35, 0.45, 2, 21),
-		"wind":   e.LoopNoise(6, 0.25, 0.03, 1, 22),
-		"crowd":  e.LoopNoise(5, 0.25, 0.08, 4, 23),
-		"fire":   e.LoopNoise(3, 0.12, 0.6, 9, 24),
+		"rain":  e.LoopNoise(4, 0.35, 0.45, 2, 21),
+		"wind":  e.LoopNoise(6, 0.25, 0.03, 1, 22),
+		"crowd": e.LoopNoise(5, 0.25, 0.08, 4, 23),
+		"fire":  e.LoopNoise(3, 0.12, 0.6, 9, 24),
 	}
 	Tracks = map[string]*e.Track{
 		"title": e.NewTrack("Everwoven", 76, 2,

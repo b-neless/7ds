@@ -62,6 +62,9 @@ func (w *World) updatePlayerNeeds(a *Actor, dm float64) {
 	} else {
 		n.Hygiene = math.Max(0, n.Hygiene-hyg*h)
 	}
+	if p.Equip[SlotRing] == IRelicLoom {
+		a.HP = math.Max(1, a.HP-dm/60)
+	}
 	// effects
 	if n.Hunger < 25 {
 		a.St = math.Min(a.St, a.MaxSt*(0.4+n.Hunger/25*0.4))
