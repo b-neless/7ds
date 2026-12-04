@@ -20,14 +20,14 @@ type cmetrics struct {
 }
 
 func chibiMetrics(l *Look) cmetrics {
-	m := cmetrics{fw: 32, fh: 32, headW: 12, headH: 11, torsoW: 8, torsoH: 6, legH: 5}
+	m := cmetrics{fw: 32, fh: 32, headW: 14, headH: 13, torsoW: 9, torsoH: 7, legH: 5}
 	switch l.Build {
 	case 0:
-		m.torsoW = 7
+		m.torsoW = 8
 	case 2:
-		m.torsoW = 9
-	case 3:
 		m.torsoW = 10
+	case 3:
+		m.torsoW = 11
 	}
 	switch l.Height {
 	case 0:
@@ -37,11 +37,11 @@ func chibiMetrics(l *Look) cmetrics {
 		m.torsoH = 7
 	}
 	if l.Child {
-		m.headW, m.headH, m.torsoW, m.torsoH, m.legH = 11, 10, 7, 4, 3
+		m.headW, m.headH, m.torsoW, m.torsoH, m.legH = 13, 12, 7, 5, 3
 	}
 	if raceBig(l.Race) {
 		m.fw, m.fh = 40, 40
-		m.headW, m.headH = 14, 12
+		m.headW, m.headH = 15, 14
 		m.torsoW += 5
 		m.torsoH += 3
 		m.legH += 2
@@ -313,8 +313,12 @@ func chibiLegs(img *Img, m cmetrics, dir int, p Pose, cx, tx0, tx1, hipY, feet i
 		pc, bc := e.Shade(pants, shade), e.Shade(boots, shade)
 		bottom := feet - lift
 		img.FillRect(x0, hipY+1, lw, max(1, bottom-hipY-2), pc)
+		img.FillRect(x0+lw-1, hipY+1, 1, max(1, bottom-hipY-2), e.Shade(pc, 0.85))
 		img.FillRect(x0, bottom-1, lw, 2, bc)
-		img.Set(x0, bottom-1, e.Lighten(bc, 0.2))
+		img.Set(x0, bottom, 0) // rounded toe
+		img.Set(x0+lw-1, bottom, 0)
+		img.Set(x0+1, bottom, bc)
+		img.Set(x0, bottom-1, e.Lighten(bc, 0.25))
 	}
 	draw(tx0+1, liftL, 1)
 	draw(tx1-lw, liftR, 0.86)
@@ -330,20 +334,33 @@ func chibiTorso(img *Img, l *Look, dir, cx, tw, tx0, tx1, sy, hipY, feet int, c1
 		main = e.Hex(0xb8c0cc)
 	}
 	shade := e.Shade(main, 0.82)
+	lite := e.Lighten(main, 0.16)
 	for y := sy; y <= hipY; y++ {
 		for x := tx0; x <= tx1; x++ {
 			c := main
-			if x == tx1 || (side && x == tx0) {
+			switch {
+			case x == tx1 || (side && x == tx0):
 				c = shade
+			case x == tx0 && !side && y > sy:
+				c = lite
+			case y == hipY:
+				c = e.Shade(main, 0.9)
 			}
-			if y == sy && (x == tx0 || x == tx1) {
-				continue
+			if y == sy && (x <= tx0+1 || x >= tx1-1) {
+				continue // shoulders slope
 			}
 			img.Set(x, y, c)
 		}
 	}
-	// light on the upper-left
-	img.Set(tx0+1, sy+1, e.Lighten(main, 0.18))
+	// light across the chest, a seam down the middle
+	for x := tx0 + 1; x <= cx-1; x++ {
+		img.Set(x, sy+1, lite)
+	}
+	if !side && dir == DirDown {
+		for y := sy + 2; y < hipY-1; y++ {
+			img.Set(cx, y, e.Shade(main, 0.9))
+		}
+	}
 	switch l.Top {
 	case TopTunic, TopSmock:
 		belt := e.Hex(0x6a4428)
@@ -440,15 +457,27 @@ func chibiHead(img *Img, l *Look, m cmetrics, dir int, p Pose, cx, top int, skin
 	}
 	x1, y1 := x0+hw-1, top+hh-1
 	sk2 := e.Shade(skin, 0.86)
+	skL := e.Lighten(skin, 0.1)
+	// an egg shape: round crown, full cheeks, a narrower chin
+	fcx := float64(x0+x1) / 2
+	rx := float64(hw) / 2
 	corner := func(x, y int) bool {
-		if (x == x0 || x == x1) && (y == top || y == y1) {
-			return true
-		}
-		if (x == x0+1 || x == x1-1) && y == top {
-			return true
-		}
-		if (x == x0 || x == x1) && y == top+1 {
-			return true
+		dy := float64(y - top)
+		dx := math.Abs(float64(x) - fcx)
+		switch {
+		case dy < 3:
+			// the crown: an ellipse cap
+			k := (3 - dy) / 3.4
+			return dx > rx*math.Sqrt(math.Max(0, 1-k*k))-0.2
+		case y >= y1-2:
+			inset := 0.7
+			switch y {
+			case y1 - 1:
+				inset = 1.5
+			case y1:
+				inset = 3
+			}
+			return dx > rx-inset-0.2
 		}
 		return false
 	}
@@ -458,8 +487,15 @@ func chibiHead(img *Img, l *Look, m cmetrics, dir int, p Pose, cx, top int, skin
 				continue
 			}
 			c := skin
-			if x >= x1-1 && y > top+2 || y == y1 {
+			switch {
+			case side && x <= x0+1 && y > top+3:
 				c = sk2
+			case !side && x >= x1-1 && y > top+2:
+				c = sk2
+			case y >= y1-1:
+				c = sk2
+			case !side && x <= x0+2 && y > top+3 && y < y1-2:
+				c = skL
 			}
 			img.Set(x, y, c)
 		}
@@ -484,7 +520,7 @@ func chibiHead(img *Img, l *Look, m cmetrics, dir int, p Pose, cx, top int, skin
 			img.Set(x1-1, ey-2, sk2)
 		}
 	}
-	eyeY := top + hh*6/11
+	eyeY := top + hh*7/13
 	if m.big {
 		eyeY = top + hh/2 + 1
 	}
@@ -494,7 +530,7 @@ func chibiHead(img *Img, l *Look, m cmetrics, dir int, p Pose, cx, top int, skin
 		iris = e.Hex(0xd060ff)
 	}
 	if dir != DirUp {
-		eyes := []int{x0 + 3, x1 - 3}
+		eyes := []int{x0 + 3, x1 - 4}
 		if side {
 			eyes = []int{x0 + 2}
 		}
@@ -513,8 +549,13 @@ func chibiHead(img *Img, l *Look, m cmetrics, dir int, p Pose, cx, top int, skin
 				img.Set(ex+1, eyeY, e.Hex(0xffffff))
 				img.Set(ex+1, eyeY+1, e.Hex(0xe8e8f0))
 			default:
+				// a tall dark eye with the iris low and a glint high
+				img.Set(ex, eyeY-1, dark)
 				img.Set(ex, eyeY, dark)
 				img.Set(ex, eyeY+1, iris)
+				img.Set(ex+1, eyeY, dark)
+				img.Set(ex+1, eyeY+1, e.Shade(iris, 0.8))
+				img.Set(ex+1, eyeY-1, e.Hex(0xfcfcff))
 			}
 			switch p.Brow {
 			case 1:
@@ -673,188 +714,267 @@ func chibiBeard(img *Img, l *Look, dir, x0, x1, top, y1, eyeY, cx int) {
 
 func hwHalf(x0, x1 int) int { return (x1 - x0) / 2 }
 
+// chibiHair paints hair as a rounded mass in the handheld manner: a full
+// crown wider than the skull, a fringe of separate locks over the brow,
+// side locks, and the style's own shape (tails, buns, braids, curls),
+// shaded in four tones with light from the upper left.
 func chibiHair(img *Img, l *Look, dir, x0, x1, top, y1, eyeY, cx int) {
 	hat := l.Hat
-	if hat == HatHelm || hat == HatHood || hat == HatChef || hat == HatScarf {
-		// headwear hides most hair; long styles still show below
-		if l.Hair != HairLong && l.Hair != HairBraid && l.Hair != HairPony {
-			return
-		}
+	covered := hat == HatHelm || hat == HatHood || hat == HatChef || hat == HatScarf
+	if covered && l.Hair != HairLong && l.Hair != HairBraid && l.Hair != HairPony {
+		return
 	}
 	if l.Hair == HairBald {
 		return
 	}
 	hc := e.Hex(l.HairC)
-	hs := e.Shade(hc, 0.78)
-	hl := e.Lighten(hc, 0.22)
+	hd := e.Shade(hc, 0.72)
+	hs := e.Shade(hc, 0.86)
+	hl := e.Lighten(hc, 0.24)
+	hx := e.Lighten(hc, 0.42)
 	side := dir == DirLeft
-	set := func(x, y int, c uint32) { img.Set(x, y, c) }
-	// cap of hair over the top of the head
-	capRows := 3
-	if dir == DirUp {
-		capRows = y1 - top
-	}
-	for y := top - 1; y < top+capRows; y++ {
-		for x := x0; x <= x1; x++ {
-			if y == top-1 && (x <= x0+1 || x >= x1-1) {
-				continue
-			}
-			if y == top && (x == x0 || x == x1) {
-				continue
-			}
-			c := hc
-			if x >= x1-1 {
-				c = hs
-			}
-			set(x, y, c)
+	W := x1 - x0 + 1
+	fcx := float64(x0+x1) / 2
+	rx := float64(W)/2 + 0.9
+	crownCY := float64(top) + 3.2
+	mask := map[[2]int]bool{}
+	add := func(x, y int) {
+		if x >= 0 && y >= 0 && x < img.W && y < img.H {
+			mask[[2]int{x, y}] = true
 		}
 	}
-	// highlight streak
-	if dir != DirUp {
-		for x := x0 + 2; x <= x0+4; x++ {
-			set(x, top, hl)
+	// the crown: a dome a little wider than the head
+	ry := 4.9
+	if l.Hair == HairMohawk {
+		rx = 2.2
+	}
+	for y := top - 3; y <= top+4; y++ {
+		for x := x0 - 2; x <= x1+2; x++ {
+			dx := (float64(x) + 0.5 - fcx) / rx
+			dy := (float64(y) + 0.5 - crownCY) / ry
+			if dx*dx+dy*dy <= 1 {
+				add(x, y)
+			}
 		}
+	}
+	// spiky or curly outlines along the top
+	switch l.Hair {
+	case HairMessy:
+		for _, k := range []int{-5, -2, 1, 4} {
+			add(int(fcx)+k, top-3)
+			add(int(fcx)+k+1, top-4)
+		}
+	case HairCurly:
+		for x := x0 - 2; x <= x1+2; x += 2 {
+			add(x, top-1)
+			add(x, top+3)
+		}
+	}
+	long := l.Hair == HairLong || l.Hair == HairBraid
+	sideBottom := eyeY - 1
+	switch l.Hair {
+	case HairLong, HairBraid:
+		sideBottom = y1 + 5
+	case HairBob, HairCurly:
+		sideBottom = y1
+	case HairShort, HairMohawk:
+		sideBottom = eyeY - 2
 	}
 	switch {
 	case dir == DirUp:
-		// back of the head, plus styles that fall
-		for x := x0 + 1; x <= x1-1; x++ {
-			set(x, y1, hs)
+		// the back of the head is all hair
+		bottom := y1 - 1
+		if long {
+			bottom = y1 + 6
+		} else if l.Hair == HairBob || l.Hair == HairCurly {
+			bottom = y1 + 1
+		}
+		for y := top; y <= bottom; y++ {
+			inset := 0
+			if y > y1-2 {
+				inset = 1
+			}
+			if long && y > y1+3 {
+				inset = 2
+			}
+			for x := x0 - 1 + inset; x <= x1+1-inset; x++ {
+				// the ends of the locks make a scalloped hem
+				if y == bottom && (x-x0)%3 != 1 {
+					continue
+				}
+				add(x, y)
+			}
 		}
 		switch l.Hair {
-		case HairLong, HairBraid:
-			for y := y1; y <= y1+4; y++ {
-				img.FillRect(x0, y, x1-x0+1, 1, hs)
-			}
-			if l.Hair == HairBraid {
-				img.FillRect(cx-1, y1+4, 2, 3, hc)
-			}
 		case HairPony:
-			img.FillRect(cx-1, y1-2, 2, 6, hc)
-			img.Set(cx, y1+4, hs)
+			for y := y1 - 3; y <= y1+5; y++ {
+				add(cx-1, y)
+				add(cx, y)
+				if y < y1+3 {
+					add(cx+1, y)
+				}
+			}
+		case HairBraid:
+			for y := y1 + 4; y <= y1+9; y++ {
+				add(cx-1, y)
+				add(cx, y)
+			}
 		case HairBun:
-			img.FillRect(cx-2, top-3, 4, 3, hc)
-		case HairMohawk:
-			img.FillRect(cx-1, top-3, 2, y1-top+3, hc)
-		case HairBob:
-			img.FillRect(x0, y1-1, x1-x0+1, 2, hs)
-		case HairCurly:
-			for x := x0; x <= x1; x += 2 {
-				set(x, y1+1, hs)
+			for y := top - 5; y <= top-1; y++ {
+				for x := cx - 3; x <= cx+2; x++ {
+					if (x == cx-3 || x == cx+2) && (y == top-5 || y == top-1) {
+						continue
+					}
+					add(x, y)
+				}
 			}
 		}
 	case side:
-		// back half of the head and fringe at the front
-		mid := x0 + (x1-x0)/2
-		bottom := eyeY + 1
-		for y := top; y <= bottom; y++ {
-			for x := mid; x <= x1; x++ {
-				set(x, y, hc)
+		// back of the head and nape; a lock falls over the brow at the front
+		mid := x0 + W/2 - 1
+		for y := top; y <= sideBottom; y++ {
+			for x := mid; x <= x1+1; x++ {
+				if y > eyeY && x < mid+2 && !long {
+					continue
+				}
+				add(x, y)
 			}
 		}
-		set(x1, bottom, hs)
-		img.FillRect(x0, top+2, 3, 1, hc)
-		switch l.Hair {
-		case HairLong, HairBraid:
-			img.FillRect(mid, bottom, x1-mid+1, y1-bottom+4, hs)
-		case HairPony:
-			img.FillRect(x1+1, top+2, 2, 6, hc)
-			img.Set(x1+2, top+8, hs)
-		case HairBun:
-			img.FillRect(x1-2, top-3, 4, 3, hc)
-		case HairBob:
-			img.FillRect(mid, bottom, x1-mid+1, y1-bottom, hs)
-		case HairMessy, HairCurly:
-			set(x0+3, top-2, hc)
-			set(mid+2, top-2, hc)
-			set(x1+1, top+2, hc)
-		case HairMohawk:
-			img.FillRect(x0+2, top-3, x1-x0-3, 2, hc)
-		case HairSwept:
-			img.FillRect(x0, top+2, 4, 2, hc)
+		for y := top + 2; y <= top+4; y++ {
+			for x := x0; x <= x0+3-(y-top-2); x++ {
+				add(x, y)
+			}
 		}
-	default:
-		// front view: sideburns and fringe
-		for y := top + 2; y <= eyeY-1; y++ {
-			set(x0, y, hc)
-			set(x1, y, hs)
+		for x := x0 + 1; x < mid; x++ {
+			add(x, top+2)
 		}
 		switch l.Hair {
-		case HairShort:
-			img.FillRect(x0+1, top+2, 3, 1, hc)
-			img.FillRect(x1-3, top+2, 3, 1, hc)
-		case HairMessy:
-			for _, x := range []int{x0 + 1, x0 + 4, cx + 1, x1 - 2} {
-				set(x, top-2, hc)
-			}
-			img.FillRect(x0+1, top+2, 4, 1, hc)
-			set(x0+2, top+3, hc)
-			img.FillRect(x1-4, top+2, 4, 1, hc)
-			set(x1-2, top+3, hs)
-		case HairLong, HairBraid:
-			img.FillRect(x0+1, top+2, x1-x0-1, 1, hc)
-			for y := top + 2; y <= y1+3; y++ {
-				set(x0-1, y, hs)
-				set(x0, y, hc)
-				set(x1, y, hs)
-				set(x1+1, y, hs)
-			}
-			if l.Hair == HairBraid {
-				img.FillRect(x1, y1+3, 2, 3, hc)
-			}
 		case HairPony:
-			img.FillRect(x0+1, top+2, x1-x0-1, 1, hc)
-			set(x1+1, top+3, hc)
-			set(x1+1, top+4, hs)
+			for y := top + 3; y <= top+10; y++ {
+				add(x1+2, y)
+				add(x1+3, y)
+			}
 		case HairBun:
-			img.FillRect(cx-2, top-3, 4, 3, hc)
-			set(cx-1, top-3, hl)
-			img.FillRect(x0+1, top+2, 2, 1, hc)
-			img.FillRect(x1-2, top+2, 2, 1, hc)
-		case HairBob:
-			img.FillRect(x0+1, top+2, x1-x0-1, 2, hc)
-			for y := top + 2; y <= y1-1; y++ {
-				set(x0, y, hc)
-				set(x0+1, y, hc)
-				set(x1-1, y, hs)
-				set(x1, y, hs)
-			}
-		case HairCurly:
-			for x := x0 - 1; x <= x1+1; x += 2 {
-				set(x, top-1, hc)
-			}
-			for y := top + 1; y <= eyeY+1; y += 2 {
-				set(x0-1, y, hc)
-				set(x1+1, y, hs)
-			}
-			img.FillRect(x0+1, top+2, x1-x0-1, 1, hc)
-		case HairMohawk:
-			// shaved sides: clear the cap except a central strip
-			for y := top - 1; y < top+3; y++ {
-				for x := x0; x <= x1; x++ {
-					if x < cx-1 || x > cx {
-						if y >= top {
-							c := e.Mix(e.Hex(l.Skin), hc, 0.25)
-							if x == x0 || x == x1 {
-								continue
-							}
-							set(x, y, c)
-						} else {
-							img.Set(x, y, 0)
-						}
-					}
+			for y := top - 4; y <= top; y++ {
+				for x := x1 - 2; x <= x1+2; x++ {
+					add(x, y)
 				}
 			}
-			img.FillRect(cx-1, top-3, 2, 4, hc)
-			for y := top + 2; y <= eyeY-1; y++ {
-				set(x0, y, e.Hex(l.Skin))
-				set(x1, y, e.Shade(e.Hex(l.Skin), 0.86))
-			}
 		case HairSwept:
-			img.FillRect(x0+1, top+2, cx-x0+1, 1, hc)
-			img.FillRect(x0+1, top+3, cx-x0-1, 1, hc)
-			set(x0+1, top+4, hs)
+			for x := x0 - 1; x <= x0+5; x++ {
+				add(x, top+3)
+			}
+		case HairBraid:
+			for y := y1 + 4; y <= y1+8; y++ {
+				add(x1, y)
+				add(x1+1, y)
+			}
 		}
+	default:
+		// front: fringe of locks over the brow, side locks framing the face
+		lockW := 3
+		depth := func(x int) int {
+			rel := x - x0
+			d := 2
+			switch l.Hair {
+			case HairSwept:
+				d = 4 - rel*4/W
+			case HairBob, HairLong, HairBraid:
+				d = 3
+			case HairMohawk:
+				return -1
+			case HairBun, HairPony:
+				d = 2
+			}
+			if rel%lockW == lockW-1 {
+				d++ // the tip of a lock
+			}
+			return d
+		}
+		for x := x0; x <= x1; x++ {
+			d := depth(x)
+			for y := top + 3; y <= top+3+d; y++ {
+				add(x, y)
+			}
+		}
+		for y := top + 2; y <= sideBottom; y++ {
+			add(x0-1, y)
+			add(x0, y)
+			add(x1, y)
+			add(x1+1, y)
+			if long && y > eyeY {
+				add(x0-2, y)
+				add(x1+2, y)
+			}
+		}
+		switch l.Hair {
+		case HairBun:
+			for y := top - 5; y <= top-1; y++ {
+				for x := cx - 3; x <= cx+2; x++ {
+					if (x == cx-3 || x == cx+2) && (y == top-5 || y == top-1) {
+						continue
+					}
+					add(x, y)
+				}
+			}
+		case HairPony:
+			add(x1+2, top+3)
+			add(x1+2, top+4)
+			add(x1+2, top+5)
+		case HairBraid:
+			for y := y1 + 3; y <= y1+7; y++ {
+				add(x1+1, y)
+				add(x1+2, y)
+			}
+		}
+	}
+	if l.Hair == HairMohawk {
+		// shaved sides: keep the central crest only
+		for k := range mask {
+			if k[0] < cx-2 || k[0] > cx+1 {
+				delete(mask, k)
+			}
+		}
+		for y := top - 3; y <= top+1; y++ {
+			add(cx-1, y)
+			add(cx, y)
+		}
+	}
+	if covered {
+		// under a hood or helm only what hangs below shows
+		for k := range mask {
+			if k[1] <= y1-1 {
+				delete(mask, k)
+			}
+		}
+	}
+	in := func(x, y int) bool { return mask[[2]int{x, y}] }
+	for k := range mask {
+		x, y := k[0], k[1]
+		nx := (float64(x) + 0.5 - fcx) / rx
+		ny := (float64(y) + 0.5 - float64(top)) / 7
+		lit := -nx*0.55 - ny*0.8
+		c := hc
+		switch {
+		case !in(x, y+1):
+			c = hd // the underside of each lock
+		case !in(x+1, y) && nx > 0:
+			c = hd
+		case lit > 0.62:
+			c = hx
+		case lit > 0.25:
+			c = hl
+		case lit < -0.55:
+			c = hs
+		}
+		// strands between locks on the fringe
+		if dir == DirDown && y >= top+3 && (x-x0)%3 == 2 && in(x, y+1) {
+			c = hs
+		}
+		if dir == DirUp && y > top+1 && (x-x0)%3 == 0 && in(x, y+1) {
+			c = hs // the parting between locks
+		}
+		img.Set(x, y, c)
 	}
 }
 
