@@ -1570,7 +1570,11 @@ func (s *Sheet) Frame(a Anim, dir int, frame int, held Held) *Img {
 				base := paintChibi(&s.Look, dir, Pose{Sit: true, HandL: [2]int{2, -3}, HandR: [2]int{-2, -3}})
 				fr[i] = rotateN(base, i)
 			default:
-				fr[i] = paintChibi(&s.Look, dir, p)
+				if img := authoredFrame(&s.Look, a, dir, i, held); img != nil {
+					fr[i] = img
+				} else {
+					fr[i] = paintChibi(&s.Look, dir, p)
+				}
 			}
 		}
 		s.frames[key] = fr

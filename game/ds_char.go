@@ -215,8 +215,12 @@ func paintChibi(l *Look, dir int, p Pose) *Img {
 	if dir == DirUp {
 		paintTail(img, l, dir, cx, hipY, p)
 	}
-	// ---- head, face, hair, headwear
-	chibiHead(img, l, m, dir, p, cx, headTop, skin)
+	// ---- head, face, hair, headwear: hand-drawn when the look is covered,
+	// added after the body's outline pass below
+	authHead := authoredOK(l)
+	if !authHead {
+		chibiHead(img, l, m, dir, p, cx, headTop, skin)
+	}
 
 	// ---- over the back in back view: cape, shield, sheathed weapon
 	if dir == DirUp {
@@ -233,6 +237,11 @@ func paintChibi(l *Look, dir int, p Pose) *Img {
 	}
 
 	chibiOutline(img)
+	if authHead {
+		hd := e.NewImage(m.fw, m.fh)
+		drawAuthoredHead(hd, l, dir, headTop-2+p.Bow*0, p.Eyes == 1)
+		img.Draw(hd, cx-16, 0)
+	}
 	if p.Glow || l.Race == Lumen {
 		amt := 0.12
 		if p.Glow {
