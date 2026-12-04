@@ -2,6 +2,7 @@ package game
 
 import (
 	"math"
+	"strings"
 )
 
 // Prices respond to stock levels and relationships, within limits.
@@ -46,6 +47,12 @@ func (w *World) PlayerPrice(b *Building, keeper *Actor, id ItemID, buying bool) 
 		f = 0.93
 	case aff < -30:
 		f = 1.3
+	}
+	if k := w.guildPerk("merchants"); k > 0 {
+		f -= 0.06 * k
+	}
+	if k := w.guildPerk("healers"); k > 0 && buying && (id == IPotion || id == IBandage) {
+		f *= 1 - 0.25*k
 	}
 	if !buying {
 		f = 2 - f
@@ -166,6 +173,7 @@ func (w *World) newDay() {
 	w.checkDeeds()
 	w.rareDay()
 	w.populateBarrows()
+	w.guildsDay()
 	for _, a := range w.Actors {
 		if a.NPC != nil {
 			a.NPC.decayMemories()
@@ -198,9 +206,9 @@ func (w *World) newDay() {
 	// a caravan from Kingsbridge every third day
 	if day%3 == 0 && w.Caravan == nil {
 		if why := w.caravanBlocked(day); why != "" {
-			w.Notices = append(w.Notices, "No caravan from Kingsbridge today: "+why+" has closed the road.")
+			w.PostNotice("No caravan from Kingsbridge today: " + why + " has closed the road.")
 		} else {
-			w.Notices = append(w.Notices, "A merchant caravan from Kingsbridge is expected today.")
+			w.PostNotice("A merchant caravan from Kingsbridge is expected today.")
 		}
 	}
 	w.Festival = false
@@ -399,4 +407,21 @@ func (w *World) spawnCaravan() {
 	act.Until = 0
 	n.Act = act
 	w.SetActivity(a, act)
+}
+
+// PostNotice pins a notice on the board. Yesterday's caravan notice comes
+// down, and the oldest notices are taken down to make room.
+func (w *World) PostNotice(s string) {
+	caravan := strings.Contains(s, "caravan from Kingsbridge")
+	keep := w.Notices[:0]
+	for _, n := range w.Notices {
+		if n == s || (caravan && strings.Contains(n, "caravan from Kingsbridge")) {
+			continue
+		}
+		keep = append(keep, n)
+	}
+	w.Notices = append(keep, s)
+	if len(w.Notices) > 6 {
+		w.Notices = w.Notices[len(w.Notices)-6:]
+	}
 }

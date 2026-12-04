@@ -72,6 +72,7 @@ Environment:
 | Map pins: placed, written on without the typing leaking into the game, one followed at a time, removed, limited, kept in saves | `TestMapMarkers` | **Passed** |
 | Population setting: Bustling draws settlers and stops when full; Quiet sends unattached newcomers to other towns, never the founders; neighbours say where they went; departures and the valley's founding size survive saves | `TestPopulationSetting` | **Passed** |
 | Large text: reading surfaces double, lines fit the book, every spread of a book can be read to the end | `TestLargeText` | **Passed** |
+| Guilds and parties: letters go by caravan and take days; admission rules; first dues; better prices for merchants; seasonal dues and ranks; struck off for unpaid dues; parties known only from delivered news; joining puts you on the roll; riding out pays a share; you're never listed among the dead of a fight you missed; membership survives saves | `TestGuildsAndParties` | **Passed** |
 | Banking: deposits survive a knockout and earn interest; trusted loans; unpaid debt goes to the Wardens | `TestBanking` | **Passed** |
 | Sound captions appear for nearby sounds only when enabled and fade; the settings menu reaches survival difficulty, camera lens, captions, colour-blind markers, finishing the downed and SIN-per-launch | `TestCaptionsAndSettings` | **Passed** |
 | Generations: the player dies; the grown child carries on with the family's house and savings and keeps their own friendships; the ancestor's grave persists; a newcomer can start over in the same world | `TestDeathAndSuccession` | **Passed** |
@@ -86,7 +87,7 @@ Environment:
 | SIN hourly rewind and alternate realities | `TestSinRewindAndRealities` | **Passed** |
 | SIN possession and the life viewer | `TestSinPossessionAndLifeViewer` | **Passed** |
 
-Visual checks for the new systems come from scripted screenshots: `-script craft` (workbench, recipes, timing bar), `-script talk` (typed conversation, character sheet, iron arm), `-script realm` (realm map, chronicle, realm talk, bookshelf, an open book), `-script create` (new peoples), `-script sin`, `-script vistas`, `-script vaults` (the steps by the ruin, the vaults and their guardian).
+Visual checks for the new systems come from scripted screenshots: `-script craft` (workbench, recipes, timing bar), `-script talk` (typed conversation, character sheet, iron arm), `-script realm` (realm map, chronicle, realm talk, bookshelf, an open book), `-script create` (new peoples), `-script sin`, `-script vistas`, `-script vaults` (the steps by the ruin, the vaults and their guardian), `-script guilds` (notice board, guilds and companies).
 
 ## Windows self-test (GitHub Actions, clean `windows-latest`)
 

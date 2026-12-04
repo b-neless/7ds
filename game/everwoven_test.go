@@ -2323,3 +2323,152 @@ func TestLargeText(t *testing.T) {
 		t.Fatal("couldn't read to the end in large text")
 	}
 }
+
+// Guilds and parties: letters by caravan, admission rules, dues and ranks,
+// real benefits, riding out with a party, and the realm going on regardless.
+func TestGuildsAndParties(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	pd := p.P
+	r := w.Realm
+	// a known merchants' company
+	var merch *Guild
+	for _, gd := range w.KnownGuilds() {
+		if gd.Kind == "merchants" {
+			merch = gd
+		}
+	}
+	if merch == nil {
+		merch = &Guild{Name: "the Test Company", Kind: "merchants", Seat: r.Settlements[0].Name, Members: 20, Founded: StartYear - 5}
+		r.Settlements[0].Known = true
+		r.Guilds = append(r.Guilds, merch)
+	}
+	p.Coins = 10
+	pd.Bank = 0
+	msg := w.WriteLetter(merch.Name, false)
+	if len(pd.Letters) != 1 || p.Coins != 8 || !strings.Contains(msg, "caravan") {
+		t.Fatalf("letter not sent: %q", msg)
+	}
+	if w.WriteLetter(merch.Name, false) == msg {
+		t.Fatal("wrote twice to the same guild")
+	}
+	advance := func(days int) {
+		for i := 0; i < days; i++ {
+			w.Clock += 1440
+			w.newDay()
+		}
+	}
+	advance(pd.Letters[0].Arrive - w.dayIndex())
+	if pd.Guild != nil || len(pd.Letters) != 0 {
+		t.Fatal("a poor applicant got into the merchants")
+	}
+	// with means, admitted; first dues paid
+	p.Coins = 300
+	w.WriteLetter(merch.Name, false)
+	advance(pd.Letters[0].Arrive - w.dayIndex())
+	if pd.Guild == nil || pd.Guild.Name != merch.Name || p.Coins != 300-2-guildDues["merchants"] {
+		t.Fatalf("not admitted (coins %d)", p.Coins)
+	}
+	// the benefit is real: better prices
+	store := w.BuildingByKind(BStore)
+	with := w.PlayerPrice(store, nil, IPotion, true)
+	keeper := w.ByName["Oswin Pell"]
+	if keeper == nil {
+		for _, a := range w.Actors {
+			if a.NPC != nil && a.NPC.Work == store {
+				keeper = a
+			}
+		}
+	}
+	withK := w.PlayerPrice(store, keeper, IPotion, true)
+	saved := pd.Guild
+	pd.Guild = nil
+	withoutK := w.PlayerPrice(store, keeper, IPotion, true)
+	pd.Guild = saved
+	_ = with
+	if withK >= withoutK {
+		t.Fatalf("merchants pay the same: %d vs %d", withK, withoutK)
+	}
+	// dues each season; ranks rise
+	for s := 0; s < 4; s++ {
+		advance(DaysPerYear / 4)
+		p.Coins = 500
+	}
+	if pd.Guild == nil || pd.Guild.Paid < 4 || pd.Guild.Rank() < 2 {
+		t.Fatalf("dues and rank: %+v", pd.Guild)
+	}
+	// can't pay: struck off
+	p.Coins, pd.Bank = 0, 0
+	advance(DaysPerYear / 4)
+	if pd.Guild != nil {
+		t.Fatal("kept membership without paying dues")
+	}
+	// a party: apply, join, ride out
+	pt := &Party{Name: "the Test Lanterns", Home: r.Settlements[0].Name, Power: 30, Members: []string{"Ada", "Bo", "Cy"}}
+	w.giveJob(pt, w.Rng)
+	r.Parties = append(r.Parties, pt)
+	w.realmNews(w.dayIndex()-20, r.Settlements[0], 0.9, HGeneral, "A new adventuring party, the Test Lanterns, set out.")
+	w.deliverNews(w.dayIndex(), true)
+	found := false
+	for _, k := range w.KnownParties() {
+		found = found || k == pt
+	}
+	if !found {
+		t.Fatal("the party's news arrived but nobody knows of them")
+	}
+	p.Coins = 50
+	w.WriteLetter(pt.Name, true)
+	pd.Fame = map[string]float64{"Thistledown": 40}
+	advance(pd.Letters[0].Arrive - w.dayIndex())
+	if pd.Party != pt.Name {
+		t.Fatal("not taken into the party")
+	}
+	inParty := false
+	for _, m := range pt.Members {
+		inParty = inParty || m == p.Name
+	}
+	if !inParty {
+		t.Fatal("the party's roll doesn't list you")
+	}
+	coins := p.Coins
+	pt.Power = 500 // a sure thing
+	out, days := w.RideOut(pt)
+	if days < 2 || p.Coins <= coins || !strings.Contains(out, "share") {
+		t.Fatalf("the ride: %q (%d days, %d -> %d gold)", out, days, coins, p.Coins)
+	}
+	// left at home while the party fails: you're never among the dead
+	pt.Power, pt.Diff, pt.Days = 0.0001, 1000, 1
+	for i := 0; i < 5 && !pt.Gone; i++ {
+		pt.Days = 1
+		w.partyDay(w.dayIndex(), w.Rng)
+	}
+	for _, m := range pt.Members {
+		if m != p.Name && pt.Gone {
+			continue
+		}
+	}
+	stillListed := false
+	for _, m := range pt.Members {
+		stillListed = stillListed || m == p.Name
+	}
+	if !stillListed && !pt.Gone {
+		t.Fatal("you died in a fight you weren't at")
+	}
+	for _, n := range r.News {
+		if strings.Contains(n.Text, "without") && strings.Contains(n.Text, p.Name) && !strings.Contains(n.Text, "of Thistledown") {
+			t.Fatalf("you were listed among the dead: %q", n.Text)
+		}
+	}
+	// persistence
+	pd.Guild = &Membership{Name: merch.Name, Kind: "merchants", Seat: merch.Seat, Paid: 3, Season: w.Year()*4 + w.Season()}
+	if err := g.Save(1); err != nil {
+		t.Fatal(err)
+	}
+	if err := g.Load(1); err != nil {
+		t.Fatal(err)
+	}
+	if g.W.Player.P.Guild == nil || g.W.Player.P.Guild.Paid != 3 {
+		t.Fatal("guild membership lost in the save")
+	}
+}

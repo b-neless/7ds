@@ -413,6 +413,9 @@ func (w *World) Jail(wd *Actor) {
 	x, y := tileCenter(87, 41)
 	w.Teleport(p, post.Map, x, y)
 	c.Jailed = 8 * 60
+	if k := w.guildPerk("thieves"); k > 0 {
+		c.Jailed *= 1 - 0.2*k // the guild has friends at the post
+	}
 	c.Level, c.Pursuing, c.Bounty = 0, false, 0
 	ev := w.NewEvent(EvArrest, p, nil, "Warden Post", 0.7, false)
 	for _, a := range w.Actors {

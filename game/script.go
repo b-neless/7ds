@@ -532,6 +532,35 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.UI.open(&DeathMenu{})
 		ticks(150)
 		shot("d1_death")
+	case "guilds":
+		pd := NewPlayerData()
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		for i := 0; i < 30; i++ {
+			w.Clock += 1440
+			w.newDay()
+		}
+		w.deliverNews(w.dayIndex(), true)
+		for _, gd := range w.KnownGuilds() {
+			w.Player.P.Guild = &Membership{Name: gd.Name, Kind: gd.Kind, Seat: gd.Seat, Paid: 3}
+			break
+		}
+		w.Player.Coins = 60
+		ticks(90)
+		g.UI.open(&NoticeMenu{})
+		ticks(2)
+		shot("g0_notices")
+		g.UI.reset()
+		gm := &GuildMenu{}
+		g.UI.open(gm)
+		ticks(2)
+		if len(w.KnownGuilds()) > 1 {
+			gm.msg = w.WriteLetter(w.KnownGuilds()[1].Name, false)
+		}
+		ticks(2)
+		shot("g1_guilds")
+		fmt.Println("known guilds", len(w.KnownGuilds()), "parties", len(w.KnownParties()), "all parties", len(w.Realm.Parties))
 	case "vaults":
 		pd := NewPlayerData()
 		g.StartNew("Rowan", pd, 4242)

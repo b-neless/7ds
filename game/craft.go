@@ -369,6 +369,9 @@ func (p *PlayerData) GrowSkill(name string, amt float64) {
 		p.Skills = map[string]float64{}
 	}
 	cur := p.Skills[name]
+	if p.Guild != nil && p.Guild.Kind == "masons" {
+		amt *= 1.25 + 0.1*float64(p.Guild.Rank())
+	}
 	p.Skills[name] = cur + amt*(1/(1+cur/40))
 }
 

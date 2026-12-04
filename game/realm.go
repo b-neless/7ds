@@ -113,6 +113,7 @@ type Realm struct {
 	Parties     []*Party
 	News        []*News
 	LastDay     int
+	Seeded      bool   `json:",omitempty"` // the companies already famous when play began
 	owner       []int8 // derived: kingdom index per cell, -1 sea/none
 }
 
@@ -566,6 +567,10 @@ func (w *World) realmDay() {
 		return
 	}
 	r.LastDay = day
+	if !r.Seeded {
+		r.Seeded = true
+		w.seedParties(day)
+	}
 	rng := w.realmRand(day)
 	yearDays := float64(DaysPerYear)
 
@@ -993,21 +998,42 @@ func (w *World) partyDay(day int, rng *e.Rand) {
 			w.realmNews(day, home, math.Min(0.8, 0.3+p.Fame/200), HDiscovery, fmt.Sprintf("%s returned to %s %s, having set out to %s.", p.Name, p.Home, loot, p.Job))
 			w.partyFindsRelic(p, day, rng)
 		} else {
-			lost := 1 + rng.Intn(len(p.Members))
-			if lost >= len(p.Members) {
+			// you weren't with them, so you weren't among the dead
+			others := w.othersIn(p)
+			if len(others) == 0 {
+				p.Gone = true
+				p.Fate = "disbanded"
+				continue
+			}
+			lost := 1 + rng.Intn(len(others))
+			if lost >= len(others) {
 				p.Gone = true
 				p.Fate = "lost with all hands"
-				who := fmt.Sprintf("All %d are presumed dead.", len(p.Members))
-				if len(p.Members) == 1 {
-					who = p.Members[0] + ", the last of them, is presumed dead."
+				who := fmt.Sprintf("All %d are presumed dead.", len(others))
+				if len(others) == 1 {
+					who = others[0] + ", the last of them, is presumed dead."
 				}
 				w.realmNews(day, home, 0.6, HDeath, fmt.Sprintf("%s never came back from trying to %s. %s", p.Name, p.Job, who))
 				continue
 			}
-			dead := p.Members[:lost]
-			p.Members = p.Members[lost:]
+			dead := others[:lost]
+			keep := p.Members[:0]
+			for _, m := range p.Members {
+				gone := false
+				for _, d := range dead {
+					gone = gone || d == m
+				}
+				if !gone {
+					keep = append(keep, m)
+				}
+			}
+			p.Members = keep
 			p.Power *= 0.7
 			w.realmNews(day, home, 0.5, HDeath, fmt.Sprintf("%s came back from trying to %s without %s.", p.Name, p.Job, joinAnd(dead)))
+		}
+		mine := w.Player != nil && w.Player.P != nil && w.Player.P.Party == p.Name
+		if mine {
+			w.Player.P.PartyMissed++
 		}
 		// rest, then another job, or retire rich
 		if p.Fame > 160 && rng.Chance(0.3) {
@@ -1018,6 +1044,9 @@ func (w *World) partyDay(day int, rng *e.Rand) {
 		}
 		w.giveJob(p, rng)
 		p.Days += 2 + rng.Intn(5)
+		if mine {
+			w.Toast(fmt.Sprintf("A letter from %s: they ride to %s within the week. Ride with them from the notice board.", p.Name, p.Job), 0xa0e0ff)
+		}
 	}
 	if active < 6 && rng.Chance(0.02) {
 		var towns []*Settlement
@@ -1114,7 +1143,7 @@ func (w *World) deliverNews(day int, byCaravan bool) {
 		// who hears it first
 		hearers := []string{"Marta Hollis", "Oswin Pell"}
 		if herald {
-			w.Notices = append(w.Notices, "By royal herald: "+nw.Text)
+			w.PostNotice("By royal herald: " + nw.Text)
 			hearers = append(hearers, "Captain Rhea Stonehart", "Brother Aldo", "Mira Venn", "Nanette Fairweather")
 		}
 		if byCaravan && w.Caravan != nil {
@@ -1215,6 +1244,9 @@ func (w *World) AddFame(amount float64) {
 	}
 	if p.P.Fame == nil {
 		p.P.Fame = map[string]float64{}
+	}
+	if k := w.guildPerk("adventurers"); k > 0 && amount > 0 {
+		amount *= 1 + 0.2*k
 	}
 	p.P.Fame[w.Over.Name] += amount
 	p.P.Fame["Hearthmoor"] += amount * 0.3

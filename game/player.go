@@ -67,6 +67,10 @@ type PlayerData struct {
 	Spouse                                          int
 	Donated                                         int
 	Marks                                           []MapMark
+	Guild                                           *Membership `json:",omitempty"`
+	Party                                           string      `json:",omitempty"`
+	PartyMissed                                     int         `json:",omitempty"`
+	Letters                                         []Letter    `json:",omitempty"`
 	PowerCD, PowerT, Ward                           float64
 	Start                                           int // how this life began (StartNames)
 	Deeds                                           map[string]int
@@ -195,6 +199,9 @@ func (w *World) Grow(a *Actor, stat string, amt float64, targetValor float64) {
 	}
 	if p.Race == Human {
 		amt *= 1.1
+	}
+	if k := w.guildPerk("mages"); k > 0 && (stat == "arcana" || stat == "mastery") {
+		amt *= 1 + 0.25*k
 	}
 	switch stat {
 	case "arcana":

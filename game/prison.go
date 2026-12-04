@@ -52,7 +52,7 @@ func (m *PrisonMenu) options(g *Game) []string {
 		o = append(o, "Talk to "+firstName(c.Name)+" in the next cell")
 	}
 	if wd := w.nightWarden(); wd != nil {
-		o = append(o, fmt.Sprintf("Bribe %s (40 gold)", firstName(wd.Name)))
+		o = append(o, fmt.Sprintf("Bribe %s (%d gold)", firstName(wd.Name), w.bribePrice()))
 	}
 	o = append(o, "Try the lock")
 	return o
@@ -126,20 +126,21 @@ func (m *PrisonMenu) Update(g *Game) bool {
 		switch {
 		case wd == nil:
 			m.msg = "Nobody's listening."
-		case total < 40:
+		case total < w.bribePrice():
 			m.msg = "You don't have the coin, and everyone knows it."
 		case wd.NPC.Tr.Diligent > 0.6 || wd.NPC.R(p.ID).Aff < 10:
 			wd.NPC.R(p.ID).Aff -= 10
 			w.Crime.Jailed += 120
 			m.msg = firstName(wd.Name) + " laughs in your face. \"Two more hours, for the insult.\""
 		default:
-			if p.Coins >= 40 {
-				p.Coins -= 40
+			bp := w.bribePrice()
+			if p.Coins >= bp {
+				p.Coins -= bp
 			} else {
-				p.P.Bank -= 40 - p.Coins
+				p.P.Bank -= bp - p.Coins
 				p.Coins = 0
 			}
-			wd.Coins += 40
+			wd.Coins += bp
 			wd.NPC.Remember(w, MemHelped, p.ID, 0.3, "slipped me forty gold")
 			w.Escape("bribed " + firstName(wd.Name))
 			return true
@@ -223,4 +224,12 @@ func (m *PrisonMenu) Draw(g *Game, fb *Img) {
 		fb.Text(150, y, l, uiSel, 1)
 		y += 10
 	}
+}
+
+// bribePrice: forty gold, unless the thieves' guild has put in a word.
+func (w *World) bribePrice() int {
+	if w.guildPerk("thieves") > 0 {
+		return 20
+	}
+	return 40
 }

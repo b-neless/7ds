@@ -1941,6 +1941,13 @@ type NoticeMenu struct{}
 func (m *NoticeMenu) Name() string { return "notices" }
 func (m *NoticeMenu) Update(g *Game) bool {
 	in := g.In
+	if g.W.Realm != nil && (in.Pressed(e.ARight) || (in.MouseClicked(0) && mouseIn(g, 380, 288, 140, 16))) {
+		in.Consume(e.ARight)
+		in.ConsumeMouse(0)
+		g.UI.close(m)
+		g.UI.open(&GuildMenu{})
+		return false
+	}
 	if in.Pressed(e.AConfirm) || in.Pressed(e.ACancel) || in.Pressed(e.AInteract) || in.MouseClicked(0) {
 		in.Consume(e.AConfirm)
 		in.Consume(e.ACancel)
@@ -1978,9 +1985,14 @@ func (m *NoticeMenu) Draw(g *Game, fb *Img) {
 			y += 10
 		}
 		y += 3
-		if y > 290 {
+		if y > 280 {
 			break
 		}
+	}
+	if w.Realm != nil {
+		fb.FillRect(380, 288, 140, 16, uiGold)
+		fb.RectLine(380, 288, 140, 16, uiDark)
+		fb.TextCentered(450, 292, "Guilds and companies >", uiInk, 1)
 	}
 }
 

@@ -332,6 +332,14 @@ func (m *CharacterMenu) Draw(g *Game, fb *Img) {
 		fb.Text(x, y, fmt.Sprintf("%s  %.0f", k, p.Fame[k]), uiInk, 1)
 		y += 11
 	}
+	if p.Guild != nil {
+		fb.Text(x, y, p.Guild.RankName()+", "+p.Guild.Name, uiInk, 1)
+		y += 11
+	}
+	if p.Party != "" {
+		fb.Text(x, y, "Rides with "+p.Party, uiInk, 1)
+		y += 11
+	}
 	fb.Text(30, ScreenH-30, fmt.Sprintf("Lore learned: %d   Days lived here: %d", len(p.Lore), p.Days), uiInk2, 1)
 	hint := "Up/Down choose a slot, E/Enter change it, C or Esc close"
 	if m.picking {
