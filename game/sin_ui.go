@@ -105,7 +105,7 @@ func (m *SinKeyPanel) Update(g *Game) bool {
 			in.Text = append(in.Text, '\n')
 		}
 	}
-	if in.Pressed(e.ACancel) && !in.UsingPad {
+	if in.Pressed(e.AMenu) || (in.UsingPad && in.Pressed(e.ACancel)) {
 		return true
 	}
 	return false

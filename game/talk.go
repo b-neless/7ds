@@ -78,6 +78,11 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			return intro
 		})
 	}
+	add("Say something...", func() string {
+		g.UI.close(g.UI.top())
+		g.UI.open(&TalkPanel{NPC: npc})
+		return "#close"
+	})
 	add("Chat", func() string {
 		if n.Emo.Anger > 0.6 && r.Aff < 0 {
 			return "Leave me alone."
@@ -252,6 +257,9 @@ func (w *World) rumour(npc *Actor) string {
 			continue
 		}
 		s := ev.Sal * math.Pow(0.7, float64(w.Day()-ev.Day))
+		if ev.Kind == EvLegend {
+			s *= 0.15 // old stories aren't news
+		}
 		if ev.Who == p.ID && ev.Crime && n.R(p.ID).Aff < 0 {
 			continue
 		}
@@ -267,6 +275,9 @@ func (w *World) rumour(npc *Actor) string {
 				return "Folk say " + t + " ...That's you, isn't it?"
 			}
 			return "Everyone's talking about it: " + t + " That was you! Well done."
+		}
+		if best.Kind == EvLegend || best.Kind == EvDeath {
+			return t
 		}
 		return pickStr(w, "Have you heard? ", "Word is... ", "Between you and me: ") + t
 	}

@@ -468,3 +468,78 @@ func TestCraftingAtStations(t *testing.T) {
 		t.Fatalf("smithing skill %v did not survive save/load (got %v)", sk, got)
 	}
 }
+
+// Typed conversation: answers come from what the villager actually knows.
+func TestTypedConversationIsGrounded(t *testing.T) {
+	w := newTestWorld(t)
+	runUntil(w, 10, 1)
+	bram := w.ByName["Bram Ironvale"]
+	elsie := w.ByName["Elsie Ironvale"]
+	marta := w.ByName["Marta Hollis"]
+	ask := func(npc *Actor, s string) string {
+		r, _ := w.Converse(npc, s)
+		t.Logf("%s <- %q: %s", firstName(npc.Name), s, r)
+		return r
+	}
+	if in, _ := w.Understand(newUtter("Where's the smithy?"), marta); in != IWherePlace {
+		t.Fatalf("place question read as %v", in)
+	}
+	if in, who := w.Understand(newUtter("what do you think of Bram?"), marta); in != IAboutPerson || who != bram {
+		t.Fatalf("person question read as %v %v", in, who)
+	}
+	// where someone is follows their real position
+	r := ask(marta, "where is elsie")
+	if b := w.BuildingAt(elsie.Map, elsie.X, elsie.Y); b != nil && !elsie.Sleeping && !strings.Contains(r, b.Name) && !strings.Contains(r, "over there") && !strings.Contains(r, "Just there") && !strings.Contains(r, "Turn around") {
+		t.Fatalf("whereabouts %q don't match Elsie at %s", r, b.Name)
+	}
+	// family comes from the life records
+	bram.NPC.Spouse = elsie.ID
+	if r := ask(bram, "Are you married?"); !strings.Contains(r, "Elsie Ironvale") {
+		t.Fatalf("Bram didn't name his spouse: %q", r)
+	}
+	// news only from events this person has heard
+	ev := w.NewEvent(EvTheft, w.ByName["Oswin Pell"], marta, "square", 0.9, true)
+	if r := ask(bram, "any news?"); strings.Contains(r, "stole from") {
+		t.Fatalf("Bram repeated news he never heard: %q", r)
+	}
+	bram.NPC.Knows[ev.ID] = true
+	if r := ask(bram, "any news?"); !strings.Contains(r, "Oswin") {
+		t.Fatalf("Bram didn't pass on the theft he heard about: %q", r)
+	}
+	// a death is reported with its cause
+	elsie.NPC.Dead, elsie.NPC.DeathCause, elsie.NPC.DeathDay = true, "of a fever", w.Day()
+	if r := ask(marta, "where is Elsie?"); !strings.Contains(r, "fever") {
+		t.Fatalf("death not reported: %q", r)
+	}
+	elsie.NPC.Dead = false
+	// insults are remembered; hostility closes the conversation down
+	aff := marta.NPC.R(w.Player.ID).Aff
+	ask(marta, "you're an idiot")
+	if marta.NPC.R(w.Player.ID).Aff >= aff || marta.NPC.RecallAbout(w.Player.ID, MemInsult) == nil {
+		t.Fatal("insult had no effect")
+	}
+	marta.NPC.R(w.Player.ID).Aff = -80
+	if r := ask(marta, "what's your name?"); !strings.Contains(r, "nothing to say") && !strings.Contains(r, "Go away") && !strings.Contains(r, "No.") {
+		t.Fatalf("hostile villager still chatting: %q", r)
+	}
+	// children are never part of romance
+	bea := w.ByName["Bea Ironvale"]
+	bea.NPC.R(w.Player.ID).Fam = 80
+	bea.NPC.R(w.Player.ID).Aff = 90
+	before := bea.NPC.R(w.Player.ID).Attract
+	ask(bea, "you're beautiful, kiss me")
+	if bea.NPC.R(w.Player.ID).Attract != before {
+		t.Fatal("romance progressed with a child")
+	}
+	// a scholar teaches real history, which goes into the player's lore
+	mira := w.ByName["Mira Venn"]
+	n0 := len(w.Player.P.Lore)
+	ask(mira, "tell me about the ancient history of the valley")
+	if len(w.Player.P.Lore) <= n0 {
+		t.Fatal("the scholar's story wasn't recorded as lore")
+	}
+	// gibberish is admitted, not faked
+	if in, _ := w.Understand(newUtter("blorf zzz quantum"), marta); in != IUnknown {
+		t.Fatalf("gibberish understood as %v", in)
+	}
+}

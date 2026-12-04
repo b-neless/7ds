@@ -224,6 +224,29 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		cm.rec, cm.playing, cm.t = Recipes[len(Recipes)-1], true, 0.1
 		ticks(1)
 		shot("c3_timing")
+	case "talk":
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		for w.Hour() < 10.5 {
+			w.Step(1.0 / 60)
+		}
+		marta := w.ByName["Marta Hollis"]
+		w.Teleport(w.Player, marta.Map, marta.X, marta.Y+30)
+		w.Player.FaceToward(marta.X, marta.Y)
+		g.Cam.init = false
+		ticks(20)
+		tp := &TalkPanel{NPC: marta}
+		g.UI.open(tp)
+		ticks(2)
+		for _, q := range []string{"Hello! Who are you?", "Where is Bram?", "Tell me about Elsie", "Any news?"} {
+			tp.ask(g, q)
+		}
+		tp.line = []rune("what do you think of me")
+		ticks(2)
+		shot("t1_conversation")
 	case "ui":
 		pd := NewPlayerData()
 
