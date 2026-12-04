@@ -57,6 +57,7 @@ type Map struct {
 	Indoor   bool
 	Under    bool
 	Ground   *Img
+	Bloom    []uint8 // painted flower beds on grass, 1..5 = colour set; regenerated from the seed
 	WaterPx  []bool
 	Objects  []*Object
 	Portals  []*Portal

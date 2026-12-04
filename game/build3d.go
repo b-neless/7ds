@@ -26,10 +26,18 @@ type bmesh struct {
 
 func (b *Building) base3D() float64 {
 	m := b.Map
+	h := m.tileH(b.X+b.W/2, b.Y+b.H)
 	if len(b.Doors) > 0 {
-		return m.tileH(b.X+b.Doors[0], b.Y+b.H)
+		h = m.tileH(b.X+b.Doors[0], b.Y+b.H)
 	}
-	return m.tileH(b.X+b.W/2, b.Y+b.H)
+	if h < -100 {
+		// an upper floor with nothing outside its front wall: stand on its own floor
+		h = m.tileH(b.X+b.W/2, b.Y+b.H-2)
+		if h < -100 {
+			h = 0
+		}
+	}
+	return h
 }
 
 func (g *Game) bmeshFor(b *Building) *bmesh {
@@ -130,12 +138,14 @@ func buildExterior(b *Building, facade *Img, base, hw, x0, x1, zb, zf float64) *
 	ms.quad(vtx(x0-2, base+6, zf+2, 0, 0, shSouth*0.9), vtx(x1+2, base+6, zf+2, (x1-x0)/2, 0, shSouth*0.9), vtx(x1+2, base, zf+2, (x1-x0)/2, 4, shSouth*0.9), vtx(x0-2, base, zf+2, 0, 4, shSouth*0.9), stn, e.ModeOpaque)
 	ms.quad(vtx(x0-2, base+6, zb, 0, 0, shTop), vtx(x1+2, base+6, zb, (x1-x0)/2, 0, shTop), vtx(x1+2, base+6, zf+2, (x1-x0)/2, 2, shTop), vtx(x0-2, base+6, zf+2, 0, 2, shTop), stn, e.ModeOpaque)
 	// the roof: a gable along the building's width, eaves overhanging
-	ov := 12.0
+	// a handheld-town roof: broad and low so the facade, door and windows
+	// carry the building and the roof never swallows the view
+	ov := 8.0
 	zr := (zb + zf) / 2
 	half := (zf - zb) / 2
-	rise := half * 0.62
+	rise := half * 0.44
 	if st.Roof == 1 {
-		rise = half * 0.74 // thatch is steeper
+		rise = half * 0.54 // thatch is a little steeper
 	}
 	ridge := top + rise
 	ex0, ex1 := x0-8, x1+8

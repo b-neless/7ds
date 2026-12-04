@@ -97,11 +97,14 @@ func (w *World) reshapeSquare(m *Map) {
 		fl.AnimRate = 1 + r.Float()
 		fl.Flat = true
 	}
-	cols := []uint32{0xe05a7a, 0xf0d040, 0xf4f0f0, 0xa060e0, 0x6a9ae8, 0xf08a3a}
+	_ = flowers
+	// the corners are planted as tidy beds, one colour each
+	m.ensureBloom()
 	for y := 38; y <= 52; y++ {
 		for x := 48; x <= 71; x++ {
-			if free(x, y) && r.Chance(0.22) {
-				flowers(x, y, cols[r.Intn(len(cols))])
+			if free(x, y) {
+				set := 1 + ((x/6)+(y/7))%5
+				m.Bloom[y*m.W+x] = uint8(set)
 			}
 		}
 	}

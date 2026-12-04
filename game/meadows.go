@@ -1,0 +1,129 @@
+package game
+
+import (
+	"math"
+
+	e "github.com/b-neless/7ds/engine"
+)
+
+// Flower meadows: rounded beds of small four-petal flowers painted into the
+// grass in tidy rows, the way handheld towns and routes fill open ground
+// with colour rather than scattering random specks. They are part of the
+// ground bake, so they cost nothing to draw, and they are regenerated from
+// the world seed, so they never need saving. Only grass tiles bloom; dig,
+// farm or pave a tile and its flowers go with it.
+
+func (m *Map) ensureBloom() {
+	if len(m.Bloom) != m.W*m.H {
+		m.Bloom = make([]uint8, m.W*m.H)
+	}
+}
+
+func (m *Map) bloomAt(tx, ty int) uint8 {
+	if len(m.Bloom) == 0 || !m.In(tx, ty) || m.At(tx, ty) != TGrass {
+		return 0
+	}
+	return m.Bloom[ty*m.W+tx]
+}
+
+func (w *World) plantMeadows(m *Map) {
+	m.ensureBloom()
+	r := e.NewRand(uint64(m.Seed) + 919)
+	nearBuilt := func(x, y int) bool {
+		for dy := -2; dy <= 2; dy++ {
+			for dx := -2; dx <= 2; dx++ {
+				if m.In(x+dx, y+dy) && m.BldAt(x+dx, y+dy) >= 0 {
+					return true
+				}
+			}
+		}
+		return false
+	}
+	patches := m.W * m.H / 160
+	for i := 0; i < patches; i++ {
+		cx, cy := r.Intn(m.W), r.Intn(m.H)
+		if m.At(cx, cy) != TGrass || nearBuilt(cx, cy) {
+			continue
+		}
+		rx := 1.4 + r.Float()*2.4
+		ry := 1.0 + r.Float()*1.4
+		set := uint8(1 + r.Intn(5))
+		for y := cy - 3; y <= cy+3; y++ {
+			for x := cx - 4; x <= cx+4; x++ {
+				if !m.In(x, y) || m.At(x, y) != TGrass || w.objAtTile(m, x, y) != nil || nearBuilt(x, y) {
+					continue
+				}
+				dx, dy := float64(x-cx)/rx, float64(y-cy)/ry
+				if dx*dx+dy*dy <= 1 {
+					m.Bloom[y*m.W+x] = set
+				}
+			}
+		}
+	}
+}
+
+// flower colour sets: petal, petal shade, highlight
+var bloomSets = [6][3]uint32{
+	{},
+	{0xf06a8a, 0xc04466, 0xffc8d4}, // rose
+	{0x8a7af0, 0x5e4ec4, 0xd8d0ff}, // violet
+	{0xf4d23a, 0xc89a1a, 0xfff2b0}, // buttercup
+	{0xf4f4f0, 0xb8c4cc, 0xffffff}, // daisy
+	{0x5aa8f0, 0x3a72c4, 0xc8e6ff}, // cornflower
+}
+
+// flower mask, 5x5: 1 petal, 2 highlight, 3 shade, 4 centre
+var bloomMask = [5][5]uint8{
+	{0, 1, 1, 1, 0},
+	{1, 2, 1, 1, 3},
+	{1, 1, 4, 1, 3},
+	{1, 1, 1, 3, 3},
+	{0, 3, 3, 3, 0},
+}
+
+// bloomPixel paints flower-bed pixels: flowers on an 8x8 lattice with
+// alternate rows offset, each drawn from the tile its centre sits in.
+func (g *gbake) bloomPixel(px, py int) (uint32, bool) {
+	if len(g.m.Bloom) == 0 || g.pal.Snowy {
+		return 0, false
+	}
+	row := int(math.Floor(float64(py) / 8))
+	oy := py - row*8
+	shift := (row & 1) * 4
+	col := int(math.Floor(float64(px+shift) / 8))
+	ox := px + shift - col*8
+	ccx, ccy := col*8-shift+4, row*8+3
+	set := g.m.bloomAt(ccx/AS, ccy/AS)
+	if set == 0 {
+		return 0, false
+	}
+	mx, my := ox-2, oy-1
+	if my == 5 && mx >= 1 && mx <= 3 {
+		return hx(g.pal.Grass[1]), true // the little shadow under each flower
+	}
+	if mx < 0 || mx > 4 || my < 0 || my > 4 {
+		// leaves between the flowers
+		if (ox == 0 || ox == 7) && oy == 4 {
+			return hx(g.pal.Grass[1]), true
+		}
+		return 0, false
+	}
+	k := bloomMask[my][mx]
+	if k == 0 {
+		return 0, false
+	}
+	cs := bloomSets[set]
+	// a mixed bed: neighbouring flowers in a set alternate two shades
+	if set == 1 && (col+row)%3 == 0 {
+		cs = bloomSets[3]
+	}
+	switch k {
+	case 2:
+		return hx(cs[2]), true
+	case 3:
+		return hx(cs[1]), true
+	case 4:
+		return hx(0xf8d040), true
+	}
+	return hx(cs[0]), true
+}

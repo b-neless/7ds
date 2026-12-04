@@ -32,8 +32,8 @@ type GroundPal struct {
 }
 
 var palSummer = GroundPal{
-	Grass:   [5]uint32{0x2a8048, 0x4cb862, 0x64cc7a, 0x84dc92, 0xb4eeb8},
-	Path:    [4]uint32{0xbc8e5a, 0xe4c288, 0xf2d6a0, 0xcca472},
+	Grass:   [5]uint32{0x2e8a58, 0x4ab874, 0x5ec886, 0x7ad69a, 0xa4e6b8},
+	Path:    [4]uint32{0xb89c64, 0xe2d29c, 0xf0e4b8, 0xcbb67e},
 	Sand:    [3]uint32{0xdcbe7a, 0xf2dc9c, 0xfaecbc},
 	Pave:    [4]uint32{0xa29a8c, 0xc6beae, 0xd8d1c2, 0xeae5d8},
 	Water:   [5]uint32{0x2a6898, 0x3c88cc, 0x58a8e4, 0x88c8f2, 0xe4f6ff},
@@ -60,7 +60,7 @@ var palWinter = GroundPal{
 }
 
 var palSpring = GroundPal{
-	Grass: [5]uint32{0x2a8a58, 0x50c472, 0x6cd88a, 0x8ce6a2, 0xbaf4c8},
+	Grass: [5]uint32{0x308c5c, 0x4eba78, 0x62ca8a, 0x7ed89e, 0xa8e8bc},
 	Path:  palSummer.Path, Sand: palSummer.Sand, Pave: palSummer.Pave, Water: palSummer.Water,
 	Farm: palSummer.Farm, Rock: palSummer.Rock, Flowers: true,
 }
@@ -130,7 +130,13 @@ func (g *gbake) edge(tx, ty, lx, ly, pc int) (int, float64) {
 	}
 	hc, vc, dc := g.cls(tx+qx, ty), g.cls(tx, ty+qy), g.cls(tx+qx, ty+qy)
 	fh, fv, fd := hc > pc && hc != cNone, vc > pc && vc != cNone, dc > pc && dc != cNone
-	const inset, R = 2.0, 4.0
+	// clean, rounded borders: road corners are soft and ponds and river
+	// bends are properly round rather than tile-square
+	const inset = 2.0
+	R := 5.0
+	if pc == cWater {
+		R = 6.5
+	}
 	fc := cNone
 	d := 99.0
 	switch {
@@ -163,9 +169,10 @@ func (g *gbake) tuft(px, py int, horiz bool) float64 {
 	if horiz {
 		k = px
 	}
-	h := e.Rnd01(k/3, 0, g.sd+91)
-	if h > 0.72 {
-		return 1
+	// a gentle, regular scallop rather than random notches
+	_ = g
+	if (k/4)%3 == 0 && k%4 != 0 && k%4 != 3 {
+		return 0.6
 	}
 	return 0
 }
@@ -177,71 +184,41 @@ func (g *gbake) tex(c int, t Tile, px, py int) uint32 {
 	lx, ly := px%AS, py%AS
 	switch c {
 	case cGrass:
-		base := p.Grass[2]
-		// tufts: little two-blade marks on a per-tile pattern
-		th := e.Rnd01(tx, ty, g.sd+3)
-		for i := 0; i < 3; i++ {
-			cx := int(e.Rnd01(tx*3+i, ty, g.sd+4)*12) + 2
-			cy := int(e.Rnd01(tx, ty*3+i, g.sd+5)*11) + 3
-			if th < 0.25 && i > 0 {
-				break
-			}
-			dx, dy := lx-cx, ly-cy
-			if p.Snowy {
-				if dy == 0 && (dx == 0 || dx == 1) {
-					return hx(p.Grass[1])
-				}
-				continue
-			}
-			if (dy == 0 && (dx == -1 || dx == 1)) || (dy == -1 && (dx == -2 || dx == 2)) {
+		if c, ok := g.bloomPixel(px, py); ok {
+			return c
+		}
+		// handheld-style grass: one calm base colour with a regular, quiet
+		// pattern of tiny tufts, two layouts alternating tile by tile
+		if p.Snowy {
+			if (lx+ly*3)%13 == 0 {
 				return hx(p.Grass[1])
 			}
-			if dy == 1 && dx >= -1 && dx <= 1 {
-				return hx(p.Grass[1])
+			return hx(p.Grass[2])
+		}
+		alt := (tx+ty)%2 == 1
+		marks := [][2]int{{3, 4}, {11, 3}, {7, 10}, {14, 12}}
+		if alt {
+			marks = [][2]int{{5, 2}, {13, 7}, {2, 11}, {9, 13}}
+		}
+		for _, mk := range marks {
+			dx, dy := lx-mk[0], ly-mk[1]
+			if dy == 0 && (dx == -1 || dx == 1) {
+				return hx(p.Grass[3])
 			}
-			if dy == -1 && (dx == -1 || dx == 1) {
+			if dy == 1 && dx == 0 {
 				return hx(p.Grass[3])
 			}
 		}
-		if e.Rnd01(px, py, g.sd+6) > 0.985 {
-			return hx(p.Grass[4])
-		}
-		// broad patches of lusher and drier grass, clover and tiny flowers
-		if !p.Snowy {
-			n := e.ValueNoise(float64(px)*0.045, float64(py)*0.05, g.sd+90)
-			if n > 0.68 {
-				if e.Rnd01(px/2, py/2, g.sd+91) < 0.5 {
-					return hx(p.Grass[3])
-				}
-			} else if n < 0.3 {
-				if e.Rnd01(px, py, g.sd+92) < 0.35 {
-					return hx(e.Mix(p.Grass[2], 0xc8b060, 0.35))
-				}
-			}
-			if e.Rnd01(px/3, py/3, g.sd+93) > 0.992 && (px+py)%3 == 0 {
-				return hx([]uint32{0xf4f0f0, 0xf0d040, 0xe8a0d0}[(px/3+py/3)%3])
-			}
-		}
-		if t == TPlateau && (lx+ly*3)%11 == 0 && e.Rnd01(px/4, py/4, g.sd+7) > 0.6 {
+		if t == TPlateau && (lx+ly*5)%17 == 0 {
 			return hx(p.Grass[3])
 		}
-		return hx(base)
+		return hx(p.Grass[2])
 	case cDirt:
-		n := e.Rnd01(px, py, g.sd+8)
-		// pebbles
-		if e.Rnd01(px/4, py/4, g.sd+9) > 0.9 {
-			ax, ay := px%4, py%4
-			if ax == 1 && ay == 1 {
-				return hx(p.Path[2])
-			}
-			if (ax == 2 && ay == 1) || (ax == 1 && ay == 2) || (ax == 2 && ay == 2) {
-				return hx(p.Path[3])
-			}
-		}
-		if n > 0.93 {
+		// a packed sandy road: regular fine grains, no noise
+		if (px%4 == 1 && py%4 == 1) && (px/4+py/4)%2 == 0 {
 			return hx(p.Path[3])
 		}
-		if n < 0.05 {
+		if (px%6 == 4 && py%6 == 3) && (px/6+py/6)%3 == 0 {
 			return hx(p.Path[2])
 		}
 		return hx(p.Path[1])

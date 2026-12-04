@@ -129,6 +129,39 @@ func panel(fb *Img, x, y, w, h int) {
 	}
 }
 
+// Handheld-style message windows: a white page in a rounded blue-grey frame
+// with dark grey lettering and a soft grey drop shadow. Conversations use
+// these so speech reads big and clean against the scene.
+var (
+	dsFill   = e.Hex(0xf8f8f4)
+	dsInk    = e.Hex(0x45454e)
+	dsShadow = e.Hex(0xc6c8c2)
+	dsBand   = e.Hex(0x8a9ab4)
+	dsEdge   = e.Hex(0x343c4e)
+	dsLight  = e.Hex(0xdce4ee)
+	dsAccent = e.Hex(0xd04838)
+)
+
+func dsBox(fb *Img, x, y, w, h int) {
+	fb.BlendRect(x+2, y+3, w, h, 0x60000000)
+	// rounded outline: corners cut by two pixels
+	fb.FillRect(x+2, y, w-4, h, dsEdge)
+	fb.FillRect(x, y+2, w, h-4, dsEdge)
+	fb.FillRect(x+1, y+1, w-2, h-2, dsEdge)
+	fb.FillRect(x+2, y+1, w-4, h-2, dsBand)
+	fb.FillRect(x+1, y+2, w-2, h-4, dsBand)
+	fb.FillRect(x+2, y+2, w-4, 1, dsLight)
+	fb.FillRect(x+4, y+4, w-8, h-8, dsEdge)
+	fb.FillRect(x+5, y+5, w-10, h-10, dsFill)
+	// the frame's right end, like a scroll's rolled edge
+	fb.FillRect(x+w-12, y+5, 7, h-10, e.Hex(0xe4e8ec))
+	fb.FillRect(x+w-12, y+5, 1, h-10, e.Hex(0xc8ced8))
+}
+
+func dsText(fb *Img, x, y int, s string, sc int) {
+	fb.TextShadow(x, y, s, dsInk, dsShadow, sc)
+}
+
 // darkPanel: the light-weight HUD frame.
 func darkPanel(fb *Img, x, y, w, h int) {
 	fb.BlendRect(x, y, w, h, 0xd8181c26)
@@ -658,11 +691,13 @@ func (d *Dialogue) Name() string { return "dialogue" }
 func (d *Dialogue) Update(g *Game) bool {
 	if d.pages == nil {
 		var lines []string
-		for _, l := range e.Wrap(d.Text, 470) {
-			lines = append(lines, l)
+		ww := dlgTextW
+		if d.Who != nil && d.Who.Sheet != nil {
+			ww -= 88
 		}
-		for i := 0; i < len(lines); i += 5 {
-			d.pages = append(d.pages, strings.Join(lines[i:min(i+5, len(lines))], "\n"))
+		lines = append(lines, e.Wrap(d.Text, ww/2)...)
+		for i := 0; i < len(lines); i += 3 {
+			d.pages = append(d.pages, strings.Join(lines[i:min(i+3, len(lines))], "\n"))
 		}
 		if len(d.pages) == 0 {
 			d.pages = []string{""}
@@ -705,30 +740,53 @@ func (d *Dialogue) OnClose(g *Game) {
 	}
 }
 
+// dialogue window geometry: wide and low, text at double size
+const (
+	dlgX     = 16
+	dlgH     = 84
+	dlgTextW = ScreenW - 2*dlgX - 34
+)
+
 func (d *Dialogue) Draw(g *Game, fb *Img) {
 	if d.pages == nil {
 		return
 	}
-	x, y, w, h := 20, ScreenH-96, ScreenW-40, 86
-	panel(fb, x, y, w, h)
-	tx := x + 12
+	x, y, w, h := dlgX, ScreenH-dlgH-8, ScreenW-2*dlgX, dlgH
+	tx := x + 16
 	if d.Who != nil && d.Who.Sheet != nil {
+		// the speaker's portrait stands on the window's left end
 		talking := int(d.shown) < len(d.pages[d.page]) && int(g.Time*8)%2 == 0
 		pt := d.Who.Sheet.Portrait(talking, d.mood)
-		fb.FillRect(x+6, y+4, 80, 78, e.Hex(0x2a3a52))
-		fb.FillRect(x+6, y+44, 80, 38, e.Hex(0x24304a))
-		fb.DrawRegion(pt, 0, 0, 80, 78, x+6, y+4)
-		fb.RectLine(x+5, y+3, 82, 80, uiFrame)
-		tx = x + 96
+		px, py := x+4, y-12
+		fb.FillRect(px-1, py-1, 84, 86, dsEdge)
+		fb.FillRect(px, py, 82, 84, dsBand)
+		fb.FillRect(px+1, py+1, 80, 82, e.Hex(0xcfe0ee))
+		fb.FillRect(px+1, py+50, 80, 33, e.Hex(0xb8cce0))
+		fb.DrawRegion(pt, 0, 0, 80, 80, px+1, py+3)
+		dsBox(fb, x+88, y, w-88, h)
+		tx = x + 88 + 14
+	} else {
+		dsBox(fb, x, y, w, h)
 	}
 	if d.Title != "" {
-		fb.Text(tx, y+8, d.Title, uiSel, 1)
+		// the speaker's name on a tab above the window
+		tw := e.TextWidth(d.Title) + 14
+		bx := tx - 6
+		fb.FillRect(bx, y-13, tw, 14, dsEdge)
+		fb.FillRect(bx+1, y-12, tw-2, 13, dsBand)
+		fb.FillRect(bx+2, y-11, tw-4, 11, dsFill)
+		fb.TextShadow(bx+7, y-9, d.Title, e.Hex(0x2e5aa8), dsShadow, 1)
 	}
 	page := d.pages[d.page]
 	n := int(math.Min(d.shown, float64(len(page))))
-	fb.Text(tx, y+22, page[:n], uiInk, 1)
-	if n >= len(page) && int(g.Time*3)%2 == 0 {
-		fb.Text(x+w-16, y+h-14, string(e.GlyphArrow), uiSel, 1)
+	dsText(fb, tx, y+12, page[:n], 2)
+	if n >= len(page) {
+		// a bobbing red cursor when the page is done
+		bob := int(g.Time*4) % 2
+		cx, cy := x+w-26, y+h-18+bob
+		for i := 0; i < 4; i++ {
+			fb.FillRect(cx+i, cy+i, 7-2*i, 1, dsAccent)
+		}
 	}
 }
 
@@ -779,10 +837,9 @@ func (m *Wheel) Update(g *Game) bool {
 		m.sel = (m.sel - 1 + n) % n
 		w.Sound("ui", nil)
 	}
-	cx, cy := g.worldToScreenUp(npc.X, npc.Y, 20)
 	for i := range m.opts {
-		x, y := m.pos(i, cx, cy)
-		if mouseIn(g, x-50, y-6, 100, 13) {
+		x, y, w0, h0 := m.rowRect(i)
+		if mouseIn(g, x, y, w0, h0) {
 			if in.MouseMoved {
 				m.sel = i
 			}
@@ -829,57 +886,113 @@ func (m *Wheel) choose(g *Game, i int) bool {
 	return false
 }
 
-func (m *Wheel) pos(i, cx, cy int) (int, int) {
-	n := len(m.opts)
-	a := -math.Pi/2 + float64(i)/float64(n)*math.Pi*2
-	rx, ry := 150.0, 92.0
-	x := cx + int(math.Cos(a)*rx)
-	y := cy + int(math.Sin(a)*ry)
-	x = max(70, min(ScreenW-70, x))
-	y = max(16, min(ScreenH-110, y))
-	return x, y
+// The interaction window: a portrait card for who you're facing (name,
+// role, mood, what they're doing, how they feel about you) beside a single
+// column of choices, docked at the bottom right so the scene stays visible.
+const (
+	wheelW    = 230
+	wheelRowH = 15
+)
+
+func (m *Wheel) frame() (x, y, w, h int) {
+	rows := len(m.opts)
+	h = 12 + rows*wheelRowH + 8
+	w = wheelW
+	x = ScreenW - w - 10
+	y = ScreenH - 40 - h
+	if y < 84 {
+		y = 84
+	}
+	return
+}
+
+func (m *Wheel) rowRect(i int) (int, int, int, int) {
+	x, y, w, _ := m.frame()
+	return x + 8, y + 10 + i*wheelRowH, w - 16, wheelRowH - 1
 }
 
 func (m *Wheel) Draw(g *Game, fb *Img) {
-	if !m.init || g.UI.top() != Panel(m) {
-		if g.UI.top() != Panel(m) {
-			return
-		}
+	if g.UI.top() != Panel(m) {
+		return
 	}
 	npc := m.NPC
-	cx, cy := g.worldToScreenUp(npc.X, npc.Y, 20)
-	fb.BlendRect(0, 0, ScreenW, ScreenH, 0x40000000)
-	// header card
 	n := npc.NPC
-	title := npc.Name
-	sub := ""
+	// the card: portrait, name, role and mood, relationship
+	cx0, cy0 := 10, ScreenH-44-108
+	dsBox(fb, cx0, cy0, 300, 104)
+	if npc.Sheet != nil {
+		mood := 0
+		if n != nil {
+			_, mood = n.Mood()
+		}
+		pt := npc.Sheet.Portrait(false, mood)
+		fb.FillRect(cx0+8, cy0+10, 82, 84, dsBand)
+		fb.FillRect(cx0+9, cy0+11, 80, 82, e.Hex(0xcfe0ee))
+		fb.FillRect(cx0+9, cy0+60, 80, 33, e.Hex(0xb8cce0))
+		fb.DrawRegion(pt, 0, 0, 80, 80, cx0+9, cy0+13)
+	}
+	tx := cx0 + 98
+	fb.TextShadow(tx, cy0+11, npc.Name, e.Hex(0x2e5aa8), dsShadow, 1)
 	if n != nil {
 		mood, _ := n.Mood()
 		r := n.R(g.W.Player.ID)
-		sub = fmt.Sprintf("%s · %s · %s", n.Title, mood, n.Act.labelOr("idle"))
-		hearts := int((r.Aff + 100) / 40)
-		title += "  " + strings.Repeat(string(e.GlyphHeart), max(0, hearts))
+		dsText(fb, tx, cy0+25, n.Title, 1)
+		act := n.Act.labelOr("idle")
+		dsText(fb, tx, cy0+37, "Feeling "+mood+", "+act, 1)
+		// how they regard you, as words and a gauge rather than a number
+		feel := "a stranger to them"
+		switch {
+		case r.Aff > 60:
+			feel = "a dear friend"
+		case r.Aff > 30:
+			feel = "a friend"
+		case r.Aff > 8:
+			feel = "on good terms"
+		case r.Aff < -40:
+			feel = "disliked"
+		case r.Aff < -10:
+			feel = "not trusted"
+		case r.Fam > 10:
+			feel = "an acquaintance"
+		}
+		dsText(fb, tx, cy0+60, "You are "+feel+".", 1)
+		gx, gy := tx, cy0+76
+		fb.FillRect(gx-1, gy-1, 182, 7, dsEdge)
+		fb.FillRect(gx, gy, 180, 5, e.Hex(0xe0e4ea))
+		mid := gx + 90
+		v := int(e.Clamp(r.Aff, -100, 100) * 0.9)
+		if v < 0 {
+			fb.FillRect(mid+v, gy, -v, 5, e.Hex(0xd85050))
+		} else {
+			fb.FillRect(mid, gy, v, 5, e.Hex(0x4cb860))
+		}
+		fb.FillRect(mid, gy-2, 1, 9, dsEdge)
 	}
-	tw := max(e.TextWidth(title), e.TextWidth(sub)) + 20
-	darkPanel(fb, ScreenW/2-tw/2, 6, tw, 28)
-	fb.TextCentered(ScreenW/2, 10, title, e.Hex(0xffe0a0), 1)
-	fb.TextCentered(ScreenW/2, 21, sub, e.Hex(0xc8c0b0), 1)
+	// the choices, with a pointing cursor
+	x, y, w, h := m.frame()
+	dsBox(fb, x, y, w, h)
 	for i, o := range m.opts {
-		x, y := m.pos(i, cx, cy)
-		w := e.TextWidth(o.label) + 14
-		bg := e.Hex(0x2a2030)
-		fg := e.Hex(0xe8dcc0)
-		if i == m.sel {
-			bg = e.Hex(0x9a3a2a)
-			fg = e.Hex(0xffffff)
+		rx, ry, rw, rh := m.rowRect(i)
+		sel := i == m.sel
+		if sel {
+			fb.FillRect(rx+2, ry, rw-12, rh, e.Hex(0xe2ecf8))
 		}
-		fb.BlendRect(x-w/2, y-6, w, 13, e.WithAlpha(bg, 230))
-		fb.RectLine(x-w/2, y-6, w, 13, e.WithAlpha(0xc8a040, 220))
-		fb.Text(x-w/2+7, y-3, o.label, fg, 1)
-		if i == m.sel {
-			fb.Line(cx, cy, x, y, e.WithAlpha(0xc8a040, 120))
+		lbl := o.label
+		for e.TextWidth(lbl) > rw-30 && len(lbl) > 4 {
+			lbl = lbl[:len(lbl)-2]
 		}
+		if lbl != o.label {
+			lbl += ".."
+		}
+		if sel {
+			ax, ay := rx+5, ry+3
+			for k := 0; k < 4; k++ {
+				fb.FillRect(ax+k, ay+k, 1, 8-2*k, dsEdge)
+			}
+		}
+		dsText(fb, rx+14, ry+4, lbl, 1)
 	}
+	fb.Text(cx0+98, cy0+89, "Up/Down choose, E or click to say, Esc leave", e.Hex(0x8a8e98), 1)
 }
 
 func (a *Activity) labelOr(def string) string {

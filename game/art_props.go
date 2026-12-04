@@ -380,6 +380,8 @@ func PaintStall(awn uint32, goods int, frame int) *Img {
 			c = []uint32{0x6aa84a, 0x8ad06a, 0xc06ad0}[i%3]
 		case 2:
 			c = []uint32{0x9aa8b8, 0xc8d0dc, 0x8a6a4a}[i%3]
+		case 4: // fish laid on ice
+			c = []uint32{0x8ab4d0, 0xb8d4e8, 0x6a94b8}[i%3]
 		default:
 			c = []uint32{0xc8883a, 0xe0b060, 0xf0dcb0}[i%3]
 		}

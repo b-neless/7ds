@@ -478,9 +478,7 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 	case OBars:
 		return ""
 	case OStall:
-		if w.ByName["Elsie Ironvale"] != nil {
-			return ""
-		}
+		return w.stallAction(a, o)
 	}
 	return ""
 }
@@ -495,6 +493,11 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 	}
 	if o.Kind == ODig {
 		return w.dig(a, o)
+	}
+	if o.Kind == OStall {
+		if m, ok := w.buyAtStall(a, o); ok {
+			return m
+		}
 	}
 	if o.Kind == OAltar && w.altarRelicReady() {
 		return w.altarRelic(a)

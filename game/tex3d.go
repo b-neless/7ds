@@ -375,50 +375,96 @@ func innerWallTex(st BStyle) *Img {
 
 // roofTex: shingles, thatch or slate in the building's roof colour, with a
 // light top edge on every course.
+// roofTex paints bold handheld-style roofing: big readable shingles with a
+// hard shadow under each course and a bright top edge, rather than fine
+// noise that turns into a flat wall of colour from above.
 func roofTex(st BStyle) *Img {
-	key := "roof" + itoa(st.Roof) + itoa(int(st.RoofC))
+	key := "roof2" + itoa(st.Roof) + itoa(int(st.RoofC))
 	return cachedTex(key, func() *Img {
-		m := e.NewImage(32, 32)
 		rc := e.Hex(st.RoofC)
-		for y := 0; y < 32; y++ {
-			for x := 0; x < 32; x++ {
-				c := rc
-				switch st.Roof {
-				case 1: // thatch: long straws in bundles
-					if (x*3+y)%7 == 0 || e.Rnd01(x, y/3, 55) < 0.12 {
-						c = e.Shade(rc, 0.78)
-					} else if (x+y*2)%9 == 0 {
-						c = e.Lighten(rc, 0.14)
-					}
-					if y%8 == 7 {
-						c = e.Shade(rc, 0.7)
-					}
-				case 2: // slate: small grey tiles
-					row := y / 4
-					off := (row % 2) * 3
-					if y%4 == 3 {
-						c = e.Shade(rc, 0.62)
-					} else if (x+off)%6 == 0 {
-						c = e.Shade(rc, 0.78)
-					} else if y%4 == 0 {
-						c = e.Lighten(rc, 0.16)
-					} else if e.Rnd01((x+off)/6, row, 56) < 0.25 {
-						c = e.Shade(rc, 0.9)
-					}
-				default: // shingles with rounded ends
-					row := y / 5
+		dark := e.Shade(rc, 0.52)
+		line := e.Shade(rc, 0.66)
+		hi := e.Lighten(rc, 0.22)
+		mid := e.Lighten(rc, 0.08)
+		switch st.Roof {
+		case 1: // thatch: thick rounded bundles in courses
+			m := e.NewImage(32, 24)
+			for y := 0; y < 24; y++ {
+				for x := 0; x < 32; x++ {
+					row := y / 8
+					ly := y % 8
 					off := (row % 2) * 4
 					lx := (x + off) % 8
-					ly := y % 5
-					if ly == 4 || (lx == 0 && ly > 0) {
-						c = e.Shade(rc, 0.62)
-					} else if ly == 0 {
-						c = e.Lighten(rc, 0.2)
-					} else if lx == 1 || ly == 1 {
-						c = e.Lighten(rc, 0.08)
-					} else if e.Rnd01((x+off)/8, row, 57) < 0.25 {
-						c = e.Shade(rc, 0.9)
+					c := rc
+					edge := 5.5 + 1.8*math.Sqrt(math.Max(0, 1-math.Pow((float64(lx)-3.5)/4, 2)))
+					switch {
+					case float64(ly) > edge:
+						c = dark
+					case float64(ly) > edge-1:
+						c = line
+					case ly == 0 || (ly == 1 && lx > 1 && lx < 6):
+						c = hi
+					case lx == 0:
+						c = line
+					case (x*3+y)%5 == 0:
+						c = e.Shade(rc, 0.86)
+					case lx == 1 || lx == 2:
+						c = mid
 					}
+					m.Set(x, y, c)
+				}
+			}
+			return m
+		case 2: // slate: neat rectangular tiles
+			m := e.NewImage(32, 30)
+			for y := 0; y < 30; y++ {
+				for x := 0; x < 32; x++ {
+					row := y / 5
+					ly := y % 5
+					off := (row % 2) * 4
+					lx := (x + off) % 8
+					c := rc
+					switch {
+					case ly == 4:
+						c = dark
+					case lx == 0:
+						c = line
+					case ly == 0:
+						c = hi
+					case lx == 1:
+						c = mid
+					case lx >= 6 && ly >= 2:
+						c = e.Shade(rc, 0.88)
+					}
+					m.Set(x, y, c)
+				}
+			}
+			return m
+		}
+		// clay or wood shingles with round-bottomed ends
+		m := e.NewImage(40, 36)
+		for y := 0; y < 36; y++ {
+			for x := 0; x < 40; x++ {
+				row := y / 6
+				ly := y % 6
+				off := (row % 2) * 5
+				lx := (x + off) % 10
+				cx := (float64(lx) - 4.5) / 5
+				edge := 3.2 + 2.2*math.Sqrt(math.Max(0, 1-cx*cx))
+				c := rc
+				switch {
+				case float64(ly) > edge:
+					c = dark
+				case float64(ly) > edge-1:
+					c = line
+				case lx == 0 && ly < 4:
+					c = line
+				case ly == 0:
+					c = hi
+				case lx == 1 || (ly == 1 && lx < 6):
+					c = mid
+				case lx >= 7 && ly >= 2:
+					c = e.Shade(rc, 0.88)
 				}
 				m.Set(x, y, c)
 			}

@@ -4,6 +4,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -572,5 +573,64 @@ func TestArrestFlow(t *testing.T) {
 	w.ResolveArrest(0) // can't pay -> cells
 	if w.Crime.Jailed <= 0 || w.BuildingAt(p.Map, p.X, p.Y) != w.BuildingByKind(BWarden) {
 		t.Fatal("not jailed")
+	}
+}
+
+// Market stalls are staffed by producers who sell from their own packs.
+func TestMarketStalls(t *testing.T) {
+	w := newTestWorld(t)
+	for _, n := range []string{"Produce stall", "Fish stall", "Herb stall", "Woodware stall"} {
+		if w.stallNamed(n) == nil {
+			t.Fatalf("no %s in the plaza", n)
+		}
+	}
+	var fisher *Actor
+	for _, a := range w.Actors {
+		if a.NPC != nil && a.NPC.Role == RoleFisher {
+			fisher = a
+		}
+	}
+	if fisher == nil {
+		t.Skip("no fisher in this roster")
+	}
+	fisher.Inv.Add(IFish, 6)
+	st := w.stallNamed("Fish stall")
+	manned := false
+	for i := 0; i < 6 && !manned; i++ {
+		runUntil(w, 9.2, w.Day())
+		for end := w.Clock + 240; w.Clock < end && !manned; {
+			w.Step(tick)
+			manned = w.stallKeeper(st) == fisher
+		}
+		if !manned {
+			w.Clock = math.Floor(w.Clock/1440)*1440 + 1440 + 6*60
+			w.newDay()
+			fisher.Inv.Add(IFish, 6)
+		}
+	}
+	if !manned {
+		t.Fatal("the fisher never set up at the fish stall")
+	}
+	p := w.Player
+	p.Coins = 100
+	lbl := w.stallAction(p, st)
+	if !strings.HasPrefix(lbl, "Buy River trout") {
+		t.Fatalf("stall label %q", lbl)
+	}
+	before, fishBefore := p.Coins, fisher.Inv.Count(IFish)
+	msg := w.UseObject(p, st)
+	if p.Inv.Count(IFish) != 1 || p.Coins >= before || fisher.Inv.Count(IFish) != fishBefore-1 {
+		t.Fatalf("buying failed: %q coins %d->%d", msg, before, p.Coins)
+	}
+	// no keeper, no sale
+	p.Coins = 0
+	if m := w.UseObject(p, st); !strings.Contains(m, "afford") {
+		t.Fatalf("bought with no money: %q", m)
+	}
+	empty := w.stallNamed("Woodware stall")
+	if w.stallKeeper(empty) == nil {
+		if m := w.UseObject(p, empty); !strings.Contains(m, "Nobody") {
+			t.Fatalf("bought from an empty stall: %q", m)
+		}
 	}
 }

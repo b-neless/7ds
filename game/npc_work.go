@@ -596,6 +596,18 @@ func (w *World) farmerLoop(_ *World, a *Actor) []*Step {
 	if crate != nil {
 		produce = crate.Items[ICarrot] + crate.Items[ICabbage] + crate.Items[IWheat]
 	}
+	// market mornings: load a basket from the produce crate and sell it
+	if h := w.Hour(); h >= 8 && h < 12 && crate != nil {
+		for _, id := range []ItemID{ICarrot, ICabbage} {
+			if a.Inv.Count(id) < 2 && crate.Items[id] >= 3 {
+				crate.Items[id] -= 2
+				a.Inv.Add(id, 2)
+			}
+		}
+		if st := w.hawkSteps(a, "Produce stall", 1); st != nil && w.Rng.Chance(0.6) {
+			return st
+		}
+	}
 	if produce >= 8 && w.Hour() > 13 {
 		return w.deliverSteps(a, crate, []ItemID{ICarrot, ICabbage}, w.BuildingByKind(BTavern), 4)
 	}
@@ -726,6 +738,9 @@ func (w *World) deliverSteps(a *Actor, from *Object, items []ItemID, to *Buildin
 }
 
 func (w *World) fisherLoop(_ *World, a *Actor) []*Step {
+	if st := w.hawkSteps(a, "Fish stall", 2); st != nil && w.Rng.Chance(0.7) {
+		return st
+	}
 	if a.Inv.Count(IFish) >= 4 && w.Hour() >= 13 {
 		return w.deliverSteps(a, nil, []ItemID{IFish}, w.BuildingByKind(BTavern), 6)
 	}
@@ -763,19 +778,23 @@ func (w *World) herbLoop(_ *World, a *Actor) []*Step {
 			})}
 		}
 	}
-	for _, o := range w.Over.Objects {
-		if o.Kind == OStall && o.Name == "Herb stall" {
-			return []*Step{goObjSpot(o, 0), useTick(AnIdle, HNone, 50, func(w *World, a *Actor, dm float64) {
-				if a.BubbleT <= 0 && w.Rng.Chance(dm*0.06) {
-					a.Say(pickStr(w, "Silverleaf! Good for cuts and colds!", "Remedies, fresh this morning!", "Feeling poorly? I can help."), 3)
-				}
-			}, nil)}
-		}
+	if st := w.hawkSteps(a, "Herb stall", 1); st != nil {
+		return st
 	}
 	return []*Step{waitS(10)}
 }
 
 func (w *World) woodLoop(_ *World, a *Actor) []*Step {
+	if a.Inv.Count(IFirewood) < 3 && w.Hour() >= 9 && w.Hour() < 12 {
+		// take an armful from the woodpile to sell
+		if c := w.objNamedKind(w.Over, OCrate, 34, 15); c != nil && c.Items[IFirewood] >= 6 {
+			c.Items[IFirewood] -= 4
+			a.Inv.Add(IFirewood, 4)
+		}
+	}
+	if st := w.hawkSteps(a, "Woodware stall", 1); st != nil && w.Rng.Chance(0.6) {
+		return st
+	}
 	crate := w.objNamedKind(w.Over, OCrate, 34, 15)
 	if crate != nil && crate.Items[IFirewood] >= 10 && w.Hour() > 12 {
 		if w.Rng.Chance(0.5) {

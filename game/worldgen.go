@@ -262,6 +262,7 @@ func GenerateWorld(seed uint64) *World {
 	w.placeRelics(m, w.Maps["mine"])
 	w.genBarrows(m, uint32(seed)+77)
 	w.reshapeSquare(m)
+	w.plantMeadows(m)
 	w.applySeason(true)
 	return w
 }
@@ -594,7 +595,7 @@ func (w *World) decorateSquare(m *Map) {
 		col   uint32
 		goods int
 		name  string
-	}{{51, 49, 0xb83c3c, 0, "Fruit stall"}, {68, 49, 0x3c9a5a, 1, "Herb stall"}}
+	}{{51, 49, 0xb83c3c, 0, "Produce stall"}, {68, 49, 0x3c9a5a, 1, "Herb stall"}, {55, 50, 0x3c6eb8, 4, "Fish stall"}, {64, 50, 0xd88a2a, 3, "Woodware stall"}}
 	for _, s := range stalls {
 		o := w.put(m, OStall, s.x, s.y, 2, 1, &Art{Frames: []*Img{PaintStall(s.col, s.goods, 0), PaintStall(s.col, s.goods, 1)}, OX: 38, OY: 64})
 		o.Name = s.name
