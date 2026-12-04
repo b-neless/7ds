@@ -1795,3 +1795,47 @@ func TestDeedsAndFamilyTree(t *testing.T) {
 		t.Fatal("deeds tab doesn't list every deed")
 	}
 }
+
+// Beginnings: each way of starting a life sets it up differently, and only
+// the traveller and the soldier begin with the Wardens' story.
+func TestBeginnings(t *testing.T) {
+	start := func(mode int) *Game {
+		g := &Game{Set: DefaultSettings(), SaveDir: t.TempDir(), In: &e.Input{}, R: &Renderer{}}
+		g.UI = newUI(g)
+		pd := NewPlayerData()
+		pd.Start = mode
+		pd.Look = Look{Race: Human, Skin: 0xe2ad80, Top: TopTunic}
+		g.StartNew("Test", pd, 9)
+		return g
+	}
+	trav := start(0)
+	if trav.W.quest("main") == nil {
+		t.Fatal("the traveller has no letter")
+	}
+	orphan := start(1)
+	if orphan.W.quest("main") != nil || orphan.W.Player.Coins > 10 || orphan.W.ByName["Brother Aldo"].NPC.R(orphan.W.Player.ID).Aff < 50 {
+		t.Fatal("the orphan's beginning is wrong")
+	}
+	noble := start(2)
+	if noble.W.Player.Coins < 300 || noble.W.myHorse() == nil {
+		t.Fatal("the noble has no gold or horse")
+	}
+	soldier := start(3)
+	p := soldier.W.Player
+	if p.P.Equip[SlotBody] != IChainShirt || p.P.Injury.Scars == 0 || soldier.W.quest("main") == nil {
+		t.Fatal("the soldier's beginning is wrong")
+	}
+	// someone who didn't come with a letter can still ask to join
+	w := orphan.W
+	rhea := w.ByName["Captain Rhea Stonehart"]
+	found := false
+	for _, o := range orphan.talkOptions(rhea) {
+		if o.label == "I want to join the Wardens" {
+			o.fn()
+			found = true
+		}
+	}
+	if !found || w.questStage("main") != 1 {
+		t.Fatal("couldn't ask to join the Wardens")
+	}
+}

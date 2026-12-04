@@ -310,3 +310,77 @@ func deathPhrase(cause string) string {
 	}
 	return "Died: " + cause
 }
+
+// Beginnings: how a life in the valley starts. Only the traveller arrives
+// with a letter for the Wardens; nobody is obliged to follow any story.
+var StartNames = []string{"Traveller with a letter", "Orphan of the chapel", "Minor noble", "Returning soldier"}
+var StartBlurb = []string{
+	"You arrive with a letter of introduction for the Wardens and a rented room above the Gilded Kettle.",
+	"Brother Aldo raised you at the Chapel of the Dawn. You own almost nothing, and the chapel folk love you.",
+	"A younger child of a Kingsbridge house, with gold, a horse and fine clothes. People bow, and talk behind your back.",
+	"Back from the border wars with a sword, a mail shirt and scars. The Wardens respect you; the Captain knows your name.",
+}
+
+// applyStart shapes the first day of a life.
+func (g *Game) applyStart(w *World, p *Actor) string {
+	pd := p.P
+	switch pd.Start {
+	case 1: // orphan
+		pd.Age = 17
+		p.Coins = 5
+		ch := w.BuildingByKind(BChapel)
+		if ch != nil {
+			x, y := ch.Center()
+			w.Teleport(p, ch.Map, x, y+20)
+		}
+		for _, n := range []string{"Brother Aldo", "Nanette Fairweather"} {
+			if a := w.ByName[n]; a != nil {
+				r := a.NPC.R(p.ID)
+				r.Aff, r.Fam, r.Trust, r.Kin = 65, 90, 60, "ward"
+			}
+		}
+		return "You wake on the chapel cot, as you have every morning you can remember. Brother Aldo is already lighting the candles."
+	case 2: // noble
+		p.Coins = 400
+		pd.RentDays = 10
+		pd.Look.C1, pd.Look.C2, pd.Look.Top = 0x5a2a6a, 0xd9a23a, TopCoat
+		w.RefreshLook(p)
+		h := w.SpawnHorse(w.Over, 0, 0, w.Rng.Intn(len(horseCoats)), horseNames[w.Rng.Intn(len(horseNames))], p.ID)
+		if k := w.buildingNamed("The Gilded Kettle"); k != nil {
+			kx, _ := k.Center()
+			h.X, h.Y = kx+40, float64((k.Y+k.H+2)*TS)
+			h.Horse.HomeX, h.Horse.HomeY = h.X, h.Y
+		}
+		for _, a := range w.Actors {
+			if a.NPC != nil {
+				r := a.NPC.R(p.ID)
+				r.Respect += 15
+				r.Aff -= 4
+			}
+		}
+		return "You wake in the best room at the Kettle. Your horse is stabled outside, and your purse is heavy."
+	case 3: // soldier
+		pd.Age = 30
+		pd.Injury.Scars = 2
+		pd.Resolve += 6
+		pd.Vigor += 4
+		p.Inv.Add(ISword, 1)
+		p.Inv.Add(IChainShirt, 1)
+		pd.Weapon = ISword
+		w.Equip(p, IChainShirt)
+		for _, a := range w.Actors {
+			if a.NPC != nil && a.NPC.Role == RoleWarden {
+				r := a.NPC.R(p.ID)
+				r.Respect += 20
+				r.Aff += 10
+				if a.Name == "Captain Rhea Stonehart" {
+					r.Fam = 40
+				}
+			}
+		}
+		w.StartMainQuest()
+		return "You're back in the valley after three years on the border. The Captain asked to see you at the Warden Post."
+	}
+	w.StartMainQuest()
+	return ""
+}

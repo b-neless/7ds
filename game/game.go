@@ -116,14 +116,20 @@ func (g *Game) StartNew(name string, pd *PlayerData, seed uint64) {
 	}
 	w.StarterKit(p)
 	w.applyRaceAttitudes()
-	w.StartMainQuest()
+	startMsg := g.applyStart(w, p)
 	g.attach(w)
 	g.State = StPlay
 	g.UI.reset()
 	g.fade = 1
 	g.tutorial = 1
+	controls := "\n\nWASD move · E interact · J attack · Space dodge · Q magic · I inventory · U journal · Esc menu"
+	if startMsg != "" {
+		w.Toast("Day 1. "+StartNames[pd.Start]+".", 0xffe0a0)
+		g.UI.Say(nil, "", startMsg+controls)
+		return
+	}
 	w.Toast("Day 1. You wake in a rented room above the Gilded Kettle.", 0xffe0a0)
-	g.UI.Say(nil, "", "You arrived in Thistledown late last night, with a letter for the Wardens in your pack. Downstairs, the tavern is already stirring.\n\nWASD move · E interact · J attack · Space dodge · Q magic · I inventory · U journal · Esc menu")
+	g.UI.Say(nil, "", "You arrived in Thistledown late last night, with a letter for the Wardens in your pack. Downstairs, the tavern is already stirring."+controls)
 }
 
 func (g *Game) attach(w *World) {

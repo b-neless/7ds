@@ -46,7 +46,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Distinct silhouettes per character | Done | Builds, heights; Stoneborn and giants are larger; ears, horns, tails, wings |
 | 8-direction sprites | Changed | 8-direction movement with 4-direction sprites (DS-style) |
 | Animated portraits for dialogue | Done | Talking mouth + moods |
-| Character creation: name, race, body, height, skin, hair, eyes, beard, outfit, colours, headwear, marking, cloak, background, magic | Done | |
+| Character creation: name, race, beginning, body, height, skin, hair, eyes, beard, outfit, colours, headwear, marking, cloak, background, magic | Done | Four beginnings: traveller with a letter, orphan of the chapel, minor noble, returning soldier |
 | 11 playable races with distinct mechanics | Partial | Looks, lifespans, coming of age, magic leanings, stats and passive gifts for all 11; village attitudes per race. Active racial abilities only for Sylph (glide); no flight or transformations |
 
 ## Living NPC simulation (see NPC_SIMULATION.md)

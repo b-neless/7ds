@@ -186,6 +186,13 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			return pickStr(w, "...Fine. I accept your apology. Don't make me regret it.", "Hm. Thank you for saying so.", "Alright. Water under the bridge. Mostly.")
 		})
 	}
+	if npc.Name == "Captain Rhea Stonehart" && w.quest("main") == nil && p.P.Rank == 0 {
+		add("I want to join the Wardens", func() string {
+			w.StartMainQuest()
+			w.setMainStage(1)
+			return "Do you now? Plenty say so. Show me: the dummies in the yard, ten good strikes, and show me your magic three times. Then we'll talk."
+		})
+	}
 	if npc.Name == "Captain Rhea Stonehart" && p.P.Rank >= 1 && p.P.Rank < len(RankNames)-1 {
 		add("Ask for promotion", func() string {
 			next := p.P.Rank + 1

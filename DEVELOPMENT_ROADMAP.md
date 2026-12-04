@@ -209,7 +209,7 @@ Your four reference images are 2D tile art in this style.
 | 4 | Body and interactions | ✅ Carrying and gripping, restraints, prisoners, needs with difficulty, equipment slots, injuries by body part, swimming |
 | 5 | SIN core | ✅ Done |
 | 6 | Continent v1 | 🟡 Generated continent, kingdoms, settlements, biomes, history and chronicle, realm map, horses. Not done: walking to other regions, carts, map markers and notes |
-| 7 | Life simulation | ✅ Families, inherited traits, ageing, birth, death, inheritance, player romance, marriage and children, the player's own death with succession to a grown child or a new life in the same world. A family tab in the journal. Not done: school, start modes beyond the newcomer |
+| 7 | Life simulation | ✅ Families, inherited traits, ageing, birth, death, inheritance, player romance, marriage and children, the player's own death with succession to a grown child or a new life in the same world. A family tab in the journal, four beginnings (traveller, orphan, noble, soldier) plus a newcomer after death. Not done: school |
 | 8 | Knowledge and dialogue | ✅ Typed conversation grounded in knowledge, knowledge with sources, rumours that distort, culprits who lie, travelling news, regional fame |
 | 9 | Races, magic and combat 2.0 | 🟡 11 races, magic profiles, injuries, relics, more weapons. Not done: disciplines as data, academies, transformations, boss phases |
 | 10 | Economy, jobs, crafting, housing | 🟡 Crafting with quality and skills, prices that react to the realm, buying a house and furnishing it. Not done: banks, businesses with employees, constructing buildings |

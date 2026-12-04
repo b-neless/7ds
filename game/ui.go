@@ -300,7 +300,7 @@ type CreateMenu struct {
 	editing bool
 }
 
-var createFields = []string{"Name", "Race", "Background", "Innate magic", "Body", "Height", "Skin", "Hair", "Hair colour", "Eyes", "Beard", "Outfit", "Outfit colour", "Accent colour", "Headwear", "Marking", "Cloak", "World seed", "Randomise", "Begin adventure"}
+var createFields = []string{"Name", "Race", "Beginning", "Background", "Innate magic", "Body", "Height", "Skin", "Hair", "Hair colour", "Eyes", "Beard", "Outfit", "Outfit colour", "Accent colour", "Headwear", "Marking", "Cloak", "World seed", "Randomise", "Begin adventure"}
 
 func NewCreateMenu(g *Game) *CreateMenu {
 	m := &CreateMenu{name: []rune("Ash"), pd: NewPlayerData(), idx: map[string]int{}, seed: uint64(g.Time*1000) + 7}
@@ -320,6 +320,8 @@ func (m *CreateMenu) count(f string) int {
 	switch f {
 	case "Race":
 		return int(NumRaces)
+	case "Beginning":
+		return len(StartNames)
 	case "Background":
 		return len(Backgrounds)
 	case "Innate magic":
@@ -363,6 +365,8 @@ func (m *CreateMenu) valueName(f string) string {
 		return s
 	case "Race":
 		return RaceNames[i]
+	case "Beginning":
+		return StartNames[i]
 	case "Background":
 		return Backgrounds[i]
 	case "Innate magic":
@@ -524,6 +528,7 @@ func (m *CreateMenu) activate(g *Game) {
 		pd := NewPlayerData()
 		pd.Race = Race(m.idx["Race"])
 		pd.Background = m.idx["Background"]
+		pd.Start = m.idx["Beginning"]
 		pd.Aff = Affinity(m.idx["Innate magic"])
 		pd.Look = m.look()
 		if m.newLife && g.W != nil {
@@ -581,8 +586,17 @@ func (m *CreateMenu) Draw(g *Game, fb *Img) {
 	for i, l := range e.Wrap(RaceBlurb[r], 220) {
 		fb.Text(bx, by+22+i*10, l, uiInk, 1)
 	}
-	aff := Affinity(m.idx["Innate magic"])
 	y := 270
+	if createFields[m.sel] == "Beginning" {
+		st := m.idx["Beginning"]
+		fb.Text(322, y, "Beginning: "+StartNames[st], uiSel, 1)
+		for i, l := range e.Wrap(StartBlurb[st], 296) {
+			fb.Text(322, y+14+i*10, l, uiInk, 1)
+		}
+		fb.Text(14, ScreenH-10, "Arrows/mouse to change · Enter to select · Esc back", e.Hex(0xe0d0b0), 1)
+		return
+	}
+	aff := Affinity(m.idx["Innate magic"])
 	fb.Text(322, y, "Innate magic: "+AffNames[aff], e.Shade(e.Hex(AffColor[aff]), 0.6), 1)
 	for i, l := range e.Wrap(AffBlurb[aff], 296) {
 		fb.Text(322, y+12+i*10, l, uiInk, 1)
