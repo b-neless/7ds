@@ -1535,10 +1535,11 @@ func animPose(a Anim, f, dir int, held Held) Pose {
 
 // Sheet caches painted frames for one Look.
 type Sheet struct {
-	Look   Look
-	frames map[int][]*Img
-	W, H   int
-	head   *Img
+	Look    Look
+	frames  map[int][]*Img
+	W, H    int
+	head    *Img
+	faceImg *Img
 }
 
 func NewSheet(l Look) *Sheet {
@@ -1750,4 +1751,20 @@ func paintWolfFront(fur, dark, eye uint32, f int, back, corrupt bool) *Img {
 		}
 	}
 	return img
+}
+
+// face: head and shoulders from the front, for the HUD.
+func (s *Sheet) face() *Img {
+	if s.faceImg != nil {
+		return s.faceImg
+	}
+	l := s.Look
+	m := chibiMetrics(&l)
+	full := paintChibi(&l, DirDown, Pose{})
+	hipY := m.feet - m.legH
+	sy := hipY - m.torsoH + 1
+	top := max(0, sy-m.headH-5)
+	cw := 16
+	s.faceImg = full.Sub(m.cx-cw/2, top, cw, min(sy+4, full.H)-top)
+	return s.faceImg
 }

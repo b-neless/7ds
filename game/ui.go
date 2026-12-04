@@ -87,36 +87,65 @@ func (u *UI) Say(who *Actor, name, text string) *Dialogue {
 // ---------------------------------------------------------------------------
 // Drawing helpers
 
+// The EVERWOVEN interface: dark slate panels framed in antique gold, light
+// parchment-coloured text, gold for what's selected or important. Parchment
+// itself is kept for books, letters and notices (see the *P colours).
 var (
-	uiParch  = e.Hex(0xefe2c4)
-	uiParch2 = e.Hex(0xe0cfa8)
-	uiInk    = e.Hex(0x3a2a1e)
-	uiInk2   = e.Hex(0x7a6048)
-	uiGold   = e.Hex(0xc8a040)
-	uiDark   = e.Hex(0x1e1620)
-	uiSel    = e.Hex(0x9a3a2a)
+	uiParch  = e.Hex(0x262d3a) // panel fill
+	uiParch2 = e.Hex(0x343d4e) // raised fill: tabs, chips, input lines
+	uiInk    = e.Hex(0xeee4cc) // body text
+	uiInk2   = e.Hex(0xa8a294) // secondary text
+	uiGold   = e.Hex(0x7a5e2a) // selected fills behind text
+	uiDark   = e.Hex(0x0e1016)
+	uiSel    = e.Hex(0xf2c45a) // selected and important text
+	uiFrame  = e.Hex(0xb8964e) // antique gold borders
+	uiFrameD = e.Hex(0x6a5428)
+	// parchment surfaces
+	uiPaperP = e.Hex(0xf2e6c8)
+	uiInkP   = e.Hex(0x3a2a1e)
+	uiInk2P  = e.Hex(0x7a6048)
+	uiSelP   = e.Hex(0x9a3a2a)
 )
 
+// panel: a slate window with a gold frame, corner studs and a soft shadow.
 func panel(fb *Img, x, y, w, h int) {
-	fb.BlendRect(x+3, y+3, w, h, 0x60000000)
+	fb.BlendRect(x+3, y+4, w, h, 0x70000000)
 	fb.FillRect(x, y, w, h, uiDark)
-	fb.FillRect(x+2, y+2, w-4, h-4, uiGold)
-	fb.FillRect(x+3, y+3, w-6, h-6, uiParch)
-	for yy := y + 3; yy < y+h-3; yy += 2 {
-		fb.BlendRect(x+3, yy, w-6, 1, 0x08000000)
+	fb.FillRect(x+1, y+1, w-2, h-2, uiFrameD)
+	fb.FillRect(x+2, y+2, w-4, h-4, uiFrame)
+	fb.FillRect(x+3, y+3, w-6, h-6, uiDark)
+	// slate fill, a little lighter at the top
+	for yy := y + 4; yy < y+h-4; yy++ {
+		t := float64(yy-y) / float64(h)
+		fb.FillRect(x+4, yy, w-8, 1, e.Mix(e.Hex(0x2c3442), e.Hex(0x1c222c), t))
 	}
-	for _, c := range [][2]int{{x + 1, y + 1}, {x + w - 4, y + 1}, {x + 1, y + h - 4}, {x + w - 4, y + h - 4}} {
-		fb.FillRect(c[0], c[1], 3, 3, uiGold)
+	fb.FillRect(x+4, y+4, w-8, 1, e.Hex(0x3e4858))
+	studs := [][2]int{{x + 1, y + 1}, {x + w - 6, y + 1}, {x + 1, y + h - 6}, {x + w - 6, y + h - 6}}
+	for _, c := range studs {
+		fb.FillRect(c[0]+1, c[1], 3, 5, uiFrame)
+		fb.FillRect(c[0], c[1]+1, 5, 3, uiFrame)
+		fb.Set(c[0]+2, c[1]+2, e.Hex(0xf6e0a0))
+		fb.Set(c[0]+1, c[1]+1, e.Hex(0xe8cc84))
 	}
 }
 
+// darkPanel: the light-weight HUD frame.
 func darkPanel(fb *Img, x, y, w, h int) {
-	fb.BlendRect(x, y, w, h, 0xc0140e18)
-	fb.RectLine(x, y, w, h, e.WithAlpha(0xc8a040, 200))
+	fb.BlendRect(x, y, w, h, 0xd8181c26)
+	fb.RectLine(x-1, y-1, w+2, h+2, e.WithAlpha(0x0e1016, 200))
+	fb.RectLine(x, y, w, h, e.WithAlpha(0xb8964e, 210))
+	fb.FillRect(x+1, y+1, w-2, 1, e.WithAlpha(0x5a6476, 120))
+	for _, c := range [][2]int{{x, y}, {x + w - 2, y}, {x, y + h - 2}, {x + w - 2, y + h - 2}} {
+		fb.FillRect(c[0], c[1], 2, 2, e.Hex(0xe8cc84))
+	}
 }
 
+// header: a gold title with a rule beneath it.
 func header(fb *Img, x, y int, s string) {
-	fb.TextShadow(x, y, s, uiInk, e.WithAlpha(0xffffff, 120), 2)
+	fb.TextShadow(x, y, s, uiSel, uiDark, 2)
+	tw := e.TextWidth(s) * 2
+	fb.FillRect(x, y+18, tw, 1, uiFrame)
+	fb.FillRect(x+tw, y+17, 3, 3, uiFrame)
 }
 
 func mouseIn(g *Game, x, y, w, h int) bool {
@@ -217,9 +246,10 @@ func (l *list) draw(fb *Img, ink uint32) {
 			c = e.Mix(ink, uiParch2, 0.6)
 		}
 		if i == l.sel {
-			fb.BlendRect(l.x-4, y-2, l.w, l.rowH-1, e.WithAlpha(0x9a3a2a, 60))
-			fb.Text(l.x-3, y, string(e.GlyphArrow), uiSel, 1)
-			fb.Text(l.x+5, y, s, uiSel, 1)
+			fb.BlendRect(l.x-4, y-2, l.w, l.rowH-1, e.WithAlpha(0x5a4a26, 150))
+			fb.FillRect(l.x-4, y-2, 2, l.rowH-1, uiFrame)
+			fb.Text(l.x-1, y, string(e.GlyphArrow), uiSel, 1)
+			fb.Text(l.x+6, y, s, uiSel, 1)
 		} else {
 			fb.Text(l.x+5, y, s, c, 1)
 		}
@@ -1697,16 +1727,21 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 			a := ps[m.l.sel]
 			n := a.NPC
 			r := n.R(w.Player.ID)
-			fb.Draw(a.Sheet.Portrait(false, 0), dx, 66)
+			pt := a.Sheet.Portrait(false, 0)
+			fb.FillRect(dx-1, 65, pt.W+2, pt.H+2, uiFrame)
+			fb.FillRect(dx, 66, pt.W, pt.H, e.Hex(0x2a3a52))
+			fb.Draw(pt, dx, 66)
 			fb.Text(dx+80, 70, a.Name, uiSel, 1)
 			fb.Text(dx+80, 82, fmt.Sprintf("%s · %s · age %d", n.Title, RaceNames[a.Sheet.Look.Race], n.Age), uiInk2, 1)
 			mood, _ := n.Mood()
 			fb.Text(dx+80, 94, "Mood: "+mood, uiInk, 1)
 			fb.Text(dx+80, 106, fmt.Sprintf("Opinion of you: %+.0f  Trust %.0f  Respect %.0f", r.Aff, r.Trust, r.Respect), uiInk, 1)
-			for i, l := range e.Wrap(n.Bio, 290) {
-				fb.Text(dx, 152+i*10, l, uiInk, 1)
+			bioY := 66 + pt.H + 8
+			bio := e.Wrap(n.Bio, 290)
+			for i, l := range bio {
+				fb.Text(dx, bioY+i*10, l, uiInk, 1)
 			}
-			y := 182
+			y := bioY + len(bio)*10 + 8
 			fb.Text(dx, y, "Remembers about you:", uiInk2, 1)
 			cnt := 0
 			for _, mm := range n.Mem {

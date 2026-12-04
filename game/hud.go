@@ -101,34 +101,38 @@ func (g *Game) drawHUD(fb *Img) {
 	pd := p.P
 	g.drawFollowArrow(fb)
 	g.drawRace(fb)
-	// ---- vitals panel (top left)
-	darkPanel(fb, 4, 4, 156, 62)
-	needIcon(fb, 9, 9, 0)
-	bar(fb, 19, 9, 134, 7, p.HP, p.MaxHP, 0xd84848, fmt.Sprintf("%d/%d", int(p.HP), int(p.MaxHP)))
-	needIcon(fb, 9, 19, 1)
-	bar(fb, 19, 20, 134, 4, p.St, p.MaxSt, 0x6ac04a, "")
-	needIcon(fb, 9, 27, 2)
-	bar(fb, 19, 28, 134, 4, p.MP, p.MaxMP, 0x4a7ae0, "")
+	// ---- vitals panel (top left): portrait, name, the three bars,
+	// survival needs, gold and valor
+	darkPanel(fb, 4, 4, 184, 66)
+	g.drawHUDPortrait(fb, 8, 8)
+	fb.TextShadow(46, 8, firstName(p.Name), uiInk, uiDark, 1)
+	needIcon(fb, 46, 18, 0)
+	bar(fb, 56, 18, 126, 6, p.HP, p.MaxHP, 0xd84848, fmt.Sprintf("%d/%d", int(p.HP), int(p.MaxHP)))
+	needIcon(fb, 46, 27, 2)
+	bar(fb, 56, 28, 126, 3, p.MP, p.MaxMP, 0x4a7ae0, "")
+	needIcon(fb, 46, 33, 1)
+	bar(fb, 56, 34, 126, 3, p.St, p.MaxSt, 0x6ac04a, "")
 	if w.Survival > 0 && !w.Admin.On(CheatNoNeeds) {
 		n := pd.Needs
 		for i, v := range []float64{n.Hunger, n.Thirst, n.Energy, n.Hygiene} {
-			x := 9 + i*37
-			needIcon(fb, x, 36, 3+i)
+			x := 46 + i*35
+			needIcon(fb, x, 41, 3+i)
 			if g.Set.ColorBlind && v < 20 {
-				fb.TextShadow(x+28, 33, "!", cWhite, e.Hex(0x140e14), 1)
+				fb.TextShadow(x+28, 38, "!", cWhite, e.Hex(0x140e14), 1)
 			}
-			miniBar(fb, x+9, 38, 25, v, []uint32{0xe8a040, 0x60b8f0, 0xe8d870, 0xa0d8f0}[i])
+			miniBar(fb, x+9, 43, 23, v, []uint32{0xe8a040, 0x60b8f0, 0xe8d870, 0xa0d8f0}[i])
 		}
 	}
-	coin(fb, 9, 49)
+	fb.FillRect(8, 51, 176, 1, e.WithAlpha(0xb8964e, 90))
+	coin(fb, 9, 55)
 	gold := itoa(p.Coins)
 	if w.Admin.On(CheatInfGold) {
 		gold = "infinite"
 	}
-	fb.TextShadow(20, 50, gold+" gold", e.Hex(0xf8d860), e.Hex(0x140e14), 1)
+	fb.TextShadow(20, 56, gold+" gold", e.Hex(0xf8d860), e.Hex(0x140e14), 1)
 	v := w.ValorOf(p)
-	fb.TextShadow(92, 50, fmt.Sprintf("%c Valor %.0f", e.GlyphStar, v), e.Hex(0xffe070), e.Hex(0x140e14), 1)
-	y := 68
+	fb.TextShadow(100, 56, fmt.Sprintf("%c Valor %.0f", e.GlyphStar, v), e.Hex(0xffe070), e.Hex(0x140e14), 1)
+	y := 74
 	// status effects
 	var st []string
 	if pd.Suppress {
@@ -351,18 +355,46 @@ func (g *Game) drawMinimap(fb *Img, x, y, w, h int) {
 	ptx, pty := p.TileXY()
 	tw, th := w/sc, h/sc
 	fb.FillRect(x, y, w, h, e.Hex(0x0b0a10))
+	// the minimap is drawn from the painted ground itself, so paths,
+	// water, cobbles and fields look like they do in the world
+	if m.Ground == nil {
+		BakeGround(m)
+	}
+	gr := m.Ground
 	for j := 0; j < th; j++ {
 		for i := 0; i < tw; i++ {
 			tx, ty := ptx-tw/2+i, pty-th/2+j
 			if !m.In(tx, ty) || !m.Explored[ty*m.W+tx] {
 				continue
 			}
-			c := e.Hex(tileMapColor(m.At(tx, ty)))
-			if bi := m.BldAt(tx, ty); bi >= 0 && !m.Indoor {
-				c = e.Hex(W.Buildings[bi].Style.RoofC)
+			bi := m.BldAt(tx, ty)
+			for sy := 0; sy < sc; sy++ {
+				for sx := 0; sx < sc; sx++ {
+					gx := tx*AS + 3 + sx*(AS-6)/max(1, sc-1)
+					gy := ty*AS + 3 + sy*(AS-6)/max(1, sc-1)
+					c := gr.Pix[gy*gr.W+gx]
+					if bi >= 0 && !m.Indoor {
+						b := W.Buildings[bi]
+						c = e.Hex(b.Style.RoofC)
+						if tx == b.X || ty == b.Y || tx == b.X+b.W-1 || ty == b.Y+b.H-1 {
+							c = e.Shade(c, 0.7)
+						}
+					}
+					fb.Set(x+i*sc+sx, y+j*sc+sy, c|0xff000000)
+				}
 			}
-			fb.FillRect(x+i*sc, y+j*sc, sc, sc, c)
 		}
+	}
+	// trees as dark canopy dots
+	for _, o := range m.Objects {
+		if o.Kind != OTree || o.Hidden {
+			continue
+		}
+		i, j := o.TX-ptx+tw/2, o.TY-pty+th/2
+		if i < 0 || j < 0 || i >= tw || j >= th || !m.Explored[o.TY*m.W+o.TX] {
+			continue
+		}
+		fb.FillRect(x+i*sc, y+j*sc-1, sc, sc, e.Hex(0x2a6a3a))
 	}
 	for _, a := range W.Actors {
 		if a.Map != m || a.Removed || a == p {
@@ -387,8 +419,22 @@ func (g *Game) drawMinimap(fb *Img, x, y, w, h int) {
 		}
 	}
 	g.drawMarkersMini(fb, x, y, w, h, sc, ptx, pty)
-	fb.FillRect(x+w/2-1, y+h/2-1, 3, 3, e.Hex(0xffffff))
-	fb.RectLine(x-1, y-1, w+2, h+2, e.WithAlpha(0xc8a040, 200))
+	// you: an arrow pointing the way you face
+	pcx, pcy := x+w/2, y+h/2
+	arrow := map[int][][2]int{
+		DirDown:  {{-2, -1}, {-1, -1}, {0, -1}, {1, -1}, {2, -1}, {-1, 0}, {0, 0}, {1, 0}, {0, 1}},
+		DirUp:    {{0, -1}, {-1, 0}, {0, 0}, {1, 0}, {-2, 1}, {-1, 1}, {0, 1}, {1, 1}, {2, 1}},
+		DirLeft:  {{-1, 0}, {0, -1}, {0, 0}, {0, 1}, {1, -2}, {1, -1}, {1, 0}, {1, 1}, {1, 2}},
+		DirRight: {{1, 0}, {0, -1}, {0, 0}, {0, 1}, {-1, -2}, {-1, -1}, {-1, 0}, {-1, 1}, {-1, 2}},
+	}[p.Dir]
+	for _, d := range arrow {
+		fb.FillRect(pcx+d[0]-1, pcy+d[1], 3, 1, e.Hex(0x140e14))
+		fb.FillRect(pcx+d[0], pcy+d[1]-1, 1, 3, e.Hex(0x140e14))
+	}
+	for _, d := range arrow {
+		fb.Set(pcx+d[0], pcy+d[1], e.Hex(0xfff0a0))
+	}
+	fb.RectLine(x-1, y-1, w+2, h+2, e.WithAlpha(0xb8964e, 220))
 }
 
 // drawOverlays draws world-anchored UI: speech bubbles, damage numbers,
@@ -501,5 +547,33 @@ func (g *Game) drawBubble(fb *Img, x, y int, text string, alpha float64) {
 	fb.Blend(tx, by+bh+3, oc)
 	for i, l := range lines {
 		fb.Text(bx+5, by+3+i*10*k, l, e.WithAlpha(0x2a2030, a), k)
+	}
+}
+
+// drawHUDPortrait: the player's face in a gold-rimmed frame.
+func (g *Game) drawHUDPortrait(fb *Img, x, y int) {
+	p := g.W.Player
+	fb.FillRect(x-1, y-1, 36, 36, e.Hex(0x0e1016))
+	fb.FillRect(x, y, 34, 34, e.Hex(0xb8964e))
+	fb.FillRect(x+1, y+1, 32, 32, e.Hex(0x2a3a52))
+	fb.FillRect(x+1, y+17, 32, 16, e.Hex(0x24304a))
+	if p.Sheet == nil {
+		return
+	}
+	face := p.Sheet.face()
+	ox := x + 1 + (32-face.W*2)/2
+	oy := y + 1 + 32 - face.H*2
+	for yy := 0; yy < face.H; yy++ {
+		for xx := 0; xx < face.W; xx++ {
+			c := face.Pix[yy*face.W+xx]
+			if c>>24 < 100 {
+				continue
+			}
+			px, py := ox+xx*2, oy+yy*2
+			if py < y+1 {
+				continue
+			}
+			fb.FillRect(px, py, 2, 2, c)
+		}
 	}
 }

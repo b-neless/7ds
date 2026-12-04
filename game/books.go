@@ -412,13 +412,13 @@ func (m *LibraryMenu) Draw(g *Game, fb *Img) {
 				if j >= len(ls) {
 					break
 				}
-				fb.Text(x0+14+side*pw, y, ls[j], uiInk, 2)
+				fb.Text(x0+14+side*pw, y, ls[j], uiInkP, 2)
 				y += 20
 			}
 		}
-		fb.TextCentered(x0+pw/2, y0+8, b.Title, uiInk2, 1)
-		fb.TextCentered(x0+pw+pw/2, y0+ph-14, fmt.Sprintf("page %d of %d (%d/%d)", m.page+1, len(b.Pages), m.sub+1, m.spreads()), uiInk2, 1)
-		fb.Text(x0+14, y0+ph-14, "Right: on   Left: back   Esc: close", uiInk2, 1)
+		fb.TextCentered(x0+pw/2, y0+8, b.Title, uiInk2P, 1)
+		fb.TextCentered(x0+pw+pw/2, y0+ph-14, fmt.Sprintf("page %d of %d (%d/%d)", m.page+1, len(b.Pages), m.sub+1, m.spreads()), uiInk2P, 1)
+		fb.Text(x0+14, y0+ph-14, "Right: on   Left: back   Esc: close", uiInk2P, 1)
 		return
 	}
 	// left page: title, author, page count
@@ -426,19 +426,19 @@ func (m *LibraryMenu) Draw(g *Game, fb *Img) {
 		lines := e.Wrap(b.Title, pw-30)
 		y := y0 + 50
 		for _, l := range lines {
-			fb.TextCentered(x0+pw/2, y, l, uiSel, 1)
+			fb.TextCentered(x0+pw/2, y, l, uiSelP, 1)
 			y += 12
 		}
-		fb.TextCentered(x0+pw/2, y+10, "by "+b.Author, uiInk2, 1)
+		fb.TextCentered(x0+pw/2, y+10, "by "+b.Author, uiInk2P, 1)
 	} else {
-		fb.TextCentered(x0+pw/2, y0+12, b.Title, uiInk2, 1)
+		fb.TextCentered(x0+pw/2, y0+12, b.Title, uiInk2P, 1)
 	}
-	fb.TextCentered(x0+pw/2, y0+ph-16, fmt.Sprintf("page %d of %d", m.page+1, len(b.Pages)), uiInk2, 1)
+	fb.TextCentered(x0+pw/2, y0+ph-16, fmt.Sprintf("page %d of %d", m.page+1, len(b.Pages)), uiInk2P, 1)
 	y := y0 + 14
 	for _, l := range strings.Split(b.Pages[m.page], "\n") {
-		fb.Text(x0+pw+14, y, l, uiInk, 1)
+		fb.Text(x0+pw+14, y, l, uiInkP, 1)
 		y += 10
 	}
-	fb.Text(x0+14, y0+ph-30, "Right/click: next page", uiInk2, 1)
-	fb.Text(x0+14, y0+ph-40, "Left: back   Esc: close", uiInk2, 1)
+	fb.Text(x0+14, y0+ph-30, "Right/click: next page", uiInk2P, 1)
+	fb.Text(x0+14, y0+ph-40, "Left: back   Esc: close", uiInk2P, 1)
 }
