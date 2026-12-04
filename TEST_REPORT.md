@@ -66,6 +66,7 @@ Environment:
 | Saves from builds with different internal IDs load with relationships intact | `TestLoadSurvivesShiftedIDs` | **Passed** |
 | A home of your own: buy, craft and place furniture, sleep in your bed, rearrange and pack up, persist | `TestHomeOfYourOwn` | **Passed** |
 | Horses: buy, ride (about 1.85x walking), get down at doors, whistle, persist | `TestHorses` | **Passed** |
+| Rumours: sources recorded and told on request; retellings grow and misattribute; culprits never confess; opinion follows belief | `TestRumoursDistortAndHaveSources` | **Passed** |
 | Eleven peoples paint and differ (size, health, armour, learning, Hollowing resistance, village wariness) | `TestElevenPeoples` | **Passed** |
 | SIN commands change the real world and persist | `TestSinCommandsChangeTheRealWorld` | **Passed** |
 | SIN undo/redo | `TestSinUndoAndRedo` | **Passed** |

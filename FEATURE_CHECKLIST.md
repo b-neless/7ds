@@ -137,7 +137,7 @@ How the current build measures against the full Everwoven specification (*The Li
 | Travel: horses, carts, boats, swimming, climbing, flight | Partial (horses, swimming, Sylph water-glide; no carts, boats or flight) | M6, M9 |
 | Families, genetics, childhood, ageing, death, inheritance, descendants | Done | M7 |
 | Romance and marriage (adults only) | Done | M7 |
-| NPC knowledge with sources, rumour distortion, lies and secrets | Partial (witnesses, gossip, news that travels with delay; no lies or distortion) | M8 |
+| NPC knowledge with sources, rumour distortion, lies and secrets | Done (every piece of hearsay records who told whom; stories grow and can blame the wrong person; culprits keep quiet and lie; ask "how do you know?") | M8 |
 | Typed natural-language conversation (offline) | Done (intent reader grounded in each villager's knowledge; no generative model) | M8 |
 | Regional fame and rankings | Partial (fame in Thistledown and Hearthmoor; ranking of renowned adventurers) | M8 |
 | 11 races with lifespans and racial powers | Partial (11 races with lifespans and passive gifts; few active powers) | M9 |

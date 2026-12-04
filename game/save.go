@@ -39,6 +39,7 @@ type ActorSave struct {
 	Rel      map[int]*Rel
 	Mem      []*Memory
 	Knows    map[int]bool
+	Src      map[int]*Hearsay `json:",omitempty"`
 	Injured  bool
 	Sleeping bool
 	KO       bool
@@ -151,7 +152,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 		}
 		n := a.NPC
 		as := ActorSave{Name: a.Name, ID: a.ID, Map: a.Map.ID, X: a.X, Y: a.Y, Dir: a.Dir, HP: a.HP, Coins: a.Coins, Inv: a.Inv.Items,
-			Needs: n.Needs, Emo: n.Emo, Rel: n.Rel, Mem: n.Mem, Knows: n.Knows, Injured: n.Injured, Sleeping: a.Sleeping, KO: a.KO, KOT: a.KOT, PatrolI: n.PatrolI, GraveDay: n.graveDay}
+			Needs: n.Needs, Emo: n.Emo, Rel: n.Rel, Mem: n.Mem, Knows: n.Knows, Src: n.Src, Injured: n.Injured, Sleeping: a.Sleeping, KO: a.KO, KOT: a.KOT, PatrolI: n.PatrolI, GraveDay: n.graveDay}
 		life := n.NPCLife
 		as.Life = &life
 		if a.Sheet != nil {
@@ -472,6 +473,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 		if as.Knows != nil {
 			n.Knows = as.Knows
 		}
+		n.Src = as.Src
 		n.Injured, a.KO, a.KOT, n.PatrolI, n.graveDay = as.Injured, as.KO, as.KOT, as.PatrolI, as.GraveDay
 		n.Quest = quests[as.Quest]
 		n.Act = nil

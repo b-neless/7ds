@@ -54,6 +54,7 @@ const (
 	ICompanion
 	IHouse
 	IHorseBuy
+	ISource
 	IDismiss
 	IUnknown
 )
@@ -218,6 +219,8 @@ func (w *World) Understand(u *utter, npc *Actor) (Intent, *Actor) {
 		return IInsult, nil
 	case u.any("thanks", "thank", "thx", "ty", "appreciate", "grateful"):
 		return IThanks, nil
+	case u.any("how do you know", "who told you", "says who", "where did you hear", "are you sure", "who said", "how did you hear", "really"):
+		return ISource, nil
 	case u.any("buy a horse", "horse for sale", "sell me a horse", "horses for sale", "need a horse"):
 		return IHorseBuy, nil
 	case u.any("buy a house", "buy the house", "buy the cottage", "house for sale", "a home", "property", "vacant cottage", "buy a home"):
@@ -364,6 +367,8 @@ func (w *World) Converse(npc *Actor, said string) (string, string) {
 		return w.voice(npc, pickStr(w, "Well! I don't have to listen to this.", "How rude.", "...I think you should go."), in), "#end"
 	case IFlirt:
 		return say(w.flirtReply(npc, child))
+	case ISource:
+		return say(w.sourceTalk(npc))
 	case IHorseBuy:
 		if npc.Name == "Gil Barrow" {
 			return say(w.BuyHorse(npc))
@@ -746,6 +751,7 @@ func (w *World) aboutPerson(npc, who *Actor) string {
 		}
 	}
 	if best != nil {
+		n.lastTold = best.ID
 		parts = append(parts, w.eventText(best, npc))
 	} else if wn.Ambition != "" && rel.Fam > 30 {
 		parts = append(parts, fmt.Sprintf("They've always wanted to %s.", wn.Ambition))
@@ -963,6 +969,7 @@ func (w *World) crimeTalk(npc *Actor) string {
 	}
 	if len(crimes) > 0 {
 		sort.Slice(crimes, func(i, j int) bool { return crimes[i].Day > crimes[j].Day })
+		n.lastTold = crimes[0].ID
 		bits = append(bits, "Last I heard, "+lower(w.eventText(crimes[0], npc)))
 	}
 	if len(jailed) > 0 {
@@ -1408,6 +1415,7 @@ func (w *World) realmTalk(npc *Actor, u *utter) string {
 	}
 	switch {
 	case len(heard) > 0:
+		n.lastTold = heard[0].ID
 		bits = append(bits, "Latest I heard: "+heard[0].Text)
 		if len(heard) > 1 && n.Tr.Social > 0.5 {
 			bits = append(bits, "And before that: "+heard[1].Text)

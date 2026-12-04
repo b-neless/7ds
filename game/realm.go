@@ -1123,6 +1123,10 @@ func (w *World) deliverNews(day int, byCaravan bool) {
 		for _, n := range hearers {
 			if a := w.ByName[n]; a != nil && a.NPC != nil {
 				a.NPC.Knows[ev.ID] = true
+				if a.NPC.Src == nil {
+					a.NPC.Src = map[int]*Hearsay{}
+				}
+				a.NPC.Src[ev.ID] = &Hearsay{How: 2}
 			}
 		}
 	}

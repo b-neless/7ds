@@ -459,6 +459,11 @@ func (w *World) actorByID(id int) *Actor {
 }
 
 func (w *World) eventText(ev *Event, teller *Actor) string {
+	return w.distort(ev, teller, w.plainEventText(ev, teller))
+}
+
+// plainEventText is what actually happened, in a teller's words.
+func (w *World) plainEventText(ev *Event, teller *Actor) string {
 	who := w.nameOf(ev.Who)
 	victim := w.nameOf(ev.Victim)
 	if teller != nil && teller.ID == ev.Victim {
@@ -557,6 +562,9 @@ func (w *World) gossipFor(a, b *Actor) *Event {
 		if ev.Victim == b.ID {
 			continue
 		}
+		if ev.Crime && ev.Who == a.ID && w.Rng.Chance(0.7) {
+			continue // you don't spread your own crimes (and when you do, you lie)
+		}
 		if s > bs {
 			bs, best = s, ev
 		}
@@ -571,21 +579,17 @@ func (w *World) shareEvent(from, to *Actor, ev *Event) {
 		return
 	}
 	n.Knows[ev.ID] = true
-	if ev.Who != 0 {
-		r := n.R(ev.Who)
-		trust := from.NPC.R(ev.Who).Aff
-		switch {
-		case ev.Crime:
-			r.Aff = math.Max(-100, r.Aff-ev.Sal*12)
-			r.Trust = math.Max(0, r.Trust-ev.Sal*10)
-		case ev.Kind == EvHeroic || ev.Kind == EvGift || ev.Kind == EvQuest:
-			r.Aff = math.Min(100, r.Aff+ev.Sal*8)
-			r.Respect = math.Min(100, r.Respect+ev.Sal*8)
+	if from.NPC != nil {
+		if n.Src == nil {
+			n.Src = map[int]*Hearsay{}
 		}
-		_ = trust
-		r.Fam = math.Min(100, r.Fam+2)
+		n.Src[ev.ID] = w.retell(from, to, ev)
 	}
-	if ev.Crime && to.NPC.Role == RoleWarden {
+	culprit := w.believedCulprit(n, ev)
+	if ev.Who != 0 {
+		w.shareOpinion(to, ev, culprit)
+	}
+	if ev.Crime && to.NPC.Role == RoleWarden && culprit == ev.Who {
 		w.Crime.Report(w, ev, to)
 	}
 }

@@ -174,6 +174,8 @@ type NPC struct {
 	Rel          map[int]*Rel
 	Mem          []*Memory
 	Knows        map[int]bool
+	Src          map[int]*Hearsay // where they heard it, and their version
+	lastTold     int              // the last event they told the player about
 	Told         map[int]map[int]bool
 	Act          *Activity
 	Stack        []*Activity

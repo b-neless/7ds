@@ -311,6 +311,7 @@ func (w *World) rumour(npc *Actor) string {
 	}
 	if best != nil {
 		p.P.Heard[best.ID] = true
+		n.lastTold = best.ID
 		t := w.eventText(best, npc)
 		if best.Who == p.ID {
 			if best.Crime {

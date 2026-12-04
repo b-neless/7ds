@@ -206,13 +206,13 @@ Your four reference images are 2D tile art in this style.
 | 0 | Name and delivery | ✅ Done |
 | 1–2 | Visual prototype and foundation | ✅ Done for Thistledown, its interiors and the mine (DS-style terrain, cliffs, chibi layered sprites, buildings, seasons). The Brookhollow test map was skipped: Thistledown was restyled directly |
 | 3 | World-scale foundations | 🟡 Calendar, save v2 with person records, simulation tiers. Not done: chunk streaming, data-driven content and mods folder, autosave |
-| 4 | Body and interactions | ✅ Carrying and gripping, restraints, prisoners, needs with difficulty, equipment slots, injuries by body part |
+| 4 | Body and interactions | ✅ Carrying and gripping, restraints, prisoners, needs with difficulty, equipment slots, injuries by body part, swimming |
 | 5 | SIN core | ✅ Done |
-| 6 | Continent v1 | 🟡 Generated continent, kingdoms, settlements, biomes, history and chronicle, realm map. Not done: walking to other regions, horses and carts, map markers and notes |
+| 6 | Continent v1 | 🟡 Generated continent, kingdoms, settlements, biomes, history and chronicle, realm map, horses. Not done: walking to other regions, carts, map markers and notes |
 | 7 | Life simulation | ✅ Families, inherited traits, ageing, birth, death, inheritance, player romance, marriage and children. Not done: school, continuing as a descendant, family-tree UI, start modes |
-| 8 | Knowledge and dialogue | 🟡 Typed conversation grounded in knowledge, travelling news, regional fame. Not done: rumour distortion, lies and secrets |
+| 8 | Knowledge and dialogue | ✅ Typed conversation grounded in knowledge, knowledge with sources, rumours that distort, culprits who lie, travelling news, regional fame |
 | 9 | Races, magic and combat 2.0 | 🟡 11 races, magic profiles, injuries, relics, more weapons. Not done: disciplines as data, academies, transformations, boss phases |
-| 10 | Economy, jobs, crafting, housing | 🟡 Crafting with quality and skills, prices that react to the realm. Not done: banks, businesses with employees, buying and building homes (you can inherit one by marriage) |
+| 10 | Economy, jobs, crafting, housing | 🟡 Crafting with quality and skills, prices that react to the realm, buying a house and furnishing it. Not done: banks, businesses with employees, constructing buildings |
 | 11 | Law, prisons, politics | 🟡 Kingdoms, rulers, wars, guilds and adventuring parties simulated at realm scale. Not done: investigations and evidence, prison life and escapes, joining guilds or parties |
 | 12 | Emergent stories | 🟡 Generated library, seasonal chronicles, illness, emergent requests. Not done: a general event engine and generated quest chains |
 | 13 | SIN advanced | ✅ History and fate editors, rewind, alternate realities, legend creator, custom items |

@@ -1511,3 +1511,58 @@ func TestHorses(t *testing.T) {
 		t.Fatal("horse or riding lost on load")
 	}
 }
+
+// Rumours have sources, grow in the telling, can blame the wrong person,
+// and culprits lie.
+func TestRumoursDistortAndHaveSources(t *testing.T) {
+	w := newTestWorld(t)
+	oswin, marta, wen, lark := w.ByName["Oswin Pell"], w.ByName["Marta Hollis"], w.ByName["Wen Lo"], w.ByName["Lark"]
+	ev := w.NewEvent(EvTheft, oswin, marta, "square", 0.9, true)
+	marta.NPC.Knows[ev.ID] = true
+	// the culprit never names himself
+	oswin.NPC.Knows[ev.ID] = true
+	if txt := w.eventText(ev, oswin); strings.Contains(txt, "Oswin") {
+		t.Fatalf("the thief confessed: %q", txt)
+	}
+	// told on: the hearer knows who told them
+	w.shareEvent(marta, lark, ev)
+	h := lark.NPC.hearsay(ev.ID)
+	if h == nil || h.From != marta.ID || h.How != 1 {
+		t.Fatal("no source recorded")
+	}
+	lark.NPC.lastTold = ev.ID
+	if src := w.sourceTalk(lark); !strings.Contains(src, "Marta") {
+		t.Fatalf("Lark can't say where she heard it: %q", src)
+	}
+	// over many retellings, some versions grow and some blame the wrong person
+	grew, misblamed := 0, 0
+	for i := 0; i < 300; i++ {
+		delete(wen.NPC.Knows, ev.ID)
+		delete(wen.NPC.Src, ev.ID)
+		w.shareEvent(lark, wen, ev)
+		hh := wen.NPC.hearsay(ev.ID)
+		if hh.Big > 0 {
+			grew++
+		}
+		if hh.Blame != 0 {
+			misblamed++
+		}
+	}
+	t.Logf("of 300 retellings: %d grew, %d blamed someone else", grew, misblamed)
+	if grew == 0 || misblamed == 0 {
+		t.Fatal("rumours never change in the telling")
+	}
+	// whoever is wrongly blamed is the one people turn against
+	wen.NPC.Src[ev.ID] = &Hearsay{From: lark.ID, How: 1, Blame: marta.ID}
+	before := w.ByName["Gil Barrow"].NPC.R(marta.ID).Aff
+	w.shareEvent(wen, w.ByName["Gil Barrow"], ev)
+	gil := w.ByName["Gil Barrow"]
+	if b := w.believedCulprit(gil.NPC, ev); b == oswin.ID {
+		// the retelling may have shifted again; check the opinion followed the belief
+		if gil.NPC.R(oswin.ID).Aff >= 0 {
+			t.Fatal("opinion didn't follow belief")
+		}
+	} else if b == marta.ID && gil.NPC.R(marta.ID).Aff >= before {
+		t.Fatal("the wrongly blamed suffered nothing")
+	}
+}
