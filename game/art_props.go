@@ -51,6 +51,7 @@ func blobShade(m *Img, cx, cy, rx, ry float64, ramp [4]uint32, seed uint32) {
 }
 
 var oakRamp = [4]uint32{e.Hex(0x34502a), e.Hex(0x4e7034), e.Hex(0x66863e), e.Hex(0x8eb054)}
+
 // tall grass is brighter and greener than tree leaves, as on the handheld routes
 var tallGrassRamp = [4]uint32{e.Hex(0x1a6e18), e.Hex(0x249a1e), e.Hex(0x3ab426), e.Hex(0x68d850)}
 var pineRamp = [4]uint32{e.Hex(0x1f4a3a), e.Hex(0x2a6248), e.Hex(0x3a805a), e.Hex(0x58a06a)}
