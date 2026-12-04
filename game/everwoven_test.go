@@ -1012,3 +1012,74 @@ func TestElevenPeoples(t *testing.T) {
 		t.Fatalf("racial health doesn't differ: %v", hp)
 	}
 }
+
+// A save from a version that generated different IDs still loads with
+// every relationship pointing at the right person.
+func TestLoadSurvivesShiftedIDs(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	marta, bram, elsie := w.ByName["Marta Hollis"], w.ByName["Bram Ironvale"], w.ByName["Elsie Ironvale"]
+	marta.NPC.R(w.Player.ID).Aff = 77
+	bram.NPC.R(elsie.ID).Aff = 66
+	sd, err := g.buildSave()
+	if err != nil {
+		t.Fatal(err)
+	}
+	// pretend the save came from a build whose IDs were 9 higher
+	shift := func(id int) int {
+		if id == 0 {
+			return 0
+		}
+		return id + 9
+	}
+	sd.Player.ID = shift(sd.Player.ID)
+	for i := range sd.NPCs {
+		as := &sd.NPCs[i]
+		as.ID = shift(as.ID)
+		rel := map[int]*Rel{}
+		for k, v := range as.Rel {
+			rel[shift(k)] = v
+		}
+		as.Rel = rel
+		if as.Life != nil {
+			as.Life.Spouse = shift(as.Life.Spouse)
+			for j := range as.Life.Children {
+				as.Life.Children[j] = shift(as.Life.Children[j])
+			}
+			as.Life.Parents[0], as.Life.Parents[1] = shift(as.Life.Parents[0]), shift(as.Life.Parents[1])
+		}
+	}
+	if err := g.loadSave(sd); err != nil {
+		t.Fatal(err)
+	}
+	w = g.W
+	m2, b2, e2 := w.ByName["Marta Hollis"], w.ByName["Bram Ironvale"], w.ByName["Elsie Ironvale"]
+	if m2.NPC.R(w.Player.ID).Aff != 77 {
+		t.Fatalf("Marta forgot the player (aff %v)", m2.NPC.R(w.Player.ID).Aff)
+	}
+	if b2.NPC.R(e2.ID).Aff != 66 {
+		t.Fatal("Bram's feelings for Elsie point at someone else")
+	}
+	if b2.NPC.Spouse != e2.ID {
+		t.Fatal("Bram's spouse is no longer Elsie")
+	}
+	seen := map[int]bool{}
+	for _, a := range w.Actors {
+		if seen[a.ID] {
+			t.Fatalf("two actors share ID %d", a.ID)
+		}
+		seen[a.ID] = true
+	}
+	// an older save that never stored the player's ID
+	sd2, err := g.buildSave()
+	if err != nil {
+		t.Fatal(err)
+	}
+	sd2.Player.ID = 0
+	if err := g.loadSave(sd2); err != nil {
+		t.Fatal(err)
+	}
+	if g.W.ByName["Marta Hollis"].NPC.R(g.W.Player.ID).Aff != 77 {
+		t.Fatal("couldn't work out the player's ID in an old save")
+	}
+}

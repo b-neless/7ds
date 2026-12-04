@@ -64,6 +64,7 @@ type ActorSave struct {
 }
 
 type PlayerSave struct {
+	ID                  int
 	Name                string
 	PD                  *PlayerData
 	Map                 string
@@ -78,6 +79,9 @@ type PlayerSave struct {
 
 type ObjSave struct {
 	ID      int
+	Kind    ObjKind `json:",omitempty"`
+	Map     string  `json:",omitempty"`
+	TX, TY  int     `json:",omitempty"`
 	Hidden  bool
 	HP      float64
 	Respawn float64
@@ -135,7 +139,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 		place = b.Name
 	}
 	sd.Meta = SaveMeta{Name: p.Name, Day: w.Day(), Time: w.TimeString(), Place: place, Saved: time.Now().Format("2006-01-02 15:04")}
-	sd.Player = PlayerSave{Name: p.Name, PD: p.P, Map: p.Map.ID, X: p.X, Y: p.Y, HP: p.HP, St: p.St, MP: p.MP, MaxHP: p.MaxHP, MaxSt: p.MaxSt, MaxMP: p.MaxMP, Coins: p.Coins, Inv: p.Inv.Items}
+	sd.Player = PlayerSave{ID: p.ID, Name: p.Name, PD: p.P, Map: p.Map.ID, X: p.X, Y: p.Y, HP: p.HP, St: p.St, MP: p.MP, MaxHP: p.MaxHP, MaxSt: p.MaxSt, MaxMP: p.MaxMP, Coins: p.Coins, Inv: p.Inv.Items}
 	for _, a := range w.Actors {
 		if a.NPC == nil || a.Kind != KNPC || a == w.Caravan || (a.Removed && !a.NPC.Dead) {
 			continue
@@ -173,7 +177,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 				continue
 			}
 			if o.Hidden || o.Kind == OCrop || o.Items != nil || o.HP != o.MaxHP || o.Owner == p {
-				sd.Objects = append(sd.Objects, ObjSave{ID: o.ID, Hidden: o.Hidden, HP: o.HP, Respawn: o.Respawn, Stage: o.Stage, Growth: o.Growth, Lit: o.Lit, Items: o.Items, Mine: o.Owner == p})
+				sd.Objects = append(sd.Objects, ObjSave{ID: o.ID, Kind: o.Kind, Map: m.ID, TX: o.TX, TY: o.TY, Hidden: o.Hidden, HP: o.HP, Respawn: o.Respawn, Stage: o.Stage, Growth: o.Growth, Lit: o.Lit, Items: o.Items, Mine: o.Owner == p})
 			}
 		}
 	}
@@ -339,6 +343,18 @@ func (g *Game) loadSave(sd *SaveData) error {
 	// objects
 	for _, os := range sd.Objects {
 		o := w.Obj(os.ID)
+		if os.Map != "" && (o == nil || o.Kind != os.Kind || o.TX != os.TX || o.TY != os.TY || o.Map.ID != os.Map) {
+			// the world was generated a little differently: find it by place
+			o = nil
+			if m := w.Maps[os.Map]; m != nil {
+				for _, c := range m.Objects {
+					if c.Kind == os.Kind && c.TX == os.TX && c.TY == os.TY {
+						o = c
+						break
+					}
+				}
+			}
+		}
 		if o == nil {
 			continue
 		}
@@ -371,10 +387,29 @@ func (g *Game) loadSave(sd *SaveData) error {
 	for _, q := range w.Quests {
 		quests[q.ID] = q
 	}
+	// Match saved people to the regenerated world by name first (IDs can
+	// shift when a newer version generates the world slightly differently),
+	// then give everyone back their saved ID so every reference agrees.
+	freshByID := map[int]*Actor{}
+	for _, a := range w.Actors {
+		freshByID[a.ID] = a
+	}
+	matched := map[*Actor]bool{}
+	savedIDs := map[int]bool{}
 	for _, as := range sd.NPCs {
-		a := w.actorByID(as.ID)
-		if a == nil || a.NPC == nil {
-			a = w.ByName[as.Name]
+		savedIDs[as.ID] = true
+	}
+	for _, as := range sd.NPCs {
+		a := w.ByName[as.Name]
+		if a == nil || a.NPC == nil || matched[a] || a == p {
+			a = freshByID[as.ID]
+			if a != nil && (a.NPC == nil || matched[a] || a == p) {
+				a = nil
+			}
+		}
+		if a != nil {
+			matched[a] = true
+			a.ID = as.ID
 		}
 		if a == nil && as.Life != nil && as.Life.Extra {
 			a = w.recreatePerson(as)
@@ -411,6 +446,21 @@ func (g *Game) loadSave(sd *SaveData) error {
 			w.Unstick(a)
 		}
 	}
+	// the player keeps their saved identity too
+	pid := sd.Player.ID
+	if pid == 0 {
+		pid = inferPlayerID(sd)
+	}
+	if pid != 0 {
+		p.ID = pid
+		savedIDs[pid] = true
+	}
+	// anyone in the fresh world who wasn't in the save, and now clashes
+	for _, a := range w.Actors {
+		if a != p && !matched[a] && savedIDs[a.ID] && !(a.NPC != nil && a.NPC.Extra) {
+			a.ID = w.NewID()
+		}
+	}
 	g.attach(w)
 	g.State = StPlay
 	g.UI.reset()
@@ -437,6 +487,30 @@ func (g *Game) latestSlot() int {
 		st, err := os.Stat(g.SavePath(i))
 		if err == nil && st.ModTime().After(bt) {
 			best, bt = i, st.ModTime()
+		}
+	}
+	return best
+}
+
+// inferPlayerID finds the player's ID in a save made before it was stored:
+// the ID most villagers hold a relationship with that isn't a villager.
+func inferPlayerID(sd *SaveData) int {
+	people := map[int]bool{}
+	for _, as := range sd.NPCs {
+		people[as.ID] = true
+	}
+	count := map[int]int{}
+	for _, as := range sd.NPCs {
+		for id := range as.Rel {
+			if !people[id] {
+				count[id]++
+			}
+		}
+	}
+	best, bc := 0, 0
+	for id, c := range count {
+		if c > bc || (c == bc && id < best) {
+			best, bc = id, c
 		}
 	}
 	return best
