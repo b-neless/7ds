@@ -190,8 +190,43 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.Sin.line = []rune("/npc set")
 		ticks(2)
 		shot("s5_console")
+	case "craft":
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		for w.Hour() < 10 {
+			w.Step(1.0 / 60)
+		}
+		var bench *Object
+		for _, m := range w.Maps {
+			for _, o := range m.Objects {
+				if o.Kind == OWorkbench && bench == nil {
+					bench = o
+				}
+			}
+		}
+		if bench == nil {
+			return fmt.Errorf("no workbench")
+		}
+		w.Teleport(w.Player, bench.Map, bench.X, bench.Y+22)
+		w.Player.FaceToward(bench.X, bench.Y)
+		g.Cam.init = false
+		ticks(30)
+		shot("c1_workbench")
+		w.Player.Inv.Add(IPelt, 3)
+		w.Player.Inv.Add(IWood, 4)
+		g.UI.open(&CraftMenu{Obj: bench, St: StBench})
+		ticks(3)
+		shot("c2_menu")
+		cm := g.UI.top().(*CraftMenu)
+		cm.rec, cm.playing, cm.t = Recipes[len(Recipes)-1], true, 0.1
+		ticks(1)
+		shot("c3_timing")
 	case "ui":
 		pd := NewPlayerData()
+
 		pd.Race = Sylph
 		pd.Aff = AffEmber
 		pd.Background = 2

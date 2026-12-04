@@ -401,3 +401,70 @@ func TestFindingARelicIsRecorded(t *testing.T) {
 		t.Fatal("discovery not in the chronicle")
 	}
 }
+
+// Crafting: each station offers its recipes, materials are consumed, the
+// timing game decides extra output, skill grows, and a workbench exists.
+func TestCraftingAtStations(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	a := w.Player
+	kinds := map[ObjKind]*Object{}
+	for _, m := range w.Maps {
+		for _, o := range m.Objects {
+			if _, ok := stationOf(o.Kind); ok && kinds[o.Kind] == nil {
+				kinds[o.Kind] = o
+			}
+		}
+	}
+	for _, k := range []ObjKind{OAnvil, OFurnace, OOven, OStove, OWorkbench} {
+		o := kinds[k]
+		if o == nil {
+			t.Fatalf("no %s in the world", objNames[k])
+		}
+		if lbl := w.objectAction(a, o); !strings.HasPrefix(lbl, "Work at") {
+			t.Fatalf("%s offers %q instead of a work action", objNames[k], lbl)
+		}
+	}
+	var sword Recipe
+	for _, r := range Recipes {
+		if r.Out == ISword {
+			sword = r
+		}
+	}
+	if sword.TakeMaterials(a) {
+		t.Fatal("crafted a sword without materials")
+	}
+	a.Inv.Add(IIronIngot, 4)
+	a.Inv.Add(IWood, 2)
+	before := a.Inv.Count(ISword)
+	if !sword.TakeMaterials(a) {
+		t.Fatal("could not take materials that were in the pack")
+	}
+	if a.Inv.Count(IIronIngot) != 2 || a.Inv.Count(IWood) != 1 {
+		t.Fatalf("materials not consumed: ingots %d wood %d", a.Inv.Count(IIronIngot), a.Inv.Count(IWood))
+	}
+	msg := w.FinishCraft(a, sword, sword.Strikes)
+	if a.Inv.Count(ISword) != before+2 || !strings.Contains(msg, "Masterwork") {
+		t.Fatalf("perfect timing should give a masterwork extra: %q, swords %d", msg, a.Inv.Count(ISword))
+	}
+	sk := a.P.Skill("smithing")
+	if sk <= 0 {
+		t.Fatal("smithing skill did not grow")
+	}
+	// a better smith gets a wider timing window
+	m := &CraftMenu{St: StAnvil}
+	narrow := m.window(&PlayerData{})
+	if m.window(a.P) <= narrow {
+		t.Fatal("skill did not widen the timing window")
+	}
+	// skill survives a save and load
+	if err := g.Save(1); err != nil {
+		t.Fatal(err)
+	}
+	if err := g.Load(1); err != nil {
+		t.Fatal(err)
+	}
+	if got := g.W.Player.P.Skill("smithing"); got != sk {
+		t.Fatalf("smithing skill %v did not survive save/load (got %v)", sk, got)
+	}
+}

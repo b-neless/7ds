@@ -607,6 +607,9 @@ func (g *Game) doInteract(it *Interactable) {
 		g.UI.open(&ContainerMenu{Obj: o})
 	case "notices":
 		g.UI.open(&NoticeMenu{})
+	case "craft":
+		st, _ := stationOf(o.Kind)
+		g.UI.open(&CraftMenu{Obj: o, St: st})
 	case "fish":
 		g.fishT = 4 + w.Rng.Float()*3
 		a.FaceToward(o.X+float64(dirOfSpot(o))*20, o.Y)

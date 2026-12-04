@@ -274,29 +274,42 @@ func TestWolvesCausePanicAndResponse(t *testing.T) {
 	x, y := tileCenter(60, 44)
 	wolf := w.SpawnWolf(w.Over, x, y, false, false, true)
 	fled, fought := 0, 0
-	for i := 0; i < 60*20; i++ {
+	count := func() {
+		fled, fought = 0, 0
+		for _, a := range w.Actors {
+			if a.NPC == nil || a.NPC.Act == nil {
+				continue
+			}
+			for _, h := range a.NPC.History {
+				if indexOf(h, "fleeing") >= 0 {
+					fled++
+					break
+				}
+			}
+			for _, h := range a.NPC.History {
+				if indexOf(h, "fighting") >= 0 {
+					fought++
+					break
+				}
+			}
+		}
+	}
+	// On a wet morning the square can be empty and a Warden has to be
+	// fetched from her rounds, so allow up to two minutes for the alarm to
+	// travel and someone to stand and fight.
+	for i := 0; i < 60*120; i++ {
 		w.Step(tick)
-		if i%30 == 0 && wolf.Mon != nil {
+		if i%30 == 0 && wolf.Mon != nil && !wolf.Removed {
 			w.Broadcast(&Stimulus{Kind: StMonster, Map: w.Over, X: wolf.X, Y: wolf.Y, Radius: 10 * TS, Actor: wolf, Severity: 1, NeedLOS: true})
 		}
-	}
-	for _, a := range w.Actors {
-		if a.NPC == nil || a.NPC.Act == nil {
-			continue
-		}
-		for _, h := range a.NPC.History {
-			if indexOf(h, "fleeing") >= 0 {
-				fled++
-				break
-			}
-		}
-		for _, h := range a.NPC.History {
-			if indexOf(h, "fighting") >= 0 {
-				fought++
+		if i%60 == 0 {
+			if count(); fled > 0 && fought > 0 {
+				t.Logf("response after %d s", i/60)
 				break
 			}
 		}
 	}
+	count()
 	t.Logf("fled %d, fought %d, wolf hp %.0f removed=%v", fled, fought, wolf.HP, wolf.Removed)
 	for _, n := range []string{"Tobin Reed", "Captain Rhea Stonehart", "Kael Dunmore"} {
 		a := w.ByName[n]

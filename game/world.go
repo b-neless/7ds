@@ -300,6 +300,7 @@ const (
 	ORockWall
 	OFire
 	ORuin
+	OWorkbench
 	NumObjKinds
 )
 
@@ -310,7 +311,7 @@ var objNames = map[ObjKind]string{
 	OStove: "Stove", OOven: "Oven", OFurnace: "Furnace", OAnvil: "Anvil", OQuench: "Quench barrel", OBookshelf: "Bookshelf",
 	ODesk: "Desk", OAltar: "Altar", OPew: "Pew", OShelf: "Shelf", OWardrobe: "Wardrobe", OChest: "Chest", OPantry: "Pantry",
 	OCave: "Mine entrance", OStairs: "Stairs", OCrop: "Crop", OWoodpile: "Woodpile", OKnead: "Kneading table",
-	OCampfire: "Campfire", OFishSpot: "Fishing spot", OBellRope: "Bell rope", OGarden: "Herb bed",
+	OCampfire: "Campfire", OFishSpot: "Fishing spot", OBellRope: "Bell rope", OGarden: "Herb bed", OWorkbench: "Workbench",
 }
 
 type SpotKind int

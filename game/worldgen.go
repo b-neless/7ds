@@ -258,6 +258,7 @@ func GenerateWorld(seed uint64) *World {
 
 	w.GenerateHistory()
 	w.placeRuins(m)
+	w.placeWorkbenches(m)
 	if mine := w.Maps["mine"]; mine != nil {
 		w.hideRelic(mine)
 	}

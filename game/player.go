@@ -61,6 +61,7 @@ type PlayerData struct {
 	Age                                             float64 // years
 	Fame                                            map[string]float64
 	Lore                                            map[string]bool
+	Skills                                          map[string]float64
 	RentDays                                        int
 	Heard                                           map[int]bool
 	Glow                                            float64
@@ -373,6 +374,10 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		return "Read the notice board"
 	case ORuin:
 		return "Examine the ruins"
+	case OAnvil, OFurnace, OOven, OStove, OWorkbench:
+		if st, ok := stationOf(o.Kind); ok {
+			return "Work at the " + StationNames[st]
+		}
 	case OAltar:
 		return "Pray"
 	case OBookshelf:
@@ -441,6 +446,13 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 	case ORuin:
 		p.Codex["place:Ruined watchtower"] = true
 		return w.ruinLore(a)
+	case OAnvil, OFurnace, OOven, OStove, OWorkbench:
+		for _, s := range o.Spots {
+			if s.Res != nil && s.Res != a && s.Res.NPC != nil && s.Res.Map == a.Map && dist(s.Res.X, s.Res.Y, o.X+s.DX, o.Y+s.DY) < 24 {
+				return s.Res.Name + " is working there right now."
+			}
+		}
+		return "craft"
 	case OAltar:
 		a.PlayAnim(AnPray, HNone, 2)
 		if p.PrayDay != w.Day() {

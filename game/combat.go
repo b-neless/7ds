@@ -695,6 +695,10 @@ func (w *World) updateMonster(a *Actor, dt float64) {
 		if m.Corrupt {
 			sense = 10 * TS
 		}
+		if m.Raid {
+			// a raiding pack came for the village: it hunts by scent
+			sense = math.Max(sense, 12*TS)
+		}
 		var best *Actor
 		bd := sense
 		for _, t := range w.Actors {
