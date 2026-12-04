@@ -350,3 +350,64 @@ func authoredFrame(l *Look, a Anim, dir, f int, held Held) *Img {
 	}
 	return nil
 }
+
+// authoredTree returns the hand-drawn tree for a kind, or nil. The leaf
+// classes map onto the kind's colour ramp so the seasonal recolouring that
+// turns oaks gold in autumn and white in winter keeps working.
+func authoredTree(kind int, seed uint32) *Art {
+	var name string
+	ramp := oakRamp
+	switch kind {
+	case 1:
+		name, ramp = "tree_pine_", pineRamp
+	case 2:
+		name, ramp = "tree_birch_", birchRamp
+	case 4:
+		name, ramp = "tree_round_", autumnRamp
+	default:
+		name = "tree_round_"
+	}
+	sp := pxl(name + string(rune('0'+seed%2)))
+	if sp == nil {
+		return nil
+	}
+	pal := pxlPalette{'1': ramp[0], '2': ramp[1], '3': ramp[2], '4': ramp[3],
+		't': e.Hex(0x8a5a34), 'T': e.Hex(0x5e3c24), 'a': e.Hex(0xece8dc), 'A': e.Hex(0xb8b4a8), 'n': e.Hex(0x3c3c42)}
+	img := e.NewImage(sp.w, sp.h)
+	drawPxl(img, sp, 0, 0, pal, false, seed%4 >= 2)
+	if kind == 3 {
+		// apples among the leaves
+		for i, pt := range [][2]int{{9, 12}, {19, 10}, {14, 18}, {23, 20}, {7, 22}, {17, 25}, {11, 28}, {21, 29}} {
+			if img.At(pt[0], pt[1])>>24 != 0 && img.At(pt[0]+1, pt[1])>>24 != 0 {
+				c := e.Hex(0xd8342a)
+				if i%3 == 0 {
+					c = e.Hex(0xe8a030)
+				}
+				img.Set(pt[0], pt[1], c)
+				img.Set(pt[0]+1, pt[1], e.Shade(c, 0.75))
+				img.Set(pt[0], pt[1]-1, e.Lighten(c, 0.35))
+			}
+		}
+	}
+	// a second frame with the crown leaning a pixel in the wind
+	sway := e.NewImage(img.W, img.H)
+	sway.Draw(img, 0, 0)
+	top := img.H / 3
+	for y := 0; y < top; y++ {
+		for x := img.W - 1; x >= 0; x-- {
+			c := uint32(0)
+			if x > 0 {
+				c = img.At(x-1, y)
+			}
+			sway.Pix[y*img.W+x] = c
+		}
+	}
+	base := sp.h - 2
+	for y := sp.h - 1; y > 0; y-- {
+		if img.At(sp.w/2, y)>>24 != 0 {
+			base = y
+			break
+		}
+	}
+	return &Art{Frames: []*Img{img, sway}, OX: sp.w / 2, OY: base, Native: true, Plant: treePlant(kind)}
+}

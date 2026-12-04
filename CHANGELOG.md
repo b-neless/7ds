@@ -2,6 +2,12 @@
 
 ## 0.3.0-pre — the living realm
 
+Art pipeline (new)
+- Hand-authored pixel art now replaces code-drawn art where it exists. Sprites are drawn pixel by pixel in `assets/*.pxl` (grids of palette classes: skin, hair shade, cloth light, outline…), compiled into the exe and recoloured per character, the way handheld games palette-swap sprites. `tools/pxl.py` checks them, exports PNG sheets and imports PNGs painted with its preview palette, so a pixel artist can work in Aseprite, LibreSprite or Piskel.
+- Authored so far: three heads (short, long, bald) in three facings; tunic, apron and dress bodies with a stand and two walk steps per facing; round, pine and birch trees (two variants each) with seasonal recolouring and a wind frame; a hedge ball.
+- Still code-drawn, to be replaced: hats, beards and race features (layered over the authored heads), bodies for work/sit/attack poses, armour, children and giant-kin, props, furniture, building textures, ground and portraits.
+- Talk window, dialogue in white message windows, staffed market stalls, flower meadows, woods in packed masses, tall-grass patches.
+
 Visuals
 - Diamond/Pearl-style presentation: 16-pixel autotiled terrain with rounded edges and shorelines, cliffs and stairs, chibi sprites with outlines, hip-roofed buildings, a slight perspective lens (can be turned off), four seasons with seasonal palettes and snow.
 - Layered sprites show equipment (helmets, armour, cloaks, shields, sheathed weapons), head bandages and lost or iron arms.

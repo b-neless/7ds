@@ -50,7 +50,7 @@ func blobShade(m *Img, cx, cy, rx, ry float64, ramp [4]uint32, seed uint32) {
 	}
 }
 
-var oakRamp = [4]uint32{e.Hex(0x2a5e36), e.Hex(0x3a7e42), e.Hex(0x52a04c), e.Hex(0x76c060)}
+var oakRamp = [4]uint32{e.Hex(0x2c4e2e), e.Hex(0x43723a), e.Hex(0x649a40), e.Hex(0x96c45a)}
 var pineRamp = [4]uint32{e.Hex(0x1f4a3a), e.Hex(0x2a6248), e.Hex(0x3a805a), e.Hex(0x58a06a)}
 var birchRamp = [4]uint32{e.Hex(0x4a7e3a), e.Hex(0x62a046), e.Hex(0x86c05a), e.Hex(0xa8d878)}
 var autumnRamp = [4]uint32{e.Hex(0x8a3a22), e.Hex(0xb85a2a), e.Hex(0xd88a3a), e.Hex(0xf0b85a)}
@@ -179,6 +179,9 @@ func PaintTree(kind int, seed uint32, frame int) *Img {
 }
 
 func TreeArt(kind int, seed uint32) *Art {
+	if a := authoredTree(kind, seed); a != nil {
+		return a
+	}
 	a := &Art{Frames: []*Img{PaintTree(kind, seed, 0), PaintTree(kind, seed, 1)}, Plant: treePlant(kind)}
 	switch kind {
 	case 1:
@@ -275,12 +278,9 @@ func PaintTallGrass(seed uint32, frame int) *Img {
 	leaf := func(bx, h, lean int, dark, mid, lite uint32) {
 		for y := 0; y < h; y++ {
 			t := float64(y) / float64(h)
-			wd := 6
-			switch {
-			case t > 0.88:
+			wd := 4
+			if t > 0.75 {
 				wd = 2
-			case t > 0.7:
-				wd = 4
 			}
 			x := bx + int(float64(lean)*t*t*5)
 			c := mid
@@ -304,13 +304,15 @@ func PaintTallGrass(seed uint32, frame int) *Img {
 	if frame == 1 {
 		sway = 1
 	}
-	for i := 0; i < 5; i++ {
-		bx := 5 + i*7 + r.Intn(2)
-		leaf(bx, 22+r.Intn(7), sway+r.Intn(3)-1, oakRamp[0], oakRamp[1], oakRamp[2])
+	// handheld tall grass: a dense carpet of short blades that hides the
+	// feet and shins, not the whole body
+	for i := 0; i < 7; i++ {
+		bx := 4 + i*5 + r.Intn(2)
+		leaf(bx, 15+r.Intn(5), sway+r.Intn(3)-1, oakRamp[0], oakRamp[1], oakRamp[2])
 	}
-	for i := 0; i < 4; i++ {
-		bx := 8 + i*7 + r.Intn(2)
-		leaf(bx, 14+r.Intn(5), sway+r.Intn(3)-1, oakRamp[1], oakRamp[2], oakRamp[3])
+	for i := 0; i < 6; i++ {
+		bx := 6 + i*5 + r.Intn(2)
+		leaf(bx, 9+r.Intn(4), sway+r.Intn(3)-1, oakRamp[1], oakRamp[2], oakRamp[3])
 	}
 	m.Outline(e.Shade(oakRamp[0], 0.7))
 	return m

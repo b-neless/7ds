@@ -854,6 +854,8 @@ func (w *World) wilderness(m *Map, sd uint32) {
 				g := w.put(m, OGrass, x, y, 0, 0, withPlant(&Art{Frames: []*Img{PaintTallGrass(uint32(x*9+y), 0), PaintTallGrass(uint32(x*9+y), 1)}, OX: 18, OY: 31}, plantGrass))
 				g.AnimRate = 0.8 + r.Float()*0.5
 				g.Anim = r.Float() * 5
+				m.ensureBloom()
+				m.Bloom[y*m.W+x] = bloomDeepGrass
 				continue
 			case fn > 0.72 && v < 0.4:
 				col := []uint32{0xe05a7a, 0xf0d040, 0xf4f0f0, 0xa060e0, 0x6a9ae8}[int(fn*997)%5]

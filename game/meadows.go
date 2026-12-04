@@ -13,6 +13,10 @@ import (
 // the world seed, so they never need saving. Only grass tiles bloom; dig,
 // farm or pave a tile and its flowers go with it.
 
+// bloomDeepGrass marks the ground under a tall-grass patch: darker, with
+// blade marks, so the patch reads as one continuous mass between its clumps.
+const bloomDeepGrass = 9
+
 func (m *Map) ensureBloom() {
 	if len(m.Bloom) != m.W*m.H {
 		m.Bloom = make([]uint8, m.W*m.H)
@@ -50,7 +54,7 @@ func (w *World) plantMeadows(m *Map) {
 		set := uint8(1 + r.Intn(5))
 		for y := cy - 3; y <= cy+3; y++ {
 			for x := cx - 4; x <= cx+4; x++ {
-				if !m.In(x, y) || m.At(x, y) != TGrass || w.objAtTile(m, x, y) != nil || nearBuilt(x, y) {
+				if !m.In(x, y) || m.At(x, y) != TGrass || w.objAtTile(m, x, y) != nil || nearBuilt(x, y) || m.Bloom[y*m.W+x] != 0 {
 					continue
 				}
 				dx, dy := float64(x-cx)/rx, float64(y-cy)/ry
@@ -93,8 +97,19 @@ func (g *gbake) bloomPixel(px, py int) (uint32, bool) {
 	col := int(math.Floor(float64(px+shift) / 8))
 	ox := px + shift - col*8
 	ccx, ccy := col*8-shift+4, row*8+3
+	if g.m.bloomAt(px/AS, py/AS) == bloomDeepGrass {
+		// short dark blades in staggered rows
+		lx, ly := px%4, (py+(px/4)%2*2)%4
+		if lx == 1 && ly <= 1 {
+			return hx(g.pal.Grass[0]), true
+		}
+		if lx == 2 && ly == 0 {
+			return hx(g.pal.Grass[2]), true
+		}
+		return hx(g.pal.Grass[1]), true
+	}
 	set := g.m.bloomAt(ccx/AS, ccy/AS)
-	if set == 0 {
+	if set == 0 || set == bloomDeepGrass {
 		return 0, false
 	}
 	mx, my := ox-2, oy-1
