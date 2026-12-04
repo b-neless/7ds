@@ -86,8 +86,10 @@ func (in *Input) Held(a Action) bool     { return in.down[a] }
 func (in *Input) Pressed(a Action) bool  { return in.latched[a] || (in.down[a] && !in.prev[a]) }
 func (in *Input) Released(a Action) bool { return !in.down[a] && in.prev[a] }
 
-func (in *Input) MouseHeld(b int) bool    { return in.mouse[b] }
-func (in *Input) MouseClicked(b int) bool { return in.mouseLatch[b] || (in.mouse[b] && !in.mousePrev[b]) }
+func (in *Input) MouseHeld(b int) bool { return in.mouse[b] }
+func (in *Input) MouseClicked(b int) bool {
+	return in.mouseLatch[b] || (in.mouse[b] && !in.mousePrev[b])
+}
 
 // Consume clears a pressed edge so that only one consumer reacts to it.
 func (in *Input) Consume(a Action) { in.latched[a] = false; in.prev[a] = in.down[a] }

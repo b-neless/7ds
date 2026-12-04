@@ -14,11 +14,11 @@ import (
 const horsePrice = 150
 
 type Horse struct {
-	Name  string
-	Coat  int
-	Owner int
-	HomeX float64
-	HomeY float64
+	Name    string
+	Coat    int
+	Owner   int
+	HomeX   float64
+	HomeY   float64
 	calledT float64
 }
 
@@ -92,7 +92,7 @@ func paintHorseSide(body, mane uint32, f int) *Img {
 	m.FillRect(0, 6, 3, 3, b)
 	m.Set(1, 8, dk)
 	m.Set(4, 5, e.Hex(0x1a1418)) // eye
-	m.FillRect(6, 2, 2, 2, b)     // ear
+	m.FillRect(6, 2, 2, 2, b)    // ear
 	// mane and tail
 	for i := 0; i < 8; i++ {
 		m.FillRect(8+i/2, 3+i, 2, 2, mn)

@@ -27,13 +27,13 @@ type loopVoice struct {
 // Mixer mixes sound effects, ambient loops and a music sequencer.
 // It is safe to call from the game thread while the platform pulls audio.
 type Mixer struct {
-	mu                         sync.Mutex
-	voices                     []*voice
-	loops                      map[string]*loopVoice
-	Master, Music, Sfx, Amb    float32
-	cur, next                  *Sequencer
-	fade                       float32
-	MusicDuck                  float32
+	mu                      sync.Mutex
+	voices                  []*voice
+	loops                   map[string]*loopVoice
+	Master, Music, Sfx, Amb float32
+	cur, next               *Sequencer
+	fade                    float32
+	MusicDuck               float32
 }
 
 func NewMixer() *Mixer {
