@@ -414,58 +414,60 @@ func (o *Object) Release(a *Actor) {
 // World
 
 type World struct {
-	Seed         uint64
-	Maps         map[string]*Map
-	MapList      []*Map
-	Buildings    []*Building
-	Actors       []*Actor
-	Player       *Actor
-	Clock        float64
-	DayOffset    int // calendar day the game started on
-	History      []*HistEntry
-	Realm        *Realm
-	WrittenBooks []*Book
-	Admin        *AdminState
-	Survival     int // survival difficulty index (see SurvivalNames)
-	startPop     int
-	Possessed    *Actor // SIN possession: the NPC under the player's control
-	Relics       []*Relic
-	Ruler        string
-	pendingLore  []*HistEntry
-	lastSeason   int
-	Weather      *Weather
-	Rng          *e.Rand
-	nextID       int
-	Events       []*Event
-	Crime        *CrimeState
-	Quests       []*Quest
-	Parts        []*Particle
-	Projs        []*Projectile
-	Fires        []*FireCell
-	Floaters     []*Floater
-	Log          []string
-	Sfx          func(name string, x, y float64, m *Map, vol float32)
-	Shake        float64
-	Hitstop      int
-	Flash        float64
-	objByID      map[int]*Object
-	ByName       map[string]*Actor
-	Over         *Map // overworld
-	Notices      []string
-	DayLen       float64 // real seconds per game day
-	Tick         int
-	Festival     bool
-	Caravan      *Actor
-	CaravanDay   int // day the caravan last came
-	CaptionsOn   bool
-	Captions     []Caption
-	Messages     []Toast
-	Spawns       float64
-	wolfT        float64
-	thaw         []thawCell
-	alarmRunner  *Actor
-	NoSpread     bool
-	evtT         float64
+	Seed           uint64
+	Maps           map[string]*Map
+	MapList        []*Map
+	Buildings      []*Building
+	Actors         []*Actor
+	Player         *Actor
+	Clock          float64
+	DayOffset      int // calendar day the game started on
+	History        []*HistEntry
+	Realm          *Realm
+	WrittenBooks   []*Book
+	Admin          *AdminState
+	Survival       int // survival difficulty index (see SurvivalNames)
+	startPop       int
+	Possessed      *Actor // SIN possession: the NPC under the player's control
+	Relics         []*Relic
+	Ruler          string
+	pendingLore    []*HistEntry
+	lastSeason     int
+	Weather        *Weather
+	Rng            *e.Rand
+	nextID         int
+	Events         []*Event
+	Crime          *CrimeState
+	Quests         []*Quest
+	Parts          []*Particle
+	Projs          []*Projectile
+	Fires          []*FireCell
+	Floaters       []*Floater
+	Log            []string
+	Sfx            func(name string, x, y float64, m *Map, vol float32)
+	Shake          float64
+	Hitstop        int
+	Flash          float64
+	objByID        map[int]*Object
+	ByName         map[string]*Actor
+	Over           *Map // overworld
+	Notices        []string
+	DayLen         float64 // real seconds per game day
+	Tick           int
+	Festival       bool
+	Caravan        *Actor
+	CaravanDay     int // day the caravan last came
+	CaptionsOn     bool
+	PlayerJustDied bool
+	Ancestors      []Ancestor
+	Captions       []Caption
+	Messages       []Toast
+	Spawns         float64
+	wolfT          float64
+	thaw           []thawCell
+	alarmRunner    *Actor
+	NoSpread       bool
+	evtT           float64
 }
 
 type Toast struct {

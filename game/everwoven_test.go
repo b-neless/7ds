@@ -1674,3 +1674,88 @@ func TestCaptionsAndSettings(t *testing.T) {
 		}
 	}
 }
+
+// Generations: the player ages and dies; a grown child carries on with the
+// family's house and savings and their own life; or a newcomer starts over
+// in the same world. Ancestors keep their graves.
+func TestDeathAndSuccession(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	// a family: married, with a grown child
+	var love *Actor
+	for _, a := range w.Actors {
+		if a.NPC != nil && a.NPC.Spouse == 0 && a.NPC.Home != nil {
+			if ok, _ := w.canRomance(a); ok {
+				love = a
+				break
+			}
+		}
+	}
+	w.MarryPlayer(love)
+	kid := w.Birth(love, p)
+	kid.NPC.Born -= 30 * DaysPerYear
+	w.comeOfAge(kid)
+	if len(w.heirs()) != 1 {
+		t.Fatalf("no grown heir (age %.0f)", w.AgeOf(kid))
+	}
+	cottage := w.buildingNamed("Vacant Cottage")
+	cottage.Owner = p
+	p.Coins, p.P.Bank = 50, 200
+	friend := w.ByName["Marta Hollis"]
+	friend.NPC.R(kid.ID).Aff = 64
+	kidID, kidName := kid.ID, kid.Name
+	w.PlayerDies("old age")
+	if !p.P.Dead {
+		t.Fatal("didn't die")
+	}
+	w.ContinueAs(w.heirs()[0])
+	p = w.Player
+	if p.ID != kidID || p.Name != kidName || p.P.Dead {
+		t.Fatal("didn't become the heir")
+	}
+	if cottage.Owner != p || p.P.Bank != 200 || p.Coins < 50 {
+		t.Fatal("the heir didn't inherit")
+	}
+	if friend.NPC.R(p.ID).Aff != 64 {
+		t.Fatal("the heir's own friendships were lost")
+	}
+	if w.ByName[kidName] != nil && w.ByName[kidName] != p {
+		t.Fatal("the heir still exists as a separate villager")
+	}
+	if err := g.Save(1); err != nil {
+		t.Fatal(err)
+	}
+	if err := g.Load(1); err != nil {
+		t.Fatal(err)
+	}
+	w = g.W
+	if w.Player.Name != kidName || len(w.Ancestors) != 1 {
+		t.Fatal("succession lost on load")
+	}
+	graves := 0
+	for _, o := range w.Over.Objects {
+		if o.Kind == OGrave && o.Name == w.Ancestors[0].Name {
+			graves++
+		}
+	}
+	if graves != 1 {
+		t.Fatalf("the ancestor has %d graves", graves)
+	}
+	if n := 0; true {
+		for _, a := range w.Actors {
+			if a.Name == kidName {
+				n++
+			}
+		}
+		if n != 1 {
+			t.Fatalf("%d actors called %s after loading", n, kidName)
+		}
+	}
+	// a new life in the same world
+	w.PlayerDies("a fall")
+	g.NewLifeHere("Wren", NewPlayerData())
+	if g.W.Player.Name != "Wren" || g.W.buildingNamed("Vacant Cottage").Owner == g.W.Player {
+		t.Fatal("a newcomer inherited the old family's house")
+	}
+}

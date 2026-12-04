@@ -454,6 +454,29 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.UI.open(&SettingsMenu{})
 		ticks(2)
 		shot("st1_settings")
+	case "death":
+		pd := NewPlayerData()
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		var love *Actor
+		for _, x := range w.Actors {
+			if x.NPC != nil && x.NPC.Spouse == 0 && x.NPC.Home != nil {
+				if ok, _ := w.canRomance(x); ok {
+					love = x
+					break
+				}
+			}
+		}
+		w.MarryPlayer(love)
+		kid := w.Birth(love, w.Player)
+		kid.NPC.Born -= 30 * DaysPerYear
+		w.comeOfAge(kid)
+		w.Player.P.Age = 70
+		w.PlayerDies("old age")
+		g.UI.open(&DeathMenu{})
+		ticks(150)
+		shot("d1_death")
 	case "ui":
 		pd := NewPlayerData()
 

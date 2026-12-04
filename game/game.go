@@ -177,6 +177,11 @@ func (g *Game) Update() {
 		return
 	}
 	w.CaptionsOn = g.Set.Captions
+	if w.PlayerJustDied {
+		w.PlayerJustDied = false
+		g.UI.reset()
+		g.UI.open(&DeathMenu{})
+	}
 	if g.Set.SurvivalSet {
 		w.Survival = g.Set.Survival
 	} else {

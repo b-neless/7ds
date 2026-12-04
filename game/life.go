@@ -253,6 +253,9 @@ func (w *World) lifeDay() {
 	}
 	if p := w.Player; p != nil && p.P != nil && !w.Admin.On(CheatNoAging) {
 		p.P.Age += 1.0 / DaysPerYear
+		if w.playerAging() {
+			w.PlayerJustDied = true
+		}
 	}
 	w.courtship(alive)
 	w.births(alive, today)

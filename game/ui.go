@@ -36,7 +36,7 @@ func (u *UI) TopIs(n string) bool { t := u.top(); return t != nil && t.Name() ==
 func (u *UI) Paused() bool {
 	for _, p := range u.stack {
 		switch p.Name() {
-		case "pause", "settings", "controls", "load", "inventory", "journal", "map", "credits", "arrest", "sleep", "character":
+		case "pause", "settings", "controls", "load", "inventory", "journal", "map", "credits", "arrest", "sleep", "character", "death":
 			return true
 		}
 	}
@@ -288,6 +288,7 @@ func (m *TitleMenu) Draw(g *Game, fb *Img) {
 // Character creation
 
 type CreateMenu struct {
+	newLife bool // a new life in the current world
 	sel     int
 	name    []rune
 	pd      *PlayerData
@@ -525,6 +526,11 @@ func (m *CreateMenu) activate(g *Game) {
 		pd.Background = m.idx["Background"]
 		pd.Aff = Affinity(m.idx["Innate magic"])
 		pd.Look = m.look()
+		if m.newLife && g.W != nil {
+			g.State = StPlay
+			g.NewLifeHere(string(m.name), pd)
+			return
+		}
 		g.StartNew(string(m.name), pd, m.seed)
 	default:
 		m.change(g, 1)
