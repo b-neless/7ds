@@ -3,7 +3,7 @@
 Environment:
 - **Automated tests** run on Linux (headless), on the same game code that ships in the exe.
 - **Windows self-test** runs on a clean GitHub-hosted `windows-latest` runner, with no audio device and a 1024×768 desktop.
-- **Visual checks** come from headless screenshots of scripted scenarios (`go run ./cmd/legends -script tour|ui`).
+- **Visual checks** come from headless screenshots of scripted scenarios (`go run ./cmd/everwoven -script tour|ui`).
 
 ## Living-world acceptance tests (`game/sim_test.go`)
 

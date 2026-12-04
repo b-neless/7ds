@@ -78,7 +78,7 @@ func initAudio() {
 		"fire":   e.LoopNoise(3, 0.12, 0.6, 9, 24),
 	}
 	Tracks = map[string]*e.Track{
-		"title": e.NewTrack("Legends of Hearthmoor", 76, 2,
+		"title": e.NewTrack("Everwoven", 76, 2,
 			e.Channel{Inst: e.Flute, Vol: 0.5, Notes: e.Pattern("D5 - - A4 D5 - E5 - F#5 - - E5 D5 - - - G5 - - F#5 E5 - D5 - E5 - - - - - - - D5 - - A4 D5 - E5 - F#5 - A5 - B5 - A5 - G5 - F#5 - E5 - C#5 - D5 - - - - - - -")},
 			e.Channel{Inst: e.Pluck, Vol: 0.35, Pan: -0.3, Notes: e.Pattern("D3 A3 D4 F#4 A4 F#4 D4 A3 G2 D3 G3 B3 D4 B3 G3 D3 D3 A3 D4 F#4 A4 F#4 D4 A3 A2 E3 A3 C#4 E4 C#4 A3 E3")},
 			e.Channel{Inst: e.Pad, Vol: 0.18, Pan: 0.3, Notes: e.Pattern("D3 - - - - - - - G3 - - - - - - - D3 - - - - - - - A3 - - - - - - -")},

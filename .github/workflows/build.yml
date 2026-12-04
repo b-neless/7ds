@@ -24,7 +24,7 @@ jobs:
       - name: Acceptance tests
         run: go test ./... -count=1 -timeout 20m
       - name: Headless screenshot tour
-        run: go run ./cmd/legends -script tour -out shots
+        run: go run ./cmd/everwoven -script tour -out shots
       - uses: actions/upload-artifact@v4
         with:
           name: headless-screenshots
@@ -39,12 +39,12 @@ jobs:
         with:
           go-version: "1.24"
       - name: Build standalone exe
-        run: go build -trimpath -ldflags "-H windowsgui -s -w" -o Legends_of_Hearthmoor.exe ./cmd/legends
+        run: go build -trimpath -ldflags "-H windowsgui -s -w" -o Everwoven.exe ./cmd/everwoven
       - name: Self-test on a clean Windows machine
         shell: pwsh
         run: |
-          $p = Start-Process -FilePath .\Legends_of_Hearthmoor.exe -ArgumentList '--selftest' -Wait -PassThru
-          $dir = Join-Path $env:APPDATA 'LegendsOfHearthmoor'
+          $p = Start-Process -FilePath .\Everwoven.exe -ArgumentList '--selftest' -Wait -PassThru
+          $dir = Join-Path $env:APPDATA 'Everwoven'
           New-Item -ItemType Directory -Force selftest | Out-Null
           Get-ChildItem $dir -ErrorAction SilentlyContinue | Copy-Item -Destination selftest -ErrorAction SilentlyContinue
           if (Test-Path "$dir\selftest.txt") { Get-Content "$dir\selftest.txt" }
@@ -56,23 +56,52 @@ jobs:
         continue-on-error: true
         run: |
           Add-Type -AssemblyName System.Drawing
-          $ico = [System.Drawing.Icon]::ExtractAssociatedIcon((Resolve-Path .\Legends_of_Hearthmoor.exe))
+          $ico = [System.Drawing.Icon]::ExtractAssociatedIcon((Resolve-Path .\Everwoven.exe))
           $bmp = $ico.ToBitmap()
           Write-Host "icon $($bmp.Width)x$($bmp.Height), centre pixel $($bmp.GetPixel(16,16))"
       - uses: actions/upload-artifact@v4
         with:
-          name: Legends_of_Hearthmoor-windows
-          path: Legends_of_Hearthmoor.exe
+          name: Everwoven-windows
+          path: Everwoven.exe
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: windows-selftest
           path: selftest
-      - name: Attach exe to the GitHub release (tags only)
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
+
+  # One-click download: every tested push to main publishes the exe as a
+  # GitHub release, so https://github.com/<repo>/releases/latest/download/Everwoven.exe
+  # always serves the newest build that passed the tests and the Windows self-test.
+  release:
+    name: Publish download
+    needs: [test, windows]
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
         with:
-          name: Legends of Hearthmoor ${{ github.ref_name }}
-          body_path: RELEASE_NOTES.md
-          prerelease: true
-          files: Legends_of_Hearthmoor.exe
+          name: Everwoven-windows
+          path: dist
+      - name: Publish release with Everwoven.exe
+        run: |
+          set -e
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            tag="$GITHUB_REF_NAME"
+            title="Everwoven $GITHUB_REF_NAME"
+          else
+            tag="build-${GITHUB_RUN_NUMBER}"
+            title="Everwoven pre-alpha (build ${GITHUB_RUN_NUMBER})"
+          fi
+          gh release create "$tag" dist/Everwoven.exe \
+            --target "$GITHUB_SHA" --title "$title" \
+            --notes-file RELEASE_NOTES.md --latest
+      - name: Keep only the three newest automatic builds
+        if: github.ref == 'refs/heads/main'
+        run: |
+          gh api "repos/$GH_REPO/releases?per_page=100" --jq '.[].tag_name' \
+            | grep '^build-' | sort -t- -k2 -n -r | tail -n +4 \
+            | while read -r t; do gh release delete "$t" --yes --cleanup-tag; done

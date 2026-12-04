@@ -20,7 +20,7 @@ func main() {
 	script := flag.String("script", "tour", "scenario: tour|title|create|day")
 	flag.Parse()
 	os.MkdirAll(*out, 0o755)
-	dir, _ := os.MkdirTemp("", "hearthmoor")
+	dir, _ := os.MkdirTemp("", "everwoven")
 	set := game.LoadSettings(dir)
 	g := game.NewGame(set, dir, e.NewMixer())
 	g.Headless = true

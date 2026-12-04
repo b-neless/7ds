@@ -1,6 +1,6 @@
 # Lore reference
 
-All names, places, characters and events below are original to *Legends of Hearthmoor*.
+All names, places, characters and events below are original to *Everwoven*.
 
 ## Hearthmoor
 

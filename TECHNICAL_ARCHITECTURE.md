@@ -15,7 +15,7 @@ The trade-off is a smaller feature set than a full engine (no editor, no GPU sha
 ```
 engine/   Image (ARGB framebuffer + drawing), font, input actions, RNG/noise, audio mixer, synth + sequencer, PNG
 game/     everything game-specific (see below)
-cmd/legends/
+cmd/everwoven/
   main_windows.go   Win32 window, GDI blit, input, XInput, waveOut, fullscreen, icon, crash log, --selftest
   main_other.go     headless runner: scripted scenarios → PNG screenshots
 ```
@@ -105,7 +105,7 @@ Optimisations: baked ground, a quarter-resolution light buffer with row-interpol
 
 ## Application icon
 
-`go run ./tools/mkrsrc` paints the icon with `game.PaintAppIcon` (16, 32, 64 and 256 px) and writes a COFF object, `cmd/legends/rsrc_windows_amd64.syso`. It contains `RT_ICON` and `RT_GROUP_ICON` resources with `ADDR32NB` relocations. The Go linker embeds it automatically into Windows builds.
+`go run ./tools/mkrsrc` paints the icon with `game.PaintAppIcon` (16, 32, 64 and 256 px) and writes a COFF object, `cmd/everwoven/rsrc_windows_amd64.syso`. It contains `RT_ICON` and `RT_GROUP_ICON` resources with `ADDR32NB` relocations. The Go linker embeds it automatically into Windows builds.
 
 ## Build and CI
 
@@ -113,6 +113,6 @@ Optimisations: baked ground, a quarter-resolution light buffer with row-interpol
 
 - **Ubuntu:** vet, then `go test ./...` (acceptance tests), then a headless screenshot tour (artifact).
 - **Windows:**
-  1. Build `Legends_of_Hearthmoor.exe` (`-H windowsgui -s -w -trimpath`).
+  1. Build `Everwoven.exe` (`-H windowsgui -s -w -trimpath`).
   2. Run `--selftest`. It opens a real window, initialises audio and XInput, plays the opening through the scripted smoke scenario with live presentation, saves and loads, and writes `selftest.txt` and screenshots.
   3. Upload the exe. On `v*` tags, attach it to the release.

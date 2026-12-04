@@ -323,7 +323,7 @@ func (p *platform) createWindow() error {
 	cursor, _, _ := pLoadCursorW.Call(0, 32512)
 	icon := makeIcon(32)
 	iconSm := makeIcon(16)
-	cls := utf16("HearthmoorWindow")
+	cls := utf16("EverwovenWindow")
 	wc := wndClassEx{style: csOwnDC | csHRedraw | csVRedraw, lpfnWndProc: syscall.NewCallback(wndProc), hInstance: hinst, hCursor: cursor, lpszClassName: cls, hIcon: icon, hIconSm: iconSm}
 	wc.cbSize = uint32(unsafe.Sizeof(wc))
 	if r, _, err := pRegisterClassExW.Call(uintptr(unsafe.Pointer(&wc))); r == 0 {
@@ -342,7 +342,7 @@ func (p *platform) createWindow() error {
 	pAdjustWindowRect.Call(uintptr(unsafe.Pointer(&r)), wsOverlappedWindow, 0)
 	w, h := r.Right-r.Left, r.Bottom-r.Top
 	x, y := (int32(sw)-w)/2, (int32(sh)-h)/2
-	hwnd, _, err := pCreateWindowExW.Call(0, uintptr(unsafe.Pointer(cls)), uintptr(unsafe.Pointer(utf16("Legends of Hearthmoor"))),
+	hwnd, _, err := pCreateWindowExW.Call(0, uintptr(unsafe.Pointer(cls)), uintptr(unsafe.Pointer(utf16("Everwoven"))),
 		wsOverlappedWindow|wsVisible, uintptr(x), uintptr(y), uintptr(w), uintptr(h), 0, 0, hinst, 0)
 	if hwnd == 0 {
 		return fmt.Errorf("CreateWindowEx: %v", err)
@@ -673,21 +673,44 @@ func (a *audioOut) close() {
 
 // ---------------------------------------------------------------------------
 
+// copyOldSaves carries saves and settings over from the game's previous name
+// the first time Everwoven runs. Files are copied, never moved, so the old
+// folder stays intact as a backup.
+func copyOldSaves(newDir, oldDir string) {
+	if _, err := os.Stat(newDir); err == nil {
+		return
+	}
+	entries, err := os.ReadDir(oldDir)
+	if err != nil {
+		return
+	}
+	os.MkdirAll(newDir, 0o755)
+	for _, en := range entries {
+		if en.IsDir() || en.Name() == "crash.txt" || en.Name() == "selftest.txt" {
+			continue
+		}
+		if b, err := os.ReadFile(filepath.Join(oldDir, en.Name())); err == nil {
+			os.WriteFile(filepath.Join(newDir, en.Name()), b, 0o644)
+		}
+	}
+}
+
 func main() {
 	runtime.LockOSThread()
 	dir, err := os.UserConfigDir()
 	if err != nil {
 		dir = "."
 	}
-	saveDir := filepath.Join(dir, "LegendsOfHearthmoor")
+	saveDir := filepath.Join(dir, "Everwoven")
+	copyOldSaves(saveDir, filepath.Join(dir, "LegendsOfHearthmoor"))
 	os.MkdirAll(saveDir, 0o755)
 	selftest := len(os.Args) > 1 && os.Args[1] == "--selftest"
 	defer func() {
 		if r := recover(); r != nil {
-			msg := fmt.Sprintf("Legends of Hearthmoor crashed:\n\n%v\n\n%s", r, debug.Stack())
+			msg := fmt.Sprintf("Everwoven crashed:\n\n%v\n\n%s", r, debug.Stack())
 			os.WriteFile(filepath.Join(saveDir, "crash.txt"), []byte(msg), 0o644)
 			if !selftest {
-				messageBox("Legends of Hearthmoor", fmt.Sprintf("Sorry — the game crashed:\n%v\n\nDetails were written to:\n%s", r, filepath.Join(saveDir, "crash.txt")))
+				messageBox("Everwoven", fmt.Sprintf("Sorry — the game crashed:\n%v\n\nDetails were written to:\n%s", r, filepath.Join(saveDir, "crash.txt")))
 			} else {
 				fmt.Fprintln(os.Stderr, msg)
 			}
@@ -711,7 +734,7 @@ func main() {
 			fmt.Fprintln(os.Stderr, "window:", err)
 			os.Exit(3)
 		}
-		messageBox("Legends of Hearthmoor", "Could not create the game window: "+err.Error())
+		messageBox("Everwoven", "Could not create the game window: "+err.Error())
 		return
 	}
 	p.pad = newXInput()

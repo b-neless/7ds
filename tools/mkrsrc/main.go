@@ -1,4 +1,4 @@
-// Command mkrsrc writes cmd/legends/rsrc_windows_amd64.syso: a COFF object
+// Command mkrsrc writes cmd/everwoven/rsrc_windows_amd64.syso: a COFF object
 // holding the application icon (RT_ICON + RT_GROUP_ICON), painted by the
 // game's own icon painter. The Go linker embeds it into the .exe so that
 // Explorer shows the icon. Run: go run ./tools/mkrsrc
@@ -152,7 +152,7 @@ func main() {
 	binary.Write(&out, binary.LittleEndian, uint16(0))
 	out.Write([]byte{3, 0})
 	binary.Write(&out, binary.LittleEndian, uint32(4))
-	if err := os.WriteFile("cmd/legends/rsrc_windows_amd64.syso", out.Bytes(), 0o644); err != nil {
+	if err := os.WriteFile("cmd/everwoven/rsrc_windows_amd64.syso", out.Bytes(), 0o644); err != nil {
 		panic(err)
 	}
 	os.WriteFile("build/icon256.png", pngData(scaled(256)), 0o644)
