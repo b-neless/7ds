@@ -472,6 +472,17 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		kid := w.Birth(love, w.Player)
 		kid.NPC.Born -= 30 * DaysPerYear
 		w.comeOfAge(kid)
+		w.checkDeeds()
+		jm := &JournalMenu{tab: 4}
+		g.UI.open(jm)
+		ticks(2)
+		jm.l.sel = 1
+		ticks(1)
+		shot("d0_family")
+		jm.tab = 5
+		ticks(2)
+		shot("d0_deeds")
+		g.UI.reset()
 		w.Player.P.Age = 70
 		w.PlayerDies("old age")
 		g.UI.open(&DeathMenu{})

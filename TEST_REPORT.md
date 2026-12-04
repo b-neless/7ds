@@ -71,6 +71,7 @@ Environment:
 | Banking: deposits survive a knockout and earn interest; trusted loans; unpaid debt goes to the Wardens | `TestBanking` | **Passed** |
 | Sound captions appear for nearby sounds only when enabled and fade; the settings menu reaches survival difficulty, camera lens, captions, colour-blind markers, finishing the downed and SIN-per-launch | `TestCaptionsAndSettings` | **Passed** |
 | Generations: the player dies; the grown child carries on with the family's house and savings and keeps their own friendships; the ancestor's grave persists; a newcomer can start over in the same world | `TestDeathAndSuccession` | **Passed** |
+| Deeds recorded only once done; the family tab lists spouse and children | `TestDeedsAndFamilyTree` | **Passed** |
 | Eleven peoples paint and differ (size, health, armour, learning, Hollowing resistance, village wariness) | `TestElevenPeoples` | **Passed** |
 | SIN commands change the real world and persist | `TestSinCommandsChangeTheRealWorld` | **Passed** |
 | SIN undo/redo | `TestSinUndoAndRedo` | **Passed** |

@@ -1486,10 +1486,13 @@ func (m *ShopMenu) Draw(g *Game, fb *Img) {
 // Journal, map, notices, sleep, arrest
 
 type JournalMenu struct {
-	tab   int
-	l     list
-	chron []*HistEntry
+	tab     int
+	l       list
+	chron   []*HistEntry
+	checked bool
 }
+
+var journalTabs = []string{"Quests", "People", "Codex", "Chronicle", "Family", "Deeds"}
 
 func (m *JournalMenu) Name() string { return "journal" }
 func (m *JournalMenu) Update(g *Game) bool {
@@ -1498,15 +1501,19 @@ func (m *JournalMenu) Update(g *Game) bool {
 		in.Consume(e.AJournal)
 		return true
 	}
+	if !m.checked {
+		m.checked = true
+		g.W.checkDeeds()
+	}
 	if in.Pressed(e.ARight) {
-		m.tab = (m.tab + 1) % 4
+		m.tab = (m.tab + 1) % len(journalTabs)
 		m.l.sel = 0
 	}
 	if in.Pressed(e.ALeft) {
-		m.tab = (m.tab + 3) % 4
+		m.tab = (m.tab + len(journalTabs) - 1) % len(journalTabs)
 		m.l.sel = 0
 	}
-	for i := 0; i < 4; i++ {
+	for i := range journalTabs {
 		if mouseIn(g, 50+i*90, 46, 86, 14) && in.MouseClicked(0) {
 			in.ConsumeMouse(0)
 			m.tab = i
@@ -1548,7 +1555,7 @@ func (m *JournalMenu) rows(g *Game) []string {
 		}
 		for _, q := range w.Quests {
 			if (q.State == QDone || q.State == QFailed) && !q.Main {
-				r = append(r, map[QState]string{QDone: "✓ ", QFailed: "✗ "}[q.State]+q.Title)
+				r = append(r, map[QState]string{QDone: "[done] ", QFailed: "[failed] "}[q.State]+q.Title)
 			}
 		}
 	case 1:
@@ -1590,6 +1597,12 @@ func (m *JournalMenu) rows(g *Game) []string {
 		if len(r) == 0 {
 			r = append(r, "(read books or ask around)")
 		}
+	case 4:
+		for _, f := range w.familyRows() {
+			r = append(r, f.label)
+		}
+	case 5:
+		r = m.deedRows(w)
 	}
 	return r
 }
@@ -1599,7 +1612,7 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 	fb.BlendRect(0, 0, ScreenW, ScreenH, 0x70000000)
 	panel(fb, 30, 16, 580, 328)
 	header(fb, 46, 22, "Journal")
-	for i, t := range []string{"Quests", "People", "Codex", "Chronicle"} {
+	for i, t := range journalTabs {
 		c := uiInk2
 		if i == m.tab {
 			c = uiSel
@@ -1708,6 +1721,21 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 			if h.Disputed {
 				fb.Text(dx, y+4, "(Accounts of this disagree.)", uiInk2, 1)
 			}
+		}
+	case 4:
+		m.drawFamily(g, fb, dx)
+	case 5:
+		if m.l.sel < len(deeds) {
+			d := deeds[m.l.sel]
+			fb.Text(dx, 72, d.title, uiSel, 1)
+			fb.Text(dx, 86, d.desc, uiInk, 1)
+			if day, ok := w.Player.P.Deeds[d.id]; ok {
+				fb.Text(dx, 102, fmt.Sprintf("Done on day %d.", day), uiInk2, 1)
+			} else {
+				fb.Text(dx, 102, "Not yet.", uiInk2, 1)
+			}
+			done := len(w.Player.P.Deeds)
+			fb.Text(dx, 300, fmt.Sprintf("%d of %d deeds", done, len(deeds)), uiInk2, 1)
 		}
 	}
 }

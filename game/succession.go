@@ -174,6 +174,8 @@ func (w *World) ContinueAs(heir *Actor) {
 	old.Sheet = NewSheet(pd.Look)
 	old.Big = raceBig(pd.Race)
 	w.RefreshLook(old)
+	pd.Codex["heir"] = true
+	pd.Deeds = op.Deeds
 	w.ChronicleKind(HPlayer, 3, fmt.Sprintf("%s, child of %s, took up the family's life.", heir.Name, oldName), heir.ID)
 	w.Toast("You are "+heir.Name+" now. Your parent's home and savings are yours.", 0xffe0a0)
 }

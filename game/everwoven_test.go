@@ -1759,3 +1759,39 @@ func TestDeathAndSuccession(t *testing.T) {
 		t.Fatal("a newcomer inherited the old family's house")
 	}
 }
+
+// Deeds are recorded the day they're done; the family tab knows your kin.
+func TestDeedsAndFamilyTree(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	w.checkDeeds()
+	if _, ok := p.P.Deeds["married"]; ok {
+		t.Fatal("a deed recorded before it was done")
+	}
+	var love *Actor
+	for _, a := range w.Actors {
+		if a.NPC != nil && a.NPC.Spouse == 0 && a.NPC.Home != nil {
+			if ok, _ := w.canRomance(a); ok {
+				love = a
+				break
+			}
+		}
+	}
+	w.MarryPlayer(love)
+	w.Birth(love, p)
+	w.checkDeeds()
+	for _, id := range []string{"married", "parent"} {
+		if _, ok := p.P.Deeds[id]; !ok {
+			t.Fatalf("deed %q not recorded", id)
+		}
+	}
+	rows := w.familyRows()
+	if len(rows) < 3 || !strings.HasPrefix(rows[1].label, "Spouse") || !strings.HasPrefix(rows[2].label, "Child") {
+		t.Fatalf("family tree wrong: %+v", rows)
+	}
+	jm := &JournalMenu{tab: 5}
+	if len(jm.rows(g)) != len(deeds) {
+		t.Fatal("deeds tab doesn't list every deed")
+	}
+}

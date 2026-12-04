@@ -100,8 +100,8 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Chapters I–XII | Not started | |
 | Bosses | Partial | 1 (Hollow Alpha) |
 | Enemy types | Partial | Grey wolf, Hollow wolf, Hollow Alpha, Kingsbridge knight |
-| Journal (quests, people, codex, chronicle), world map with fog of war, minimap | Done | |
-| Achievements | Not started | |
+| Journal (quests, people, codex, chronicle, family, deeds), world map with fog of war, minimap | Done | |
+| Achievements | Done | 21 deeds in the journal, recorded with the day you first did them |
 | Books and libraries | Done | Books compiled from the generated history; the scholar writes seasonal chronicles |
 | Multiplayer | Not started | Not advertised |
 
