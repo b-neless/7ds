@@ -13,7 +13,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Keyboard + mouse, full rebinding | Done | Bindings saved in `settings.json` |
 | XInput controller | Partial | Mapped and loaded on CI; **not tested with a physical controller** |
 | Audio (waveOut) | Partial | Fails gracefully with no device (CI); **not yet heard on real hardware** |
-| Application icon | Partial | Window/taskbar icon painted at runtime; the `.exe` file icon in Explorer is still the default |
+| Application icon | Done | Painted by the game's icon painter; embedded as a Windows resource (`tools/mkrsrc` → `.syso`) and set on the window |
 | GitHub Actions build + Windows self-test + release on tag | Done | |
 | Code signing | Not started | Unsigned: SmartScreen will warn |
 | Godot engine | Changed | Godot could not be installed in the build environment; a custom Go engine gives the same single-exe result and headless testability |

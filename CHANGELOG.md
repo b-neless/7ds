@@ -12,4 +12,5 @@
 - Crime with witnesses and 5 notoriety levels: fines, jail, knights.
 - Prologue questline with the Hollow Alpha boss; 7 kinds of emergent requests.
 - Saves: 3 slots, atomic, versioned, backup recovery. Settings and rebinding.
+- Application icon embedded in the exe (generated `.syso` resource).
 - Acceptance test suite and GitHub Actions CI (Linux tests and Windows self-test).

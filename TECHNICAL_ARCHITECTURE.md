@@ -103,6 +103,10 @@ See [NPC_SIMULATION.md](NPC_SIMULATION.md). Key structures:
 
 Optimisations: baked ground, a quarter-resolution light buffer with row-interpolated sampling, fog at block resolution, tiered NPC updates and per-actor reservation lists.
 
+## Application icon
+
+`go run ./tools/mkrsrc` paints the icon with `game.PaintAppIcon` (16, 32, 64 and 256 px) and writes a COFF object, `cmd/legends/rsrc_windows_amd64.syso`. It contains `RT_ICON` and `RT_GROUP_ICON` resources with `ADDR32NB` relocations. The Go linker embeds it automatically into Windows builds.
+
 ## Build and CI
 
 `.github/workflows/build.yml` has two jobs.

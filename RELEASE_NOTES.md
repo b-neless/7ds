@@ -11,7 +11,6 @@ A first playable vertical slice: the village of Thistledown, its 18 villagers li
 - **Unsigned executable:** Windows SmartScreen may say "Windows protected your PC". Click *More info → Run anyway*.
 - Audio and controller support are implemented but have not yet been verified on physical hardware.
 - No crafting, building or companions yet. The story ends after the prologue.
-- The exe shows a generic icon in Explorer; the custom icon appears in the window and taskbar.
 
 ## Files the game creates
 

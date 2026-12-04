@@ -72,6 +72,5 @@ exit code: 0
 
 ## Known issues
 
-- The `.exe` uses the default icon in Explorer; the custom icon only appears on the window and taskbar.
 - The exe is unsigned, so SmartScreen warns on first launch.
 - Fog is drawn in 6-pixel blocks, which can look slightly blocky.
