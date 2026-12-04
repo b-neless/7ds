@@ -164,6 +164,7 @@ func (w *World) newDay() {
 	w.romanceDay()
 	w.bankDay()
 	w.checkDeeds()
+	w.rareDay()
 	for _, a := range w.Actors {
 		if a.NPC != nil {
 			a.NPC.decayMemories()

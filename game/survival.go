@@ -16,9 +16,10 @@ import (
 
 type Needs struct {
 	Hunger, Thirst, Energy, Hygiene float64
+	Warmth                          float64
 }
 
-func fullNeeds() Needs { return Needs{Hunger: 90, Thirst: 90, Energy: 95, Hygiene: 90} }
+func fullNeeds() Needs { return Needs{Hunger: 90, Thirst: 90, Energy: 95, Hygiene: 90, Warmth: 100} }
 
 var SurvivalNames = []string{"Off", "Gentle", "Normal", "Harsh"}
 var survivalRate = []float64{0, 0.5, 1, 1.6}

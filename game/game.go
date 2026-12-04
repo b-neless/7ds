@@ -183,6 +183,10 @@ func (g *Game) Update() {
 		return
 	}
 	w.CaptionsOn = g.Set.Captions
+	for _, msg := range w.pendingMsgs {
+		g.UI.Say(nil, msg[0], msg[1])
+	}
+	w.pendingMsgs = nil
 	if w.PlayerJustDied {
 		w.PlayerJustDied = false
 		g.UI.reset()
@@ -294,6 +298,7 @@ func (w *World) Step(dt float64) {
 		w.updatePlayerPassive(dt)
 	}
 	w.updateHorses(dt)
+	w.updateRare(dt)
 	for i := 0; i < len(w.Captions); i++ {
 		w.Captions[i].T -= dt
 		if w.Captions[i].T <= 0 {
@@ -365,6 +370,7 @@ func (w *World) updatePlayerPassive(dt float64) {
 	w.updatePlayerStats(a, dt)
 	w.updatePlayerNeeds(a, w.gameMinutes(dt))
 	w.updateRacePower(a, dt)
+	w.updateWarmth(a, w.gameMinutes(dt))
 	w.updateInjuries(a, dt, w.gameMinutes(dt))
 	if w.Tick%30 == 0 {
 		w.checkRelics()
@@ -869,6 +875,7 @@ func (g *Game) Draw(fb *Img) {
 		return
 	}
 	g.DrawWorld(fb)
+	g.drawRareOverlay(fb)
 	g.drawHUD(fb)
 	g.drawCaptions(fb)
 	g.drawPowerHUD(fb)

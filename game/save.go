@@ -125,6 +125,7 @@ type SaveData struct {
 	Furniture   []FurnitureSave `json:",omitempty"`
 	Horses      []HorseSave     `json:",omitempty"`
 	Ancestors   []Ancestor      `json:",omitempty"`
+	Stars       [][2]int        `json:",omitempty"`
 	DayOffset   int
 	History     []*HistEntry
 	Realm       *Realm
@@ -195,6 +196,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 		}
 		sd.Blds = append(sd.Blds, BldSave{Name: b.Name, Map: b.Map.ID, Stock: b.Stock, Locked: b.Locked, Till: b.Till, Owner: owner, Title: b.Title})
 	}
+	sd.Stars = w.FallenStars
 	sd.Ancestors = w.Ancestors
 	sd.Horses = w.saveHorses()
 	sd.Furniture = w.saveFurniture()
@@ -336,6 +338,9 @@ func (g *Game) loadSave(sd *SaveData) error {
 	p.P = pd
 	if pd.Age == 0 {
 		pd.Age = 18 // saves from before ages were kept
+	}
+	if pd.Needs.Warmth == 0 && !pd.Dead {
+		pd.Needs.Warmth = 100 // saves from before warmth was kept
 	}
 	if pd.Heard == nil {
 		pd.Heard = map[int]bool{}
@@ -506,6 +511,10 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.loadHorses(sd.Horses)
 	w.Ancestors = sd.Ancestors
 	w.restoreAncestorGraves()
+	w.FallenStars = sd.Stars
+	for _, st := range w.FallenStars {
+		w.placeStar(st[0], st[1])
+	}
 	// anyone in the fresh world who wasn't in the save, and now clashes
 	for _, a := range w.Actors {
 		if a != p && !matched[a] && savedIDs[a.ID] && !(a.NPC != nil && a.NPC.Extra) {

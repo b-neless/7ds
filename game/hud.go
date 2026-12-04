@@ -152,6 +152,9 @@ func (g *Game) drawHUD(fb *Img) {
 	if (pd.Injury.LostArmL || pd.Injury.LostArmR) && !pd.Prosthetic {
 		st = append(st, "one arm")
 	}
+	if c := pd.coldStatus(); c != "" && w.Survival > 0 {
+		st = append(st, c)
+	}
 	if pd.Sick != nil {
 		st = append(st, "ill: "+pd.Sick.Name())
 	}
@@ -194,7 +197,7 @@ func (g *Game) drawHUD(fb *Img) {
 	seasonCol := []uint32{0xf0a0c8, 0x90e070, 0xf0a040, 0xc0e0ff}[w.Season()]
 	fb.TextShadow(mx, 17, fmt.Sprintf("%d %s %d", w.SeasonDay(), MonthNames[w.Season()], w.Year()), e.Hex(seasonCol), e.Hex(0x140e14), 1)
 	g.drawMinimap(fb, mx, my, mw, mh)
-	fb.TextShadow(mx, my+mh+3, WeatherNames[w.Weather.Kind]+" · "+p.Map.Name, e.Hex(0xc8d0e0), e.Hex(0x140e14), 1)
+	fb.TextShadow(mx, my+mh+3, w.WeatherLabel()+" · "+p.Map.Name, e.Hex(0xc8d0e0), e.Hex(0x140e14), 1)
 	// quest tracker (only quests you've accepted; the world doesn't revolve around you)
 	if q := w.quest("main"); q != nil && q.State == QActive {
 		tx := mx - 4

@@ -31,7 +31,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Rivers, bridges, sand banks, animated water | Done | |
 | Organic terrain borders, cobbles, planks, farmland | Done | Baked per pixel with noise |
 | Day/night, dynamic lighting, lamps, windows glow, fires | Done | |
-| Weather: clear, cloudy, rain, storm with lightning, fog | Done | |
+| Weather: clear, cloudy, rain, storm with lightning, fog, snow and blizzards | Done | Rare happenings too: tremors, falling stars (with starmetal to find), a spirit among the graves, a dragon overhead |
 | Sun-angle tree shadows, blob shadows | Done | |
 | Particles: smoke, embers, leaves, fireflies, birds, splashes, sparks | Done | |
 | Seasons, snow | Done | Four seasons with palettes, falling and lying snow, dormant crops in winter |
@@ -88,7 +88,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Companions / party | Done | Up to two villagers follow you, sit with you, fight beside you, regroup across maps, keep their own needs |
 | Mounts, swimming, climbing, gliding | Partial | Horses (buy, ride, whistle), swimming for everyone, Sylph water-glide; no climbing |
 | Carrying and gripping props and people, restraints | Done | Hand prisoners to the Wardens; prisoners persist |
-| Survival needs | Partial | Hunger, thirst, energy, hygiene with 4 difficulty settings; no temperature |
+| Survival needs | Done | Hunger, thirst, energy, hygiene and warmth (seasons, night, rain, snow, swimming; roofs, fires, cloaks; some peoples feel it less) with 4 difficulty settings |
 | Wounds by body part, bleeding, scars, lost limbs, prosthetics | Done | |
 | Illness | Done | Colds, fevers, the wasting fever; contagion, healers, medicine |
 
@@ -125,7 +125,7 @@ How the current build measures against the full Everwoven specification (*The Li
 | Layered sprites with visible armour, cloaks and injuries | Done (helmets, armour, cloaks, shields, sheathed weapons, bandages, lost and iron arms) | M2, M4 |
 | Terraria-style hotbar, HUD with gold coin | Done (10 slots, wheel, number keys) | M2 |
 | Carrying objects, downed state, gripping and carrying characters, restraints | Done | M4 |
-| Survival needs: hunger, thirst, fatigue, hygiene, temperature | Partial (all but temperature) | M4 |
+| Survival needs: hunger, thirst, fatigue, hygiene, temperature | Done | M4 |
 | Persistent NPC identity, memory, relationships, schedules | Done at village scale | M3 extends to a continent |
 | Simulation levels of detail (4 levels) | Partial (3 tiers inside one village) | M3 |
 | Chunked world streaming, very large world | Not started | M3, M6 |

@@ -1945,3 +1945,67 @@ func TestRacialPowers(t *testing.T) {
 		t.Fatal("Take Wing didn't fly")
 	}
 }
+
+// Warmth: a winter night outside chills you; a fire and a roof warm you;
+// a cloak helps. Rare events happen and are remembered.
+func TestWarmthAndRareEvents(t *testing.T) {
+	w := newTestWorld(t)
+	p := w.Player
+	w.Survival = 2
+	w.DayOffset = 3 * DaysPerSeason // winter
+	w.Clock = 23 * 60
+	x, y := tileCenter(60, 52)
+	w.Teleport(p, w.Over, x, y)
+	p.P.Equip[SlotCloak] = INone
+	p.P.Needs.Warmth = 100
+	for i := 0; i < 60; i++ {
+		w.updateWarmth(p, 2)
+	}
+	cold := p.P.Needs.Warmth
+	if cold >= 100 {
+		t.Fatal("a winter night outside didn't chill you")
+	}
+	p.P.Needs.Warmth = 100
+	p.Inv.Add(ITravelCloak, 1)
+	w.Equip(p, ITravelCloak)
+	for i := 0; i < 60; i++ {
+		w.updateWarmth(p, 2)
+	}
+	if p.P.Needs.Warmth <= cold {
+		t.Fatal("a cloak made no difference")
+	}
+	p.P.Needs.Warmth = 20
+	kettle := w.buildingNamed("The Gilded Kettle")
+	kx, ky := kettle.Center()
+	w.Teleport(p, kettle.Map, kx, ky)
+	for i := 0; i < 60; i++ {
+		w.updateWarmth(p, 2)
+	}
+	if p.P.Needs.Warmth <= 20 {
+		t.Fatal("indoors didn't warm you")
+	}
+	// a dragon overhead: remembered by everyone
+	w.RareEvent = &Rare{Kind: "dragon", At: w.Clock}
+	w.updateRare(tick)
+	found := false
+	for _, h := range w.History {
+		if strings.Contains(h.Text, "dragon") && !h.Ancient {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatal("the dragon wasn't chronicled")
+	}
+	// a falling star leaves something to find
+	w.RareEvent = &Rare{Kind: "stars", At: w.Clock}
+	w.updateRare(tick)
+	star := false
+	for _, o := range w.Over.Objects {
+		if o.Items[IStarmetal] > 0 {
+			star = true
+		}
+	}
+	if !star {
+		t.Fatal("no fallen star to find")
+	}
+}

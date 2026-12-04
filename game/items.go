@@ -90,6 +90,8 @@ const (
 	IBookcaseKit
 	IStoolKit
 	IPlantKit
+	IStarmetal
+	IStarBlade
 	NumItems
 )
 

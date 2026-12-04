@@ -57,6 +57,7 @@ type PlayerData struct {
 	Needs                                           Needs
 	Equip                                           [NumSlots]ItemID
 	warnHunger, warnThirst, warnEnergy, warnHygiene bool
+	warnCold                                        bool
 	Injury                                          Injuries
 	Age                                             float64 // years
 	Fame                                            map[string]float64

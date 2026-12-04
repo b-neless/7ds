@@ -179,6 +179,10 @@ func (w *World) relicObjectAction(a *Actor, o *Object) string {
 		if len(o.Items) == 0 {
 			return ""
 		}
+		tx, ty := int(o.X)/TS, int(o.Y-1)/TS
+		if !o.Map.At(tx, ty).IsWater() && o.Map.At(tx, ty) != TIce {
+			return "Pick up " + strings.ToLower(o.Name)
+		}
 		return "Reach for the glint"
 	case ORubble:
 		if len(o.Items) == 0 {
@@ -202,6 +206,9 @@ func (w *World) useRelicObject(a *Actor, o *Object) (string, bool) {
 	switch o.Kind {
 	case OGlint:
 		tx, ty := int(o.X)/TS, int(o.Y-1)/TS
+		if !o.Map.At(tx, ty).IsWater() && o.Map.At(tx, ty) != TIce {
+			return w.takeRelicFrom(a, o, "You pick it up. It's still warm."), true
+		}
 		frozen := o.Map.At(tx, ty) == TIce
 		if frozen {
 			return w.takeRelicFrom(a, o, "You kneel on the ice and chip it free."), true
@@ -291,6 +298,12 @@ func (w *World) takeRelicFrom(a *Actor, o *Object, msg string) string {
 	o.Items = map[ItemID]int{}
 	if o.Kind == OGlint || o.Kind == ORubble {
 		w.HideObject(o)
+	}
+	for i, s := range w.FallenStars {
+		if s[0] == o.TX && s[1] == o.TY {
+			w.FallenStars = append(w.FallenStars[:i], w.FallenStars[i+1:]...)
+			break
+		}
 	}
 	w.checkRelics()
 	return msg

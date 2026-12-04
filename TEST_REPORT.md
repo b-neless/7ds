@@ -74,6 +74,7 @@ Environment:
 | Deeds recorded only once done; the family tab lists spouse and children | `TestDeedsAndFamilyTree` | **Passed** |
 | Beginnings: traveller, orphan, noble and soldier start differently; only traveller and soldier begin the Wardens' story; anyone can ask to join later | `TestBeginnings` | **Passed** |
 | Racial powers: each of the eleven works as described, with a cooldown | `TestRacialPowers` | **Passed** |
+| Warmth: winter nights chill, a cloak helps, indoors warms; rare events (a dragon, falling stars) are chronicled and leave things to find | `TestWarmthAndRareEvents` | **Passed** |
 | Eleven peoples paint and differ (size, health, armour, learning, Hollowing resistance, village wariness) | `TestElevenPeoples` | **Passed** |
 | SIN commands change the real world and persist | `TestSinCommandsChangeTheRealWorld` | **Passed** |
 | SIN undo/redo | `TestSinUndoAndRedo` | **Passed** |

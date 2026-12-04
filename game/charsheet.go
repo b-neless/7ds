@@ -256,7 +256,7 @@ func (m *CharacterMenu) Draw(g *Game, fb *Img) {
 		n string
 		v float64
 		c uint32
-	}{{"Hunger", p.Needs.Hunger, 0xd8a040}, {"Thirst", p.Needs.Thirst, 0x4a9ad0}, {"Energy", p.Needs.Energy, 0x8ac04a}, {"Hygiene", p.Needs.Hygiene, 0xa0c8d8}}
+	}{{"Hunger", p.Needs.Hunger, 0xd8a040}, {"Thirst", p.Needs.Thirst, 0x4a9ad0}, {"Energy", p.Needs.Energy, 0x8ac04a}, {"Hygiene", p.Needs.Hygiene, 0xa0c8d8}, {"Warmth", p.Needs.Warmth, 0xe87a40}}
 	if w.Survival == 0 {
 		fb.Text(x, y, "Survival needs are off.", uiInk2, 1)
 		y += 12

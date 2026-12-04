@@ -481,7 +481,7 @@ func init() {
 	reg("Player", "player heal", "player heal", "Restore health, stamina, mana, needs and wounds.", true, func(c *sinCtx, a []string) (string, error) {
 		p := c.w.Player
 		p.HP, p.St, p.MP, p.KO = p.MaxHP, p.MaxSt, p.MaxMP, false
-		p.P.Needs = Needs{100, 100, 100, 100}
+		p.P.Needs = Needs{100, 100, 100, 100, 100}
 		p.P.Injury = Injuries{Scars: p.P.Injury.Scars, LostArmL: p.P.Injury.LostArmL, LostArmR: p.P.Injury.LostArmR}
 		c.w.Cure(p)
 		c.w.RefreshLook(p)
@@ -701,7 +701,7 @@ func init() {
 		case "hygiene":
 			n.Hygiene = v
 		case "all":
-			*n = Needs{v, v, v, v}
+			*n = Needs{v, v, v, v, v}
 		default:
 			return "", fmt.Errorf("unknown need \"%s\"", a[0])
 		}

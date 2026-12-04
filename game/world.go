@@ -459,6 +459,9 @@ type World struct {
 	CaravanDay     int // day the caravan last came
 	CaptionsOn     bool
 	PlayerJustDied bool
+	RareEvent      *Rare
+	FallenStars    [][2]int
+	pendingMsgs    [][2]string
 	Ancestors      []Ancestor
 	Captions       []Caption
 	Messages       []Toast

@@ -88,6 +88,8 @@ func initGear() {
 	} {
 		d(k.id, k.name, CatMisc, k.price, k.desc)
 	}
+	d(IStarmetal, "Starmetal", CatMaterial, 120, "A fragment of a fallen star, still faintly warm. A smith could make something remarkable of it.")
+	d(IStarBlade, "Starfall blade", CatWeapon, 400, "Forged from a fallen star. Light as a reed, and it never dulls.").Weapon = &Weapon{Dmg: 28, Reach: 32, Speed: 1.15, Knock: 150, Held: HSword, Style: "Sword"}
 	d(IIronArm, "Iron arm", CatMisc, 160, "A forged arm with jointed fingers, strapped at the shoulder. Replaces a lost arm (use it).")
 	for id := ILeatherCap; id < NumItems; id++ {
 		if Items[id] != nil {
@@ -251,6 +253,14 @@ func paintGearIcon(id ItemID) *Img {
 		m.FillRect(7, 3, 2, 3, e.Hex(0xd8c8a0))
 		tag := map[ItemID]uint32{IChairKit: 0x8a5a36, ITableKit: 0xc89464, IBedKit: 0x7a5aa8, IChestKit: 0x6a4a2a, IRugKit: 0xa83c3c, ILampKit: 0xffc070, IShelfKit: 0x9a7a5a, IBookcaseKit: 0x3c6eb8, IStoolKit: 0xb08a5a, IPlantKit: 0x4aa84a}[id]
 		m.FillRect(10, 10, 3, 3, e.Hex(tag))
+	case IStarmetal:
+		m.FillEllipse(4, 4, 8, 8, e.Hex(0x8a92c8))
+		m.FillEllipse(5, 5, 5, 5, e.Hex(0xc8d0ff))
+		m.Set(7, 6, e.Hex(0xffffff))
+	case IStarBlade:
+		m.Line(3, 13, 12, 3, e.Hex(0xd8e0ff))
+		m.Line(4, 13, 13, 3, e.Hex(0xa0b0f0))
+		m.FillRect(2, 12, 4, 2, e.Hex(0x6a4a2a))
 	case IRelicShard:
 		m.FillRect(5, 3, 6, 10, e.Hex(0xe8c060))
 		m.FillRect(6, 4, 3, 7, e.Hex(0xfff0a0))
