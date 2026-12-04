@@ -49,9 +49,12 @@ func TestArtDumpChars(t *testing.T) {
 	z := e.NewImage(big.W*2, big.H*2)
 	z.DrawScaled(big, 0, 0, 2)
 	e.SavePNG(z, "../out/chars_zoom.png")
-	p := e.NewImage(80*len(looks), 60)
+	p := e.NewImage(84*len(looks), 84*3)
+	p.Clear(e.Hex(0x2a3a52))
 	for i, l := range looks {
-		p.Draw(NewSheet(l).Portrait(false, 1), i*80, 0)
+		for k, mood := range []int{0, 1, 2} {
+			p.Draw(NewSheet(l).Portrait(k == 2, mood), i*84, k*84)
+		}
 	}
 	e.SavePNG(p, "../out/portraits.png")
 	w := NewWolfSheet(0x8a8a92, 0x5a5a62, 0xf0c040, false)

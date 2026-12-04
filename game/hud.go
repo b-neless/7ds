@@ -560,20 +560,6 @@ func (g *Game) drawHUDPortrait(fb *Img, x, y int) {
 	if p.Sheet == nil {
 		return
 	}
-	face := p.Sheet.face()
-	ox := x + 1 + (32-face.W*2)/2
-	oy := y + 1 + 32 - face.H*2
-	for yy := 0; yy < face.H; yy++ {
-		for xx := 0; xx < face.W; xx++ {
-			c := face.Pix[yy*face.W+xx]
-			if c>>24 < 100 {
-				continue
-			}
-			px, py := ox+xx*2, oy+yy*2
-			if py < y+1 {
-				continue
-			}
-			fb.FillRect(px, py, 2, 2, c)
-		}
-	}
+	face := p.Sheet.PortraitSmall()
+	fb.DrawRegion(face, 4, 4, 32, 32, x+1, y+1)
 }

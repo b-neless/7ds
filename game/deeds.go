@@ -154,25 +154,28 @@ func (m *JournalMenu) drawFamily(g *Game, fb *Img, dx int) {
 	}
 	a := r.a
 	if a.Sheet != nil {
-		fb.Draw(a.Sheet.Portrait(false, 0), dx, 66)
+		pt := a.Sheet.Portrait(false, 0)
+		fb.FillRect(dx-1, 65, pt.W+2, pt.H+2, uiFrame)
+		fb.FillRect(dx, 66, pt.W, pt.H, e.Hex(0x2a3a52))
+		fb.Draw(pt, dx, 66)
 	}
-	fb.Text(dx+80, 70, a.Name, uiSel, 1)
+	fb.Text(dx+90, 70, a.Name, uiSel, 1)
 	if a == w.Player {
-		fb.Text(dx+80, 82, r.note, uiInk2, 1)
+		fb.Text(dx+90, 82, r.note, uiInk2, 1)
 		return
 	}
 	n := a.NPC
 	if n == nil {
 		return
 	}
-	fb.Text(dx+80, 82, fmt.Sprintf("%s · %s · age %d", n.Title, RaceNames[raceOf(a)], int(w.AgeOf(a))), uiInk2, 1)
+	fb.Text(dx+90, 82, fmt.Sprintf("%s · %s · age %d", n.Title, RaceNames[raceOf(a)], int(w.AgeOf(a))), uiInk2, 1)
 	if n.Dead {
-		fb.Text(dx+80, 94, w.deathLine(a), uiInk, 1)
+		fb.Text(dx+90, 94, w.deathLine(a), uiInk, 1)
 		return
 	}
 	mood, _ := n.Mood()
-	fb.Text(dx+80, 94, "Mood: "+mood, uiInk, 1)
-	y := 150
+	fb.Text(dx+90, 94, "Mood: "+mood, uiInk, 1)
+	y := 66 + 80 + 10
 	for _, l := range e.Wrap(w.whereIs(w.Player, a), 290) {
 		fb.Text(dx, y, l, uiInk, 1)
 		y += 10

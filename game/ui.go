@@ -715,10 +715,11 @@ func (d *Dialogue) Draw(g *Game, fb *Img) {
 	if d.Who != nil && d.Who.Sheet != nil {
 		talking := int(d.shown) < len(d.pages[d.page]) && int(g.Time*8)%2 == 0
 		pt := d.Who.Sheet.Portrait(talking, d.mood)
-		fb.FillRect(x+8, y+8, 72, 70, e.Hex(0x3a3048))
-		fb.DrawRegion(pt, 0, 0, 72, 70, x+8, y+8)
-		fb.RectLine(x+7, y+7, 74, 72, uiGold)
-		tx = x + 90
+		fb.FillRect(x+6, y+4, 80, 78, e.Hex(0x2a3a52))
+		fb.FillRect(x+6, y+44, 80, 38, e.Hex(0x24304a))
+		fb.DrawRegion(pt, 0, 0, 80, 78, x+6, y+4)
+		fb.RectLine(x+5, y+3, 82, 80, uiFrame)
+		tx = x + 96
 	}
 	if d.Title != "" {
 		fb.Text(tx, y+8, d.Title, uiSel, 1)
@@ -1904,11 +1905,11 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 			fb.FillRect(dx-1, 65, pt.W+2, pt.H+2, uiFrame)
 			fb.FillRect(dx, 66, pt.W, pt.H, e.Hex(0x2a3a52))
 			fb.Draw(pt, dx, 66)
-			fb.Text(dx+80, 70, a.Name, uiSel, 1)
-			fb.Text(dx+80, 82, fmt.Sprintf("%s · %s · age %d", n.Title, RaceNames[a.Sheet.Look.Race], n.Age), uiInk2, 1)
+			fb.Text(dx+90, 70, a.Name, uiSel, 1)
+			fb.Text(dx+90, 82, fmt.Sprintf("%s · %s · age %d", n.Title, RaceNames[a.Sheet.Look.Race], n.Age), uiInk2, 1)
 			mood, _ := n.Mood()
-			fb.Text(dx+80, 94, "Mood: "+mood, uiInk, 1)
-			fb.Text(dx+80, 106, fmt.Sprintf("Opinion of you: %+.0f  Trust %.0f  Respect %.0f", r.Aff, r.Trust, r.Respect), uiInk, 1)
+			fb.Text(dx+90, 94, "Mood: "+mood, uiInk, 1)
+			fb.Text(dx+90, 106, fmt.Sprintf("Opinion of you: %+.0f  Trust %.0f  Respect %.0f", r.Aff, r.Trust, r.Respect), uiInk, 1)
 			bioY := 66 + pt.H + 8
 			bio := e.Wrap(n.Bio, 290)
 			for i, l := range bio {

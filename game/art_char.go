@@ -1535,11 +1535,13 @@ func animPose(a Anim, f, dir int, held Held) Pose {
 
 // Sheet caches painted frames for one Look.
 type Sheet struct {
-	Look    Look
-	frames  map[int][]*Img
-	W, H    int
-	head    *Img
-	faceImg *Img
+	Look      Look
+	frames    map[int][]*Img
+	W, H      int
+	head      *Img
+	faceImg   *Img
+	portraits map[int]*Img
+	portraitS *Img
 }
 
 func NewSheet(l Look) *Sheet {
@@ -1602,7 +1604,29 @@ func (s *Sheet) Portrait(mouthOpen bool, mood int) *Img {
 	if mouthOpen {
 		p.Mouth = 2
 	}
-	return chibiPortrait(&s.Look, p)
+	key := mood * 2
+	if mouthOpen {
+		key++
+	}
+	if s.portraits == nil {
+		s.portraits = map[int]*Img{}
+	}
+	if img := s.portraits[key]; img != nil {
+		return img
+	}
+	small := paintPortrait(&s.Look, p)
+	img := e.NewImage(small.W*2, small.H*2)
+	img.DrawScaled(small, 0, 0, 2)
+	s.portraits[key] = img
+	return img
+}
+
+// PortraitSmall is the bust at 1x, for the HUD.
+func (s *Sheet) PortraitSmall() *Img {
+	if s.portraitS == nil {
+		s.portraitS = paintPortrait(&s.Look, Pose{})
+	}
+	return s.portraitS
 }
 
 func rotate90(m *Img) *Img {
