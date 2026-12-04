@@ -855,6 +855,12 @@ func (w *World) tellHistory(npc *Actor, u *utter) string {
 	if u.any("ruler", "rules", "king", "queen", "lord", "lady") && w.Ruler != "" {
 		return "The valley answers to " + w.Ruler + ", far off as they are."
 	}
+	if npc.Name == "Brother Aldo" && w.relicWhere("monks") >= 0 && (u.any("relic", "relics") || w.relicNamed(u) == w.relicWhere("monks")) {
+		return w.AskMonkRelic(npc)
+	}
+	if npc == w.Caravan && w.relicForSale() >= 0 {
+		return fmt.Sprintf("Funny you should ask. I'm carrying %s, if you've %d gold. Don't tell the Wardens.", w.Relics[w.relicForSale()].Name, caravanRelicPrice)
+	}
 	if u.any("relic", "relics", "thread", "threads", "loom") && len(w.Relics) > 0 {
 		learned := n.Role == RoleScholar || n.Role == RolePriest || n.Role == RoleElder
 		var pool []*Relic

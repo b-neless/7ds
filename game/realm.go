@@ -100,6 +100,7 @@ type News struct {
 	// effects applied in Thistledown when the news arrives
 	RulerOf, NewRuler string
 	War               string
+	Relic             string
 }
 
 type Realm struct {
@@ -990,6 +991,7 @@ func (w *World) partyDay(day int, rng *e.Rand) {
 			p.Power += rng.FRange(1, 4)
 			loot := pickR(rng, partyLoot[p.JobKind%len(partyLoot)])
 			w.realmNews(day, home, math.Min(0.8, 0.3+p.Fame/200), HDiscovery, fmt.Sprintf("%s returned to %s %s, having set out to %s.", p.Name, p.Home, loot, p.Job))
+			w.partyFindsRelic(p, day, rng)
 		} else {
 			lost := 1 + rng.Intn(len(p.Members))
 			if lost >= len(p.Members) {
@@ -1083,6 +1085,13 @@ func (w *World) deliverNews(day int, byCaravan bool) {
 		}
 		if s := r.S(nw.Where); s != nil {
 			s.Known = true
+		}
+		if nw.Relic != "" {
+			for _, rl := range w.Relics {
+				if rl.Name == nw.Relic {
+					rl.ForSale = true
+				}
+			}
 		}
 		if nw.War != "" {
 			for _, wr := range r.Wars {

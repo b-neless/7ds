@@ -1083,3 +1083,103 @@ func TestLoadSurvivesShiftedIDs(t *testing.T) {
 		t.Fatal("couldn't work out the player's ID in an old save")
 	}
 }
+
+// The relics lie where their histories say, and each way of finding one works.
+func TestRelicsCanBeFoundWhereHistoryPutThem(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	for _, rl := range w.Relics {
+		rl.Found = false
+	}
+	// river: out of reach until the water freezes
+	w.Relics[0].Where = "river"
+	w.placeGlint(w.Over, relicItems[0])
+	var glint *Object
+	for _, o := range w.Over.Objects {
+		if o.Kind == OGlint && o.Items[relicItems[0]] > 0 {
+			glint = o
+		}
+	}
+	if glint == nil {
+		t.Fatal("no glint placed in the river")
+	}
+	if msg, _ := w.useRelicObject(p, glint); p.Inv.Count(relicItems[0]) > 0 {
+		t.Fatalf("took the relic from open water: %q", msg)
+	}
+	w.SetTile(w.Over, glint.TX, glint.TY, TIce)
+	w.useRelicObject(p, glint)
+	if p.Inv.Count(relicItems[0]) == 0 || !w.Relics[0].Found {
+		t.Fatal("couldn't take the relic from the frozen river")
+	}
+	// tomb: dig with a pickaxe; it's a crime
+	w.Relics[1].Where = "tomb"
+	var grave *Object
+	for _, o := range w.Over.Objects {
+		if o.Kind == OGrave && o.Name == "" && len(o.Items) == 0 {
+			grave = o
+		}
+	}
+	grave.Items = map[ItemID]int{relicItems[1]: 1}
+	if msg, _ := w.useRelicObject(p, grave); !strings.Contains(msg, "worn") {
+		t.Fatalf("reading the stone: %q", msg)
+	}
+	p.Inv.Add(IPickaxe, 1)
+	p.P.Weapon = IPickaxe
+	if lbl := w.objectAction(p, grave); lbl != "Dig up the grave" {
+		t.Fatalf("no dig action with a pickaxe: %q", lbl)
+	}
+	w.useRelicObject(p, grave)
+	if p.Inv.Count(relicItems[1]) == 0 {
+		t.Fatal("dug the grave and found nothing")
+	}
+	// shards: three pieces reforged at the anvil
+	w.Relics[2].Where = "shards"
+	p.Inv.Add(IRelicShard, 3)
+	r := w.shardRecipe()
+	if r == nil || r.Out != relicItems[2] || !r.TakeMaterials(p) {
+		t.Fatal("no reforging recipe for the shards")
+	}
+	w.FinishCraft(p, *r, r.Strikes)
+	if p.Inv.Count(relicItems[2]) == 0 {
+		t.Fatal("reforging didn't make the relic")
+	}
+	// monks: Brother Aldo hands it over only to someone he trusts who knows its story
+	w.Relics[3].Where = "monks"
+	aldo := w.ByName["Brother Aldo"]
+	w.AskMonkRelic(aldo)
+	if p.Inv.Count(relicItems[3]) > 0 {
+		t.Fatal("Aldo gave it to a stranger who'd never heard of it")
+	}
+	p.P.LearnLore(&HistEntry{Text: "Something about " + w.Relics[3].Name})
+	w.AskMonkRelic(aldo)
+	if p.Inv.Count(relicItems[3]) > 0 {
+		t.Fatal("Aldo gave it to someone he barely knows")
+	}
+	aldo.NPC.R(p.ID).Aff, aldo.NPC.R(p.ID).Trust = 90, 50
+	w.AskMonkRelic(aldo)
+	if p.Inv.Count(relicItems[3]) == 0 {
+		t.Fatal("Aldo wouldn't part with it even trusting you")
+	}
+	// north: a party finds it abroad, word comes, the caravan sells it
+	w.Relics[4].Where = "north"
+	party := &Party{Name: "the Test Lanterns", Home: "Kingsbridge", JobKind: 0, Job: "clear the barrows of somewhere"}
+	for i := 0; i < 400 && w.Relics[4].Party == ""; i++ {
+		w.partyFindsRelic(party, w.Day(), w.realmRand(i))
+	}
+	if w.Relics[4].Party == "" {
+		t.Fatal("the party never found it")
+	}
+	for _, nw := range w.Realm.News {
+		nw.Arrive = 0
+	}
+	w.deliverNews(w.Day(), true)
+	if w.relicForSale() != 4 {
+		t.Fatal("the relic isn't for sale after the news arrived")
+	}
+	p.Coins = caravanRelicPrice
+	w.BuyRelic()
+	if p.Inv.Count(relicItems[4]) == 0 || !w.Relics[4].Found {
+		t.Fatal("couldn't buy the relic")
+	}
+}

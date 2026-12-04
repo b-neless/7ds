@@ -31,6 +31,10 @@ type Relic struct {
 	Found    bool
 	Item     ItemID
 	HistLink []string
+	Where    string // how it was lost, and so where it lies now
+	Party    string `json:",omitempty"` // an adventuring party that found it abroad
+	ForSale  bool   `json:",omitempty"` // the caravan carries it
+	Shards   int    `json:",omitempty"` // shards that have dropped from Hollow beasts
 }
 
 var relicDefs = []struct{ name, thread, desc, power string }{
@@ -147,10 +151,22 @@ func (w *World) GenerateHistory() {
 		}
 		rl.Holder = holder
 		lost := []string{"was lost when its keeper drowned crossing the Wend", "vanished into the deep places beneath the mountains", "was buried with its last owner in an unmarked tomb", "was hidden by an order of monks who swore never to speak of it", "was taken north and never seen again", "was broken into pieces that were scattered"}
-		rl.Clue = lost[r.Intn(len(lost))]
+		li := r.Intn(len(lost))
+		rl.Clue = lost[li]
+		rl.Where = relicWheres[li]
 		ly := StartYear - 40 - r.Intn(900)
 		h.add(ly, HRelic, 3, fmt.Sprintf("%s %s.", strings.ToUpper(d.name[:1])+d.name[1:], rl.Clue))
 		w.Relics = append(w.Relics, rl)
+	}
+	// only one relic can be in pieces; another that "broke" is in the deep
+	shattered := false
+	for _, rl := range w.Relics {
+		if rl.Where == "shards" {
+			if shattered {
+				rl.Where = "deep"
+			}
+			shattered = true
+		}
 	}
 	// the Hollowing and the kingdom of Hearthmoor
 	hollow := 90 + r.Intn(300)
@@ -335,28 +351,6 @@ func (w *World) ruinLore(a *Actor) string {
 }
 
 var relicItems = []ItemID{IRelicEmber, IRelicLantern, IRelicHarp, IRelicCrown, IRelicEye, IRelicVeil, IRelicLoom}
-
-// hideRelic places one relic in the world (the Stormglass Eye, deep in the
-// old mine); the others remain lost, with clues in the histories.
-func (w *World) hideRelic(mine *Map) {
-	best, bd := -1, 1e9
-	for y := 0; y < mine.H; y++ {
-		for x := 0; x < mine.W; x++ {
-			if mine.Walkable(x, y) && mine.Walkable(x, y+1) {
-				d := float64((x-44)*(x-44) + (y-36)*(y-36))
-				if d < bd {
-					best, bd = y*mine.W+x, d
-				}
-			}
-		}
-	}
-	if best < 0 {
-		return
-	}
-	x, y := best%mine.W, best/mine.W
-	c := w.container(mine, OChest, x, y, PaintChest(), map[ItemID]int{IRelicEye: 1, ICrystal: 2})
-	c.Name = "Ancient strongbox"
-}
 
 // checkRelics notices when the player first holds a relic.
 func (w *World) checkRelics() {

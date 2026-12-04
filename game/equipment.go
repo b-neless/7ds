@@ -68,6 +68,7 @@ func initGear() {
 	rel(IRelicEye, "The Stormglass Eye", SlotNeck, 0, "Through it you see the true flow of magic: Insight never lies. Relic.", nil)
 	rel(IRelicVeil, "The Dawnveil", SlotCloak, 8, "Woven from the first light. Corruption burns away from its hem (half damage from the Hollowing). Relic.", func(l *Look) { l.Cape, l.CapeC = true, 0xfff0c0 })
 	rel(IRelicLoom, "The Hollow Loom", SlotRing, 0, "A black shuttle that unpicks threads. Your spells bite deeper, but it hungers (-20 max health). Relic.", nil)
+	d(IRelicShard, "Relic shard", CatQuest, 0, "A fragment of something very old, warm to the touch. Three might be made whole at an anvil.")
 	d(IIronArm, "Iron arm", CatMisc, 160, "A forged arm with jointed fingers, strapped at the shoulder. Replaces a lost arm (use it).")
 	for id := ILeatherCap; id < NumItems; id++ {
 		if Items[id] != nil {
@@ -223,6 +224,11 @@ func paintGearIcon(id ItemID) *Img {
 	case IBandage:
 		m.FillRect(2, 5, 12, 6, e.Hex(0xf0ece0))
 		m.FillRect(6, 5, 4, 6, e.Hex(0xd04040))
+	case IRelicShard:
+		m.FillRect(5, 3, 6, 10, e.Hex(0xe8c060))
+		m.FillRect(6, 4, 3, 7, e.Hex(0xfff0a0))
+		m.Set(10, 2, e.Hex(0xfff0a0))
+		m.Set(4, 13, e.Hex(0xa07830))
 	case IIronArm:
 		m.ThickLine(3, 3, 9, 10, 3, e.Hex(0x8a929c))
 		m.FillRect(9, 9, 4, 4, e.Hex(0xb8c2cc))

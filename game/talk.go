@@ -96,6 +96,11 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 		return w.smallTalk(npc, p)
 	})
 	add("Your day?", func() string { return w.dayReport(npc) })
+	if npc == w.Caravan {
+		if i := w.relicForSale(); i >= 0 {
+			add(fmt.Sprintf("Buy %s (%d)", w.Relics[i].Name, caravanRelicPrice), func() string { return w.BuyRelic() })
+		}
+	}
 	add("Any rumours?", func() string { return w.rumour(npc) })
 	if b := w.ShopOf(npc); b != nil || n.Role == RoleInnkeeper {
 		if b == nil {
@@ -192,6 +197,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 		})
 	}
 	if npc.Name == "Brother Aldo" {
+		if i := w.relicWhere("monks"); i >= 0 && w.knowsRelic(i) {
+			add("Ask about "+w.Relics[i].Name, func() string { return w.AskMonkRelic(npc) })
+		}
 		add("Meditate together", func() string {
 			if p.P.Codex[fmt.Sprintf("medit:%d", w.Day())] {
 				return "Once a day is plenty. Peace isn't a race."

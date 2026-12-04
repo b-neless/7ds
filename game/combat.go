@@ -483,6 +483,7 @@ func (w *World) dropLoot(t *Actor) {
 		if w.Rng.Chance(0.3) {
 			p.Inv.Add(IFang, 1)
 		}
+		w.shardDrop(t)
 		if t.Mon.Corrupt && (w.Rng.Chance(0.5) || w.questWantsShard()) {
 			p.Inv.Add(IShard, 1)
 			w.Float(t.Map, t.X, t.Y-30, "+Hollow shard", 0xc080ff)

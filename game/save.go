@@ -118,6 +118,7 @@ type SaveData struct {
 	Notices     []string
 	Admin       *AdminState
 	RelicsFound []string
+	RelicState  []*Relic `json:",omitempty"`
 	DayOffset   int
 	History     []*HistEntry
 	Realm       *Realm
@@ -184,6 +185,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	for _, b := range w.Buildings {
 		sd.Blds = append(sd.Blds, BldSave{Name: b.Name, Map: b.Map.ID, Stock: b.Stock, Locked: b.Locked, Till: b.Till})
 	}
+	sd.RelicState = w.Relics
 	for _, rl := range w.Relics {
 		if rl.Found {
 			sd.RelicsFound = append(sd.RelicsFound, rl.Name)
@@ -277,6 +279,13 @@ func (g *Game) loadSave(sd *SaveData) error {
 			}
 		}
 	}
+	for _, st := range sd.RelicState {
+		for _, rl := range w.Relics {
+			if rl.Name == st.Name {
+				rl.Party, rl.ForSale, rl.Shards = st.Party, st.ForSale, st.Shards
+			}
+		}
+	}
 	if sd.Admin != nil {
 		w.Admin = sd.Admin
 		for _, ci := range w.Admin.Custom {
@@ -359,6 +368,9 @@ func (g *Game) loadSave(sd *SaveData) error {
 			continue
 		}
 		o.HP, o.Respawn, o.Lit, o.Items = os.HP, os.Respawn, os.Lit, os.Items
+		if o.Kind == OGrave {
+			o.Stage = os.Stage
+		}
 		if o.Kind == OCrop {
 			o.Stage, o.Growth = os.Stage, os.Growth
 			o.Art = cropArt(o.Var, o.Stage)

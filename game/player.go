@@ -395,6 +395,9 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 			return "Work at the " + StationNames[st]
 		}
 	case OAltar:
+		if w.altarRelicReady() {
+			return "Search beneath the altar"
+		}
 		return "Pray"
 	case OBookshelf:
 		return "Browse books"
@@ -407,6 +410,9 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 			}
 			return "Read: " + o.Name
 		}
+		return w.relicObjectAction(a, o)
+	case OGlint, ORubble:
+		return w.relicObjectAction(a, o)
 	case OCrop:
 		if o.Stage >= 3 {
 			return "Harvest"
@@ -440,6 +446,14 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 // UseObject performs the player's interaction with an object.
 func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 	p := a.P
+	if o.Kind == OGlint || o.Kind == ORubble || (o.Kind == OGrave && o.Name == "") {
+		if m, ok := w.useRelicObject(a, o); ok {
+			return m
+		}
+	}
+	if o.Kind == OAltar && w.altarRelicReady() {
+		return w.altarRelic(a)
+	}
 	switch o.Kind {
 	case OChair, OStool, OBench, OPew:
 		if i := o.FreeSpot(SpSit, a); i >= 0 {

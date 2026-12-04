@@ -202,6 +202,13 @@ func (m *CraftMenu) Update(g *Game) bool {
 		items = append(items, label)
 		off = append(off, !r.canMake(a) && !w.Admin.On(CheatInstantCraft))
 	}
+	if m.St == StAnvil {
+		if r := w.shardRecipe(); r != nil && a.Inv.Count(IRelicShard) > 0 {
+			m.recs = append(m.recs, *r)
+			items = append(items, "Reforge "+Items[r.Out].Name)
+			off = append(off, !r.canMake(a))
+		}
+	}
 	items = append(items, "Done")
 	off = append(off, false)
 	m.l.items, m.l.off = items, off

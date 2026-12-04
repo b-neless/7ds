@@ -340,6 +340,25 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		}
 		ticks(2)
 		shot("r5_book")
+	case "relics":
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 6)
+		g.UI.reset()
+		w := g.W
+		for w.Hour() < 11 {
+			w.Step(1.0 / 60)
+		}
+		n := 0
+		for _, o := range w.Over.Objects {
+			if o.Kind == OGlint || o.Kind == ORubble {
+				w.Teleport(w.Player, w.Over, o.X+40, o.Y+10)
+				g.Cam.init = false
+				ticks(20)
+				shot(fmt.Sprintf("x%d_%s", n, objNames[o.Kind]))
+				n++
+			}
+		}
 	case "ui":
 		pd := NewPlayerData()
 
