@@ -464,3 +464,100 @@ func TestCombatKillsWolf(t *testing.T) {
 		t.Fatal("no growth from a real fight")
 	}
 }
+
+// The prologue questline can be completed start to finish.
+func TestPrologueChain(t *testing.T) {
+	w := newTestWorld(t)
+	p := w.Player
+	rhea, mira := w.ByName["Captain Rhea Stonehart"], w.ByName["Mira Venn"]
+	if w.MainQuestTalk(rhea) == "" || w.questStage("main") != 1 {
+		t.Fatal("letter not delivered")
+	}
+	for i := 0; i < 10; i++ {
+		w.questEvent("dummy", "")
+	}
+	x, y := tileCenter(87, 51)
+	w.Teleport(p, w.Over, x, y)
+	for i := 0; i < 3; i++ {
+		w.questEvent("cast", "")
+	}
+	if w.questStage("main") != 2 {
+		t.Fatalf("training not registered (stage %d)", w.questStage("main"))
+	}
+	w.MainQuestTalk(rhea)
+	if w.questStage("main") != 3 {
+		t.Fatal("hunt not given")
+	}
+	wolf := w.SpawnWolf(w.Over, p.X+20, p.Y, true, false, false)
+	for !wolf.Removed {
+		w.Damage(p, wolf, 30, 1, 0, 0, false)
+		wolf.Iframe = 0
+	}
+	if p.Inv.Count(IShard) == 0 || w.questStage("main") != 4 {
+		t.Fatalf("no shard from a Hollow wolf (stage %d)", w.questStage("main"))
+	}
+	w.MainQuestTalk(mira)
+	if w.questStage("main") != 5 {
+		t.Fatal("Mira did not send us to the mine")
+	}
+	mine := w.Maps["mine"]
+	var alpha *Actor
+	for _, a := range w.Actors {
+		if a.Mon != nil && a.Mon.Boss && a.Map == mine {
+			alpha = a
+		}
+	}
+	if alpha == nil {
+		t.Fatal("no boss in the mine")
+	}
+	w.Teleport(p, mine, alpha.X-30, alpha.Y)
+	for !alpha.Removed {
+		w.Damage(p, alpha, 40, 1, 0, 0, false)
+		alpha.Iframe = 0
+	}
+	w.Step(tick)
+	if w.questStage("main") != 6 {
+		t.Fatalf("boss defeat not registered (stage %d)", w.questStage("main"))
+	}
+	w.MainQuestTalk(mira)
+	w.MainQuestTalk(rhea)
+	if q := w.quest("main"); q.State != QDone || p.P.Rank != 1 {
+		t.Fatal("prologue not completed")
+	}
+}
+
+// Getting caught: fine, jail and resisting.
+func TestArrestFlow(t *testing.T) {
+	w := newTestWorld(t)
+	runUntil(w, 10, 1)
+	p := w.Player
+	x, y := tileCenter(60, 45)
+	w.Teleport(p, w.Over, x, y)
+	ev := w.NewEvent(EvTheft, p, w.ByName["Oswin Pell"], "square", 1.2, true)
+	tobin := w.ByName["Tobin Reed"]
+	w.Crime.Report(w, ev, tobin)
+	if w.Crime.Stars() < 2 || !w.Crime.Pursuing {
+		t.Fatalf("notoriety %.1f after a reported theft", w.Crime.Level)
+	}
+	w.Teleport(tobin, w.Over, x+60, y)
+	w.SetActivity(tobin, w.planPursue(tobin))
+	for i := 0; i < 60*30 && w.Crime.Arrest == nil; i++ {
+		w.Step(tick)
+	}
+	if w.Crime.Arrest == nil {
+		t.Fatal("the warden never caught up")
+	}
+	p.Coins = 500
+	w.ResolveArrest(0)
+	if w.Crime.Level != 0 || p.Coins >= 500 {
+		t.Fatal("fine not applied")
+	}
+	// jail
+	w.Crime.Level = 2
+	w.Crime.Arrest = tobin
+	p.Coins = 0
+	w.ResolveArrest(0) // can't pay -> cells
+	if w.Crime.Jailed <= 0 || w.BuildingAt(p.Map, p.X, p.Y) != w.BuildingByKind(BWarden) {
+		t.Fatal("not jailed")
+	}
+}

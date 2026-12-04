@@ -263,6 +263,8 @@ func wndProc(hwnd, umsg, wparam, lparam uintptr) uintptr {
 		r := rune(wparam)
 		if r == 8 {
 			p.in.Backspace++
+		} else if r == 13 {
+			p.in.Text = append(p.in.Text, '\n')
 		} else if r >= 32 {
 			p.in.Text = append(p.in.Text, r)
 		}

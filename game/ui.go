@@ -414,15 +414,21 @@ func (m *CreateMenu) Update(g *Game) bool {
 	m.rot += 1.0 / 60
 	f := createFields[m.sel]
 	if m.editing {
+		done := false
 		for _, r := range in.Text {
-			if r >= 32 && r < 127 && len(m.name) < 16 {
+			if r == '\n' {
+				done = true
+			} else if r >= 32 && r < 127 && len(m.name) < 16 {
 				m.name = append(m.name, r)
 			}
 		}
 		for i := 0; i < in.Backspace && len(m.name) > 0; i++ {
 			m.name = m.name[:len(m.name)-1]
 		}
-		if in.Pressed(e.AConfirm) || in.Pressed(e.ACancel) || in.Pressed(e.AMenu) {
+		if g.In.UsingPad && in.Pressed(e.AConfirm) {
+			done = true
+		}
+		if done || in.Pressed(e.AMenu) {
 			in.Consume(e.AConfirm)
 			in.Consume(e.ACancel)
 			in.Consume(e.AMenu)

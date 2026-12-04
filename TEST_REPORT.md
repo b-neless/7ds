@@ -34,8 +34,8 @@ Environment:
 | Combat (melee, kill, progression) | `TestCombatKillsWolf` | **Passed** |
 | Magic changes the world | `TestMagicTouchesTheWorld`: fire spreads and leaves scorched earth; frost turns water into walkable ice | **Passed** |
 | Enemy AI (circle, telegraph, lunge) | Screenshot `16_combat`; the player was knocked out by 3 wolves when idle | **Passed (visual)** |
-| Crime → arrest → fine/jail | Theft-to-notoriety tested; the arrest dialog and jail are implemented but only exercised manually in code review | **Untested end-to-end** |
-| Prologue quest and boss | Implemented; not yet played through end to end | **Untested** |
+| Crime → arrest → fine/jail | `TestArrestFlow`: a reported theft gives notoriety ≥2; a pursuing Warden catches you; paying clears it; being unable to pay sends you to the cells | **Passed** (logic; the dialog UI is checked visually only) |
+| Prologue quest and boss | `TestPrologueChain`: all 7 stages, from letter, training, Hollow wolf shard, Mira and the mine boss to Iron Warden | **Passed** (logic; balance not yet play-tested by hand) |
 | Inventory, shop, journal, map, pause, settings | Screenshots `10`–`19` | **Passed (visual)** |
 | Save/load + recovery | Test 6; Windows self-test reports `save/load: ok` | **Passed** |
 | Performance | `TestFrameBudget`: 4.6–4.8 ms per frame (update + render) on a single cloud core | **Passed** |
@@ -67,8 +67,8 @@ exit code: 0
 - Fullscreen toggle, 1440p/4K scaling and multi-monitor setups.
 - Long play sessions (memory growth over many in-game weeks).
 - Frame rate on an actual mid-range Windows PC.
-- Full playthrough of the prologue, including the Hollow Alpha boss fight.
-- The arrest flow (pay / jail / resist) end to end in the real UI.
+- Hand-played balance of the prologue and the Hollow Alpha fight.
+- The arrest dialog and the 'resist' option in the real UI.
 
 ## Known issues
 
