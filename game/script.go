@@ -144,6 +144,44 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		CurrentGroundPal = &palSummer
 		CurrentSeason = 1
 		w.Weather.Snow = 0
+	case "sin":
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		for w.Hour() < 11 {
+			w.Step(1.0 / 60)
+		}
+		x, y := tileCenter(58, 46)
+		w.Teleport(w.Player, w.Over, x, y)
+		g.Cam.init = false
+		ticks(20)
+		g.openSin()
+		for _, r := range "SIN\n" {
+			g.In.Text = append(g.In.Text, r)
+		}
+		ticks(2)
+		ticks(140)
+		shot("s1_activation")
+		ticks(120)
+		g.Sin.cat = 0
+		shot("s2_dashboard")
+		for _, c := range []string{"/godmode on", "/give iron helm", "/npc spawn sylph 2", "/npc fate Gil ruler 3", "/weather snow"} {
+			g.sinRun(c)
+		}
+		g.Sin.cat = 3
+		g.Sin.npcSel = w.ByName["Elsie Ironvale"]
+		ticks(2)
+		shot("s3_person")
+		g.Sin.npcSel = nil
+		g.Sin.cat = 2
+		ticks(2)
+		shot("s4_godmode")
+		g.Sin.cat = len(sinCats) - 1
+		g.Sin.line = []rune("/npc set")
+		ticks(2)
+		shot("s5_console")
 	case "ui":
 		pd := NewPlayerData()
 		pd.Race = Sylph

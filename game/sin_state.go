@@ -46,6 +46,17 @@ type AdminState struct {
 	TimeFrozen bool
 	HideAdmin  bool // NPCs never react to admin powers
 	Log        []AdminLogEntry
+	Custom     []CustomItem
+}
+
+// CustomItem is an item made in SIN's content creator.
+type CustomItem struct {
+	Name   string
+	Base   ItemID
+	Dmg    float64
+	Armour float64
+	Price  int
+	Desc   string
 }
 
 type AdminLogEntry struct {

@@ -55,9 +55,22 @@ type light struct {
 const lightCell = 2
 const lensAmount = 0.10
 
+// focus is who the camera follows: the player, a possessed body, or
+// someone being observed.
+func (g *Game) focus() *Actor {
+	w := g.W
+	if w.Possessed != nil && !w.Possessed.Removed {
+		return w.Possessed
+	}
+	if g.observe != nil && !g.observe.Removed {
+		return g.observe
+	}
+	return w.Player
+}
+
 func (g *Game) updateCamera(dt float64) {
 	w := g.W
-	p := w.Player
+	p := g.focus()
 	c := &g.Cam
 	if c.Zoom == 0 {
 		c.Zoom, c.TZoom = 1, 1
@@ -247,7 +260,7 @@ func (g *Game) updateFades(dt float64) {
 }
 
 func (g *Game) playerBuilding() *Building {
-	p := g.W.Player
+	p := g.focus()
 	return g.W.BuildingAt(p.Map, p.X, p.Y)
 }
 
@@ -270,7 +283,7 @@ func ap(v float64) int { return int(math.Floor(v / RS)) }
 // DrawWorld renders the current map into fb.
 func (g *Game) DrawWorld(fb *Img) {
 	w := g.W
-	p := w.Player
+	p := g.focus()
 	m := p.Map
 	R := g.R
 	c := &g.Cam

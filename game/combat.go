@@ -361,6 +361,9 @@ func (w *World) Damage(src, t *Actor, dmg, dx, dy, knock float64, magic bool) {
 	if t.Big {
 		knock *= 0.5
 	}
+	if src == w.Player && w.Admin.On(CheatOneHit) && t != w.Player {
+		dmg = t.HP + t.MaxHP
+	}
 	if t.P != nil {
 		dmg *= 1 - math.Min(0.6, t.P.ArmourValue()/100)
 		if w.Admin.On(CheatGod) && t == w.Player {
@@ -696,6 +699,9 @@ func (w *World) updateMonster(a *Actor, dt float64) {
 				continue
 			}
 			if t.P != nil && t.P.Suppress && !m.Corrupt {
+				continue
+			}
+			if t == w.Player && w.Admin.On(CheatInvisible) {
 				continue
 			}
 			if t.NPC != nil && !m.Raid {

@@ -71,6 +71,9 @@ func (w *World) Purchase(buyer *Actor, b *Building, id ItemID) bool {
 		return false
 	}
 	price := w.Price(b, id, true)
+	if buyer == w.Player && w.Admin.On(CheatInfGold) {
+		price = 0
+	}
 	if buyer.Coins < price {
 		return false
 	}

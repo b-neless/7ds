@@ -45,6 +45,12 @@ type Game struct {
 	tutorial  float64
 	grip      *gripState
 	gripHint  string
+	undo, redo, timeline []*snapshot
+	undoUsed        bool
+	timelineInTests bool
+	observe         *Actor
+	reality         string
+	freecam         bool
 	Sin       *SinUI
 }
 
@@ -104,7 +110,11 @@ func (g *Game) StartNew(name string, pd *PlayerData, seed uint64) {
 	}
 	w.Clock = 6.5 * 60
 	w.DayLen = g.Set.DayLen * 60
-	w.NewPlayer(name, pd)
+	p := w.NewPlayer(name, pd)
+	if pd.Age == 0 {
+		pd.Age = 18
+	}
+	w.StarterKit(p)
 	w.StartMainQuest()
 	g.attach(w)
 	g.State = StPlay
@@ -179,12 +189,39 @@ func (g *Game) Update() {
 		w.Hitstop--
 		return
 	}
+	if g.In.Pressed(e.AConsole) && !g.UI.TopIs("sin") && !g.UI.TopIs("sinkey") {
+		g.In.Consume(e.AConsole)
+		g.openSin()
+		modal = g.UI.Modal()
+	}
 	if !modal || g.UI.TopIs("dialogue") || g.UI.TopIs("wheel") {
 		if !g.UI.Paused() {
-			g.updatePlayer(dt, modal)
+			if w.Possessed != nil {
+				g.updatePossessed(dt)
+			} else {
+				g.updatePlayer(dt, modal)
+			}
 			w.Step(dt)
+			if k := w.Admin.SimSpeed; k > 1 {
+				steps := int(math.Min(k-1, 9))
+				sdt := dt * (k - 1) / float64(steps)
+				for i := 0; i < steps; i++ {
+					w.Step(sdt)
+				}
+			}
+			p := w.Player
+			if w.Admin.On(CheatInfMana) {
+				p.MP = p.MaxMP
+			}
+			if w.Admin.On(CheatInfStamina) {
+				p.St = p.MaxSt
+			}
+			if w.Admin.On(CheatGod) && p.HP < p.MaxHP*0.5 {
+				p.HP = p.MaxHP
+			}
 			g.updateCamera(dt)
 			g.updateFades(dt)
+			g.keepTimeline()
 		}
 	}
 	if !modal && w.Crime.Arrest != nil && w.Crime.Jailed <= 0 {
@@ -222,6 +259,9 @@ func (g *Game) SkipTime(to float64, msg string, done func()) {
 func (w *World) Step(dt float64) {
 	w.Tick++
 	dm := w.gameMinutes(dt)
+	if w.Admin != nil && w.Admin.TimeFrozen {
+		dm = 0
+	}
 	day := w.Day()
 	hour := int(w.Hour())
 	w.Clock += dm
@@ -232,6 +272,11 @@ func (w *World) Step(dt float64) {
 		w.scanForRequests()
 	}
 	w.updateWeather(dm)
+	if w.Season() == 3 || w.Weather.ForceSnow {
+		w.Weather.Snow = w.Weather.Rain
+	} else {
+		w.Weather.Snow = 0
+	}
 	if w.Player != nil && w.Player.Name != "" {
 		w.updatePlayerPassive(dt)
 	}

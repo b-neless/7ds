@@ -393,6 +393,9 @@ func (w *World) perceives(a *Actor, st *Stimulus) bool {
 	if st.Global {
 		return true
 	}
+	if st.Actor != nil && st.Actor == w.Player && (w.Admin.On(CheatInvisible) || w.Admin.On(CheatNoCrime) && st.Kind == StCrime) {
+		return false
+	}
 	if a.Map != st.Map {
 		return false
 	}

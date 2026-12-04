@@ -234,3 +234,18 @@ func abs(v int) int {
 	}
 	return v
 }
+
+// StarterKit gives a new character their background's clothes and a flask.
+func (w *World) StarterKit(a *Actor) {
+	pd := a.P
+	if pd.Background == 1 {
+		a.Inv.Add(ILeatherJerkin, 1)
+		a.Inv.Add(IWoodShield, 1)
+		pd.Equip[SlotBody] = ILeatherJerkin
+		pd.Equip[SlotOff] = IWoodShield
+	}
+	a.Inv.Add(IWater, 1)
+	a.Inv.Add(IRope, 1)
+	pd.Hotbar[3] = IWater
+	w.RefreshLook(a)
+}

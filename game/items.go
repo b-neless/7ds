@@ -105,13 +105,14 @@ type ItemDef struct {
 	Slot   EquipSlot
 	Armour float64
 	Look   func(l *Look) // how the item changes the wearer's sprite
+	Custom bool
 	Held   Held
 	Desc   string
 	Weapon *Weapon
 	Icon   *Img
 }
 
-var Items [NumItems]*ItemDef
+var Items = make([]*ItemDef, NumItems)
 
 func init() {
 	def := func(id ItemID, name string, cat ItemCat, price int, desc string) *ItemDef {

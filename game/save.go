@@ -117,10 +117,11 @@ type SaveData struct {
 	History   []*HistEntry
 }
 
-func (g *Game) Save(slot int) error {
+// buildSave captures the whole world as save data.
+func (g *Game) buildSave() (*SaveData, error) {
 	w := g.W
 	if w == nil || w.Player == nil || w.Player.P == nil || g.State != StPlay {
-		return errors.New("nothing to save")
+		return nil, errors.New("nothing to save")
 	}
 	p := w.Player
 	sd := &SaveData{Version: SaveVersion, Seed: w.Seed, Clock: w.Clock, NextID: w.nextID, Weather: *w.Weather, Tiles: map[string]string{},
@@ -176,6 +177,14 @@ func (g *Game) Save(slot int) error {
 	for _, b := range w.Buildings {
 		sd.Blds = append(sd.Blds, BldSave{Name: b.Name, Map: b.Map.ID, Stock: b.Stock, Locked: b.Locked, Till: b.Till})
 	}
+	return sd, nil
+}
+
+func (g *Game) Save(slot int) error {
+	sd, err := g.buildSave()
+	if err != nil {
+		return err
+	}
 	data, err := json.Marshal(sd)
 	if err != nil {
 		return err
@@ -217,6 +226,15 @@ func (g *Game) Load(slot int) error {
 		}
 		sd = bak
 	}
+	if err := g.loadSave(sd); err != nil {
+		return err
+	}
+	g.Slot = slot
+	return nil
+}
+
+// loadSave rebuilds the world from save data.
+func (g *Game) loadSave(sd *SaveData) error {
 	w := GenerateWorld(sd.Seed)
 	w.SpawnRoster()
 	w.DayLen = g.Set.DayLen * 60
@@ -224,7 +242,8 @@ func (g *Game) Load(slot int) error {
 	if pd == nil {
 		return errors.New("save has no player")
 	}
-	w.NewPlayer(sd.Player.Name, pd)
+	fresh := *pd
+	w.NewPlayer(sd.Player.Name, &fresh)
 	p := w.Player
 	// restore tiles before baking
 	for id, s := range sd.Tiles {
@@ -241,6 +260,9 @@ func (g *Game) Load(slot int) error {
 	w.DayOffset = sd.DayOffset
 	if sd.Admin != nil {
 		w.Admin = sd.Admin
+		for _, ci := range w.Admin.Custom {
+			w.addCustomItem(ci)
+		}
 	}
 	if sd.History != nil {
 		w.History = sd.History
@@ -288,6 +310,7 @@ func (g *Game) Load(slot int) error {
 	if p.Inv.Items == nil {
 		p.Inv.Items = map[ItemID]int{}
 	}
+	w.RefreshLook(p)
 	// objects
 	for _, os := range sd.Objects {
 		o := w.Obj(os.ID)
@@ -367,7 +390,6 @@ func (g *Game) Load(slot int) error {
 	g.State = StPlay
 	g.UI.reset()
 	g.fade = 1
-	g.Slot = slot
 	w.Toast("Loaded: "+sd.Meta.Name+", day "+itoa(sd.Meta.Day)+" "+sd.Meta.Time, 0xa0ffa0)
 	return nil
 }

@@ -29,32 +29,32 @@ var (
 	winmm    = syscall.NewLazyDLL("winmm.dll")
 	dwmapi   = syscall.NewLazyDLL("dwmapi.dll")
 
-	pRegisterClassExW  = user32.NewProc("RegisterClassExW")
-	pCreateWindowExW   = user32.NewProc("CreateWindowExW")
-	pDefWindowProcW    = user32.NewProc("DefWindowProcW")
-	pPeekMessageW      = user32.NewProc("PeekMessageW")
-	pTranslateMessage  = user32.NewProc("TranslateMessage")
-	pDispatchMessageW  = user32.NewProc("DispatchMessageW")
-	pPostQuitMessage   = user32.NewProc("PostQuitMessage")
-	pDestroyWindow     = user32.NewProc("DestroyWindow")
-	pGetDC             = user32.NewProc("GetDC")
-	pLoadCursorW       = user32.NewProc("LoadCursorW")
-	pGetClientRect     = user32.NewProc("GetClientRect")
-	pAdjustWindowRect  = user32.NewProc("AdjustWindowRect")
-	pGetSystemMetrics  = user32.NewProc("GetSystemMetrics")
-	pSetWindowLongPtrW = user32.NewProc("SetWindowLongPtrW")
-	pSetWindowPos      = user32.NewProc("SetWindowPos")
-	pGetWindowRect     = user32.NewProc("GetWindowRect")
-	pMonitorFromWindow = user32.NewProc("MonitorFromWindow")
-	pGetMonitorInfoW   = user32.NewProc("GetMonitorInfoW")
-	pValidateRect      = user32.NewProc("ValidateRect")
-	pSetProcessDPIAware = user32.NewProc("SetProcessDPIAware")
-	pMessageBoxW       = user32.NewProc("MessageBoxW")
-	pSendMessageW      = user32.NewProc("SendMessageW")
-	pShowWindow        = user32.NewProc("ShowWindow")
+	pRegisterClassExW    = user32.NewProc("RegisterClassExW")
+	pCreateWindowExW     = user32.NewProc("CreateWindowExW")
+	pDefWindowProcW      = user32.NewProc("DefWindowProcW")
+	pPeekMessageW        = user32.NewProc("PeekMessageW")
+	pTranslateMessage    = user32.NewProc("TranslateMessage")
+	pDispatchMessageW    = user32.NewProc("DispatchMessageW")
+	pPostQuitMessage     = user32.NewProc("PostQuitMessage")
+	pDestroyWindow       = user32.NewProc("DestroyWindow")
+	pGetDC               = user32.NewProc("GetDC")
+	pLoadCursorW         = user32.NewProc("LoadCursorW")
+	pGetClientRect       = user32.NewProc("GetClientRect")
+	pAdjustWindowRect    = user32.NewProc("AdjustWindowRect")
+	pGetSystemMetrics    = user32.NewProc("GetSystemMetrics")
+	pSetWindowLongPtrW   = user32.NewProc("SetWindowLongPtrW")
+	pSetWindowPos        = user32.NewProc("SetWindowPos")
+	pGetWindowRect       = user32.NewProc("GetWindowRect")
+	pMonitorFromWindow   = user32.NewProc("MonitorFromWindow")
+	pGetMonitorInfoW     = user32.NewProc("GetMonitorInfoW")
+	pValidateRect        = user32.NewProc("ValidateRect")
+	pSetProcessDPIAware  = user32.NewProc("SetProcessDPIAware")
+	pMessageBoxW         = user32.NewProc("MessageBoxW")
+	pSendMessageW        = user32.NewProc("SendMessageW")
+	pShowWindow          = user32.NewProc("ShowWindow")
 	pSetForegroundWindow = user32.NewProc("SetForegroundWindow")
-	pCreateIconIndirect = user32.NewProc("CreateIconIndirect")
-	pShowCursor        = user32.NewProc("ShowCursor")
+	pCreateIconIndirect  = user32.NewProc("CreateIconIndirect")
+	pShowCursor          = user32.NewProc("ShowCursor")
 
 	pStretchDIBits     = gdi32.NewProc("StretchDIBits")
 	pSetStretchBltMode = gdi32.NewProc("SetStretchBltMode")
@@ -62,7 +62,7 @@ var (
 	pCreateDIBSection  = gdi32.NewProc("CreateDIBSection")
 	pCreateBitmap      = gdi32.NewProc("CreateBitmap")
 
-	pGetModuleHandleW  = kernel32.NewProc("GetModuleHandleW")
+	pGetModuleHandleW = kernel32.NewProc("GetModuleHandleW")
 
 	pWaveOutOpen          = winmm.NewProc("waveOutOpen")
 	pWaveOutPrepareHeader = winmm.NewProc("waveOutPrepareHeader")
@@ -82,29 +82,29 @@ const (
 	csHRedraw          = 0x0002
 	csVRedraw          = 0x0001
 
-	wmDestroy       = 0x0002
-	wmSize          = 0x0005
-	wmSetFocus      = 0x0007
-	wmKillFocus     = 0x0008
-	wmPaint         = 0x000F
-	wmClose         = 0x0010
-	wmEraseBkgnd    = 0x0014
-	wmSetIcon       = 0x0080
-	wmKeyDown       = 0x0100
-	wmKeyUp         = 0x0101
-	wmChar          = 0x0102
-	wmSysKeyDown    = 0x0104
-	wmSysKeyUp      = 0x0105
-	wmMouseMove     = 0x0200
-	wmLButtonDown   = 0x0201
-	wmLButtonUp     = 0x0202
-	wmRButtonDown   = 0x0204
-	wmRButtonUp     = 0x0205
-	wmMButtonDown   = 0x0207
-	wmMButtonUp     = 0x0208
-	wmMouseWheel    = 0x020A
-	pmRemove        = 0x0001
-	wmQuit          = 0x0012
+	wmDestroy     = 0x0002
+	wmSize        = 0x0005
+	wmSetFocus    = 0x0007
+	wmKillFocus   = 0x0008
+	wmPaint       = 0x000F
+	wmClose       = 0x0010
+	wmEraseBkgnd  = 0x0014
+	wmSetIcon     = 0x0080
+	wmKeyDown     = 0x0100
+	wmKeyUp       = 0x0101
+	wmChar        = 0x0102
+	wmSysKeyDown  = 0x0104
+	wmSysKeyUp    = 0x0105
+	wmMouseMove   = 0x0200
+	wmLButtonDown = 0x0201
+	wmLButtonUp   = 0x0202
+	wmRButtonDown = 0x0204
+	wmRButtonUp   = 0x0205
+	wmMButtonDown = 0x0207
+	wmMButtonUp   = 0x0208
+	wmMouseWheel  = 0x020A
+	pmRemove      = 0x0001
+	wmQuit        = 0x0012
 )
 
 type wndClassEx struct {
@@ -593,6 +593,12 @@ func (ps padState) action(a e.Action) bool {
 		return ps.lt > 80
 	case e.AInsight:
 		return ps.rt > 80
+	case e.AConsole:
+		// LB + RB + Back together open SIN's hidden input
+		return b&0x0100 != 0 && b&0x0200 != 0 && b&0x0020 != 0
+	case e.AGrip:
+		// hold RB and press A
+		return b&0x0200 != 0 && b&0x1000 != 0
 	}
 	return false
 }

@@ -42,6 +42,8 @@ func initAudio() {
 	add("levelup", e.MixSounds([]*e.Sound{e.Tone(e.Triangle, 523, 523, 0.15, 0.002, 0.3), e.Tone(e.Triangle, 659, 659, 0.15, 0.002, 0.3), e.Tone(e.Triangle, 784, 784, 0.15, 0.002, 0.3), e.Tone(e.Triangle, 1046, 1046, 0.35, 0.002, 0.3)}, []float64{0, 0.08, 0.16, 0.24}))
 	add("bell", e.Bell(196, 4.0, []float64{1, 2, 2.4, 3, 4.2, 5.4}))
 	add("thunder", e.NoiseBurst(2.4, 0.05, 1.0, 0.03, 0.008, 11))
+	// SIN: a deep, dissonant bell chord under a rising breath of noise
+	add("sin", e.MixSounds([]*e.Sound{e.Bell(73.4, 3.0, []float64{1, 2.01, 2.97, 4.2}), e.Bell(103.8, 3.0, []float64{1, 2.4, 3.1}), e.Tone(e.Sine, 55, 41, 2.5, 0.2, 0.5), e.NoiseBurst(1.6, 0.9, 0.5, 0.04, 0.3, 12)}, []float64{0, 0.12, 0, 0.3}))
 	howl := &e.Sound{S: make([]float32, int(1.3*e.SampleRate))}
 	ph := 0.0
 	for i := range howl.S {

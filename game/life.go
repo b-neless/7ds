@@ -236,6 +236,9 @@ func (w *World) lifeDay() {
 		// fates come due
 		w.fateDay(a)
 	}
+	if p := w.Player; p != nil && p.P != nil && !w.Admin.On(CheatNoAging) {
+		p.P.Age += 1.0 / DaysPerYear
+	}
 	w.courtship(alive)
 	w.births(alive, today)
 	w.migration(alive)

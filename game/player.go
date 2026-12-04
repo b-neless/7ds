@@ -261,13 +261,6 @@ func (w *World) NewPlayer(name string, pd *PlayerData) *Actor {
 	pd.Hotbar = [10]ItemID{IBread, IPotion, IApple}
 	pd.RentDays = 3
 	a.HP, a.St, a.MP = a.MaxHP, a.MaxSt, a.MaxMP
-	if pd.Background == 1 {
-		a.Inv.Add(ILeatherJerkin, 1)
-		a.Inv.Add(IWoodShield, 1)
-		pd.Equip[SlotBody] = ILeatherJerkin
-		pd.Equip[SlotOff] = IWoodShield
-	}
-	a.Inv.Add(IWater, 1)
 	w.RefreshLook(a)
 	// wake up in the guest room upstairs at the Gilded Kettle
 	up := w.Maps["kettle_up"]
