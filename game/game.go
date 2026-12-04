@@ -533,6 +533,10 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		in.Consume(e.AJournal)
 		g.UI.open(&JournalMenu{})
 	}
+	if in.Pressed(e.ACharacter) {
+		in.Consume(e.ACharacter)
+		g.UI.open(&CharacterMenu{})
+	}
 	if in.Pressed(e.AMap) {
 		in.Consume(e.AMap)
 		g.UI.open(&MapMenu{})
@@ -638,6 +642,8 @@ func (g *Game) UseItem(id ItemID) {
 		a.P.Weapon = id
 		w.Toast("Equipped "+it.Name, 0xe0e0e0)
 		w.Sound("pickup", a)
+	case it.Slot != SlotNone:
+		w.Toast(w.Equip(a, id), 0xe0e0e0)
 	case it.Food > 0 || it.Heal > 0 || it.Mana > 0 || it.Drink > 0:
 		a.Inv.Take(id, 1)
 		a.P.eat(it)

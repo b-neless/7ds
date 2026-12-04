@@ -543,3 +543,37 @@ func TestTypedConversationIsGrounded(t *testing.T) {
 		t.Fatalf("gibberish understood as %v", in)
 	}
 }
+
+// The character sheet changes real equipment.
+func TestCharacterSheetEquips(t *testing.T) {
+	g := newTestGame(t)
+	a := g.W.Player
+	a.Inv.Add(IIronHelm, 1)
+	m := &CharacterMenu{sel: int(SlotHead)}
+	m.opts = m.candidates(a, m.sel)
+	found := false
+	for i, id := range m.opts {
+		if id == IIronHelm {
+			m.psel, found = i, true
+		}
+	}
+	if !found {
+		t.Fatal("helm not offered for the head slot")
+	}
+	arm := a.P.ArmourValue()
+	m.apply(g)
+	if a.P.Equip[SlotHead] != IIronHelm || a.P.ArmourValue() <= arm {
+		t.Fatal("choosing the helm did not wear it")
+	}
+	m.opts = m.candidates(a, m.sel)
+	m.psel = 0 // (nothing)
+	m.apply(g)
+	if a.P.Equip[SlotHead] != INone {
+		t.Fatal("choosing nothing did not take the helm off")
+	}
+	// gear can also be worn straight from the inventory
+	g.UseItem(IIronHelm)
+	if a.P.Equip[SlotHead] != IIronHelm {
+		t.Fatal("using the helm from the inventory did not wear it")
+	}
+}

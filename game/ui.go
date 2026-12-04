@@ -36,7 +36,7 @@ func (u *UI) TopIs(n string) bool { t := u.top(); return t != nil && t.Name() ==
 func (u *UI) Paused() bool {
 	for _, p := range u.stack {
 		switch p.Name() {
-		case "pause", "settings", "controls", "load", "inventory", "journal", "map", "credits", "arrest", "sleep":
+		case "pause", "settings", "controls", "load", "inventory", "journal", "map", "credits", "arrest", "sleep", "character":
 			return true
 		}
 	}
@@ -1181,7 +1181,7 @@ func (m *InventoryMenu) Update(g *Game) bool {
 		in.Consume(e.AInteract)
 		g.UseItem(id)
 	}
-	for i, act := range []e.Action{e.AHot1, e.AHot2, e.AHot3, e.AHot4, e.AHot5} {
+	for i, act := range []e.Action{e.AHot1, e.AHot2, e.AHot3, e.AHot4, e.AHot5, e.AHot6, e.AHot7, e.AHot8, e.AHot9, e.AHot10} {
 		if in.Pressed(act) {
 			a.P.Hotbar[i] = id
 			g.W.Toast(Items[id].Name+" assigned to hotbar "+itoa(i+1), 0xe0e0e0)

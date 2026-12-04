@@ -247,6 +247,25 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		tp.line = []rune("what do you think of me")
 		ticks(2)
 		shot("t1_conversation")
+		g.UI.reset()
+		w.Player.Inv.Add(IIronHelm, 1)
+		w.Player.Inv.Add(IChainShirt, 1)
+		w.Player.Inv.Add(ITravelCloak, 1)
+		w.Equip(w.Player, IIronHelm)
+		w.Equip(w.Player, IChainShirt)
+		w.Equip(w.Player, ITravelCloak)
+		w.Player.P.GrowSkill("smithing", 6)
+		w.Player.P.Injury.Leg = 3
+		cm := &CharacterMenu{}
+		g.UI.open(cm)
+		ticks(2)
+		shot("t2_character")
+		cm.sel = 2
+		g.In.Text = g.In.Text[:0]
+		cm.opts = cm.candidates(w.Player, 2)
+		cm.picking, cm.psel = true, 1
+		ticks(1)
+		shot("t3_character_pick")
 	case "ui":
 		pd := NewPlayerData()
 
