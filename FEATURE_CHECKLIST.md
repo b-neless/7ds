@@ -84,9 +84,9 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Shops with dynamic prices, relationship discounts, refusal | Done | |
 | Mining, logging, fishing, harvesting | Done | |
 | Crafting stations / recipes | Done | 31 recipes at anvil, furnace, oven, stove and workbench; timing game, skills, masterworks |
-| Building / settlements | Not started | |
+| Building / settlements | Partial | Buy a house, build and arrange furniture; you can't construct new buildings |
 | Companions / party | Done | Up to two villagers follow you, sit with you, fight beside you, regroup across maps, keep their own needs |
-| Mounts, swimming, climbing, gliding | Partial | Swimming for everyone; Sylph water-glide; no mounts or climbing |
+| Mounts, swimming, climbing, gliding | Partial | Horses (buy, ride, whistle), swimming for everyone, Sylph water-glide; no climbing |
 | Carrying and gripping props and people, restraints | Done | Hand prisoners to the Wardens; prisoners persist |
 | Survival needs | Partial | Hunger, thirst, energy, hygiene with 4 difficulty settings; no temperature |
 | Wounds by body part, bleeding, scars, lost limbs, prosthetics | Done | |
@@ -134,7 +134,7 @@ How the current build measures against the full Everwoven specification (*The Li
 | Continent, kingdoms, 25 biomes, generated settlements | Partial (generated continent, 5 kingdoms, ~35 settlements, 16 biomes, simulated and mapped; only the valley is walkable) | M6, then M11 |
 | World history generation and chronicle | Done (deep history, live chronicle, remote news marked known only when it arrives) | M6, M12 |
 | World map with fog of war, markers, notes | Partial (valley map with fog of war; realm map of known places and wars; no player markers or notes) | M6 |
-| Travel: horses, carts, boats, swimming, climbing, flight | Partial (swimming; Sylph water-glide) | M6, M9 |
+| Travel: horses, carts, boats, swimming, climbing, flight | Partial (horses, swimming, Sylph water-glide; no carts, boats or flight) | M6, M9 |
 | Families, genetics, childhood, ageing, death, inheritance, descendants | Done | M7 |
 | Romance and marriage (adults only) | Done | M7 |
 | NPC knowledge with sources, rumour distortion, lies and secrets | Partial (witnesses, gossip, news that travels with delay; no lies or distortion) | M8 |
@@ -146,7 +146,7 @@ How the current build measures against the full Everwoven specification (*The Li
 | Seven original relics | Done (each hidden where its generated history says; different per world) | M9 |
 | Banks, regional prices, businesses, hundreds of jobs | Partial (13 working occupations, shop prices that move with wars and plagues; no banks) | M10 |
 | Crafting with quality, cooking/fishing minigames | Partial (crafting timing game with masterworks; fishing is timed; no cooking minigame) | M10 |
-| Housing, building and functional furniture | Partial (NPCs use furniture; player can't build) | M10 |
+| Housing, building and functional furniture | Partial (buy or inherit a house; 10 furniture kits that work; no construction) | M10 |
 | Crime, witnesses, wanted levels | Done at village scale | M11 adds evidence and investigations |
 | Prisons with prison life and escapes | Partial (a cell and sentences) | M11 |
 | Kingdoms, politics, wars, guilds, adventuring parties | Partial (simulated at realm scale; you can't join them yet) | M11 |

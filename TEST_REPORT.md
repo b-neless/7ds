@@ -21,7 +21,7 @@ Environment:
 | 10 | Time-of-day character change | `TestNightShift` (substitute: the night-shift Warden sleeps by day and patrols by night) | **Passed** |
 | 11 | Characters keep identities and valid locations | `TestWorldRunsAndStaysValid`: over 2 days nobody ends up stuck inside walls or furniture | **Passed** |
 | 12 | World keeps going while the player stands still | Same test, with the player idle in their room: ≥12 villagers walk >40 tiles | **Passed** |
-| 13 | Player-built settlements get residents | — | **Not implemented** |
+| 13 | Player-built settlements get residents | — | **Not implemented** (you can own and furnish a house, not found a settlement) |
 | 14 | NPCs recover from blocked routes | `TestBlockedNavigationRecovery`: a wall dropped across the road mid-walk; the NPC reroutes and arrives | **Passed** |
 | 15 | Distant simulation consistent | Covered by test 11 (villagers on other maps run tier-3 updates and are valid on arrival) | **Passed** |
 
@@ -64,6 +64,8 @@ Environment:
 | Relics lie where history put them: river (ice or a dive), grave (dig, a crime), shards (reforge), the last monk (trust and knowledge), abroad (a party, then the caravan) | `TestRelicsCanBeFoundWhereHistoryPutThem` | **Passed** |
 | Anyone can swim, slowly; it tires; an empty breath is dangerous; no swimming while carrying | `TestSwimming` | **Passed** |
 | Saves from builds with different internal IDs load with relationships intact | `TestLoadSurvivesShiftedIDs` | **Passed** |
+| A home of your own: buy, craft and place furniture, sleep in your bed, rearrange and pack up, persist | `TestHomeOfYourOwn` | **Passed** |
+| Horses: buy, ride (about 1.85x walking), get down at doors, whistle, persist | `TestHorses` | **Passed** |
 | Eleven peoples paint and differ (size, health, armour, learning, Hollowing resistance, village wariness) | `TestElevenPeoples` | **Passed** |
 | SIN commands change the real world and persist | `TestSinCommandsChangeTheRealWorld` | **Passed** |
 | SIN undo/redo | `TestSinUndoAndRedo` | **Passed** |

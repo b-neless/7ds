@@ -117,6 +117,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			return ""
 		})
 	}
+	if n.Role == RoleFarmer && npc.Name == "Gil Barrow" {
+		add(fmt.Sprintf("Buy a horse (%d)", horsePrice), func() string { return w.BuyHorse(npc) })
+	}
 	if n.Role == RoleMerchant && npc != w.Caravan {
 		if b := w.buildingNamed("Vacant Cottage"); b != nil && b.Owner == nil {
 			add(fmt.Sprintf("Buy the Vacant Cottage (%d)", cottagePrice), func() string { return w.BuyCottage(npc) })

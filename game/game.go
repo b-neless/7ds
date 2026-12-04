@@ -281,6 +281,7 @@ func (w *World) Step(dt float64) {
 	if w.Player != nil && w.Player.Name != "" {
 		w.updatePlayerPassive(dt)
 	}
+	w.updateHorses(dt)
 	w.updateNPCs(dt)
 	w.followCarriers(dt)
 	w.updateMonsters(dt)
@@ -433,6 +434,13 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 			speed *= 0.6
 		}
 		speed *= a.P.NeedSpeed() * a.P.SickSpeed()
+		if a.Riding != nil {
+			speed = a.Speed * 1.85 // the horse does the work
+			if running {
+				speed = a.Speed * 2.3
+				a.St = math.Min(a.MaxSt, a.St+dt*14) // and the running
+			}
+		}
 		if a.P.Injury.Leg > 0 {
 			speed *= 0.7
 		}
@@ -511,7 +519,19 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		w.Sound("door", nil)
 	}
 	// interaction
+	w.horseRules(a)
+	if a.Riding != nil && in.Pressed(e.AInteract) {
+		in.Consume(e.AInteract)
+		w.Dismount(a)
+	}
+	if in.Pressed(e.AWhistle) {
+		in.Consume(e.AWhistle)
+		w.Toast(w.Whistle(a), 0xe0e0e0)
+	}
 	g.interact = w.FindInteract(a)
+	if a.Riding != nil {
+		g.interact = nil
+	}
 	if in.Pressed(e.AInteract) && g.interact != nil {
 		in.Consume(e.AInteract)
 		g.doInteract(g.interact)
@@ -649,6 +669,17 @@ func (w *World) movePlayer(a *Actor, dx, dy float64) {
 func (g *Game) doInteract(it *Interactable) {
 	w := g.W
 	a := w.Player
+	if it.Act != nil && it.Act.Horse != nil {
+		h := it.Act
+		if h.Horse.Owner == a.ID {
+			if msg := w.Mount(a, h); msg != "" {
+				w.Toast(msg, 0xe0e0e0)
+			}
+		} else {
+			w.Toast("You stroke the horse's neck. It snorts politely.", 0xe0e0e0)
+		}
+		return
+	}
 	if it.Act != nil {
 		npc := it.Act
 		a.FaceToward(npc.X, npc.Y)

@@ -13,6 +13,7 @@ const (
 	KAlpha
 	KBandit
 	KKnight
+	KHorse
 )
 
 type pt struct{ X, Y int }
@@ -81,6 +82,9 @@ type Actor struct {
 	Restrained    bool
 	Invisible     float64 // >0: unseen (admin power or magic)
 	Swimming      bool    // in the water up to the shoulders
+	Horse         *Horse  // this actor is a horse
+	Riding        *Actor  // the horse the player sits on
+	outX, outY    float64 // last outdoor spot (where a horse is left)
 	drownWarned   bool
 	Valor         float64
 	Removed       bool

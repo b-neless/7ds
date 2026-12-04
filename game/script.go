@@ -413,6 +413,33 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.Cam.init = false
 		ticks(30)
 		shot("h1_home")
+	case "horse":
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220, Cape: true, CapeC: 0x8a2a2a}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Hour() < 11 {
+			w.Step(1.0 / 60)
+		}
+		x, y := tileCenter(44, 58)
+		w.Teleport(p, w.Over, x, y)
+		p.Coins = horsePrice
+		w.BuyHorse(w.ByName["Gil Barrow"])
+		h := w.myHorse()
+		h.X, h.Y = x+40, y
+		g2 := w.SpawnHorse(w.Over, x-40, y+20, 2, "Smoke", 0)
+		g2.Dir = DirDown
+		g.Cam.init = false
+		ticks(10)
+		shot("hz1_horses")
+		w.Mount(p, h)
+		for i, d := range []int{DirLeft, DirDown, DirUp} {
+			p.Dir = d
+			ticks(3)
+			shot(fmt.Sprintf("hz%d_riding", i+2))
+		}
 	case "ui":
 		pd := NewPlayerData()
 

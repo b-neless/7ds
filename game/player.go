@@ -329,6 +329,17 @@ func (w *World) FindInteract(a *Actor) *Interactable {
 	var best *Interactable
 	bd := 40.0
 	for _, b := range w.Actors {
+		if b.Horse != nil && b.Map == a.Map && !b.Removed && a.Riding != b {
+			if d := dist(px, py, b.X, b.Y-6); d < bd {
+				bd = d
+				lbl := "Pet the horse"
+				if b.Horse.Owner == a.ID {
+					lbl = "Ride " + b.Name
+				}
+				best = &Interactable{Label: lbl, Act: b, X: b.X, Y: b.Y}
+			}
+			continue
+		}
 		if b == a || b.Map != a.Map || b.Removed || b.NPC == nil {
 			continue
 		}

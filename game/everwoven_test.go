@@ -1434,3 +1434,80 @@ func TestHomeOfYourOwn(t *testing.T) {
 		t.Fatalf("furniture lost on load (beds %d, apples %d)", beds, apples)
 	}
 }
+
+// Horses: bought from the farmer, ridden fast, left outside doors, called
+// with a whistle, and kept in saves.
+func TestHorses(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	gil := w.ByName["Gil Barrow"]
+	p.Coins = horsePrice
+	w.BuyHorse(gil)
+	h := w.myHorse()
+	if h == nil || p.Coins != 0 {
+		t.Fatal("no horse after paying")
+	}
+	x, y := tileCenter(60, 46)
+	w.Teleport(p, w.Over, x, y)
+	h.X, h.Y = x+20, y
+	if msg := w.Mount(p, h); msg != "" || p.Riding != h {
+		t.Fatalf("couldn't mount: %q", msg)
+	}
+	// riding is faster than walking
+	g.In = &e.Input{}
+	start := p.X
+	for i := 0; i < 60; i++ {
+		g.In.SetAction(e.ARight, true)
+		g.Update()
+		g.In.EndTick()
+	}
+	ridden := p.X - start
+	w.Dismount(p)
+	start = p.X
+	for i := 0; i < 60; i++ {
+		g.In.SetAction(e.ARight, true)
+		g.Update()
+		g.In.EndTick()
+	}
+	walked := p.X - start
+	g.In.SetAction(e.ARight, false)
+	t.Logf("ridden %.0f px, walked %.0f px in a second", ridden, walked)
+	if ridden < walked*1.5 {
+		t.Fatal("riding isn't faster than walking")
+	}
+	// you can't ride indoors: you get down and the horse stays out
+	w.Mount(p, h)
+	kettle := w.buildingNamed("The Gilded Kettle")
+	kx, ky := kettle.Center()
+	w.Teleport(p, kettle.Map, kx, ky)
+	w.horseRules(p)
+	if p.Riding != nil || w.BuildingAt(h.Map, h.X, h.Y) != nil {
+		t.Fatal("rode into the tavern")
+	}
+	// whistle from outside and it comes
+	w.Teleport(p, w.Over, x+200, y)
+	w.Whistle(p)
+	for i := 0; i < 60*15; i++ {
+		w.updateHorses(tick)
+	}
+	if dist(h.X, h.Y, p.X, p.Y) > 60 {
+		t.Fatalf("the horse didn't come when called (%.0f px away)", dist(h.X, h.Y, p.X, p.Y))
+	}
+	// wolves don't eat it, swords don't hurt it
+	hp := h.HP
+	w.Damage(p, h, 50, 1, 0, 0, false)
+	if h.HP != hp {
+		t.Fatal("the horse was hurt")
+	}
+	w.Mount(p, h)
+	if err := g.Save(1); err != nil {
+		t.Fatal(err)
+	}
+	if err := g.Load(1); err != nil {
+		t.Fatal(err)
+	}
+	if g.W.Player.Riding == nil || g.W.myHorse() == nil {
+		t.Fatal("horse or riding lost on load")
+	}
+}

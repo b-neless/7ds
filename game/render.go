@@ -520,6 +520,14 @@ func (g *Game) DrawWorld(fb *Img) {
 			opt.Alpha = 70
 		}
 		sy := a.Y
+		if a.Riding != nil {
+			// up in the saddle
+			y -= 9
+			if a.Dir == DirLeft || a.Dir == DirRight {
+				y -= 1
+			}
+			sy = a.Y + 0.3
+		}
 		if a.Seat != nil && a.Seat.Kind == OChair && a.Seat.Spots[a.SeatSpot].Dir == DirUp {
 			sy = a.Seat.Y + a.Seat.SortDY - 0.5
 		}
@@ -706,6 +714,16 @@ func (g *Game) drawBuildingOverlay(view *Img, b *Building, x, y int) {
 }
 
 func (g *Game) actorFrame(a *Actor) *Img {
+	if a.Horse != nil {
+		f := 0
+		if a.Moving {
+			f = int(a.AnimT*8) % 4
+		}
+		return horseSheet(a.Horse.Coat).frame(a.Dir, f)
+	}
+	if a.Riding != nil && a.Sheet != nil {
+		return a.Sheet.Frame(AnSit, a.Dir, 0, HNone)
+	}
 	if a.Wolf != nil {
 		f := 0
 		if a.Moving {

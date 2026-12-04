@@ -53,6 +53,7 @@ const (
 	IRomance
 	ICompanion
 	IHouse
+	IHorseBuy
 	IDismiss
 	IUnknown
 )
@@ -217,6 +218,8 @@ func (w *World) Understand(u *utter, npc *Actor) (Intent, *Actor) {
 		return IInsult, nil
 	case u.any("thanks", "thank", "thx", "ty", "appreciate", "grateful"):
 		return IThanks, nil
+	case u.any("buy a horse", "horse for sale", "sell me a horse", "horses for sale", "need a horse"):
+		return IHorseBuy, nil
 	case u.any("buy a house", "buy the house", "buy the cottage", "house for sale", "a home", "property", "vacant cottage", "buy a home"):
 		return IHouse, nil
 	case u.any("come with me", "follow me", "join me", "travel with me", "adventure with me", "come along", "join my party", "fight with me"):
@@ -361,6 +364,11 @@ func (w *World) Converse(npc *Actor, said string) (string, string) {
 		return w.voice(npc, pickStr(w, "Well! I don't have to listen to this.", "How rude.", "...I think you should go."), in), "#end"
 	case IFlirt:
 		return say(w.flirtReply(npc, child))
+	case IHorseBuy:
+		if npc.Name == "Gil Barrow" {
+			return say(w.BuyHorse(npc))
+		}
+		return say("Gil Barrow breeds horses down at the farm. Ask him.")
 	case IHouse:
 		if npc.NPC.Role == RoleMerchant && npc != w.Caravan {
 			return say(w.BuyCottage(npc))

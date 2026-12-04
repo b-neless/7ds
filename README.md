@@ -34,6 +34,7 @@ Saves, settings, screenshots and crash logs go to `%APPDATA%\Everwoven\`. Saves 
 | Use the selected hotbar item | R | — |
 | Hotbar | 1–0 / mouse wheel | — |
 | Inventory · Journal · Map (Left/Right: the realm) · Character | I · U · M · C | Back · R-stick · L-stick · — |
+| Whistle for your horse (E to ride, E again to get down) | H | — |
 | Zoom | Z / Shift + wheel | — |
 | Pause | Esc | Start |
 | Fullscreen · Screenshot | F11 or Alt+Enter · F12 | — |
@@ -55,6 +56,9 @@ Saves, settings, screenshots and crash logs go to `%APPDATA%\Everwoven\`. Saves 
 - Crafting at the anvil, furnace, oven, stove and workbench: 31 recipes with a timing game, skills and masterworks.
 - Talk to anyone by typing. Villagers answer from what they actually know: where someone is right now, their family, what they heard, old stories, wars far away.
 - Romance and marriage between adults, at the chapel on Restday; you share your spouse's home and can raise children in the village.
+- Friends can come along as companions: they follow you, sit with you, and fight beside you.
+- Buy the Vacant Cottage, build furniture at the workbench and arrange your home. Buy a horse from Gil and ride it. Swim the river.
+- Seven relics, each hidden where its generated history says it went (different in every world), with nothing on the map to point at them.
 - Real-time combat and six innate magic affinities whose spells change the world (fire burns grass, frost freezes rivers, gusts snuff fires...). Valor grows from real fights.
 - Crime with real witnesses, notoriety, fines, cells and pursuing knights.
 - A prologue questline with a boss in the old mine, and personal requests that come from the simulation itself. There is no required main story after that: the valley is yours to live in.

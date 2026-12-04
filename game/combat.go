@@ -329,8 +329,8 @@ func (w *World) hitObject(a *Actor, o *Object, wp *Weapon, heavy bool) {
 
 // Damage applies a hit from src to t. dx,dy is the hit direction.
 func (w *World) Damage(src, t *Actor, dmg, dx, dy, knock float64, magic bool) {
-	if t.Iframe > 0 || t.KO || t.Removed {
-		return
+	if t.Iframe > 0 || t.KO || t.Removed || t.Horse != nil {
+		return // horses aren't part of the fighting
 	}
 	// blocking / parry
 	if t.P != nil && t.Cb.Block {
@@ -708,7 +708,7 @@ func (w *World) updateMonster(a *Actor, dt float64) {
 		var best *Actor
 		bd := sense
 		for _, t := range w.Actors {
-			if t.Map != a.Map || t.Mon != nil || t.Removed || t.KO || t.Sleeping {
+			if t.Map != a.Map || t.Mon != nil || t.Removed || t.KO || t.Sleeping || t.Horse != nil {
 				continue
 			}
 			if t.P != nil && t.P.Suppress && !m.Corrupt {

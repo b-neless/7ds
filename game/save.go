@@ -122,6 +122,7 @@ type SaveData struct {
 	RelicsFound []string
 	RelicState  []*Relic        `json:",omitempty"`
 	Furniture   []FurnitureSave `json:",omitempty"`
+	Horses      []HorseSave     `json:",omitempty"`
 	DayOffset   int
 	History     []*HistEntry
 	Realm       *Realm
@@ -192,6 +193,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 		}
 		sd.Blds = append(sd.Blds, BldSave{Name: b.Name, Map: b.Map.ID, Stock: b.Stock, Locked: b.Locked, Till: b.Till, Owner: owner, Title: b.Title})
 	}
+	sd.Horses = w.saveHorses()
 	sd.Furniture = w.saveFurniture()
 	sd.RelicState = w.Relics
 	for _, rl := range w.Relics {
@@ -497,6 +499,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 		}
 	}
 	w.loadFurniture(sd.Furniture, p)
+	w.loadHorses(sd.Horses)
 	// anyone in the fresh world who wasn't in the save, and now clashes
 	for _, a := range w.Actors {
 		if a != p && !matched[a] && savedIDs[a.ID] && !(a.NPC != nil && a.NPC.Extra) {
