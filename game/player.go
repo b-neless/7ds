@@ -84,6 +84,7 @@ type PlayerData struct {
 	TrainToday                                      float64
 	PrayDay                                         int
 	ReadBooks                                       map[int]bool
+	ReadTitles                                      map[string]bool
 	Deaths                                          int
 	SleepTo                                         float64
 	Fast                                            int
@@ -481,25 +482,7 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 				w.CrimeEvent(a, CrimeTrespass, o, nil)
 			}
 		}
-		first := !p.ReadBooks[o.ID]
-		if first {
-			p.ReadBooks[o.ID] = true
-			w.Grow(a, "arcana", 1.2, 0)
-			p.Codex["Old magic"] = true
-		}
-		if h := w.LoreFor(a); h != nil {
-			p.LearnLore(h)
-			txt := h.Text
-			if h.Disputed && w.Rng.Chance(0.5) {
-				txt += " (This book tells it differently from the chapel's annals.)"
-			}
-			msg := "From a history (" + h.DateString() + "): " + txt
-			if first {
-				msg += " (+Arcana)"
-			}
-			return msg
-		}
-		return "You've read everything on these shelves."
+		return "library"
 	case OSign:
 		return o.Label()
 	case OGrave:

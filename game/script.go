@@ -2,6 +2,7 @@ package game
 
 import (
 	"fmt"
+	"strings"
 
 	e "github.com/b-neless/7ds/engine"
 )
@@ -312,6 +313,24 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		}
 		ticks(2)
 		shot("r3_realm_talk")
+		g.UI.reset()
+		var shelf *Object
+		for _, o := range w.Over.Objects {
+			if o.Kind == OBookshelf {
+				shelf = o
+			}
+		}
+		lm := &LibraryMenu{Obj: shelf}
+		g.UI.open(lm)
+		ticks(2)
+		shot("r4_bookshelf")
+		for _, b := range lm.books {
+			if strings.HasPrefix(b.Title, "A Chronicle") || strings.HasPrefix(b.Title, "Herbs") {
+				lm.book, lm.page = b, 0
+			}
+		}
+		ticks(2)
+		shot("r5_book")
 	case "ui":
 		pd := NewPlayerData()
 

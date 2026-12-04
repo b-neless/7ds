@@ -378,9 +378,21 @@ func TestWorldHasADeepAndDifferentHistory(t *testing.T) {
 		t.Fatalf("ruins should tell their history: %q", msg)
 	}
 	before := len(w.Player.P.Lore)
-	w.UseObject(w.Player, shelf)
+	if msg := w.UseObject(w.Player, shelf); msg != "library" {
+		t.Fatalf("a bookshelf should open the library, got %q", msg)
+	}
+	books := w.Books()
+	if len(books) < 12 {
+		t.Fatalf("the library is thin: %d books", len(books))
+	}
+	for _, b := range books {
+		if len(b.Pages) == 0 {
+			t.Fatalf("%q has no pages", b.Title)
+		}
+	}
+	w.finishBook(books[0])
 	if len(w.Player.P.Lore) <= before {
-		t.Fatal("reading a bookshelf should teach some history")
+		t.Fatal("finishing a history book should teach some history")
 	}
 }
 
@@ -907,5 +919,34 @@ func TestWoundsByBodyPart(t *testing.T) {
 	w.updateInjuries(p, 1, 180)
 	if p.P.Injury.Leg != 0 {
 		t.Fatal("leg didn't heal in three hours")
+	}
+}
+
+// The library grows: the scholar writes up each season that had news.
+func TestScholarWritesChronicles(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	simulateDays(w, 2*DaysPerYear)
+	if len(w.WrittenBooks) == 0 {
+		t.Fatal("two years passed and Mira wrote nothing")
+	}
+	b := w.WrittenBooks[0]
+	t.Logf("%q by %s, %d pages", b.Title, b.Author, len(b.Pages))
+	for _, l := range b.Lore {
+		for _, h := range w.History {
+			if h.Text == l && h.Remote && !h.Known {
+				t.Fatalf("the chronicle records news that never reached the valley: %q", l)
+			}
+		}
+	}
+	n := len(w.WrittenBooks)
+	if err := g.Save(1); err != nil {
+		t.Fatal(err)
+	}
+	if err := g.Load(1); err != nil {
+		t.Fatal(err)
+	}
+	if len(g.W.WrittenBooks) != n {
+		t.Fatal("written books lost on load")
 	}
 }

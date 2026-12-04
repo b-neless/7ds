@@ -37,6 +37,14 @@ func (w *World) applySeason(force bool) {
 	if s == w.lastSeason && !force {
 		return
 	}
+	if !force && w.lastSeason >= 0 {
+		// the season just ended gets written up
+		py := w.Year()
+		if s == 0 {
+			py--
+		}
+		w.writeChronicle(w.lastSeason, py)
+	}
 	w.lastSeason = s
 	CurrentSeason = s
 	switch s {
@@ -57,6 +65,6 @@ func (w *World) applySeason(force bool) {
 	if !force {
 		w.Say("=== %s begins (%s) ===", SeasonNames[s], MonthNames[s])
 		w.Toast(SeasonNames[s]+" has come to the valley.", 0xffe0a0)
-		w.Chronicle(fmt.Sprintf("%s of %d AE began.", SeasonNames[s], w.Year()))
+		w.ChronicleKind(HSeason, 1, fmt.Sprintf("%s of %d AE began.", SeasonNames[s], w.Year()))
 	}
 }
