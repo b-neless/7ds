@@ -33,6 +33,7 @@ type Settings struct {
 	Captions    bool // show sound captions
 	SinEachRun  bool // require typing SIN again after every launch
 	AllowFinish bool // allow finishing downed people (off by default)
+	Population  int  // PopNames: 0 normal, 1 bustling, 2 quiet
 	Bind        [e.NumActions][]int
 	path        string
 }

@@ -70,6 +70,8 @@ Environment:
 | Warden promotion: lose the Captain's exam, nothing; win it, promoted and the Wardens hear | `TestWardenPromotionExam` | **Passed** |
 | The vaults: generated under the ruin, linked by stairs, restocked with beasts and a guardian; dig sites need a pick, give one find each and stay dug after saves; the Archive takes finds and teaches their history | `TestBarrowsDigAndDonate` | **Passed** |
 | Map pins: placed, written on without the typing leaking into the game, one followed at a time, removed, limited, kept in saves | `TestMapMarkers` | **Passed** |
+| Population setting: Bustling draws settlers and stops when full; Quiet sends unattached newcomers to other towns, never the founders; neighbours say where they went; departures and the valley's founding size survive saves | `TestPopulationSetting` | **Passed** |
+| Large text: reading surfaces double, lines fit the book, every spread of a book can be read to the end | `TestLargeText` | **Passed** |
 | Banking: deposits survive a knockout and earn interest; trusted loans; unpaid debt goes to the Wardens | `TestBanking` | **Passed** |
 | Sound captions appear for nearby sounds only when enabled and fade; the settings menu reaches survival difficulty, camera lens, captions, colour-blind markers, finishing the downed and SIN-per-launch | `TestCaptionsAndSettings` | **Passed** |
 | Generations: the player dies; the grown child carries on with the family's house and savings and keeps their own friendships; the ancestor's grave persists; a newcomer can start over in the same world | `TestDeathAndSuccession` | **Passed** |

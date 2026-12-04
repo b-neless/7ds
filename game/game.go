@@ -197,6 +197,8 @@ func (g *Game) Update() {
 	} else {
 		w.Survival = 1
 	}
+	w.Density = densityFor(g.Set.Population)
+	bigText = g.Set.TextScale >= 2
 	if w.Admin == nil {
 		w.Admin = &AdminState{}
 	}
@@ -849,6 +851,7 @@ func (g *Game) recoverFromKO() {
 
 // Draw renders the current frame.
 func (g *Game) Draw(fb *Img) {
+	bigText = g.Set != nil && g.Set.TextScale >= 2
 	switch g.State {
 	case StTitle:
 		g.DrawWorld(fb)

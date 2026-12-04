@@ -260,6 +260,7 @@ func (w *World) lifeDay() {
 	w.courtship(alive)
 	w.births(alive, today)
 	w.migration(alive)
+	w.emigration(alive)
 }
 
 // comeOfAge turns a child into an adult who picks up work.
@@ -578,7 +579,11 @@ func (w *World) migration(alive []*Actor) {
 	if w.startPop == 0 {
 		w.startPop = len(alive)
 	}
-	if len(alive) >= w.startPop || !w.Rng.Chance(0.05) {
+	chance := 0.05
+	if w.Density > 1 {
+		chance = 0.15
+	}
+	if len(alive) >= w.popTarget() || !w.Rng.Chance(chance) {
 		return
 	}
 	// find a home with room: an ownerless or empty house
@@ -826,6 +831,17 @@ func (w *World) restorePerson(a *Actor, as ActorSave) {
 	}
 	if as.Work != "" {
 		n.Work = w.buildingNamed(as.Work)
+	}
+	if n.Away != "" && !n.Dead {
+		a.Removed = true
+		if n.Home != nil {
+			for i, r := range n.Home.Residents {
+				if r == a {
+					n.Home.Residents = append(n.Home.Residents[:i], n.Home.Residents[i+1:]...)
+					break
+				}
+			}
+		}
 	}
 	if as.Dead || n.Dead {
 		n.Dead = true

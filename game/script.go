@@ -451,9 +451,53 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.W.Sound("bell", nil)
 		ticks(2)
 		shot("st0_captions")
-		g.UI.open(&SettingsMenu{})
+		sm := &SettingsMenu{}
+		g.UI.open(sm)
 		ticks(2)
 		shot("st1_settings")
+		sm.l.sel = 22
+		ticks(2)
+		shot("st1b_settings_more")
+		g.UI.reset()
+		// large text
+		g.Set.TextScale = 2
+		w := g.W
+		for w.Hour() < 10 {
+			w.Step(1.0 / 60)
+		}
+		marta := w.ByName["Marta Hollis"]
+		w.Teleport(w.Player, marta.Map, marta.X, marta.Y+30)
+		g.Cam.init = false
+		ticks(10)
+		tp := &TalkPanel{NPC: marta}
+		g.UI.open(tp)
+		ticks(2)
+		tp.ask(g, "Hello! Who are you?")
+		tp.ask(g, "Any news?")
+		ticks(2)
+		shot("st2_large_talk")
+		g.UI.reset()
+		marta.Say("Mind the step, love, it's been loose since spring.", 5)
+		w.Toast("Discovered: The Gilded Kettle", 0xe0d0a0)
+		ticks(3)
+		shot("st3_large_bubble")
+		var shelf *Object
+		for _, o := range w.Over.Objects {
+			if o.Kind == OBookshelf {
+				shelf = o
+			}
+		}
+		lm := &LibraryMenu{Obj: shelf}
+		g.UI.open(lm)
+		ticks(2)
+		for _, b := range lm.books {
+			if strings.HasPrefix(b.Title, "Herbs") {
+				lm.book, lm.page = b, 0
+			}
+		}
+		ticks(2)
+		shot("st4_large_book")
+		g.Set.TextScale = 1
 	case "death":
 		pd := NewPlayerData()
 		g.StartNew("Rowan", pd, 4242)

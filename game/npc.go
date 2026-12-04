@@ -229,6 +229,7 @@ type NPCLife struct {
 	Sick        *Illness `json:",omitempty"`
 	Companion   bool     `json:",omitempty"`
 	ImmuneUntil int      `json:",omitempty"`
+	Away        string   `json:",omitempty"` // moved away: where to
 }
 
 // Block is part of a daily schedule.

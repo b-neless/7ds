@@ -241,6 +241,36 @@ type LibraryMenu struct {
 	l     list
 	book  *Book
 	page  int
+	sub   int // with large text, a page is read over several spreads
+}
+
+const bookX0, bookY0 = 40, 26
+
+func bookPW() int { return (ScreenW - 80) / 2 }
+func bookPH() int { return ScreenH - 52 }
+
+// bigLines re-flows one page for large text: its paragraphs wrapped to half
+// the width, and how many lines fit on one side of the open book.
+func bigLines(page string) ([]string, int) {
+	var out []string
+	for _, para := range strings.Split(page, "\n\n") {
+		t := strings.TrimSpace(strings.ReplaceAll(para, "\n", " "))
+		if t == "" {
+			continue
+		}
+		out = append(out, e.Wrap(t, (bookPW()-28)/2)...)
+		out = append(out, "")
+	}
+	return out, (bookPH() - 52) / 20
+}
+
+// spreads is how many open-book views one page takes.
+func (m *LibraryMenu) spreads() int {
+	if !bigText || m.book == nil {
+		return 1
+	}
+	ls, per := bigLines(m.book.Pages[m.page])
+	return max(1, (len(ls)+2*per-1)/(2*per))
 }
 
 func (m *LibraryMenu) Name() string { return "library" }
@@ -279,14 +309,23 @@ func (m *LibraryMenu) Update(g *Game) bool {
 		}
 		in.Consume(e.AConfirm)
 		in.Consume(e.AInteract)
-		if next && m.page < len(m.book.Pages)-1 {
+		m.sub = min(m.sub, m.spreads()-1)
+		if next && m.sub < m.spreads()-1 {
+			m.sub++
+			w.Sound("ui", nil)
+		} else if next && m.page < len(m.book.Pages)-1 {
 			m.page++
+			m.sub = 0
+			w.Sound("ui", nil)
+		} else if prev && m.sub > 0 {
+			m.sub--
 			w.Sound("ui", nil)
 		} else if prev && m.page > 0 {
 			m.page--
+			m.sub = m.spreads() - 1
 			w.Sound("ui", nil)
 		}
-		if m.page == len(m.book.Pages)-1 {
+		if m.page == len(m.book.Pages)-1 && m.sub == m.spreads()-1 {
 			w.finishBook(m.book)
 		}
 		return false
@@ -307,7 +346,7 @@ func (m *LibraryMenu) Update(g *Game) bool {
 		return true
 	}
 	if c >= 0 {
-		m.book, m.page = m.books[c], 0
+		m.book, m.page, m.sub = m.books[c], 0, 0
 		if len(m.book.Pages) == 1 {
 			w.finishBook(m.book)
 		}
@@ -358,10 +397,30 @@ func (m *LibraryMenu) Draw(g *Game, fb *Img) {
 	}
 	b := m.book
 	// an open book: two pages side by side
-	x0, y0, pw, ph := 40, 26, (ScreenW-80)/2, ScreenH-52
+	x0, y0, pw, ph := bookX0, bookY0, bookPW(), bookPH()
 	fb.FillRect(x0-4, y0-4, pw*2+8, ph+8, e.Hex(0x5a3a22))
 	fb.FillRect(x0, y0, pw*2, ph, e.Hex(0xf2e6c8))
 	fb.FillRect(x0+pw-1, y0, 2, ph, e.Hex(0xc8b890))
+	if bigText {
+		// large text: the page flows over both sides, as many spreads as it takes
+		ls, per := bigLines(b.Pages[m.page])
+		from := m.sub * 2 * per
+		for side := 0; side < 2; side++ {
+			y := y0 + 22
+			for i := 0; i < per; i++ {
+				j := from + side*per + i
+				if j >= len(ls) {
+					break
+				}
+				fb.Text(x0+14+side*pw, y, ls[j], uiInk, 2)
+				y += 20
+			}
+		}
+		fb.TextCentered(x0+pw/2, y0+8, b.Title, uiInk2, 1)
+		fb.TextCentered(x0+pw+pw/2, y0+ph-14, fmt.Sprintf("page %d of %d (%d/%d)", m.page+1, len(b.Pages), m.sub+1, m.spreads()), uiInk2, 1)
+		fb.Text(x0+14, y0+ph-14, "Right: on   Left: back   Esc: close", uiInk2, 1)
+		return
+	}
 	// left page: title, author, page count
 	if m.page == 0 {
 		lines := e.Wrap(b.Title, pw-30)

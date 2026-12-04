@@ -2186,3 +2186,140 @@ func TestMapMarkers(t *testing.T) {
 		t.Fatal("pins without limit")
 	}
 }
+
+// Population setting: Bustling fills the valley with settlers; Quiet lets
+// newcomers drift away (alive, elsewhere, and remembered).
+func TestPopulationSetting(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	count := func() int {
+		n := 0
+		for _, a := range w.Actors {
+			if a.NPC != nil && !a.NPC.Dead && !a.Removed {
+				n++
+			}
+		}
+		return n
+	}
+	start := count()
+	w.Density = densityFor(1)
+	for i := 0; i < 120; i++ {
+		w.Clock += 1440
+		w.lifeDay()
+	}
+	busy := count()
+	if busy < start+3 {
+		t.Fatalf("bustling valley didn't grow: %d -> %d", start, busy)
+	}
+	// settlers stop coming once the valley is full
+	var alive []*Actor
+	for _, a := range w.Actors {
+		if a.NPC != nil && !a.NPC.Dead && !a.Removed {
+			alive = append(alive, a)
+		}
+	}
+	for len(alive) < w.popTarget() {
+		alive = append(alive, alive[0])
+	}
+	before := len(w.Actors)
+	for i := 0; i < 100; i++ {
+		w.migration(alive)
+	}
+	if len(w.Actors) != before {
+		t.Fatal("settlers kept coming into a full valley")
+	}
+	// now quiet: some of the newcomers move on
+	w.Density = densityFor(2)
+	w.Player.X, w.Player.Y = 2*TS, 2*TS // out of the way
+	for i := 0; i < 200; i++ {
+		w.Clock += 1440
+		w.lifeDay()
+	}
+	var gone *Actor
+	for _, a := range w.Actors {
+		if a.NPC != nil && a.NPC.Away != "" {
+			gone = a
+			if !a.Removed || a.NPC.Dead {
+				t.Fatal("someone who moved away is still here, or died")
+			}
+			if !a.NPC.Extra {
+				t.Fatal("one of the founding villagers left")
+			}
+		}
+	}
+	if gone == nil {
+		t.Fatalf("nobody moved away in a quiet valley (%d -> %d)", busy, count())
+	}
+	marta := w.ByName["Marta Brightwell"]
+	if marta == nil {
+		for _, a := range w.Actors {
+			if a.NPC != nil && !a.Removed && !a.NPC.Dead {
+				marta = a
+				break
+			}
+		}
+	}
+	if s := w.whereIs(marta, gone); !strings.Contains(s, "moved to") {
+		t.Fatalf("asked where they went: %q", s)
+	}
+	if err := g.Save(1); err != nil {
+		t.Fatal(err)
+	}
+	if err := g.Load(1); err != nil {
+		t.Fatal(err)
+	}
+	for _, a := range g.W.Actors {
+		if a.NPC != nil && a.Name == gone.Name && (!a.Removed || a.NPC.Away == "") {
+			t.Fatal("they came back after a load")
+		}
+	}
+	if g.W.startPop != w.startPop {
+		t.Fatal("the valley forgot its size")
+	}
+}
+
+// Large text doubles the reading surfaces and reflows books.
+func TestLargeText(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	bigText = true
+	defer func() { bigText = false }()
+	if tsc() != 2 {
+		t.Fatal("large text off")
+	}
+	var b *Book
+	for _, bk := range w.Books() {
+		if len(bk.Pages) > 1 && len(bk.Pages[0]) > 600 {
+			b = bk
+			break
+		}
+	}
+	if b == nil {
+		t.Fatal("no long book to read")
+	}
+	m := &LibraryMenu{book: b}
+	if m.spreads() < 2 {
+		t.Fatal("a full page fits one large-text spread?")
+	}
+	ls, per := bigLines(b.Pages[0])
+	for _, l := range ls {
+		if e.TextWidth(l)*2 > bookPW()-20 {
+			t.Fatalf("large line too wide for the page: %q", l)
+		}
+	}
+	if per < 8 {
+		t.Fatal("too few lines a side")
+	}
+	// reading every spread of every page finishes the book
+	g.UI.open(m)
+	for i := 0; i < 200 && !w.Player.P.ReadTitles[b.Title]; i++ {
+		g.In.SetAction(e.ARight, true)
+		m.Update(g)
+		g.In.EndTick()
+		g.In.SetAction(e.ARight, false)
+		g.In.EndTick()
+	}
+	if !w.Player.P.ReadTitles[b.Title] {
+		t.Fatal("couldn't read to the end in large text")
+	}
+}

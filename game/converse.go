@@ -652,6 +652,9 @@ func (w *World) whereIs(npc, who *Actor) string {
 	if wn.Dead {
 		return fn + "? " + fn + " is gone. " + w.deathLine(who)
 	}
+	if wn.Away != "" {
+		return awayLine(who)
+	}
 	if who.Removed {
 		return "No one's seen " + fn + " in a long while."
 	}
@@ -1295,16 +1298,17 @@ func (m *TalkPanel) Draw(g *Game, fb *Img) {
 		s   string
 		you bool
 	}
+	k := tsc()
 	for _, l := range m.log {
 		you := strings.HasPrefix(l, "You: ")
-		for _, wl := range wrapText(l, talkX+talkW-tx-12) {
+		for _, wl := range wrapText(l, (talkX+talkW-tx-12)/k) {
 			lines = append(lines, struct {
 				s   string
 				you bool
 			}{wl, you})
 		}
 	}
-	maxL := 8
+	maxL := 8 / k
 	if len(lines) > maxL {
 		lines = lines[len(lines)-maxL:]
 	}
@@ -1314,8 +1318,8 @@ func (m *TalkPanel) Draw(g *Game, fb *Img) {
 		if l.you {
 			col = uiInk2
 		}
-		fb.Text(tx, y, l.s, col, 1)
-		y += 11
+		fb.Text(tx, y, l.s, col, k)
+		y += 11 * k
 	}
 	if len(m.log) == 0 {
 		fb.Text(tx, y, "Type anything and press Enter. Ask about people, places, the past...", uiInk2, 1)

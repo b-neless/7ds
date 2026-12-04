@@ -972,9 +972,11 @@ func (m *SettingsMenu) Update(g *Game) bool {
 		"Colour-blind markers: " + onoff(s.ColorBlind),
 		"Allow finishing the downed: " + onoff(s.AllowFinish),
 		"Ask for SIN every launch: " + onoff(s.SinEachRun),
+		"Text size: " + map[bool]string{true: "Large", false: "Standard"}[s.TextScale >= 2],
+		"Village population: " + PopNames[min(max(s.Population, 0), 2)],
 		"Back",
 	}
-	m.l.x, m.l.y, m.l.w, m.l.rowH = 160, 62, 320, 12
+	m.l.x, m.l.y, m.l.w, m.l.rowH, m.l.max = 160, 62, 320, 12, 21
 	in := g.In
 	d := 0
 	if in.Pressed(e.ARight) {
@@ -1055,6 +1057,25 @@ func (m *SettingsMenu) Update(g *Game) bool {
 			s.AllowFinish = !s.AllowFinish
 		case 20:
 			s.SinEachRun = !s.SinEachRun
+		case 21:
+			if s.TextScale >= 2 {
+				s.TextScale = 1
+			} else {
+				s.TextScale = 2
+			}
+		case 22:
+			// cycle Quiet <- Normal -> Bustling
+			order := []int{2, 0, 1}
+			i := 1
+			for j, v := range order {
+				if v == s.Population {
+					i = j
+				}
+			}
+			s.Population = order[(i+d+3)%3]
+			if g.State == StPlay {
+				g.W.Density = densityFor(s.Population)
+			}
 		}
 		g.applyAudioSettings()
 	}

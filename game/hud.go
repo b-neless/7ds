@@ -84,13 +84,14 @@ func miniBar(fb *Img, x, y, w int, v float64, col uint32) {
 // drawCaptions shows recent sound captions above the hotbar.
 func (g *Game) drawCaptions(fb *Img) {
 	w := g.W
-	y := ScreenH - 62 - len(w.Captions)*11
+	k := tsc()
+	y := ScreenH - 62 - len(w.Captions)*11*k
 	for _, c := range w.Captions {
 		t := "[" + c.Text + "]"
-		tw := e.TextWidth(t)
-		fb.BlendRect(8, y-2, tw+8, 11, 0xa0000000)
-		fb.Text(12, y, t, cWhite, 1)
-		y += 11
+		tw := e.TextWidth(t) * k
+		fb.BlendRect(8, y-2, tw+8, 11*k, 0xa0000000)
+		fb.Text(12, y, t, cWhite, k)
+		y += 11 * k
 	}
 }
 
@@ -321,12 +322,17 @@ func (g *Game) drawHUD(fb *Img) {
 		}
 	}
 	// toasts
+	tk := tsc()
 	for i, t := range w.Messages {
 		a := uint8(e.Clamp(t.T*255, 0, 255))
-		y := 70 + i*14
-		tw := e.TextWidth(t.Text) + 12
-		fb.BlendRect(ScreenW/2-tw/2, y-2, tw, 13, e.WithAlpha(0x140e18, uint8(float64(a)*0.75)))
-		fb.TextCentered(ScreenW/2, y, t.Text, e.WithAlpha(t.Col, a), 1)
+		y := 70 + i*14*tk
+		k := tk
+		if e.TextWidth(t.Text)*k > ScreenW-250 {
+			k = 1 // a very long notice stays on one line
+		}
+		tw := e.TextWidth(t.Text)*k + 12
+		fb.BlendRect(ScreenW/2-tw/2, y-2, tw, 11*k+2, e.WithAlpha(0x140e18, uint8(float64(a)*0.75)))
+		fb.TextCentered(ScreenW/2, y, t.Text, e.WithAlpha(t.Col, a), k)
 	}
 	if g.Set.ShowFPS {
 		fb.TextShadow(ScreenW-40, ScreenH-10, fmt.Sprintf("%.0f fps", g.FPS), cWhite, uiDark, 1)
@@ -405,7 +411,11 @@ func (g *Game) drawOverlays(fb *Img, m *Map, vx, vy, zoom float64) {
 		if sx < -60 || sx > ScreenW+60 || sy < -40 || sy > ScreenH+40 {
 			continue
 		}
-		if a.BubbleT > 0 && a.Bubble != "" && dist(a.X, a.Y, p.X, p.Y) < 16*TS {
+		talking := false
+		if tp, ok := g.UI.top().(*TalkPanel); ok && tp.NPC == a {
+			talking = true // the conversation window already shows what they say
+		}
+		if a.BubbleT > 0 && a.Bubble != "" && !talking && dist(a.X, a.Y, p.X, p.Y) < 16*TS {
 			g.drawBubble(fb, sx, sy-4, a.Bubble, math.Min(1, a.BubbleT*3))
 		}
 		if p.P != nil && p.P.Insight && a != p && a.Name != "" {
@@ -457,12 +467,13 @@ func (g *Game) drawOverlays(fb *Img, m *Map, vx, vy, zoom float64) {
 }
 
 func (g *Game) drawBubble(fb *Img, x, y int, text string, alpha float64) {
-	lines := e.Wrap(text, 130)
+	k := tsc()
+	lines := e.Wrap(text, 130-10*(k-1))
 	tw := 0
 	for _, l := range lines {
-		tw = max(tw, e.TextWidth(l))
+		tw = max(tw, e.TextWidth(l)*k)
 	}
-	bw, bh := tw+10, len(lines)*10+6
+	bw, bh := tw+10, len(lines)*10*k+6
 	bx := x - bw/2
 	by := y - bh - 4
 	bx = max(2, min(ScreenW-bw-2, bx))
@@ -487,6 +498,6 @@ func (g *Game) drawBubble(fb *Img, x, y int, text string, alpha float64) {
 	fb.Blend(tx+1, by+bh+2, oc)
 	fb.Blend(tx, by+bh+3, oc)
 	for i, l := range lines {
-		fb.Text(bx+5, by+3+i*10, l, e.WithAlpha(0x2a2030, a), 1)
+		fb.Text(bx+5, by+3+i*10*k, l, e.WithAlpha(0x2a2030, a), k)
 	}
 }

@@ -10,6 +10,7 @@ The world lives
 - Calendar (four 10-day seasons, years since the Age of Embers).
 - Life simulation: courtship, marriage, children who inherit looks and magic, growing up, ageing, death, inheritance, migration. Runs with or without the player.
 - Deep generated history: creation, old realms, the Dominion, seven relics, Hearthmoor, Thistledown, the peoples; ruins on the ridge.
+- Settings: Large text (speech, conversation, books, captions and notices at double size; books reflow over extra spreads) and Village population (Quiet, Normal, Bustling), which changes who settles and who moves away.
 - Map pins: click the valley map to drop a pin and write a note; right-click removes it; Shift+click (or E where you stand) follows it with an arrow and step count at the screen edge. Pins show on the minimap.
 - The Watchtower Vaults: generated stone chambers under the ruined watchtower, different in every world, with Hollowed beasts, a Vault-warden, strongboxes and dig sites. Dig with a pick for Dominion coins, sherds, badges, seal rings, scrolls and death-masks; donate them to Mira for the Archive's lore.
 - The wider realm: a generated continent with five kingdoms and their towns, simulated daily (successions, civil wars, wars, sackings, plagues, guilds, adventuring parties). News travels to the village with delays.

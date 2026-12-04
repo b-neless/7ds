@@ -126,6 +126,7 @@ type SaveData struct {
 	Horses      []HorseSave     `json:",omitempty"`
 	Ancestors   []Ancestor      `json:",omitempty"`
 	Stars       [][2]int        `json:",omitempty"`
+	StartPop    int             `json:",omitempty"`
 	DayOffset   int
 	History     []*HistEntry
 	Realm       *Realm
@@ -139,7 +140,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 		return nil, errors.New("nothing to save")
 	}
 	p := w.Player
-	sd := &SaveData{Version: SaveVersion, Seed: w.Seed, Clock: w.Clock, NextID: w.nextID, Weather: *w.Weather, Tiles: map[string]string{},
+	sd := &SaveData{Version: SaveVersion, Seed: w.Seed, Clock: w.Clock, StartPop: w.startPop, NextID: w.nextID, Weather: *w.Weather, Tiles: map[string]string{},
 		Events: w.Events, Quests: w.Quests, Crime: *w.Crime, Notices: w.Notices, DayOffset: w.DayOffset, History: w.History, Admin: w.Admin, Realm: w.Realm, Books: w.WrittenBooks}
 	sd.Crime.Arrest = nil
 	place := p.Map.Name
@@ -287,6 +288,9 @@ func (g *Game) loadSave(sd *SaveData) error {
 	}
 	w.Clock = sd.Clock
 	w.DayOffset = sd.DayOffset
+	if sd.StartPop > 0 {
+		w.startPop = sd.StartPop
+	}
 	for _, n := range sd.RelicsFound {
 		for _, rl := range w.Relics {
 			if rl.Name == n {

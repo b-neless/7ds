@@ -433,7 +433,8 @@ type World struct {
 	Admin          *AdminState
 	Survival       int // survival difficulty index (see SurvivalNames)
 	startPop       int
-	Possessed      *Actor // SIN possession: the NPC under the player's control
+	Density        float64 // population setting: how full the valley tends to be
+	Possessed      *Actor  // SIN possession: the NPC under the player's control
 	Relics         []*Relic
 	Ruler          string
 	pendingLore    []*HistEntry

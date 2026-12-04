@@ -127,6 +127,7 @@ How the current build measures against the full Everwoven specification (*The Li
 | Carrying objects, downed state, gripping and carrying characters, restraints | Done | M4 |
 | Survival needs: hunger, thirst, fatigue, hygiene, temperature | Done | M4 |
 | Persistent NPC identity, memory, relationships, schedules | Done at village scale | M3 extends to a continent |
+| Village population setting | Done (Quiet, Normal, Bustling: settlers arrive up to 135% of the founding size, or unattached newcomers move away to real towns of the realm below 75%; the founding villagers and anyone close to you stay) | M3 |
 | Simulation levels of detail (4 levels) | Partial (3 tiers inside one village) | M3 |
 | Chunked world streaming, very large world | Not started | M3, M6 |
 | Calendar: months, seasons, years | Done | M3 |
@@ -154,5 +155,5 @@ How the current build measures against the full Everwoven specification (*The Li
 | Event engine, generated quests, books, libraries | Partial (7 emergent request types; generated library) | M12 |
 | SIN: activation, console, editors, god mode, spawning | Done | M5 |
 | SIN: history and fate editors, rewind, alternate realities | Done | M13 |
-| Accessibility (text size, colour-blind, subtitles) | Partial (shake, flashing, rebinding, volumes, sound captions, colour-blind markers; no text size) | M14 |
+| Accessibility (text size, colour-blind, subtitles) | Done for reading (shake, flashing, rebinding, volumes, sound captions, colour-blind markers; Large text doubles speech, conversation, books, captions and notices; menus, the HUD and the journal stay at standard size) | M14 |
 | macOS and Linux builds | Not started | M14 |
