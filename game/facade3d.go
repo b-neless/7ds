@@ -49,9 +49,18 @@ func paintFacade3D(bw int, doors, windows []int, st BStyle) *facadeArt {
 	}
 	two := st.Facade >= 3
 	floorY := H - storyH // where the ground floor starts (0 for one storey)
-	// ---- wall material
+	// ---- wall material: the authored material tile, in the wall's colours
+	wallTile := []string{"wall_plaster", "wall_stone", "wall_planks", "wall_brick"}[st.Wall%4]
+	r1, r2, r3, r4 := e.Shade(wc, 0.68), e.Shade(wc, 0.88), wc, e.Lighten(wc, 0.1)
+	if st.Wall == 3 {
+		r1 = e.Hex(0xd8ccb8) // light mortar between bricks
+	}
 	for y := 0; y < H; y++ {
 		for x := 0; x < W; x++ {
+			if c, ok := tilePx(wallTile, x, y, r1, r2, r3, r4); ok {
+				img.Set(x, y, c|0xff000000)
+				continue
+			}
 			c := wc
 			switch st.Wall {
 			case 0: // lime plaster, slightly mottled
@@ -179,7 +188,33 @@ func paintFacade3D(bw int, doors, windows []int, st BStyle) *facadeArt {
 		}
 	}
 	// ---- windows
+	winPal := pxlPalette{'t': e.Lighten(tc, 0.15), 'T': tc, 'F': e.Shade(tc, 0.75), 'f': e.Hex(0xece4d0),
+		'c': e.Hex(0xdcc4a2), 'G': e.Hex(0x92c8ea), 'g': e.Hex(0x5e90c4), 'd': e.Hex(0x3a6a9c), 'w': e.Hex(0xe0f4ff),
+		'b': e.Hex(0xb88a5a), 'B': e.Hex(0x8a6440)}
 	window := func(cx, y, w, h int, shutters bool) {
+		if sp := pxl("window"); sp != nil {
+			x := cx - winW/2
+			if shutters && st.Shutters != 0 {
+				sc := e.Hex(st.Shutters)
+				shPal := pxlPalette{'1': e.Shade(sc, 0.6), '2': e.Shade(sc, 0.8), '3': sc, '4': e.Lighten(sc, 0.2)}
+				drawPxl(img, pxl("shutter"), x-5, y, shPal, false, false)
+				drawPxl(img, pxl("shutter"), x+winW+1, y, shPal, false, true)
+			}
+			drawPxl(img, sp, x-2, y-3, winPal, false, false)
+			if st.Flowers {
+				for xx := -1; xx < winW+1; xx++ {
+					img.Set(x+xx, y+winH+3, e.Hex(0x6a4a2a))
+					img.Set(x+xx, y+winH+4, e.Hex(0x5a3a22))
+					if (xx+cx)%2 == 0 {
+						img.Set(x+xx, y+winH+2, e.Hex([]uint32{0xe05a7a, 0xf0d040, 0xf4f0f0, 0xa060e0}[((xx+cx)/2)%4]))
+					} else {
+						img.Set(x+xx, y+winH+2, e.Hex(0x3a8a3a))
+					}
+				}
+			}
+			fa.windows = append(fa.windows, [4]int{x, y, winW, winH})
+			return
+		}
 		x := cx - w/2
 		if shutters && st.Shutters != 0 {
 			sc := e.Hex(st.Shutters)
@@ -238,14 +273,33 @@ func paintFacade3D(bw int, doors, windows []int, st BStyle) *facadeArt {
 		}
 	}
 	// ---- doors: planked, framed, round-headed, with a step
+	dc := e.Hex(0x8a5430)
+	doorPal := pxlPalette{'F': e.Shade(tc, 0.8), 'f': e.Lighten(tc, 0.12),
+		'1': e.Shade(dc, 0.6), '2': e.Shade(dc, 0.76), '3': dc, '4': e.Lighten(dc, 0.14),
+		'i': e.Hex(0x3a3a44), 'I': e.Hex(0x5e5e6a), 'm': e.Hex(0xe8c048), 'M': e.Hex(0xa88a30),
+		's': e.Hex(0xbab2a6), 'S': e.Hex(0x9a948a)}
 	for _, i := range doors {
 		x := i*AS + (AS-doorW)/2
 		y := H - footing - doorH + 2
+		if sp := pxl("door"); sp != nil {
+			drawPxl(img, sp, x-3, y-4, doorPal, false, false)
+			fa.doors = append(fa.doors, [4]int{x, y - 3, doorW, doorH + 3})
+			if st.Lanterns {
+				for _, lx := range []int{x - 7, x + doorW + 3} {
+					ly := y + 2
+					img.FillRect(lx+1, ly-2, 2, 2, e.Hex(0x2a2a34))
+					img.FillRect(lx, ly, 4, 5, e.Hex(0x2a2a34))
+					img.FillRect(lx+1, ly+1, 2, 3, e.Hex(0xffe08a))
+					img.HLine(lx, lx+3, ly+5, e.Hex(0x2a2a34))
+					fa.lanterns = append(fa.lanterns, [2]int{lx + 2, ly + 2})
+				}
+			}
+			continue
+		}
 		frame := e.Shade(tc, 0.85)
 		img.FillRect(x-2, y-2, doorW+4, doorH+2, frame)
 		img.FillRect(x-1, y-3, doorW+2, 1, frame)
 		img.FillRect(x+1, y-4, doorW-2, 1, frame)
-		dc := e.Hex(0x8a5430)
 		for yy := 0; yy < doorH; yy++ {
 			for xx := 0; xx < doorW; xx++ {
 				if yy < 2 && (xx < 2-yy || xx > doorW-3+yy) {
