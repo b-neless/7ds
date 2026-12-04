@@ -50,6 +50,27 @@ const (
 	IRing
 	IGreatsword
 	IDagger
+	ILeatherCap
+	IIronHelm
+	IHoodItem
+	ICirclet
+	ILeatherJerkin
+	IChainShirt
+	IPlateArmour
+	ITravelCloak
+	IWardenCloak
+	IWoodShield
+	IIronShield
+	IBoots
+	IAmulet
+	ISilverRing
+	IWater
+	IRope
+	IBandage
+	IBow
+	ICrossbow
+	IHammerWar
+	IWand
 	NumItems
 )
 
@@ -70,6 +91,7 @@ type Weapon struct {
 	Dmg, Reach, Speed, Knock float64
 	Held                     Held
 	Style                    string
+	Ranged                   bool
 }
 
 type ItemDef struct {
@@ -79,6 +101,10 @@ type ItemDef struct {
 	Food   float64
 	Heal   float64
 	Mana   float64
+	Drink  float64 // restores thirst
+	Slot   EquipSlot
+	Armour float64
+	Look   func(l *Look) // how the item changes the wearer's sprite
 	Held   Held
 	Desc   string
 	Weapon *Weapon
@@ -98,11 +124,14 @@ func init() {
 	def(IStew, "Hearty stew", CatFood, 9, "Thick stew from the Kettle's kitchen.").Food = 60
 	Items[IStew].Held = HBowl
 	Items[IStew].Heal = 15
+	Items[IStew].Drink = 15
 	def(IAle, "Mug of ale", CatFood, 5, "Foamy and dark. Lifts the mood.").Food = 8
 	Items[IAle].Held = HMug
+	Items[IAle].Drink = 30
 	def(IFish, "River trout", CatFood, 6, "Fresh from the Wend. Better cooked.").Food = 15
 	Items[IFish].Held = HFish
 	def(IApple, "Apple", CatFood, 2, "Crisp orchard apple.").Food = 12
+	Items[IApple].Drink = 6
 	def(ICarrot, "Carrot", CatFood, 2, "Straight from Gil's field.").Food = 10
 	def(ICabbage, "Cabbage", CatFood, 3, "A whole cabbage.").Food = 14
 	def(IWheat, "Wheat sheaf", CatMaterial, 3, "Milled into flour.")
@@ -135,6 +164,7 @@ func init() {
 	def(ILetter, "Sealed letter", CatQuest, 0, "A letter of introduction to the Wardens.")
 	def(IPie, "Berry pie", CatFood, 12, "A treat.").Food = 45
 	def(IMilk, "Milk", CatFood, 3, "Fresh milk.").Food = 10
+	Items[IMilk].Drink = 35
 	def(IHoney, "Honey jar", CatFood, 8, "Golden and sweet.").Food = 20
 	def(IRing, "Copper ring", CatMisc, 25, "A simple band. A fine gift.")
 	for id := ItemID(1); id < NumItems; id++ {
@@ -142,6 +172,7 @@ func init() {
 			Items[id].Icon = paintIcon(id)
 		}
 	}
+	initGear()
 }
 
 func paintIcon(id ItemID) *Img {

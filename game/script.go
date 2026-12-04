@@ -130,6 +130,7 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(40)
 		shot("v9_night")
 		CurrentGroundPal = &palWinter
+		CurrentSeason = 3
 		BakeGround(w.Over)
 		w.Weather.Snow = 0.8
 		for w.Hour() > 12 || w.Hour() < 11 {
@@ -141,6 +142,7 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(40)
 		shot("v10_winter")
 		CurrentGroundPal = &palSummer
+		CurrentSeason = 1
 		w.Weather.Snow = 0
 	case "ui":
 		pd := NewPlayerData()

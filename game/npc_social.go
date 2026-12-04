@@ -491,6 +491,23 @@ func (w *World) eventText(ev *Event, teller *Actor) string {
 		return who + " beat " + victim + " in a sparring match!"
 	case EvQuest:
 		return who + " helped " + victim + " out. " + ev.Text
+	case EvDeath:
+		if ev.Who != 0 && ev.Who != ev.Victim {
+			return victim + " is dead. They say " + who + " did it."
+		}
+		return "Have you heard? " + victim + " has passed away."
+	case EvBirth:
+		return victim + " has a new baby!"
+	case EvMarriage:
+		return who + " and " + victim + " got married!"
+	case EvKidnap:
+		return who + " carried " + victim + " off, out cold!"
+	case EvMurder:
+		return who + " killed " + victim + "! In cold blood!"
+	case EvDiscovery:
+		return who + " found something remarkable: " + ev.Text
+	case EvLegend:
+		return "Have you heard the tale of " + who + "? " + ev.Text
 	}
 	return ev.Text
 }

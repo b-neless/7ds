@@ -3,6 +3,7 @@ package game
 import (
 	"fmt"
 	"math"
+	"strings"
 
 	e "github.com/b-neless/7ds/engine"
 )
@@ -20,25 +21,132 @@ func bar(fb *Img, x, y, w, h int, v, mx float64, col uint32, label string) {
 	}
 }
 
+// needIcon draws a tiny 7x7 symbol for a stat.
+func needIcon(fb *Img, x, y int, kind int) {
+	switch kind {
+	case 0: // heart
+		c := e.Hex(0xe84a4a)
+		fb.FillRect(x+1, y+1, 2, 2, c)
+		fb.FillRect(x+4, y+1, 2, 2, c)
+		fb.FillRect(x, y+2, 7, 2, c)
+		fb.FillRect(x+1, y+4, 5, 1, c)
+		fb.FillRect(x+2, y+5, 3, 1, c)
+		fb.Set(x+3, y+6, c)
+		fb.Set(x+1, y+2, e.Hex(0xffb0b0))
+	case 1: // stamina bolt
+		c := e.Hex(0x7ad04a)
+		fb.Line(x+4, y, x+1, y+3, c)
+		fb.Line(x+1, y+3, x+5, y+3, c)
+		fb.Line(x+5, y+3, x+2, y+6, c)
+	case 2: // mana star
+		c := e.Hex(0x5a9aff)
+		fb.VLine(x+3, y, y+6, c)
+		fb.HLine(x, x+6, y+3, c)
+		fb.FillRect(x+2, y+2, 3, 3, c)
+	case 3: // hunger: drumstick
+		fb.FillEllipse(x+2, y, 5, 5, e.Hex(0xc87a3a))
+		fb.Line(x+2, y+4, x, y+6, e.Hex(0xf0e8d8))
+	case 4: // thirst: drop
+		c := e.Hex(0x6ac0f0)
+		fb.Set(x+3, y, c)
+		fb.FillRect(x+2, y+1, 3, 2, c)
+		fb.FillRect(x+1, y+3, 5, 3, c)
+		fb.Set(x+2, y+3, e.Hex(0xe0f8ff))
+	case 5: // energy: moon
+		fb.FillCircle(x+3, y+3, 3, e.Hex(0xf0e090))
+		fb.FillCircle(x+5, y+2, 2, 0)
+	case 6: // hygiene: bubbles
+		fb.FillCircle(x+2, y+4, 2, e.Hex(0xc0e8ff))
+		fb.FillCircle(x+5, y+2, 1, e.Hex(0xc0e8ff))
+	}
+}
+
+// coin draws the gold coin icon.
+func coin(fb *Img, x, y int) {
+	fb.FillCircle(x+4, y+4, 4, e.Hex(0x8a6a10))
+	fb.FillCircle(x+4, y+4, 3, e.Hex(0xf0c830))
+	fb.FillRect(x+3, y+2, 1, 4, e.Hex(0xc89a18))
+	fb.Set(x+2, y+2, e.Hex(0xfff0a0))
+}
+
+func miniBar(fb *Img, x, y, w int, v float64, col uint32) {
+	fb.FillRect(x-1, y-1, w+2, 5, e.Hex(0x140e14))
+	fb.FillRect(x, y, w, 3, e.Hex(0x3a2e36))
+	f := int(float64(w) * e.Clamp(v/100, 0, 1))
+	c := e.Hex(col)
+	if v < 20 {
+		c = e.Hex(0xe04040)
+	}
+	fb.FillRect(x, y, f, 3, c)
+	fb.FillRect(x, y, f, 1, e.Lighten(c, 0.35))
+}
+
 func (g *Game) drawHUD(fb *Img) {
 	w := g.W
 	p := w.Player
 	pd := p.P
-	// bars
-	darkPanel(fb, 4, 4, 150, 54)
-	bar(fb, 10, 9, 138, 9, p.HP, p.MaxHP, 0xc83c3c, fmt.Sprintf("HP %d/%d", int(p.HP), int(p.MaxHP)))
-	bar(fb, 10, 21, 138, 6, p.St, p.MaxSt, 0x5ab04a, "")
-	bar(fb, 10, 30, 138, 6, p.MP, p.MaxMP, 0x4a7ad8, "")
+	// ---- vitals panel (top left)
+	darkPanel(fb, 4, 4, 156, 62)
+	needIcon(fb, 9, 9, 0)
+	bar(fb, 19, 9, 134, 7, p.HP, p.MaxHP, 0xd84848, fmt.Sprintf("%d/%d", int(p.HP), int(p.MaxHP)))
+	needIcon(fb, 9, 19, 1)
+	bar(fb, 19, 20, 134, 4, p.St, p.MaxSt, 0x6ac04a, "")
+	needIcon(fb, 9, 27, 2)
+	bar(fb, 19, 28, 134, 4, p.MP, p.MaxMP, 0x4a7ae0, "")
+	if w.Survival > 0 && !w.Admin.On(CheatNoNeeds) {
+		n := pd.Needs
+		for i, v := range []float64{n.Hunger, n.Thirst, n.Energy, n.Hygiene} {
+			x := 9 + i*37
+			needIcon(fb, x, 36, 3+i)
+			miniBar(fb, x+9, 38, 25, v, []uint32{0xe8a040, 0x60b8f0, 0xe8d870, 0xa0d8f0}[i])
+		}
+	}
+	coin(fb, 9, 49)
+	gold := itoa(p.Coins)
+	if w.Admin.On(CheatInfGold) {
+		gold = "infinite"
+	}
+	fb.TextShadow(20, 50, gold+" gold", e.Hex(0xf8d860), e.Hex(0x140e14), 1)
 	v := w.ValorOf(p)
-	fb.TextShadow(10, 41, fmt.Sprintf("%c Valor %.0f", e.GlyphStar, v), e.Hex(0xffe070), e.Hex(0x140e14), 1)
-	fb.TextShadow(90, 41, fmt.Sprintf("%c%d", e.GlyphCoin, p.Coins), e.Hex(0xf0d060), e.Hex(0x140e14), 1)
+	fb.TextShadow(92, 50, fmt.Sprintf("%c Valor %.0f", e.GlyphStar, v), e.Hex(0xffe070), e.Hex(0x140e14), 1)
+	y := 68
+	// status effects
+	var st []string
 	if pd.Suppress {
-		fb.TextShadow(10, 50, "(suppressed)", e.Hex(0xa0a0c0), e.Hex(0x140e14), 1)
+		st = append(st, "suppressed")
+	}
+	if pd.Injury.Bleed > 0 {
+		st = append(st, "bleeding")
+	}
+	if pd.Injury.Leg > 0 {
+		st = append(st, "injured leg")
+	}
+	if pd.Injury.Head > 0 {
+		st = append(st, "head wound")
+	}
+	if pd.Needs.Energy < 20 && w.Survival > 0 {
+		st = append(st, "exhausted")
+	}
+	if p.Hauling != nil || p.CarryingActor != nil {
+		st = append(st, "carrying")
+	}
+	if w.Admin != nil && w.Admin.Unlocked {
+		for c := Cheat(0); c < NumCheats; c++ {
+			if w.Admin.Cheats[c] {
+				st = append(st, CheatNames[c])
+			}
+		}
+	}
+	if len(st) > 0 {
+		s := strings.Join(st, " · ")
+		tw := e.TextWidth(s) + 8
+		darkPanel(fb, 4, y, tw, 12)
+		fb.Text(8, y+2, s, e.Hex(0xffc0a0), 1)
+		y += 14
 	}
 	// notoriety
 	if s := w.Crime.Stars(); s > 0 || w.Crime.Level > 0.05 {
-		x := 6
-		darkPanel(fb, 4, 60, 90, 14)
+		darkPanel(fb, 4, y, 90, 14)
 		for i := 0; i < 5; i++ {
 			col := e.Hex(0x4a3a3a)
 			if i < s {
@@ -47,20 +155,22 @@ func (g *Game) drawHUD(fb *Img) {
 					col = e.Hex(0xffa040)
 				}
 			}
-			fb.Text(x+4+i*9, 64, string(e.GlyphStar), col, 1)
+			fb.Text(10+i*9, y+4, string(e.GlyphStar), col, 1)
 		}
-		fb.Text(56, 64, "wanted", e.Hex(0xffa0a0), 1)
+		fb.Text(56, y+4, "wanted", e.Hex(0xffa0a0), 1)
 	}
-	// clock, weather and minimap
-	mx, my, mw, mh := ScreenW-108, 18, 100, 76
-	darkPanel(fb, mx-4, 4, mw+8, mh+18+30)
-	fb.TextShadow(mx, 7, fmt.Sprintf("%s %s · Day %d", dayAbbr[w.WeekDay()], w.TimeString(), w.Day()), e.Hex(0xffe0a0), e.Hex(0x140e14), 1)
+	// ---- clock, date, weather and minimap (top right)
+	mx, my, mw, mh := ScreenW-108, 28, 100, 66
+	darkPanel(fb, mx-4, 4, mw+8, mh+38)
+	fb.TextShadow(mx, 7, fmt.Sprintf("%s %s", dayAbbr[w.WeekDay()], w.TimeString()), e.Hex(0xffe0a0), e.Hex(0x140e14), 1)
+	seasonCol := []uint32{0xf0a0c8, 0x90e070, 0xf0a040, 0xc0e0ff}[w.Season()]
+	fb.TextShadow(mx, 17, fmt.Sprintf("%d %s %d", w.SeasonDay(), MonthNames[w.Season()], w.Year()), e.Hex(seasonCol), e.Hex(0x140e14), 1)
 	g.drawMinimap(fb, mx, my, mw, mh)
 	fb.TextShadow(mx, my+mh+3, WeatherNames[w.Weather.Kind]+" · "+p.Map.Name, e.Hex(0xc8d0e0), e.Hex(0x140e14), 1)
-	// quest tracker
-	if q := w.quest("main"); q != nil {
+	// quest tracker (only quests you've accepted; the world doesn't revolve around you)
+	if q := w.quest("main"); q != nil && q.State == QActive {
 		tx := mx - 4
-		ty := my + mh + 30
+		ty := my + mh + 40
 		lines := e.Wrap(q.Title, 104)
 		hint := e.Wrap(q.Hint, 104)
 		h := 6 + 10*(len(lines)+len(hint))
@@ -81,25 +191,55 @@ func (g *Game) drawHUD(fb *Img) {
 			fb.TextShadow(tx+4, ty+h+2, fmt.Sprintf("+%d request(s)", cnt), e.Hex(0xa0e090), e.Hex(0x140e14), 1)
 		}
 	}
-	// hotbar + spells
-	hx := ScreenW/2 - (5*26+60)/2
+	// ---- Terraria-style hotbar: 10 numbered slots, selected slot raised
+	const sw, gap = 24, 2
+	hx := ScreenW/2 - (10*(sw+gap)+2*28+8)/2
 	hy := ScreenH - 30
-	for i := 0; i < 5; i++ {
-		x := hx + i*26
-		fb.BlendRect(x, hy, 24, 24, 0xc0140e18)
-		fb.RectLine(x, hy, 24, 24, e.WithAlpha(0xc8a040, 200))
+	for i := 0; i < 10; i++ {
+		x := hx + i*(sw+gap)
+		yy := hy
+		sel := i == pd.HotSel
+		if sel {
+			yy -= 3
+		}
+		fb.BlendRect(x, yy, sw, sw, 0xd0201820)
+		bc := e.WithAlpha(0x8a7050, 230)
+		if sel {
+			bc = e.Hex(0xffd860)
+			fb.RectLine(x-1, yy-1, sw+2, sw+2, e.Hex(0x5a4010))
+		}
+		fb.RectLine(x, yy, sw, sw, bc)
 		id := pd.Hotbar[i]
-		if id != INone && p.Inv.Count(id) > 0 {
-			fb.Draw(Items[id].Icon, x+4, hy+4)
+		if id != INone && Items[id] != nil && p.Inv.Count(id) > 0 {
+			fb.Draw(Items[id].Icon, x+4, yy+4)
 			if c := p.Inv.Count(id); c > 1 {
-				fb.TextShadow(x+23-e.TextWidth(itoa(c)), hy+16, itoa(c), cWhite, e.Hex(0x140e14), 1)
+				fb.TextShadow(x+sw-1-e.TextWidth(itoa(c)), yy+15, itoa(c), cWhite, e.Hex(0x140e14), 1)
+			}
+			if id == pd.Weapon || (Items[id].Slot != SlotNone && pd.Equip[Items[id].Slot] == id) {
+				fb.FillRect(x+2, yy+sw-3, sw-4, 1, e.Hex(0x80e0ff))
 			}
 		}
-		fb.Text(x+2, hy+2, itoa(i+1), e.Hex(0xa09080), 1)
+		k := itoa((i + 1) % 10)
+		fb.TextShadow(x+2, yy+1, k, e.Hex(0xd8c8a8), e.Hex(0x140e14), 1)
+	}
+	// tooltip for the selected slot
+	if id := pd.Hotbar[pd.HotSel]; id != INone && Items[id] != nil && p.Inv.Count(id) > 0 {
+		it := Items[id]
+		s := it.Name
+		switch {
+		case it.Weapon != nil:
+			s += fmt.Sprintf(" · %s · dmg %.0f", it.Weapon.Style, it.Weapon.Dmg)
+		case it.Slot != SlotNone:
+			s += fmt.Sprintf(" · %s · armour %.0f · press %d to wear", SlotNames[it.Slot], it.Armour, (pd.HotSel+1)%10)
+		case it.Food > 0 || it.Drink > 0 || it.Heal > 0:
+			s += " · R or " + itoa((pd.HotSel+1)%10) + " to use"
+		}
+		tw := e.TextWidth(s)
+		fb.TextShadow(ScreenW/2-tw/2, hy-14, s, e.Hex(0xf0e8d0), e.Hex(0x140e14), 1)
 	}
 	for i, sec := range []bool{false, true} {
-		x := hx + 5*26 + 6 + i*28
-		fb.BlendRect(x, hy, 24, 24, 0xc0140e18)
+		x := hx + 10*(sw+gap) + 6 + i*28
+		fb.BlendRect(x, hy, 24, 24, 0xd0201820)
 		col := e.Hex(AffColor[pd.Aff])
 		locked := sec && masteryLevel(pd.Mastery) < 2
 		if locked {
@@ -124,8 +264,13 @@ func (g *Game) drawHUD(fb *Img) {
 			fb.Text(x+9, hy+14, "-", e.Hex(0xa0a0a0), 1)
 		}
 	}
-	wp := w.weaponOf(p)
-	fb.TextShadow(hx, hy-11, wp.Style+" · "+spellName(pd.Aff, false), e.Hex(0xd8d0c0), e.Hex(0x140e14), 1)
+	hy -= 14
+	if g.gripHint != "" && !g.UI.Modal() {
+		tw := e.TextWidth(g.gripHint) + 10
+		x := ScreenW/2 - tw/2
+		darkPanel(fb, x, hy-46, tw, 14)
+		fb.Text(x+5, hy-43, g.gripHint, e.Hex(0xc0e8ff), 1)
+	}
 	// interaction prompt
 	if g.interact != nil && !g.UI.Modal() {
 		s := "[E] " + g.interact.Label

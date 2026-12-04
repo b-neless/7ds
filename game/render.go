@@ -134,7 +134,9 @@ func (g *Game) collectLights(m *Map, vx0, vy0, vw, vh float64) {
 		}
 		R.lights = append(R.lights, light{x, y, r, c, i})
 	}
-	flick := func(seed int) float64 { return 0.85 + 0.15*math.Sin(g.Time*9+float64(seed)) + 0.05*math.Sin(g.Time*23+float64(seed)*3) }
+	flick := func(seed int) float64 {
+		return 0.85 + 0.15*math.Sin(g.Time*9+float64(seed)) + 0.05*math.Sin(g.Time*23+float64(seed)*3)
+	}
 	pb := g.playerBuilding()
 	for _, o := range m.Objects {
 		if o.Hidden || o.Light <= 0 {
@@ -459,7 +461,7 @@ func (g *Game) DrawWorld(fb *Img) {
 		}
 	}
 	for _, a := range w.Actors {
-		if a.Map != m || a.Removed {
+		if a.Map != m || a.Removed || a.CarriedBy != nil {
 			continue
 		}
 		if g.hiddenInside(m, a.X, a.Y) {

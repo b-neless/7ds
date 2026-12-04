@@ -361,6 +361,12 @@ func (w *World) Damage(src, t *Actor, dmg, dx, dy, knock float64, magic bool) {
 	if t.Big {
 		knock *= 0.5
 	}
+	if t.P != nil {
+		dmg *= 1 - math.Min(0.6, t.P.ArmourValue()/100)
+		if w.Admin.On(CheatGod) && t == w.Player {
+			dmg = 0
+		}
+	}
 	t.HP -= dmg
 	t.HurtT = 0.18
 	t.Cb.SinceHit = 0

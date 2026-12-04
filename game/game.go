@@ -43,6 +43,9 @@ type Game struct {
 	portalCD  float64
 	Shot      bool
 	tutorial  float64
+	grip      *gripState
+	gripHint  string
+	Sin       *SinUI
 }
 
 func NewGame(set *Settings, saveDir string, mix *e.Mixer) *Game {
@@ -162,6 +165,14 @@ func (g *Game) Update() {
 		}
 		return
 	}
+	if g.Set.SurvivalSet {
+		w.Survival = g.Set.Survival
+	} else {
+		w.Survival = 1
+	}
+	if w.Admin == nil {
+		w.Admin = &AdminState{}
+	}
 	g.UI.Update()
 	modal := g.UI.Modal()
 	if w.Hitstop > 0 {
@@ -225,6 +236,7 @@ func (w *World) Step(dt float64) {
 		w.updatePlayerPassive(dt)
 	}
 	w.updateNPCs(dt)
+	w.followCarriers(dt)
 	w.updateMonsters(dt)
 	w.updateProjectiles(dt)
 	w.updateFires(dt)
@@ -285,6 +297,7 @@ func (w *World) updatePlayerPassive(dt float64) {
 		a.BubbleT -= dt
 	}
 	w.updatePlayerStats(a, dt)
+	w.updatePlayerNeeds(a, w.gameMinutes(dt))
 }
 
 func (g *Game) updatePlayer(dt float64, modal bool) {
@@ -306,6 +319,16 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		return
 	}
 	g.portalCD -= dt
+	// carrying and gripping
+	g.updateGrip(dt)
+	if g.grip != nil {
+		return
+	}
+	if a.Hauling != nil && in.Pressed(e.AAttack) {
+		in.Consume(e.AAttack)
+		w.DropProp(a, true)
+		return
+	}
 	// combat and casting first
 	g.updatePlayerCombat(a, dt)
 	busy := a.Cb.AtkT > 0 || a.Cb.Dodge > 0 || a.Cb.Charging || a.Cb.Stun > 0
@@ -357,8 +380,32 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		if a.Cb.Slow > 0 {
 			speed *= 0.6
 		}
+		speed *= a.P.NeedSpeed()
+		if a.P.Injury.Leg > 0 {
+			speed *= 0.7
+		}
+		if a.CarryingActor != nil || a.Hauling != nil {
+			speed *= w.carrySpeed(a)
+		}
+		if a.P.Equip[SlotBody] == IPlateArmour {
+			speed *= 0.92
+		}
+		if w.Admin.On(CheatInfStamina) {
+			a.St = a.MaxSt
+		}
+		if w.Admin != nil && w.Admin.SpeedMul > 0 {
+			speed *= w.Admin.SpeedMul
+		}
 		saved := a.Ghost
-		w.movePlayer(a, mx*speed*dt, my*speed*dt)
+		if w.Admin.On(CheatNoClip) || w.Admin.On(CheatFlight) {
+			a.Ghost = true
+			a.X += mx * speed * dt
+			a.Y += my * speed * dt
+			a.X = e.Clamp(a.X, 4, float64(a.Map.W*TS-4))
+			a.Y = e.Clamp(a.Y, 4, float64(a.Map.H*TS-4))
+		} else {
+			w.movePlayer(a, mx*speed*dt, my*speed*dt)
+		}
 		a.Ghost = saved
 		a.Moving = true
 		a.Running = running
@@ -415,10 +462,17 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		g.doInteract(g.interact)
 	}
 	a.P.Insight = in.Held(e.AInsight)
-	for i, act := range []e.Action{e.AHot1, e.AHot2, e.AHot3, e.AHot4, e.AHot5} {
+	for i, act := range hotActions {
 		if in.Pressed(act) {
-			g.UseItem(a.P.Hotbar[i])
+			g.selectHot(i, true)
 		}
+	}
+	if in.Wheel != 0 && !in.Held(e.ARun) {
+		n := (a.P.HotSel - in.Wheel + 100) % 10
+		g.selectHot(n, false)
+	}
+	if in.Pressed(e.AUse) {
+		g.UseItem(a.P.Hotbar[a.P.HotSel])
 	}
 	if in.Pressed(e.AInventory) {
 		in.Consume(e.AInventory)
@@ -436,7 +490,7 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		in.Consume(e.AMenu)
 		g.UI.open(&PauseMenu{})
 	}
-	if in.Pressed(e.AZoom) || in.Wheel != 0 {
+	if in.Pressed(e.AZoom) || (in.Wheel != 0 && in.Held(e.ARun)) {
 		if g.Cam.TZoom < 1.5 && (in.Wheel >= 0) {
 			g.Cam.TZoom = 2
 		} else {
@@ -530,8 +584,9 @@ func (g *Game) UseItem(id ItemID) {
 		a.P.Weapon = id
 		w.Toast("Equipped "+it.Name, 0xe0e0e0)
 		w.Sound("pickup", a)
-	case it.Food > 0 || it.Heal > 0 || it.Mana > 0:
+	case it.Food > 0 || it.Heal > 0 || it.Mana > 0 || it.Drink > 0:
 		a.Inv.Take(id, 1)
+		a.P.eat(it)
 		a.HP = math.Min(a.MaxHP, a.HP+it.Heal+it.Food*0.3)
 		a.St = math.Min(a.MaxSt, a.St+it.Food)
 		a.MP = math.Min(a.MaxMP, a.MP+it.Mana)

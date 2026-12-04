@@ -1825,7 +1825,8 @@ func (m *SleepMenu) Update(g *Game) bool {
 		g.SkipTime(target, "You sleep...", func() {
 			w.StandUp(a)
 			a.HP, a.St, a.MP = a.MaxHP, a.MaxSt, a.MaxMP
-			w.Toast("You wake up rested. "+WeekDays[w.WeekDay()]+", day "+itoa(w.Day())+".", 0xffe0a0)
+			a.P.Needs.Energy = 100
+			w.Toast("You wake up rested. "+WeekDays[w.WeekDay()]+", "+w.DateString()+".", 0xffe0a0)
 			if a.P.RentDays > 0 && c == 0 {
 				a.P.RentDays--
 			}

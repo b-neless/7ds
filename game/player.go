@@ -52,7 +52,14 @@ type PlayerData struct {
 	Resolve    float64
 	Mastery    float64
 	Weapon     ItemID
-	Hotbar     [5]ItemID
+	Hotbar     [10]ItemID
+	HotSel     int
+	Needs      Needs
+	Equip      [NumSlots]ItemID
+	warnHunger, warnThirst, warnEnergy, warnHygiene bool
+	Injury     Injuries
+	Age        float64 // years
+	Fame       map[string]float64
 	RentDays   int
 	Heard      map[int]bool
 	Glow       float64
@@ -78,7 +85,7 @@ type PlayerData struct {
 }
 
 func NewPlayerData() *PlayerData {
-	return &PlayerData{Heard: map[int]bool{}, Codex: map[string]bool{}, ReadBooks: map[int]bool{}, Recent: map[ActorKind]float64{}}
+	return &PlayerData{Heard: map[int]bool{}, Codex: map[string]bool{}, ReadBooks: map[int]bool{}, Recent: map[ActorKind]float64{}, Needs: fullNeeds()}
 }
 
 // Valor is the player's overall combat potential: Arcana + Vigor + Resolve,
@@ -251,9 +258,17 @@ func (w *World) NewPlayer(name string, pd *PlayerData) *Actor {
 	a.Inv.Add(IApple, 2)
 	a.Inv.Add(ILetter, 1)
 	a.Inv.Add(IPotion, 1)
-	pd.Hotbar = [5]ItemID{IBread, IPotion, IApple, INone, INone}
+	pd.Hotbar = [10]ItemID{IBread, IPotion, IApple}
 	pd.RentDays = 3
 	a.HP, a.St, a.MP = a.MaxHP, a.MaxSt, a.MaxMP
+	if pd.Background == 1 {
+		a.Inv.Add(ILeatherJerkin, 1)
+		a.Inv.Add(IWoodShield, 1)
+		pd.Equip[SlotBody] = ILeatherJerkin
+		pd.Equip[SlotOff] = IWoodShield
+	}
+	a.Inv.Add(IWater, 1)
+	w.RefreshLook(a)
 	// wake up in the guest room upstairs at the Gilded Kettle
 	up := w.Maps["kettle_up"]
 	for _, o := range up.Objects {
@@ -351,7 +366,7 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 	case OPantry, OCrate, OChest:
 		return "Search " + o.Label()
 	case OWell:
-		return "Drink from the well"
+		return "Drink and wash at the well"
 	case ONotice:
 		return "Read the notice board"
 	case OAltar:
@@ -413,8 +428,10 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		return "container"
 	case OWell:
 		a.St = a.MaxSt
+		p.Needs.Thirst = 100
+		p.Needs.Hygiene = math.Min(100, p.Needs.Hygiene+45)
 		w.Emit(a.Map, PSplash, o.X, o.Y-30, 10, 6, 0xa0d0ff)
-		return "Cool, clear water. Your stamina is restored."
+		return "You drink deep and splash your face. Thirst quenched, stamina restored."
 	case ONotice:
 		return "notices"
 	case OAltar:

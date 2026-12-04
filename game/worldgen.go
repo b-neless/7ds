@@ -81,6 +81,8 @@ func GenerateWorld(seed uint64) *World {
 	w := &World{Seed: seed, Rng: e.NewRand(seed), ByName: map[string]*Actor{}, DayLen: 24 * 60}
 	w.Weather = NewWeather()
 	w.Crime = &CrimeState{}
+	w.Admin = &AdminState{}
+	w.Survival = 1
 	m := NewMap("over", "Thistledown", OverW, OverH, TGrass)
 	m.Seed = uint32(seed)
 	w.Over = m

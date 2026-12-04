@@ -42,6 +42,26 @@ func (w *World) updateNPC(a *Actor, dt float64) {
 	n := a.NPC
 	dm := w.gameMinutes(dt)
 	a.Moving = false
+	if n.Dead || a.Removed {
+		return
+	}
+	if a.CarriedBy != nil || n.Frozen || (w.Admin != nil && w.Admin.FreezeNPCs) || a == w.Possessed {
+		if a.KO && a.CarriedBy == nil {
+			a.KOT -= dm
+		}
+		return
+	}
+	if a.Restrained && !a.KO {
+		a.SetAnim(AnHurt, HNone)
+		if w.Rng.Chance(0.003) {
+			a.Say(pickStr(w, "Untie me!", "Someone help!", "You'll regret this."), 3)
+		}
+		return
+	}
+	if w.updateJailed(a) && n.Act == nil {
+		w.updateNeeds(a, dm)
+		return
+	}
 	w.updateNeeds(a, dm)
 	if a.HurtT > 0 {
 		a.HurtT -= dt

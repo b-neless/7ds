@@ -1,0 +1,321 @@
+package game
+
+import (
+	"fmt"
+	"testing"
+
+	e "github.com/b-neless/7ds/engine"
+)
+
+// Acceptance tests for the Everwoven systems: survival needs, equipment that
+// changes the sprite, carrying and gripping, prison persistence, the life
+// simulation and the world continuing without the player.
+
+func newTestGame(t *testing.T) *Game {
+	t.Helper()
+	g := &Game{Set: DefaultSettings(), SaveDir: t.TempDir(), In: &e.Input{}, R: &Renderer{}}
+	g.UI = newUI(g)
+	w := newTestWorld(t)
+	g.W = w
+	g.State = StPlay
+	return g
+}
+
+func TestNeedsFallAndAreRestored(t *testing.T) {
+	w := newTestWorld(t)
+	p := w.Player
+	start := p.P.Needs
+	runMinutes(w, 10*60)
+	n := p.P.Needs
+	if n.Hunger >= start.Hunger || n.Thirst >= start.Thirst || n.Energy >= start.Energy {
+		t.Fatalf("needs did not fall over ten hours: %+v -> %+v", start, n)
+	}
+	g := &Game{W: w, Set: DefaultSettings()}
+	p.Inv.Add(IBread, 1)
+	h := p.P.Needs.Hunger
+	g.UseItem(IBread)
+	if p.P.Needs.Hunger <= h {
+		t.Fatal("eating bread did not restore hunger")
+	}
+	var well *Object
+	for _, o := range w.Over.Objects {
+		if o.Kind == OWell {
+			well = o
+		}
+	}
+	if well == nil {
+		t.Fatal("no well")
+	}
+	w.UseObject(p, well)
+	if p.P.Needs.Thirst != 100 {
+		t.Fatal("the well did not quench thirst")
+	}
+	// admin power switches needs off
+	w.Admin.Cheats[CheatNoNeeds] = true
+	before := p.P.Needs
+	runMinutes(w, 120)
+	if p.P.Needs != before {
+		t.Fatal("needs changed with the no-needs power on")
+	}
+}
+
+func TestEquipmentChangesSpriteAndDefence(t *testing.T) {
+	w := newTestWorld(t)
+	p := w.Player
+	p.Inv.Add(IIronHelm, 1)
+	p.Inv.Add(IPlateArmour, 1)
+	p.Inv.Add(IWardenCloak, 1)
+	w.Equip(p, IIronHelm)
+	w.Equip(p, IPlateArmour)
+	w.Equip(p, IWardenCloak)
+	l := p.Sheet.Look
+	if l.Hat != HatHelm || l.Top != TopArmor || !l.Cape {
+		t.Fatalf("worn gear not shown on the sprite: hat=%d top=%d cape=%v", l.Hat, l.Top, l.Cape)
+	}
+	// armour reduces damage
+	wolf := w.SpawnWolf(w.Over, p.X+40, p.Y, false, false, false)
+	hp := p.HP
+	w.Damage(wolf, p, 20, 1, 0, 0, false)
+	if taken := hp - p.HP; taken >= 20 || taken <= 0 {
+		t.Fatalf("armour should reduce a 20-point hit, took %.1f", taken)
+	}
+	// taking it off restores the look
+	w.Equip(p, IIronHelm)
+	if p.Sheet.Look.Hat == HatHelm {
+		t.Fatal("helmet still shown after taking it off")
+	}
+}
+
+func TestCarryAndThrowProps(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	var crate *Object
+	for _, o := range w.Over.Objects {
+		if o.Kind == OCrate && o.Bld < 0 && !o.Hidden {
+			crate = o
+			break
+		}
+	}
+	if crate == nil {
+		t.Fatal("no outdoor crate")
+	}
+	w.Teleport(p, w.Over, crate.X, crate.Y+20)
+	p.Dir = DirUp
+	w.PickUpProp(p, crate)
+	if p.Hauling != crate || !crate.Hidden {
+		t.Fatal("crate not picked up")
+	}
+	if w.carrySpeed(p) >= 1 {
+		t.Fatal("carrying should slow you down")
+	}
+	p.Dir = DirDown
+	tx, ty := p.TileXY()
+	w.DropProp(p, false)
+	if p.Hauling != nil || crate.Hidden || crate.TY != ty+1 || crate.TX != tx {
+		t.Fatalf("crate not set down in front: at %d,%d (player %d,%d)", crate.TX, crate.TY, tx, ty)
+	}
+}
+
+func TestGripCarryHandInAndPrisonPersists(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	post := w.BuildingByKind(BWarden)
+	x, y := post.Outside()
+	px, py := tileCenter(x, y+2)
+	w.Teleport(p, w.Over, px, py)
+	outlaw := w.SpawnPerson(PersonSpec{Name: "Vex Gallow", Look: Look{Race: Human, Skin: 0xc78c5e, Hair: HairMessy, HairC: 0x2b2424, Top: TopJerkin, C1: 0x5a3a2a, C2: 0x3a2a22, Pants: 0x2a2a2a, Boots: 0x1a1a1a}, Role: RoleTraveller, Born: w.dayIndex() - 30*DaysPerYear, Faction: "outlaw", Map: w.Over, X: px + 20, Y: py})
+	outlaw.NPC.Bounty = 40
+	w.knockOut(p, outlaw)
+	if !outlaw.KO {
+		t.Fatal("outlaw should be down")
+	}
+	// hold the grip key for the channel time
+	p.Dir = DirRight
+	g.In.SetAction(e.AGrip, true)
+	g.updateGrip(tick)
+	g.In.EndTick()
+	for i := 0; i < 120 && !g.UI.TopIs("grip"); i++ {
+		g.In.SetAction(e.AGrip, true)
+		g.updateGrip(tick)
+		g.In.EndTick()
+	}
+	if !g.UI.TopIs("grip") {
+		t.Fatal("holding grip on a downed person should open the grip menu")
+	}
+	g.UI.reset()
+	w.CarryActor(p, outlaw)
+	if p.CarryingActor != outlaw || outlaw.CarriedBy != p {
+		t.Fatal("not carrying the outlaw")
+	}
+	coins := p.Coins
+	cx, cy := post.Center()
+	w.Teleport(p, w.Over, cx, cy)
+	w.DropActor(p)
+	if !outlaw.NPC.Jailed || p.Coins <= coins {
+		t.Fatalf("hand-in failed: jailed=%v coins %d->%d", outlaw.NPC.Jailed, coins, p.Coins)
+	}
+	// leave, let a day pass, save and reload: still in the cells
+	w.Teleport(p, w.Over, px, py+200)
+	runMinutes(w, 6*60)
+	if err := g.Save(0); err != nil {
+		t.Fatal(err)
+	}
+	if err := g.Load(0); err != nil {
+		t.Fatal(err)
+	}
+	o2 := g.W.ByName["Vex Gallow"]
+	if o2 == nil || !o2.NPC.Jailed || o2.ID != outlaw.ID {
+		t.Fatal("prisoner lost or freed after save and reload")
+	}
+	// the sentence ends and they walk free
+	o2.NPC.JailUntil = g.W.Clock + 30
+	runMinutes(g.W, 60)
+	if o2.NPC.Jailed {
+		t.Fatal("prisoner should be released when the sentence ends")
+	}
+}
+
+// simulateDays runs the abstract daily life simulation (the part of the
+// world that keeps going everywhere, near or far).
+func simulateDays(w *World, days int) {
+	for i := 0; i < days; i++ {
+		w.Clock += 1440
+		w.newDay()
+	}
+}
+
+func chronicleOf(w *World, kinds ...HistKind) []string {
+	var out []string
+	for _, h := range w.History {
+		for _, k := range kinds {
+			if h.Kind == k && !h.Ancient {
+				out = append(out, h.Text)
+			}
+		}
+	}
+	return out
+}
+
+// The world must live without the player: over years with no player at
+// all, people court, marry, have children, grow up, grow old and die, and
+// two different worlds produce different histories.
+func TestWorldLivesWithoutThePlayer(t *testing.T) {
+	run := func(seed uint64) *World {
+		w := GenerateWorld(seed)
+		w.SpawnRoster()
+		w.Clock = 8 * 60
+		simulateDays(w, 12*DaysPerYear)
+		return w
+	}
+	a := run(11)
+	b := run(12)
+	for _, w := range []*World{a, b} {
+		marr := chronicleOf(w, HMarriage)
+		births := chronicleOf(w, HBirth)
+		deaths := chronicleOf(w, HDeath)
+		t.Logf("seed: %d marriage/engagement entries, %d births, %d deaths, %d people now", len(marr), len(births), len(deaths), len(w.Actors))
+		if len(marr) == 0 {
+			t.Error("no courtship ever led to an engagement or wedding in twelve years")
+		}
+		if len(births) == 0 {
+			t.Error("no children were born in twelve years")
+		}
+	}
+	same := 0
+	ha := map[string]bool{}
+	for _, s := range chronicleOf(a, HMarriage, HBirth, HDeath, HGeneral) {
+		ha[s] = true
+	}
+	hb := chronicleOf(b, HMarriage, HBirth, HDeath, HGeneral)
+	for _, s := range hb {
+		if ha[s] {
+			same++
+		}
+	}
+	if len(hb) > 0 && same == len(hb) {
+		t.Error("two worlds produced identical histories")
+	}
+}
+
+func TestFamiliesPersistAcrossSave(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	// force a family into existence
+	var adults []*Actor
+	for _, a := range w.Actors {
+		if a.NPC != nil && w.unmarriedAdult(a) {
+			adults = append(adults, a)
+		}
+	}
+	if len(adults) < 2 {
+		t.Fatal("need two single adults")
+	}
+	ma, pa := adults[0], adults[1]
+	w.Marry(ma, pa)
+	baby := w.Birth(ma, pa)
+	if baby == nil {
+		t.Fatal("no baby")
+	}
+	if err := g.Save(1); err != nil {
+		t.Fatal(err)
+	}
+	if err := g.Load(1); err != nil {
+		t.Fatal(err)
+	}
+	w2 := g.W
+	b2 := w2.actorByID(baby.ID)
+	m2 := w2.actorByID(ma.ID)
+	if b2 == nil || b2.Name != baby.Name {
+		t.Fatal("the child was lost on reload")
+	}
+	if b2.NPC.Parents[0] != ma.ID || m2.NPC.Spouse != pa.ID {
+		t.Fatalf("family links lost: parents %v spouse %d", b2.NPC.Parents, m2.NPC.Spouse)
+	}
+	found := false
+	for _, c := range m2.NPC.Children {
+		if c == baby.ID {
+			found = true
+		}
+	}
+	if !found || !b2.Sheet.Look.Child {
+		t.Fatal("child record incomplete after reload")
+	}
+	// a death persists too
+	w2.KillActor(m2, "a test of mortality", nil)
+	if err := g.Save(1); err != nil {
+		t.Fatal(err)
+	}
+	if err := g.Load(1); err != nil {
+		t.Fatal(err)
+	}
+	m3 := g.W.actorByID(ma.ID)
+	if m3 == nil || !m3.NPC.Dead || !m3.Removed {
+		t.Fatal("death did not persist")
+	}
+}
+
+func TestMagicProfilesDiffer(t *testing.T) {
+	w := newTestWorld(t)
+	affs := map[int]int{}
+	var maxP float64
+	n := 0
+	for _, a := range w.Actors {
+		if a.NPC == nil {
+			continue
+		}
+		n++
+		affs[a.NPC.Magic.Affinity]++
+		if a.NPC.Magic.Potential > maxP {
+			maxP = a.NPC.Magic.Potential
+		}
+	}
+	if len(affs) < 3 {
+		t.Fatalf("magical profiles too uniform: %v", affs)
+	}
+	if affs[-1] == 0 {
+		t.Error("some people should have no innate magic")
+	}
+	t.Logf("%d people, affinities %s, strongest potential %.2f", n, fmt.Sprint(affs), maxP)
+}

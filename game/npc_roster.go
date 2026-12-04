@@ -153,6 +153,7 @@ func (w *World) SpawnRoster() {
 			r2.Aff, r2.Tag, r2.Fam, r2.Trust = s.aff, s.tag, 90, 50+s.aff/2
 		}
 	}
+	w.initLife()
 	// warden patrol routes (tile waypoints)
 	route := []pt{{60, 44}, {71, 39}, {95, 45}, {85, 23}, {61, 23}, {50, 37}, {36, 45}, {23, 45}, {30, 52}, {50, 60}, {61, 70}, {62, 53}}
 	for _, n := range []string{"Tobin Reed", "Kael Dunmore", "Captain Rhea Stonehart"} {

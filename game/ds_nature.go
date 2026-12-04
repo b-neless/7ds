@@ -24,7 +24,9 @@ const (
 	plantGrass
 )
 
-func treePlant(kind int) int { return []int{plantOak, plantPine, plantBirch, plantApple, plantMaple}[kind%5] }
+func treePlant(kind int) int {
+	return []int{plantOak, plantPine, plantBirch, plantApple, plantMaple}[kind%5]
+}
 
 var birchAutumn = [4]uint32{e.Hex(0x8a6a1a), e.Hex(0xc09a2a), e.Hex(0xe0c040), e.Hex(0xf8e070)}
 var appleAutumn = [4]uint32{e.Hex(0x7a4a1a), e.Hex(0xa8702a), e.Hex(0xc8963a), e.Hex(0xe8c060)}

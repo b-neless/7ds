@@ -26,6 +26,12 @@ type Settings struct {
 	FireSpread  bool
 	ShowFPS     bool
 	FlatCamera  bool // turn off the handheld-style camera perspective
+	Survival    int  // survival difficulty (SurvivalNames); default gentle
+	SurvivalSet bool
+	TextScale   int  // 1 or 2
+	ColorBlind  bool // add shapes to colour-coded markers
+	SinEachRun  bool // require typing SIN again after every launch
+	AllowFinish bool // allow finishing downed people (off by default)
 	Bind        [e.NumActions][]int
 	path        string
 }
@@ -73,6 +79,15 @@ func DefaultBindings() [e.NumActions][]int {
 	b[e.AHot4] = []int{'4'}
 	b[e.AHot5] = []int{'5'}
 	b[e.AZoom] = []int{'Z'}
+	b[e.AHot6] = []int{'6'}
+	b[e.AHot7] = []int{'7'}
+	b[e.AHot8] = []int{'8'}
+	b[e.AHot9] = []int{'9'}
+	b[e.AHot10] = []int{'0'}
+	b[e.AGrip] = []int{'G'}
+	b[e.AConsole] = []int{0xC0, 0x70}
+	b[e.AUse] = []int{'R'}
+	b[e.ACharacter] = []int{'C'}
 	return b
 }
 
@@ -111,7 +126,7 @@ func KeyName(k int) string {
 }
 
 func DefaultSettings() *Settings {
-	return &Settings{Scale: 0, VSync: true, FPSCap: 60, Master: 0.8, Music: 0.6, Sfx: 0.8, Amb: 0.7, Shake: 1, NameTags: true, TextSpeed: 1, DayLen: 24, FireSpread: true, Bind: DefaultBindings()}
+	return &Settings{Scale: 0, VSync: true, FPSCap: 60, Master: 0.8, Music: 0.6, Sfx: 0.8, Amb: 0.7, Shake: 1, NameTags: true, TextSpeed: 1, DayLen: 24, FireSpread: true, Bind: DefaultBindings(), Survival: 1, SurvivalSet: true, TextScale: 1}
 }
 
 // LoadSettings reads settings.json from dir (defaults if missing).

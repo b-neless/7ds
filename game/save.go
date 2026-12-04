@@ -15,7 +15,7 @@ import (
 // every villager's position, needs, memories, relationships, knowledge and
 // inventory survive a restart. Time does not pass while the game is closed.
 
-const SaveVersion = 1
+const SaveVersion = 2
 
 type SaveMeta struct {
 	Name  string
@@ -46,6 +46,21 @@ type ActorSave struct {
 	Quest    string
 	PatrolI  int
 	GraveDay int
+	// life record and identity (v2)
+	Life       *NPCLife `json:",omitempty"`
+	Look       *Look    `json:",omitempty"`
+	Role       Role
+	Title      string
+	Home       string
+	Work       string
+	Dead       bool
+	Restrained bool
+	Speed      float64
+	MaxHP      float64
+	Faction    string
+	Bio        string
+	Pron       string
+	Traits     Traits
 }
 
 type PlayerSave struct {
@@ -97,6 +112,7 @@ type SaveData struct {
 	Quests   []*Quest
 	Crime    CrimeState
 	Notices  []string
+	Admin    *AdminState
 	DayOffset int
 	History   []*HistEntry
 }
@@ -108,7 +124,7 @@ func (g *Game) Save(slot int) error {
 	}
 	p := w.Player
 	sd := &SaveData{Version: SaveVersion, Seed: w.Seed, Clock: w.Clock, NextID: w.nextID, Weather: *w.Weather, Tiles: map[string]string{},
-		Events: w.Events, Quests: w.Quests, Crime: *w.Crime, Notices: w.Notices, DayOffset: w.DayOffset, History: w.History}
+		Events: w.Events, Quests: w.Quests, Crime: *w.Crime, Notices: w.Notices, DayOffset: w.DayOffset, History: w.History, Admin: w.Admin}
 	sd.Crime.Arrest = nil
 	place := p.Map.Name
 	if b := w.BuildingAt(p.Map, p.X, p.Y); b != nil {
@@ -117,12 +133,26 @@ func (g *Game) Save(slot int) error {
 	sd.Meta = SaveMeta{Name: p.Name, Day: w.Day(), Time: w.TimeString(), Place: place, Saved: time.Now().Format("2006-01-02 15:04")}
 	sd.Player = PlayerSave{Name: p.Name, PD: p.P, Map: p.Map.ID, X: p.X, Y: p.Y, HP: p.HP, St: p.St, MP: p.MP, MaxHP: p.MaxHP, MaxSt: p.MaxSt, MaxMP: p.MaxMP, Coins: p.Coins, Inv: p.Inv.Items}
 	for _, a := range w.Actors {
-		if a.NPC == nil || a.Kind != KNPC || a.Removed || a == w.Caravan {
+		if a.NPC == nil || a.Kind != KNPC || a == w.Caravan || (a.Removed && !a.NPC.Dead) {
 			continue
 		}
 		n := a.NPC
 		as := ActorSave{Name: a.Name, ID: a.ID, Map: a.Map.ID, X: a.X, Y: a.Y, Dir: a.Dir, HP: a.HP, Coins: a.Coins, Inv: a.Inv.Items,
 			Needs: n.Needs, Emo: n.Emo, Rel: n.Rel, Mem: n.Mem, Knows: n.Knows, Injured: n.Injured, Sleeping: a.Sleeping, KO: a.KO, KOT: a.KOT, PatrolI: n.PatrolI, GraveDay: n.graveDay}
+		life := n.NPCLife
+		as.Life = &life
+		if a.Sheet != nil {
+			l := a.Sheet.Look
+			as.Look = &l
+		}
+		as.Role, as.Title, as.Dead, as.Restrained, as.Speed, as.MaxHP = n.Role, n.Title, n.Dead, a.Restrained, a.Speed, a.MaxHP
+		as.Faction, as.Bio, as.Pron, as.Traits = n.Faction, n.Bio, n.Pron, n.Tr
+		if n.Home != nil {
+			as.Home = n.Home.Name
+		}
+		if n.Work != nil {
+			as.Work = n.Work.Name
+		}
 		if n.Quest != nil {
 			as.Quest = n.Quest.ID
 		}
@@ -209,6 +239,9 @@ func (g *Game) Load(slot int) error {
 	}
 	w.Clock = sd.Clock
 	w.DayOffset = sd.DayOffset
+	if sd.Admin != nil {
+		w.Admin = sd.Admin
+	}
 	if sd.History != nil {
 		w.History = sd.History
 	}
@@ -291,11 +324,18 @@ func (g *Game) Load(slot int) error {
 		quests[q.ID] = q
 	}
 	for _, as := range sd.NPCs {
-		a := w.ByName[as.Name]
+		a := w.actorByID(as.ID)
+		if a == nil || a.NPC == nil {
+			a = w.ByName[as.Name]
+		}
+		if a == nil && as.Life != nil && as.Life.Extra {
+			a = w.recreatePerson(as)
+		}
 		if a == nil {
 			continue
 		}
 		n := a.NPC
+		w.restorePerson(a, as)
 		if a.Seat != nil {
 			w.StandUp(a)
 		}

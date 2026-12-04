@@ -1,0 +1,236 @@
+package game
+
+import (
+	e "github.com/b-neless/7ds/engine"
+)
+
+// Equipment slots. Worn items change the wearer's sprite (helmets cover
+// hair, armour replaces the tunic, cloaks hang behind, shields sit on the
+// arm, the main weapon is carried on the hip or back) and their stats.
+
+type EquipSlot int
+
+const (
+	SlotNone EquipSlot = iota
+	SlotHead
+	SlotBody
+	SlotFeet
+	SlotCloak
+	SlotOff
+	SlotNeck
+	SlotRing
+	NumSlots
+)
+
+var SlotNames = [NumSlots]string{"", "Head", "Body", "Feet", "Cloak", "Off hand", "Neck", "Ring"}
+
+func initGear() {
+	def := func(id ItemID, name string, cat ItemCat, price int, slot EquipSlot, armour float64, desc string, look func(l *Look)) {
+		Items[id] = &ItemDef{Name: name, Cat: cat, Price: price, Slot: slot, Armour: armour, Desc: desc, Look: look}
+	}
+	def(ILeatherCap, "Leather cap", CatMisc, 14, SlotHead, 3, "A snug leather cap.", func(l *Look) { l.Hat, l.HatC = HatCap, 0x7a5232 })
+	def(IIronHelm, "Iron helm", CatMisc, 55, SlotHead, 9, "Heavy, dented, reliable.", func(l *Look) { l.Hat, l.HatC = HatHelm, 0xb8c2cc })
+	def(IHoodItem, "Wool hood", CatMisc, 10, SlotHead, 1, "Keeps the rain off.", func(l *Look) { l.Hat, l.HatC = HatHood, 0x4a5a3a })
+	def(ICirclet, "Silver circlet", CatMisc, 80, SlotHead, 1, "A thin band set with a blue stone. +Arcana while worn.", func(l *Look) { l.Hat, l.HatC = HatCirclet, 0x4a90e0 })
+	def(ILeatherJerkin, "Leather jerkin", CatMisc, 30, SlotBody, 6, "Boiled leather over a wool shirt.", func(l *Look) { l.Top, l.C2 = TopJerkin, 0x8a5a32 })
+	def(IChainShirt, "Chain shirt", CatMisc, 90, SlotBody, 12, "Rings of iron. Noisy but honest.", func(l *Look) { l.Top = TopArmor })
+	def(IPlateArmour, "Plate armour", CatMisc, 220, SlotBody, 20, "Full plate. Slows you a little.", func(l *Look) { l.Top = TopArmor; l.Boots = 0x6a7280 })
+	def(ITravelCloak, "Travelling cloak", CatMisc, 18, SlotCloak, 1, "Brown wool, a wide hem.", func(l *Look) { l.Cape, l.CapeC = true, 0x6a4a2e })
+	def(IWardenCloak, "Warden's cloak", CatMisc, 0, SlotCloak, 2, "Blue, with the Wardens' thistle. Earned, not bought.", func(l *Look) { l.Cape, l.CapeC = true, 0x2a4a8a })
+	def(IWoodShield, "Wooden shield", CatMisc, 20, SlotOff, 4, "Better blocks (less stamina, more reduction).", func(l *Look) { l.Shield, l.ShieldC = true, 0x8a5a32 })
+	def(IIronShield, "Iron shield", CatMisc, 70, SlotOff, 8, "Blocks almost anything.", func(l *Look) { l.Shield, l.ShieldC = true, 0x8a93a0 })
+	def(IBoots, "Riding boots", CatMisc, 22, SlotFeet, 2, "Good leather. +Stamina when running.", func(l *Look) { l.Boots = 0x3a2418 })
+	def(IAmulet, "Bone amulet", CatMisc, 40, SlotNeck, 0, "Carved with a ward. +Resolve while worn.", nil)
+	def(ISilverRing, "Silver ring", CatMisc, 60, SlotRing, 0, "+Mana while worn.", nil)
+	Items[IRing].Slot = SlotRing
+	d := func(id ItemID, name string, cat ItemCat, price int, desc string) *ItemDef {
+		Items[id] = &ItemDef{Name: name, Cat: cat, Price: price, Desc: desc}
+		return Items[id]
+	}
+	d(IWater, "Water flask", CatFood, 2, "Clean water. Refill at any well.").Drink = 45
+	Items[IWater].Held = HMug
+	d(IRope, "Coil of rope", CatTool, 6, "Ties things, and people. Needed to restrain someone.")
+	d(IBandage, "Linen bandage", CatFood, 5, "Stops bleeding and heals a little.").Heal = 20
+	d(IBow, "Hunting bow", CatWeapon, 50, "Ranged: fires arrows in the direction you face.").Weapon = &Weapon{Dmg: 11, Reach: 160, Speed: 0.9, Knock: 60, Held: HStaff, Style: "Bow", Ranged: true}
+	d(ICrossbow, "Crossbow", CatWeapon, 95, "Slow to load, hits hard at range.").Weapon = &Weapon{Dmg: 19, Reach: 190, Speed: 0.6, Knock: 120, Held: HStaff, Style: "Crossbow", Ranged: true}
+	d(IHammerWar, "War hammer", CatWeapon, 110, "Crushes armour. Big knockback.").Weapon = &Weapon{Dmg: 20, Reach: 28, Speed: 0.75, Knock: 280, Held: HHammer, Style: "War hammer"}
+	d(IWand, "Willow wand", CatWeapon, 60, "Spells cost much less; weak in melee.").Weapon = &Weapon{Dmg: 5, Reach: 22, Speed: 1.3, Knock: 40, Held: HBook, Style: "Wand"}
+	for id := ILeatherCap; id < NumItems; id++ {
+		if Items[id] != nil {
+			Items[id].Icon = paintGearIcon(id)
+		}
+	}
+}
+
+// ArmourValue sums worn armour.
+func (p *PlayerData) ArmourValue() float64 {
+	t := 0.0
+	for _, id := range p.Equip {
+		if id != INone && Items[id] != nil {
+			t += Items[id].Armour
+		}
+	}
+	return t
+}
+
+// EffectiveLook is the base appearance with equipment applied.
+func (p *PlayerData) EffectiveLook() Look {
+	l := p.Look
+	l.Race = p.Race
+	for _, id := range p.Equip {
+		if id != INone && Items[id] != nil && Items[id].Look != nil {
+			Items[id].Look(&l)
+		}
+	}
+	if p.Weapon != INone && Items[p.Weapon] != nil && Items[p.Weapon].Weapon != nil {
+		wp := Items[p.Weapon].Weapon
+		l.Weapon = wp.Held
+		l.BigWeapon = wp.Style == "Greatsword" || wp.Style == "War hammer"
+	} else {
+		l.Weapon = HNone
+	}
+	l.Bandage = p.Injury.Head > 0
+	l.NoArmL = p.Injury.LostArmL
+	l.NoArmR = p.Injury.LostArmR
+	return l
+}
+
+// RefreshLook repaints the player's sprite sheet if their equipment or
+// condition changed how they look.
+func (w *World) RefreshLook(a *Actor) {
+	if a.P == nil {
+		return
+	}
+	l := a.P.EffectiveLook()
+	if a.Sheet == nil || a.Sheet.Look != l {
+		a.Sheet = NewSheet(l)
+	}
+}
+
+// Equip wears an item in its slot (or takes it off if it's already worn).
+func (w *World) Equip(a *Actor, id ItemID) string {
+	it := Items[id]
+	if it == nil || it.Slot == SlotNone || a.Inv.Count(id) == 0 {
+		return ""
+	}
+	p := a.P
+	if p.Equip[it.Slot] == id {
+		p.Equip[it.Slot] = INone
+		w.RefreshLook(a)
+		return "Took off " + it.Name
+	}
+	p.Equip[it.Slot] = id
+	w.RefreshLook(a)
+	w.Sound("pickup", a)
+	return "Wearing " + it.Name
+}
+
+func paintGearIcon(id ItemID) *Img {
+	m := e.NewImage(16, 16)
+	steel := e.Hex(0xb8c2cc)
+	leather := e.Hex(0x8a5a32)
+	switch id {
+	case ILeatherCap:
+		m.FillEllipse(3, 4, 10, 9, leather)
+		m.FillRect(2, 10, 12, 2, e.Shade(leather, 0.8))
+	case IIronHelm:
+		m.FillEllipse(3, 2, 10, 11, steel)
+		m.FillRect(3, 8, 10, 5, steel)
+		m.FillRect(5, 8, 6, 2, e.Hex(0x2a2a34))
+		m.FillRect(7, 8, 2, 5, e.Shade(steel, 0.7))
+	case IHoodItem:
+		m.FillEllipse(2, 2, 12, 13, e.Hex(0x4a5a3a))
+		m.FillEllipse(5, 6, 6, 7, e.Hex(0x1a1a14))
+	case ICirclet:
+		m.FillEllipse(2, 5, 12, 6, e.Hex(0xd8d8e0))
+		m.FillEllipse(4, 6, 8, 4, 0)
+		m.FillRect(7, 4, 2, 2, e.Hex(0x4a90e0))
+	case ILeatherJerkin, IChainShirt, IPlateArmour:
+		c := leather
+		if id != ILeatherJerkin {
+			c = steel
+		}
+		m.FillRect(4, 3, 8, 11, c)
+		m.FillRect(1, 3, 3, 6, c)
+		m.FillRect(12, 3, 3, 6, c)
+		m.FillRect(6, 3, 4, 2, e.Hex(0x2a2018))
+		if id == IChainShirt {
+			for y := 5; y < 14; y += 2 {
+				for x := 4; x < 12; x += 2 {
+					m.Set(x, y, e.Shade(c, 0.7))
+				}
+			}
+		}
+		if id == IPlateArmour {
+			m.VLine(8, 5, 13, e.Lighten(c, 0.3))
+		}
+	case ITravelCloak, IWardenCloak:
+		c := e.Hex(0x6a4a2e)
+		if id == IWardenCloak {
+			c = e.Hex(0x2a4a8a)
+		}
+		for y := 2; y < 15; y++ {
+			w := 6 + y/2
+			m.FillRect(8-w/2, y, w, 1, c)
+		}
+		m.FillRect(6, 2, 4, 2, e.Hex(0xe8c848))
+	case IWoodShield, IIronShield:
+		c := leather
+		if id == IIronShield {
+			c = steel
+		}
+		m.FillRect(3, 2, 10, 8, c)
+		m.FillEllipse(3, 6, 10, 9, c)
+		m.FillRect(7, 3, 2, 9, e.Hex(0xe8c848))
+	case IBoots:
+		m.FillRect(3, 4, 4, 9, e.Hex(0x3a2418))
+		m.FillRect(3, 11, 6, 3, e.Hex(0x3a2418))
+		m.FillRect(9, 4, 4, 9, e.Hex(0x4a3020))
+		m.FillRect(9, 11, 6, 3, e.Hex(0x4a3020))
+	case IAmulet:
+		m.Line(3, 2, 8, 9, e.Hex(0x8a7a6a))
+		m.Line(13, 2, 8, 9, e.Hex(0x8a7a6a))
+		m.FillEllipse(5, 8, 6, 7, e.Hex(0xe8e0d0))
+	case ISilverRing:
+		m.FillEllipse(3, 4, 10, 10, e.Hex(0xd8d8e0))
+		m.FillEllipse(5, 6, 6, 6, 0)
+		m.FillRect(6, 2, 4, 3, e.Hex(0x80d0ff))
+	case IWater:
+		m.FillEllipse(3, 5, 10, 10, e.Hex(0x9a7048))
+		m.FillRect(6, 2, 4, 4, e.Hex(0x6a4428))
+		m.FillEllipse(5, 8, 6, 5, e.Hex(0x6ab0e8))
+	case IRope:
+		for i := 0; i < 3; i++ {
+			m.FillEllipse(2+i, 3+i*2, 12-i*2, 9-i, e.Hex(0xc8a060))
+			m.FillEllipse(4+i, 5+i*2, 8-i*2, 5-i, 0)
+		}
+	case IBandage:
+		m.FillRect(2, 5, 12, 6, e.Hex(0xf0ece0))
+		m.FillRect(6, 5, 4, 6, e.Hex(0xd04040))
+	case IBow, ICrossbow:
+		m.Line(4, 2, 12, 14, e.Hex(0xe0e0e0))
+		for i := 0; i < 12; i++ {
+			x := 4 + i*8/12 - 3 + abs(6-i)/2
+			m.Set(x, 2+i, e.Hex(0x8a5a32))
+			m.Set(x+1, 2+i, e.Hex(0x8a5a32))
+		}
+		if id == ICrossbow {
+			m.FillRect(2, 7, 12, 2, e.Hex(0x6a4428))
+		}
+	case IHammerWar:
+		m.Line(4, 14, 10, 4, e.Hex(0x8a5a32))
+		m.FillRect(7, 1, 7, 5, steel)
+	case IWand:
+		m.Line(3, 14, 12, 3, e.Hex(0xb08860))
+		m.FillRect(11, 1, 3, 3, e.Hex(0xa0f0c0))
+	}
+	m.Outline(cOutline)
+	return m
+}
+
+func abs(v int) int {
+	if v < 0 {
+		return -v
+	}
+	return v
+}

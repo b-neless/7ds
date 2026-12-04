@@ -64,6 +64,13 @@ type Rel struct {
 	Respect float64
 	Fam     float64 // familiarity 0..100
 	Tag     string
+	Attract float64 // romantic interest (adults only)
+	Fear    float64
+	Resent  float64
+	Loyal   float64
+	Family  bool
+	Romance int // 0 none, 1 crush, 2 courting, 3 engaged, 4 married, 5 former
+	Kin     string // e.g. "parent", "child", "sibling", "spouse", "mentor"
 }
 
 type MemKind int
@@ -88,6 +95,12 @@ const (
 	MemTrade
 	MemSpell
 	MemArrested
+	MemGrief
+	MemMarried
+	MemChild
+	MemCourted
+	MemImplanted
+	MemWitnessed
 )
 
 type Memory struct {
@@ -117,6 +130,13 @@ const (
 	EvVandal
 	EvDuel
 	EvQuest
+	EvDeath
+	EvBirth
+	EvMarriage
+	EvKidnap
+	EvMurder
+	EvDiscovery
+	EvLegend
 )
 
 type Event struct {
@@ -175,6 +195,31 @@ type NPC struct {
 	graveDay     int
 	relayT       float64
 	DuelWith     *Actor
+	NPCLife
+}
+
+// NPCLife is the persistent life and legal record of a person.
+type NPCLife struct {
+	Born       int // calendar day index of birth (negative: before the game)
+	Dead       bool
+	DeathCause string
+	DeathDay   int
+	Jailed     bool
+	JailUntil  float64
+	Bounty     int
+	Spouse     int
+	Parents    [2]int
+	Children   []int
+	Courting   int
+	Expecting  float64 // game minutes until a baby arrives (0: none)
+	Surname    string
+	Ambition   string
+	Fame       float64
+	Frozen     bool // SIN: frozen in place
+	Immortal   bool
+	Fate       []*Fate
+	Extra      bool // not part of the original roster (born, arrived or created)
+	Magic      MagicProfile
 }
 
 // Block is part of a daily schedule.

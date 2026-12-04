@@ -32,13 +32,13 @@ type GroundPal struct {
 }
 
 var palSummer = GroundPal{
-	Grass: [5]uint32{0x2e7a3e, 0x5aae4c, 0x7ccb5c, 0x9ad874, 0xc4ee9c},
-	Path:  [4]uint32{0xbc8e5a, 0xe4c288, 0xf2d6a0, 0xcca472},
-	Sand:  [3]uint32{0xdcbe7a, 0xf2dc9c, 0xfaecbc},
-	Pave:  [4]uint32{0xa29a8c, 0xc6beae, 0xd8d1c2, 0xeae5d8},
-	Water: [5]uint32{0x2a6898, 0x3c88cc, 0x58a8e4, 0x88c8f2, 0xe4f6ff},
-	Farm:  [3]uint32{0x7e5236, 0xa4704a, 0xbc8a5c},
-	Rock:  [4]uint32{0x6a4630, 0x9c6e48, 0xc29262, 0xe0b67e},
+	Grass:   [5]uint32{0x2e7a3e, 0x5aae4c, 0x7ccb5c, 0x9ad874, 0xc4ee9c},
+	Path:    [4]uint32{0xbc8e5a, 0xe4c288, 0xf2d6a0, 0xcca472},
+	Sand:    [3]uint32{0xdcbe7a, 0xf2dc9c, 0xfaecbc},
+	Pave:    [4]uint32{0xa29a8c, 0xc6beae, 0xd8d1c2, 0xeae5d8},
+	Water:   [5]uint32{0x2a6898, 0x3c88cc, 0x58a8e4, 0x88c8f2, 0xe4f6ff},
+	Farm:    [3]uint32{0x7e5236, 0xa4704a, 0xbc8a5c},
+	Rock:    [4]uint32{0x6a4630, 0x9c6e48, 0xc29262, 0xe0b67e},
 	Flowers: true,
 }
 
@@ -367,34 +367,40 @@ func (g *gbake) cliffPixel(px, py int) uint32 {
 	p := g.pal
 	tx, ty := px/AS, py/AS
 	lx, ly := px%AS, py%AS
-	high := func(x, y int) bool { t := m.At(x, y); return t == TPlateau || (m.In(x, y) && m.Height[y*m.W+x] > 0 && t != TCliff) }
+	high := func(x, y int) bool {
+		t := m.At(x, y)
+		return t == TPlateau || (m.In(x, y) && m.Height[y*m.W+x] > 0 && t != TCliff)
+	}
 	isC := func(x, y int) bool { t := m.At(x, y); return t == TCliff || t == TCave || t == TStairs }
 	n, s := m.At(tx, ty-1), m.At(tx, ty+1)
 	rock := func(fx, fy int) uint32 {
-		// stacked rounded rock columns, lit from the upper left
-		const cw = 6
-		col := fx / cw
-		phase := int(e.Rnd01(col, 0, g.sd+20) * 9)
-		lx := fx % cw
-		seg := (fy + phase) / 8
-		ly := (fy + phase) % 8
-		segW := cw
-		if e.Rnd01(col, seg, g.sd+21) > 0.6 {
-			segW = cw - 1
+		// rounded vertical rock bands of varying width, lit from the upper
+		// left, with the odd crack; darker toward the foot of the cliff
+		x := fx
+		col, start, cw := 0, 0, 5
+		for k := 0; ; k++ {
+			cw = 4 + int(e.Rnd01(k, 1, g.sd+20)*4)
+			if x < start+cw {
+				col = k
+				break
+			}
+			start += cw
 		}
+		lx := x - start
 		c := p.Rock[2]
+		if e.Rnd01(col, 2, g.sd+20) < 0.35 {
+			c = e.Mix(p.Rock[2], p.Rock[1], 0.35)
+		}
 		switch {
-		case ly == 0 && lx > 0 && lx < segW-1:
-			c = p.Rock[0]
-		case lx == 0 || lx >= segW:
-			c = p.Rock[0]
-		case lx == segW-1:
+		case lx == cw-1:
 			c = p.Rock[1]
-		case ly == 1 && lx <= 3:
+		case lx == 0 && (fy+col*3)%9 < 6:
 			c = p.Rock[3]
-		case lx == 1:
-			c = p.Rock[3]
-		case ly >= 6:
+		}
+		if (fy+col*5)%13 == 0 && lx > 0 && lx < cw-1 && e.Rnd01(col, fy/13, g.sd+22) > 0.5 {
+			c = p.Rock[0]
+		}
+		if fy%AS > AS-4 && e.Rnd01(fx, fy, g.sd+23) > 0.55 {
 			c = p.Rock[1]
 		}
 		return hx(c)

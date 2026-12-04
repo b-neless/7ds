@@ -154,6 +154,7 @@ func (w *World) newDay() {
 	day := w.Day()
 	w.Say("=== Day %d (%s, %s) ===", day, WeekDays[w.WeekDay()], w.DateString())
 	w.applySeason(false)
+	w.lifeDay()
 	for _, a := range w.Actors {
 		if a.NPC != nil {
 			a.NPC.decayMemories()

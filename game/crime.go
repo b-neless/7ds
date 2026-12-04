@@ -25,10 +25,12 @@ const (
 	CrimeAssault
 	CrimeVandal
 	CrimeResist
+	CrimeKidnap
+	CrimeMurder
 )
 
-var CrimeNames = []string{"theft", "trespassing", "assault", "vandalism", "resisting arrest"}
-var crimeSeverity = []float64{0.8, 0.5, 1.6, 0.6, 1.5}
+var CrimeNames = []string{"theft", "trespassing", "assault", "vandalism", "resisting arrest", "kidnapping", "murder"}
+var crimeSeverity = []float64{0.8, 0.5, 1.6, 0.6, 1.5, 2.6, 4.5}
 
 type CrimeState struct {
 	Level      float64
@@ -47,7 +49,7 @@ func (c *CrimeState) Stars() int { return int(math.Min(5, math.Floor(c.Level+0.0
 
 // CrimeEvent registers a crime by the player at their position.
 func (w *World) CrimeEvent(p *Actor, kind CrimeKind, obj *Object, victim *Actor) {
-	if p == nil || p != w.Player {
+	if p == nil || p != w.Player || w.Admin.On(CheatNoCrime) {
 		return
 	}
 	var owner *Actor
@@ -66,12 +68,12 @@ func (w *World) CrimeEvent(p *Actor, kind CrimeKind, obj *Object, victim *Actor)
 	if obj != nil && obj.Kind == OCrop {
 		victim = w.ByName["Gil Barrow"]
 	}
-	evk := map[CrimeKind]EvKind{CrimeTheft: EvTheft, CrimeAssault: EvAssault, CrimeVandal: EvVandal, CrimeTrespass: EvTheft, CrimeResist: EvAssault}[kind]
+	evk := map[CrimeKind]EvKind{CrimeTheft: EvTheft, CrimeAssault: EvAssault, CrimeVandal: EvVandal, CrimeTrespass: EvTheft, CrimeResist: EvAssault, CrimeKidnap: EvKidnap, CrimeMurder: EvMurder}[kind]
 	ev := w.NewEvent(evk, p, victim, w.placeName(p.X, p.Y), crimeSeverity[kind]*0.6, true)
 	w.Crime.Offences++
 	w.Say("Crime: %s by %s", CrimeNames[kind], p.Name)
 	radius := 9.0 * TS
-	if kind == CrimeAssault {
+	if kind == CrimeAssault || kind == CrimeKidnap || kind == CrimeMurder {
 		radius = 12 * TS
 	}
 	st := &Stimulus{Kind: StCrime, Map: p.Map, X: p.X, Y: p.Y, Radius: radius, NeedLOS: true, Actor: p, Victim: victim, Severity: crimeSeverity[kind], Event: ev, Crime: kind}

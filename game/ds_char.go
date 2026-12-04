@@ -14,9 +14,9 @@ import (
 // Look (helmet, armour, cloak, sheathed weapon, shield) changes the sprite.
 
 type cmetrics struct {
-	fw, fh, cx, feet                       int
-	headW, headH, torsoW, torsoH, legH     int
-	big                                    bool
+	fw, fh, cx, feet                   int
+	headW, headH, torsoW, torsoH, legH int
+	big                                bool
 }
 
 func chibiMetrics(l *Look) cmetrics {

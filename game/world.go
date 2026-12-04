@@ -415,6 +415,10 @@ type World struct {
 	Clock     float64
 	DayOffset int // calendar day the game started on
 	History   []*HistEntry
+	Admin     *AdminState
+	Survival  int // survival difficulty index (see SurvivalNames)
+	startPop  int
+	Possessed *Actor // SIN possession: the NPC under the player's control
 	lastSeason int
 	Weather   *Weather
 	Rng       *e.Rand
