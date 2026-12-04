@@ -139,6 +139,7 @@ const (
 	EvLegend
 	EvRealm
 	EvSick
+	EvCourt
 )
 
 type Event struct {

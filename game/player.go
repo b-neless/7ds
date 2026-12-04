@@ -63,6 +63,10 @@ type PlayerData struct {
 	Lore                                            map[string]bool
 	Skills                                          map[string]float64
 	Sick                                            *Illness `json:",omitempty"`
+	Spouse                                          int
+	Courting                                        int
+	Children                                        []int
+	LastTogether                                    int
 	ImmuneUntil                                     int
 	Exposure                                        float64
 	ExposureKind                                    int
@@ -221,6 +225,9 @@ func (w *World) NewPlayer(name string, pd *PlayerData) *Actor {
 	l := pd.Look
 	l.Race = pd.Race
 	a.Sheet = NewSheet(l)
+	if pd.Age == 0 {
+		pd.Age = 18 // every hero starts as a young adult
+	}
 	pd.Arcana, pd.Vigor, pd.Resolve = 14, 16, 12
 	a.MaxHP, a.MaxSt, a.MaxMP = 100, 100, 60
 	switch pd.Race {
@@ -363,7 +370,7 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 			return "Sit"
 		}
 	case OBed:
-		if o.Owner == a {
+		if o.Owner == a || w.mayUseBed(a, o) {
 			return "Sleep"
 		}
 		if o.Name == "Healing cot" {
@@ -434,7 +441,7 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 			w.SitOn(a, o, i)
 		}
 	case OBed:
-		if o.Owner == a || o.Name == "Healing cot" {
+		if o.Owner == a || o.Name == "Healing cot" || w.mayUseBed(a, o) {
 			return "sleep"
 		}
 	case OPantry, OCrate, OChest:

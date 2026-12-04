@@ -306,6 +306,9 @@ func (g *Game) loadSave(sd *SaveData) error {
 	}
 	// player
 	p.P = pd
+	if pd.Age == 0 {
+		pd.Age = 18 // saves from before ages were kept
+	}
 	if pd.Heard == nil {
 		pd.Heard = map[int]bool{}
 	}

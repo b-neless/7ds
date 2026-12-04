@@ -330,7 +330,7 @@ func (w *World) checkTrespass(dt float64) {
 	p := w.Player
 	b := w.BuildingAt(p.Map, p.X, p.Y)
 	c := w.Crime
-	if b == nil || b.Kind == BTavern || b.Kind == BChapel || b.Kind == BWarden || (b.Public && b.IsOpen(w.Hour())) {
+	if b == nil || b.Kind == BTavern || b.Kind == BChapel || b.Kind == BWarden || (b.Public && b.IsOpen(w.Hour())) || b.Owner == p || w.homeOfSpouse(p) == b {
 		c.trespassT = 0
 		return
 	}

@@ -123,6 +123,27 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			return "Same room as before, top of the stairs on the right. Breakfast's not included. Ha!"
 		})
 	}
+	if ok, _ := w.canRomance(npc); ok {
+		switch r.Romance {
+		case RomMarried:
+			add("Spend time together", func() string { return w.SpendTime(npc) })
+			add("End the marriage", func() string { return w.EndRomance(npc) })
+		case RomEngaged:
+			add("About the wedding", func() string {
+				return "Restday, at the chapel. Don't you dare be late."
+			})
+			add("Call off the wedding", func() string { return w.EndRomance(npc) })
+		case RomCourting:
+			if p.P.Courting == npc.ID {
+				add("Propose", func() string { return w.Propose(npc) })
+				add("End things", func() string { return w.EndRomance(npc) })
+			}
+		default:
+			if r.Fam >= 20 && p.P.Spouse == 0 {
+				add("Ask to walk out together", func() string { return w.AskCourt(npc) })
+			}
+		}
+	}
 	add("Give a gift", func() string {
 		g.UI.open(&GiveMenu{NPC: npc})
 		return ""

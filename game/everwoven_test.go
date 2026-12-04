@@ -741,3 +741,92 @@ func TestIllnessSpreadsAndIsTreated(t *testing.T) {
 		t.Fatal("forty days of caravans from a plague town brought no fever")
 	}
 }
+
+// Romance: adults only, consent matters, a ring and Restday make a
+// marriage, the spouse's home becomes yours, children can follow, and it
+// all survives a save.
+func TestPlayerRomanceAndFamily(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	runUntil(w, 12, 1)
+	bea := w.ByName["Bea Ironvale"]
+	bea.NPC.R(p.ID).Aff, bea.NPC.R(p.ID).Attract, bea.NPC.R(p.ID).Fam = 90, 90, 90
+	w.AskCourt(bea)
+	if bea.NPC.R(p.ID).Romance != RomNone || p.P.Courting != 0 {
+		t.Fatal("a child was courted")
+	}
+	var love *Actor
+	for _, a := range w.Actors {
+		if a.NPC != nil && a.NPC.Spouse == 0 && a.NPC.Courting == 0 && a.NPC.Home != nil {
+			if ok, _ := w.canRomance(a); ok {
+				love = a
+				break
+			}
+		}
+	}
+	if love == nil {
+		t.Fatal("no single adult in the village")
+	}
+	r := love.NPC.R(p.ID)
+	r.Aff, r.Attract, r.Fam = 10, 0, 30
+	w.AskCourt(love)
+	if r.Romance == RomCourting {
+		t.Fatal("someone who barely likes you said yes")
+	}
+	r.Aff, r.Attract = 60, 35
+	if reply := w.AskCourt(love); r.Romance != RomCourting || p.P.Courting != love.ID {
+		t.Fatalf("courtship refused at high affection: %q", reply)
+	}
+	if reply := w.Propose(love); r.Romance == RomEngaged {
+		t.Fatalf("engaged without a ring: %q", reply)
+	}
+	p.Inv.Add(IRing, 1)
+	r.Aff, r.Attract = 85, 70
+	if reply := w.Propose(love); r.Romance != RomEngaged {
+		t.Fatalf("proposal with a ring refused: %q", reply)
+	}
+	for i := 0; i < 8 && p.P.Spouse == 0; i++ {
+		w.Clock += 1440
+		w.newDay()
+	}
+	if p.P.Spouse != love.ID || love.NPC.Spouse != p.ID {
+		t.Fatal("no wedding on Restday")
+	}
+	if !w.HasKey(p, love.NPC.Home) {
+		t.Fatal("the spouse's home isn't yours to enter")
+	}
+	if love.NPC.Bed != nil && !w.mayUseBed(p, love.NPC.Bed) {
+		t.Fatal("can't sleep in the marriage bed")
+	}
+	// a child
+	love.NPC.Expecting = 1
+	w.Clock += 1440
+	w.newDay()
+	if len(p.P.Children) != 1 {
+		t.Fatal("no child born to the player's family")
+	}
+	kid := w.actorByID(p.P.Children[0])
+	if kid == nil || kid.NPC.Parents[1] != p.ID || kid.NPC.Parents[0] != love.ID {
+		t.Fatal("the child doesn't know its parents")
+	}
+	if ok, _ := w.canRomance(kid); ok {
+		t.Fatal("your own child is romanceable")
+	}
+	if err := g.Save(1); err != nil {
+		t.Fatal(err)
+	}
+	if err := g.Load(1); err != nil {
+		t.Fatal(err)
+	}
+	w = g.W
+	p = w.Player
+	sp := w.actorByID(p.P.Spouse)
+	if sp == nil || sp.NPC.Spouse != p.ID || len(p.P.Children) != 1 || w.actorByID(p.P.Children[0]) == nil {
+		t.Fatal("marriage or child lost on load")
+	}
+	w.EndRomance(sp)
+	if p.P.Spouse != 0 || sp.NPC.Spouse != 0 {
+		t.Fatal("couldn't end the marriage")
+	}
+}

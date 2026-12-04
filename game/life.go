@@ -312,6 +312,9 @@ func (w *World) courtship(alive []*Actor) {
 			continue
 		}
 		n := a.NPC
+		if w.Player != nil && n.Courting == w.Player.ID {
+			continue // walking out with the player
+		}
 		if n.Courting != 0 {
 			b := w.actorByID(n.Courting)
 			if b == nil || b.NPC == nil || b.NPC.Dead || b.NPC.Spouse != 0 {
@@ -434,7 +437,7 @@ func (w *World) MoveHouse(a *Actor, home *Building) {
 	}
 	// no spare bed: share the spouse's
 	if n.Spouse != 0 {
-		if s := w.actorByID(n.Spouse); s != nil && s.NPC.Bed != nil {
+		if s := w.actorByID(n.Spouse); s != nil && s.NPC != nil && s.NPC.Bed != nil {
 			n.Bed, n.BedSpot = s.NPC.Bed, s.NPC.BedSpot
 		}
 	}
@@ -482,7 +485,13 @@ func (w *World) Birth(mother, father *Actor) *Actor {
 	var fm *MagicProfile
 	if father != nil && father.Sheet != nil {
 		fl = father.Sheet.Look
-		fm = &father.NPC.Magic
+		if father.NPC != nil {
+			fm = &father.NPC.Magic
+		} else if father.P != nil {
+			fl = father.P.Look
+			pm := w.playerMagic(father)
+			fm = &pm
+		}
 	}
 	pick := func(a, b uint32) uint32 {
 		if w.Rng.Chance(0.5) {
@@ -502,8 +511,10 @@ func (w *World) Birth(mother, father *Actor) *Actor {
 		l.Top = TopDress
 	}
 	sur := mother.NPC.Surname
-	if father != nil && father.NPC.Surname != "" && w.Rng.Chance(0.5) {
+	if father != nil && father.NPC != nil && father.NPC.Surname != "" && w.Rng.Chance(0.5) {
 		sur = father.NPC.Surname
+	} else if father != nil && father.P != nil && w.playerSurname() != "" && w.Rng.Chance(0.5) {
+		sur = w.playerSurname()
 	}
 	if sur == "" {
 		sur = surnames[w.Rng.Intn(len(surnames))]
@@ -517,12 +528,22 @@ func (w *World) Birth(mother, father *Actor) *Actor {
 	cn.Parents[0] = mother.ID
 	if father != nil {
 		cn.Parents[1] = father.ID
-		father.NPC.Children = append(father.NPC.Children, c.ID)
+		if father.NPC != nil {
+			father.NPC.Children = append(father.NPC.Children, c.ID)
+		} else if father.P != nil {
+			father.P.Children = append(father.P.Children, c.ID)
+			w.Toast(firstName(name)+" is born. Welcome to the world, little one.", 0xffe0f0)
+		}
 	}
 	mother.NPC.Children = append(mother.NPC.Children, c.ID)
 	cn.Magic = w.rollMagic(race, &mother.NPC.Magic, fm)
 	for _, p := range []*Actor{mother, father} {
 		if p == nil {
+			continue
+		}
+		if p.NPC == nil {
+			rc := cn.R(p.ID)
+			rc.Family, rc.Kin, rc.Aff, rc.Fam, rc.Trust = true, "parent", 80, 100, 90
 			continue
 		}
 		r := p.NPC.R(c.ID)

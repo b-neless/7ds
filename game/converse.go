@@ -50,6 +50,7 @@ const (
 	IVillage
 	IRealm
 	ISickness
+	IRomance
 	IUnknown
 )
 
@@ -213,6 +214,8 @@ func (w *World) Understand(u *utter, npc *Actor) (Intent, *Actor) {
 		return IInsult, nil
 	case u.any("thanks", "thank", "thx", "ty", "appreciate", "grateful"):
 		return IThanks, nil
+	case u.any("walk out", "court me", "go out with me", "be my partner", "marry me", "will you marry", "be mine", "date me", "be together", "be my wife", "be my husband", "be my spouse"):
+		return IRomance, nil
 	case u.any("beautiful", "handsome", "gorgeous", "pretty", "cute", "love you", "kiss", "marry me", "date", "attractive", "lovely eyes", "fancy you"):
 		return IFlirt, nil
 	case u.any("buy", "sell", "trade", "shop", "wares", "goods", "prices", "for sale", "what do you sell", "selling") && !where:
@@ -349,6 +352,16 @@ func (w *World) Converse(npc *Actor, said string) (string, string) {
 		return w.voice(npc, pickStr(w, "Well! I don't have to listen to this.", "How rude.", "...I think you should go."), in), "#end"
 	case IFlirt:
 		return say(w.flirtReply(npc, child))
+	case IRomance:
+		switch {
+		case r.Romance == RomMarried:
+			return say("We're already married, you daft thing.")
+		case r.Romance == RomEngaged:
+			return say("I already said yes! Restday, at the chapel.")
+		case r.Romance == RomCourting && p.P.Courting == npc.ID:
+			return say(w.Propose(npc))
+		}
+		return say(w.AskCourt(npc))
 	case ITrade:
 		if why := w.RefusesService(npc); why != "" {
 			return say(why)

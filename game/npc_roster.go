@@ -64,7 +64,7 @@ func rosterDefs() []npcDef {
 		{"Mira Venn", "Scholar", "she", 34, RoleScholar, ap(Look{Race: Duskborn, Build: 0, Skin: 0xb7a2c9, Hair: HairSwept, HairC: 0x2b2424, Eye: 0x8a4ad0, Top: TopRobe, C1: 0x5a2a5a, C2: 0xd9a23a, Mark: 4}),
 			Traits{Social: 0.35, Diligent: 0.8, Brave: 0.6, Temper: 0.3, Curious: 1, Pious: 0.1, Generous: 0.5, Cheer: 0.4}, "Venn Archive", "Venn Archive", 0,
 			[]ItemID{IBook, ICrystal, IShard}, []ItemID{IAle}, "A Duskborn scholar of old magic. Some villagers still cross the street when she passes.", 0, 80},
-		{"Captain Rhea Stonehart", "Warden Captain", "she", 39, RoleWarden, ap(Look{Race: Stoneborn, Build: 1, Skin: 0x9a9a8c, Hair: HairPony, HairC: 0xd0692e, Eye: 0xd0901e, Top: TopArmor, C1: 0x3c6eb8, C2: 0xe0c060, Cape: true, CapeC: 0x2a4a8a}),
+		{"Captain Rhea Stonehart", "Warden Captain", "she", 96, RoleWarden, ap(Look{Race: Stoneborn, Build: 1, Skin: 0x9a9a8c, Hair: HairPony, HairC: 0xd0692e, Eye: 0xd0901e, Top: TopArmor, C1: 0x3c6eb8, C2: 0xe0c060, Cape: true, CapeC: 0x2a4a8a}),
 			Traits{Social: 0.4, Diligent: 0.9, Brave: 1, Temper: 0.5, Curious: 0.4, Pious: 0.4, Generous: 0.4, Cheer: 0.3}, "Warden Post", "Warden Post", 2,
 			[]ItemID{ISword, IIronIngot, IStew}, []ItemID{IFlowers}, "Commands the Thistledown Wardens. Stern, fair, and very hard to impress.", 0, 100},
 		{"Tobin Reed", "Warden", "he", 24, RoleWarden, ap(Look{Build: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0xe8c46a, Eye: 0x3a9a55, Top: TopArmor, C1: 0x3c6eb8, C2: 0xe0c060}),
