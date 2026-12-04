@@ -3,9 +3,11 @@
 ## 0.3.0-pre — the living realm
 
 Art pipeline (new)
+- Replace any art without rebuilding: PNGs (single sprites, or sheets with JSON manifests) in an `art` folder beside Everwoven.exe override the built-in art of the same slot at startup; the same files in `assets/art/` are compiled into the official build. Recoloured families (characters, trees, ground, walls, windows, doors, roofs) use exact key colours from `assets/palettes.json`; any other colour is kept as painted. Portraits (`portrait_<npc>`), item icons (`icon_<item>`), every prop and furniture kind or named object (`prop_<slot>`) and low-poly models (`model_<slot>.obj` + `.png`, Wavefront OBJ) are replaceable too.
+- `Everwoven.exe --artkit DIR` writes the art kit: editable PNG sheets with manifests, every prop/icon/portrait slot, key palettes (.gpl, JSON, swatch), guides and ART_SPEC.md. Exporting and re-importing the sheets reproduces the game pixel for pixel (tested).
 - Hand-authored pixel art now replaces code-drawn art where it exists. Sprites are drawn pixel by pixel in `assets/*.pxl` (grids of palette classes: skin, hair shade, cloth light, outline…), compiled into the exe and recoloured per character, the way handheld games palette-swap sprites. `tools/pxl.py` checks them, exports PNG sheets and imports PNGs painted with its preview palette, so a pixel artist can work in Aseprite, LibreSprite or Piskel.
-- Authored so far: three heads (short, long, bald) in three facings; tunic, apron and dress bodies with a stand and two walk steps per facing; round, pine and birch trees (two variants each) with seasonal recolouring and a wind frame; a hedge ball.
-- Still code-drawn, to be replaced: hats, beards and race features (layered over the authored heads), bodies for work/sit/attack poses, armour, children and giant-kin, props, furniture, building textures, ground and portraits.
+- Authored so far: five heads (short, messy, long, bun, bald) in three facings; tunic, apron and dress bodies with a stand and two walk steps per facing (plate armour recolours the tunic); round, pine and birch trees (two variants each) with seasonal recolouring and a wind frame; a hedge; ground tiles (grass, path, paving, wood and stone floors); wall materials (plaster, stone, planks, brick), windows, shutters and doors for the building facades.
+- Still code-drawn, to be replaced: hats, beards and race features (layered over the authored heads), bodies for work/sit/attack poses, children and giant-kin, props, furniture, roofs, timber framing, water, cliffs and portraits.
 - Talk window, dialogue in white message windows, staffed market stalls, flower meadows, woods in packed masses, tall-grass patches.
 
 Visuals

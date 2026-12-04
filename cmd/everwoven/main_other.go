@@ -18,7 +18,16 @@ import (
 func main() {
 	out := flag.String("out", "shots", "screenshot directory")
 	script := flag.String("script", "tour", "scenario: tour|title|create|day")
+	artkit := flag.String("artkit", "", "write the art kit (editable PNG sheets, slots, palettes, guides) to this folder and exit")
 	flag.Parse()
+	if *artkit != "" {
+		if err := game.ExportArtKit(*artkit); err != nil {
+			fmt.Println("error:", err)
+			os.Exit(1)
+		}
+		fmt.Println("art kit written to", *artkit)
+		return
+	}
 	os.MkdirAll(*out, 0o755)
 	dir, _ := os.MkdirTemp("", "everwoven")
 	set := game.LoadSettings(dir)

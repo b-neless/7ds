@@ -352,6 +352,9 @@ func (g *Game) DrawWorld(fb *Img) {
 				continue
 			}
 			art := o.Art.seasonal()
+			if ov := objOverride(o); ov != nil {
+				art = ov
+			}
 			img := art.Frames[0]
 			sx := ap(o.X) - art.OX - vx0
 			sy := ap(o.Y) - art.OY - vy0
@@ -426,6 +429,9 @@ func (g *Game) DrawWorld(fb *Img) {
 			continue
 		}
 		art := o.Art.seasonal()
+		if ov := objOverride(o); ov != nil {
+			art = ov
+		}
 		fr := 0
 		if len(art.Frames) > 1 {
 			fr = int(o.Anim) % len(art.Frames)

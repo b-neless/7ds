@@ -2,3 +2,6 @@ build/
 *.exe
 /out/
 /shots/
+
+# third-party reference material for art study: never committed or shipped
+references/

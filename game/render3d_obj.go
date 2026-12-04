@@ -39,7 +39,14 @@ func (g *Game) drawObjects3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 		if o.X < X0 || o.X > X1 || o.Y < Z0 || o.Y > Z1 || !g.objectVisible3D(m, o) {
 			continue
 		}
-		if o.Kind == OWell && o.Name == "Fountain" {
+		if ms := objModel(o); ms != nil {
+			// a supplied low-poly model replaces the sprite
+			s.r.Cull = false
+			s.draw(ms, o.X, m.GroundY(o.X, o.Y), o.Y)
+			s.r.Cull = true
+			continue
+		}
+		if o.Kind == OWell && o.Name == "Fountain" && objOverride(o) == nil {
 			g.drawFountain(s, m, o)
 			continue
 		}
@@ -51,6 +58,9 @@ func (g *Game) drawObjects3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 			}
 		}
 		art := o.Art.seasonal()
+		if ov := objOverride(o); ov != nil {
+			art = ov
+		}
 		fr := 0
 		if len(art.Frames) > 1 {
 			fr = int(o.Anim) % len(art.Frames)

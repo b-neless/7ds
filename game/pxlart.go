@@ -2,7 +2,12 @@ package game
 
 import (
 	"bufio"
+	"encoding/json"
+	"image"
+	"image/png"
 	"io/fs"
+	"os"
+	"path/filepath"
 	"strings"
 
 	"github.com/b-neless/7ds/assets"
@@ -17,64 +22,298 @@ import (
 // warm one instead of flat black.
 
 type pxlSprite struct {
-	w, h int
-	px   []byte
+	w, h   int
+	px     []byte   // palette class per pixel; '.' transparent, '#' a literal colour
+	lit    []uint32 // literal colours where px is '#'
+	ax, ay int      // anchor, if the manifest gave one
+	anchor bool
+	src    string // where it came from, for the art report
 }
 
 var pxlSprites map[string]*pxlSprite
 
+func (sp *pxlSprite) empty() bool {
+	for _, c := range sp.px {
+		if c != '.' {
+			return false
+		}
+	}
+	return true
+}
+
+// Art is loaded in layers, each replacing sprites of the same name from the
+// one before: the .pxl sources, then PNG art compiled in from assets/art,
+// then PNG art in an "art" folder beside the exe (or in the working
+// folder), so new artwork shows up in the game without rebuilding.
 func loadPxl() {
 	if pxlSprites != nil {
 		return
 	}
 	pxlSprites = map[string]*pxlSprite{}
+	loadKeyPalettes()
 	files, _ := fs.Glob(assets.FS, "*.pxl")
 	for _, f := range files {
-		data, err := assets.FS.ReadFile(f)
+		if data, err := assets.FS.ReadFile(f); err == nil {
+			parsePxl(string(data), f)
+		}
+	}
+	if sub, err := fs.Sub(assets.FS, "art"); err == nil {
+		loadArtDir(sub, "built-in art/")
+	}
+	for _, dir := range artDirs() {
+		loadArtDir(os.DirFS(dir), dir+string(os.PathSeparator))
+	}
+}
+
+func parsePxl(data, src string) {
+	var name string
+	var rows []string
+	flush := func() {
+		if name != "" && len(rows) > 0 {
+			sp := &pxlSprite{w: len(rows[0]), h: len(rows), src: src}
+			for _, r := range rows {
+				for i := 0; i < sp.w; i++ {
+					c := byte('.')
+					if i < len(r) {
+						c = r[i]
+					}
+					sp.px = append(sp.px, c)
+				}
+			}
+			pxlSprites[name] = sp
+		}
+		name, rows = "", nil
+	}
+	sc := bufio.NewScanner(strings.NewReader(data))
+	for sc.Scan() {
+		line := strings.TrimRight(sc.Text(), "\r")
+		switch {
+		case strings.HasPrefix(line, "#"):
+		case strings.HasPrefix(line, "@"):
+			flush()
+			name = strings.Fields(line[1:])[0]
+		case strings.TrimSpace(line) == "":
+			flush()
+		default:
+			if name != "" {
+				rows = append(rows, strings.TrimSpace(line))
+			}
+		}
+	}
+	flush()
+}
+
+// artDirs: the folders searched for replacement art at startup.
+func artDirs() []string {
+	var out []string
+	seen := map[string]bool{}
+	add := func(d string) {
+		if d == "" {
+			return
+		}
+		if abs, err := filepath.Abs(d); err == nil {
+			d = abs
+		}
+		if st, err := os.Stat(d); err == nil && st.IsDir() && !seen[d] {
+			seen[d] = true
+			out = append(out, d)
+		}
+	}
+	if exe, err := os.Executable(); err == nil {
+		add(filepath.Join(filepath.Dir(exe), "art"))
+	}
+	add("art")
+	if d := os.Getenv("EVERWOVEN_ART"); d != "" {
+		add(d)
+	}
+	return out
+}
+
+// artManifest describes a sprite sheet: which rectangles are which sprites.
+type artManifest struct {
+	Image   string `json:"image"`
+	Sprites []struct {
+		Name       string `json:"name"`
+		X, Y, W, H int
+		AX         *int `json:"ax"`
+		AY         *int `json:"ay"`
+	} `json:"sprites"`
+}
+
+func loadArtDir(fsys fs.FS, label string) {
+	// single sprites: NAME.png
+	pngs, _ := fs.Glob(fsys, "*.png")
+	sheets := map[string]bool{}
+	mans, _ := fs.Glob(fsys, "*.json")
+	for _, mf := range mans {
+		data, err := fs.ReadFile(fsys, mf)
 		if err != nil {
 			continue
 		}
-		var name string
-		var rows []string
-		flush := func() {
-			if name != "" && len(rows) > 0 {
-				sp := &pxlSprite{w: len(rows[0]), h: len(rows)}
-				for _, r := range rows {
-					for i := 0; i < sp.w; i++ {
-						c := byte('.')
-						if i < len(r) {
-							c = r[i]
-						}
-						sp.px = append(sp.px, c)
-					}
-				}
-				pxlSprites[name] = sp
-			}
-			name, rows = "", nil
+		var man artManifest
+		if json.Unmarshal(data, &man) != nil || man.Image == "" {
+			continue
 		}
-		sc := bufio.NewScanner(strings.NewReader(string(data)))
-		for sc.Scan() {
-			line := strings.TrimRight(sc.Text(), "\r")
-			switch {
-			case strings.HasPrefix(line, "#"):
-			case strings.HasPrefix(line, "@"):
-				flush()
-				name = strings.Fields(line[1:])[0]
-			case strings.TrimSpace(line) == "":
-				flush()
-			default:
-				if name != "" {
-					rows = append(rows, strings.TrimSpace(line))
-				}
-			}
+		img := readPNG(fsys, man.Image)
+		if img == nil {
+			continue
 		}
-		flush()
+		sheets[man.Image] = true
+		for _, s := range man.Sprites {
+			sp := spriteFromImage(img, s.Name, s.X, s.Y, s.W, s.H)
+			if sp == nil || sp.empty() {
+				continue // a blank cell keeps the built-in art
+			}
+			if s.AX != nil && s.AY != nil {
+				sp.ax, sp.ay, sp.anchor = *s.AX, *s.AY, true
+			}
+			sp.src = label + man.Image
+			pxlSprites[s.Name] = sp
+		}
+	}
+	for _, f := range pngs {
+		if sheets[f] {
+			continue
+		}
+		img := readPNG(fsys, f)
+		if img == nil {
+			continue
+		}
+		name := strings.TrimSuffix(f, ".png")
+		if sp := spriteFromImage(img, name, 0, 0, img.Bounds().Dx(), img.Bounds().Dy()); sp != nil && !sp.empty() {
+			sp.src = label + f
+			pxlSprites[name] = sp
+		}
 	}
 }
+
+func readPNG(fsys fs.FS, name string) image.Image {
+	f, err := fsys.Open(name)
+	if err != nil {
+		return nil
+	}
+	defer f.Close()
+	img, err := png.Decode(f)
+	if err != nil {
+		return nil
+	}
+	return img
+}
+
+// spriteFromImage turns a rectangle of a PNG into a sprite: key colours of
+// the sprite's family become recolourable classes, other colours are kept.
+func spriteFromImage(img image.Image, name string, x0, y0, w, h int) *pxlSprite {
+	if w <= 0 || h <= 0 {
+		return nil
+	}
+	keys := keyPalFor(name)
+	b := img.Bounds()
+	sp := &pxlSprite{w: w, h: h, px: make([]byte, w*h), lit: make([]uint32, w*h)}
+	for y := 0; y < h; y++ {
+		for x := 0; x < w; x++ {
+			i := y*w + x
+			sp.px[i] = '.'
+			X, Y := b.Min.X+x0+x, b.Min.Y+y0+y
+			if X >= b.Max.X || Y >= b.Max.Y {
+				continue
+			}
+			r, g, bb, a := img.At(X, Y).RGBA()
+			if a < 0x8000 {
+				continue
+			}
+			// un-premultiply
+			r, g, bb = r*0xffff/a, g*0xffff/a, bb*0xffff/a
+			rgb := [3]uint8{uint8(r >> 8), uint8(g >> 8), uint8(bb >> 8)}
+			if c, ok := keys[rgb]; ok {
+				sp.px[i] = c
+				continue
+			}
+			sp.px[i] = '#'
+			sp.lit[i] = 0xff000000 | uint32(rgb[0])<<16 | uint32(rgb[1])<<8 | uint32(rgb[2])
+		}
+	}
+	return sp
+}
+
+// key palettes, from assets/palettes.json
+var (
+	keyPals     map[string]map[[3]uint8]byte
+	keyPalRGB   map[string]map[byte]uint32
+	keyPrefixes [][2]string
+)
+
+func loadKeyPalettes() {
+	keyPals = map[string]map[[3]uint8]byte{}
+	keyPalRGB = map[string]map[byte]uint32{}
+	data, err := assets.FS.ReadFile("palettes.json")
+	if err != nil {
+		return
+	}
+	var doc struct {
+		Prefixes [][2]string                  `json:"prefixes"`
+		Families map[string]map[string][3]int `json:"families"`
+	}
+	if json.Unmarshal(data, &doc) != nil {
+		return
+	}
+	keyPrefixes = doc.Prefixes
+	for fam, cls := range doc.Families {
+		m := map[[3]uint8]byte{}
+		rgb := map[byte]uint32{}
+		for k, v := range cls {
+			if len(k) != 1 {
+				continue
+			}
+			m[[3]uint8{uint8(v[0]), uint8(v[1]), uint8(v[2])}] = k[0]
+			rgb[k[0]] = 0xff000000 | uint32(v[0])<<16 | uint32(v[1])<<8 | uint32(v[2])
+		}
+		keyPals[fam] = m
+		keyPalRGB[fam] = rgb
+	}
+}
+
+func artFamily(name string) string {
+	for _, p := range keyPrefixes {
+		if strings.HasPrefix(name, p[0]) {
+			return p[1]
+		}
+	}
+	return ""
+}
+
+func keyPalFor(name string) map[[3]uint8]byte { return keyPals[artFamily(name)] }
 
 func pxl(name string) *pxlSprite {
 	loadPxl()
 	return pxlSprites[name]
+}
+
+// artSlug turns a display name into an art slot name: "Marta Hollis" ->
+// "marta_hollis".
+func artSlug(s string) string {
+	var b strings.Builder
+	for _, r := range strings.ToLower(s) {
+		switch {
+		case r >= 'a' && r <= 'z' || r >= '0' && r <= '9':
+			b.WriteRune(r)
+		case r == ' ' || r == '-' || r == '_':
+			b.WriteByte('_')
+		}
+	}
+	return strings.Trim(b.String(), "_")
+}
+
+// spriteImage renders a sprite in its family's default colours (or as
+// painted, for literal art like portraits, icons and props).
+func spriteImage(name string) *Img {
+	sp := pxl(name)
+	if sp == nil {
+		return nil
+	}
+	img := e.NewImage(sp.w, sp.h)
+	pal := pxlPalette(keyPalRGB[artFamily(name)])
+	drawPxl(img, sp, 0, 0, pal, false, false)
+	return img
 }
 
 // pxlPalette maps classes to colours for one character.
@@ -88,6 +327,10 @@ func lookPalette(l *Look) pxlPalette {
 	}
 	blush := e.Mix(skin, e.Hex(0xc84848), 0.42)
 	pants, boots := e.Hex(l.Pants), e.Hex(l.Boots)
+	if l.Top == TopArmor {
+		// plate over the tunic shape: steel body and greaves
+		c1, pants, boots = e.Hex(0xb4bcc8), e.Hex(0x8a93a0), e.Hex(0x6a7280)
+	}
 	return pxlPalette{
 		's': skin, 'S': e.Shade(skin, 0.82), 'q': e.Lighten(skin, 0.14), 'r': blush,
 		'h': hair, 'H': e.Shade(hair, 0.74), 'j': e.Lighten(hair, 0.26), 'J': e.Shade(hair, 0.55),
@@ -115,6 +358,13 @@ func drawPxl(img *Img, sp *pxlSprite, ox, oy int, pal pxlPalette, blink, flip bo
 		}
 		return sp.px[y*sp.w+x]
 	}
+	colOf := func(c byte, x, y int) (uint32, bool) {
+		if c == '#' {
+			return sp.lit[y*sp.w+x], true
+		}
+		v, ok := pal[c]
+		return v, ok
+	}
 	for y := 0; y < sp.h; y++ {
 		for x := 0; x < sp.w; x++ {
 			c := at(x, y)
@@ -127,21 +377,17 @@ func drawPxl(img *Img, sp *pxlSprite, ox, oy int, pal pxlPalette, blink, flip bo
 			var col uint32
 			if c == 'k' {
 				// outline tinted toward the deepest neighbouring colour
-				nb := byte(0)
+				col = e.Hex(pxlInk)
 				for _, d := range [4][2]int{{0, 1}, {0, -1}, {1, 0}, {-1, 0}} {
 					if n := at(x+d[0], y+d[1]); n != '.' && n != 'k' {
-						nb = n
+						if b, ok := colOf(n, x+d[0], y+d[1]); ok {
+							col = e.Mix(e.Shade(b, 0.45), e.Hex(pxlInk), 0.55)
+						}
 						break
 					}
 				}
-				col = e.Hex(pxlInk)
-				if nb != 0 {
-					if b, ok := pal[nb]; ok {
-						col = e.Mix(e.Shade(b, 0.45), e.Hex(pxlInk), 0.55)
-					}
-				}
 			} else {
-				v, ok := pal[c]
+				v, ok := colOf(c, x, y)
 				if !ok {
 					continue
 				}
@@ -170,6 +416,10 @@ func headStyle(l *Look) string {
 		return "long"
 	case HairBald:
 		return "bald"
+	case HairMessy, HairMohawk:
+		return "messy"
+	case HairBun:
+		return "bun"
 	}
 	return "short"
 }
@@ -178,8 +428,6 @@ func bodyStyle(l *Look) string {
 	switch l.Top {
 	case TopDress, TopRobe:
 		return "dress"
-	case TopArmor:
-		return ""
 	case TopApron, TopSmock:
 		return "apron"
 	}
@@ -192,6 +440,8 @@ func dirName(dir int) string {
 		return "up"
 	case DirDown:
 		return "down"
+	case DirRight:
+		return "right"
 	}
 	return "left"
 }
@@ -222,10 +472,18 @@ func drawAuthoredHead(img *Img, l *Look, dir int, headY int, blink bool) {
 	pal := lookPalette(l)
 	name := "head_" + headStyle(l) + "_" + dirName(dir)
 	sp := pxl(name)
-	if sp == nil {
-		sp = pxl("head_short_" + dirName(dir))
+	flip := false
+	if sp == nil && dir == DirRight {
+		sp, flip = pxl("head_"+headStyle(l)+"_left"), true
 	}
-	drawPxl(img, sp, 7, headY, pal, blink, false)
+	if sp == nil {
+		sp, flip = pxl("head_short_"+dirName(dir)), false
+	}
+	if sp == nil {
+		sp, flip = pxl("head_short_left"), dir == DirRight
+	}
+	// taller heads (a bun) grow upward from the same crown line
+	drawPxl(img, sp, 7, headY-(sp.h-16), pal, blink, flip)
 	// code-drawn details on their own outlined layer
 	over := e.NewImage(img.W, img.H)
 	top := headY + 3
@@ -267,7 +525,8 @@ func drawAuthoredHead(img *Img, l *Look, dir int, headY int, blink bool) {
 // paintAuthored builds an overworld frame from the hand-drawn set.
 // kind: 0 standing, 1 and 2 the two steps; bob lowers the head (breathing).
 func paintAuthored(l *Look, dir, kind, bob int, blink bool) *Img {
-	if dir == DirRight {
+	if dir == DirRight && pxl("body_"+bodyStyle(l)+"_right_"+string(rune('0'+kind))) == nil {
+		// facing right is facing left mirrored, unless right-facing art was supplied
 		return paintAuthored(l, DirLeft, kind, bob, blink).FlippedX()
 	}
 	img := e.NewImage(32, 32)
@@ -373,8 +632,25 @@ func authoredTree(kind int, seed uint32) *Art {
 	}
 	pal := pxlPalette{'1': ramp[0], '2': ramp[1], '3': ramp[2], '4': ramp[3],
 		't': e.Hex(0x8a5a34), 'T': e.Hex(0x5e3c24), 'a': e.Hex(0xece8dc), 'A': e.Hex(0xb8b4a8), 'n': e.Hex(0x3c3c42)}
-	img := e.NewImage(sp.w, sp.h)
-	drawPxl(img, sp, 0, 0, pal, false, seed%4 >= 2)
+	full := e.NewImage(sp.w, sp.h)
+	drawPxl(full, sp, 0, 0, pal, false, seed%4 >= 2)
+	// drop empty rows above the crown (sheet cells are taller than most trees)
+	top := 0
+	for top < sp.h-1 {
+		empty := true
+		for x := 0; x < sp.w; x++ {
+			if full.At(x, top)>>24 != 0 {
+				empty = false
+				break
+			}
+		}
+		if !empty {
+			break
+		}
+		top++
+	}
+	img := e.NewImage(sp.w, sp.h-top)
+	img.DrawRegion(full, 0, top, sp.w, sp.h-top, 0, 0)
 	if kind == 3 {
 		// apples among the leaves
 		for i, pt := range [][2]int{{9, 12}, {19, 10}, {14, 18}, {23, 20}, {7, 22}, {17, 25}, {11, 28}, {21, 29}} {
@@ -392,8 +668,8 @@ func authoredTree(kind int, seed uint32) *Art {
 	// a second frame with the crown leaning a pixel in the wind
 	sway := e.NewImage(img.W, img.H)
 	sway.Draw(img, 0, 0)
-	top := img.H / 3
-	for y := 0; y < top; y++ {
+	crown := img.H / 3
+	for y := 0; y < crown; y++ {
 		for x := img.W - 1; x >= 0; x-- {
 			c := uint32(0)
 			if x > 0 {
@@ -402,14 +678,17 @@ func authoredTree(kind int, seed uint32) *Art {
 			sway.Pix[y*img.W+x] = c
 		}
 	}
-	base := sp.h - 2
-	for y := sp.h - 1; y > 0; y-- {
+	ax, base := sp.w/2, img.H-2
+	for y := img.H - 1; y > 0; y-- {
 		if img.At(sp.w/2, y)>>24 != 0 {
 			base = y
 			break
 		}
 	}
-	return &Art{Frames: []*Img{img, sway}, OX: sp.w / 2, OY: base, Native: true, Plant: treePlant(kind)}
+	if sp.anchor {
+		ax, base = sp.ax, sp.ay-top
+	}
+	return &Art{Frames: []*Img{img, sway}, OX: ax, OY: base, Native: true, Plant: treePlant(kind)}
 }
 
 // pxl2x renders an authored sprite at double size, so it can stand in for
@@ -439,8 +718,11 @@ func tilePx(name string, px, py int, r1, r2, r3, r4 uint32) (uint32, bool) {
 	if sp == nil {
 		return 0, false
 	}
-	c := sp.px[(py%sp.h)*sp.w+px%sp.w]
+	i := (py%sp.h)*sp.w + px%sp.w
+	c := sp.px[i]
 	switch c {
+	case '#':
+		return sp.lit[i], true
 	case '1':
 		return r1, true
 	case '2':
@@ -451,4 +733,138 @@ func tilePx(name string, px, py int, r1, r2, r3, r4 uint32) (uint32, bool) {
 		return r4, true
 	}
 	return 0, false
+}
+
+// ---------------------------------------------------------------------------
+// Replacement hooks for art that has no authored sprite yet. Each looks up a
+// named slot; if an artist has supplied that slot, it is used everywhere the
+// thing is drawn, otherwise the built-in art stays.
+
+var kindSlugs = map[ObjKind]string{
+	OFlowers: "flowers", OGrass: "tall_grass", OFence: "fence", OLamp: "lamp", OSack: "sack", OHay: "hay",
+	OCart: "cart", OBanner: "banner", OGrave: "grave", ORail: "rail", ORug: "rug", OPlant: "planter",
+	OCandle: "candle", ORack: "rack", OBars: "bars", OStage: "stage", ORockWall: "rock_wall", OFire: "fire", ORuin: "ruin",
+}
+
+func kindSlug(k ObjKind) string {
+	if s, ok := kindSlugs[k]; ok {
+		return s
+	}
+	if n, ok := objNames[k]; ok {
+		return artSlug(n)
+	}
+	return ""
+}
+
+var propArtCache = map[string]*Art{}
+
+// propOverride: art for slot prop_<name> (or prop_<name>_0, _1... for
+// animation frames). Anchor: the manifest's, else the bottom centre.
+func propOverride(slot string) *Art {
+	if a, ok := propArtCache[slot]; ok {
+		return a
+	}
+	var frames []*Img
+	var sp *pxlSprite
+	if s := pxl(slot); s != nil {
+		sp = s
+		frames = append(frames, spriteImage(slot))
+	} else {
+		for i := 0; ; i++ {
+			n := slot + "_" + itoa(i)
+			s := pxl(n)
+			if s == nil {
+				break
+			}
+			if sp == nil {
+				sp = s
+			}
+			frames = append(frames, spriteImage(n))
+		}
+	}
+	var a *Art
+	if sp != nil {
+		ax, ay := sp.w/2, sp.h-1
+		if sp.anchor {
+			ax, ay = sp.ax, sp.ay
+		}
+		a = &Art{Frames: frames, OX: ax, OY: ay, Native: true}
+	}
+	propArtCache[slot] = a
+	return a
+}
+
+// objOverride: replacement art for an object, by its own name first
+// ("prop_fish_stall"), then by its kind ("prop_market_stall").
+func objOverride(o *Object) *Art {
+	if o.Kind == OTree {
+		return nil // trees have their own slots
+	}
+	if o.Name != "" {
+		if a := propOverride("prop_" + artSlug(o.Name)); a != nil {
+			return a
+		}
+	}
+	if k := kindSlug(o.Kind); k != "" {
+		return propOverride("prop_" + k)
+	}
+	return nil
+}
+
+// portraitOverride: portrait_<npc_name> (and _talk while speaking), 80x80.
+func portraitOverride(a *Actor, talking bool) *Img {
+	if a == nil {
+		return nil
+	}
+	base := "portrait_" + artSlug(a.Name)
+	if talking {
+		if img := spriteImage(base + "_talk"); img != nil {
+			return img
+		}
+	}
+	return spriteImage(base)
+}
+
+// actorPortrait is the dialogue portrait for anyone: supplied art if there
+// is some, otherwise the built-in one.
+func actorPortrait(a *Actor, talking bool, mood int) *Img {
+	if img := portraitOverride(a, talking); img != nil {
+		return img
+	}
+	if a == nil || a.Sheet == nil {
+		return nil
+	}
+	return a.Sheet.Portrait(talking, mood)
+}
+
+// iconOverride: icon_<item_name>, 16x16.
+func iconOverride(id ItemID) *Img {
+	if Items[id] == nil {
+		return nil
+	}
+	return spriteImage("icon_" + artSlug(Items[id].Name))
+}
+
+// roofOverride: roof_shingle, roof_thatch or roof_slate, recoloured to the
+// building's roof colour through the roof key palette.
+func roofOverride(st BStyle) *Img {
+	name := []string{"roof_shingle", "roof_thatch", "roof_slate"}[st.Roof%3]
+	sp := pxl(name)
+	if sp == nil {
+		return nil
+	}
+	rc := e.Hex(st.RoofC)
+	pal := pxlPalette{'1': e.Shade(rc, 0.52), '2': e.Shade(rc, 0.66), '3': rc, '4': e.Lighten(rc, 0.22),
+		'5': e.Lighten(rc, 0.08), '6': e.Shade(rc, 0.88)}
+	img := e.NewImage(sp.w, sp.h)
+	drawPxl(img, sp, 0, 0, pal, false, false)
+	return img
+}
+
+// resetArt forgets loaded art so the next lookup reloads every layer (used by
+// tests; the game loads art once at startup).
+func resetArt() {
+	pxlSprites = nil
+	propArtCache = map[string]*Art{}
+	modelCache = map[string]*mesh3{}
 }

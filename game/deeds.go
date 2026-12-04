@@ -154,7 +154,7 @@ func (m *JournalMenu) drawFamily(g *Game, fb *Img, dx int) {
 	}
 	a := r.a
 	if a.Sheet != nil {
-		pt := a.Sheet.Portrait(false, 0)
+		pt := actorPortrait(a, false, 0)
 		fb.FillRect(dx-1, 65, pt.W+2, pt.H+2, uiFrame)
 		fb.FillRect(dx, 66, pt.W, pt.H, e.Hex(0x2a3a52))
 		fb.Draw(pt, dx, 66)

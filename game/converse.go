@@ -1284,7 +1284,7 @@ func (m *TalkPanel) Draw(g *Game, fb *Img) {
 		if m.NPC.NPC != nil {
 			_, mood = m.NPC.NPC.Mood()
 		}
-		pt := m.NPC.Sheet.Portrait(int(m.t*6)%2 == 0 && m.NPC.BubbleT > 0, mood)
+		pt := actorPortrait(m.NPC, int(m.t*6)%2 == 0 && m.NPC.BubbleT > 0, mood)
 		fb.Draw(pt, talkX+10, talkY+12)
 		m.tx = talkX + 10 + pt.W + 10
 	}

@@ -381,6 +381,9 @@ func innerWallTex(st BStyle) *Img {
 func roofTex(st BStyle) *Img {
 	key := "roof2" + itoa(st.Roof) + itoa(int(st.RoofC))
 	return cachedTex(key, func() *Img {
+		if img := roofOverride(st); img != nil {
+			return img
+		}
 		rc := e.Hex(st.RoofC)
 		dark := e.Shade(rc, 0.52)
 		line := e.Shade(rc, 0.66)

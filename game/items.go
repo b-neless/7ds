@@ -199,6 +199,9 @@ func init() {
 	for id := ItemID(1); id < NumItems; id++ {
 		if Items[id] != nil {
 			Items[id].Icon = paintIcon(id)
+			if ov := iconOverride(id); ov != nil {
+				Items[id].Icon = ov
+			}
 		}
 	}
 	initGear()

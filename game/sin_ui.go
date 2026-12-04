@@ -824,7 +824,7 @@ func (g *Game) drawSinPeople(fb *Img, x, y, pw int) {
 	if s.npcSel != nil {
 		a := s.npcSel
 		if a.Sheet != nil {
-			pt := a.Sheet.Portrait(false, 0)
+			pt := actorPortrait(a, false, 0)
 			fb.Draw(pt, x+pw-pt.W-4, y)
 		}
 		lines := strings.Split(g.W.Profile(a), "\n")

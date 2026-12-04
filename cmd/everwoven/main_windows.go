@@ -711,6 +711,20 @@ func main() {
 	copyOldSaves(saveDir, filepath.Join(dir, "LegendsOfHearthmoor"))
 	os.MkdirAll(saveDir, 0o755)
 	selftest := len(os.Args) > 1 && os.Args[1] == "--selftest"
+	if len(os.Args) > 1 && (os.Args[1] == "--artkit" || os.Args[1] == "-artkit") {
+		// Everwoven.exe --artkit [folder]: write the art kit and exit
+		out := "art_kit"
+		if len(os.Args) > 2 {
+			out = os.Args[2]
+		}
+		if err := game.ExportArtKit(out); err != nil {
+			messageBox("Everwoven", "Could not write the art kit: "+err.Error())
+			os.Exit(1)
+		}
+		abs, _ := filepath.Abs(out)
+		messageBox("Everwoven", "Art kit written to:\n"+abs+"\n\nSee ART_SPEC.md inside it.")
+		return
+	}
 	defer func() {
 		if r := recover(); r != nil {
 			msg := fmt.Sprintf("Everwoven crashed:\n\n%v\n\n%s", r, debug.Stack())

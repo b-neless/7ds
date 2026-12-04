@@ -756,7 +756,7 @@ func (d *Dialogue) Draw(g *Game, fb *Img) {
 	if d.Who != nil && d.Who.Sheet != nil {
 		// the speaker's portrait stands on the window's left end
 		talking := int(d.shown) < len(d.pages[d.page]) && int(g.Time*8)%2 == 0
-		pt := d.Who.Sheet.Portrait(talking, d.mood)
+		pt := actorPortrait(d.Who, talking, d.mood)
 		px, py := x+4, y-12
 		fb.FillRect(px-1, py-1, 84, 86, dsEdge)
 		fb.FillRect(px, py, 82, 84, dsBand)
@@ -925,7 +925,7 @@ func (m *Wheel) Draw(g *Game, fb *Img) {
 		if n != nil {
 			_, mood = n.Mood()
 		}
-		pt := npc.Sheet.Portrait(false, mood)
+		pt := actorPortrait(npc, false, mood)
 		fb.FillRect(cx0+8, cy0+10, 82, 84, dsBand)
 		fb.FillRect(cx0+9, cy0+11, 80, 82, e.Hex(0xcfe0ee))
 		fb.FillRect(cx0+9, cy0+60, 80, 33, e.Hex(0xb8cce0))
@@ -2014,7 +2014,7 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 			a := ps[m.l.sel]
 			n := a.NPC
 			r := n.R(w.Player.ID)
-			pt := a.Sheet.Portrait(false, 0)
+			pt := actorPortrait(a, false, 0)
 			fb.FillRect(dx-1, 65, pt.W+2, pt.H+2, uiFrame)
 			fb.FillRect(dx, 66, pt.W, pt.H, e.Hex(0x2a3a52))
 			fb.Draw(pt, dx, 66)

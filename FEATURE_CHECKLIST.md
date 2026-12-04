@@ -6,7 +6,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Feature | Status | Notes |
 |---|---|---|
 | Single standalone Windows `.exe`, no installer/runtime/zip | Done | Pure Go, no cgo; hand-authored sprites embedded, the rest of the art and all audio generated at startup (~4 MB) |
-| Hand-authored art pipeline | Partial | `assets/*.pxl` + `tools/pxl.py`; authored: walking/standing characters (3 heads, 3 bodies), trees, a hedge. Everything else is still code-drawn (see CHANGELOG) |
+| Hand-authored art pipeline | Partial | `assets/*.pxl` + `tools/pxl.py`; authored: walking/standing characters (5 heads, 3 bodies + armour recolour), trees, hedge, ground tiles, wall materials, windows, shutters, doors. Hats, beards, other poses, props, furniture, roofs, water and portraits are still code-drawn (see CHANGELOG) |
 | Offline single-player | Done | No network code at all |
 | Native window, integer pixel scaling, letterboxing | Done | Win32 + GDI `StretchDIBits` |
 | Windowed / borderless fullscreen, F11 / Alt+Enter | Done | |
