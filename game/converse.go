@@ -51,6 +51,8 @@ const (
 	IRealm
 	ISickness
 	IRomance
+	ICompanion
+	IDismiss
 	IUnknown
 )
 
@@ -214,6 +216,10 @@ func (w *World) Understand(u *utter, npc *Actor) (Intent, *Actor) {
 		return IInsult, nil
 	case u.any("thanks", "thank", "thx", "ty", "appreciate", "grateful"):
 		return IThanks, nil
+	case u.any("come with me", "follow me", "join me", "travel with me", "adventure with me", "come along", "join my party", "fight with me"):
+		return ICompanion, nil
+	case u.any("go home", "leave me", "you can go", "stop following", "wait here", "dismissed") && npc.NPC.Companion:
+		return IDismiss, nil
 	case u.any("walk out", "court me", "go out with me", "be my partner", "marry me", "will you marry", "be mine", "date me", "be together", "be my wife", "be my husband", "be my spouse"):
 		return IRomance, nil
 	case u.any("beautiful", "handsome", "gorgeous", "pretty", "cute", "love you", "kiss", "marry me", "date", "attractive", "lovely eyes", "fancy you"):
@@ -352,6 +358,10 @@ func (w *World) Converse(npc *Actor, said string) (string, string) {
 		return w.voice(npc, pickStr(w, "Well! I don't have to listen to this.", "How rude.", "...I think you should go."), in), "#end"
 	case IFlirt:
 		return say(w.flirtReply(npc, child))
+	case ICompanion:
+		return say(w.AskCompanion(npc))
+	case IDismiss:
+		return say(w.Dismiss(npc, ""))
 	case IRomance:
 		switch {
 		case r.Romance == RomMarried:

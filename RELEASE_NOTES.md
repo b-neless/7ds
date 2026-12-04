@@ -10,7 +10,7 @@ The valley of Thistledown and its villagers living their lives, inside a generat
 
 - **Unsigned executable:** your browser may ask whether to keep the file, and Windows SmartScreen may say "Windows protected your PC". Click *Keep*, then *More info → Run anyway*.
 - Audio and controller support are implemented but have not yet been verified on physical hardware.
-- Only Thistledown and its surroundings can be walked; the rest of the realm is simulated and shown on the map. No horses, building or companions yet. Six of the seven relics exist in the world's history but can't be found yet.
+- Only Thistledown and its surroundings can be walked; the rest of the realm is simulated and shown on the map. No horses or building yet.
 
 ## Files the game creates
 

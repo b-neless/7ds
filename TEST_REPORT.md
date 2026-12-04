@@ -17,7 +17,7 @@ Environment:
 | 6 | Memories persist after restart | `TestMemoryPersistsAcrossSave`: a gift memory and exact affinity survive save → load; a corrupted save recovers from `.bak` | **Passed** |
 | 7 | Witnesses report crimes; guards respond | `TestWitnessReportsTheft`: the shopkeeper sees the theft, remembers it and dislikes you; within 4 game hours a Warden knows and notoriety ≥ 1 | **Passed** |
 | 8 | Schedules adapt to unexpected events | `TestWolvesCausePanicAndResponse`: a wolf in the square makes villagers flee and shout, the alarm relays, a Warden comes and fights | **Passed** |
-| 9 | Companions use tavern furniture and regroup | — | **Not applicable yet** (no companions). Villagers using tavern furniture is verified visually (patrons seated and served). |
+| 9 | Companions use tavern furniture and regroup | `TestCompanionsFollowSitRegroupAndFight`: a friend agrees to come (a stranger doesn't), sits near you in the Kettle when you sit, catches up when you go upstairs, fights a wolf beside you, persists through a save, goes home when asked | **Passed** |
 | 10 | Time-of-day character change | `TestNightShift` (substitute: the night-shift Warden sleeps by day and patrols by night) | **Passed** |
 | 11 | Characters keep identities and valid locations | `TestWorldRunsAndStaysValid`: over 2 days nobody ends up stuck inside walls or furniture | **Passed** |
 | 12 | World keeps going while the player stands still | Same test, with the player idle in their room: ≥12 villagers walk >40 tiles | **Passed** |
@@ -61,6 +61,9 @@ Environment:
 | Romance: no children, refusals, courtship, ring and proposal, Restday wedding, shared home and bed, a child, persistence, separation | `TestPlayerRomanceAndFamily` | **Passed** |
 | Wounds land on every body part; a helm protects the head; bleeding and bandages; arm wounds weaken; iron arm; healing | `TestWoundsByBodyPart` | **Passed** |
 | The scholar writes seasonal chronicles of only what she knows; they persist | `TestScholarWritesChronicles` | **Passed** |
+| Relics lie where history put them: river (ice or a dive), grave (dig, a crime), shards (reforge), the last monk (trust and knowledge), abroad (a party, then the caravan) | `TestRelicsCanBeFoundWhereHistoryPutThem` | **Passed** |
+| Anyone can swim, slowly; it tires; an empty breath is dangerous; no swimming while carrying | `TestSwimming` | **Passed** |
+| Saves from builds with different internal IDs load with relationships intact | `TestLoadSurvivesShiftedIDs` | **Passed** |
 | Eleven peoples paint and differ (size, health, armour, learning, Hollowing resistance, village wariness) | `TestElevenPeoples` | **Passed** |
 | SIN commands change the real world and persist | `TestSinCommandsChangeTheRealWorld` | **Passed** |
 | SIN undo/redo | `TestSinUndoAndRedo` | **Passed** |

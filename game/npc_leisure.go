@@ -482,7 +482,7 @@ func (w *World) react(a *Actor, st *Stimulus) {
 		if n.Act != nil && (n.Act.Kind == ActFlee || n.Act.Kind == ActRespond) {
 			return
 		}
-		fighter := warden || (n.Tr.Brave > 0.7 && !child && n.Role != RoleElder && a.HP > a.MaxHP*0.5)
+		fighter := warden || n.Companion || (n.Tr.Brave > 0.7 && !child && n.Role != RoleElder && a.HP > a.MaxHP*0.5)
 		if fighter && st.Actor != nil {
 			w.SetActivity(a, w.planRespond(a, st.Actor))
 			if a.BubbleT <= 0 {

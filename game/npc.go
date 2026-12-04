@@ -224,6 +224,7 @@ type NPCLife struct {
 	Extra       bool // not part of the original roster (born, arrived or created)
 	Magic       MagicProfile
 	Sick        *Illness `json:",omitempty"`
+	Companion   bool     `json:",omitempty"`
 	ImmuneUntil int      `json:",omitempty"`
 }
 
@@ -273,6 +274,7 @@ const (
 	ActConfront
 	ActTravel
 	ActWander
+	ActCompanion
 	NumActs
 )
 
@@ -281,7 +283,7 @@ var ActNames = [NumActs]string{
 	"at the tavern", "relaxing", "praying", "reading", "taking a stroll", "shopping", "heading home", "sheltering",
 	"fleeing", "on patrol", "investigating", "giving chase", "reporting a crime", "seeking a healer", "playing",
 	"at the festival", "visiting a grave", "making a delivery", "fighting", "fighting a fire", "talking with you",
-	"looking for you", "having lunch", "confronting someone", "travelling", "wandering",
+	"looking for you", "having lunch", "confronting someone", "travelling", "wandering", "travelling with you",
 }
 
 type StepKind int

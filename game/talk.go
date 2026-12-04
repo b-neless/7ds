@@ -149,6 +149,11 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			}
 		}
 	}
+	if n.Companion {
+		add("Go home", func() string { return w.Dismiss(npc, "") })
+	} else if w.canCompanion(npc) && r.Aff >= 30 {
+		add("Come with me", func() string { return w.AskCompanion(npc) })
+	}
 	add("Give a gift", func() string {
 		g.UI.open(&GiveMenu{NPC: npc})
 		return ""

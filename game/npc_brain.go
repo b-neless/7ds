@@ -120,6 +120,9 @@ func (w *World) updateNPC(a *Actor, dt float64) {
 	}
 	w.ambientSocial(a)
 	w.sickAmbient(a)
+	if w.Tick%60 == int(a.ID%60) {
+		w.companionCheck(a)
+	}
 	// wardens on duty notice monsters by themselves
 	if n.Role == RoleWarden && !a.Sleeping && (w.Tick+a.ID)%30 == 0 && n.Act != nil && n.Act.Kind != ActRespond && n.Act.Kind != ActPursue {
 		if m := w.monsterNear(a, 9*TS); m != nil {
@@ -304,6 +307,8 @@ func (w *World) chooseActivity(a *Actor) {
 	var act *Activity
 	rest := w.IsRestDay()
 	switch {
+	case n.Companion && w.Player != nil:
+		act = w.planCompanion(a)
 	case n.Injured:
 		act = w.planHeal(a)
 	case n.Sick.bedridden():

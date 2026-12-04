@@ -1234,3 +1234,103 @@ func TestSwimming(t *testing.T) {
 	}
 	p.Hauling = nil
 }
+
+// Acceptance 9: companions follow you between places, use the tavern's
+// furniture with you, regroup after you change map, fight beside you, and
+// go home when asked.
+func TestCompanionsFollowSitRegroupAndFight(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	runUntil(w, 12, 1)
+	bram := w.ByName["Bram Ironvale"]
+	bram.NPC.R(p.ID).Aff = 10
+	if w.AskCompanion(bram); bram.NPC.Companion {
+		t.Fatal("a near-stranger agreed to come along")
+	}
+	bram.NPC.R(p.ID).Aff = 70
+	if msg := w.AskCompanion(bram); !bram.NPC.Companion {
+		t.Fatalf("a friend refused: %q", msg)
+	}
+	step := func(secs float64) {
+		for i := 0; i < int(secs*60); i++ {
+			w.Step(tick)
+		}
+	}
+	// sit in the tavern: the companion finds a seat nearby
+	kettle := w.buildingNamed("The Gilded Kettle")
+	var chair *Object
+	for _, o := range kettle.Map.Objects {
+		if o.Kind == OChair && o.Bld == kettle.ID && o.FreeSpot(SpSit, p) >= 0 {
+			chair = o
+			break
+		}
+	}
+	if chair == nil {
+		t.Fatal("no free chair in the Kettle")
+	}
+	w.Teleport(p, chair.Map, chair.X, chair.Y+20)
+	w.SitOn(p, chair, chair.FreeSpot(SpSit, p))
+	for i := 0; i < 90 && bram.Seat == nil; i++ {
+		step(1)
+	}
+	if bram.Seat == nil || dist(bram.X, bram.Y, p.X, p.Y) > 5*TS {
+		t.Fatalf("companion didn't sit with you (at %d,%d on %s, act %v)", int(bram.X)/TS, int(bram.Y)/TS, bram.Map.Name, bram.NPC.Act.Label)
+	}
+	w.StandUp(p)
+	// go somewhere else: they catch up
+	up := w.Maps["kettle_up"]
+	if up == nil {
+		t.Fatal("no upper floor")
+	}
+	ux, uy := tileCenter(up.W/2, up.H/2)
+	for y := 0; y < up.H; y++ {
+		for x := 0; x < up.W; x++ {
+			if up.Walkable(x, y) {
+				ux, uy = tileCenter(x, y)
+			}
+		}
+	}
+	w.Teleport(p, up, ux, uy)
+	for i := 0; i < 120 && bram.Map != up; i++ {
+		step(1)
+	}
+	if bram.Map != up {
+		t.Fatalf("companion didn't regroup upstairs (on %s)", bram.Map.Name)
+	}
+	// a wolf: they fight it
+	w.Teleport(p, w.Over, tileCenterX(60), tileCenterY(50))
+	for i := 0; i < 120 && bram.Map != w.Over; i++ {
+		step(1)
+	}
+	wolf := w.SpawnWolf(w.Over, p.X+60, p.Y, false, false, false)
+	fought := false
+	for i := 0; i < 60*40 && !fought; i++ {
+		w.Step(tick)
+		if bram.NPC.Act != nil && bram.NPC.Act.Kind == ActCompanion && bram.NPC.Act.I >= 0 && wolf.HP < wolf.MaxHP {
+			fought = true
+		}
+	}
+	if !fought {
+		t.Fatal("companion didn't fight the wolf")
+	}
+	// send them home; they persist as companions across a save until then
+	if err := g.Save(1); err != nil {
+		t.Fatal(err)
+	}
+	if err := g.Load(1); err != nil {
+		t.Fatal(err)
+	}
+	w = g.W
+	b2 := w.ByName["Bram Ironvale"]
+	if !b2.NPC.Companion || len(w.Player.P.Companions) != 1 {
+		t.Fatal("companionship lost on load")
+	}
+	w.Dismiss(b2, "")
+	if b2.NPC.Companion || len(w.Player.P.Companions) != 0 {
+		t.Fatal("couldn't send them home")
+	}
+}
+
+func tileCenterX(x int) float64 { cx, _ := tileCenter(x, 0); return cx }
+func tileCenterY(y int) float64 { _, cy := tileCenter(0, y); return cy }

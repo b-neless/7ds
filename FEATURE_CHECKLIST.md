@@ -85,8 +85,8 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Mining, logging, fishing, harvesting | Done | |
 | Crafting stations / recipes | Done | 31 recipes at anvil, furnace, oven, stove and workbench; timing game, skills, masterworks |
 | Building / settlements | Not started | |
-| Companions / party | Not started | |
-| Mounts, swimming, climbing, gliding | Partial | Sylph water-glide only |
+| Companions / party | Done | Up to two villagers follow you, sit with you, fight beside you, regroup across maps, keep their own needs |
+| Mounts, swimming, climbing, gliding | Partial | Swimming for everyone; Sylph water-glide; no mounts or climbing |
 | Carrying and gripping props and people, restraints | Done | Hand prisoners to the Wardens; prisoners persist |
 | Survival needs | Partial | Hunger, thirst, energy, hygiene with 4 difficulty settings; no temperature |
 | Wounds by body part, bleeding, scars, lost limbs, prosthetics | Done | |
@@ -134,7 +134,7 @@ How the current build measures against the full Everwoven specification (*The Li
 | Continent, kingdoms, 25 biomes, generated settlements | Partial (generated continent, 5 kingdoms, ~35 settlements, 16 biomes, simulated and mapped; only the valley is walkable) | M6, then M11 |
 | World history generation and chronicle | Done (deep history, live chronicle, remote news marked known only when it arrives) | M6, M12 |
 | World map with fog of war, markers, notes | Partial (valley map with fog of war; realm map of known places and wars; no player markers or notes) | M6 |
-| Travel: horses, carts, boats, swimming, climbing, flight | Partial (Sylph water-glide only) | M6, M9 |
+| Travel: horses, carts, boats, swimming, climbing, flight | Partial (swimming; Sylph water-glide) | M6, M9 |
 | Families, genetics, childhood, ageing, death, inheritance, descendants | Done | M7 |
 | Romance and marriage (adults only) | Done | M7 |
 | NPC knowledge with sources, rumour distortion, lies and secrets | Partial (witnesses, gossip, news that travels with delay; no lies or distortion) | M8 |
@@ -143,7 +143,7 @@ How the current build measures against the full Everwoven specification (*The Li
 | 11 races with lifespans and racial powers | Partial (11 races with lifespans and passive gifts; few active powers) | M9 |
 | Magic profiles and 40 disciplines, training, schools, transformations | Partial (every person has a magic profile with rare gifts; 6 affinities × 2 spells for the player) | M9 |
 | Injuries by body location, missing limbs, prosthetics | Done | M4, M9 |
-| Seven original relics | Partial (all seven exist with histories and effects; one is findable in the valley) | M9 |
+| Seven original relics | Done (each hidden where its generated history says; different per world) | M9 |
 | Banks, regional prices, businesses, hundreds of jobs | Partial (13 working occupations, shop prices that move with wars and plagues; no banks) | M10 |
 | Crafting with quality, cooking/fishing minigames | Partial (crafting timing game with masterworks; fishing is timed; no cooking minigame) | M10 |
 | Housing, building and functional furniture | Partial (NPCs use furniture; player can't build) | M10 |
