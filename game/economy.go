@@ -1,0 +1,376 @@
+package game
+
+import (
+	"math"
+)
+
+// Prices respond to stock levels and relationships, within limits.
+func (w *World) Price(b *Building, id ItemID, buying bool) int {
+	it := Items[id]
+	if it == nil {
+		return 0
+	}
+	base := float64(it.Price)
+	f := 1.0
+	if b != nil {
+		if t := b.StockTarget[id]; t > 0 {
+			s := b.Stock[id]
+			f = 1 + 0.5*float64(t-s)/float64(t)
+		}
+		if w.Caravan != nil && b.Kind == BStore {
+			f *= 0.9
+		}
+	}
+	f = e_clamp(f, 0.75, 1.6)
+	if !buying {
+		f *= 0.45
+	}
+	return max(1, int(math.Round(base*f)))
+}
+
+func e_clamp(v, lo, hi float64) float64 { return math.Max(lo, math.Min(hi, v)) }
+
+// PlayerPrice applies the keeper's opinion of the player.
+func (w *World) PlayerPrice(b *Building, keeper *Actor, id ItemID, buying bool) int {
+	p := w.Price(b, id, buying)
+	if keeper == nil || keeper.NPC == nil {
+		return p
+	}
+	aff := keeper.NPC.R(w.Player.ID).Aff
+	f := 1.0
+	switch {
+	case aff > 60:
+		f = 0.85
+	case aff > 30:
+		f = 0.93
+	case aff < -30:
+		f = 1.3
+	}
+	if !buying {
+		f = 2 - f
+	}
+	return max(1, int(math.Round(float64(p)*f)))
+}
+
+// RefusesService: shopkeepers won't trade with notorious criminals or people they despise.
+func (w *World) RefusesService(keeper *Actor) string {
+	if keeper == nil || keeper.NPC == nil {
+		return ""
+	}
+	if w.Crime.Stars() >= 3 {
+		return "I don't serve criminals. Get out before I call the Wardens."
+	}
+	if keeper.NPC.R(w.Player.ID).Aff < -55 {
+		return "I won't trade with you. Not after what you did."
+	}
+	return ""
+}
+
+func (w *World) Purchase(buyer *Actor, b *Building, id ItemID) bool {
+	if b.Stock[id] <= 0 {
+		return false
+	}
+	price := w.Price(b, id, true)
+	if buyer.Coins < price {
+		return false
+	}
+	buyer.Coins -= price
+	w.payOwner(b, price)
+	b.Stock[id]--
+	buyer.Inv.Add(id, 1)
+	w.Sound("coin", buyer)
+	return true
+}
+
+func (w *World) payOwner(b *Building, amt int) {
+	if b.Owner != nil {
+		b.Owner.Coins += amt
+	} else {
+		b.Till += amt
+	}
+}
+
+// restock trickles goods back onto a shop's shelves from its back room.
+func (w *World) restock(b *Building) {
+	for id, t := range b.StockTarget {
+		if b.Stock[id] < t && w.Rng.Chance(0.25) {
+			b.Stock[id]++
+		}
+	}
+}
+
+// ShopKeeper returns whoever is minding a shop right now (for player trade).
+func (w *World) ShopKeeper(b *Building) *Actor {
+	if b == nil {
+		return nil
+	}
+	for _, a := range w.Actors {
+		if a.NPC == nil || a.KO || a.Sleeping {
+			continue
+		}
+		if a.NPC.Work == b && a.NPC.Act != nil && a.NPC.Act.Kind == ActWork && w.BuildingAt(a.Map, a.X, a.Y) == b {
+			return a
+		}
+	}
+	return nil
+}
+
+// ShopOf returns the shop an NPC sells from (if they're working).
+func (w *World) ShopOf(a *Actor) *Building {
+	if a.NPC == nil {
+		return nil
+	}
+	n := a.NPC
+	if n.Role == RoleHerbalist {
+		return w.herbShop()
+	}
+	if n.Work != nil && len(n.Work.StockTarget) > 0 && n.Act != nil && n.Act.Kind == ActWork {
+		return n.Work
+	}
+	return nil
+}
+
+var herbStall *Building
+
+func (w *World) herbShop() *Building {
+	if herbStall == nil || herbStall.Map != w.Over {
+		herbStall = &Building{ID: -1, Name: "Elsie's remedies", Map: w.Over, Stock: map[ItemID]int{IHerb: 6, IPotion: 2, IFlowers: 2}, StockTarget: map[ItemID]int{IHerb: 6, IPotion: 2, IFlowers: 2}}
+	}
+	if e := w.ByName["Elsie Ironvale"]; e != nil {
+		herbStall.Owner = e
+		herbStall.Stock[IHerb] = max(herbStall.Stock[IHerb], min(6, e.Inv.Count(IHerb)))
+	}
+	return herbStall
+}
+
+// ---------------------------------------------------------------------------
+// Daily world rhythm: growth, respawns, caravans, wolves, festivals, locks.
+
+func (w *World) newDay() {
+	day := w.Day()
+	w.Say("=== Day %d (%s) ===", day, WeekDays[w.WeekDay()])
+	for _, a := range w.Actors {
+		if a.NPC != nil {
+			a.NPC.decayMemories()
+		}
+	}
+	for _, m := range w.MapList {
+		for _, o := range m.Objects {
+			if o.Kind == OCrop && !o.Hidden {
+				grow := 0.35
+				if o.Lit || w.Weather.Raining() {
+					grow = 1
+				}
+				o.Growth = math.Min(3, o.Growth+grow)
+				if int(o.Growth) != o.Stage {
+					o.Stage = int(o.Growth)
+					o.Art = cropArt(o.Var, o.Stage)
+				}
+				o.Lit = false
+			}
+		}
+	}
+	for _, b := range w.Buildings {
+		if b.Kind == BStore {
+			w.restock(b)
+		}
+	}
+	// a caravan from Kingsbridge every third day
+	if day%3 == 0 && w.Caravan == nil {
+		w.Notices = append(w.Notices, "A merchant caravan from Kingsbridge is expected today.")
+	}
+	w.Festival = false
+	if w.IsRestDay() {
+		ev := w.NewEvent(EvFestival, nil, nil, "square", 0.4, false)
+		for _, a := range w.Actors {
+			if a.NPC != nil {
+				a.NPC.Knows[ev.ID] = true
+			}
+		}
+	}
+	w.expireQuests()
+}
+
+func (w *World) updateWorldRhythm(dm float64) {
+	h := w.Hour()
+	// respawns
+	if w.Tick%60 == 0 {
+		for _, m := range w.MapList {
+			for _, o := range m.Objects {
+				if o.Hidden && o.Respawn > 0 {
+					o.Respawn -= dm * 60
+					if o.Respawn <= 0 {
+						o.HP = o.MaxHP
+						w.ShowObject(o)
+					}
+				}
+			}
+		}
+	}
+	// festival on Restday evenings
+	fest := w.IsRestDay() && h >= 17 && h < 22 && !w.Weather.Raining()
+	if fest != w.Festival {
+		w.Festival = fest
+		if fest {
+			w.Broadcast(&Stimulus{Kind: StFestival, Global: true})
+			w.Toast("The Restday festival has begun in the square!", 0xffd060)
+		}
+	}
+	// lock homes at night when everyone is home and asleep
+	if w.Tick%30 == 0 {
+		for _, b := range w.Buildings {
+			if len(b.Residents) == 0 || b.Kind == BTavern || b.Kind == BWarden || b.Kind == BChapel {
+				continue
+			}
+			if b.Name == "Vacant Cottage" {
+				b.Locked = true
+				continue
+			}
+			asleep := true
+			for _, r := range b.Residents {
+				if !r.Sleeping || r.Removed {
+					asleep = false
+				}
+			}
+			night := h > 21 || h < 5
+			b.Locked = asleep && night && !(b.Public && b.IsOpen(h))
+		}
+		// door animation: open when someone stands in the doorway
+		for _, b := range w.Buildings {
+			for i := range b.Doors {
+				dx, dy := b.DoorTile(i)
+				open := false
+				for _, a := range w.Actors {
+					if a.Map == b.Map && !a.Removed {
+						tx, ty := a.TileXY()
+						if tx == dx && (ty == dy || ty == dy+1 || ty == dy-1) {
+							open = true
+						}
+					}
+				}
+				if open {
+					b.DoorOpen[i] = 1
+				} else {
+					b.DoorOpen[i] = math.Max(0, b.DoorOpen[i]-0.5)
+				}
+			}
+		}
+	}
+	// caravan arrives at 10:00 every third day
+	if w.Day()%3 == 0 && h >= 10 && h < 10.2 && w.Caravan == nil {
+		w.spawnCaravan()
+	}
+	if w.Caravan != nil && w.Caravan.Removed {
+		w.Caravan = nil
+	}
+	// wolves: roaming packs in the woods and the occasional night raid
+	w.wolfT -= dm
+	if w.wolfT <= 0 {
+		w.wolfT = 60 + w.Rng.Float()*60
+		w.maintainWildlife()
+	}
+	// ambient life
+	if w.Player.Map == w.Over && w.Tick%10 == 0 {
+		w.ambientParticles()
+	}
+}
+
+func (w *World) ambientParticles() {
+	p := w.Player
+	h := w.Hour()
+	r := w.Rng
+	for _, b := range w.Buildings {
+		if b.Map != w.Over || b.Ext == nil || b.Ext.ChimneyX < 0 {
+			continue
+		}
+		cx := float64(b.X*TS + b.Ext.OX + b.Ext.ChimneyX)
+		cy := float64(b.Y*TS + b.Ext.OY + b.Ext.ChimneyY)
+		if dist(cx, cy, p.X, p.Y) > 22*TS {
+			continue
+		}
+		active := (h > 5 && h < 9) || (h > 17 && h < 22) || b.Kind == BBakery && h > 4 && h < 15 || b.Kind == BForge && h > 7 && h < 18 || b.Kind == BTavern
+		if active && r.Chance(0.5) {
+			w.Emit(w.Over, PSmoke, cx, cy+40, 40, 1, 0x8a8a92)
+		}
+	}
+	if w.IsNight() && !w.Weather.Raining() && r.Chance(0.6) {
+		x, y := p.X+r.FRange(-300, 300), p.Y+r.FRange(-180, 180)
+		tx, ty := int(x)/TS, int(y)/TS
+		if w.Over.At(tx, ty) == TGrass {
+			w.Emit(w.Over, PFirefly, x, y, 10, 1, 0xd0ff80)
+		}
+	}
+	if !w.IsNight() && w.Weather.Wind > 0.45 && r.Chance(0.3) {
+		w.Emit(w.Over, PLeaf, p.X+r.FRange(-340, 200), p.Y+r.FRange(-200, 160), 60, 1, []uint32{0x52a04c, 0x76c060, 0xd88a3a}[r.Intn(3)])
+	}
+	if !w.IsNight() && r.Chance(0.02) {
+		w.Emit(w.Over, PBird, p.X+r.FRange(-200, 200), p.Y+r.FRange(-100, 100), 0, 3, 0)
+		w.Sound("bird", nil)
+	}
+}
+
+func (w *World) spawnCaravan() {
+	l := Look{Race: Human, Build: 3, Skin: 0xc78c5e, Hair: HairShort, HairC: 0x4a3222, Beard: 2, Eye: 0x5a3a22, Top: TopCoat, C1: 0x8a5a36, C2: 0xd9a23a, Hat: HatFeather, HatC: 0x3c6eb8, Pants: 0x4a3a2a, Boots: 0x2a2020, Height: 1}
+	a := &Actor{ID: w.NewID(), Name: "Corin Vale", Kind: KNPC, Map: w.Over, Speed: 50, Inv: NewInv(), Coins: 200, Size: 5}
+	a.Sheet = NewSheet(l)
+	a.MaxHP, a.HP = 60, 60
+	n := &NPC{Role: RoleTraveller, Title: "Caravan master", Pron: "he", Tr: Traits{Social: 0.9, Cheer: 0.8, Brave: 0.5, Curious: 0.6}, Rel: map[int]*Rel{}, Knows: map[int]bool{}, Told: map[int]map[int]bool{}, Greeted: map[int]float64{},
+		Bio: "Drives the Kingsbridge caravan. Knows every road and every rumour along them."}
+	n.Sched = []Block{{0, 24, ActLeisure}}
+	for i := range n.Needs {
+		n.Needs[i] = 70
+	}
+	a.NPC = n
+	a.X, a.Y = tileCenter(OverW-2, 45)
+	w.Actors = append(w.Actors, a)
+	w.Caravan = a
+	w.ByName[a.Name] = a
+	ev := w.NewEvent(EvCaravan, a, nil, "east road", 0.5, false)
+	n.Knows[ev.ID] = true
+	for _, name := range []string{"Oswin Pell", "Marta Hollis", "Bram Ironvale"} {
+		if x := w.ByName[name]; x != nil {
+			x.NPC.Knows[ev.ID] = true
+		}
+	}
+	store := w.BuildingByKind(BStore)
+	forge := w.BuildingByKind(BForge)
+	bakery := w.BuildingByKind(BBakery)
+	ox, oy := store.Outside()
+	sx, sy := tileCenter(ox, oy+1)
+	act := newAct(ActTravel, "delivering goods", goTo(w.Over, sx, sy), useTick(AnTalk, HNone, 15, nil, func(w *World, a *Actor) bool {
+		for id, t := range store.StockTarget {
+			store.Stock[id] = max(store.Stock[id], t)
+		}
+		if c := w.objIn(forge, OCrate); c != nil {
+			c.Items[IIronOre] += 6
+			c.Items[IIronIngot] += 2
+		}
+		if p := w.pantryOf(bakery); p != nil {
+			p.Items[IFlour] += 5
+		}
+		if p := w.pantryOf(w.BuildingByKind(BTavern)); p != nil {
+			p.Items[ICabbage] += 3
+		}
+		a.Say("Fresh from Kingsbridge! Iron, flour, and gossip!", 3.5)
+		w.Say("The caravan delivered goods")
+		return true
+	}))
+	act.Interruptible = false
+	act.Loop = func(w *World, a *Actor) []*Step {
+		h := w.Hour()
+		if h >= 22 || h < 9 {
+			x, y := tileCenter(OverW-1, 46)
+			return []*Step{goTo(w.Over, x, y), fxS(func(w *World, a *Actor) bool {
+				a.Removed = true
+				return true
+			})}
+		}
+		if t := w.planTavern(a, false); t != nil {
+			return t.Steps
+		}
+		return w.planStroll(a).Steps
+	}
+	act.Until = 0
+	n.Act = act
+	w.SetActivity(a, act)
+}

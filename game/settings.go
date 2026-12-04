@@ -1,0 +1,167 @@
+package game
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+
+	e "github.com/b-neless/7ds/engine"
+)
+
+type Settings struct {
+	Fullscreen  bool
+	Scale       int
+	VSync       bool
+	FPSCap      int
+	Master      float64
+	Music       float64
+	Sfx         float64
+	Amb         float64
+	Shake       float64
+	ReduceFlash bool
+	NameTags    bool
+	TextSpeed   float64
+	DayLen      float64
+	FireSpread  bool
+	ShowFPS     bool
+	Bind        [e.NumActions][]int
+	path        string
+}
+
+// Windows virtual-key codes are used as the canonical key IDs.
+const (
+	VKBack   = 0x08
+	VKTab    = 0x09
+	VKEnter  = 0x0D
+	VKShift  = 0x10
+	VKCtrl   = 0x11
+	VKEsc    = 0x1B
+	VKSpace  = 0x20
+	VKLeft   = 0x25
+	VKUp     = 0x26
+	VKRight  = 0x27
+	VKDown   = 0x28
+	VKF11    = 0x7A
+	VKF12    = 0x7B
+)
+
+func DefaultBindings() [e.NumActions][]int {
+	var b [e.NumActions][]int
+	b[e.AUp] = []int{'W', VKUp}
+	b[e.ADown] = []int{'S', VKDown}
+	b[e.ALeft] = []int{'A', VKLeft}
+	b[e.ARight] = []int{'D', VKRight}
+	b[e.ARun] = []int{VKShift}
+	b[e.AInteract] = []int{'E'}
+	b[e.AAttack] = []int{'J'}
+	b[e.ADodge] = []int{VKSpace}
+	b[e.ABlock] = []int{'L'}
+	b[e.ACast] = []int{'Q'}
+	b[e.ACast2] = []int{'F'}
+	b[e.AInsight] = []int{'V'}
+	b[e.AInventory] = []int{'I', VKTab}
+	b[e.AJournal] = []int{'U'}
+	b[e.AMap] = []int{'M'}
+	b[e.AMenu] = []int{VKEsc}
+	b[e.AConfirm] = []int{VKEnter, 'E'}
+	b[e.ACancel] = []int{VKEsc, VKBack}
+	b[e.AHot1] = []int{'1'}
+	b[e.AHot2] = []int{'2'}
+	b[e.AHot3] = []int{'3'}
+	b[e.AHot4] = []int{'4'}
+	b[e.AHot5] = []int{'5'}
+	b[e.AZoom] = []int{'Z'}
+	return b
+}
+
+func KeyName(k int) string {
+	switch k {
+	case VKBack:
+		return "Backspace"
+	case VKTab:
+		return "Tab"
+	case VKEnter:
+		return "Enter"
+	case VKShift, 0xA0, 0xA1:
+		return "Shift"
+	case VKCtrl:
+		return "Ctrl"
+	case VKEsc:
+		return "Esc"
+	case VKSpace:
+		return "Space"
+	case VKLeft:
+		return "Left"
+	case VKUp:
+		return "Up"
+	case VKRight:
+		return "Right"
+	case VKDown:
+		return "Down"
+	}
+	if (k >= '0' && k <= '9') || (k >= 'A' && k <= 'Z') {
+		return string(rune(k))
+	}
+	if k >= 0x70 && k <= 0x7B {
+		return fmt.Sprintf("F%d", k-0x6F)
+	}
+	return fmt.Sprintf("Key %d", k)
+}
+
+func DefaultSettings() *Settings {
+	return &Settings{Scale: 0, VSync: true, FPSCap: 60, Master: 0.8, Music: 0.6, Sfx: 0.8, Amb: 0.7, Shake: 1, NameTags: true, TextSpeed: 1, DayLen: 24, FireSpread: true, Bind: DefaultBindings()}
+}
+
+// LoadSettings reads settings.json from dir (defaults if missing).
+func LoadSettings(dir string) *Settings {
+	s := DefaultSettings()
+	s.path = filepath.Join(dir, "settings.json")
+	if b, err := os.ReadFile(s.path); err == nil {
+		_ = json.Unmarshal(b, s)
+	}
+	for a := range s.Bind {
+		if len(s.Bind[a]) == 0 {
+			s.Bind[a] = DefaultBindings()[a]
+		}
+	}
+	if s.DayLen < 12 {
+		s.DayLen = 24
+	}
+	if s.TextSpeed <= 0 {
+		s.TextSpeed = 1
+	}
+	return s
+}
+
+func (s *Settings) Save() {
+	if s.path == "" {
+		return
+	}
+	b, _ := json.MarshalIndent(s, "", "  ")
+	_ = atomicWrite(s.path, b)
+}
+
+// atomicWrite writes to a temp file, syncs, then renames over the target.
+func atomicWrite(path string, data []byte) error {
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
+	}
+	tmp := path + ".tmp"
+	f, err := os.Create(tmp)
+	if err != nil {
+		return err
+	}
+	if _, err := f.Write(data); err != nil {
+		f.Close()
+		return err
+	}
+	if err := f.Sync(); err != nil {
+		f.Close()
+		return err
+	}
+	if err := f.Close(); err != nil {
+		return err
+	}
+	return os.Rename(tmp, path)
+}

@@ -1,0 +1,617 @@
+package game
+
+import (
+	"fmt"
+	"math"
+
+	e "github.com/b-neless/7ds/engine"
+)
+
+// ---------------------------------------------------------------------------
+// Tiles
+
+type Tile uint8
+
+const (
+	TGrass Tile = iota
+	TDirt
+	TCobble
+	TSand
+	TWater
+	TDeep
+	TFarm
+	TFloorWood
+	TFloorStone
+	TWall
+	TCliff
+	TStairs
+	TBridge
+	TCave
+	TRock
+	TBurnt
+	TIce
+	TVoid
+	TPlateau
+	TDoorway
+	NumTiles
+)
+
+var tileWalk = [NumTiles]bool{
+	TGrass: true, TDirt: true, TCobble: true, TSand: true, TFarm: true, TFloorWood: true, TFloorStone: true,
+	TStairs: true, TBridge: true, TCave: true, TBurnt: true, TIce: true, TPlateau: true, TDoorway: true,
+}
+
+func (t Tile) Walkable() bool { return tileWalk[t] }
+func (t Tile) Natural() bool {
+	return t == TGrass || t == TDirt || t == TSand || t == TWater || t == TDeep || t == TBurnt || t == TPlateau || t == TIce
+}
+func (t Tile) IsWater() bool { return t == TWater || t == TDeep }
+
+// Map is one walkable area: the overworld, an upper floor, or a mine level.
+type Map struct {
+	ID, Name   string
+	W, H       int
+	T          []Tile
+	Bld        []int16
+	Block      []uint8
+	Indoor     bool
+	Under      bool
+	Ground     *Img
+	WaterPx    []bool
+	Objects    []*Object
+	Portals    []*Portal
+	Explored   []bool
+	Seed       uint32
+	dirty      [][4]int
+	Height     []uint8
+}
+
+func NewMap(id, name string, w, h int, fill Tile) *Map {
+	m := &Map{ID: id, Name: name, W: w, H: h, T: make([]Tile, w*h), Bld: make([]int16, w*h), Block: make([]uint8, w*h), Explored: make([]bool, w*h), Height: make([]uint8, w*h)}
+	for i := range m.T {
+		m.T[i] = fill
+		m.Bld[i] = -1
+	}
+	return m
+}
+
+func (m *Map) In(x, y int) bool { return x >= 0 && y >= 0 && x < m.W && y < m.H }
+
+func (m *Map) At(x, y int) Tile {
+	if !m.In(x, y) {
+		return TVoid
+	}
+	return m.T[y*m.W+x]
+}
+
+func (m *Map) Set(x, y int, t Tile) {
+	if m.In(x, y) {
+		m.T[y*m.W+x] = t
+	}
+}
+
+func (m *Map) Fill(x, y, w, h int, t Tile) {
+	for yy := y; yy < y+h; yy++ {
+		for xx := x; xx < x+w; xx++ {
+			m.Set(xx, yy, t)
+		}
+	}
+}
+
+func (m *Map) BldAt(x, y int) int {
+	if !m.In(x, y) {
+		return -1
+	}
+	return int(m.Bld[y*m.W+x])
+}
+
+// Walkable reports whether a tile can be stood on (terrain and solid props).
+func (m *Map) Walkable(x, y int) bool {
+	if !m.In(x, y) {
+		return false
+	}
+	i := y*m.W + x
+	return m.T[i].Walkable() && m.Block[i] == 0
+}
+
+func (m *Map) MarkDirty(x, y, w, h int) { m.dirty = append(m.dirty, [4]int{x, y, w, h}) }
+
+func (m *Map) PortalAt(tx, ty int) *Portal {
+	for _, p := range m.Portals {
+		if p.TX == tx && p.TY == ty {
+			return p
+		}
+	}
+	return nil
+}
+
+// Portal links a tile on one map to a tile on another (stairs, cave mouths).
+type Portal struct {
+	From       *Map
+	TX, TY     int
+	To         *Map
+	ToX, ToY   int
+	Dir        int
+	Name       string
+}
+
+// ---------------------------------------------------------------------------
+// Buildings
+
+type BKind int
+
+const (
+	BHouse BKind = iota
+	BTavern
+	BForge
+	BBakery
+	BStore
+	BChapel
+	BLibrary
+	BWarden
+	BFarmhouse
+	BCabin
+	BHerbalist
+)
+
+type Building struct {
+	ID          int
+	Name        string
+	Kind        BKind
+	Map         *Map
+	X, Y, W, H  int
+	Doors       []int
+	Windows     []int
+	BackWindows []int
+	Style       BStyle
+	Ext         *ExteriorArt
+	BackWall    *Img
+	Owner       *Actor
+	Residents   []*Actor
+	Locked      bool
+	Public      bool
+	OpenFrom    float64
+	OpenTo      float64
+	Stock       map[ItemID]int
+	StockTarget map[ItemID]int
+	Till        int
+	Fade        float64
+	DoorOpen    []float64
+	Upstairs    *Map
+	LitT        float64
+	HearthLit   bool
+	Waiting     []*Actor
+	lastBell    int
+	Orders      []*Order
+}
+
+// Order is a tavern patron waiting to be served at their seat.
+type Order struct {
+	Patron *Actor
+	Item   ItemID
+	T      float64
+	Taken  *Actor
+	Served bool
+	Gone   bool
+}
+
+// Inside reports whether a tile is in the walkable interior (incl. doorways).
+func (b *Building) Inside(tx, ty int) bool {
+	if tx > b.X && tx < b.X+b.W-1 && ty >= b.Y+2 && ty < b.Y+b.H-1 {
+		return true
+	}
+	if ty == b.Y+b.H-1 {
+		for _, d := range b.Doors {
+			if tx == b.X+d {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+func (b *Building) DoorTile(i int) (int, int) { return b.X + b.Doors[i], b.Y + b.H - 1 }
+
+// Outside returns the tile just outside the main door.
+func (b *Building) Outside() (int, int) { return b.X + b.Doors[0], b.Y + b.H }
+
+func (b *Building) Center() (float64, float64) {
+	return float64(b.X*TS) + float64(b.W*TS)/2, float64((b.Y+2)*TS) + float64((b.H-3)*TS)/2
+}
+
+func (b *Building) IsOpen(hour float64) bool {
+	if !b.Public {
+		return false
+	}
+	if b.OpenFrom < b.OpenTo {
+		return hour >= b.OpenFrom && hour < b.OpenTo
+	}
+	return hour >= b.OpenFrom || hour < b.OpenTo
+}
+
+// ---------------------------------------------------------------------------
+// Smart objects
+
+type ObjKind int
+
+const (
+	OProp ObjKind = iota
+	OTree
+	OBush
+	ORock
+	OOre
+	OStump
+	OFlowers
+	OGrass
+	OFence
+	OLamp
+	OWell
+	OStall
+	OCrate
+	OBarrel
+	OSack
+	OHay
+	OBench
+	OSign
+	ONotice
+	ODummy
+	OCart
+	OBanner
+	OCrop
+	OCampfire
+	OGrave
+	OCave
+	OStairs
+	ORail
+	OBed
+	OTable
+	OChair
+	OStool
+	OCounter
+	OKeg
+	OHearth
+	OStove
+	OOven
+	OFurnace
+	OAnvil
+	OQuench
+	OBookshelf
+	ODesk
+	OAltar
+	OPew
+	OShelf
+	OWardrobe
+	OChest
+	ORug
+	OPlant
+	OCandle
+	ORack
+	OBars
+	OFishSpot
+	OStage
+	OWoodpile
+	OKnead
+	OBellRope
+	OPantry
+	OGarden
+	ORockWall
+	OFire
+	NumObjKinds
+)
+
+var objNames = map[ObjKind]string{
+	OTree: "Tree", OBush: "Bush", ORock: "Boulder", OOre: "Ore vein", OStump: "Stump", OWell: "Well", OStall: "Market stall",
+	OCrate: "Crate", OBarrel: "Barrel", OBench: "Bench", OSign: "Signpost", ONotice: "Notice board", ODummy: "Training dummy",
+	OBed: "Bed", OTable: "Table", OChair: "Chair", OStool: "Stool", OCounter: "Counter", OKeg: "Keg", OHearth: "Hearth",
+	OStove: "Stove", OOven: "Oven", OFurnace: "Furnace", OAnvil: "Anvil", OQuench: "Quench barrel", OBookshelf: "Bookshelf",
+	ODesk: "Desk", OAltar: "Altar", OPew: "Pew", OShelf: "Shelf", OWardrobe: "Wardrobe", OChest: "Chest", OPantry: "Pantry",
+	OCave: "Mine entrance", OStairs: "Stairs", OCrop: "Crop", OWoodpile: "Woodpile", OKnead: "Kneading table",
+	OCampfire: "Campfire", OFishSpot: "Fishing spot", OBellRope: "Bell rope", OGarden: "Herb bed",
+}
+
+type SpotKind int
+
+const (
+	SpSit SpotKind = iota
+	SpSleep
+	SpUse
+	SpCustomer
+	SpKeeper
+)
+
+// Spot is a reservable interaction position on a smart object.
+type Spot struct {
+	DX, DY   float64
+	Dir      int
+	Kind     SpotKind
+	Res      *Actor
+	ResUntil float64
+}
+
+type Object struct {
+	ID        int
+	Kind      ObjKind
+	Map       *Map
+	X, Y      float64
+	TX, TY    int
+	TW, TH    int
+	Art       *Art
+	Over      *Img // drawn over occupants (bed blanket, chair back)
+	OverY     int
+	Flat      bool
+	Bld       int
+	Owner     *Actor
+	Spots     []*Spot
+	Lit       bool
+	HP        float64
+	MaxHP     float64
+	Growth    float64
+	Stage     int
+	Var       int
+	Items     map[ItemID]int
+	Light     float64
+	LightC    uint32
+	Hidden    bool
+	Respawn   float64
+	Table     *Object
+	Anim      float64
+	AnimRate  float64
+	HitT      float64
+	Name      string
+	Portal    *Portal
+	Life      float64
+	SortDY    float64
+	Steam     bool
+}
+
+func (o *Object) Label() string {
+	if o.Name != "" {
+		return o.Name
+	}
+	if n, ok := objNames[o.Kind]; ok {
+		return n
+	}
+	return "Object"
+}
+
+func (o *Object) Solid() bool { return o.TW > 0 && !o.Hidden }
+
+// FreeSpot returns the first unreserved spot of a kind, or -1.
+func (o *Object) FreeSpot(k SpotKind, who *Actor) int {
+	for i, s := range o.Spots {
+		if s.Kind == k && (s.Res == nil || s.Res == who) {
+			return i
+		}
+	}
+	return -1
+}
+
+func (o *Object) SpotPos(i int) (float64, float64) {
+	s := o.Spots[i]
+	return o.X + s.DX, o.Y + s.DY
+}
+
+func (o *Object) Release(a *Actor) {
+	for _, s := range o.Spots {
+		if s.Res == a {
+			s.Res = nil
+		}
+	}
+}
+
+// ---------------------------------------------------------------------------
+// World
+
+type World struct {
+	Seed      uint64
+	Maps      map[string]*Map
+	MapList   []*Map
+	Buildings []*Building
+	Actors    []*Actor
+	Player    *Actor
+	Clock     float64
+	Weather   *Weather
+	Rng       *e.Rand
+	nextID    int
+	Events    []*Event
+	Crime     *CrimeState
+	Quests    []*Quest
+	Parts     []*Particle
+	Projs     []*Projectile
+	Fires     []*FireCell
+	Floaters  []*Floater
+	Log       []string
+	Sfx       func(name string, x, y float64, m *Map, vol float32)
+	Shake     float64
+	Hitstop   int
+	Flash     float64
+	objByID   map[int]*Object
+	ByName    map[string]*Actor
+	Over      *Map // overworld
+	Notices   []string
+	DayLen    float64 // real seconds per game day
+	Tick      int
+	Festival  bool
+	Caravan   *Actor
+	Messages  []Toast
+	Spawns    float64
+	wolfT     float64
+	thaw      []thawCell
+	evtT      float64
+}
+
+type Toast struct {
+	Text string
+	T    float64
+	Col  uint32
+}
+
+func (w *World) NewID() int { w.nextID++; return w.nextID }
+
+func (w *World) Hour() float64 { return math.Mod(w.Clock, 1440) / 60 }
+func (w *World) Day() int      { return int(w.Clock/1440) + 1 }
+func (w *World) Minute() float64 { return w.Clock }
+
+func (w *World) TimeString() string {
+	h := w.Hour()
+	hh := int(h)
+	mm := int((h - float64(hh)) * 60)
+	return fmt.Sprintf("%02d:%02d", hh, mm/10*10)
+}
+
+var WeekDays = []string{"Moonday", "Tideday", "Wyndsday", "Thornsday", "Fireday", "Starday", "Restday"}
+
+func (w *World) WeekDay() int { return (w.Day() - 1) % 7 }
+func (w *World) IsRestDay() bool { return w.WeekDay() == 6 }
+
+// Daylight returns 0 (night) .. 1 (full day).
+func (w *World) Daylight() float64 {
+	h := w.Hour()
+	switch {
+	case h < 5:
+		return 0
+	case h < 7:
+		return (h - 5) / 2
+	case h < 18.5:
+		return 1
+	case h < 20.5:
+		return 1 - (h-18.5)/2
+	}
+	return 0
+}
+
+func (w *World) IsNight() bool { return w.Daylight() < 0.35 }
+
+func (w *World) Say(format string, a ...any) {
+	s := fmt.Sprintf(format, a...)
+	w.Log = append(w.Log, fmt.Sprintf("[D%d %s] %s", w.Day(), w.TimeString(), s))
+	if len(w.Log) > 4000 {
+		w.Log = w.Log[1000:]
+	}
+}
+
+func (w *World) Toast(s string, col uint32) {
+	w.Messages = append(w.Messages, Toast{Text: s, T: 4, Col: col})
+	if len(w.Messages) > 5 {
+		w.Messages = w.Messages[1:]
+	}
+}
+
+func (w *World) AddMap(m *Map) {
+	if w.Maps == nil {
+		w.Maps = map[string]*Map{}
+	}
+	w.Maps[m.ID] = m
+	w.MapList = append(w.MapList, m)
+}
+
+func (w *World) AddObject(o *Object) *Object {
+	o.ID = w.NewID()
+	if w.objByID == nil {
+		w.objByID = map[int]*Object{}
+	}
+	w.objByID[o.ID] = o
+	o.Map.Objects = append(o.Map.Objects, o)
+	if o.Solid() {
+		w.setBlock(o, 1)
+	}
+	return o
+}
+
+func (w *World) setBlock(o *Object, d int) {
+	m := o.Map
+	for y := o.TY; y < o.TY+o.TH; y++ {
+		for x := o.TX; x < o.TX+o.TW; x++ {
+			if m.In(x, y) {
+				i := y*m.W + x
+				if d > 0 {
+					m.Block[i]++
+				} else if m.Block[i] > 0 {
+					m.Block[i]--
+				}
+			}
+		}
+	}
+}
+
+// HideObject removes an object from play (felled trees, mined ore).
+func (w *World) HideObject(o *Object) {
+	if o.Hidden {
+		return
+	}
+	if o.Solid() {
+		w.setBlock(o, -1)
+	}
+	o.Hidden = true
+}
+
+func (w *World) ShowObject(o *Object) {
+	if !o.Hidden {
+		return
+	}
+	o.Hidden = false
+	if o.Solid() {
+		w.setBlock(o, 1)
+	}
+}
+
+func (w *World) RemoveObject(o *Object) {
+	w.HideObject(o)
+	m := o.Map
+	for i, x := range m.Objects {
+		if x == o {
+			m.Objects = append(m.Objects[:i], m.Objects[i+1:]...)
+			break
+		}
+	}
+	delete(w.objByID, o.ID)
+}
+
+func (w *World) Obj(id int) *Object { return w.objByID[id] }
+
+// ObjectsIn returns objects of a kind inside a building.
+func (w *World) ObjectsIn(b *Building, k ObjKind) []*Object {
+	var out []*Object
+	for _, o := range b.Map.Objects {
+		if o.Kind == k && o.Bld == b.ID && !o.Hidden {
+			out = append(out, o)
+		}
+	}
+	return out
+}
+
+func (w *World) ObjectsOf(m *Map, k ObjKind) []*Object {
+	var out []*Object
+	for _, o := range m.Objects {
+		if o.Kind == k && !o.Hidden {
+			out = append(out, o)
+		}
+	}
+	return out
+}
+
+func (w *World) BuildingByKind(k BKind) *Building {
+	for _, b := range w.Buildings {
+		if b.Kind == k {
+			return b
+		}
+	}
+	return nil
+}
+
+func (w *World) BuildingAt(m *Map, px, py float64) *Building {
+	tx, ty := int(px)/TS, int(py)/TS
+	bi := m.BldAt(tx, ty)
+	if bi < 0 || bi >= len(w.Buildings) {
+		return nil
+	}
+	b := w.Buildings[bi]
+	if b.Map != m || !b.Inside(tx, ty) {
+		return nil
+	}
+	return b
+}
+
+func dist(ax, ay, bx, by float64) float64 { return math.Hypot(ax-bx, ay-by) }
+
+func tileCenter(tx, ty int) (float64, float64) { return float64(tx*TS + TS/2), float64(ty*TS + TS/2 + 6) }

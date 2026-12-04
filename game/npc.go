@@ -1,0 +1,475 @@
+package game
+
+import (
+	"math"
+	"sort"
+)
+
+// ---------------------------------------------------------------------------
+// NPC identity and state
+
+type Role int
+
+const (
+	RoleNone Role = iota
+	RoleInnkeeper
+	RoleCook
+	RoleBard
+	RoleSmith
+	RoleHerbalist
+	RoleChild
+	RoleBaker
+	RoleMerchant
+	RolePriest
+	RoleScholar
+	RoleWarden
+	RoleFarmer
+	RoleFisher
+	RoleElder
+	RoleWoodcutter
+	RoleTraveller
+)
+
+var RoleTitles = map[Role]string{
+	RoleInnkeeper: "Innkeeper", RoleCook: "Cook", RoleBard: "Bard", RoleSmith: "Blacksmith", RoleHerbalist: "Herbalist",
+	RoleChild: "Child", RoleBaker: "Baker", RoleMerchant: "Merchant", RolePriest: "Priest", RoleScholar: "Scholar",
+	RoleWarden: "Warden", RoleFarmer: "Farmer", RoleFisher: "Fisher", RoleElder: "Elder", RoleWoodcutter: "Woodcutter",
+	RoleTraveller: "Traveller",
+}
+
+type Traits struct {
+	Social, Diligent, Brave, Temper, Curious, Pious, Generous, Cheer float64
+}
+
+type Need int
+
+const (
+	NHunger Need = iota
+	NEnergy
+	NSocial
+	NFun
+	NComfort
+	NumNeeds
+)
+
+var NeedNames = []string{"Hunger", "Energy", "Social", "Fun", "Comfort"}
+
+type Emotions struct {
+	Happy, Anger, Fear, Sad, Stress, Suspicion, Confidence, Embarrass float64
+}
+
+type Rel struct {
+	Aff     float64 // -100..100
+	Trust   float64
+	Respect float64
+	Fam     float64 // familiarity 0..100
+	Tag     string
+}
+
+type MemKind int
+
+const (
+	MemMet MemKind = iota
+	MemHelped
+	MemGift
+	MemInsult
+	MemCompliment
+	MemTheft
+	MemAssault
+	MemThreat
+	MemRescued
+	MemDuelLost
+	MemDuelWon
+	MemWolves
+	MemFire
+	MemQuestDone
+	MemBrokenPromise
+	MemApology
+	MemTrade
+	MemSpell
+	MemArrested
+)
+
+type Memory struct {
+	Kind  MemKind
+	Who   int
+	Day   int
+	Sev   float64
+	Note  string
+	Str   float64
+	Event int
+}
+
+// Event is a piece of knowledge that spreads through witnesses and gossip.
+type EvKind int
+
+const (
+	EvTheft EvKind = iota
+	EvAssault
+	EvWolves
+	EvFire
+	EvHeroic
+	EvGift
+	EvCaravan
+	EvFestival
+	EvArrest
+	EvSpell
+	EvVandal
+	EvDuel
+	EvQuest
+)
+
+type Event struct {
+	ID     int
+	Kind   EvKind
+	Who    int
+	Victim int
+	Day    int
+	Clock  float64
+	Sal    float64
+	Text   string
+	Place  string
+	Crime  bool
+	Counted bool
+}
+
+type NPC struct {
+	Role      Role
+	Title     string
+	Age       int
+	Pron      string
+	Tr        Traits
+	Likes     []ItemID
+	Dislikes  []ItemID
+	Home      *Building
+	Work      *Building
+	Bed       *Object
+	BedSpot   int
+	Sched     []Block
+	Needs     [NumNeeds]float64
+	Emo       Emotions
+	Rel       map[int]*Rel
+	Mem       []*Memory
+	Knows     map[int]bool
+	Told      map[int]map[int]bool
+	Act       *Activity
+	Stack     []*Activity
+	think     float64
+	Tier      int
+	Shift     int
+	Patrol    []pt
+	PatrolI   int
+	Greeted   map[int]float64
+	ConvCool  float64
+	Conv      *Conv
+	Injured   bool
+	Quest     *Quest
+	ReportEv  *Event
+	Faction   string
+	Bio       string
+	LastDecision string
+	History   []string
+	Busy      float64
+	Hometown  string
+	ApproachCool float64
+	graveDay     int
+	DuelWith     *Actor
+}
+
+// Block is part of a daily schedule.
+type Block struct {
+	From, To float64
+	Kind     ActKind
+}
+
+// ---------------------------------------------------------------------------
+// Activities
+
+type ActKind int
+
+const (
+	ActIdle ActKind = iota
+	ActSleep
+	ActMorning
+	ActEat
+	ActWork
+	ActLeisure
+	ActSocial
+	ActListen
+	ActTavern
+	ActRelax
+	ActPray
+	ActRead
+	ActStroll
+	ActShop
+	ActGoHome
+	ActShelter
+	ActFlee
+	ActPatrol
+	ActInvestigate
+	ActPursue
+	ActReport
+	ActHeal
+	ActPlay
+	ActFestival
+	ActGrave
+	ActDeliver
+	ActRespond
+	ActDouse
+	ActTalkPlayer
+	ActApproach
+	ActLunch
+	ActConfront
+	ActTravel
+	ActWander
+	NumActs
+)
+
+var ActNames = [NumActs]string{
+	"idling", "sleeping", "starting the day", "eating", "working", "taking time off", "chatting", "listening",
+	"at the tavern", "relaxing", "praying", "reading", "taking a stroll", "shopping", "heading home", "sheltering",
+	"fleeing", "on patrol", "investigating", "giving chase", "reporting a crime", "seeking a healer", "playing",
+	"at the festival", "visiting a grave", "making a delivery", "fighting", "fighting a fire", "talking with you",
+	"looking for you", "having lunch", "confronting someone", "travelling", "wandering",
+}
+
+type StepKind int
+
+const (
+	SGo StepKind = iota
+	SGoObj
+	SUse
+	SWait
+	SSay
+	SFx
+	SWaitKeeper
+	SFace
+	SFollow
+)
+
+type Step struct {
+	Kind  StepKind
+	Obj   *Object
+	SpotK SpotKind
+	Spot  int
+	Map   *Map
+	X, Y  float64
+	Anim  Anim
+	Held  Held
+	Dur   float64 // game minutes
+	Fx    func(w *World, a *Actor) bool
+	Tick  func(w *World, a *Actor, dm float64)
+	Text  string
+	Run   bool
+	B     *Building
+	Item  ItemID
+	Who   *Actor
+	begun bool
+}
+
+type Activity struct {
+	Kind          ActKind
+	Steps         []*Step
+	I             int
+	T             float64
+	Start         float64
+	Until         float64
+	Prio          float64
+	Interruptible bool
+	Loop          func(w *World, a *Actor) []*Step
+	Label         string
+	Target        *Actor
+	Done          bool
+	Failed        bool
+	Bld           *Building
+}
+
+func (act *Activity) Cur() *Step {
+	if act.I < len(act.Steps) {
+		return act.Steps[act.I]
+	}
+	return nil
+}
+
+// ---------------------------------------------------------------------------
+// Relationships & memories
+
+func (n *NPC) R(id int) *Rel {
+	r := n.Rel[id]
+	if r == nil {
+		r = &Rel{}
+		n.Rel[id] = r
+	}
+	return r
+}
+
+func (n *NPC) Remember(w *World, k MemKind, who int, sev float64, note string) *Memory {
+	// refresh a recent identical memory instead of duplicating
+	for _, m := range n.Mem {
+		if m.Kind == k && m.Who == who && w.Day()-m.Day <= 1 && k != MemGift {
+			m.Str = math.Min(1, m.Str+0.3)
+			m.Sev = math.Max(m.Sev, sev)
+			return m
+		}
+	}
+	m := &Memory{Kind: k, Who: who, Day: w.Day(), Sev: sev, Note: note, Str: 1}
+	n.Mem = append(n.Mem, m)
+	if len(n.Mem) > 40 {
+		sort.Slice(n.Mem, func(i, j int) bool { return n.Mem[i].Str*n.Mem[i].Sev > n.Mem[j].Str*n.Mem[j].Sev })
+		n.Mem = n.Mem[:32]
+	}
+	return m
+}
+
+// RecallAbout returns the strongest memory of someone, optionally by kind.
+func (n *NPC) RecallAbout(who int, kinds ...MemKind) *Memory {
+	var best *Memory
+	for _, m := range n.Mem {
+		if m.Who != who {
+			continue
+		}
+		if len(kinds) > 0 {
+			ok := false
+			for _, k := range kinds {
+				if m.Kind == k {
+					ok = true
+				}
+			}
+			if !ok {
+				continue
+			}
+		}
+		if best == nil || m.Str*m.Sev > best.Str*best.Sev {
+			best = m
+		}
+	}
+	return best
+}
+
+// decayMemories runs once per game day.
+func (n *NPC) decayMemories() {
+	k := 0
+	for _, m := range n.Mem {
+		rate := 0.25 - m.Sev*0.2
+		if rate < 0.03 {
+			rate = 0.03
+		}
+		m.Str -= rate
+		if m.Str > 0.05 || m.Kind == MemMet {
+			if m.Str < 0.05 {
+				m.Str = 0.05
+			}
+			n.Mem[k] = m
+			k++
+		}
+	}
+	n.Mem = n.Mem[:k]
+}
+
+// Mood returns a short description and a portrait mood index.
+func (n *NPC) Mood() (string, int) {
+	e := n.Emo
+	switch {
+	case e.Fear > 0.55:
+		return "frightened", 4
+	case e.Anger > 0.55:
+		return "angry", 2
+	case e.Sad > 0.5:
+		return "downcast", 3
+	case n.Needs[NEnergy] < 20:
+		return "exhausted", 3
+	case n.Needs[NHunger] < 20:
+		return "hungry", 3
+	case e.Happy > 0.6:
+		return "cheerful", 1
+	case e.Stress > 0.5:
+		return "stressed", 3
+	}
+	return "content", 0
+}
+
+// ---------------------------------------------------------------------------
+// Schedules
+
+func schedFor(r Role, shift int, early bool) []Block {
+	switch r {
+	case RoleInnkeeper:
+		return []Block{{0, 1.2, ActWork}, {1.2, 8, ActSleep}, {8, 9, ActMorning}, {9, 14, ActWork}, {14, 15, ActLunch}, {15, 24, ActWork}}
+	case RoleCook:
+		return []Block{{0, 7.5, ActSleep}, {7.5, 8.5, ActMorning}, {8.5, 13, ActWork}, {13, 14, ActLunch}, {14, 21.5, ActWork}, {21.5, 23.5, ActLeisure}, {23.5, 24, ActSleep}}
+	case RoleBard:
+		return []Block{{0, 1, ActLeisure}, {1, 10, ActSleep}, {10, 11, ActMorning}, {11, 14.5, ActLeisure}, {14.5, 17, ActWork}, {17, 19, ActLeisure}, {19, 24, ActWork}}
+	case RoleSmith:
+		return []Block{{0, 6, ActSleep}, {6, 7, ActMorning}, {7, 12, ActWork}, {12, 13, ActLunch}, {13, 18, ActWork}, {18, 22, ActLeisure}, {22, 24, ActSleep}}
+	case RoleBaker:
+		return []Block{{0, 4.5, ActSleep}, {4.5, 5, ActMorning}, {5, 11, ActWork}, {11, 12, ActLunch}, {12, 15, ActWork}, {15, 20, ActLeisure}, {20, 24, ActSleep}}
+	case RoleMerchant:
+		return []Block{{0, 7, ActSleep}, {7, 8, ActMorning}, {8, 12.5, ActWork}, {12.5, 13.5, ActLunch}, {13.5, 18, ActWork}, {18, 22.5, ActLeisure}, {22.5, 24, ActSleep}}
+	case RolePriest:
+		return []Block{{0, 5, ActSleep}, {5, 6, ActMorning}, {6, 12, ActWork}, {12, 13, ActLunch}, {13, 18, ActWork}, {18, 21, ActLeisure}, {21, 24, ActSleep}}
+	case RoleScholar:
+		return []Block{{0, 1, ActLeisure}, {1, 8.5, ActSleep}, {8.5, 9.5, ActMorning}, {9.5, 13, ActWork}, {13, 14, ActLunch}, {14, 19, ActWork}, {19, 24, ActLeisure}}
+	case RoleWarden:
+		if shift == 1 {
+			return []Block{{0, 7, ActWork}, {7, 10, ActLeisure}, {10, 17, ActSleep}, {17, 18, ActMorning}, {18, 24, ActWork}}
+		}
+		return []Block{{0, 6, ActSleep}, {6, 7, ActMorning}, {7, 12, ActWork}, {12, 13, ActLunch}, {13, 19, ActWork}, {19, 22.5, ActLeisure}, {22.5, 24, ActSleep}}
+	case RoleFarmer:
+		return []Block{{0, 5, ActSleep}, {5, 6, ActMorning}, {6, 11, ActWork}, {11, 12, ActLunch}, {12, 17, ActWork}, {17, 21, ActLeisure}, {21, 24, ActSleep}}
+	case RoleFisher:
+		return []Block{{0, 5, ActSleep}, {5, 5.5, ActMorning}, {5.5, 12, ActWork}, {12, 13, ActLunch}, {13, 16, ActWork}, {16, 21, ActLeisure}, {21, 24, ActSleep}}
+	case RoleHerbalist:
+		return []Block{{0, 6.5, ActSleep}, {6.5, 7.5, ActMorning}, {7.5, 12, ActWork}, {12, 13, ActLunch}, {13, 16, ActWork}, {16, 21.5, ActLeisure}, {21.5, 24, ActSleep}}
+	case RoleWoodcutter:
+		return []Block{{0, 6, ActSleep}, {6, 7, ActMorning}, {7, 12, ActWork}, {12, 13, ActLunch}, {13, 17, ActWork}, {17, 22, ActLeisure}, {22, 24, ActSleep}}
+	case RoleElder:
+		return []Block{{0, 7, ActSleep}, {7, 8, ActMorning}, {8, 12, ActLeisure}, {12, 13, ActLunch}, {13, 18.5, ActLeisure}, {18.5, 20.5, ActGoHome}, {20.5, 24, ActSleep}}
+	case RoleChild:
+		return []Block{{0, 7.5, ActSleep}, {7.5, 8.5, ActMorning}, {8.5, 12, ActPlay}, {12, 13, ActLunch}, {13, 18, ActPlay}, {18, 20, ActGoHome}, {20, 24, ActSleep}}
+	}
+	return []Block{{0, 7, ActSleep}, {7, 8, ActMorning}, {8, 21, ActLeisure}, {21, 24, ActSleep}}
+}
+
+// BlockAt returns the schedule block covering an hour.
+func (n *NPC) BlockAt(h float64) ActKind {
+	for _, b := range n.Sched {
+		if h >= b.From && h < b.To {
+			return b.Kind
+		}
+	}
+	return ActLeisure
+}
+
+// BlockEnd returns the clock time at which the current block ends.
+func (n *NPC) BlockEnd(w *World) float64 {
+	h := w.Hour()
+	dayStart := w.Clock - h*60
+	for _, b := range n.Sched {
+		if h >= b.From && h < b.To {
+			end := dayStart + b.To*60
+			// merge with following blocks of the same kind (e.g. sleep across midnight)
+			if b.To >= 24 && len(n.Sched) > 0 && n.Sched[0].Kind == b.Kind {
+				end = dayStart + 24*60 + n.Sched[0].To*60
+			}
+			return end
+		}
+	}
+	return w.Clock + 60
+}
+
+// NextWake returns the clock time when the sleep block ends.
+func (n *NPC) NextWake(w *World) float64 {
+	h := w.Hour()
+	dayStart := w.Clock - h*60
+	for d := 0; d < 2; d++ {
+		for _, b := range n.Sched {
+			if b.Kind == ActSleep {
+				t := dayStart + float64(d)*1440 + b.To*60
+				if t > w.Clock && b.To < 24 {
+					return t
+				}
+			}
+		}
+	}
+	return w.Clock + 8*60
+}

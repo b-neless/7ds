@@ -1,0 +1,1866 @@
+package game
+
+import (
+	"fmt"
+	"math"
+	"sort"
+	"strings"
+
+	e "github.com/b-neless/7ds/engine"
+)
+
+// Panel is one layer of UI (menus, dialogue, shop...).
+type Panel interface {
+	Update(g *Game) bool // return true to close
+	Draw(g *Game, fb *Img)
+	Name() string
+}
+
+type UI struct {
+	g     *Game
+	stack []Panel
+}
+
+func newUI(g *Game) *UI { return &UI{g: g} }
+
+func (u *UI) reset()          { u.stack = nil }
+func (u *UI) open(p Panel)    { u.stack = append(u.stack, p); u.g.W.Sound("ui", nil) }
+func (u *UI) Modal() bool     { return len(u.stack) > 0 }
+func (u *UI) top() Panel {
+	if len(u.stack) == 0 {
+		return nil
+	}
+	return u.stack[len(u.stack)-1]
+}
+func (u *UI) TopIs(n string) bool { t := u.top(); return t != nil && t.Name() == n }
+func (u *UI) Paused() bool {
+	for _, p := range u.stack {
+		switch p.Name() {
+		case "pause", "settings", "controls", "load", "inventory", "journal", "map", "credits", "arrest", "sleep":
+			return true
+		}
+	}
+	return false
+}
+
+func (u *UI) Update() {
+	t := u.top()
+	if t == nil {
+		return
+	}
+	if t.Update(u.g) {
+		u.close(t)
+	}
+}
+
+func (u *UI) close(p Panel) {
+	for i := len(u.stack) - 1; i >= 0; i-- {
+		if u.stack[i] == p {
+			u.stack = append(u.stack[:i], u.stack[i+1:]...)
+			if c, ok := p.(interface{ OnClose(*Game) }); ok {
+				c.OnClose(u.g)
+			}
+			return
+		}
+	}
+}
+
+func (u *UI) Draw(fb *Img) {
+	for _, p := range u.stack {
+		p.Draw(u.g, fb)
+	}
+}
+
+// Say shows a dialogue box (who may be nil for narration).
+func (u *UI) Say(who *Actor, name, text string) *Dialogue {
+	d := &Dialogue{Who: who, Title: name, Text: text}
+	if who != nil && name == "" {
+		d.Title = who.Name
+		if who.NPC != nil {
+			d.Title += " · " + who.NPC.Title
+		}
+	}
+	u.stack = append(u.stack, d)
+	return d
+}
+
+// ---------------------------------------------------------------------------
+// Drawing helpers
+
+var (
+	uiParch  = e.Hex(0xefe2c4)
+	uiParch2 = e.Hex(0xe0cfa8)
+	uiInk    = e.Hex(0x3a2a1e)
+	uiInk2   = e.Hex(0x7a6048)
+	uiGold   = e.Hex(0xc8a040)
+	uiDark   = e.Hex(0x1e1620)
+	uiSel    = e.Hex(0x9a3a2a)
+)
+
+func panel(fb *Img, x, y, w, h int) {
+	fb.BlendRect(x+3, y+3, w, h, 0x60000000)
+	fb.FillRect(x, y, w, h, uiDark)
+	fb.FillRect(x+2, y+2, w-4, h-4, uiGold)
+	fb.FillRect(x+3, y+3, w-6, h-6, uiParch)
+	for yy := y + 3; yy < y+h-3; yy += 2 {
+		fb.BlendRect(x+3, yy, w-6, 1, 0x08000000)
+	}
+	for _, c := range [][2]int{{x + 1, y + 1}, {x + w - 4, y + 1}, {x + 1, y + h - 4}, {x + w - 4, y + h - 4}} {
+		fb.FillRect(c[0], c[1], 3, 3, uiGold)
+	}
+}
+
+func darkPanel(fb *Img, x, y, w, h int) {
+	fb.BlendRect(x, y, w, h, 0xc0140e18)
+	fb.RectLine(x, y, w, h, e.WithAlpha(0xc8a040, 200))
+}
+
+func header(fb *Img, x, y int, s string) {
+	fb.TextShadow(x, y, s, uiInk, e.WithAlpha(0xffffff, 120), 2)
+}
+
+func mouseIn(g *Game, x, y, w, h int) bool {
+	in := g.In
+	return in.UsingMouse && in.MouseX >= x && in.MouseX < x+w && in.MouseY >= y && in.MouseY < y+h
+}
+
+// list is a keyboard/mouse navigable vertical menu.
+type list struct {
+	sel   int
+	items []string
+	off   []bool
+	x, y  int
+	w     int
+	rowH  int
+	max   int
+	top   int
+}
+
+// update returns the chosen index, -1 for none, -2 for cancel.
+func (l *list) update(g *Game) int {
+	in := g.In
+	n := len(l.items)
+	if n == 0 {
+		if in.Pressed(e.ACancel) || in.Pressed(e.AMenu) {
+			in.Consume(e.ACancel)
+			in.Consume(e.AMenu)
+			return -2
+		}
+		return -1
+	}
+	if l.rowH == 0 {
+		l.rowH = 13
+	}
+	if in.Pressed(e.ADown) {
+		l.sel = (l.sel + 1) % n
+		g.W.Sound("ui", nil)
+	}
+	if in.Pressed(e.AUp) {
+		l.sel = (l.sel - 1 + n) % n
+		g.W.Sound("ui", nil)
+	}
+	if l.max > 0 {
+		if l.sel < l.top {
+			l.top = l.sel
+		}
+		if l.sel >= l.top+l.max {
+			l.top = l.sel - l.max + 1
+		}
+	}
+	for i := range l.items {
+		ry := l.y + (i-l.top)*l.rowH
+		if l.max > 0 && (i < l.top || i >= l.top+l.max) {
+			continue
+		}
+		if mouseIn(g, l.x, ry-2, l.w, l.rowH) {
+			if in.MouseMoved {
+				l.sel = i
+			}
+			if in.MouseClicked(0) {
+				in.ConsumeMouse(0)
+				if l.off == nil || !l.off[i] {
+					g.W.Sound("ui2", nil)
+					return i
+				}
+			}
+		}
+	}
+	if in.Wheel != 0 && l.max > 0 {
+		l.sel = max(0, min(n-1, l.sel-in.Wheel))
+	}
+	if in.Pressed(e.AConfirm) {
+		in.Consume(e.AConfirm)
+		if l.off == nil || !l.off[l.sel] {
+			g.W.Sound("ui2", nil)
+			return l.sel
+		}
+	}
+	if in.Pressed(e.ACancel) || in.Pressed(e.AMenu) {
+		in.Consume(e.ACancel)
+		in.Consume(e.AMenu)
+		return -2
+	}
+	return -1
+}
+
+func (l *list) draw(fb *Img, ink uint32) {
+	if l.rowH == 0 {
+		l.rowH = 13
+	}
+	for i, s := range l.items {
+		if l.max > 0 && (i < l.top || i >= l.top+l.max) {
+			continue
+		}
+		y := l.y + (i-l.top)*l.rowH
+		c := ink
+		if l.off != nil && l.off[i] {
+			c = e.Mix(ink, uiParch2, 0.6)
+		}
+		if i == l.sel {
+			fb.BlendRect(l.x-4, y-2, l.w, l.rowH-1, e.WithAlpha(0x9a3a2a, 60))
+			fb.Text(l.x-3, y, string(e.GlyphArrow), uiSel, 1)
+			fb.Text(l.x+5, y, s, uiSel, 1)
+		} else {
+			fb.Text(l.x+5, y, s, c, 1)
+		}
+	}
+	if l.max > 0 && len(l.items) > l.max {
+		fb.Text(l.x+l.w-12, l.y-12, fmt.Sprintf("%d/%d", l.sel+1, len(l.items)), uiInk2, 1)
+	}
+}
+
+// ---------------------------------------------------------------------------
+// Title menu
+
+type TitleMenu struct{ l list }
+
+func (m *TitleMenu) Name() string { return "title" }
+
+func (m *TitleMenu) Update(g *Game) bool {
+	m.l.items = []string{"New Adventure", "Continue", "Load Game", "Settings", "Controls", "Credits", "Exit"}
+	m.l.off = make([]bool, len(m.l.items))
+	latest := g.latestSlot()
+	m.l.off[1] = latest < 0
+	m.l.off[2] = latest < 0
+	m.l.x, m.l.y, m.l.w, m.l.rowH = ScreenW/2-50, 214, 110, 16
+	switch m.l.update(g) {
+	case 0:
+		g.State = StCreate
+		g.UI.reset()
+		g.UI.open(NewCreateMenu(g))
+	case 1:
+		if err := g.Load(latest); err != nil {
+			g.UI.Say(nil, "", "Could not load: "+err.Error())
+		}
+	case 2:
+		g.UI.open(&LoadMenu{})
+	case 3:
+		g.UI.open(&SettingsMenu{})
+	case 4:
+		g.UI.open(&ControlsMenu{})
+	case 5:
+		g.UI.open(&CreditsMenu{})
+	case 6:
+		g.Quit = true
+	}
+	return false
+}
+
+func (m *TitleMenu) Draw(g *Game, fb *Img) {
+	fb.BlendRect(0, 0, ScreenW, ScreenH, 0x50100818)
+	t := "LEGENDS OF HEARTHMOOR"
+	w := e.TextWidth(t) * 4
+	x := ScreenW/2 - w/2
+	y := 60 + int(math.Sin(g.Time*1.2)*2)
+	fb.TextOutline(x+2, y+3, t, e.Hex(0x3a1a10), e.Hex(0x3a1a10), 4)
+	fb.TextOutline(x, y, t, e.Hex(0xffd870), e.Hex(0x5a2a10), 4)
+	for i := 0; i < 3; i++ {
+		sx := x + int(math.Mod(g.Time*60+float64(i)*170, float64(w)))
+		fb.FillRect(sx, y+2+i*9, 2, 2, e.Hex(0xffffff))
+	}
+	fb.TextCentered(ScreenW/2, y+40, "Book I: The Thistledown Chronicles", e.Hex(0xf0e0c0), 1)
+	panel(fb, ScreenW/2-66, 200, 132, 124)
+	m.l.draw(fb, uiInk)
+	fb.Text(6, ScreenH-12, "v0.3 · an original fan-made fantasy · offline single-player", e.Hex(0xc8b898), 1)
+}
+
+// ---------------------------------------------------------------------------
+// Character creation
+
+type CreateMenu struct {
+	sel     int
+	name    []rune
+	pd      *PlayerData
+	idx     map[string]int
+	seed    uint64
+	rot     float64
+	sheet   *Sheet
+	dirty   bool
+	editing bool
+}
+
+var createFields = []string{"Name", "Race", "Background", "Innate magic", "Body", "Height", "Skin", "Hair", "Hair colour", "Eyes", "Beard", "Outfit", "Outfit colour", "Accent colour", "Headwear", "Marking", "Cloak", "World seed", "Randomise", "Begin adventure"}
+
+func NewCreateMenu(g *Game) *CreateMenu {
+	m := &CreateMenu{name: []rune("Ash"), pd: NewPlayerData(), idx: map[string]int{}, seed: uint64(g.Time*1000) + 7}
+	m.idx["Hair colour"] = 2
+	m.idx["Outfit colour"] = 1
+	m.idx["Accent colour"] = 7
+	m.idx["Body"] = 1
+	m.idx["Height"] = 1
+	m.idx["Eyes"] = 1
+	m.dirty = true
+	return m
+}
+
+func (m *CreateMenu) Name() string { return "create" }
+
+func (m *CreateMenu) count(f string) int {
+	switch f {
+	case "Race":
+		return int(NumRaces)
+	case "Background":
+		return len(Backgrounds)
+	case "Innate magic":
+		return int(NumAff)
+	case "Body":
+		return len(BuildNames)
+	case "Height":
+		return len(HeightNames)
+	case "Skin":
+		return len(RaceSkins(Race(m.idx["Race"])))
+	case "Hair":
+		return NumHair
+	case "Hair colour":
+		return len(HairColors)
+	case "Eyes":
+		return len(EyeColors)
+	case "Beard":
+		return len(BeardNames)
+	case "Outfit":
+		return NumTops - 1
+	case "Outfit colour", "Accent colour":
+		return len(ClothColors)
+	case "Headwear":
+		return NumHats
+	case "Marking":
+		return len(MarkNames)
+	case "Cloak":
+		return 2
+	}
+	return 0
+}
+
+func (m *CreateMenu) valueName(f string) string {
+	i := m.idx[f]
+	switch f {
+	case "Name":
+		s := string(m.name)
+		if m.editing && int(math.Mod(float64(len(s))+0, 1)) == 0 {
+			s += "_"
+		}
+		return s
+	case "Race":
+		return RaceNames[i]
+	case "Background":
+		return Backgrounds[i]
+	case "Innate magic":
+		return AffNames[i]
+	case "Body":
+		return BuildNames[i]
+	case "Height":
+		return HeightNames[i]
+	case "Skin":
+		return fmt.Sprintf("Tone %d", i+1)
+	case "Hair":
+		return HairNames[i]
+	case "Hair colour":
+		return HairColorNames[i]
+	case "Eyes":
+		return EyeColorNames[i]
+	case "Beard":
+		return BeardNames[i]
+	case "Outfit":
+		return TopNames[i]
+	case "Outfit colour", "Accent colour":
+		return ClothNames[i]
+	case "Headwear":
+		return HatNames[i]
+	case "Marking":
+		return MarkNames[i]
+	case "Cloak":
+		return []string{"No", "Yes"}[i]
+	case "World seed":
+		return fmt.Sprint(m.seed % 100000)
+	}
+	return ""
+}
+
+func (m *CreateMenu) look() Look {
+	r := Race(m.idx["Race"])
+	skins := RaceSkins(r)
+	l := Look{Race: r, Build: m.idx["Body"], Height: m.idx["Height"], Skin: skins[m.idx["Skin"]%len(skins)], Hair: m.idx["Hair"], HairC: HairColors[m.idx["Hair colour"]],
+		Eye: EyeColors[m.idx["Eyes"]], Beard: m.idx["Beard"], Top: m.idx["Outfit"], C1: ClothColors[m.idx["Outfit colour"]], C2: ClothColors[m.idx["Accent colour"]],
+		Hat: m.idx["Headwear"], HatC: ClothColors[(m.idx["Accent colour"]+3)%len(ClothColors)], Mark: m.idx["Marking"], Cape: m.idx["Cloak"] == 1, CapeC: ClothColors[m.idx["Accent colour"]],
+		Pants: 0x4a3a2e, Boots: 0x2e2220}
+	if l.Top == TopArmor {
+		l.Top = TopJerkin
+	}
+	return l
+}
+
+func (m *CreateMenu) Update(g *Game) bool {
+	in := g.In
+	m.rot += 1.0 / 60
+	f := createFields[m.sel]
+	if m.editing {
+		for _, r := range in.Text {
+			if r >= 32 && r < 127 && len(m.name) < 16 {
+				m.name = append(m.name, r)
+			}
+		}
+		for i := 0; i < in.Backspace && len(m.name) > 0; i++ {
+			m.name = m.name[:len(m.name)-1]
+		}
+		if in.Pressed(e.AConfirm) || in.Pressed(e.ACancel) || in.Pressed(e.AMenu) {
+			in.Consume(e.AConfirm)
+			in.Consume(e.ACancel)
+			in.Consume(e.AMenu)
+			m.editing = false
+			if len(m.name) == 0 {
+				m.name = []rune("Ash")
+			}
+		}
+		return false
+	}
+	if in.Pressed(e.ADown) {
+		m.sel = (m.sel + 1) % len(createFields)
+	}
+	if in.Pressed(e.AUp) {
+		m.sel = (m.sel - 1 + len(createFields)) % len(createFields)
+	}
+	for i := range createFields {
+		if mouseIn(g, 20, 52+i*14-2, 250, 13) {
+			if in.MouseMoved {
+				m.sel = i
+			}
+			if in.MouseClicked(0) {
+				in.ConsumeMouse(0)
+				m.sel = i
+				if in.MouseX > 200 {
+					m.change(g, 1)
+				} else if in.MouseX > 120 {
+					m.change(g, -1)
+				} else {
+					m.activate(g)
+				}
+			}
+		}
+	}
+	f = createFields[m.sel]
+	if in.Pressed(e.ARight) {
+		m.change(g, 1)
+	}
+	if in.Pressed(e.ALeft) {
+		m.change(g, -1)
+	}
+	if in.Pressed(e.AConfirm) {
+		in.Consume(e.AConfirm)
+		m.activate(g)
+	}
+	if in.Pressed(e.ACancel) || in.Pressed(e.AMenu) {
+		in.Consume(e.ACancel)
+		in.Consume(e.AMenu)
+		g.toTitle()
+	}
+	_ = f
+	if m.dirty {
+		m.sheet = NewSheet(m.look())
+		m.dirty = false
+	}
+	return false
+}
+
+func (m *CreateMenu) change(g *Game, d int) {
+	f := createFields[m.sel]
+	if f == "World seed" {
+		m.seed = uint64(int64(m.seed) + int64(d)*1)
+		return
+	}
+	n := m.count(f)
+	if n == 0 {
+		return
+	}
+	m.idx[f] = (m.idx[f] + d + n) % n
+	if f == "Race" {
+		m.idx["Skin"] = 0
+	}
+	m.dirty = true
+	g.W.Sound("ui", nil)
+}
+
+func (m *CreateMenu) activate(g *Game) {
+	switch createFields[m.sel] {
+	case "Name":
+		m.editing = true
+	case "Randomise":
+		r := e.NewRand(uint64(g.Time*7919) + 3)
+		for _, f := range createFields {
+			if n := m.count(f); n > 0 {
+				m.idx[f] = r.Intn(n)
+			}
+		}
+		names := []string{"Ash", "Rowan", "Wren", "Kit", "Bryn", "Sable", "Ember", "Juniper", "Corin", "Isolde", "Tamsin", "Hale"}
+		m.name = []rune(names[r.Intn(len(names))])
+		m.dirty = true
+	case "Begin adventure":
+		pd := NewPlayerData()
+		pd.Race = Race(m.idx["Race"])
+		pd.Background = m.idx["Background"]
+		pd.Aff = Affinity(m.idx["Innate magic"])
+		pd.Look = m.look()
+		g.StartNew(string(m.name), pd, m.seed)
+	default:
+		m.change(g, 1)
+	}
+}
+
+func (m *CreateMenu) Draw(g *Game, fb *Img) {
+	// backdrop: dusk gradient
+	for y := 0; y < ScreenH; y++ {
+		fb.FillRect(0, y, ScreenW, 1, e.Mix(e.Hex(0x2a1e3a), e.Hex(0x8a4a3a), float64(y)/ScreenH))
+	}
+	panel(fb, 10, 10, 290, 340)
+	header(fb, 22, 20, "Create your hero")
+	for i, f := range createFields {
+		y := 52 + i*14
+		c := uiInk
+		if i == m.sel {
+			fb.BlendRect(16, y-2, 278, 13, e.WithAlpha(0x9a3a2a, 50))
+			c = uiSel
+		}
+		fb.Text(22, y, f, c, 1)
+		v := m.valueName(f)
+		if v != "" {
+			if m.count(f) > 0 || f == "World seed" {
+				fb.Text(130, y, "<", uiInk2, 1)
+				fb.Text(280, y, ">", uiInk2, 1)
+			}
+			fb.Text(140, y, v, c, 1)
+		}
+	}
+	// preview
+	panel(fb, 310, 10, 320, 340)
+	cx, cy := 470, 180
+	fb.FillEllipse(cx-60, cy+60, 120, 24, e.WithAlpha(0x000000, 60))
+	if m.sheet != nil {
+		dir := []int{DirDown, DirLeft, DirUp, DirRight}[int(m.rot/1.6)%4]
+		fr := m.sheet.Frame(AnWalk, dir, int(m.rot*8), HNone)
+		if int(m.rot/1.6)%8 >= 4 {
+			fr = m.sheet.Frame(AnIdle, DirDown, int(m.rot*2), HNone)
+		}
+		fb.DrawScaled(fr, cx-fr.W*5/2, cy+70-fr.H*5, 5)
+		pt := m.sheet.Portrait(false, 1)
+		fb.Draw(pt, 322, 22)
+	}
+	r := Race(m.idx["Race"])
+	bx, by := 400, 24
+	fb.Text(bx, by, RaceNames[r], uiSel, 2)
+	for i, l := range e.Wrap(RaceBlurb[r], 220) {
+		fb.Text(bx, by+22+i*10, l, uiInk, 1)
+	}
+	aff := Affinity(m.idx["Innate magic"])
+	y := 270
+	fb.Text(322, y, "Innate magic: "+AffNames[aff], e.Shade(e.Hex(AffColor[aff]), 0.6), 1)
+	for i, l := range e.Wrap(AffBlurb[aff], 296) {
+		fb.Text(322, y+12+i*10, l, uiInk, 1)
+	}
+	bg := m.idx["Background"]
+	fb.Text(322, y+38, "Background: "+Backgrounds[bg], uiInk2, 1)
+	for i, l := range e.Wrap(BackgroundBlurb[bg], 296) {
+		fb.Text(322, y+50+i*10, l, uiInk, 1)
+	}
+	fb.Text(14, ScreenH-10, "Arrows/mouse to change · Enter to select · Esc back", e.Hex(0xe0d0b0), 1)
+}
+
+// ---------------------------------------------------------------------------
+// Dialogue box with typewriter text
+
+type Dialogue struct {
+	Who   *Actor
+	Title string
+	Text  string
+	pages []string
+	page  int
+	shown float64
+	Then  func()
+	mood  int
+}
+
+func (d *Dialogue) Name() string { return "dialogue" }
+
+func (d *Dialogue) Update(g *Game) bool {
+	if d.pages == nil {
+		var lines []string
+		for _, l := range e.Wrap(d.Text, 470) {
+			lines = append(lines, l)
+		}
+		for i := 0; i < len(lines); i += 5 {
+			d.pages = append(d.pages, strings.Join(lines[i:min(i+5, len(lines))], "\n"))
+		}
+		if len(d.pages) == 0 {
+			d.pages = []string{""}
+		}
+		if d.Who != nil && d.Who.NPC != nil {
+			_, d.mood = d.Who.NPC.Mood()
+		}
+	}
+	in := g.In
+	speed := 70 * g.Set.TextSpeed
+	before := int(d.shown)
+	d.shown += speed / 60
+	if int(d.shown) != before && int(d.shown)%3 == 0 && int(d.shown) < len(d.pages[d.page]) && d.Who != nil {
+		g.W.Sound("talk", nil)
+	}
+	if in.Pressed(e.AConfirm) || in.Pressed(e.AInteract) || in.MouseClicked(0) || in.Pressed(e.AAttack) {
+		in.Consume(e.AConfirm)
+		in.Consume(e.AInteract)
+		in.Consume(e.AAttack)
+		in.ConsumeMouse(0)
+		if int(d.shown) < len(d.pages[d.page]) {
+			d.shown = 1e9
+		} else if d.page < len(d.pages)-1 {
+			d.page++
+			d.shown = 0
+		} else {
+			return true
+		}
+	}
+	if in.Pressed(e.ACancel) {
+		in.Consume(e.ACancel)
+		return true
+	}
+	return false
+}
+
+func (d *Dialogue) OnClose(g *Game) {
+	if d.Then != nil {
+		d.Then()
+	}
+}
+
+func (d *Dialogue) Draw(g *Game, fb *Img) {
+	if d.pages == nil {
+		return
+	}
+	x, y, w, h := 20, ScreenH-96, ScreenW-40, 86
+	panel(fb, x, y, w, h)
+	tx := x + 12
+	if d.Who != nil && d.Who.Sheet != nil {
+		talking := int(d.shown) < len(d.pages[d.page]) && int(g.Time*8)%2 == 0
+		pt := d.Who.Sheet.Portrait(talking, d.mood)
+		fb.FillRect(x+8, y+8, 72, 70, e.Hex(0x3a3048))
+		fb.DrawRegion(pt, 0, 0, 72, 70, x+8, y+8)
+		fb.RectLine(x+7, y+7, 74, 72, uiGold)
+		tx = x + 90
+	}
+	if d.Title != "" {
+		fb.Text(tx, y+8, d.Title, uiSel, 1)
+	}
+	page := d.pages[d.page]
+	n := int(math.Min(d.shown, float64(len(page))))
+	fb.Text(tx, y+22, page[:n], uiInk, 1)
+	if n >= len(page) && int(g.Time*3)%2 == 0 {
+		fb.Text(x+w-16, y+h-14, string(e.GlyphArrow), uiSel, 1)
+	}
+}
+
+// ---------------------------------------------------------------------------
+// Interaction wheel
+
+type wheelOpt struct {
+	label string
+	fn    func() string
+}
+
+type Wheel struct {
+	NPC  *Actor
+	opts []wheelOpt
+	sel  int
+	init bool
+	sub  bool
+}
+
+func (m *Wheel) Name() string { return "wheel" }
+
+func (m *Wheel) OnClose(g *Game) {
+	if m.NPC.Talking == g.W.Player {
+		m.NPC.Talking = nil
+	}
+}
+
+func (m *Wheel) Update(g *Game) bool {
+	w := g.W
+	npc := m.NPC
+	if !m.init {
+		m.init = true
+		if !npc.Sleeping {
+			npc.Talking = w.Player
+		}
+		m.opts = g.talkOptions(npc)
+	}
+	if npc.Removed || npc.Map != w.Player.Map || dist(npc.X, npc.Y, w.Player.X, w.Player.Y) > 5*TS {
+		return true
+	}
+	in := g.In
+	n := len(m.opts)
+	if in.Pressed(e.ARight) || in.Pressed(e.ADown) {
+		m.sel = (m.sel + 1) % n
+		w.Sound("ui", nil)
+	}
+	if in.Pressed(e.ALeft) || in.Pressed(e.AUp) {
+		m.sel = (m.sel - 1 + n) % n
+		w.Sound("ui", nil)
+	}
+	cx, cy := g.worldToScreen(npc.X, npc.Y-20)
+	for i := range m.opts {
+		x, y := m.pos(i, cx, cy)
+		if mouseIn(g, x-50, y-6, 100, 13) {
+			if in.MouseMoved {
+				m.sel = i
+			}
+			if in.MouseClicked(0) {
+				in.ConsumeMouse(0)
+				return m.choose(g, i)
+			}
+		}
+	}
+	if in.Pressed(e.AConfirm) || in.Pressed(e.AInteract) {
+		in.Consume(e.AConfirm)
+		in.Consume(e.AInteract)
+		return m.choose(g, m.sel)
+	}
+	if in.Pressed(e.ACancel) || in.Pressed(e.AMenu) {
+		in.Consume(e.ACancel)
+		in.Consume(e.AMenu)
+		return true
+	}
+	return false
+}
+
+func (m *Wheel) choose(g *Game, i int) bool {
+	o := m.opts[i]
+	if o.label == "Goodbye" {
+		return true
+	}
+	reply := o.fn()
+	m.opts = g.talkOptions(m.NPC)
+	if m.sel >= len(m.opts) {
+		m.sel = 0
+	}
+	if reply == "#close" {
+		return true
+	}
+	if reply != "" {
+		g.UI.Say(m.NPC, "", reply)
+	}
+	return false
+}
+
+func (m *Wheel) pos(i, cx, cy int) (int, int) {
+	n := len(m.opts)
+	a := -math.Pi/2 + float64(i)/float64(n)*math.Pi*2
+	rx, ry := 150.0, 92.0
+	x := cx + int(math.Cos(a)*rx)
+	y := cy + int(math.Sin(a)*ry)
+	x = max(70, min(ScreenW-70, x))
+	y = max(16, min(ScreenH-110, y))
+	return x, y
+}
+
+func (m *Wheel) Draw(g *Game, fb *Img) {
+	if !m.init || g.UI.top() != Panel(m) {
+		if g.UI.top() != Panel(m) {
+			return
+		}
+	}
+	npc := m.NPC
+	cx, cy := g.worldToScreen(npc.X, npc.Y-20)
+	fb.BlendRect(0, 0, ScreenW, ScreenH, 0x40000000)
+	// header card
+	n := npc.NPC
+	title := npc.Name
+	sub := ""
+	if n != nil {
+		mood, _ := n.Mood()
+		r := n.R(g.W.Player.ID)
+		sub = fmt.Sprintf("%s · %s · %s", n.Title, mood, n.Act.labelOr("idle"))
+		hearts := int((r.Aff + 100) / 40)
+		title += "  " + strings.Repeat(string(e.GlyphHeart), max(0, hearts))
+	}
+	tw := max(e.TextWidth(title), e.TextWidth(sub)) + 20
+	darkPanel(fb, ScreenW/2-tw/2, 6, tw, 28)
+	fb.TextCentered(ScreenW/2, 10, title, e.Hex(0xffe0a0), 1)
+	fb.TextCentered(ScreenW/2, 21, sub, e.Hex(0xc8c0b0), 1)
+	for i, o := range m.opts {
+		x, y := m.pos(i, cx, cy)
+		w := e.TextWidth(o.label) + 14
+		bg := e.Hex(0x2a2030)
+		fg := e.Hex(0xe8dcc0)
+		if i == m.sel {
+			bg = e.Hex(0x9a3a2a)
+			fg = e.Hex(0xffffff)
+		}
+		fb.BlendRect(x-w/2, y-6, w, 13, e.WithAlpha(bg, 230))
+		fb.RectLine(x-w/2, y-6, w, 13, e.WithAlpha(0xc8a040, 220))
+		fb.Text(x-w/2+7, y-3, o.label, fg, 1)
+		if i == m.sel {
+			fb.Line(cx, cy, x, y, e.WithAlpha(0xc8a040, 120))
+		}
+	}
+}
+
+func (a *Activity) labelOr(def string) string {
+	if a == nil {
+		return def
+	}
+	return a.Label
+}
+
+// ---------------------------------------------------------------------------
+// Pause, settings, controls, load, credits
+
+type PauseMenu struct{ l list }
+
+func (m *PauseMenu) Name() string { return "pause" }
+func (m *PauseMenu) Update(g *Game) bool {
+	m.l.items = []string{"Resume", "Save game", "Load game", "Settings", "Controls", "Quit to title", "Exit to desktop"}
+	m.l.x, m.l.y, m.l.w, m.l.rowH = ScreenW/2-60, 130, 130, 16
+	switch m.l.update(g) {
+	case -2, 0:
+		return true
+	case 1:
+		g.UI.open(&LoadMenu{Save: true})
+	case 2:
+		g.UI.open(&LoadMenu{})
+	case 3:
+		g.UI.open(&SettingsMenu{})
+	case 4:
+		g.UI.open(&ControlsMenu{})
+	case 5:
+		g.toTitle()
+	case 6:
+		g.Quit = true
+	}
+	return false
+}
+func (m *PauseMenu) Draw(g *Game, fb *Img) {
+	fb.BlendRect(0, 0, ScreenW, ScreenH, 0x80000000)
+	panel(fb, ScreenW/2-80, 96, 160, 156)
+	header(fb, ScreenW/2-30, 106, "Paused")
+	m.l.draw(fb, uiInk)
+}
+
+type LoadMenu struct {
+	l    list
+	Save bool
+}
+
+func (m *LoadMenu) Name() string { return "load" }
+func (m *LoadMenu) Update(g *Game) bool {
+	m.l.items = nil
+	for i := 0; i < 3; i++ {
+		m.l.items = append(m.l.items, fmt.Sprintf("Slot %d: %s", i+1, g.slotInfo(i)))
+	}
+	m.l.x, m.l.y, m.l.w, m.l.rowH = 150, 130, 340, 18
+	c := m.l.update(g)
+	switch {
+	case c == -2:
+		return true
+	case c >= 0 && m.Save:
+		if err := g.Save(c); err != nil {
+			g.UI.Say(nil, "", "Save failed: "+err.Error())
+		} else {
+			g.W.Toast("Game saved to slot "+itoa(c+1)+".", 0xa0ffa0)
+		}
+		return true
+	case c >= 0:
+		if err := g.Load(c); err != nil {
+			g.UI.Say(nil, "", "Could not load slot "+itoa(c+1)+": "+err.Error())
+		}
+		return false
+	}
+	return false
+}
+func (m *LoadMenu) Draw(g *Game, fb *Img) {
+	fb.BlendRect(0, 0, ScreenW, ScreenH, 0x80000000)
+	panel(fb, 130, 90, 380, 110)
+	t := "Load game"
+	if m.Save {
+		t = "Save game"
+	}
+	header(fb, 146, 100, t)
+	m.l.draw(fb, uiInk)
+}
+
+type SettingsMenu struct{ l list }
+
+func (m *SettingsMenu) Name() string { return "settings" }
+
+func (m *SettingsMenu) Update(g *Game) bool {
+	s := g.Set
+	onoff := func(b bool) string {
+		if b {
+			return "On"
+		}
+		return "Off"
+	}
+	pct := func(v float64) string { return fmt.Sprintf("%d%%", int(math.Round(v*100))) }
+	scale := "Auto"
+	if s.Scale > 0 {
+		scale = fmt.Sprintf("%dx", s.Scale)
+	}
+	fps := "Unlimited"
+	if s.FPSCap > 0 {
+		fps = itoa(s.FPSCap)
+	}
+	m.l.items = []string{
+		"Display: " + map[bool]string{true: "Borderless fullscreen", false: "Windowed"}[s.Fullscreen],
+		"Window scale: " + scale,
+		"VSync: " + onoff(s.VSync),
+		"Frame limit: " + fps,
+		"Master volume: " + pct(s.Master),
+		"Music volume: " + pct(s.Music),
+		"Effects volume: " + pct(s.Sfx),
+		"Ambience volume: " + pct(s.Amb),
+		"Screen shake: " + pct(s.Shake),
+		"Reduce flashing: " + onoff(s.ReduceFlash),
+		"Name tags: " + onoff(s.NameTags),
+		"Text speed: " + pct(s.TextSpeed),
+		fmt.Sprintf("Day length: %d real minutes", int(s.DayLen)),
+		"Fire spreads: " + onoff(s.FireSpread),
+		"Show FPS: " + onoff(s.ShowFPS),
+		"Back",
+	}
+	m.l.x, m.l.y, m.l.w, m.l.rowH = 160, 70, 320, 14
+	in := g.In
+	d := 0
+	if in.Pressed(e.ARight) {
+		d = 1
+	}
+	if in.Pressed(e.ALeft) {
+		d = -1
+	}
+	c := m.l.update(g)
+	if c == -2 || c == len(m.l.items)-1 {
+		g.Set.Save()
+		return true
+	}
+	if c >= 0 {
+		d = 1
+		m.l.sel = c
+	}
+	if d != 0 {
+		step := func(v *float64, st, lo, hi float64) { *v = math.Max(lo, math.Min(hi, math.Round((*v+st*float64(d))*100)/100)) }
+		switch m.l.sel {
+		case 0:
+			s.Fullscreen = !s.Fullscreen
+			g.Applied = false
+		case 1:
+			s.Scale = (s.Scale + d + 7) % 7
+			g.Applied = false
+		case 2:
+			s.VSync = !s.VSync
+		case 3:
+			caps := []int{30, 60, 120, 144, 0}
+			i := 0
+			for j, v := range caps {
+				if v == s.FPSCap {
+					i = j
+				}
+			}
+			s.FPSCap = caps[(i+d+len(caps))%len(caps)]
+		case 4:
+			step(&s.Master, 0.1, 0, 1)
+		case 5:
+			step(&s.Music, 0.1, 0, 1)
+		case 6:
+			step(&s.Sfx, 0.1, 0, 1)
+		case 7:
+			step(&s.Amb, 0.1, 0, 1)
+		case 8:
+			step(&s.Shake, 0.25, 0, 1.5)
+		case 9:
+			s.ReduceFlash = !s.ReduceFlash
+		case 10:
+			s.NameTags = !s.NameTags
+		case 11:
+			step(&s.TextSpeed, 0.25, 0.5, 3)
+		case 12:
+			step(&s.DayLen, 12, 12, 72)
+			if g.State == StPlay {
+				g.W.DayLen = s.DayLen * 60
+			}
+		case 13:
+			s.FireSpread = !s.FireSpread
+		case 14:
+			s.ShowFPS = !s.ShowFPS
+		}
+		g.applyAudioSettings()
+	}
+	return false
+}
+func (m *SettingsMenu) Draw(g *Game, fb *Img) {
+	fb.BlendRect(0, 0, ScreenW, ScreenH, 0x90000000)
+	panel(fb, 140, 36, 360, 296)
+	header(fb, 156, 46, "Settings")
+	m.l.draw(fb, uiInk)
+	fb.Text(156, 318, "Left/Right to change. Display changes apply immediately.", uiInk2, 1)
+}
+
+type ControlsMenu struct {
+	l       list
+	waiting bool
+}
+
+func (m *ControlsMenu) Name() string { return "controls" }
+func (m *ControlsMenu) Update(g *Game) bool {
+	in := g.In
+	if m.waiting {
+		if in.LastKey != 0 {
+			a := e.Action(m.l.sel)
+			g.Set.Bind[a] = []int{in.LastKey}
+			m.waiting = false
+			g.Set.Save()
+			in.ReleaseAll()
+		}
+		return false
+	}
+	m.l.items = nil
+	for a := e.Action(0); a < e.NumActions; a++ {
+		var keys []string
+		for _, k := range g.Set.Bind[a] {
+			keys = append(keys, KeyName(k))
+		}
+		m.l.items = append(m.l.items, fmt.Sprintf("%-22s %s", e.ActionNames[a], strings.Join(keys, ", ")))
+	}
+	m.l.items = append(m.l.items, "Reset to defaults", "Back")
+	m.l.x, m.l.y, m.l.w, m.l.rowH, m.l.max = 120, 60, 400, 12, 21
+	c := m.l.update(g)
+	switch {
+	case c == -2 || c == len(m.l.items)-1:
+		return true
+	case c == len(m.l.items)-2:
+		g.Set.Bind = DefaultBindings()
+		g.Set.Save()
+	case c >= 0:
+		m.waiting = true
+		in.ReleaseAll()
+	}
+	return false
+}
+func (m *ControlsMenu) Draw(g *Game, fb *Img) {
+	fb.BlendRect(0, 0, ScreenW, ScreenH, 0x90000000)
+	panel(fb, 100, 20, 440, 320)
+	header(fb, 116, 28, "Controls")
+	m.l.draw(fb, uiInk)
+	msg := "Enter: rebind · Mouse: left attack, right block, wheel zoom · Gamepad supported"
+	if m.waiting {
+		msg = "Press a key for: " + e.ActionNames[m.l.sel]
+	}
+	fb.Text(116, 324, msg, uiSel, 1)
+}
+
+type CreditsMenu struct{}
+
+func (m *CreditsMenu) Name() string { return "credits" }
+func (m *CreditsMenu) Update(g *Game) bool {
+	in := g.In
+	if in.Pressed(e.AConfirm) || in.Pressed(e.ACancel) || in.Pressed(e.AMenu) || in.MouseClicked(0) {
+		in.Consume(e.AConfirm)
+		in.Consume(e.ACancel)
+		in.Consume(e.AMenu)
+		in.ConsumeMouse(0)
+		return true
+	}
+	return false
+}
+func (m *CreditsMenu) Draw(g *Game, fb *Img) {
+	fb.BlendRect(0, 0, ScreenW, ScreenH, 0xa0000000)
+	panel(fb, 120, 50, 400, 260)
+	header(fb, 136, 60, "Credits")
+	lines := []string{
+		"Legends of Hearthmoor — an original fantasy RPG.",
+		"",
+		"All code, pixel art, music and sound effects are original",
+		"and generated by the game itself at startup.",
+		"No third-party assets, libraries or fonts are used.",
+		"",
+		"Engine: custom software renderer written in Go.",
+		"Music: original compositions for the built-in sequencer.",
+		"",
+		"Thank you for visiting Thistledown.",
+	}
+	for i, l := range lines {
+		fb.Text(136, 90+i*12, l, uiInk, 1)
+	}
+}
+
+// ---------------------------------------------------------------------------
+// Inventory
+
+type InventoryMenu struct {
+	cat int
+	sel int
+}
+
+func (m *InventoryMenu) Name() string { return "inventory" }
+func (m *InventoryMenu) Update(g *Game) bool {
+	in := g.In
+	a := g.W.Player
+	ids := a.Inv.Sorted(m.cat - 1)
+	if in.Pressed(e.AInventory) || in.Pressed(e.ACancel) || in.Pressed(e.AMenu) {
+		in.Consume(e.AInventory)
+		in.Consume(e.ACancel)
+		in.Consume(e.AMenu)
+		return true
+	}
+	cols := 8
+	if in.Pressed(e.ARight) {
+		m.sel++
+	}
+	if in.Pressed(e.ALeft) {
+		m.sel--
+	}
+	if in.Pressed(e.ADown) {
+		m.sel += cols
+	}
+	if in.Pressed(e.AUp) {
+		m.sel -= cols
+	}
+	if in.Pressed(e.ACast2) || in.Pressed(e.ARun) {
+		m.cat = (m.cat + 1) % (len(CatNames) + 1)
+		m.sel = 0
+	}
+	for i := range ids {
+		x, y := 40+(i%cols)*36, 70+(i/cols)*36
+		if mouseIn(g, x, y, 32, 32) {
+			if in.MouseMoved {
+				m.sel = i
+			}
+			if in.MouseClicked(0) {
+				in.ConsumeMouse(0)
+				m.sel = i
+				g.UseItem(ids[i])
+			}
+		}
+	}
+	for c := 0; c <= len(CatNames); c++ {
+		if mouseIn(g, 40+c*54, 46, 52, 14) && in.MouseClicked(0) {
+			in.ConsumeMouse(0)
+			m.cat = c
+			m.sel = 0
+		}
+	}
+	if len(ids) == 0 {
+		m.sel = 0
+		return false
+	}
+	m.sel = max(0, min(len(ids)-1, m.sel))
+	id := ids[m.sel]
+	if in.Pressed(e.AConfirm) || in.Pressed(e.AInteract) {
+		in.Consume(e.AConfirm)
+		in.Consume(e.AInteract)
+		g.UseItem(id)
+	}
+	for i, act := range []e.Action{e.AHot1, e.AHot2, e.AHot3, e.AHot4, e.AHot5} {
+		if in.Pressed(act) {
+			a.P.Hotbar[i] = id
+			g.W.Toast(Items[id].Name+" assigned to hotbar "+itoa(i+1), 0xe0e0e0)
+		}
+	}
+	return false
+}
+func (m *InventoryMenu) Draw(g *Game, fb *Img) {
+	a := g.W.Player
+	fb.BlendRect(0, 0, ScreenW, ScreenH, 0x70000000)
+	panel(fb, 24, 16, 592, 328)
+	header(fb, 40, 24, "Inventory")
+	fb.Text(470, 28, fmt.Sprintf("%c %d coins", e.GlyphCoin, a.Coins), uiInk, 1)
+	cats := append([]string{"All"}, CatNames...)
+	for i, c := range cats {
+		col := uiInk2
+		if i == m.cat {
+			col = uiSel
+			fb.BlendRect(40+i*54, 46, 52, 13, e.WithAlpha(0x9a3a2a, 40))
+		}
+		fb.Text(44+i*54, 49, c, col, 1)
+	}
+	ids := a.Inv.Sorted(m.cat - 1)
+	cols := 8
+	for i, id := range ids {
+		x, y := 40+(i%cols)*36, 70+(i/cols)*36
+		fb.FillRect(x, y, 32, 32, uiParch2)
+		fb.RectLine(x, y, 32, 32, uiInk2)
+		if i == m.sel {
+			fb.RectLine(x-1, y-1, 34, 34, uiSel)
+			fb.RectLine(x, y, 32, 32, uiSel)
+		}
+		fb.DrawScaled(Items[id].Icon, x, y, 2)
+		if c := a.Inv.Count(id); c > 1 {
+			fb.TextShadow(x+31-e.TextWidth(itoa(c)), y+23, itoa(c), cWhite, uiDark, 1)
+		}
+		if id == a.P.Weapon {
+			fb.Text(x+2, y+2, "E", uiSel, 1)
+		}
+	}
+	// details
+	dx := 340
+	if m.sel < len(ids) {
+		it := Items[ids[m.sel]]
+		fb.DrawScaled(it.Icon, dx, 70, 3)
+		fb.Text(dx+56, 72, it.Name, uiSel, 1)
+		fb.Text(dx+56, 84, CatNames[it.Cat]+fmt.Sprintf(" · worth ~%d", it.Price), uiInk2, 1)
+		for i, l := range e.Wrap(it.Desc, 250) {
+			fb.Text(dx, 124+i*10, l, uiInk, 1)
+		}
+		y := 160
+		if wp := it.Weapon; wp != nil {
+			cur := g.W.weaponOf(a)
+			fb.Text(dx, y, fmt.Sprintf("Damage %.0f (equipped %.0f)", wp.Dmg, cur.Dmg), uiInk, 1)
+			fb.Text(dx, y+10, fmt.Sprintf("Reach %.0f · Speed %.2f", wp.Reach, wp.Speed), uiInk, 1)
+			y += 24
+		}
+		if it.Food > 0 {
+			fb.Text(dx, y, fmt.Sprintf("Restores %.0f stamina, %.0f health", it.Food, it.Heal+it.Food*0.3), uiInk, 1)
+		}
+	}
+	// stats
+	b, eq, tmp := g.W.PlayerValor(a)
+	p := a.P
+	sy := 220
+	fb.Text(dx, sy, "Valor", uiSel, 2)
+	fb.Text(dx, sy+22, fmt.Sprintf("Base %.0f  ·  Equipped +%.0f  ·  Temporary +%.0f", b, eq, tmp), uiInk, 1)
+	fb.Text(dx, sy+34, fmt.Sprintf("Arcana %.1f   Vigor %.1f   Resolve %.1f", p.Arcana, p.Vigor, p.Resolve), uiInk, 1)
+	fb.Text(dx, sy+46, fmt.Sprintf("%s mastery %d (%.0f)   Rank: %s", AffNames[p.Aff], masteryLevel(p.Mastery), p.Mastery, RankNames[p.Rank]), uiInk, 1)
+	fb.Text(dx, sy+58, RaceNames[p.Race]+" · "+Backgrounds[p.Background], uiInk2, 1)
+	fb.Text(40, 330, "Enter/click: use or equip · 1-5: assign hotbar · F/Shift: next category · Esc: close", uiInk2, 1)
+}
+
+// ---------------------------------------------------------------------------
+// Containers and shops
+
+type ContainerMenu struct {
+	Obj  *Object
+	side int
+	l    [2]list
+}
+
+func (m *ContainerMenu) Name() string { return "container" }
+func (m *ContainerMenu) Update(g *Game) bool {
+	in := g.In
+	w := g.W
+	a := w.Player
+	var cids []ItemID
+	for id, n := range m.Obj.Items {
+		if n > 0 {
+			cids = append(cids, id)
+		}
+	}
+	sort.Slice(cids, func(i, j int) bool { return cids[i] < cids[j] })
+	pids := a.Inv.Sorted(-1)
+	m.l[0].items, m.l[1].items = nil, nil
+	for _, id := range cids {
+		m.l[0].items = append(m.l[0].items, fmt.Sprintf("%s x%d", Items[id].Name, m.Obj.Items[id]))
+	}
+	for _, id := range pids {
+		m.l[1].items = append(m.l[1].items, fmt.Sprintf("%s x%d", Items[id].Name, a.Inv.Count(id)))
+	}
+	m.l[0].x, m.l[0].y, m.l[0].w = 60, 80, 240
+	m.l[1].x, m.l[1].y, m.l[1].w = 340, 80, 240
+	if in.Pressed(e.ALeft) {
+		m.side = 0
+	}
+	if in.Pressed(e.ARight) {
+		m.side = 1
+	}
+	for s := 0; s < 2; s++ {
+		if s != m.side && !(in.UsingMouse && mouseIn(g, m.l[s].x, 70, 260, 240)) {
+			continue
+		}
+		m.side = s
+		c := m.l[s].update(g)
+		if c == -2 {
+			return true
+		}
+		if c >= 0 {
+			if s == 0 && c < len(cids) {
+				w.TakeFrom(a, m.Obj, cids[c])
+			} else if s == 1 && c < len(pids) {
+				w.PutInto(a, m.Obj, pids[c])
+			}
+		}
+		break
+	}
+	return false
+}
+func (m *ContainerMenu) Draw(g *Game, fb *Img) {
+	fb.BlendRect(0, 0, ScreenW, ScreenH, 0x60000000)
+	panel(fb, 40, 40, 560, 280)
+	header(fb, 56, 48, m.Obj.Label())
+	fb.Text(340, 54, "Your bag", uiInk2, 1)
+	owned := g.W.ownsContainer(g.W.Player, m.Obj)
+	if !owned {
+		fb.Text(56, 300, "This isn't yours. Taking anything is theft if someone sees.", uiSel, 1)
+	}
+	for s := 0; s < 2; s++ {
+		ink := uiInk
+		if s != m.side {
+			ink = uiInk2
+		}
+		m.l[s].draw(fb, ink)
+	}
+}
+
+type ShopMenu struct {
+	B      *Building
+	Keeper *Actor
+	sell   bool
+	l      list
+	msg    string
+}
+
+func (m *ShopMenu) Name() string { return "shop" }
+func (m *ShopMenu) Update(g *Game) bool {
+	w := g.W
+	a := w.Player
+	in := g.In
+	var ids []ItemID
+	if m.sell {
+		ids = a.Inv.Sorted(-1)
+	} else {
+		for id := range m.B.StockTarget {
+			if m.B.Stock[id] > 0 {
+				ids = append(ids, id)
+			}
+		}
+		sort.Slice(ids, func(i, j int) bool { return ids[i] < ids[j] })
+	}
+	m.l.items = nil
+	for _, id := range ids {
+		pr := w.PlayerPrice(m.B, m.Keeper, id, !m.sell)
+		n := m.B.Stock[id]
+		if m.sell {
+			n = a.Inv.Count(id)
+		}
+		m.l.items = append(m.l.items, fmt.Sprintf("%-20s x%-3d %4d %c", Items[id].Name, n, pr, e.GlyphCoin))
+	}
+	m.l.x, m.l.y, m.l.w, m.l.rowH, m.l.max = 70, 84, 300, 13, 16
+	if in.Pressed(e.ALeft) || in.Pressed(e.ARight) || in.Pressed(e.ACast2) {
+		m.sell = !m.sell
+		m.l.sel = 0
+	}
+	if mouseIn(g, 400, 270, 120, 14) && in.MouseClicked(0) {
+		in.ConsumeMouse(0)
+		m.sell = !m.sell
+	}
+	c := m.l.update(g)
+	if c == -2 {
+		return true
+	}
+	if c >= 0 && c < len(ids) {
+		id := ids[c]
+		pr := w.PlayerPrice(m.B, m.Keeper, id, !m.sell)
+		if m.sell {
+			if Items[id].Cat == CatQuest {
+				m.msg = "I can't buy that."
+			} else if a.Inv.Take(id, 1) {
+				a.Coins += pr
+				m.B.Stock[id]++
+				if m.B.StockTarget[id] == 0 {
+					m.B.StockTarget[id] = 0
+				}
+				if m.Keeper != nil && m.Keeper.Coins >= pr {
+					m.Keeper.Coins -= pr
+				}
+				m.msg = "Sold " + Items[id].Name + "."
+				w.Sound("coin", a)
+				w.questEvent("sell", "")
+			}
+		} else if a.Coins < pr {
+			m.msg = "You can't afford that."
+		} else {
+			a.Coins -= pr
+			m.B.Stock[id]--
+			a.Inv.Add(id, 1)
+			w.payOwner(m.B, pr)
+			m.msg = "Bought " + Items[id].Name + "."
+			w.Sound("coin", a)
+			if m.Keeper != nil && m.Keeper.NPC != nil {
+				r := m.Keeper.NPC.R(a.ID)
+				r.Aff = math.Min(100, r.Aff+0.5)
+				r.Fam = math.Min(100, r.Fam+1)
+			}
+		}
+	}
+	return false
+}
+func (m *ShopMenu) Draw(g *Game, fb *Img) {
+	fb.BlendRect(0, 0, ScreenW, ScreenH, 0x60000000)
+	panel(fb, 50, 40, 540, 270)
+	header(fb, 66, 48, m.B.Name)
+	mode := "Buying"
+	if m.sell {
+		mode = "Selling"
+	}
+	fb.Text(400, 54, fmt.Sprintf("%c %d", e.GlyphCoin, g.W.Player.Coins), uiInk, 1)
+	fb.Text(70, 70, mode+"   (Left/Right to switch)", uiSel, 1)
+	m.l.draw(fb, uiInk)
+	if m.l.sel < len(m.l.items) {
+		var id ItemID
+		if m.sell {
+			ids := g.W.Player.Inv.Sorted(-1)
+			if m.l.sel < len(ids) {
+				id = ids[m.l.sel]
+			}
+		} else {
+			var ids []ItemID
+			for i := range m.B.StockTarget {
+				if m.B.Stock[i] > 0 {
+					ids = append(ids, i)
+				}
+			}
+			sort.Slice(ids, func(i, j int) bool { return ids[i] < ids[j] })
+			if m.l.sel < len(ids) {
+				id = ids[m.l.sel]
+			}
+		}
+		if id != INone {
+			fb.DrawScaled(Items[id].Icon, 420, 90, 3)
+			for i, l := range e.Wrap(Items[id].Desc, 150) {
+				fb.Text(400, 146+i*10, l, uiInk, 1)
+			}
+		}
+	}
+	fb.Text(400, 272, "[Switch buy/sell]", uiInk2, 1)
+	fb.Text(70, 292, m.msg, uiSel, 1)
+}
+
+// ---------------------------------------------------------------------------
+// Journal, map, notices, sleep, arrest
+
+type JournalMenu struct {
+	tab int
+	l   list
+}
+
+func (m *JournalMenu) Name() string { return "journal" }
+func (m *JournalMenu) Update(g *Game) bool {
+	in := g.In
+	if in.Pressed(e.AJournal) {
+		in.Consume(e.AJournal)
+		return true
+	}
+	if in.Pressed(e.ARight) {
+		m.tab = (m.tab + 1) % 4
+		m.l.sel = 0
+	}
+	if in.Pressed(e.ALeft) {
+		m.tab = (m.tab + 3) % 4
+		m.l.sel = 0
+	}
+	for i := 0; i < 4; i++ {
+		if mouseIn(g, 50+i*90, 46, 86, 14) && in.MouseClicked(0) {
+			in.ConsumeMouse(0)
+			m.tab = i
+			m.l.sel = 0
+		}
+	}
+	m.l.items = m.rows(g)
+	m.l.x, m.l.y, m.l.w, m.l.rowH, m.l.max = 50, 70, 230, 12, 20
+	if m.l.update(g) == -2 {
+		return true
+	}
+	return false
+}
+
+func (m *JournalMenu) people(g *Game) []*Actor {
+	var out []*Actor
+	for _, a := range g.W.Actors {
+		if a.NPC != nil && a.Kind == KNPC && (g.W.Player.P.Codex["npc:"+a.Name] || a.NPC.R(g.W.Player.ID).Fam > 0) {
+			out = append(out, a)
+		}
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].Name < out[j].Name })
+	return out
+}
+
+func (m *JournalMenu) rows(g *Game) []string {
+	w := g.W
+	var r []string
+	switch m.tab {
+	case 0:
+		for _, q := range w.Quests {
+			if q.State == QActive || q.State == QDone && q.Main {
+				st := ""
+				if q.State == QDone {
+					st = " (done)"
+				}
+				r = append(r, q.Title+st)
+			}
+		}
+		for _, q := range w.Quests {
+			if (q.State == QDone || q.State == QFailed) && !q.Main {
+				r = append(r, map[QState]string{QDone: "✓ ", QFailed: "✗ "}[q.State]+q.Title)
+			}
+		}
+	case 1:
+		for _, a := range m.people(g) {
+			r = append(r, a.Name)
+		}
+	case 2:
+		for k := range w.Player.P.Codex {
+			r = append(r, strings.TrimPrefix(strings.TrimPrefix(k, "place:"), "npc:"))
+		}
+		sort.Strings(r)
+	case 3:
+		for i := len(w.Log) - 1; i >= 0 && len(r) < 200; i-- {
+			if !strings.Contains(w.Log[i], " talked (") {
+				r = append(r, w.Log[i])
+			}
+		}
+	}
+	return r
+}
+
+func (m *JournalMenu) Draw(g *Game, fb *Img) {
+	w := g.W
+	fb.BlendRect(0, 0, ScreenW, ScreenH, 0x70000000)
+	panel(fb, 30, 16, 580, 328)
+	header(fb, 46, 22, "Journal")
+	for i, t := range []string{"Quests", "People", "Codex", "Chronicle"} {
+		c := uiInk2
+		if i == m.tab {
+			c = uiSel
+			fb.BlendRect(48+i*90, 46, 86, 13, e.WithAlpha(0x9a3a2a, 40))
+		}
+		fb.Text(54+i*90, 49, t, c, 1)
+	}
+	m.l.draw(fb, uiInk)
+	dx := 300
+	switch m.tab {
+	case 0:
+		var qs []*Quest
+		for _, q := range w.Quests {
+			if q.State == QActive || q.State == QDone && q.Main {
+				qs = append(qs, q)
+			}
+		}
+		for _, q := range w.Quests {
+			if (q.State == QDone || q.State == QFailed) && !q.Main {
+				qs = append(qs, q)
+			}
+		}
+		if m.l.sel < len(qs) {
+			q := qs[m.l.sel]
+			fb.Text(dx, 72, q.Title, uiSel, 1)
+			if q.Giver != "" {
+				fb.Text(dx, 84, "From: "+q.Giver, uiInk2, 1)
+			}
+			for i, l := range e.Wrap(q.Desc, 290) {
+				fb.Text(dx, 100+i*10, l, uiInk, 1)
+			}
+			if q.Hint != "" {
+				fb.Text(dx, 200, "Where: "+q.Hint, uiInk2, 1)
+			}
+			if !q.Main && q.State == QActive {
+				fb.Text(dx, 212, fmt.Sprintf("Reward: %d coins · expires day %d", q.Reward, int(q.Expire/1440)+1), uiInk2, 1)
+			}
+		}
+	case 1:
+		ps := m.people(g)
+		if m.l.sel < len(ps) {
+			a := ps[m.l.sel]
+			n := a.NPC
+			r := n.R(w.Player.ID)
+			fb.Draw(a.Sheet.Portrait(false, 0), dx, 66)
+			fb.Text(dx+80, 70, a.Name, uiSel, 1)
+			fb.Text(dx+80, 82, fmt.Sprintf("%s · %s · age %d", n.Title, RaceNames[a.Sheet.Look.Race], n.Age), uiInk2, 1)
+			mood, _ := n.Mood()
+			fb.Text(dx+80, 94, "Mood: "+mood, uiInk, 1)
+			fb.Text(dx+80, 106, fmt.Sprintf("Opinion of you: %+.0f  Trust %.0f  Respect %.0f", r.Aff, r.Trust, r.Respect), uiInk, 1)
+			for i, l := range e.Wrap(n.Bio, 290) {
+				fb.Text(dx, 136+i*10, l, uiInk, 1)
+			}
+			y := 172
+			fb.Text(dx, y, "Remembers about you:", uiInk2, 1)
+			cnt := 0
+			for _, mm := range n.Mem {
+				if mm.Who == w.Player.ID && mm.Kind != MemMet && cnt < 4 {
+					fb.Text(dx+6, y+12+cnt*10, "- "+mm.Note, uiInk, 1)
+					cnt++
+				}
+			}
+			if cnt == 0 {
+				fb.Text(dx+6, y+12, "- nothing in particular yet", uiInk2, 1)
+			}
+			y += 64
+			fb.Text(dx, y, "Close to:", uiInk2, 1)
+			type kv struct {
+				id  int
+				aff float64
+				tag string
+			}
+			var rel []kv
+			for id, x := range n.Rel {
+				if id != w.Player.ID && (x.Aff > 35 || x.Aff < -15) {
+					rel = append(rel, kv{id, x.Aff, x.Tag})
+				}
+			}
+			sort.Slice(rel, func(i, j int) bool { return rel[i].aff > rel[j].aff })
+			for i, k := range rel {
+				if i >= 4 {
+					break
+				}
+				tag := k.tag
+				if tag == "" {
+					tag = "acquaintance"
+				}
+				fb.Text(dx+6, y+12+i*10, fmt.Sprintf("%s (%s, %+.0f)", w.nameOf(k.id), tag, k.aff), uiInk, 1)
+			}
+		}
+	case 2:
+		fb.Text(dx, 72, "Places, people and lore you have discovered.", uiInk2, 1)
+		for i, l := range e.Wrap("The Hollowing: a violet blight older than the kingdom of Hearthmoor. It twists beasts and stone alike. The Wardens of Kingsbridge keep watch over the valley villages.", 290) {
+			fb.Text(dx, 96+i*10, l, uiInk, 1)
+		}
+	case 3:
+		fb.Text(dx, 72, "Things you have seen and heard.", uiInk2, 1)
+	}
+}
+
+type MapMenu struct{ img *Img }
+
+func (m *MapMenu) Name() string { return "map" }
+func (m *MapMenu) Update(g *Game) bool {
+	in := g.In
+	if in.Pressed(e.AMap) || in.Pressed(e.ACancel) || in.Pressed(e.AMenu) || in.MouseClicked(1) {
+		in.Consume(e.AMap)
+		in.Consume(e.ACancel)
+		in.Consume(e.AMenu)
+		return true
+	}
+	return false
+}
+
+func tileMapColor(t Tile) uint32 {
+	switch t {
+	case TGrass:
+		return 0x5aa548
+	case TPlateau:
+		return 0x6cb456
+	case TDirt, TDoorway:
+		return 0xcaa06a
+	case TCobble:
+		return 0xa8a39c
+	case TSand:
+		return 0xe3cf94
+	case TWater:
+		return 0x4a9ad8
+	case TDeep:
+		return 0x3576be
+	case TFarm:
+		return 0x7a4e30
+	case TFloorWood, TFloorStone, TWall:
+		return 0x8a5a3a
+	case TCliff:
+		return 0x7a6e62
+	case TStairs:
+		return 0xb0a594
+	case TBridge:
+		return 0xa8743f
+	case TCave:
+		return 0x5e544c
+	case TRock:
+		return 0x2e2824
+	case TBurnt:
+		return 0x3e342c
+	case TIce:
+		return 0xcfeaf7
+	}
+	return 0x0b0a10
+}
+
+func (m *MapMenu) Draw(g *Game, fb *Img) {
+	w := g.W
+	p := w.Player
+	mp := p.Map
+	if mp.Indoor {
+		mp = w.Over
+	}
+	sc := 4
+	if mp.W*4 > 600 || mp.H*4 > 320 {
+		sc = 3
+	}
+	W, H := mp.W*sc, mp.H*sc
+	x0, y0 := ScreenW/2-W/2, ScreenH/2-H/2+6
+	fb.BlendRect(0, 0, ScreenW, ScreenH, 0xa0000000)
+	panel(fb, x0-10, y0-22, W+20, H+32)
+	fb.Text(x0, y0-14, mp.Name+" — "+w.TimeString()+", day "+itoa(w.Day()), uiInk, 1)
+	for ty := 0; ty < mp.H; ty++ {
+		for tx := 0; tx < mp.W; tx++ {
+			c := e.Hex(tileMapColor(mp.At(tx, ty)))
+			if !mp.Explored[ty*mp.W+tx] {
+				c = e.Mix(e.Hex(0xc8b898), c, 0.12)
+			}
+			fb.FillRect(x0+tx*sc, y0+ty*sc, sc, sc, c)
+		}
+	}
+	for _, o := range mp.Objects {
+		if o.Kind == OTree && !o.Hidden && mp.Explored[(int(o.Y-1)/TS)*mp.W+int(o.X)/TS] {
+			fb.FillRect(x0+int(o.X)/TS*sc, y0+(int(o.Y)-1)/TS*sc, sc, sc, e.Hex(0x2a6a34))
+		}
+	}
+	for _, b := range w.Buildings {
+		if b.Map != mp {
+			continue
+		}
+		bx, by := x0+b.X*sc, y0+b.Y*sc
+		fb.FillRect(bx, by, b.W*sc, b.H*sc, e.Hex(b.Style.RoofC))
+		fb.RectLine(bx, by, b.W*sc, b.H*sc, uiDark)
+		if mp.Explored[(b.Y+b.H-1)*mp.W+b.X] || p.P.Codex["place:"+b.Name] {
+			lbl := b.Name
+			fb.TextShadow(bx+b.W*sc/2-e.TextWidth(lbl)/2, by+b.H*sc+1, lbl, cWhite, uiDark, 1)
+		}
+	}
+	if p.Map == mp {
+		px, py := x0+int(p.X)/TS*sc, y0+int(p.Y)/TS*sc
+		if int(g.Time*4)%2 == 0 {
+			fb.FillRect(px-2, py-2, 5, 5, e.Hex(0xff3030))
+		}
+		fb.RectLine(px-3, py-3, 7, 7, cWhite)
+	}
+	fb.Text(x0, y0+H+2, "M / Esc to close", uiInk2, 1)
+}
+
+type NoticeMenu struct{}
+
+func (m *NoticeMenu) Name() string { return "notices" }
+func (m *NoticeMenu) Update(g *Game) bool {
+	in := g.In
+	if in.Pressed(e.AConfirm) || in.Pressed(e.ACancel) || in.Pressed(e.AInteract) || in.MouseClicked(0) {
+		in.Consume(e.AConfirm)
+		in.Consume(e.ACancel)
+		in.Consume(e.AInteract)
+		in.ConsumeMouse(0)
+		return true
+	}
+	return false
+}
+func (m *NoticeMenu) Draw(g *Game, fb *Img) {
+	w := g.W
+	fb.BlendRect(0, 0, ScreenW, ScreenH, 0x70000000)
+	panel(fb, 110, 40, 420, 270)
+	header(fb, 126, 48, "Notice board")
+	lines := []string{
+		"- WARDEN NOTICE: Wolves sighted in the north woods. Travel in daylight.",
+		"- The Kingsbridge caravan calls every third day around ten o'clock.",
+		"- Restday festival in the square from five bells. All welcome!",
+		"- Hettie's Ovens: fresh bread from seven. Pies when I feel like it.",
+		"- The Old Mine is CLOSED by order of the Wardens. (Someone has scratched this out.)",
+		"- Rooms to let at the Gilded Kettle. Ask Marta.",
+	}
+	for _, q := range w.Quests {
+		if q.State == QOffered {
+			lines = append(lines, "- "+q.Giver+" is looking for help: "+q.Title+".")
+		}
+	}
+	for _, n := range w.Notices {
+		lines = append(lines, "- "+n)
+	}
+	y := 76
+	for _, l := range lines {
+		for _, ll := range e.Wrap(l, 390) {
+			fb.Text(126, y, ll, uiInk, 1)
+			y += 10
+		}
+		y += 3
+		if y > 290 {
+			break
+		}
+	}
+}
+
+type SleepMenu struct {
+	Bed *Object
+	l   list
+}
+
+func (m *SleepMenu) Name() string { return "sleep" }
+func (m *SleepMenu) Update(g *Game) bool {
+	m.l.items = []string{"Sleep until morning", "Nap for 2 hours", "Never mind"}
+	m.l.x, m.l.y, m.l.w, m.l.rowH = ScreenW/2-80, 160, 180, 16
+	c := m.l.update(g)
+	w := g.W
+	a := w.Player
+	switch c {
+	case 0, 1:
+		target := w.Clock + 120
+		if c == 0 {
+			day := math.Floor(w.Clock / 1440)
+			target = day*1440 + 6*60
+			if target <= w.Clock+60 {
+				target += 1440
+			}
+		}
+		if i := m.Bed.FreeSpot(SpSleep, a); i >= 0 {
+			w.SitOn(a, m.Bed, i)
+		}
+		g.SkipTime(target, "You sleep...", func() {
+			w.StandUp(a)
+			a.HP, a.St, a.MP = a.MaxHP, a.MaxSt, a.MaxMP
+			w.Toast("You wake up rested. "+WeekDays[w.WeekDay()]+", day "+itoa(w.Day())+".", 0xffe0a0)
+			if a.P.RentDays > 0 && c == 0 {
+				a.P.RentDays--
+			}
+		})
+		return true
+	case 2, -2:
+		return true
+	}
+	return false
+}
+func (m *SleepMenu) Draw(g *Game, fb *Img) {
+	panel(fb, ScreenW/2-96, 130, 200, 84)
+	fb.Text(ScreenW/2-84, 140, "Rest in your bed?", uiInk, 1)
+	m.l.draw(fb, uiInk)
+}
+
+type ArrestMenu struct{ l list }
+
+func (m *ArrestMenu) Name() string { return "arrest" }
+func (m *ArrestMenu) Update(g *Game) bool {
+	w := g.W
+	fine := w.Fine()
+	m.l.items = []string{fmt.Sprintf("Pay the fine (%d coins)", fine), "Go quietly to the cells", "Resist!"}
+	m.l.off = []bool{w.Player.Coins < fine, false, false}
+	m.l.x, m.l.y, m.l.w, m.l.rowH = ScreenW/2-100, 170, 220, 16
+	c := m.l.update(g)
+	if c >= 0 {
+		w.ResolveArrest(c)
+		return true
+	}
+	return false
+}
+func (m *ArrestMenu) Draw(g *Game, fb *Img) {
+	fb.BlendRect(0, 0, ScreenW, ScreenH, 0x60000000)
+	panel(fb, ScreenW/2-120, 120, 250, 110)
+	wd := g.W.Crime.Arrest
+	name := "A Warden"
+	if wd != nil {
+		name = firstName(wd.Name)
+	}
+	fb.Text(ScreenW/2-108, 132, name+": \"You're under arrest.\"", uiSel, 1)
+	fb.Text(ScreenW/2-108, 148, "Crimes: "+itoa(g.W.Crime.Offences)+" · Bounty "+itoa(g.W.Crime.Bounty), uiInk2, 1)
+	m.l.draw(fb, uiInk)
+}

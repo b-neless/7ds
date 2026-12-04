@@ -1,0 +1,318 @@
+package game
+
+import (
+	"math"
+)
+
+type ActorKind int
+
+const (
+	KPlayer ActorKind = iota
+	KNPC
+	KWolf
+	KAlpha
+	KBandit
+	KKnight
+)
+
+type pt struct{ X, Y int }
+
+// Actor is anything that moves: the player, villagers, wardens, wolves.
+type Actor struct {
+	ID       int
+	Name     string
+	Kind     ActorKind
+	Map      *Map
+	X, Y     float64
+	VX, VY   float64
+	Dir      int
+	AimX     float64
+	AimY     float64
+	Sheet    *Sheet
+	Wolf     *WolfSheet
+	Anim     Anim
+	AnimT    float64
+	Held     Held
+	AnimLock float64
+	Speed    float64
+	Moving   bool
+	Running  bool
+	HP       float64
+	MaxHP    float64
+	St       float64
+	MaxSt    float64
+	MP       float64
+	MaxMP    float64
+	HurtT    float64
+	Iframe   float64
+	KO       bool
+	KOT      float64
+	Bubble   string
+	BubbleT  float64
+	Emote    int
+	EmoteT   float64
+	Inv      *Inventory
+	Coins    int
+	Seat     *Object
+	SeatSpot int
+	Sleeping bool
+	NPC      *NPC
+	Mon      *Monster
+	P        *PlayerData
+	Cb       Combat
+	Path     []pt
+	PathI    int
+	GoalX    float64
+	GoalY    float64
+	GoalMap  *Map
+	HasGoal  bool
+	stuckT   float64
+	repaths  int
+	Size     float64
+	Follow   *Actor
+	stepT    float64
+	Carry    ItemID
+	Valor    float64
+	Removed  bool
+	Ghost    bool
+	lastX    float64
+	lastY    float64
+	PathFail bool
+	Talking  *Actor
+	Big      bool
+}
+
+func (a *Actor) Pos() (float64, float64) { return a.X, a.Y }
+
+func (a *Actor) TileXY() (int, int) { return int(a.X) / TS, int(a.Y) / TS }
+
+func (a *Actor) Humanoid() bool { return a.Sheet != nil }
+
+func (a *Actor) Alive() bool { return !a.KO && !a.Removed }
+
+// FaceToward turns an actor to look at a point.
+func (a *Actor) FaceToward(x, y float64) {
+	dx, dy := x-a.X, y-a.Y
+	if math.Abs(dx) < 0.01 && math.Abs(dy) < 0.01 {
+		return
+	}
+	a.Dir = dirFromVec(dx, dy)
+	l := math.Hypot(dx, dy)
+	a.AimX, a.AimY = dx/l, dy/l
+}
+
+func dirFromVec(dx, dy float64) int {
+	if math.Abs(dx) > math.Abs(dy)*1.05 {
+		if dx < 0 {
+			return DirLeft
+		}
+		return DirRight
+	}
+	if dy < 0 {
+		return DirUp
+	}
+	return DirDown
+}
+
+func dirVec(d int) (float64, float64) {
+	switch d {
+	case DirLeft:
+		return -1, 0
+	case DirRight:
+		return 1, 0
+	case DirUp:
+		return 0, -1
+	}
+	return 0, 1
+}
+
+func (a *Actor) Say(s string, secs float64) {
+	a.Bubble = s
+	a.BubbleT = secs
+}
+
+// SetAnim switches animation, restarting the timer if it changed.
+func (a *Actor) SetAnim(an Anim, held Held) {
+	if a.AnimLock > 0 {
+		return
+	}
+	if a.Anim != an || a.Held != held {
+		a.Anim = an
+		a.Held = held
+		a.AnimT = 0
+	}
+}
+
+// PlayAnim forces an animation for a duration (attacks, hurt).
+func (a *Actor) PlayAnim(an Anim, held Held, dur float64) {
+	a.Anim = an
+	a.Held = held
+	a.AnimT = 0
+	a.AnimLock = dur
+}
+
+func (a *Actor) Frame() int { return int(a.AnimT * AnimFPS[a.Anim]) }
+
+// canEnter reports whether this actor may stand on a tile (terrain, solid
+// props and locked doors).
+func (w *World) canEnter(a *Actor, m *Map, tx, ty int) bool {
+	if !m.Walkable(tx, ty) {
+		return false
+	}
+	if a == nil {
+		return true
+	}
+	bi := m.BldAt(tx, ty)
+	if bi >= 0 {
+		b := w.Buildings[bi]
+		if b.Locked && b.Map == m && ty == b.Y+b.H-1 && !w.HasKey(a, b) {
+			return false
+		}
+	}
+	if a.Big {
+		// giants cannot squeeze through low doorways: doors are fine, but not beds/benches gaps
+		return true
+	}
+	return true
+}
+
+// HasKey: residents, owners and wardens can pass locked doors.
+func (w *World) HasKey(a *Actor, b *Building) bool {
+	if a.NPC != nil {
+		if b.Owner == a || a.NPC.Home == b || a.NPC.Work == b {
+			return true
+		}
+		if a.NPC.Role == RoleWarden && w.Crime != nil && w.Crime.Pursuing {
+			return true
+		}
+	}
+	if a.P != nil && b.Kind == BTavern && a.P.RentDays > 0 {
+		return true
+	}
+	return false
+}
+
+// moveBy moves an actor with axis-separated collision against the tile grid.
+func (w *World) moveBy(a *Actor, dx, dy float64) bool {
+	moved := false
+	hw := a.Size
+	if hw == 0 {
+		hw = 5
+	}
+	free := func(x, y float64) bool {
+		if a.Ghost {
+			return true
+		}
+		for _, c := range [][2]float64{{x - hw, y - 3}, {x + hw, y - 3}, {x - hw, y + 1}, {x + hw, y + 1}} {
+			tx, ty := int(math.Floor(c[0]/TS)), int(math.Floor(c[1]/TS))
+			if !w.canEnter(a, a.Map, tx, ty) {
+				return false
+			}
+		}
+		return true
+	}
+	if dx != 0 {
+		if free(a.X+dx, a.Y) {
+			a.X += dx
+			moved = true
+		} else {
+			// slide around corners
+			for _, s := range []float64{-1, 1} {
+				if free(a.X+dx, a.Y+s*1.5) && math.Abs(dy) < 0.01 {
+					a.Y += s * 1.0
+					break
+				}
+			}
+		}
+	}
+	if dy != 0 {
+		if free(a.X, a.Y+dy) {
+			a.Y += dy
+			moved = true
+		} else {
+			for _, s := range []float64{-1, 1} {
+				if free(a.X+s*1.5, a.Y+dy) && math.Abs(dx) < 0.01 {
+					a.X += s * 1.0
+					break
+				}
+			}
+		}
+	}
+	return moved
+}
+
+// Teleport places an actor on a map (used for portals, spawning, loading).
+func (w *World) Teleport(a *Actor, m *Map, x, y float64) {
+	if a.Seat != nil {
+		w.StandUp(a)
+	}
+	a.Map = m
+	a.X, a.Y = x, y
+	a.Path = nil
+	a.HasGoal = false
+	if a == w.Player {
+		w.revealAround(a)
+	}
+}
+
+// SitOn seats an actor at an object's spot.
+func (w *World) SitOn(a *Actor, o *Object, spot int) {
+	s := o.Spots[spot]
+	s.Res = a
+	a.Seat = o
+	a.SeatSpot = spot
+	a.X, a.Y = o.SpotPos(spot)
+	a.Dir = s.Dir
+	a.Sleeping = s.Kind == SpSleep
+	a.Path = nil
+}
+
+func (w *World) StandUp(a *Actor) {
+	if a.Seat == nil {
+		return
+	}
+	o := a.Seat
+	s := o.Spots[a.SeatSpot]
+	if s.Res == a {
+		s.Res = nil
+	}
+	a.Seat = nil
+	a.Sleeping = false
+	// step off the furniture to a free tile nearby
+	tx, ty := a.TileXY()
+	if !w.canEnter(a, a.Map, tx, ty) || o.Kind == OBed || o.Kind == OPew || o.Kind == OBench {
+		best, bd := pt{-1, -1}, 1e9
+		for dy := -2; dy <= 2; dy++ {
+			for dx := -2; dx <= 2; dx++ {
+				x, y := tx+dx, ty+dy
+				if w.canEnter(a, a.Map, x, y) {
+					cx, cy := tileCenter(x, y)
+					d := dist(cx, cy, a.X, a.Y)
+					if dy > 0 {
+						d -= 4
+					}
+					if d < bd {
+						bd, best = d, pt{x, y}
+					}
+				}
+			}
+		}
+		if best.X >= 0 {
+			a.X, a.Y = tileCenter(best.X, best.Y)
+		}
+	}
+}
+
+// revealAround updates the fog of war for the map screen.
+func (w *World) revealAround(a *Actor) {
+	m := a.Map
+	tx, ty := a.TileXY()
+	r := 12
+	for y := ty - r; y <= ty+r; y++ {
+		for x := tx - r; x <= tx+r; x++ {
+			if m.In(x, y) && (x-tx)*(x-tx)+(y-ty)*(y-ty) <= r*r {
+				m.Explored[y*m.W+x] = true
+			}
+		}
+	}
+}

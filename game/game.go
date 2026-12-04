@@ -1,0 +1,602 @@
+package game
+
+import (
+	"math"
+	"path/filepath"
+
+	e "github.com/b-neless/7ds/engine"
+)
+
+const (
+	StTitle = iota
+	StCreate
+	StPlay
+)
+
+// Game is the whole application: menus, the running world and the UI.
+type Game struct {
+	W         *World
+	In        *e.Input
+	Mix       *e.Mixer
+	Set       *Settings
+	Cam       Camera
+	R         *Renderer
+	Time      float64
+	State     int
+	UI        *UI
+	Quit      bool
+	SaveDir   string
+	Headless  bool
+	menuW     *World
+	menuCam   Camera
+	skipTo    float64
+	skipMsg   string
+	skipDone  func()
+	fade      float64
+	Applied   bool
+	stepT     float64
+	FPS       float64
+	Slot      int
+	interact  *Interactable
+	fishT     float64
+	koT       float64
+	portalCD  float64
+	Shot      bool
+	tutorial  float64
+}
+
+func NewGame(set *Settings, saveDir string, mix *e.Mixer) *Game {
+	initAudio()
+	g := &Game{In: &e.Input{}, Mix: mix, Set: set, R: &Renderer{}, SaveDir: saveDir}
+	g.UI = newUI(g)
+	g.applyAudioSettings()
+	g.toTitle()
+	return g
+}
+
+func (g *Game) applyAudioSettings() {
+	if g.Mix == nil {
+		return
+	}
+	g.Mix.Master = float32(g.Set.Master)
+	g.Mix.Music = float32(g.Set.Music)
+	g.Mix.Sfx = float32(g.Set.Sfx)
+	g.Mix.Amb = float32(g.Set.Amb)
+}
+
+func (g *Game) toTitle() {
+	g.State = StTitle
+	if g.menuW == nil {
+		w := GenerateWorld(1234)
+		w.SpawnRoster()
+		BakeGround(w.Over)
+		// a hidden observer stands in for the player on the title screen
+		p := &Actor{ID: w.NewID(), Name: "", Kind: KPlayer, Map: w.Over, P: NewPlayerData(), Inv: NewInv(), Ghost: true}
+		p.X, p.Y = tileCenter(60, 44)
+		p.Sheet = nil
+		p.P.Suppress = true
+		p.Removed = true
+		w.Player = p
+		w.Clock = 17.5 * 60
+		w.DayLen = 24 * 60
+		g.menuW = w
+		g.menuCam = Camera{Zoom: 1, TZoom: 1}
+	}
+	g.W = g.menuW
+	g.Cam = g.menuCam
+	g.UI.reset()
+	g.UI.open(&TitleMenu{})
+	if g.Mix != nil {
+		g.Mix.PlayMusic(Tracks["title"])
+	}
+}
+
+// StartNew begins a new game from character creation.
+func (g *Game) StartNew(name string, pd *PlayerData, seed uint64) {
+	w := GenerateWorld(seed)
+	w.SpawnRoster()
+	for _, m := range w.MapList {
+		BakeGround(m)
+	}
+	w.Clock = 6.5 * 60
+	w.DayLen = g.Set.DayLen * 60
+	w.NewPlayer(name, pd)
+	w.StartMainQuest()
+	g.attach(w)
+	g.State = StPlay
+	g.UI.reset()
+	g.fade = 1
+	g.tutorial = 1
+	w.Toast("Day 1. You wake in a rented room above the Gilded Kettle.", 0xffe0a0)
+	g.UI.Say(nil, "", "You arrived in Thistledown late last night, with a letter for the Wardens in your pack. Downstairs, the tavern is already stirring.\n\nWASD move · E interact · J attack · Space dodge · Q magic · I inventory · U journal · Esc menu")
+}
+
+func (g *Game) attach(w *World) {
+	g.W = w
+	w.Sfx = g.playSfx
+	g.Cam = Camera{Zoom: 1, TZoom: 1}
+	g.R = &Renderer{}
+}
+
+func (g *Game) WantsQuit() bool { return g.Quit }
+
+// Update runs one fixed 1/60 s tick.
+func (g *Game) Update() {
+	dt := 1.0 / 60
+	g.Time += dt
+	in := g.In
+	defer in.EndTick()
+	if g.fade > 0 {
+		g.fade = math.Max(0, g.fade-dt*1.5)
+	}
+	switch g.State {
+	case StTitle:
+		g.W.Step(dt)
+		g.menuCam.Zoom = 1
+		g.menuCam.X = 60*TS + math.Sin(g.Time*0.05)*14*TS
+		g.menuCam.Y = 40*TS + math.Cos(g.Time*0.04)*6*TS
+		g.Cam = g.menuCam
+		g.UI.Update()
+		return
+	case StCreate:
+		g.UI.Update()
+		return
+	}
+	w := g.W
+	// time skipping (sleep, jail, recovery): run the simulation fast
+	if g.skipTo > 0 {
+		for i := 0; i < 240 && w.Clock < g.skipTo; i++ {
+			w.Step(dt)
+		}
+		if w.Clock >= g.skipTo {
+			g.skipTo = 0
+			if g.skipDone != nil {
+				g.skipDone()
+			}
+			g.fade = 1
+		}
+		return
+	}
+	g.UI.Update()
+	modal := g.UI.Modal()
+	if w.Hitstop > 0 {
+		w.Hitstop--
+		return
+	}
+	if !modal || g.UI.TopIs("dialogue") || g.UI.TopIs("wheel") {
+		if !g.UI.Paused() {
+			g.updatePlayer(dt, modal)
+			w.Step(dt)
+			g.updateCamera(dt)
+		}
+	}
+	if !modal && w.Crime.Arrest != nil && w.Crime.Jailed <= 0 {
+		g.UI.open(&ArrestMenu{})
+	}
+	if w.Crime.Jailed > 0 && g.skipTo == 0 {
+		end := w.Clock + w.Crime.Jailed
+		w.Crime.Jailed = 0
+		g.SkipTime(end, "Time passes in the cells...", func() {
+			post := w.BuildingByKind(BWarden)
+			x, y := post.Outside()
+			px, py := tileCenter(x, y+1)
+			w.Teleport(w.Player, w.Over, px, py)
+			w.Toast("You are released. Behave yourself.", 0xffd080)
+		})
+	}
+	g.updateMusic()
+	if g.Mix != nil {
+		duck := float32(1)
+		if g.UI.Paused() {
+			duck = 0.4
+		}
+		g.Mix.MusicDuck = duck
+	}
+}
+
+// SkipTime fast-forwards the world (the screen fades and the clock spins).
+func (g *Game) SkipTime(to float64, msg string, done func()) {
+	g.skipTo = to
+	g.skipMsg = msg
+	g.skipDone = done
+}
+
+// Step advances everything in the world that doesn't need input.
+func (w *World) Step(dt float64) {
+	w.Tick++
+	dm := w.gameMinutes(dt)
+	day := w.Day()
+	hour := int(w.Hour())
+	w.Clock += dm
+	if w.Day() != day {
+		w.newDay()
+	}
+	if int(w.Hour()) != hour && w.Player != nil && w.Player.Name != "" {
+		w.scanForRequests()
+	}
+	w.updateWeather(dm)
+	if w.Player != nil && w.Player.Name != "" {
+		w.updatePlayerPassive(dt)
+	}
+	w.updateNPCs(dt)
+	w.updateMonsters(dt)
+	w.updateProjectiles(dt)
+	w.updateFires(dt)
+	w.updateParticles(dt)
+	if w.Player != nil && w.Player.Name != "" {
+		w.updateCrime(dt)
+		w.checkBoss()
+	}
+	w.updateWorldRhythm(dm)
+	for _, m := range w.MapList {
+		if m != w.Player.Map && w.Tick%8 != 0 {
+			continue
+		}
+		for _, o := range m.Objects {
+			if o.AnimRate > 0 {
+				o.Anim += dt * o.AnimRate * (0.6 + w.Weather.Wind)
+			}
+			if o.HitT > 0 {
+				o.HitT -= dt
+			}
+		}
+	}
+	k := 0
+	for _, f := range w.Floaters {
+		f.Life -= dt
+		f.Y -= dt * 24
+		if f.Life > 0 {
+			w.Floaters[k] = f
+			k++
+		}
+	}
+	w.Floaters = w.Floaters[:k]
+	k = 0
+	for _, t := range w.Messages {
+		t.T -= dt
+		if t.T > 0 {
+			w.Messages[k] = t
+			k++
+		}
+	}
+	w.Messages = w.Messages[:k]
+}
+
+func (w *World) updatePlayerPassive(dt float64) {
+	a := w.Player
+	if a.HurtT > 0 {
+		a.HurtT -= dt
+	}
+	if a.Iframe > 0 {
+		a.Iframe -= dt
+	}
+	if a.AnimLock > 0 {
+		a.AnimLock -= dt
+	}
+	a.AnimT += dt
+	if a.BubbleT > 0 {
+		a.BubbleT -= dt
+	}
+	w.updatePlayerStats(a, dt)
+}
+
+func (g *Game) updatePlayer(dt float64, modal bool) {
+	w := g.W
+	a := w.Player
+	in := g.In
+	if a.KO {
+		a.KOT -= dt
+		if a.KOT <= 0 && g.skipTo == 0 {
+			g.recoverFromKO()
+		}
+		return
+	}
+	w.applyKnockback(a, dt)
+	if modal {
+		if a.Seat == nil {
+			a.SetAnim(AnIdle, HNone)
+		}
+		return
+	}
+	g.portalCD -= dt
+	// combat and casting first
+	g.updatePlayerCombat(a, dt)
+	busy := a.Cb.AtkT > 0 || a.Cb.Dodge > 0 || a.Cb.Charging || a.Cb.Stun > 0
+	if in.Pressed(e.ACast) || in.Pressed(e.ACast2) {
+		sec := in.Pressed(e.ACast2)
+		ax, ay := a.AimX, a.AimY
+		if in.UsingMouse {
+			wx, wy := g.screenToWorld(in.MouseX, in.MouseY)
+			ax, ay = wx-a.X, wy+8-a.Y
+		}
+		if msg := w.Cast(a, sec, ax, ay); msg != "" {
+			w.Toast(msg, 0xb0c0ff)
+		}
+	}
+	// movement
+	mx, my := in.MoveVector()
+	moving := (mx != 0 || my != 0) && !busy && !a.Cb.Block
+	a.Moving = false
+	if g.fishT > 0 {
+		g.fishT -= dt
+		a.SetAnim(AnFish, HRod)
+		if moving || in.Pressed(e.ACancel) {
+			g.fishT = 0
+		} else if g.fishT <= 0 {
+			if w.Rng.Chance(0.55) {
+				a.Inv.Add(IFish, 1)
+				w.Float(a.Map, a.X, a.Y-36, "+River trout", 0xa0d0ff)
+				w.Sound("splash", a)
+			} else {
+				w.Float(a.Map, a.X, a.Y-36, "It got away...", 0xc0c0c0)
+			}
+		}
+		return
+	}
+	if moving {
+		if a.Seat != nil {
+			w.StandUp(a)
+		}
+		l := math.Hypot(mx, my)
+		if l > 1 {
+			mx, my = mx/l, my/l
+		}
+		speed := a.Speed
+		running := in.Held(e.ARun) && a.St > 1
+		if running {
+			speed *= 1.6
+			a.St = math.Max(0, a.St-dt*14)
+		}
+		if a.Cb.Slow > 0 {
+			speed *= 0.6
+		}
+		saved := a.Ghost
+		w.movePlayer(a, mx*speed*dt, my*speed*dt)
+		a.Ghost = saved
+		a.Moving = true
+		a.Running = running
+		if !in.UsingMouse || !a.Cb.Block {
+			a.Dir = dirFromVec(mx, my)
+			a.AimX, a.AimY = mx/math.Max(l, 1), my/math.Max(l, 1)
+		}
+		a.stepT -= dt
+		if a.stepT <= 0 {
+			a.stepT = 0.32
+			if running {
+				a.stepT = 0.22
+			}
+			w.Sound("step", a)
+		}
+	}
+	if in.UsingMouse && !moving {
+		wx, wy := g.screenToWorld(in.MouseX, in.MouseY)
+		dx, dy := wx-a.X, wy+8-a.Y
+		if l := math.Hypot(dx, dy); l > 4 {
+			a.AimX, a.AimY = dx/l, dy/l
+			if !busy && a.Seat == nil {
+				a.Dir = dirFromVec(dx, dy)
+			}
+		}
+	}
+	if !busy && a.AnimLock <= 0 {
+		switch {
+		case a.Moving && a.Running:
+			a.SetAnim(AnRun, HNone)
+		case a.Moving:
+			a.SetAnim(AnWalk, HNone)
+		case a.Seat != nil:
+			a.SetAnim(AnSit, HNone)
+		default:
+			a.SetAnim(AnIdle, HNone)
+		}
+	}
+	// portals (stairs, mine)
+	tx, ty := a.TileXY()
+	if p := a.Map.PortalAt(tx, ty); p != nil && g.portalCD <= 0 {
+		x, y := tileCenter(p.ToX, p.ToY)
+		w.Teleport(a, p.To, x, y)
+		a.Dir = p.Dir
+		g.portalCD = 0.6
+		g.fade = 0.8
+		g.Cam.init = false
+		w.Sound("door", nil)
+	}
+	// interaction
+	g.interact = w.FindInteract(a)
+	if in.Pressed(e.AInteract) && g.interact != nil {
+		in.Consume(e.AInteract)
+		g.doInteract(g.interact)
+	}
+	a.P.Insight = in.Held(e.AInsight)
+	for i, act := range []e.Action{e.AHot1, e.AHot2, e.AHot3, e.AHot4, e.AHot5} {
+		if in.Pressed(act) {
+			g.UseItem(a.P.Hotbar[i])
+		}
+	}
+	if in.Pressed(e.AInventory) {
+		in.Consume(e.AInventory)
+		g.UI.open(&InventoryMenu{})
+	}
+	if in.Pressed(e.AJournal) {
+		in.Consume(e.AJournal)
+		g.UI.open(&JournalMenu{})
+	}
+	if in.Pressed(e.AMap) {
+		in.Consume(e.AMap)
+		g.UI.open(&MapMenu{})
+	}
+	if in.Pressed(e.AMenu) {
+		in.Consume(e.AMenu)
+		g.UI.open(&PauseMenu{})
+	}
+	if in.Pressed(e.AZoom) || in.Wheel != 0 {
+		if g.Cam.TZoom < 1.5 && (in.Wheel >= 0) {
+			g.Cam.TZoom = 2
+		} else {
+			g.Cam.TZoom = 1
+		}
+		if in.Wheel < 0 {
+			g.Cam.TZoom = 1
+		}
+	}
+}
+
+// movePlayer is moveBy with the Sylph's ability to glide over water.
+func (w *World) movePlayer(a *Actor, dx, dy float64) {
+	if a.P != nil && a.P.Race == Sylph {
+		hw := a.Size
+		over := func(x, y float64) bool {
+			for _, c := range [][2]float64{{x - hw, y - 3}, {x + hw, y - 3}, {x - hw, y + 1}, {x + hw, y + 1}} {
+				tx, ty := int(math.Floor(c[0]/TS)), int(math.Floor(c[1]/TS))
+				t := a.Map.At(tx, ty)
+				if !(t.Walkable() && a.Map.Block[ty*a.Map.W+tx] == 0) && !t.IsWater() {
+					return false
+				}
+			}
+			return true
+		}
+		if over(a.X+dx, a.Y) {
+			a.X += dx
+		}
+		if over(a.X, a.Y+dy) {
+			a.Y += dy
+		}
+		if a.Map.At(int(a.X)/TS, int(a.Y)/TS).IsWater() {
+			a.St = math.Max(0, a.St-0.15)
+			if w.Rng.Chance(0.1) {
+				w.Emit(a.Map, PSplash, a.X, a.Y, 0, 1, 0xc0e0ff)
+			}
+		}
+		return
+	}
+	w.moveBy(a, dx, dy)
+}
+
+func (g *Game) doInteract(it *Interactable) {
+	w := g.W
+	a := w.Player
+	if it.Act != nil {
+		npc := it.Act
+		a.FaceToward(npc.X, npc.Y)
+		if npc.KO {
+			w.Toast(firstName(npc.Name)+" is unconscious.", 0xc0c0c0)
+			return
+		}
+		g.UI.open(&Wheel{NPC: npc})
+		return
+	}
+	o := it.Obj
+	msg := w.UseObject(a, o)
+	switch msg {
+	case "":
+	case "sleep":
+		g.UI.open(&SleepMenu{Bed: o})
+	case "container":
+		g.UI.open(&ContainerMenu{Obj: o})
+	case "notices":
+		g.UI.open(&NoticeMenu{})
+	case "fish":
+		g.fishT = 4 + w.Rng.Float()*3
+		a.FaceToward(o.X+float64(dirOfSpot(o))*20, o.Y)
+	default:
+		g.UI.Say(nil, "", msg)
+	}
+}
+
+func dirOfSpot(o *Object) int {
+	if len(o.Spots) > 0 && o.Spots[0].Dir == DirLeft {
+		return -1
+	}
+	return 1
+}
+
+// UseItem eats, drinks or equips an item from the inventory.
+func (g *Game) UseItem(id ItemID) {
+	w := g.W
+	a := w.Player
+	if id == INone || a.Inv.Count(id) == 0 {
+		return
+	}
+	it := Items[id]
+	switch {
+	case it.Weapon != nil:
+		a.P.Weapon = id
+		w.Toast("Equipped "+it.Name, 0xe0e0e0)
+		w.Sound("pickup", a)
+	case it.Food > 0 || it.Heal > 0 || it.Mana > 0:
+		a.Inv.Take(id, 1)
+		a.HP = math.Min(a.MaxHP, a.HP+it.Heal+it.Food*0.3)
+		a.St = math.Min(a.MaxSt, a.St+it.Food)
+		a.MP = math.Min(a.MaxMP, a.MP+it.Mana)
+		a.PlayAnim(AnEat, it.Held, 0.8)
+		if id == IAle || id == IMilk {
+			a.PlayAnim(AnDrink, HMug, 0.8)
+		}
+		w.Float(a.Map, a.X, a.Y-36, "+"+it.Name, 0xa0ffa0)
+		w.Sound("pickup", a)
+	case id == IBook:
+		a.Inv.Take(id, 1)
+		w.Grow(a, "arcana", 0.8, 0)
+		w.Toast("You read the book cover to cover. (+Arcana)", 0xc0c0ff)
+	case id == ITorch:
+		a.Held = HTorch
+	}
+}
+
+func (g *Game) recoverFromKO() {
+	w := g.W
+	a := w.Player
+	a.P.Deaths++
+	lost := a.Coins / 10
+	a.Coins -= lost
+	end := w.Clock + 6*60
+	g.SkipTime(end, "You drift in and out of darkness...", func() {
+		ch := w.BuildingByKind(BChapel)
+		cot := w.objNamed(ch.Map, "Healing cot")
+		x, y := ch.Center()
+		if cot != nil {
+			x, y = cot.X, cot.Y+20
+		}
+		a.KO = false
+		a.HP = a.MaxHP
+		a.St = a.MaxSt
+		w.Teleport(a, ch.Map, x, y)
+		w.Grow(a, "resolve", 1, 0)
+		if al := w.ByName["Brother Aldo"]; al != nil {
+			al.NPC.Remember(w, MemHelped, a.ID, 0.3, "was carried in half-dead")
+		}
+		g.UI.Say(w.ByName["Brother Aldo"], "Brother Aldo", "Easy now. Someone carried you in from the road. You'll live — the Dawn isn't done with you yet. (You lost "+itoa(lost)+" coins.)")
+	})
+}
+
+// Draw renders the current frame.
+func (g *Game) Draw(fb *Img) {
+	switch g.State {
+	case StTitle:
+		g.DrawWorld(fb)
+		g.UI.Draw(fb)
+		return
+	case StCreate:
+		fb.Clear(e.Hex(0x1a1420))
+		g.UI.Draw(fb)
+		return
+	}
+	if g.skipTo > 0 {
+		fb.Clear(e.Hex(0x08060c))
+		w := g.W
+		fb.TextCentered(ScreenW/2, ScreenH/2-20, g.skipMsg, e.Hex(0xd8c8a8), 1)
+		fb.TextCentered(ScreenW/2, ScreenH/2, "Day "+itoa(w.Day())+"  "+w.TimeString(), e.Hex(0xffe0a0), 2)
+		return
+	}
+	g.DrawWorld(fb)
+	g.drawHUD(fb)
+	g.UI.Draw(fb)
+	if g.fade > 0 {
+		fb.BlendRect(0, 0, ScreenW, ScreenH, e.WithAlpha(0x000000, uint8(e.Clamp(g.fade*255, 0, 255))))
+	}
+}
+
+// SavePath returns the save file for a slot.
+func (g *Game) SavePath(slot int) string {
+	return filepath.Join(g.SaveDir, "slot"+itoa(slot+1)+".json")
+}

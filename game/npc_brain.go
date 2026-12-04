@@ -1,0 +1,623 @@
+package game
+
+import (
+	"fmt"
+	"math"
+)
+
+// Simulation tiers: NPCs near the player get full per-tick updates; NPCs on
+// the same map but far away still move every tick but think less often;
+// NPCs on other maps update at a quarter rate with coarse steps. Because
+// distant NPCs keep walking real paths, they are always somewhere plausible
+// when you arrive.
+
+func (w *World) gameMinutes(dt float64) float64 { return dt * 1440 / w.DayLen }
+
+func (w *World) updateNPCs(dt float64) {
+	p := w.Player
+	for _, a := range w.Actors {
+		if a.NPC == nil || a.Removed {
+			continue
+		}
+		tier := 3
+		if a.Map == p.Map {
+			tier = 2
+			if dist(a.X, a.Y, p.X, p.Y) < 24*TS {
+				tier = 1
+			}
+		}
+		a.NPC.Tier = tier
+		mult := 1.0
+		if tier == 3 {
+			if (w.Tick+a.ID)%4 != 0 {
+				continue
+			}
+			mult = 4
+		}
+		w.updateNPC(a, dt*mult)
+	}
+}
+
+func (w *World) updateNPC(a *Actor, dt float64) {
+	n := a.NPC
+	dm := w.gameMinutes(dt)
+	a.Moving = false
+	w.updateNeeds(a, dm)
+	if a.HurtT > 0 {
+		a.HurtT -= dt
+	}
+	if a.AnimLock > 0 {
+		a.AnimLock -= dt
+	}
+	a.AnimT += dt
+	if a.BubbleT > 0 {
+		a.BubbleT -= dt
+	}
+	if a.KO {
+		a.KOT -= dm
+		if a.KOT <= 0 {
+			a.KO = false
+			a.HP = a.MaxHP * 0.4
+			n.Injured = true
+			a.Say("Ugh... my head...", 3)
+			n.Act = nil
+		}
+		return
+	}
+	if a.Cb.Stagger > 0 {
+		a.Cb.Stagger -= dt
+	}
+	w.applyKnockback(a, dt)
+	if a.Talking != nil {
+		if a.Talking.Removed || dist(a.X, a.Y, a.Talking.X, a.Talking.Y) > 6*TS || a.Talking.Map != a.Map {
+			a.Talking = nil
+		} else {
+			if a.Seat == nil {
+				a.FaceToward(a.Talking.X, a.Talking.Y)
+			}
+			if a.Seat != nil {
+				a.SetAnim(AnSitTalk, HNone)
+			} else {
+				a.SetAnim(AnIdle, HNone)
+			}
+			return
+		}
+	}
+	if n.Conv != nil {
+		w.updateConv(a, dt)
+		return
+	}
+	n.think -= dm
+	if n.Act == nil || n.Act.Done || n.Act.Failed {
+		w.endActivity(a)
+		w.chooseActivity(a)
+	} else if n.think <= 0 {
+		n.think = 6 + w.Rng.Float()*6
+		w.reconsider(a)
+	}
+	if n.Act != nil {
+		w.runActivity(a, dt, dm)
+	}
+	if n.Tier == 1 {
+		w.ambientSocial(a)
+	}
+	// default animation
+	if a.AnimLock <= 0 {
+		cur := (*Step)(nil)
+		if n.Act != nil {
+			cur = n.Act.Cur()
+		}
+		using := cur != nil && cur.Kind == SUse && cur.begun
+		if !using {
+			switch {
+			case a.Moving && a.Running:
+				a.SetAnim(AnRun, a.Held)
+			case a.Moving:
+				if a.Carry != INone {
+					a.SetAnim(AnCarry, HNone)
+				} else {
+					held := HNone
+					if n.Role == RoleWarden {
+						held = HSpear
+						if w.IsNight() && a.Map == w.Over {
+							held = HTorch
+						}
+					}
+					a.SetAnim(AnWalk, held)
+				}
+			case a.Seat != nil:
+				a.SetAnim(AnSit, HNone)
+			default:
+				a.SetAnim(AnIdle, HNone)
+			}
+		}
+	}
+	a.Running = false
+}
+
+func (w *World) updateNeeds(a *Actor, dm float64) {
+	n := a.NPC
+	asleep := a.Sleeping
+	act := ActIdle
+	if n.Act != nil {
+		act = n.Act.Kind
+	}
+	n.Needs[NHunger] -= dm * 0.11
+	if asleep {
+		n.Needs[NHunger] += dm * 0.06
+		n.Needs[NEnergy] += dm * 0.22
+		n.Needs[NComfort] += dm * 0.1
+	} else {
+		n.Needs[NEnergy] -= dm * 0.075
+	}
+	if n.Conv == nil && a.Talking == nil {
+		n.Needs[NSocial] -= dm * (0.04 + 0.06*n.Tr.Social)
+	} else {
+		n.Needs[NSocial] += dm * 2.5
+	}
+	switch act {
+	case ActWork:
+		n.Needs[NFun] -= dm * 0.05
+		n.Needs[NComfort] -= dm * 0.03
+	case ActTavern, ActFestival, ActPlay, ActRelax, ActRead, ActStroll:
+		n.Needs[NFun] += dm * 0.25
+		n.Needs[NComfort] += dm * 0.08
+	default:
+		n.Needs[NFun] -= dm * 0.03
+	}
+	if a.Seat != nil && !asleep {
+		n.Needs[NComfort] += dm * 0.15
+	}
+	if w.Weather.Raining() && a.Map == w.Over && w.BuildingAt(a.Map, a.X, a.Y) == nil {
+		n.Needs[NComfort] -= dm * 0.3
+	}
+	for i := range n.Needs {
+		n.Needs[i] = math.Max(0, math.Min(100, n.Needs[i]))
+	}
+	// emotions drift back to the personality baseline
+	e := &n.Emo
+	base := n.Tr.Cheer*0.5 + 0.1
+	needAvg := (n.Needs[NHunger] + n.Needs[NEnergy] + n.Needs[NSocial] + n.Needs[NFun] + n.Needs[NComfort]) / 500
+	target := base*0.6 + needAvg*0.5 - e.Sad*0.3
+	e.Happy += (target - e.Happy) * math.Min(1, dm*0.01)
+	k := math.Min(1, dm*0.008)
+	e.Anger -= e.Anger * k
+	e.Fear -= e.Fear * k * 1.5
+	e.Sad -= e.Sad * k * 0.5
+	e.Stress += ((1-needAvg)*0.5 - e.Stress) * k
+	e.Suspicion -= e.Suspicion * k * 0.5
+	e.Embarrass -= e.Embarrass * k * 3
+}
+
+func (w *World) endActivity(a *Actor) {
+	n := a.NPC
+	w.releaseSpots(a)
+	if n.Act != nil && n.Act.Bld != nil {
+		w.removeWaiting(n.Act.Bld, a)
+	}
+	if a.Carry != INone && (n.Act == nil || n.Act.Kind != ActDeliver) {
+		a.Carry = INone
+	}
+	a.HasGoal = false
+}
+
+func (w *World) releaseSpots(a *Actor) {
+	for _, m := range w.MapList {
+		for _, o := range m.Objects {
+			for _, s := range o.Spots {
+				if s.Res == a && !(a.Seat == o) {
+					s.Res = nil
+				}
+			}
+		}
+	}
+}
+
+// SetActivity replaces an NPC's current activity.
+func (w *World) SetActivity(a *Actor, act *Activity) {
+	n := a.NPC
+	if n.Act != nil && n.Act != act {
+		w.endActivity(a)
+	}
+	if act == nil {
+		n.Act = nil
+		return
+	}
+	act.Start = w.Clock
+	n.Act = act
+	n.think = 6 + w.Rng.Float()*6
+	n.LastDecision = act.Label
+	if act.Label == "" {
+		act.Label = ActNames[act.Kind]
+		n.LastDecision = act.Label
+	}
+	n.History = append(n.History, fmt.Sprintf("%s %s", w.TimeString(), act.Label))
+	if len(n.History) > 30 {
+		n.History = n.History[len(n.History)-30:]
+	}
+}
+
+// outdoorsAct reports whether an activity keeps the NPC out in the weather.
+func outdoorsAct(k ActKind) bool {
+	switch k {
+	case ActRelax, ActStroll, ActPlay, ActFestival, ActGrave, ActWander:
+		return true
+	}
+	return false
+}
+
+func (w *World) rainproof(a *Actor) bool {
+	n := a.NPC
+	if n.Role == RoleWarden && n.BlockAt(w.Hour()) == ActWork {
+		return true
+	}
+	return n.Role == RoleFisher && w.Weather.Kind == WRain && n.Tr.Brave > 0.4
+}
+
+func (w *World) chooseActivity(a *Actor) {
+	n := a.NPC
+	h := w.Hour()
+	blk := n.BlockAt(h)
+	var act *Activity
+	rest := w.IsRestDay()
+	switch {
+	case n.Injured:
+		act = w.planHeal(a)
+	case n.Needs[NEnergy] < 6 && blk != ActWork:
+		act = w.planSleep(a)
+	case n.Needs[NHunger] < 20 && blk != ActSleep:
+		act = w.planEat(a)
+	}
+	if act == nil {
+		switch blk {
+		case ActSleep:
+			act = w.planSleep(a)
+		case ActMorning:
+			act = w.planMorning(a)
+		case ActLunch:
+			if n.Needs[NHunger] < 75 {
+				act = w.planEat(a)
+			}
+			if act == nil {
+				act = w.planLeisure(a)
+			}
+		case ActWork:
+			worksRest := n.Role == RoleInnkeeper || n.Role == RoleCook || n.Role == RoleBard || n.Role == RolePriest || n.Role == RoleWarden
+			if rest && !worksRest {
+				act = w.planLeisure(a)
+			} else {
+				act = w.planWork(a)
+			}
+		case ActPlay:
+			act = w.planPlay(a)
+		case ActGoHome:
+			act = w.planGoHome(a, 60)
+		default:
+			act = w.planLeisure(a)
+		}
+	}
+	if act == nil {
+		act = w.planWander(a)
+	}
+	if w.Weather.Raining() && outdoorsAct(act.Kind) && !w.rainproof(a) {
+		if s := w.planShelter(a); s != nil {
+			act = s
+		}
+	}
+	w.SetActivity(a, act)
+}
+
+// reconsider lets urgent needs or events preempt the current activity.
+func (w *World) reconsider(a *Actor) {
+	n := a.NPC
+	cur := n.Act
+	if cur == nil || !cur.Interruptible {
+		return
+	}
+	h := w.Hour()
+	blk := n.BlockAt(h)
+	// schedule changed (e.g. work hours ended)
+	switch cur.Kind {
+	case ActWork:
+		if blk != ActWork || (w.IsRestDay() && n.Role != RoleInnkeeper && n.Role != RoleCook && n.Role != RoleBard && n.Role != RolePriest && n.Role != RoleWarden) {
+			cur.Done = true
+			return
+		}
+	case ActSleep:
+		if blk != ActSleep && n.Needs[NEnergy] > 50 {
+			cur.Done = true
+			return
+		}
+	case ActTavern, ActRelax, ActStroll, ActRead, ActPray, ActSocial, ActGrave, ActWander, ActPlay, ActFestival:
+		if blk == ActWork || blk == ActSleep || blk == ActGoHome {
+			if !(w.IsRestDay() && blk == ActWork) {
+				cur.Done = true
+				return
+			}
+		}
+	case ActShelter:
+		if !w.Weather.Raining() {
+			cur.Done = true
+			return
+		}
+	}
+	if n.Needs[NHunger] < 18 && cur.Kind != ActEat && cur.Kind != ActTavern && cur.Kind != ActSleep {
+		cur.Done = true
+		return
+	}
+	if n.Needs[NEnergy] < 5 && cur.Kind != ActSleep {
+		cur.Done = true
+		return
+	}
+	if w.Weather.Raining() && outdoorsAct(cur.Kind) && !w.rainproof(a) && w.BuildingAt(a.Map, a.X, a.Y) == nil {
+		cur.Done = true
+		return
+	}
+	if w.Festival && (blk == ActLeisure || blk == ActPlay) && cur.Kind != ActFestival && w.Rng.Chance(0.4) {
+		cur.Done = true
+	}
+}
+
+// runActivity executes the current step of an NPC's plan.
+func (w *World) runActivity(a *Actor, dt, dm float64) {
+	n := a.NPC
+	act := n.Act
+	st := act.Cur()
+	if st == nil {
+		if act.Loop != nil && (act.Until == 0 || w.Clock < act.Until) {
+			steps := act.Loop(w, a)
+			if len(steps) == 0 {
+				act.Done = true
+				return
+			}
+			act.Steps, act.I, act.T = steps, 0, 0
+			return
+		}
+		act.Done = true
+		return
+	}
+	if act.Until > 0 && w.Clock >= act.Until && act.Interruptible {
+		act.Done = true
+		return
+	}
+	next := func() {
+		act.I++
+		act.T = 0
+	}
+	speed := a.Speed
+	if st.Run {
+		speed *= 1.8
+		a.Running = true
+	}
+	switch st.Kind {
+	case SGo:
+		if !st.begun {
+			st.begun = true
+			if !w.GoTo(a, st.Map, st.X, st.Y) {
+				act.Failed = true
+				return
+			}
+		}
+		if w.Navigate(a, dt, speed) {
+			next()
+		} else if a.PathFail {
+			act.Failed = true
+		}
+	case SGoObj:
+		o := st.Obj
+		if o == nil || o.Hidden {
+			act.Failed = true
+			return
+		}
+		if !st.begun {
+			st.begun = true
+			idx := st.Spot
+			if idx < 0 || idx >= len(o.Spots) || (o.Spots[idx].Res != nil && o.Spots[idx].Res != a) {
+				idx = o.FreeSpot(st.SpotK, a)
+			}
+			if idx < 0 {
+				act.Failed = true
+				return
+			}
+			st.Spot = idx
+			o.Spots[idx].Res = a
+			x, y := o.SpotPos(idx)
+			if !w.GoTo(a, o.Map, x, y) {
+				o.Spots[idx].Res = nil
+				act.Failed = true
+				return
+			}
+		}
+		if s := o.Spots[st.Spot]; s.Res != a {
+			act.Failed = true
+			return
+		}
+		if w.Navigate(a, dt, speed) {
+			s := o.Spots[st.Spot]
+			if s.Kind == SpSit || s.Kind == SpSleep {
+				w.SitOn(a, o, st.Spot)
+			} else {
+				a.X, a.Y = o.SpotPos(st.Spot)
+				a.Dir = s.Dir
+			}
+			next()
+		} else if a.PathFail {
+			o.Spots[st.Spot].Res = nil
+			act.Failed = true
+		}
+	case SUse:
+		if !st.begun {
+			st.begun = true
+			a.SetAnim(seatedAnim(a, st.Anim), st.Held)
+		}
+		if a.AnimLock <= 0 {
+			a.SetAnim(seatedAnim(a, st.Anim), st.Held)
+		}
+		if st.Tick != nil {
+			st.Tick(w, a, dm)
+		}
+		act.T += dm
+		if act.T >= st.Dur {
+			if st.Fx != nil && !st.Fx(w, a) {
+				act.Failed = true
+				return
+			}
+			next()
+		}
+	case SWait:
+		if st.Tick != nil {
+			st.Tick(w, a, dm)
+		}
+		act.T += dm
+		if act.T >= st.Dur {
+			next()
+		}
+	case SSay:
+		a.Say(st.Text, 3.2)
+		next()
+	case SFx:
+		if st.Fx != nil && !st.Fx(w, a) {
+			act.Failed = true
+			return
+		}
+		next()
+	case SFace:
+		a.FaceToward(st.X, st.Y)
+		next()
+	case SWaitKeeper:
+		b := st.B
+		if !st.begun {
+			st.begun = true
+			w.addWaiting(b, a)
+		}
+		act.T += dm
+		k := w.keeperAtCounter(b)
+		if k != nil {
+			w.removeWaiting(b, a)
+			if st.Fx != nil && !st.Fx(w, a) {
+				act.Failed = true
+				return
+			}
+			next()
+		} else if act.T > st.Dur {
+			w.removeWaiting(b, a)
+			a.Say(pickStr(w, "Nobody's minding the shop?", "I'll come back later.", "Hello? ...No one?"), 3)
+			act.Failed = true
+		}
+	case SFollow:
+		t := st.Who
+		if t == nil || t.Removed || t.Map != a.Map && w.portalRoute(a.Map, t.Map) == nil {
+			act.Failed = true
+			return
+		}
+		act.T += dm
+		if !a.HasGoal || act.T > 1.5 || st.Map != t.Map {
+			act.T = 0
+			st.Map = t.Map
+			w.GoTo(a, t.Map, t.X, t.Y)
+		}
+		d := dist(a.X, a.Y, t.X, t.Y)
+		if t.Map == a.Map && d < 26 {
+			a.HasGoal = false
+			a.FaceToward(t.X, t.Y)
+			if st.Fx != nil && !st.Fx(w, a) {
+				act.Failed = true
+				return
+			}
+			next()
+			return
+		}
+		w.Navigate(a, dt, speed)
+		if st.Dur > 0 && w.Clock-act.Start > st.Dur {
+			act.Failed = true
+		}
+	}
+}
+
+func seatedAnim(a *Actor, an Anim) Anim {
+	if a.Seat == nil {
+		return an
+	}
+	switch an {
+	case AnEat:
+		return AnSitEat
+	case AnDrink:
+		return AnSitDrink
+	case AnRead:
+		return AnSitRead
+	case AnTalk:
+		return AnSitTalk
+	case AnIdle:
+		return AnSit
+	}
+	return an
+}
+
+func pickStr(w *World, opts ...string) string { return opts[w.Rng.Intn(len(opts))] }
+
+// ambientSocial handles greetings and spontaneous conversations.
+func (w *World) ambientSocial(a *Actor) {
+	n := a.NPC
+	if (w.Tick+a.ID)%20 != 0 || a.Sleeping || n.Conv != nil || a.Talking != nil {
+		return
+	}
+	for _, b := range w.Actors {
+		if b == a || b.Map != a.Map || b.Removed || b.KO || b.Sleeping {
+			continue
+		}
+		d := dist(a.X, a.Y, b.X, b.Y)
+		if d > 3.2*TS {
+			continue
+		}
+		if w.BuildingAt(a.Map, a.X, a.Y) != w.BuildingAt(b.Map, b.X, b.Y) {
+			continue
+		}
+		// greeting
+		last, ok := n.Greeted[b.ID]
+		if (!ok || w.Clock-last > 240) && d < 2.6*TS {
+			n.Greeted[b.ID] = w.Clock
+			if b.NPC != nil {
+				b.NPC.Greeted[a.ID] = w.Clock
+			}
+			if line := w.greetLine(a, b); line != "" && a.BubbleT <= 0 {
+				a.Say(line, 2.6)
+				if a.Seat == nil && !a.Moving && a.AnimLock <= 0 {
+					a.PlayAnim(AnWave, HNone, 0.6)
+				}
+				if b == w.Player {
+					r := n.R(b.ID)
+					r.Fam = math.Min(100, r.Fam+1)
+				}
+			}
+			continue
+		}
+		// a proper chat
+		if b.NPC != nil && w.canChat(a) && w.canChat(b) && d < 2.2*TS {
+			want := (100-n.Needs[NSocial])/100*0.6 + n.Tr.Social*0.4 + n.R(b.ID).Aff/200
+			if w.Rng.Float() < want*0.5 {
+				w.StartConv(a, b)
+				return
+			}
+		}
+	}
+}
+
+func (w *World) canChat(a *Actor) bool {
+	n := a.NPC
+	if n == nil || n.Conv != nil || a.Talking != nil || a.Sleeping || a.KO || w.Clock < n.ConvCool {
+		return false
+	}
+	if n.Act == nil {
+		return true
+	}
+	switch n.Act.Kind {
+	case ActTavern, ActRelax, ActStroll, ActPlay, ActFestival, ActLeisure, ActWander, ActLunch, ActMorning, ActGoHome, ActShop:
+		return true
+	case ActEat:
+		return a.Seat != nil
+	case ActWork:
+		// shopkeepers chat with customers; others only on quiet moments
+		return n.Tr.Social > 0.6 && w.Rng.Chance(0.3)
+	}
+	return false
+}

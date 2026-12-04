@@ -1,0 +1,347 @@
+package game
+
+import (
+	"encoding/base64"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"os"
+	"time"
+)
+
+// Saves are versioned JSON written atomically (temp file + rename) with the
+// previous save kept as a .bak for recovery. The world itself is rebuilt
+// deterministically from its seed and then the saved state is applied, so
+// every villager's position, needs, memories, relationships, knowledge and
+// inventory survive a restart. Time does not pass while the game is closed.
+
+const SaveVersion = 1
+
+type SaveMeta struct {
+	Name  string
+	Day   int
+	Time  string
+	Place string
+	Saved string
+}
+
+type ActorSave struct {
+	Name     string
+	ID       int
+	Map      string
+	X, Y     float64
+	Dir      int
+	HP       float64
+	Coins    int
+	Inv      map[ItemID]int
+	Needs    [NumNeeds]float64
+	Emo      Emotions
+	Rel      map[int]*Rel
+	Mem      []*Memory
+	Knows    map[int]bool
+	Injured  bool
+	Sleeping bool
+	KO       bool
+	KOT      float64
+	Quest    string
+	PatrolI  int
+	GraveDay int
+}
+
+type PlayerSave struct {
+	Name string
+	PD   *PlayerData
+	Map  string
+	X, Y float64
+	HP   float64
+	St   float64
+	MP   float64
+	MaxHP, MaxSt, MaxMP float64
+	Coins int
+	Inv  map[ItemID]int
+}
+
+type ObjSave struct {
+	ID      int
+	Hidden  bool
+	HP      float64
+	Respawn float64
+	Stage   int
+	Growth  float64
+	Lit     bool
+	Items   map[ItemID]int
+	Mine    bool
+}
+
+type BldSave struct {
+	Name   string
+	Map    string
+	Stock  map[ItemID]int
+	Locked bool
+	Till   int
+}
+
+type SaveData struct {
+	Version  int
+	Meta     SaveMeta
+	Seed     uint64
+	Clock    float64
+	NextID   int
+	Weather  Weather
+	Player   PlayerSave
+	NPCs     []ActorSave
+	Objects  []ObjSave
+	Blds     []BldSave
+	Tiles    map[string]string
+	Events   []*Event
+	Quests   []*Quest
+	Crime    CrimeState
+	Notices  []string
+}
+
+func (g *Game) Save(slot int) error {
+	w := g.W
+	if w == nil || w.Player == nil || w.Player.P == nil || g.State != StPlay {
+		return errors.New("nothing to save")
+	}
+	p := w.Player
+	sd := &SaveData{Version: SaveVersion, Seed: w.Seed, Clock: w.Clock, NextID: w.nextID, Weather: *w.Weather, Tiles: map[string]string{},
+		Events: w.Events, Quests: w.Quests, Crime: *w.Crime, Notices: w.Notices}
+	sd.Crime.Arrest = nil
+	place := p.Map.Name
+	if b := w.BuildingAt(p.Map, p.X, p.Y); b != nil {
+		place = b.Name
+	}
+	sd.Meta = SaveMeta{Name: p.Name, Day: w.Day(), Time: w.TimeString(), Place: place, Saved: time.Now().Format("2006-01-02 15:04")}
+	sd.Player = PlayerSave{Name: p.Name, PD: p.P, Map: p.Map.ID, X: p.X, Y: p.Y, HP: p.HP, St: p.St, MP: p.MP, MaxHP: p.MaxHP, MaxSt: p.MaxSt, MaxMP: p.MaxMP, Coins: p.Coins, Inv: p.Inv.Items}
+	for _, a := range w.Actors {
+		if a.NPC == nil || a.Kind != KNPC || a.Removed || a == w.Caravan {
+			continue
+		}
+		n := a.NPC
+		as := ActorSave{Name: a.Name, ID: a.ID, Map: a.Map.ID, X: a.X, Y: a.Y, Dir: a.Dir, HP: a.HP, Coins: a.Coins, Inv: a.Inv.Items,
+			Needs: n.Needs, Emo: n.Emo, Rel: n.Rel, Mem: n.Mem, Knows: n.Knows, Injured: n.Injured, Sleeping: a.Sleeping, KO: a.KO, KOT: a.KOT, PatrolI: n.PatrolI, GraveDay: n.graveDay}
+		if n.Quest != nil {
+			as.Quest = n.Quest.ID
+		}
+		sd.NPCs = append(sd.NPCs, as)
+	}
+	for _, m := range w.MapList {
+		b := make([]byte, len(m.T))
+		for i, t := range m.T {
+			b[i] = byte(t)
+		}
+		sd.Tiles[m.ID] = base64.StdEncoding.EncodeToString(b)
+		for _, o := range m.Objects {
+			if o.Kind == ORockWall {
+				continue
+			}
+			if o.Hidden || o.Kind == OCrop || o.Items != nil || o.HP != o.MaxHP || o.Owner == p {
+				sd.Objects = append(sd.Objects, ObjSave{ID: o.ID, Hidden: o.Hidden, HP: o.HP, Respawn: o.Respawn, Stage: o.Stage, Growth: o.Growth, Lit: o.Lit, Items: o.Items, Mine: o.Owner == p})
+			}
+		}
+	}
+	for _, b := range w.Buildings {
+		sd.Blds = append(sd.Blds, BldSave{Name: b.Name, Map: b.Map.ID, Stock: b.Stock, Locked: b.Locked, Till: b.Till})
+	}
+	data, err := json.Marshal(sd)
+	if err != nil {
+		return err
+	}
+	path := g.SavePath(slot)
+	if old, err := os.ReadFile(path); err == nil {
+		_ = atomicWrite(path+".bak", old)
+	}
+	if err := atomicWrite(path, data); err != nil {
+		return err
+	}
+	g.Slot = slot
+	return nil
+}
+
+func readSave(path string) (*SaveData, error) {
+	b, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	sd := &SaveData{}
+	if err := json.Unmarshal(b, sd); err != nil {
+		return nil, fmt.Errorf("corrupt save: %w", err)
+	}
+	if sd.Version > SaveVersion {
+		return nil, fmt.Errorf("save is from a newer version (%d)", sd.Version)
+	}
+	return sd, nil
+}
+
+func (g *Game) Load(slot int) error {
+	path := g.SavePath(slot)
+	sd, err := readSave(path)
+	if err != nil {
+		// recovery: fall back to the backup copy
+		bak, err2 := readSave(path + ".bak")
+		if err2 != nil {
+			return err
+		}
+		sd = bak
+	}
+	w := GenerateWorld(sd.Seed)
+	w.SpawnRoster()
+	w.DayLen = g.Set.DayLen * 60
+	pd := sd.Player.PD
+	if pd == nil {
+		return errors.New("save has no player")
+	}
+	w.NewPlayer(sd.Player.Name, pd)
+	p := w.Player
+	// restore tiles before baking
+	for id, s := range sd.Tiles {
+		m := w.Maps[id]
+		b, err := base64.StdEncoding.DecodeString(s)
+		if m == nil || err != nil || len(b) != len(m.T) {
+			continue
+		}
+		for i := range b {
+			m.T[i] = Tile(b[i])
+		}
+	}
+	for _, m := range w.MapList {
+		BakeGround(m)
+	}
+	w.Clock = sd.Clock
+	if sd.NextID > w.nextID {
+		w.nextID = sd.NextID
+	}
+	wt := sd.Weather
+	*w.Weather = wt
+	w.Events = sd.Events
+	w.Quests = sd.Quests
+	w.Notices = sd.Notices
+	cs := sd.Crime
+	*w.Crime = cs
+	if w.Crime.Stolen == nil {
+		w.Crime.Stolen = map[ItemID]int{}
+	}
+	// player
+	p.P = pd
+	if pd.Heard == nil {
+		pd.Heard = map[int]bool{}
+	}
+	if pd.Codex == nil {
+		pd.Codex = map[string]bool{}
+	}
+	if pd.ReadBooks == nil {
+		pd.ReadBooks = map[int]bool{}
+	}
+	if pd.Recent == nil {
+		pd.Recent = map[ActorKind]float64{}
+	}
+	ps := sd.Player
+	if m := w.Maps[ps.Map]; m != nil {
+		p.Map = m
+	}
+	p.X, p.Y, p.HP, p.St, p.MP, p.Coins = ps.X, ps.Y, ps.HP, ps.St, ps.MP, ps.Coins
+	if ps.MaxHP > 0 {
+		p.MaxHP, p.MaxSt, p.MaxMP = ps.MaxHP, ps.MaxSt, ps.MaxMP
+	}
+	p.Inv.Items = ps.Inv
+	if p.Inv.Items == nil {
+		p.Inv.Items = map[ItemID]int{}
+	}
+	// objects
+	for _, os := range sd.Objects {
+		o := w.Obj(os.ID)
+		if o == nil {
+			continue
+		}
+		o.HP, o.Respawn, o.Lit, o.Items = os.HP, os.Respawn, os.Lit, os.Items
+		if o.Kind == OCrop {
+			o.Stage, o.Growth = os.Stage, os.Growth
+			o.Art = cropArt(o.Var, o.Stage)
+		}
+		if os.Mine {
+			o.Owner = p
+		}
+		if os.Hidden {
+			w.HideObject(o)
+		} else {
+			w.ShowObject(o)
+		}
+	}
+	for _, bs := range sd.Blds {
+		for _, b := range w.Buildings {
+			if b.Name == bs.Name && b.Map.ID == bs.Map {
+				if bs.Stock != nil {
+					b.Stock = bs.Stock
+				}
+				b.Locked, b.Till = bs.Locked, bs.Till
+			}
+		}
+	}
+	// villagers
+	quests := map[string]*Quest{}
+	for _, q := range w.Quests {
+		quests[q.ID] = q
+	}
+	for _, as := range sd.NPCs {
+		a := w.ByName[as.Name]
+		if a == nil {
+			continue
+		}
+		n := a.NPC
+		if a.Seat != nil {
+			w.StandUp(a)
+		}
+		if m := w.Maps[as.Map]; m != nil {
+			a.Map = m
+		}
+		a.X, a.Y, a.Dir, a.HP, a.Coins = as.X, as.Y, as.Dir, as.HP, as.Coins
+		if as.Inv != nil {
+			a.Inv.Items = as.Inv
+		}
+		n.Needs, n.Emo = as.Needs, as.Emo
+		if as.Rel != nil {
+			n.Rel = as.Rel
+		}
+		n.Mem = as.Mem
+		if as.Knows != nil {
+			n.Knows = as.Knows
+		}
+		n.Injured, a.KO, a.KOT, n.PatrolI, n.graveDay = as.Injured, as.KO, as.KOT, as.PatrolI, as.GraveDay
+		n.Quest = quests[as.Quest]
+		n.Act = nil
+		if as.Sleeping && n.Bed != nil && n.Bed.Map == a.Map {
+			w.SitOn(a, n.Bed, n.BedSpot)
+		}
+	}
+	g.attach(w)
+	g.State = StPlay
+	g.UI.reset()
+	g.fade = 1
+	g.Slot = slot
+	w.Toast("Loaded: "+sd.Meta.Name+", day "+itoa(sd.Meta.Day)+" "+sd.Meta.Time, 0xa0ffa0)
+	return nil
+}
+
+func (g *Game) slotInfo(slot int) string {
+	sd, err := readSave(g.SavePath(slot))
+	if err != nil {
+		if _, e2 := os.Stat(g.SavePath(slot)); e2 == nil {
+			return "(damaged — will try backup)"
+		}
+		return "(empty)"
+	}
+	m := sd.Meta
+	return fmt.Sprintf("%s · Day %d %s · %s · %s", m.Name, m.Day, m.Time, m.Place, m.Saved)
+}
+
+func (g *Game) latestSlot() int {
+	best, bt := -1, time.Time{}
+	for i := 0; i < 3; i++ {
+		st, err := os.Stat(g.SavePath(i))
+		if err == nil && st.ModTime().After(bt) {
+			best, bt = i, st.ModTime()
+		}
+	}
+	return best
+}

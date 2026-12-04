@@ -1,0 +1,492 @@
+package game
+
+import (
+	"fmt"
+	"math"
+	"sort"
+)
+
+// talkOptions builds the contextual interaction wheel for an NPC: what you
+// can do depends on who they are, what they're doing, the time, your
+// relationship and the story so far.
+
+func (g *Game) talkOptions(npc *Actor) []wheelOpt {
+	w := g.W
+	p := w.Player
+	n := npc.NPC
+	r := n.R(p.ID)
+	var o []wheelOpt
+	add := func(l string, f func() string) { o = append(o, wheelOpt{l, f}) }
+	if npc.Sleeping {
+		add("Wake them up", func() string {
+			w.StandUp(npc)
+			npc.Sleeping = false
+			r.Aff -= 4
+			n.Emo.Anger = math.Min(1, n.Emo.Anger+0.3)
+			n.Act = nil
+			npc.Talking = p
+			return pickStr(w, "Wha— what?! Do you know what time it is?", "Mmph... this had better be important.", "Who's there?! Oh. You.")
+		})
+		add("Goodbye", nil)
+		return o
+	}
+	if txt := w.MainQuestTalk(npc); txt != "" {
+		add("About the Wardens...", func() string {
+			t := w.MainQuestTalk(npc)
+			if t == "" {
+				return txt
+			}
+			return t
+		})
+	}
+	if n.Quest != nil && (n.Quest.State == QOffered || n.Quest.State == QActive) {
+		lbl := "Need any help?"
+		if n.Quest.State == QActive {
+			lbl = "About your request"
+		}
+		add(lbl, func() string {
+			s, _ := w.QuestTalk(npc)
+			return s
+		})
+	}
+	if r.Fam < 5 {
+		add("Introduce yourself", func() string {
+			r.Fam = math.Max(r.Fam, 10)
+			r.Aff += 2
+			n.Remember(w, MemMet, p.ID, 0.2, "introduced themselves")
+			intro := map[Role]string{
+				RoleInnkeeper: "Marta Hollis. I run the Kettle, which means I know everyone's business. Pleased to meet you!",
+				RoleCook:      "I'm P-Pip. I cook here. The stew's mine. If it's bad, it's Aunt Marta's.",
+				RoleBard:      "Lark, at your service. Bard, Sylph, and occasional heartbreaker.",
+				RoleSmith:     "Bram Ironvale. Smith. Need something forged, come by the smithy.",
+				RoleHerbalist: "I'm Elsie. Bram's wife, Bea's mum, and the village's poultice-maker.",
+				RoleChild:     "I'm " + firstName(npc.Name) + "! Are you an adventurer? Do you have a sword? Can I hold it?",
+				RoleBaker:     "Hettie Crumb. Ovens on the west side of the square. Don't come before seven.",
+				RoleMerchant:  "Oswin Pell, purveyor of fine and necessary goods. Very reasonable prices.",
+				RolePriest:    "I am Brother Aldo, keeper of the Chapel of the Dawn. You are welcome there, always.",
+				RoleScholar:   "Mira Venn. I keep the Archive. You may stare; everyone does.",
+				RoleWarden:    firstName(npc.Name) + ". Warden of Thistledown. Keep the peace and we'll get along.",
+				RoleFarmer:    "Gil Barrow. The fields south of the square are mine. Mind the fences.",
+				RoleFisher:    "...Wen. I fish.",
+				RoleElder:     "Nanette Fairweather, but everyone calls me Nan. Come here, let me look at you.",
+				RoleWoodcutter: "Dorrin. Woodcutter. I live up by the trees.",
+				RoleTraveller: "Corin Vale, caravan master! Kingsbridge to the coast and every pothole between.",
+			}[n.Role]
+			if intro == "" {
+				intro = "Pleased to meet you."
+			}
+			return intro
+		})
+	}
+	add("Chat", func() string {
+		if n.Emo.Anger > 0.6 && r.Aff < 0 {
+			return "Leave me alone."
+		}
+		r.Fam = math.Min(100, r.Fam+2)
+		if w.Clock-n.Greeted[-p.ID] > 60 {
+			n.Greeted[-p.ID] = w.Clock
+			r.Aff = math.Min(100, r.Aff+1.5)
+			n.Needs[NSocial] = math.Min(100, n.Needs[NSocial]+10)
+		}
+		return w.smallTalk(npc, p)
+	})
+	add("Your day?", func() string { return w.dayReport(npc) })
+	add("Any rumours?", func() string { return w.rumour(npc) })
+	if b := w.ShopOf(npc); b != nil || n.Role == RoleInnkeeper {
+		if b == nil {
+			b = n.Work
+		}
+		add("Trade", func() string {
+			if why := w.RefusesService(npc); why != "" {
+				return why
+			}
+			if b.Kind == BTavern && n.Role == RoleCook {
+				b = w.BuildingByKind(BTavern)
+			}
+			g.UI.open(&ShopMenu{B: b, Keeper: npc})
+			return ""
+		})
+	}
+	if n.Role == RoleInnkeeper {
+		add("Rent a room (10)", func() string {
+			if p.Coins < 10 {
+				return "Ten coins a night, love. Come back when you've got it."
+			}
+			p.Coins -= 10
+			w.payOwner(n.Work, 10)
+			p.P.RentDays += 1
+			return "Same room as before, top of the stairs on the right. Breakfast's not included. Ha!"
+		})
+	}
+	add("Give a gift", func() string {
+		g.UI.open(&GiveMenu{NPC: npc})
+		return ""
+	})
+	add("Compliment", func() string { return w.compliment(npc) })
+	if m := n.RecallAbout(p.ID, MemTheft, MemAssault, MemThreat, MemInsult, MemBrokenPromise); m != nil && m.Str > 0.2 {
+		add("Apologise", func() string {
+			if r.Aff < -65 {
+				return "Sorry? Sorry doesn't cover it."
+			}
+			m.Str *= 0.4
+			r.Aff = math.Min(100, r.Aff+10)
+			n.Remember(w, MemApology, p.ID, 0.3, "apologised")
+			n.Emo.Anger *= 0.5
+			return pickStr(w, "...Fine. I accept your apology. Don't make me regret it.", "Hm. Thank you for saying so.", "Alright. Water under the bridge. Mostly.")
+		})
+	}
+	if n.Role == RoleWarden || npc.Name == "Dorrin Ashby" || npc.Name == "Bram Ironvale" {
+		add("Spar with me", func() string {
+			if n.Act != nil && n.Act.Kind == ActWork && n.Role != RoleWarden {
+				return "I'm working. Come back when the forge is cold."
+			}
+			if p.HP < p.MaxHP*0.5 {
+				return "You're in no state to fight. Rest first."
+			}
+			g.UI.close(g.UI.top())
+			w.StartSpar(p, npc)
+			return "#close"
+		})
+	}
+	if npc.Name == "Mira Venn" {
+		add("Magic lesson (20)", func() string {
+			if p.Coins < 20 {
+				return "Lessons are twenty coins. Books don't buy themselves."
+			}
+			if p.P.Codex[fmt.Sprintf("lesson:%d", w.Day())] {
+				return "One lesson a day. Your mind needs time to settle."
+			}
+			p.Coins -= 20
+			npc.Coins += 20
+			p.P.Codex[fmt.Sprintf("lesson:%d", w.Day())] = true
+			w.Grow(p, "arcana", 2, 0)
+			w.Grow(p, "mastery", 5, 0)
+			r.Aff += 3
+			return "Close your eyes. Feel the " + AffNames[p.P.Aff] + " the way you feel your own heartbeat... Good. (+Arcana, +mastery)"
+		})
+	}
+	if npc.Name == "Brother Aldo" {
+		add("Meditate together", func() string {
+			if p.P.Codex[fmt.Sprintf("medit:%d", w.Day())] {
+				return "Once a day is plenty. Peace isn't a race."
+			}
+			p.P.Codex[fmt.Sprintf("medit:%d", w.Day())] = true
+			w.Grow(p, "resolve", 1.5, 0)
+			r.Aff += 3
+			return "Breathe in the dawn... breathe out the dark. Again. (+Resolve)"
+		})
+	}
+	add("Ask directions", func() string {
+		g.UI.open(&DirectionsMenu{NPC: npc})
+		return ""
+	})
+	add("Threaten", func() string {
+		r.Aff -= 15
+		n.Remember(w, MemThreat, p.ID, 0.6, "threatened me")
+		ev := w.NewEvent(EvAssault, p, npc, w.placeName(npc.X, npc.Y), 0.3, false)
+		n.Knows[ev.ID] = true
+		if n.Tr.Brave > 0.7 || n.Role == RoleWarden {
+			n.Emo.Anger = math.Min(1, n.Emo.Anger+0.4)
+			if n.Role == RoleWarden {
+				w.Crime.Level = math.Min(5, w.Crime.Level+0.5)
+			}
+			return pickStr(w, "Try it. I dare you.", "You're making a mistake.", "Threaten me again and you'll eat that tongue.")
+		}
+		n.Emo.Fear = math.Min(1, n.Emo.Fear+0.5)
+		if npc.Coins > 5 && w.Rng.Chance(0.5) {
+			give := npc.Coins / 4
+			npc.Coins -= give
+			p.Coins += give
+			w.CrimeEvent(p, CrimeTheft, nil, npc)
+			return fmt.Sprintf("P-please! Here, take it! (They hand you %d coins.)", give)
+		}
+		return pickStr(w, "Please, I don't want trouble!", "Leave me alone!", "I'll scream!")
+	})
+	add("Goodbye", nil)
+	return o
+}
+
+func (w *World) dayReport(npc *Actor) string {
+	n := npc.NPC
+	mood, _ := n.Mood()
+	cur := "nothing much"
+	if n.Act != nil {
+		cur = n.Act.Label
+	}
+	h := w.Hour()
+	next := ""
+	for _, b := range n.Sched {
+		if b.From > h {
+			next = fmt.Sprintf(" Around %d o'clock I'll be %s.", int(b.From), ActNames[b.Kind])
+			if b.Kind == ActWork && n.Work != nil {
+				next = fmt.Sprintf(" From %d I'm back at %s.", int(b.From), n.Work.Name)
+			}
+			break
+		}
+	}
+	feel := map[string]string{
+		"frightened": "Honestly? I'm scared.", "angry": "I'm in a foul mood, if you must know.", "downcast": "I'm a bit low today.",
+		"exhausted": "I'm dead on my feet.", "hungry": "I'm starving.", "cheerful": "I'm having a lovely day!", "stressed": "It's been a lot.",
+		"content": "Can't complain.",
+	}[mood]
+	s := fmt.Sprintf("Right now I'm %s. %s%s", cur, feel, next)
+	if n.Needs[NHunger] < 35 {
+		s += " I could do with a meal."
+	}
+	if n.Needs[NEnergy] < 30 {
+		s += " Need my bed soon."
+	}
+	if w.IsRestDay() {
+		s += " It's Restday, so there's the festival tonight."
+	}
+	return s
+}
+
+func (w *World) rumour(npc *Actor) string {
+	n := npc.NPC
+	p := w.Player
+	var best *Event
+	bs := 0.0
+	for _, ev := range w.Events {
+		if !n.Knows[ev.ID] || p.P.Heard[ev.ID] {
+			continue
+		}
+		s := ev.Sal * math.Pow(0.7, float64(w.Day()-ev.Day))
+		if ev.Who == p.ID && ev.Crime && n.R(p.ID).Aff < 0 {
+			continue
+		}
+		if s > bs {
+			bs, best = s, ev
+		}
+	}
+	if best != nil {
+		p.P.Heard[best.ID] = true
+		t := w.eventText(best, npc)
+		if best.Who == p.ID {
+			if best.Crime {
+				return "Folk say " + t + " ...That's you, isn't it?"
+			}
+			return "Everyone's talking about it: " + t + " That was you! Well done."
+		}
+		return pickStr(w, "Have you heard? ", "Word is... ", "Between you and me: ") + t
+	}
+	tips := []string{
+		"Wolves have been bold in the north woods. Violet eyes, some say.",
+		"The old mine in the east cliffs has ore, if you've a pickaxe. And something else, maybe.",
+		"Hettie sells out of bread by noon. Go early.",
+		"Captain Rhea's looking for capable folk. Not that she'll say so.",
+		"Mira at the Archive knows more about old magic than anyone in the valley.",
+		"The caravan from Kingsbridge comes every third day. Oswin's prices drop when it does.",
+		"If you're ever hurt, Brother Aldo will patch you up at the chapel.",
+		"Wen's the best fisher on the Wend. Doesn't say much, though.",
+		"There's a festival in the square every Restday evening.",
+	}
+	if n.Role == RoleChild {
+		tips = []string{"Tam says there's a ghost in the mine!", "I saw a wolf with PURPLE eyes!", "Kael is scary. Don't tell him I said that."}
+	}
+	return tips[w.Rng.Intn(len(tips))]
+}
+
+func (w *World) compliment(npc *Actor) string {
+	n := npc.NPC
+	p := w.Player
+	r := n.R(p.ID)
+	key := fmt.Sprintf("comp:%d:%d", npc.ID, w.Day())
+	if p.P.Codex[key] {
+		return pickStr(w, "You already said that. Are you after something?", "Twice in one day? Hmm.")
+	}
+	p.P.Codex[key] = true
+	if r.Aff < -25 {
+		return "Flattery won't fix what you did."
+	}
+	gain := 3 + n.Tr.Cheer*3
+	if n.Tr.Temper > 0.6 {
+		gain *= 0.5
+	}
+	r.Aff = math.Min(100, r.Aff+gain)
+	n.Emo.Happy += 0.1
+	n.Emo.Embarrass = 0.6
+	n.Remember(w, MemCompliment, p.ID, 0.2, "said something kind")
+	switch {
+	case n.Role == RoleChild:
+		return "Hehe! You're funny."
+	case n.Tr.Temper > 0.6:
+		return "Hmph. ...Thanks."
+	case n.Tr.Cheer > 0.7:
+		return "Oh, stop it! ...No, go on."
+	}
+	return pickStr(w, "That's kind of you to say.", "Well! Thank you.", "You're too kind.")
+}
+
+// GiveMenu picks an item to give to an NPC.
+type GiveMenu struct {
+	NPC *Actor
+	l   list
+}
+
+func (m *GiveMenu) Name() string { return "give" }
+func (m *GiveMenu) Update(g *Game) bool {
+	p := g.W.Player
+	ids := p.Inv.Sorted(-1)
+	m.l.items = nil
+	for _, id := range ids {
+		m.l.items = append(m.l.items, fmt.Sprintf("%s x%d", Items[id].Name, p.Inv.Count(id)))
+	}
+	m.l.x, m.l.y, m.l.w, m.l.rowH, m.l.max = 200, 90, 240, 13, 15
+	c := m.l.update(g)
+	if c == -2 {
+		return true
+	}
+	if c >= 0 && c < len(ids) {
+		reply := g.W.GiveGift(m.NPC, ids[c])
+		g.UI.close(m)
+		g.UI.Say(m.NPC, "", reply)
+		return false
+	}
+	return false
+}
+func (m *GiveMenu) Draw(g *Game, fb *Img) {
+	panel(fb, 180, 60, 280, 230)
+	fb.Text(196, 70, "Give "+firstName(m.NPC.Name)+" something", uiSel, 1)
+	m.l.draw(fb, uiInk)
+}
+
+// GiveGift applies a gift's effect on the relationship and memory.
+func (w *World) GiveGift(npc *Actor, id ItemID) string {
+	p := w.Player
+	n := npc.NPC
+	r := n.R(p.ID)
+	if !p.Inv.Take(id, 1) {
+		return ""
+	}
+	if Items[id].Cat == CatQuest {
+		p.Inv.Add(id, 1)
+		return "I think you should keep that."
+	}
+	npc.Inv.Add(id, 1)
+	liked, disliked := false, false
+	for _, l := range n.Likes {
+		if l == id {
+			liked = true
+		}
+	}
+	for _, d := range n.Dislikes {
+		if d == id {
+			disliked = true
+		}
+	}
+	name := Items[id].Name
+	switch {
+	case liked:
+		r.Aff = math.Min(100, r.Aff+15)
+		n.Emo.Happy += 0.25
+		n.Remember(w, MemGift, p.ID, 0.7, "gave me "+lower(name))
+		w.Emit(npc.Map, PHeart, npc.X, npc.Y-34, 0, 3, 0)
+		ev := w.NewEvent(EvGift, p, npc, w.placeName(npc.X, npc.Y), 0.35, false)
+		n.Knows[ev.ID] = true
+		return pickStr(w, "For me? I love "+lower(name)+"! Thank you!", "Oh! How did you know? This is my favourite!", "You remembered! You're a treasure.")
+	case disliked:
+		r.Aff -= 6
+		n.Remember(w, MemInsult, p.ID, 0.2, "gave me "+lower(name)+", of all things")
+		return pickStr(w, "...A "+lower(name)+". How... thoughtful.", "Ugh. I can't stand these.", "Is this a joke?")
+	case Items[id].Food > 0 && n.Needs[NHunger] < 50:
+		r.Aff = math.Min(100, r.Aff+8)
+		n.Needs[NHunger] = math.Min(100, n.Needs[NHunger]+Items[id].Food)
+		npc.Inv.Take(id, 1)
+		n.Remember(w, MemGift, p.ID, 0.4, "fed me when I was hungry")
+		return "Oh, I'm famished. Bless you."
+	}
+	r.Aff = math.Min(100, r.Aff+4)
+	n.Remember(w, MemGift, p.ID, 0.3, "gave me "+lower(name))
+	return pickStr(w, "That's kind. Thank you.", "Oh! Thank you.", "Well, I'll find a use for it.")
+}
+
+func lower(s string) string {
+	if s == "" {
+		return s
+	}
+	b := []byte(s)
+	if b[0] >= 'A' && b[0] <= 'Z' {
+		b[0] += 32
+	}
+	return string(b)
+}
+
+// DirectionsMenu lets you ask where a place is.
+type DirectionsMenu struct {
+	NPC *Actor
+	l   list
+	bs  []*Building
+}
+
+func (m *DirectionsMenu) Name() string { return "directions" }
+func (m *DirectionsMenu) Update(g *Game) bool {
+	w := g.W
+	if m.bs == nil {
+		for _, b := range w.Buildings {
+			if b.Map == w.Over && b.Kind != BHouse {
+				m.bs = append(m.bs, b)
+			}
+		}
+		sort.Slice(m.bs, func(i, j int) bool { return m.bs[i].Name < m.bs[j].Name })
+	}
+	m.l.items = nil
+	for _, b := range m.bs {
+		m.l.items = append(m.l.items, b.Name)
+	}
+	m.l.items = append(m.l.items, "The Old Mine")
+	m.l.x, m.l.y, m.l.w, m.l.rowH = 220, 90, 200, 13
+	c := m.l.update(g)
+	if c == -2 {
+		return true
+	}
+	if c >= 0 {
+		var tx, ty float64
+		name := "the Old Mine"
+		if c < len(m.bs) {
+			tx, ty = m.bs[c].Center()
+			name = m.bs[c].Name
+		} else {
+			tx, ty = tileCenter(90, 21)
+		}
+		g.UI.close(m)
+		g.UI.Say(m.NPC, "", w.directions(m.NPC, tx, ty, name))
+	}
+	return false
+}
+func (m *DirectionsMenu) Draw(g *Game, fb *Img) {
+	panel(fb, 200, 60, 240, 230)
+	fb.Text(216, 70, "Where to?", uiSel, 1)
+	m.l.draw(fb, uiInk)
+}
+
+func (w *World) directions(npc *Actor, tx, ty float64, name string) string {
+	x, y := npc.X, npc.Y
+	if npc.Map != w.Over {
+		x, y = tileCenter(53, 37)
+	}
+	dx, dy := tx-x, ty-y
+	d := math.Hypot(dx, dy) / TS
+	if d < 4 {
+		return "You're practically standing in it!"
+	}
+	dir := ""
+	if dy < -d*TS*0.35 {
+		dir = "north"
+	} else if dy > d*TS*0.35 {
+		dir = "south"
+	}
+	if dx > d*TS*0.35 {
+		dir += "east"
+	} else if dx < -d*TS*0.35 {
+		dir += "west"
+	}
+	far := "a short walk"
+	if d > 25 {
+		far = "a fair walk"
+	}
+	if d > 50 {
+		far = "a long way"
+	}
+	return fmt.Sprintf("%s? Head %s from here, %s. %s", name, dir, far, pickStr(w, "Can't miss it.", "Follow the road.", "Ask again if you get lost."))
+}

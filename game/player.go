@@ -1,0 +1,619 @@
+package game
+
+import (
+	"fmt"
+	"math"
+
+	e "github.com/b-neless/7ds/engine"
+)
+
+type Affinity int
+
+const (
+	AffEmber Affinity = iota
+	AffFrost
+	AffGale
+	AffStone
+	AffSpark
+	AffRadiance
+	NumAff
+)
+
+var AffNames = [NumAff]string{"Ember", "Frost", "Gale", "Stone", "Spark", "Radiance"}
+var AffBlurb = [NumAff]string{
+	"Firebolts that set grass alight; later, a ring of flame.",
+	"Ice shards that slow foes and freeze rivers into bridges.",
+	"Gusts that hurl enemies back and snuff fires; later, a wind-dash.",
+	"Spikes of earth; later, walls of stone you can raise at will.",
+	"Lightning that leaps between foes; later, a stunning field.",
+	"Lances of light that burn corruption; later, healing radiance.",
+}
+var AffColor = [NumAff]uint32{0xff7a30, 0x8ad8ff, 0xc8f0d0, 0xc8a070, 0xb0a0ff, 0xfff0a0}
+
+var Backgrounds = []string{"Farmhand", "Squire", "Apprentice mage", "Street urchin", "Hunter"}
+var BackgroundBlurb = []string{
+	"Strong back, steady hands. +Vigor, a pouch of seeds.",
+	"Trained at arms. Starts with a sword and better Resolve.",
+	"Read too many books. +Arcana, an ashwood staff.",
+	"Quick fingers and quicker feet. More coins, a dagger.",
+	"Knows the woods. Starts with an axe and wolf-sense.",
+}
+
+var RankNames = []string{"Unranked", "Iron Warden", "Bronze Warden", "Silver Warden", "Gold Warden", "Mithril Warden", "Starsteel Warden"}
+var RankValor = []float64{0, 60, 150, 400, 1000, 2500, 6000}
+
+type PlayerData struct {
+	Race       Race
+	Look       Look
+	Background int
+	Aff        Affinity
+	Arcana     float64
+	Vigor      float64
+	Resolve    float64
+	Mastery    float64
+	Weapon     ItemID
+	Hotbar     [5]ItemID
+	RentDays   int
+	Heard      map[int]bool
+	Glow       float64
+	GlowC      uint32
+	Insight    bool
+	Suppress   bool
+	Rank       int
+	Kills      int
+	Days       int
+	Codex      map[string]bool
+	TrainToday float64
+	PrayDay    int
+	ReadBooks  map[int]bool
+	Deaths     int
+	SleepTo    float64
+	Fast       int
+	FlowerOn   bool
+	Title      string
+	TempValor  float64
+	TempT      float64
+	Combo      int
+	Recent     map[ActorKind]float64
+}
+
+func NewPlayerData() *PlayerData {
+	return &PlayerData{Heard: map[int]bool{}, Codex: map[string]bool{}, ReadBooks: map[int]bool{}, Recent: map[ActorKind]float64{}}
+}
+
+// Valor is the player's overall combat potential: Arcana + Vigor + Resolve,
+// plus equipment and temporary effects. It measures potential, it does not
+// decide fights.
+func (w *World) PlayerValor(a *Actor) (base, equip, temp float64) {
+	p := a.P
+	base = p.Arcana + p.Vigor + p.Resolve
+	if p.Weapon != INone {
+		equip = Items[p.Weapon].Weapon.Dmg * 1.5
+	}
+	if p.TempT > 0 {
+		temp = p.TempValor
+	}
+	return
+}
+
+func (w *World) ValorOf(a *Actor) float64 {
+	if a.P != nil {
+		b, e, t := w.PlayerValor(a)
+		if a.P.Suppress {
+			return (b + e + t) * 0.25
+		}
+		return b + e + t
+	}
+	if a.Valor > 0 {
+		return a.Valor
+	}
+	if a.NPC != nil {
+		switch {
+		case a.Name == "Captain Rhea Stonehart":
+			return 820
+		case a.NPC.Role == RoleWarden:
+			return 140 + float64(a.ID%5)*25
+		case a.Name == "Mira Venn":
+			return 95 // she suppresses most of it
+		case a.NPC.Role == RoleSmith || a.NPC.Role == RoleWoodcutter:
+			return 48
+		case a.NPC.Role == RoleChild:
+			return 4
+		}
+		return 14 + float64(a.ID%7)*2
+	}
+	return 20
+}
+
+// realValor ignores suppression (used for Insight accuracy).
+func (w *World) realValor(a *Actor) float64 {
+	if a.Name == "Mira Venn" {
+		return 640
+	}
+	return w.ValorOf(a)
+}
+
+// Grow trains a stat with diminishing returns against weak opposition.
+func (w *World) Grow(a *Actor, stat string, amt float64, targetValor float64) {
+	p := a.P
+	if p == nil {
+		return
+	}
+	v := w.ValorOf(a)
+	if targetValor > 0 {
+		ratio := targetValor / math.Max(v, 1)
+		switch {
+		case ratio < 0.15:
+			amt *= 0.05
+		case ratio < 0.4:
+			amt *= 0.35
+		case ratio > 1.5:
+			amt *= 1.8
+		}
+	}
+	if p.Race == Human {
+		amt *= 1.1
+	}
+	switch stat {
+	case "arcana":
+		p.Arcana += amt
+	case "vigor":
+		p.Vigor += amt
+	case "resolve":
+		p.Resolve += amt
+	case "mastery":
+		before := masteryLevel(p.Mastery)
+		p.Mastery += amt
+		if after := masteryLevel(p.Mastery); after > before {
+			w.Toast(fmt.Sprintf("%s mastery rose to level %d! %s", AffNames[p.Aff], after, masteryUnlock(p.Aff, after)), AffColor[p.Aff])
+			w.Sound("levelup", a)
+			w.Emit(a.Map, PStar, a.X, a.Y-16, 10, 24, AffColor[p.Aff])
+		}
+	}
+	nv := w.ValorOf(a)
+	for p.Rank < len(RankValor)-1 && nv >= RankValor[p.Rank+1] && p.Rank >= 1 && p.Rank < 2 {
+		break
+	}
+	_ = nv
+}
+
+func masteryLevel(m float64) int {
+	switch {
+	case m >= 80:
+		return 3
+	case m >= 25:
+		return 2
+	}
+	return 1
+}
+
+func masteryUnlock(a Affinity, lvl int) string {
+	if lvl == 2 {
+		return "Unlocked: " + spellName(a, true) + " (F)."
+	}
+	return spellName(a, false) + " is empowered."
+}
+
+// NewPlayer creates the player's actor from character creation choices.
+func (w *World) NewPlayer(name string, pd *PlayerData) *Actor {
+	a := &Actor{ID: w.NewID(), Name: name, Kind: KPlayer, Map: w.Over, Speed: 72, Inv: NewInv(), Size: 5, P: pd}
+	l := pd.Look
+	l.Race = pd.Race
+	a.Sheet = NewSheet(l)
+	pd.Arcana, pd.Vigor, pd.Resolve = 14, 16, 12
+	a.MaxHP, a.MaxSt, a.MaxMP = 100, 100, 60
+	switch pd.Race {
+	case Sylph:
+		a.Speed *= 1.12
+		pd.Arcana += 4
+		a.MaxMP += 15
+	case Stoneborn:
+		a.Speed *= 0.92
+		a.MaxHP += 60
+		pd.Vigor += 8
+		a.Size = 7
+		a.Big = true
+	case Duskborn:
+		pd.Arcana += 3
+		pd.Resolve += 3
+	case Lumen:
+		pd.Resolve += 5
+		a.MaxMP += 10
+	case Human:
+		pd.Vigor += 2
+		pd.Arcana += 2
+		pd.Resolve += 2
+	}
+	a.Coins = 40
+	switch pd.Background {
+	case 0:
+		pd.Vigor += 5
+		a.Inv.Add(ISeeds, 6)
+		pd.Weapon = IAxe
+	case 1:
+		pd.Resolve += 5
+		pd.Weapon = ISword
+	case 2:
+		pd.Arcana += 6
+		pd.Weapon = IStaff
+		a.MaxMP += 15
+	case 3:
+		a.Coins = 90
+		pd.Weapon = IDagger
+	case 4:
+		pd.Weapon = IAxe
+		a.Inv.Add(IPelt, 1)
+	}
+	if pd.Weapon != INone {
+		a.Inv.Add(pd.Weapon, 1)
+	}
+	a.Inv.Add(IBread, 2)
+	a.Inv.Add(IApple, 2)
+	a.Inv.Add(ILetter, 1)
+	a.Inv.Add(IPotion, 1)
+	pd.Hotbar = [5]ItemID{IBread, IPotion, IApple, INone, INone}
+	pd.RentDays = 3
+	a.HP, a.St, a.MP = a.MaxHP, a.MaxSt, a.MaxMP
+	// wake up in the guest room upstairs at the Gilded Kettle
+	up := w.Maps["kettle_up"]
+	for _, o := range up.Objects {
+		if o.Kind == OBed && o.TX == 11 {
+			o.Owner = a
+			x, y := o.SpotPos(0)
+			a.Map = up
+			a.X, a.Y = x, y+40
+		}
+	}
+	a.Dir = DirDown
+	w.Player = a
+	w.Actors = append(w.Actors, a)
+	w.revealAround(a)
+	return a
+}
+
+// ---------------------------------------------------------------------------
+
+func (w *World) canEnterPlayer(a *Actor, m *Map, tx, ty int) bool {
+	if a.P != nil && a.P.Race == Sylph && m.At(tx, ty).IsWater() && m.Block[ty*m.W+tx] == 0 {
+		return true
+	}
+	return false
+}
+
+// Interactable is what the player would interact with right now.
+type Interactable struct {
+	Label string
+	Obj   *Object
+	Act   *Actor
+	X, Y  float64
+}
+
+func (w *World) FindInteract(a *Actor) *Interactable {
+	fx, fy := dirVec(a.Dir)
+	px, py := a.X+fx*16, a.Y+fy*12-4
+	var best *Interactable
+	bd := 40.0
+	for _, b := range w.Actors {
+		if b == a || b.Map != a.Map || b.Removed || b.NPC == nil {
+			continue
+		}
+		d := dist(px, py, b.X, b.Y-6)
+		if d < bd {
+			bd = d
+			lbl := "Talk to " + firstName(b.Name)
+			if b.Sleeping {
+				lbl = firstName(b.Name) + " is asleep"
+			}
+			if b.KO {
+				lbl = firstName(b.Name) + " is unconscious"
+			}
+			best = &Interactable{Label: lbl, Act: b, X: b.X, Y: b.Y}
+		}
+	}
+	for _, o := range a.Map.Objects {
+		if o.Hidden {
+			continue
+		}
+		lbl := w.objectAction(a, o)
+		if lbl == "" {
+			continue
+		}
+		ox, oy := o.X, o.Y-10
+		if o.Kind == OBed {
+			oy = o.Y - 30
+		}
+		d := dist(px, py, ox, oy)
+		if o.TW > 1 {
+			d -= float64(o.TW-1) * 12
+		}
+		if d < bd {
+			bd = d
+			best = &Interactable{Label: lbl, Obj: o, X: o.X, Y: o.Y}
+		}
+	}
+	return best
+}
+
+func (w *World) objectAction(a *Actor, o *Object) string {
+	switch o.Kind {
+	case OChair, OStool, OBench, OPew:
+		if o.FreeSpot(SpSit, a) >= 0 {
+			return "Sit"
+		}
+	case OBed:
+		if o.Owner == a {
+			return "Sleep"
+		}
+		if o.Name == "Healing cot" {
+			return "Rest on the cot"
+		}
+		return ""
+	case OPantry, OCrate, OChest:
+		return "Search " + o.Label()
+	case OWell:
+		return "Drink from the well"
+	case ONotice:
+		return "Read the notice board"
+	case OAltar:
+		return "Pray"
+	case OBookshelf:
+		return "Browse books"
+	case OSign:
+		return "Read sign"
+	case OGrave:
+		if o.Name != "" {
+			if a.Inv.Count(IFlowers) > 0 {
+				return "Leave flowers on the grave"
+			}
+			return "Read: " + o.Name
+		}
+	case OCrop:
+		if o.Stage >= 3 {
+			return "Harvest"
+		}
+	case OFishSpot:
+		return "Fish"
+	case OBellRope:
+		return "Ring the bell"
+	case OCampfire:
+		return "Rest by the fire"
+	case OKeg:
+		return "Pour a drink"
+	case OGarden:
+		return "Pick herbs"
+	case OBush:
+		if o.Var == 0 {
+			return ""
+		}
+	case OCave, OStairs:
+		return ""
+	case OBars:
+		return ""
+	case OStall:
+		if w.ByName["Elsie Ironvale"] != nil {
+			return ""
+		}
+	}
+	return ""
+}
+
+// UseObject performs the player's interaction with an object.
+func (w *World) UseObject(a *Actor, o *Object) (msg string) {
+	p := a.P
+	switch o.Kind {
+	case OChair, OStool, OBench, OPew:
+		if i := o.FreeSpot(SpSit, a); i >= 0 {
+			w.SitOn(a, o, i)
+		}
+	case OBed:
+		if o.Owner == a || o.Name == "Healing cot" {
+			return "sleep"
+		}
+	case OPantry, OCrate, OChest:
+		return "container"
+	case OWell:
+		a.St = a.MaxSt
+		w.Emit(a.Map, PSplash, o.X, o.Y-30, 10, 6, 0xa0d0ff)
+		return "Cool, clear water. Your stamina is restored."
+	case ONotice:
+		return "notices"
+	case OAltar:
+		a.PlayAnim(AnPray, HNone, 2)
+		if p.PrayDay != w.Day() {
+			p.PrayDay = w.Day()
+			w.Grow(a, "resolve", 0.8, 0)
+			w.Emit(a.Map, PMagic, a.X, a.Y-20, 10, 14, 0xfff0a0)
+			return "A quiet warmth settles in your chest. (+Resolve)"
+		}
+		return "You pray quietly."
+	case OBookshelf:
+		b := w.BuildingAt(o.Map, o.X, o.Y-8)
+		if b != nil && b.Kind != BLibrary && b.Kind != BTavern {
+			if !b.IsOpen(w.Hour()) {
+				w.CrimeEvent(a, CrimeTrespass, o, nil)
+			}
+		}
+		if !p.ReadBooks[o.ID] {
+			p.ReadBooks[o.ID] = true
+			w.Grow(a, "arcana", 1.2, 0)
+			p.Codex["Old magic"] = true
+			return pickStr(w, "You read about the Hollowing: a violet blight older than the kingdom. (+Arcana)",
+				"A treatise on innate magic: every soul is born with one gift. (+Arcana)",
+				"An almanac of Thistledown: the mine was sealed forty years ago after 'the singing stones'. (+Arcana)",
+				"A Warden's manual: Valor measures potential, not victory. (+Arcana)")
+		}
+		return "You've already read these."
+	case OSign:
+		return o.Label()
+	case OGrave:
+		if a.Inv.Count(IFlowers) > 0 && o.Name != "" {
+			a.Inv.Take(IFlowers, 1)
+			p.FlowerOn = true
+			w.questEvent("grave", o.Name)
+			if nan := w.ByName["Nanette Fairweather"]; nan != nil {
+				nan.NPC.Remember(w, MemGift, a.ID, 0.8, "left flowers on Harl's grave")
+				nan.NPC.R(a.ID).Aff += 15
+				ev := w.NewEvent(EvGift, a, nan, "chapel hill", 0.5, false)
+				nan.NPC.Knows[ev.ID] = true
+			}
+			return "You lay the wildflowers on the grave."
+		}
+		return "Here lies Harl Fairweather. Fisherman, husband, friend."
+	case OCrop:
+		if o.Stage >= 3 {
+			o.Stage, o.Growth = 0, 0
+			o.Art = cropArt(o.Var, 0)
+			id := ICarrot
+			if o.Var == 0 {
+				id = IWheat
+			} else if w.Rng.Chance(0.5) {
+				id = ICabbage
+			}
+			a.Inv.Add(id, 2)
+			w.CrimeEvent(a, CrimeTheft, o, w.ByName["Gil Barrow"])
+			w.markStolen(id, 2)
+			return "You harvest " + Items[id].Name + " (2). These are Gil's crops..."
+		}
+	case OFishSpot:
+		return "fish"
+	case OBellRope:
+		w.Sound("bell", nil)
+		w.Broadcast(&Stimulus{Kind: StBell, Global: true})
+		for _, x := range w.Actors {
+			if x.NPC != nil && x.Map == a.Map && dist(x.X, x.Y, a.X, a.Y) < 8*TS && x.NPC.Role == RolePriest {
+				x.Say("That bell is for the noon hour, not for fun!", 3)
+				x.NPC.R(a.ID).Aff -= 3
+			}
+		}
+		return "BONG! The whole village hears it."
+	case OCampfire:
+		if i := o.FreeSpot(SpSit, a); i >= 0 {
+			w.SitOn(a, o, i)
+		}
+		a.HP = math.Min(a.MaxHP, a.HP+10)
+		return "The fire warms you."
+	case OKeg:
+		b := w.BuildingAt(o.Map, o.X, o.Y-8)
+		a.Inv.Add(IAle, 1)
+		if b != nil && b.Owner != nil {
+			w.CrimeEvent(a, CrimeTheft, o, b.Owner)
+			w.markStolen(IAle, 1)
+		}
+		return "You pour yourself a mug of ale... without paying."
+	case OGarden:
+		a.Inv.Add(IHerb, 1)
+		w.CrimeEvent(a, CrimeTheft, o, w.ByName["Elsie Ironvale"])
+		w.markStolen(IHerb, 1)
+		return "You pick a sprig of silverleaf from Elsie's garden."
+	}
+	return ""
+}
+
+func (w *World) markStolen(id ItemID, n int) {
+	if w.Crime.Stolen == nil {
+		w.Crime.Stolen = map[ItemID]int{}
+	}
+	w.Crime.Stolen[id] += n
+}
+
+// TakeFrom moves an item from a container to the player; theft if not theirs.
+func (w *World) TakeFrom(a *Actor, o *Object, id ItemID) {
+	if o.Items[id] <= 0 {
+		return
+	}
+	o.Items[id]--
+	a.Inv.Add(id, 1)
+	if !w.ownsContainer(a, o) {
+		w.markStolen(id, 1)
+		w.CrimeEvent(a, CrimeTheft, o, nil)
+	}
+	w.Sound("pickup", a)
+}
+
+func (w *World) PutInto(a *Actor, o *Object, id ItemID) {
+	if !a.Inv.Take(id, 1) {
+		return
+	}
+	if o.Items == nil {
+		o.Items = map[ItemID]int{}
+	}
+	o.Items[id]++
+	w.Sound("pickup", a)
+}
+
+func (w *World) ownsContainer(a *Actor, o *Object) bool {
+	if o.Owner == a {
+		return true
+	}
+	if o.Map.Indoor && o.Kind == OChest && o.TX == 9 {
+		return false
+	}
+	// the chest in the player's rented room
+	if o.Map.ID == "kettle_up" && o.Kind == OChest && o.TX >= 9 {
+		return true
+	}
+	if o.Map.ID == "kettle_up" && o.Kind == OWardrobe {
+		return true
+	}
+	return false
+}
+
+// updatePlayerStats regenerates resources and applies racial traits.
+func (w *World) updatePlayerStats(a *Actor, dt float64) {
+	p := a.P
+	a.St = math.Min(a.MaxSt, a.St+dt*22)
+	regen := 1.4
+	if p.Race == Sylph {
+		regen = 2.2
+	}
+	a.MP = math.Min(a.MaxMP, a.MP+dt*regen)
+	hpRegen := 0.25
+	if p.Race == Lumen {
+		hpRegen = 0.8
+	}
+	if p.Race == Duskborn && w.IsNight() {
+		hpRegen = 2
+	}
+	if a.Cb.SinceHit > 6 {
+		a.HP = math.Min(a.MaxHP, a.HP+dt*hpRegen)
+	}
+	a.Cb.SinceHit += dt
+	if p.TempT > 0 {
+		p.TempT -= dt
+	}
+	p.Glow = math.Max(0, p.Glow-dt*1.5)
+	if p.Race == Lumen && w.IsNight() {
+		p.Glow = math.Max(p.Glow, 0.25)
+		p.GlowC = 0xfff0c0
+	}
+	for k := range p.Recent {
+		p.Recent[k] *= math.Pow(0.5, dt/60)
+	}
+	if w.Tick%30 == 0 {
+		w.revealAround(a)
+		w.discover(a)
+	}
+}
+
+func (w *World) discover(a *Actor) {
+	b := w.BuildingAt(a.Map, a.X, a.Y)
+	if b != nil && !a.P.Codex["place:"+b.Name] {
+		a.P.Codex["place:"+b.Name] = true
+		w.Toast("Discovered: "+b.Name, 0xe0d0a0)
+	}
+	if a.Map.Under && !a.P.Codex["place:mine"] {
+		a.P.Codex["place:mine"] = true
+		w.Toast("Discovered: Old Thistle Mine", 0xe0d0a0)
+	}
+	for _, x := range w.Actors {
+		if x.NPC != nil && x.Map == a.Map && dist(x.X, x.Y, a.X, a.Y) < 3*TS && !a.P.Codex["npc:"+x.Name] && x.Kind == KNPC {
+			a.P.Codex["npc:"+x.Name] = true
+		}
+	}
+}
+
+func (a *Actor) StatLine() string {
+	return fmt.Sprintf("HP %d/%d", int(a.HP), int(a.MaxHP))
+}
+
+var _ = e.Hex
