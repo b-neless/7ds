@@ -118,6 +118,7 @@ func initAudio() {
 
 // Sound plays a positional effect (a == nil for global sounds).
 func (w *World) Sound(name string, a *Actor) {
+	w.caption(name, a)
 	if w.Sfx == nil {
 		return
 	}
@@ -227,4 +228,40 @@ func (w *World) inCombat() bool {
 		}
 	}
 	return false
+}
+
+// Captions: what a sound is, for players who can't hear it.
+type Caption struct {
+	Text string
+	T    float64
+}
+
+var captionText = map[string]string{
+	"howl": "a wolf howls", "growl": "growling", "hiss": "hissing", "thunder": "thunder", "bell": "a bell rings",
+	"fire": "fire crackles", "splash": "splash", "door": "a door opens", "sin": "a deep resonance", "zap": "lightning crackles",
+	"rumble": "stone rumbles", "clang": "hammer on anvil", "chop": "chopping wood", "fall": "something falls",
+	"charge": "a charging roar", "levelup": "a bright chime", "parry": "steel rings", "ice": "ice cracks",
+}
+
+func (w *World) caption(name string, a *Actor) {
+	if !w.CaptionsOn {
+		return
+	}
+	t, ok := captionText[name]
+	if !ok {
+		return
+	}
+	if a != nil && w.Player != nil && (a.Map != w.Player.Map || dist(a.X, a.Y, w.Player.X, w.Player.Y) > 16*TS) {
+		return
+	}
+	for i := range w.Captions {
+		if w.Captions[i].Text == t {
+			w.Captions[i].T = 2.5
+			return
+		}
+	}
+	w.Captions = append(w.Captions, Caption{Text: t, T: 2.5})
+	if len(w.Captions) > 4 {
+		w.Captions = w.Captions[1:]
+	}
 }

@@ -457,6 +457,8 @@ type World struct {
 	Festival     bool
 	Caravan      *Actor
 	CaravanDay   int // day the caravan last came
+	CaptionsOn   bool
+	Captions     []Caption
 	Messages     []Toast
 	Spawns       float64
 	wolfT        float64

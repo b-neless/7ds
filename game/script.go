@@ -440,6 +440,20 @@ func RunScript(g *Game, name string, shot func(string)) error {
 			ticks(3)
 			shot(fmt.Sprintf("hz%d_riding", i+2))
 		}
+	case "settings":
+		pd := NewPlayerData()
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		g.Set.Captions = true
+		g.W.CaptionsOn = true
+		ticks(5)
+		g.W.Sound("howl", g.W.Player)
+		g.W.Sound("bell", nil)
+		ticks(2)
+		shot("st0_captions")
+		g.UI.open(&SettingsMenu{})
+		ticks(2)
+		shot("st1_settings")
 	case "ui":
 		pd := NewPlayerData()
 

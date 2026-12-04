@@ -946,9 +946,15 @@ func (m *SettingsMenu) Update(g *Game) bool {
 		fmt.Sprintf("Day length: %d real minutes", int(s.DayLen)),
 		"Fire spreads: " + onoff(s.FireSpread),
 		"Show FPS: " + onoff(s.ShowFPS),
+		"Survival needs: " + SurvivalNames[min(max(s.Survival, 0), 3)],
+		"Handheld camera lens: " + onoff(!s.FlatCamera),
+		"Sound captions: " + onoff(s.Captions),
+		"Colour-blind markers: " + onoff(s.ColorBlind),
+		"Allow finishing the downed: " + onoff(s.AllowFinish),
+		"Ask for SIN every launch: " + onoff(s.SinEachRun),
 		"Back",
 	}
-	m.l.x, m.l.y, m.l.w, m.l.rowH = 160, 70, 320, 14
+	m.l.x, m.l.y, m.l.w, m.l.rowH = 160, 62, 320, 12
 	in := g.In
 	d := 0
 	if in.Pressed(e.ARight) {
@@ -1013,6 +1019,22 @@ func (m *SettingsMenu) Update(g *Game) bool {
 			s.FireSpread = !s.FireSpread
 		case 14:
 			s.ShowFPS = !s.ShowFPS
+		case 15:
+			s.Survival = (s.Survival + d + 4) % 4
+			s.SurvivalSet = true
+			if g.State == StPlay {
+				g.W.Survival = s.Survival
+			}
+		case 16:
+			s.FlatCamera = !s.FlatCamera
+		case 17:
+			s.Captions = !s.Captions
+		case 18:
+			s.ColorBlind = !s.ColorBlind
+		case 19:
+			s.AllowFinish = !s.AllowFinish
+		case 20:
+			s.SinEachRun = !s.SinEachRun
 		}
 		g.applyAudioSettings()
 	}
@@ -1020,10 +1042,10 @@ func (m *SettingsMenu) Update(g *Game) bool {
 }
 func (m *SettingsMenu) Draw(g *Game, fb *Img) {
 	fb.BlendRect(0, 0, ScreenW, ScreenH, 0x90000000)
-	panel(fb, 140, 36, 360, 296)
-	header(fb, 156, 46, "Settings")
+	panel(fb, 140, 26, 360, 318)
+	header(fb, 156, 34, "Settings")
 	m.l.draw(fb, uiInk)
-	fb.Text(156, 318, "Left/Right to change. Display changes apply immediately.", uiInk2, 1)
+	fb.Text(156, 330, "Left/Right to change. Changes apply immediately.", uiInk2, 1)
 }
 
 type ControlsMenu struct {

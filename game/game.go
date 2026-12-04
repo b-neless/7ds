@@ -176,6 +176,7 @@ func (g *Game) Update() {
 		}
 		return
 	}
+	w.CaptionsOn = g.Set.Captions
 	if g.Set.SurvivalSet {
 		w.Survival = g.Set.Survival
 	} else {
@@ -282,6 +283,13 @@ func (w *World) Step(dt float64) {
 		w.updatePlayerPassive(dt)
 	}
 	w.updateHorses(dt)
+	for i := 0; i < len(w.Captions); i++ {
+		w.Captions[i].T -= dt
+		if w.Captions[i].T <= 0 {
+			w.Captions = append(w.Captions[:i], w.Captions[i+1:]...)
+			i--
+		}
+	}
 	w.updateNPCs(dt)
 	w.followCarriers(dt)
 	w.updateMonsters(dt)
@@ -835,6 +843,7 @@ func (g *Game) Draw(fb *Img) {
 	}
 	g.DrawWorld(fb)
 	g.drawHUD(fb)
+	g.drawCaptions(fb)
 	g.UI.Draw(fb)
 	if g.fade > 0 {
 		fb.BlendRect(0, 0, ScreenW, ScreenH, e.WithAlpha(0x000000, uint8(e.Clamp(g.fade*255, 0, 255))))

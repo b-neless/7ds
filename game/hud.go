@@ -81,6 +81,19 @@ func miniBar(fb *Img, x, y, w int, v float64, col uint32) {
 	fb.FillRect(x, y, f, 1, e.Lighten(c, 0.35))
 }
 
+// drawCaptions shows recent sound captions above the hotbar.
+func (g *Game) drawCaptions(fb *Img) {
+	w := g.W
+	y := ScreenH - 62 - len(w.Captions)*11
+	for _, c := range w.Captions {
+		t := "[" + c.Text + "]"
+		tw := e.TextWidth(t)
+		fb.BlendRect(8, y-2, tw+8, 11, 0xa0000000)
+		fb.Text(12, y, t, cWhite, 1)
+		y += 11
+	}
+}
+
 func (g *Game) drawHUD(fb *Img) {
 	w := g.W
 	p := w.Player
@@ -98,6 +111,9 @@ func (g *Game) drawHUD(fb *Img) {
 		for i, v := range []float64{n.Hunger, n.Thirst, n.Energy, n.Hygiene} {
 			x := 9 + i*37
 			needIcon(fb, x, 36, 3+i)
+			if g.Set.ColorBlind && v < 20 {
+				fb.TextShadow(x+28, 33, "!", cWhite, e.Hex(0x140e14), 1)
+			}
 			miniBar(fb, x+9, 38, 25, v, []uint32{0xe8a040, 0x60b8f0, 0xe8d870, 0xa0d8f0}[i])
 		}
 	}

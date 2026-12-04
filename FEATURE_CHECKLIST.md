@@ -112,7 +112,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Persists NPC positions, needs, memories, relationships, knowledge, inventories, stocks, terrain changes, quests, crime | Done |
 | Off-screen time | Changed: time does not pass while the game is closed (bounded, deterministic) |
 | Settings: display, scale, VSync, frame cap, 4 volume sliders, shake, reduce flashing, name tags, text speed, day length, fire spread, FPS counter | Done |
-| Colour-blind indicators, subtitles options, NPC density | Not started |
+| Colour-blind indicators, subtitles options, NPC density | Partial: sound captions and colour-blind markers (low-need warnings, crafting window edges); stats already use shapes. No NPC density option |
 
 ## Everwoven specification coverage
 
@@ -153,5 +153,5 @@ How the current build measures against the full Everwoven specification (*The Li
 | Event engine, generated quests, books, libraries | Partial (7 emergent request types; generated library) | M12 |
 | SIN: activation, console, editors, god mode, spawning | Done | M5 |
 | SIN: history and fate editors, rewind, alternate realities | Done | M13 |
-| Accessibility (text size, colour-blind, subtitles) | Partial (shake, flashing, rebinding, volumes) | M14 |
+| Accessibility (text size, colour-blind, subtitles) | Partial (shake, flashing, rebinding, volumes, sound captions, colour-blind markers; no text size) | M14 |
 | macOS and Linux builds | Not started | M14 |

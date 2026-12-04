@@ -339,6 +339,9 @@ func (m *CraftMenu) Draw(g *Game, fb *Img) {
 		win := m.window(a.P)
 		gw := int(float64(bw) * win * 2)
 		fb.FillRect(bx+bw/2-gw/2, by, gw, 12, e.Hex(0x6ac04a))
+		// edges marked by shape too, not only colour
+		fb.FillRect(bx+bw/2-gw/2-1, by-3, 2, 18, cWhite)
+		fb.FillRect(bx+bw/2+gw/2-1, by-3, 2, 18, cWhite)
 		pos := 0.5 + 0.5*math.Sin(m.t*3)
 		mx := bx + int(pos*float64(bw))
 		fb.FillRect(mx-1, by-4, 3, 20, e.Hex(0xffe060))

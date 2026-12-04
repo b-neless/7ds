@@ -30,6 +30,7 @@ type Settings struct {
 	SurvivalSet bool
 	TextScale   int  // 1 or 2
 	ColorBlind  bool // add shapes to colour-coded markers
+	Captions    bool // show sound captions
 	SinEachRun  bool // require typing SIN again after every launch
 	AllowFinish bool // allow finishing downed people (off by default)
 	Bind        [e.NumActions][]int

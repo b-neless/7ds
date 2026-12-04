@@ -1637,3 +1637,40 @@ func TestBanking(t *testing.T) {
 		t.Fatal("an unpaid debt never reached the Wardens")
 	}
 }
+
+// Accessibility: captions describe nearby sounds when switched on; the
+// settings menu reaches every gameplay and accessibility option.
+func TestCaptionsAndSettings(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	w.Sound("howl", w.Player)
+	if len(w.Captions) != 0 {
+		t.Fatal("captions shown while switched off")
+	}
+	g.Set.Captions = true
+	w.CaptionsOn = true
+	w.Sound("howl", w.Player)
+	if len(w.Captions) != 1 || !strings.Contains(w.Captions[0].Text, "wolf") {
+		t.Fatalf("no caption for a howl: %+v", w.Captions)
+	}
+	far := w.SpawnWolf(w.Over, w.Player.X+40*TS, w.Player.Y, false, false, false)
+	w.Sound("growl", far)
+	if len(w.Captions) != 1 {
+		t.Fatal("captioned a sound far out of earshot")
+	}
+	for i := 0; i < 200; i++ {
+		w.Step(tick)
+	}
+	if len(w.Captions) != 0 {
+		t.Fatal("captions never fade")
+	}
+	m := &SettingsMenu{}
+	g.In = &e.Input{}
+	m.Update(g)
+	joined := strings.Join(m.l.items, "|")
+	for _, want := range []string{"Survival needs", "Handheld camera lens", "Sound captions", "Colour-blind markers", "Allow finishing", "Ask for SIN"} {
+		if !strings.Contains(joined, want) {
+			t.Fatalf("settings menu lacks %q", want)
+		}
+	}
+}
