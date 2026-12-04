@@ -198,9 +198,10 @@ func (w *World) GenerateHistory() {
 	w.History = append(w.History, h.out...)
 	w.sortHistory()
 	// scholars, priests and elders know the important old stories
+	w.pendingLore = nil
 	for _, e := range h.out {
 		if e.Importance >= 4 {
-			w.spreadLore(e, 0.15)
+			w.pendingLore = append(w.pendingLore, e)
 		}
 	}
 }

@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"math"
 	"strings"
+
+	e "github.com/b-neless/7ds/engine"
 )
 
 // The life simulation runs once per game day for everyone, near or far, with
@@ -99,6 +101,13 @@ func (w *World) rollMagic(r Race, parents ...*MagicProfile) MagicProfile {
 // initLife fills in birthdays, family links, surnames and magic for the
 // starting population.
 func (w *World) initLife() {
+	// people learn the great old stories (with the history's own dice, so
+	// the rest of the world's randomness is untouched)
+	lr := e.NewRand(w.Seed*17 + 3)
+	for _, h := range w.pendingLore {
+		w.spreadLoreRng(h, 0.15, lr)
+	}
+	w.pendingLore = nil
 	for _, a := range w.Actors {
 		n := a.NPC
 		if n == nil {

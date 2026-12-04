@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"sort"
 	"strings"
+
+	e "github.com/b-neless/7ds/engine"
 )
 
 // World-facing helpers used by SIN: person profiles and life stories,
@@ -179,7 +181,9 @@ func (w *World) sortHistory() {
 
 // spreadLore lets a share of people learn a piece of history, so they can
 // mention it in conversation (and scholars and elders are likelier to know).
-func (w *World) spreadLore(h *HistEntry, frac float64) {
+func (w *World) spreadLore(h *HistEntry, frac float64) { w.spreadLoreRng(h, frac, w.Rng) }
+
+func (w *World) spreadLoreRng(h *HistEntry, frac float64, rng *e.Rand) {
 	ev := w.NewEvent(EvLegend, nil, nil, w.Over.Name, 0.5, false)
 	ev.Text = h.Text
 	for _, a := range w.Actors {
@@ -190,7 +194,7 @@ func (w *World) spreadLore(h *HistEntry, frac float64) {
 		if a.NPC.Role == RoleScholar || a.NPC.Role == RoleElder || a.NPC.Role == RolePriest {
 			p += 0.3
 		}
-		if w.Rng.Chance(p) {
+		if rng.Chance(p) {
 			a.NPC.Knows[ev.ID] = true
 		}
 	}

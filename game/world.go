@@ -422,6 +422,7 @@ type World struct {
 	Possessed   *Actor // SIN possession: the NPC under the player's control
 	Relics      []*Relic
 	Ruler       string
+	pendingLore []*HistEntry
 	lastSeason  int
 	Weather     *Weather
 	Rng         *e.Rand
