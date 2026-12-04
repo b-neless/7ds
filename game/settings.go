@@ -25,6 +25,7 @@ type Settings struct {
 	DayLen      float64
 	FireSpread  bool
 	ShowFPS     bool
+	FlatCamera  bool // turn off the handheld-style camera perspective
 	Bind        [e.NumActions][]int
 	path        string
 }

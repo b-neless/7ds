@@ -96,6 +96,52 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		for _, l := range w.Log[max(0, len(w.Log)-60):] {
 			fmt.Println(l)
 		}
+	case "vistas":
+		// art-direction views of the village at different times and seasons
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220, Cape: true, CapeC: 0xb83c3c, Weapon: HSword}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Hour() < 10 {
+			w.Step(1.0 / 60)
+		}
+		views := []struct {
+			name   string
+			tx, ty int
+		}{
+			{"v1_street", 44, 37}, {"v2_tavern", 54, 39}, {"v3_cliff_stairs", 61, 25}, {"v4_chapel", 68, 18},
+			{"v5_bridge", 17, 47}, {"v6_farm", 29, 58}, {"v7_wilds", 100, 66}, {"v8_cottages", 70, 62},
+		}
+		for _, v := range views {
+			x, y := tileCenter(v.tx, v.ty)
+			w.Teleport(p, w.Over, x, y)
+			g.Cam.init = false
+			ticks(40)
+			shot(v.name)
+		}
+		for w.Hour() < 21.5 {
+			w.Step(1.0 / 60)
+		}
+		x, y := tileCenter(54, 39)
+		w.Teleport(p, w.Over, x, y)
+		g.Cam.init = false
+		ticks(40)
+		shot("v9_night")
+		CurrentGroundPal = &palWinter
+		BakeGround(w.Over)
+		w.Weather.Snow = 0.8
+		for w.Hour() > 12 || w.Hour() < 11 {
+			w.Step(1.0 / 60)
+		}
+		x, y = tileCenter(44, 37)
+		w.Teleport(p, w.Over, x, y)
+		g.Cam.init = false
+		ticks(40)
+		shot("v10_winter")
+		CurrentGroundPal = &palSummer
+		w.Weather.Snow = 0
 	case "ui":
 		pd := NewPlayerData()
 		pd.Race = Sylph

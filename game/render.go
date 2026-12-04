@@ -7,12 +7,19 @@ import (
 	e "github.com/b-neless/7ds/engine"
 )
 
+// The world is simulated at TS=32 units per tile but drawn at AS=16 art
+// pixels per tile into a small view (320x180 at 1x zoom), then presented to
+// the 640x360 framebuffer through the handheld-style camera: a gentle
+// perspective where the top of the screen recedes and the foreground is
+// slightly larger, like a tilted camera over a tiled world. UI is drawn on
+// top at the framebuffer's full resolution.
+
 type Camera struct {
-	X, Y      float64
-	Zoom      float64
-	TZoom     float64
-	sx, sy    float64
-	init      bool
+	X, Y   float64
+	Zoom   float64
+	TZoom  float64
+	sx, sy float64
+	init   bool
 }
 
 type drawable struct {
@@ -20,7 +27,6 @@ type drawable struct {
 	o   *Object
 	a   *Actor
 	b   *Building
-	bw  bool // back wall
 	img *Img
 	x   int
 	iy  int
@@ -28,23 +34,26 @@ type drawable struct {
 }
 
 type Renderer struct {
-	view    *Img
-	lr, lg  []float32
-	lb      []float32
-	lw, lh  int
-	mask    []uint8
-	draws   []drawable
-	lights  []light
-	ox, oy  int
+	view       *Img
+	lr, lg, lb []float32
+	lw, lh     int
+	mask       []uint8
+	draws      []drawable
+	lights     []light
+	ox, oy     int // view origin in world units
+	vx0, vy0   int // view origin in art pixels
+	lens       float64
+	lensK      float64
 }
 
 type light struct {
-	x, y, r   float64
-	c         uint32
-	i         float64
+	x, y, r float64
+	c       uint32
+	i       float64
 }
 
-const lightCell = 4
+const lightCell = 2
+const lensAmount = 0.10
 
 func (g *Game) updateCamera(dt float64) {
 	w := g.W
@@ -55,7 +64,6 @@ func (g *Game) updateCamera(dt float64) {
 	}
 	c.Zoom = e.Approach(c.Zoom, c.TZoom, dt*2.5)
 	tx, ty := p.X, p.Y-16
-	// look-ahead in the facing direction
 	tx += p.AimX * 26
 	ty += p.AimY * 18
 	if !c.init {
@@ -92,10 +100,10 @@ func (g *Game) updateCamera(dt float64) {
 func (g *Game) ambient(m *Map) (float64, float64, float64) {
 	w := g.W
 	if m.Under {
-		return 0.3, 0.27, 0.34
+		return 0.34, 0.3, 0.38
 	}
 	type key struct{ h, r, gg, b float64 }
-	keys := []key{{0, 0.2, 0.24, 0.42}, {4.5, 0.22, 0.25, 0.42}, {6, 0.85, 0.6, 0.55}, {7.5, 1, 0.95, 0.9}, {12, 1, 1, 1}, {17, 1, 0.96, 0.9}, {19, 1, 0.7, 0.52}, {20.5, 0.42, 0.38, 0.6}, {22, 0.22, 0.25, 0.45}, {24, 0.2, 0.24, 0.42}}
+	keys := []key{{0, 0.24, 0.28, 0.5}, {4.5, 0.26, 0.29, 0.5}, {6, 0.88, 0.66, 0.6}, {7.5, 1, 0.96, 0.92}, {12, 1, 1, 1}, {17, 1, 0.97, 0.92}, {19, 1, 0.74, 0.56}, {20.5, 0.46, 0.42, 0.66}, {22, 0.26, 0.29, 0.52}, {24, 0.24, 0.28, 0.5}}
 	h := w.Hour()
 	var r, gg, b float64
 	for i := 0; i < len(keys)-1; i++ {
@@ -107,10 +115,10 @@ func (g *Game) ambient(m *Map) (float64, float64, float64) {
 			break
 		}
 	}
-	cl := w.Weather.Cloud*0.18 + w.Weather.Rain*0.15
+	cl := w.Weather.Cloud*0.16 + w.Weather.Rain*0.14
 	r, gg, b = r*(1-cl), gg*(1-cl), b*(1-cl*0.7)
 	if m.Indoor {
-		r, gg, b = r*0.7+0.08, gg*0.7+0.06, b*0.7+0.04
+		r, gg, b = r*0.7+0.1, gg*0.7+0.08, b*0.7+0.05
 	}
 	return r, gg, b
 }
@@ -152,19 +160,20 @@ func (g *Game) collectLights(m *Map, vx0, vy0, vw, vh float64) {
 		}
 		add(o.X, o.Y-20, o.Light, o.LightC, in*strength)
 	}
-	// windows glow at night; door lanterns
 	if !m.Indoor && night > 0.2 {
 		for _, b := range w.Buildings {
 			if b.Map != m || b.Ext == nil || b == pb {
 				continue
 			}
+			ext := b.ext()
+			bx, by := float64(b.X*TS+ext.OX*RS), float64(b.Y*TS+ext.OY*RS)
 			if b.lit(w) {
-				for _, win := range b.Ext.Windows {
-					add(float64(b.X*TS+b.Ext.OX+win[0]+win[2]/2), float64(b.Y*TS+b.Ext.OY+win[1]+win[3]+10), 46, 0xffc070, night*0.9)
+				for _, win := range ext.Windows {
+					add(bx+float64((win[0]+win[2]/2)*RS), by+float64((win[1]+win[3])*RS)+10, 46, 0xffc070, night*0.9)
 				}
 			}
-			for _, l := range b.Ext.Lanterns {
-				add(float64(b.X*TS+b.Ext.OX+l[0]), float64(b.Y*TS+b.Ext.OY+l[1]+8), 60, 0xffd080, night*flick(b.ID))
+			for _, l := range ext.Lanterns {
+				add(bx+float64(l[0]*RS), by+float64(l[1]*RS)+8, 60, 0xffd080, night*flick(b.ID))
 			}
 		}
 	}
@@ -223,12 +232,24 @@ func (b *Building) lit(w *World) bool {
 	return false
 }
 
+// updateFades eases roofs away when the player is inside a building.
+func (g *Game) updateFades(dt float64) {
+	pb := g.playerBuilding()
+	for _, b := range g.W.Buildings {
+		target := 1.0
+		if b == pb || b.Map.Indoor {
+			target = 0
+		}
+		b.Fade = e.Approach(b.Fade, target, dt*5)
+	}
+}
+
 func (g *Game) playerBuilding() *Building {
 	p := g.W.Player
 	return g.W.BuildingAt(p.Map, p.X, p.Y)
 }
 
-// actorVisible: people inside a building are hidden unless you're inside too.
+// hiddenInside: people inside a building are hidden unless you're inside too.
 func (g *Game) hiddenInside(m *Map, x, y float64) bool {
 	if m.Indoor {
 		return false
@@ -242,6 +263,8 @@ func (g *Game) hiddenInside(m *Map, x, y float64) bool {
 	return b.Fade > 0.98
 }
 
+func ap(v float64) int { return int(math.Floor(v / RS)) }
+
 // DrawWorld renders the current map into fb.
 func (g *Game) DrawWorld(fb *Img) {
 	w := g.W
@@ -250,78 +273,49 @@ func (g *Game) DrawWorld(fb *Img) {
 	R := g.R
 	c := &g.Cam
 	zoom := c.Zoom
-	vw, vh := int(math.Ceil(float64(ScreenW)/zoom)), int(math.Ceil(float64(ScreenH)/zoom))
+	vw, vh := int(math.Ceil(float64(ScreenW)/RS/zoom)), int(math.Ceil(float64(ScreenH)/RS/zoom))
 	if R.view == nil || R.view.W != vw || R.view.H != vh {
 		R.view = e.NewImage(vw, vh)
 		R.mask = make([]uint8, vw*vh)
 	}
 	view := R.view
-	vx0 := int(math.Round(c.X+c.sx)) - vw/2
-	vy0 := int(math.Round(c.Y+c.sy)) - vh/2
-	R.ox, R.oy = vx0, vy0
+	vx0 := ap(c.X+c.sx) - vw/2
+	vy0 := ap(c.Y+c.sy) - vh/2
+	R.vx0, R.vy0 = vx0, vy0
+	R.ox, R.oy = vx0*RS, vy0*RS
+	R.lens = lensAmount
+	if g.Set.FlatCamera {
+		R.lens = 0
+	}
+	if m.Ground == nil {
+		BakeGround(m)
+	}
 	Rebake(m)
 	view.CopyRegion(m.Ground, vx0, vy0, 0, 0, vw, vh, e.Hex(0x0b0a10))
 
-	// animated water
 	t := g.Time
-	W := m.W * TS
-	if m.WaterPx != nil {
-		for y := 0; y < vh; y++ {
-			wy := y + vy0
-			if wy < 0 || wy >= m.H*TS {
-				continue
-			}
-			row := m.WaterPx[wy*W:]
-			vrow := view.Pix[y*vw:]
-			fy := float64(wy)
-			for x := 0; x < vw; x++ {
-				wx := x + vx0
-				if wx < 0 || wx >= W || !row[wx] {
-					continue
-				}
-				fx := float64(wx)
-				wave := math.Sin(fx*0.19+t*1.6+math.Sin(fy*0.11+t*0.8)*2) + math.Sin(fy*0.33-t*1.1+fx*0.04)
-				if wave > 1.62 {
-					vrow[x] = e.Lighten(vrow[x], 0.4)
-				} else if wave > 1.35 {
-					vrow[x] = e.Lighten(vrow[x], 0.15)
-				} else if wave < -1.55 {
-					vrow[x] = e.Shade(vrow[x], 0.9)
-				}
-			}
-		}
-	}
-
-	pb := g.playerBuilding()
-	for _, b := range w.Buildings {
-		target := 1.0
-		if b == pb || b.Map.Indoor {
-			target = 0
-		}
-		b.Fade = e.Approach(b.Fade, target, 1.0/60*5)
-	}
+	g.drawWater(view, m, vx0, vy0)
 
 	// fires on the ground
 	for _, f := range w.Fires {
 		if f.Map != m {
 			continue
 		}
-		fx, fy := f.TX*TS-vx0, f.TY*TS-vy0
-		for i := 0; i < 6; i++ {
-			hx := fx + 4 + (i*5)%24
-			h := 6 + int(6*(0.5+0.5*math.Sin(t*12+float64(i*3+f.TX))))
+		fx, fy := f.TX*AS-vx0, f.TY*AS-vy0
+		for i := 0; i < 5; i++ {
+			hx := fx + 2 + (i*3)%12
+			h := 3 + int(4*(0.5+0.5*math.Sin(t*12+float64(i*3+f.TX))))
 			for yy := 0; yy < h; yy++ {
 				col := e.Hex(0xff7a20)
 				if yy > h/2 {
 					col = e.Hex(0xffd040)
 				}
-				view.Set(hx, fy+26-yy, col)
-				view.Set(hx+1, fy+26-yy, col)
+				view.Set(hx, fy+13-yy, col)
 			}
 		}
 	}
 
-	// shadows: sun-dependent tree shadows plus blob shadows under people
+	// shadows: sun-dependent tree shadows plus soft ovals under people
 	for i := range R.mask {
 		R.mask[i] = 0
 	}
@@ -332,14 +326,15 @@ func (g *Game) DrawWorld(fb *Img) {
 			if o.Hidden || o.Art == nil || (o.Kind != OTree && o.Kind != OWell && o.Kind != OLamp && o.Kind != OBanner && o.Kind != OStall) {
 				continue
 			}
-			img := o.Art.Frames[0]
-			sx := int(o.X) - o.Art.OX - vx0
-			sy := int(o.Y) - o.Art.OY - vy0
-			if sx > vw+80 || sx+img.W < -80 || sy > vh+40 || sy+img.H < -40 {
+			art := o.Art.seasonal()
+			img := art.Frames[0]
+			sx := ap(o.X) - art.OX - vx0
+			sy := ap(o.Y) - art.OY - vy0
+			if sx > vw+40 || sx+img.W < -40 || sy > vh+20 || sy+img.H < -20 {
 				continue
 			}
-			baseY := o.Art.OY
-			for yy := 0; yy < img.H; yy += 1 {
+			baseY := art.OY
+			for yy := 0; yy < img.H; yy++ {
 				rel := float64(baseY - yy)
 				if rel < 0 {
 					continue
@@ -364,19 +359,19 @@ func (g *Game) DrawWorld(fb *Img) {
 		if a.Map != m || a.Removed || a.Sleeping || g.hiddenInside(m, a.X, a.Y) {
 			continue
 		}
-		sw := 14.0
+		sw := 10
 		if a.Sheet != nil {
-			sw = float64(a.Sheet.W) * 0.45
+			sw = a.Sheet.W * 3 / 8
 		}
 		if a.Wolf != nil {
-			sw = 22
+			sw = 12
 		}
-		cx, cy := int(a.X)-vx0, int(a.Y)-vy0
-		hw := int(sw / 2)
-		for yy := -2; yy <= 2; yy++ {
+		cx, cy := ap(a.X)-vx0, ap(a.Y)-vy0
+		hw := sw / 2
+		for yy := -1; yy <= 1; yy++ {
 			for xx := -hw; xx <= hw; xx++ {
 				fx := float64(xx) / float64(hw)
-				fy := float64(yy) / 2.5
+				fy := float64(yy) / 1.6
 				if fx*fx+fy*fy <= 1 {
 					x, y := cx+xx, cy+yy
 					if x >= 0 && y >= 0 && x < vw && y < vh {
@@ -386,16 +381,16 @@ func (g *Game) DrawWorld(fb *Img) {
 			}
 		}
 	}
-	shadeAmt := 0.62 + (1-day)*0.25
+	shadeAmt := 0.66 + (1-day)*0.22
 	for i, v := range R.mask {
 		if v == 1 {
-			view.Pix[i] = e.Shade(view.Pix[i], shadeAmt+0.12)
+			view.Pix[i] = e.Shade(view.Pix[i], shadeAmt+0.1)
 		} else if v == 2 {
-			view.Pix[i] = e.Shade(view.Pix[i], 0.6)
+			view.Pix[i] = e.Shade(view.Pix[i], 0.62)
 		}
 	}
 
-	// flat props (rugs, flower beds)
+	// sprites, sorted by their base line
 	R.draws = R.draws[:0]
 	inView := func(x, y, w0, h0 int) bool { return x < vw && y < vh && x+w0 > 0 && y+h0 > 0 }
 	for _, o := range m.Objects {
@@ -405,9 +400,10 @@ func (g *Game) DrawWorld(fb *Img) {
 		if o.Bld >= 0 && !m.Indoor && w.Buildings[o.Bld].Fade > 0.98 {
 			continue
 		}
+		art := o.Art.seasonal()
 		fr := 0
-		if len(o.Art.Frames) > 1 {
-			fr = int(o.Anim) % len(o.Art.Frames)
+		if len(art.Frames) > 1 {
+			fr = int(o.Anim) % len(art.Frames)
 			if o.Kind == OLamp {
 				fr = 0
 				if 1-day > 0.3 || w.Weather.Fog > 0.4 {
@@ -415,8 +411,8 @@ func (g *Game) DrawWorld(fb *Img) {
 				}
 			}
 		}
-		img := o.Art.Frames[fr]
-		x, y := int(o.X)-o.Art.OX-vx0, int(o.Y)-o.Art.OY-vy0
+		img := art.Frames[fr]
+		x, y := ap(o.X)-art.OX-vx0, ap(o.Y)-art.OY-vy0
 		if !inView(x, y, img.W, img.H) {
 			continue
 		}
@@ -430,13 +426,13 @@ func (g *Game) DrawWorld(fb *Img) {
 		}
 		if o.Kind == OTree && p.Map == m {
 			// see-through canopy when the player stands behind a tree
-			if p.Y < o.Y && p.Y > o.Y-float64(o.Art.OY)+10 && math.Abs(p.X-o.X) < float64(o.Art.OX)-6 {
+			if p.Y < o.Y && p.Y > o.Y-float64(art.OY*RS)+10 && math.Abs(p.X-o.X) < float64(art.OX*RS)-6 {
 				opt.Alpha = 120
 			}
 		}
 		R.draws = append(R.draws, drawable{y: o.Y + o.SortDY, o: o, img: img, x: x, iy: y, opt: opt})
 		if o.Over != nil {
-			R.draws = append(R.draws, drawable{y: o.Y + 0.5, img: o.Over, x: x, iy: y})
+			R.draws = append(R.draws, drawable{y: o.Y + 0.5, img: halfImg(o.Over, art == o.Art), x: x, iy: y})
 		}
 	}
 	for _, b := range w.Buildings {
@@ -444,19 +440,21 @@ func (g *Game) DrawWorld(fb *Img) {
 			continue
 		}
 		if b.Fade < 0.99 {
-			x, y := (b.X+1)*TS-vx0, b.Y*TS-vy0
-			if inView(x, y, b.BackWall.W, b.BackWall.H) {
-				R.draws = append(R.draws, drawable{y: float64((b.Y+2)*TS) - 0.5, img: b.BackWall, x: x, iy: y, opt: e.DrawOpt{Alpha: uint8(math.Max(1, 255*(1-b.Fade)))}})
+			bwImg := b.backWall()
+			x, y := (b.X+1)*AS-vx0, b.Y*AS-vy0
+			if inView(x, y, bwImg.W, bwImg.H) {
+				R.draws = append(R.draws, drawable{y: float64((b.Y+2)*TS) - 0.5, img: bwImg, x: x, iy: y, opt: e.DrawOpt{Alpha: uint8(math.Max(1, 255*(1-b.Fade)))}})
 			}
 		}
 		if b.Fade > 0.01 && b.Ext != nil {
-			x, y := b.X*TS+b.Ext.OX-vx0, b.Y*TS+b.Ext.OY-vy0
-			if inView(x, y, b.Ext.Img.W, b.Ext.Img.H) {
+			ext := b.ext()
+			x, y := b.X*AS+ext.OX-vx0, b.Y*AS+ext.OY-vy0
+			if inView(x, y, ext.Img.W, ext.Img.H) {
 				a := uint8(255 * b.Fade)
 				if a == 255 {
 					a = 0
 				}
-				R.draws = append(R.draws, drawable{y: float64((b.Y + b.H) * TS), b: b, img: b.Ext.Img, x: x, iy: y, opt: e.DrawOpt{Alpha: a}})
+				R.draws = append(R.draws, drawable{y: float64((b.Y + b.H) * TS), b: b, img: ext.Img, x: x, iy: y, opt: e.DrawOpt{Alpha: a}})
 			}
 		}
 	}
@@ -471,12 +469,13 @@ func (g *Game) DrawWorld(fb *Img) {
 		if img == nil {
 			continue
 		}
-		x, y := int(a.X)-img.W/2-vx0, int(a.Y)-img.H+2-vy0
-		if a.Sleeping || a.KO {
-			// lying sprites are anchored differently
-			if a.KO && a.Sheet != nil {
-				y = int(a.Y) - img.H + 4 - vy0
-			}
+		x, y := ap(a.X)-img.W/2-vx0, ap(a.Y)-img.H+1-vy0
+		if a.Sleeping && a.Sheet != nil {
+			// the head rests on the pillow; the blanket covers the rest
+			y = ap(a.Y-33) - img.H/2 - vy0
+		}
+		if a.KO && a.Sheet != nil {
+			y = ap(a.Y) - img.H + 3 - vy0
 		}
 		if !inView(x, y, img.W, img.H) {
 			continue
@@ -491,6 +490,9 @@ func (g *Game) DrawWorld(fb *Img) {
 		if a.P != nil && a.P.Glow > 0.2 {
 			opt.Tint = e.Mix(0xffffff, a.P.GlowC, a.P.Glow*0.3)
 		}
+		if a.Invisible > 0 {
+			opt.Alpha = 70
+		}
 		sy := a.Y
 		if a.Seat != nil && a.Seat.Kind == OChair && a.Seat.Spots[a.SeatSpot].Dir == DirUp {
 			sy = a.Seat.Y + a.Seat.SortDY - 0.5
@@ -503,21 +505,19 @@ func (g *Game) DrawWorld(fb *Img) {
 		if d.b != nil {
 			g.drawBuildingOverlay(view, d.b, d.x, d.iy)
 		}
-		if d.a != nil && d.a.Carry != INone && d.a.Sheet != nil && !d.a.Sleeping {
-			ic := Items[d.a.Carry].Icon
-			view.Draw(ic, int(d.a.X)-8-vx0, int(d.a.Y)-d.a.Sheet.H+2-vy0-6)
+		if d.a != nil && d.a.Sheet != nil && !d.a.Sleeping {
+			g.drawCarried(view, d.a, vx0, vy0)
 		}
 	}
 	// the player is never lost behind scenery
 	if p.Map == m && p.Sheet != nil && !g.hiddenInside(m, p.X, p.Y) {
 		img := g.actorFrame(p)
-		x, y := int(p.X)-img.W/2-vx0, int(p.Y)-img.H+2-vy0
+		x, y := ap(p.X)-img.W/2-vx0, ap(p.Y)-img.H+1-vy0
 		occluded := false
 		for _, d := range R.draws {
 			if d.y > p.Y && d.a == nil && d.img != nil && (d.b != nil || (d.o != nil && (d.o.Kind == OTree || d.o.Kind == OCave))) {
 				if x+img.W > d.x && x < d.x+d.img.W && y+img.H > d.iy && y < d.iy+d.img.H {
-					// test pixel overlap at the torso
-					px, py := int(p.X)-vx0-d.x, int(p.Y)-14-vy0-d.iy
+					px, py := ap(p.X)-vx0-d.x, ap(p.Y)-7-vy0-d.iy
 					if px >= 0 && py >= 0 && px < d.img.W && py < d.img.H && d.img.Pix[py*d.img.W+px]>>24 > 100 {
 						occluded = true
 						break
@@ -530,12 +530,85 @@ func (g *Game) DrawWorld(fb *Img) {
 		}
 	}
 
-	// particles
+	g.drawParticles(view, m, vx0, vy0)
+	g.drawWeather(view, m)
+	g.applyLighting(view, m, vx0, vy0)
+
+	if w.Flash > 0 {
+		f := w.Flash
+		if g.Set.ReduceFlash {
+			f *= 0.25
+		}
+		view.BlendRect(0, 0, vw, vh, e.WithAlpha(0xf0f4ff, uint8(e.Clamp(f*150, 0, 255))))
+	}
+
+	g.present(fb, view)
+	g.drawOverlays(fb, m, float64(R.ox), float64(R.oy), zoom)
+}
+
+// drawWater animates open water with drifting highlight dashes.
+func (g *Game) drawWater(view *Img, m *Map, vx0, vy0 int) {
+	if m.WaterPx == nil {
+		return
+	}
+	W := m.W * AS
+	H := m.H * AS
+	f := int(g.Time * 3)
+	for y := 0; y < view.H; y++ {
+		wy := y + vy0
+		if wy < 0 || wy >= H {
+			continue
+		}
+		row := m.WaterPx[wy*W:]
+		vrow := view.Pix[y*view.W:]
+		cy := wy / 6
+		for x := 0; x < view.W; x++ {
+			wx := x + vx0
+			if wx < 0 || wx >= W || !row[wx] {
+				continue
+			}
+			cx := (wx + (cy%2)*5) / 10
+			h := int(e.Rnd01(cx, cy, 515) * 1000)
+			ph := (f + h) % 6
+			lx := (wx + (cy%2)*5) % 10
+			ly := wy % 6
+			start := h % 5
+			if ly == 2 && ph < 3 && lx >= start+ph/2 && lx < start+3+ph/2 {
+				vrow[x] = e.Lighten(vrow[x], 0.45)
+			} else if ly == 3 && ph == 1 && lx == start+1 {
+				vrow[x] = e.Lighten(vrow[x], 0.2)
+			}
+		}
+	}
+}
+
+// drawCarried draws what a character is holding above their head or in
+// their arms: an item icon, a prop or another person.
+func (g *Game) drawCarried(view *Img, a *Actor, vx0, vy0 int) {
+	if a.Carry != INone {
+		ic := halfImg(Items[a.Carry].Icon, false)
+		view.Draw(ic, ap(a.X)-ic.W/2-vx0, ap(a.Y)-a.Sheet.H-ic.H/2+4-vy0)
+	}
+	if a.Hauling != nil {
+		art := a.Hauling.Art.scaled()
+		img := art.Frames[0]
+		view.Draw(img, ap(a.X)-img.W/2-vx0, ap(a.Y)-a.Sheet.H-img.H+8-vy0)
+	}
+	if a.CarryingActor != nil && a.CarryingActor.Sheet != nil {
+		c := a.CarryingActor
+		img := c.Sheet.Frame(AnKO, DirDown, 0, HNone)
+		view.Draw(img, ap(a.X)-img.W/2-vx0, ap(a.Y)-a.Sheet.H-img.H/2+6-vy0)
+	}
+}
+
+func (g *Game) drawParticles(view *Img, m *Map, vx0, vy0 int) {
+	w := g.W
+	vw, vh := view.W, view.H
 	for _, pt := range w.Parts {
 		if pt.Map != m {
 			continue
 		}
-		x, y := int(pt.X)-vx0, int(pt.Y-pt.Z)-vy0
+		x, y := ap(pt.X)-vx0, ap(pt.Y-pt.Z)-vy0
 		if x < -10 || y < -10 || x > vw+10 || y > vh+10 {
 			continue
 		}
@@ -547,21 +620,23 @@ func (g *Game) DrawWorld(fb *Img) {
 			if pt.Kind == PSteam {
 				col = e.WithAlpha(0xf0f0f0, al)
 			}
-			r := int(pt.Size)
+			r := int(pt.Size / 2)
 			view.FillEllipse(x-r, y-r, 2*r+1, 2*r+1, col)
 		case PNote:
 			col := e.WithAlpha(pt.Col, uint8(a*255))
 			view.Set(x, y, col)
-			view.Set(x+1, y, col)
-			view.VLine(x+1, y-4, y, col)
-			view.Set(x+2, y-4, col)
+			view.VLine(x+1, y-3, y, col)
+			view.Set(x+2, y-3, col)
 		case PHeart:
-			view.Text(x-2, y-4, string(e.GlyphHeart), e.WithAlpha(0xff6a8a, uint8(a*255)), 1)
+			col := e.WithAlpha(0xff6a8a, uint8(a*255))
+			view.Set(x-1, y-1, col)
+			view.Set(x+1, y-1, col)
+			view.Set(x, y, col)
 		case PRing:
-			r := int(pt.Size)
+			r := int(pt.Size / 2)
 			col := e.WithAlpha(pt.Col, uint8(a*200))
-			for i := 0; i < 32; i++ {
-				an := float64(i) / 32 * math.Pi * 2
+			for i := 0; i < 24; i++ {
+				an := float64(i) / 24 * math.Pi * 2
 				view.Blend(x+int(math.Cos(an)*float64(r)), y+int(math.Sin(an)*float64(r)*0.5), col)
 			}
 		case PBird:
@@ -570,66 +645,37 @@ func (g *Game) DrawWorld(fb *Img) {
 			view.Set(x, y, col)
 			view.Set(x-1, y-f, col)
 			view.Set(x+1, y-f, col)
-			view.Set(x-2, y-1+f, col)
-			view.Set(x+2, y-1+f, col)
 		default:
 			col := e.WithAlpha(pt.Col, uint8(e.Clamp(a*255+60, 0, 255)))
 			view.Blend(x, y, col)
-			if pt.Kind == PMagic || pt.Kind == PStar || pt.Kind == PDebris {
-				view.Blend(x+1, y, col)
-				view.Blend(x, y+1, col)
-			}
 		}
 	}
-	// projectiles
 	for _, pr := range w.Projs {
 		if pr.Map != m {
 			continue
 		}
-		x, y := int(pr.X)-vx0, int(pr.Y)-vy0-10
-		r := int(pr.Radius)
+		x, y := ap(pr.X)-vx0, ap(pr.Y)-vy0-5
+		r := int(pr.Radius / 2)
 		view.FillCircle(x, y, r+1, e.WithAlpha(pr.Col, 120))
-		view.FillCircle(x, y, r, pr.Col|0xFF000000)
-		view.FillCircle(x, y, max(r-2, 1), e.Hex(0xffffff))
+		view.FillCircle(x, y, max(r, 1), pr.Col|0xFF000000)
+		view.Set(x, y, e.Hex(0xffffff))
 	}
-
-	g.drawWeather(view, m)
-	g.applyLighting(view, m, vx0, vy0)
-
-	// lightning flash
-	if w.Flash > 0 {
-		f := w.Flash
-		if g.Set.ReduceFlash {
-			f *= 0.25
-		}
-		view.BlendRect(0, 0, vw, vh, e.WithAlpha(0xf0f4ff, uint8(e.Clamp(f*150, 0, 255))))
-	}
-
-	// upscale into the framebuffer
-	if vw == ScreenW && vh == ScreenH {
-		copy(fb.Pix, view.Pix)
-	} else {
-		e.ScaleInto(fb, view, 0, 0, float64(ScreenW)/zoom, float64(ScreenH)/zoom)
-	}
-	g.drawOverlays(fb, m, float64(vx0), float64(vy0), zoom)
 }
 
 func (g *Game) drawBuildingOverlay(view *Img, b *Building, x, y int) {
 	w := g.W
 	night := 1 - w.Daylight()
+	ext := b.ext()
 	if night > 0.25 && b.lit(w) && b.Fade > 0.5 {
 		a := uint8(e.Clamp(night*230*b.Fade, 0, 230))
-		for _, win := range b.Ext.Windows {
+		for _, win := range ext.Windows {
 			view.BlendRect(x+win[0], y+win[1], win[2], win[3], e.WithAlpha(0xffc860, a))
 		}
 	}
-	for i, d := range b.Ext.Doors {
+	for i, d := range ext.Doors {
 		if i < len(b.DoorOpen) && b.DoorOpen[i] > 0 {
-			view.BlendRect(x+d[0]+1, y+d[1]+5, d[2]-2, d[3]-5, e.WithAlpha(0x140e10, uint8(e.Clamp(b.DoorOpen[i]*255, 0, 255))))
+			view.BlendRect(x+d[0]+1, y+d[1]+2, d[2]-2, d[3]-2, e.WithAlpha(0x140e10, uint8(e.Clamp(b.DoorOpen[i]*255, 0, 255))))
 		}
-	}
-	if b.Locked && night > 0.5 {
-		// nothing visual; locked doors simply refuse entry
 	}
 }
 
@@ -645,7 +691,7 @@ func (g *Game) actorFrame(a *Actor) *Img {
 		if a.HurtT > 0 {
 			f = 5
 		}
-		return a.Wolf.frames[a.Dir][f]
+		return a.Wolf.frame(a.Dir, f)
 	}
 	if a.Sheet == nil {
 		return nil
@@ -656,6 +702,13 @@ func (g *Game) actorFrame(a *Actor) *Img {
 	}
 	if a.KO {
 		an = AnKO
+	}
+	if a.CarryingActor != nil || a.Hauling != nil {
+		if a.Moving {
+			an = AnCarry
+		} else {
+			an = AnCarry
+		}
 	}
 	return a.Sheet.Frame(an, a.Dir, a.Frame(), a.Held)
 }
@@ -672,7 +725,7 @@ func (g *Game) applyLighting(view *Img, m *Map, vx0, vy0 int) {
 	}
 	ar, ag, ab := g.ambient(m)
 	pb := g.playerBuilding()
-	g.collectLights(m, float64(vx0), float64(vy0), float64(vw), float64(vh))
+	g.collectLights(m, float64(vx0*RS), float64(vy0*RS), float64(vw*RS), float64(vh*RS))
 	if ar > 0.97 && ag > 0.97 && ab > 0.97 && len(R.lights) == 0 && pb == nil {
 		return
 	}
@@ -681,17 +734,17 @@ func (g *Game) applyLighting(view *Img, m *Map, vx0, vy0 int) {
 			k := j*lw + i
 			r, gg, b := ar, ag, ab
 			if pb != nil && !m.Indoor {
-				tx, ty := (vx0+i*lightCell)/TS, (vy0+j*lightCell)/TS
+				tx, ty := (vx0+i*lightCell)/AS, (vy0+j*lightCell)/AS
 				if m.BldAt(tx, ty) == pb.ID {
-					r, gg, b = r*0.72+0.06, gg*0.72+0.05, b*0.72+0.03
+					r, gg, b = r*0.72+0.08, gg*0.72+0.07, b*0.72+0.05
 				}
 			}
 			R.lr[k], R.lg[k], R.lb[k] = float32(r), float32(gg), float32(b)
 		}
 	}
 	for _, l := range R.lights {
-		cx, cy := (l.x-float64(vx0))/lightCell, (l.y-float64(vy0))/lightCell
-		rr := l.r / lightCell
+		cx, cy := (l.x/RS-float64(vx0))/lightCell, (l.y/RS-float64(vy0))/lightCell
+		rr := l.r / RS / lightCell
 		lr, lg, lb := float64(l.c>>16&255)/255, float64(l.c>>8&255)/255, float64(l.c&255)/255
 		i0, i1 := max(0, int(cx-rr)), min(lw-1, int(cx+rr))
 		j0, j1 := max(0, int(cy-rr)), min(lh-1, int(cy+rr))
@@ -767,40 +820,55 @@ func (g *Game) drawWeather(view *Img, m *Map) {
 	}
 	pb := g.playerBuilding()
 	rain := w.Weather.Rain
-	if rain > 0.02 {
-		n := int(rain * 260)
+	snowing := w.Weather.Snow > 0.02
+	if rain > 0.02 && !snowing {
+		n := int(rain * 110)
 		if pb != nil {
 			n /= 6
 		}
-		wind := w.Weather.Wind * 6
+		wind := w.Weather.Wind * 3
 		for i := 0; i < n; i++ {
-			seed := uint32(i*7919) + uint32(g.Time*60)/3*0
-			bx := e.Rnd01(i, 1, 77) * float64(view.W+60)
-			by := e.Rnd01(i, 2, 77) * float64(view.H+60)
-			sp := 420 + e.Rnd01(i, 3, 77)*160
-			y := math.Mod(by+g.Time*sp, float64(view.H+60)) - 30
-			x := math.Mod(bx+g.Time*sp*wind/20+float64(g.R.ox)*0, float64(view.W+60)) - 30
-			_ = seed
-			view.Line(int(x), int(y), int(x+wind), int(y+7), e.WithAlpha(0xc8d8f0, 110))
+			bx := e.Rnd01(i, 1, 77) * float64(view.W+30)
+			by := e.Rnd01(i, 2, 77) * float64(view.H+30)
+			sp := 210 + e.Rnd01(i, 3, 77)*80
+			y := math.Mod(by+g.Time*sp, float64(view.H+30)) - 15
+			x := math.Mod(bx+g.Time*sp*wind/20, float64(view.W+30)) - 15
+			view.Line(int(x), int(y), int(x+wind), int(y+4), e.WithAlpha(0xc8d8f0, 120))
 		}
-		// splashes
-		for i := 0; i < n/6; i++ {
+		for i := 0; i < n/5; i++ {
 			ph := math.Mod(g.Time*3+e.Rnd01(i, 5, 9), 1)
 			x := int(e.Rnd01(i, int(g.Time*3+e.Rnd01(i, 5, 9)), 11) * float64(view.W))
 			y := int(e.Rnd01(i, int(g.Time*3+e.Rnd01(i, 5, 9)), 12) * float64(view.H))
 			if ph < 0.25 {
-				view.Blend(x-1, y, e.WithAlpha(0xe0ecff, 120))
-				view.Blend(x+1, y, e.WithAlpha(0xe0ecff, 120))
-				view.Blend(x, y-1, e.WithAlpha(0xe0ecff, 90))
+				view.Blend(x-1, y, e.WithAlpha(0xe0ecff, 140))
+				view.Blend(x+1, y, e.WithAlpha(0xe0ecff, 140))
+			}
+		}
+	}
+	if snowing {
+		n := int(w.Weather.Snow * 140)
+		if pb != nil {
+			n /= 6
+		}
+		for i := 0; i < n; i++ {
+			bx := e.Rnd01(i, 1, 79) * float64(view.W+20)
+			by := e.Rnd01(i, 2, 79) * float64(view.H+20)
+			sp := 18 + e.Rnd01(i, 3, 79)*16
+			y := math.Mod(by+g.Time*sp, float64(view.H+20)) - 10
+			x := math.Mod(bx+math.Sin(g.Time*1.3+float64(i))*4+g.Time*w.Weather.Wind*8, float64(view.W+20)) - 10
+			c := e.WithAlpha(0xffffff, 220)
+			view.Blend(int(x), int(y), c)
+			if i%3 == 0 {
+				view.Blend(int(x)+1, int(y), e.WithAlpha(0xffffff, 140))
 			}
 		}
 	}
 	if w.Weather.Fog > 0.05 {
 		f := w.Weather.Fog
-		const bs = 6
+		const bs = 4
 		for y := 0; y < view.H; y += bs {
 			for x := 0; x < view.W; x += bs {
-				n := e.ValueNoise((float64(x+g.R.ox)+g.Time*6)*0.012, float64(y+g.R.oy)*0.018, 5)
+				n := e.ValueNoise((float64(x+g.R.vx0)+g.Time*3)*0.024, float64(y+g.R.vy0)*0.036, 5)
 				a := uint8(e.Clamp((n*0.8+0.2)*f*150, 0, 200))
 				view.BlendRect(x, y, bs, bs, e.WithAlpha(0xd8dce4, a))
 			}
@@ -808,13 +876,178 @@ func (g *Game) drawWeather(view *Img, m *Map) {
 	}
 }
 
-// worldToScreen converts world coordinates to framebuffer coordinates.
+// present scales the view into the framebuffer through the camera lens.
+func (g *Game) present(fb, view *Img) {
+	R := g.R
+	vw, vh := view.W, view.H
+	L := R.lens
+	R.lensK = float64(ScreenW) / float64(vw)
+	cxv := float64(vw) / 2
+	for Y := 0; Y < ScreenH; Y++ {
+		v := (float64(Y) + 0.5) / float64(ScreenH)
+		sy := float64(vh) * (v + L*v*(1-v))
+		s := 1 - L*v
+		row := int(sy)
+		if row >= vh {
+			row = vh - 1
+		}
+		a0 := cxv * (1 - s)
+		step := s * float64(vw) / float64(ScreenW)
+		src := view.Pix[row*vw : row*vw+vw]
+		dst := fb.Pix[Y*ScreenW : Y*ScreenW+ScreenW]
+		fx := int64((a0 + 0.5*step) * 65536)
+		st := int64(step * 65536)
+		for X := range dst {
+			i := int(fx >> 16)
+			if i >= vw {
+				i = vw - 1
+			}
+			dst[X] = src[i]
+			fx += st
+		}
+	}
+}
+
+// worldToScreen converts world coordinates to framebuffer coordinates,
+// following the camera lens.
 func (g *Game) worldToScreen(x, y float64) (int, int) {
-	z := g.Cam.Zoom
-	return int((x - float64(g.R.ox)) * z), int((y - float64(g.R.oy)) * z)
+	R := g.R
+	if R.view == nil {
+		return 0, 0
+	}
+	vw, vh := float64(R.view.W), float64(R.view.H)
+	px := x/RS - float64(R.vx0)
+	py := y/RS - float64(R.vy0)
+	L := R.lens
+	v := py / vh
+	if L > 0 {
+		d := (1+L)*(1+L) - 4*L*py/vh
+		if d < 0 {
+			d = 0
+		}
+		v = ((1 + L) - math.Sqrt(d)) / (2 * L)
+	}
+	s := 1 - L*v
+	cxv := vw / 2
+	X := (px - cxv*(1-s)) * float64(ScreenW) / (s * vw)
+	return int(X), int(v * float64(ScreenH))
 }
 
 func (g *Game) screenToWorld(sx, sy int) (float64, float64) {
-	z := g.Cam.Zoom
-	return float64(sx)/z + float64(g.R.ox), float64(sy)/z + float64(g.R.oy)
+	R := g.R
+	if R.view == nil {
+		return 0, 0
+	}
+	vw, vh := float64(R.view.W), float64(R.view.H)
+	L := R.lens
+	v := (float64(sy) + 0.5) / float64(ScreenH)
+	py := vh * (v + L*v*(1-v))
+	s := 1 - L*v
+	px := vw/2*(1-s) + float64(sx)*s*vw/float64(ScreenW)
+	return (px + float64(R.vx0)) * RS, (py + float64(R.vy0)) * RS
+}
+
+// ---------------------------------------------------------------------------
+// Art not yet redrawn for the 16px grid is converted from its 32px painting
+// by a majority-colour 2x2 reduction that keeps dark outlines.
+
+func (a *Art) scaled() *Art {
+	if a.Native {
+		return a
+	}
+	if a.half == nil {
+		h := &Art{Native: true, OX: (a.OX + 1) / 2, OY: (a.OY + 1) / 2}
+		for _, f := range a.Frames {
+			h.Frames = append(h.Frames, halfImg(f, false))
+		}
+		a.half = h
+	}
+	return a.half
+}
+
+var halfCache = map[*Img]*Img{}
+
+// halfImg reduces a 2x painting; native images are returned unchanged.
+func halfImg(src *Img, native bool) *Img {
+	if native || src == nil {
+		return src
+	}
+	if h, ok := halfCache[src]; ok {
+		return h
+	}
+	W, H := (src.W+1)/2, (src.H+1)/2
+	out := e.NewImage(W, H)
+	var cols [4]uint32
+	for y := 0; y < H; y++ {
+		for x := 0; x < W; x++ {
+			n := 0
+			for dy := 0; dy < 2; dy++ {
+				for dx := 0; dx < 2; dx++ {
+					sx, sy := x*2+dx, y*2+dy
+					if sx < src.W && sy < src.H {
+						c := src.Pix[sy*src.W+sx]
+						if c>>24 > 127 {
+							cols[n] = c
+							n++
+						}
+					}
+				}
+			}
+			if n < 2 {
+				continue
+			}
+			best, bestN := cols[0], 0
+			for i := 0; i < n; i++ {
+				k := 0
+				for j := 0; j < n; j++ {
+					if cols[j] == cols[i] {
+						k++
+					}
+				}
+				if k > bestN || k == bestN && lum(cols[i]) < lum(best) {
+					best, bestN = cols[i], k
+				}
+			}
+			out.Pix[y*W+x] = best
+		}
+	}
+	halfCache[src] = out
+	return out
+}
+
+func lum(c uint32) int { return int(c>>16&255)*3 + int(c>>8&255)*6 + int(c&255) }
+
+// ext returns the building exterior in art pixels.
+func (b *Building) ext() *ExteriorArt {
+	if b.Ext.Native {
+		if CurrentGroundPal.Snowy && !b.Map.Indoor && !b.Map.Under {
+			if b.extSnow == nil {
+				b.extSnow = PaintExteriorDS(b.W, b.H, b.Doors, b.Windows, b.Style, true)
+			}
+			return b.extSnow
+		}
+		return b.Ext
+	}
+	if b.extHalf == nil {
+		x := b.Ext
+		h := &ExteriorArt{Img: halfImg(x.Img, false), OX: x.OX / 2, OY: x.OY / 2, ChimneyX: x.ChimneyX / 2, ChimneyY: x.ChimneyY / 2, Native: true}
+		for _, r := range x.Windows {
+			h.Windows = append(h.Windows, [4]int{r[0] / 2, r[1] / 2, r[2] / 2, r[3] / 2})
+		}
+		for _, r := range x.Doors {
+			h.Doors = append(h.Doors, [4]int{r[0] / 2, r[1] / 2, r[2] / 2, r[3] / 2})
+		}
+		for _, l := range x.Lanterns {
+			h.Lanterns = append(h.Lanterns, [2]int{l[0] / 2, l[1] / 2})
+		}
+		b.extHalf = h
+	}
+	return b.extHalf
+}
+
+func (b *Building) backWall() *Img {
+	if b.BackNative {
+		return b.BackWall
+	}
+	return halfImg(b.BackWall, false)
 }

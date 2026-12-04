@@ -166,6 +166,9 @@ type Building struct {
 	Style       BStyle
 	Ext         *ExteriorArt
 	BackWall    *Img
+	BackNative  bool
+	extHalf     *ExteriorArt
+	extSnow     *ExteriorArt
 	Owner       *Actor
 	Residents   []*Actor
 	Locked      bool
@@ -410,6 +413,9 @@ type World struct {
 	Actors    []*Actor
 	Player    *Actor
 	Clock     float64
+	DayOffset int // calendar day the game started on
+	History   []*HistEntry
+	lastSeason int
 	Weather   *Weather
 	Rng       *e.Rand
 	nextID    int

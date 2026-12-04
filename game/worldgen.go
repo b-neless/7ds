@@ -65,8 +65,9 @@ func (w *World) addBuilding(m *Map, name string, kind BKind, x, y, bw, bh int, d
 	for _, d := range doors {
 		m.Set(x+d, y+bh-1, TDoorway)
 	}
-	b.Ext = PaintExterior(bw, bh, doors, windows, st)
-	b.BackWall = PaintBackWall(bw-2, st, backWin)
+	b.Ext = PaintExteriorDS(bw, bh, doors, windows, st, false)
+	b.BackWall = PaintBackWallDS(bw-2, st, backWin)
+	b.BackNative = true
 	return b
 }
 
@@ -89,10 +90,6 @@ func GenerateWorld(seed uint64) *World {
 	// --- terrain: plateau, cliffs and stairs to the chapel
 	for y := 3; y <= 19; y++ {
 		for x := 56; x <= 97; x++ {
-			edge := e.ValueNoise(float64(x)*0.3, float64(y)*0.3, sd+5)
-			if y == 3 && edge < 0.5 || x == 56 && edge < 0.4 || x == 97 && edge < 0.4 {
-				continue
-			}
 			m.Set(x, y, TPlateau)
 			m.Height[y*m.W+x] = 1
 		}
@@ -257,6 +254,7 @@ func GenerateWorld(seed uint64) *World {
 	w.autoPath(m, 90, 22)
 	w.wilderness(m, sd)
 
+	w.applySeason(true)
 	return w
 }
 
@@ -665,7 +663,7 @@ func (w *World) decorateYards(m *Map, forge, post, farm, wen, cabin, chapel *Bui
 	w.container(m, OCrate, 32, 59, PaintCrate(), map[ItemID]int{ICarrot: 6, ICabbage: 4, IWheat: 6})
 	// Elsie's herb garden behind the Ironvale house
 	for _, x := range []int{82, 84, 86} {
-		g := w.put(m, OGarden, x, 32, 0, 0, &Art{Frames: []*Img{PaintFlowers(0x9ad0b0, uint32(x), 0), PaintFlowers(0x9ad0b0, uint32(x), 1)}, OX: 12, OY: 16})
+		g := w.put(m, OGarden, x, 32, 0, 0, withPlant(&Art{Frames: []*Img{PaintFlowers(0x9ad0b0, uint32(x), 0), PaintFlowers(0x9ad0b0, uint32(x), 1)}, OX: 12, OY: 16}, plantFlower))
 		g.AnimRate = 1
 		g.addSpot(0, 6, DirUp, SpUse)
 	}
@@ -830,19 +828,19 @@ func (w *World) wilderness(m *Map, sd uint32) {
 			v := r.Float()
 			switch {
 			case v < 0.012:
-				o := w.put(m, OBush, x, y, 1, 1, single(PaintBush(uint32(x*7+y), r.Chance(0.3)), 17, 25))
+				o := w.put(m, OBush, x, y, 1, 1, withPlant(single(PaintBush(uint32(x*7+y), r.Chance(0.3)), 17, 25), plantBush))
 				o.Var = 0
 			case v < 0.018:
 				o := w.put(m, ORock, x, y, 1, 1, single(PaintRock(uint32(x*3+y), 0, false), 16, 25))
 				o.HP, o.MaxHP = 30, 30
 			case v < 0.05 && !inVillage(x, y) || v < 0.03:
 				col := []uint32{0xe05a7a, 0xf0d040, 0xf4f0f0, 0xa060e0, 0x6a9ae8}[r.Intn(5)]
-				f := w.put(m, OFlowers, x, y, 0, 0, &Art{Frames: []*Img{PaintFlowers(col, uint32(x*5+y), 0), PaintFlowers(col, uint32(x*5+y), 1)}, OX: 12, OY: 16})
+				f := w.put(m, OFlowers, x, y, 0, 0, withPlant(&Art{Frames: []*Img{PaintFlowers(col, uint32(x*5+y), 0), PaintFlowers(col, uint32(x*5+y), 1)}, OX: 12, OY: 16}, plantFlower))
 				f.AnimRate = 1 + r.Float()
 				f.Flat = true
 				f.Anim = r.Float() * 5
 			case v < 0.11:
-				g := w.put(m, OGrass, x, y, 0, 0, &Art{Frames: []*Img{PaintTallGrass(uint32(x*9+y), 0), PaintTallGrass(uint32(x*9+y), 1)}, OX: 10, OY: 17})
+				g := w.put(m, OGrass, x, y, 0, 0, withPlant(&Art{Frames: []*Img{PaintTallGrass(uint32(x*9+y), 0), PaintTallGrass(uint32(x*9+y), 1)}, OX: 10, OY: 17}, plantGrass))
 				g.AnimRate = 0.8 + r.Float()*0.5
 				g.Anim = r.Float() * 5
 			}

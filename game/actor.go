@@ -72,6 +72,14 @@ type Actor struct {
 	Follow   *Actor
 	stepT    float64
 	Carry    ItemID
+	// carrying and gripping
+	Hauling       *Object // a prop held in both arms
+	CarryingActor *Actor  // a person over the shoulder
+	CarriedBy     *Actor
+	Downed        bool    // at 0 HP in a non-lethal fight: crawling, can be gripped
+	DownT         float64
+	Restrained    bool
+	Invisible     float64 // >0: unseen (admin power or magic)
 	Valor    float64
 	Removed  bool
 	Ghost    bool

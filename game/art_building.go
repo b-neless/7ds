@@ -44,6 +44,7 @@ type ExteriorArt struct {
 	ChimneyX  int
 	ChimneyY  int
 	Lanterns  [][2]int
+	Native    bool // painted for the 16px grid
 }
 
 const bOver = 6

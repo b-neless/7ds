@@ -83,6 +83,7 @@ func (g *Game) toTitle() {
 		g.menuCam = Camera{Zoom: 1, TZoom: 1}
 	}
 	g.W = g.menuW
+	g.W.applySeason(true)
 	g.Cam = g.menuCam
 	g.UI.reset()
 	g.UI.open(&TitleMenu{})
@@ -113,6 +114,7 @@ func (g *Game) StartNew(name string, pd *PlayerData, seed uint64) {
 
 func (g *Game) attach(w *World) {
 	g.W = w
+	w.applySeason(true)
 	w.Sfx = g.playSfx
 	g.Cam = Camera{Zoom: 1, TZoom: 1}
 	g.R = &Renderer{}
@@ -171,6 +173,7 @@ func (g *Game) Update() {
 			g.updatePlayer(dt, modal)
 			w.Step(dt)
 			g.updateCamera(dt)
+			g.updateFades(dt)
 		}
 	}
 	if !modal && w.Crime.Arrest != nil && w.Crime.Jailed <= 0 {

@@ -11,7 +11,14 @@ import (
 type Art struct {
 	Frames []*Img
 	OX, OY int
+	Native  bool // painted for the 16px grid
+	half    *Art
+	Plant   int // plant kind for seasonal recolouring (0 = not a plant)
+	seasons [4]*Art
 }
+
+// nativeArt wraps art painted directly for the 16px grid.
+func nativeArt(ox, oy int, frames ...*Img) *Art { return &Art{Frames: frames, OX: ox, OY: oy, Native: true} }
 
 func single(img *Img, ox, oy int) *Art { return &Art{Frames: []*Img{img}, OX: ox, OY: oy} }
 
@@ -170,7 +177,7 @@ func PaintTree(kind int, seed uint32, frame int) *Img {
 }
 
 func TreeArt(kind int, seed uint32) *Art {
-	a := &Art{Frames: []*Img{PaintTree(kind, seed, 0), PaintTree(kind, seed, 1)}}
+	a := &Art{Frames: []*Img{PaintTree(kind, seed, 0), PaintTree(kind, seed, 1)}, Plant: treePlant(kind)}
 	switch kind {
 	case 1:
 		a.OX, a.OY = 32, 106

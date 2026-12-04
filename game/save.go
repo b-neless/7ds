@@ -97,6 +97,8 @@ type SaveData struct {
 	Quests   []*Quest
 	Crime    CrimeState
 	Notices  []string
+	DayOffset int
+	History   []*HistEntry
 }
 
 func (g *Game) Save(slot int) error {
@@ -106,7 +108,7 @@ func (g *Game) Save(slot int) error {
 	}
 	p := w.Player
 	sd := &SaveData{Version: SaveVersion, Seed: w.Seed, Clock: w.Clock, NextID: w.nextID, Weather: *w.Weather, Tiles: map[string]string{},
-		Events: w.Events, Quests: w.Quests, Crime: *w.Crime, Notices: w.Notices}
+		Events: w.Events, Quests: w.Quests, Crime: *w.Crime, Notices: w.Notices, DayOffset: w.DayOffset, History: w.History}
 	sd.Crime.Arrest = nil
 	place := p.Map.Name
 	if b := w.BuildingAt(p.Map, p.X, p.Y); b != nil {
@@ -205,10 +207,15 @@ func (g *Game) Load(slot int) error {
 			m.T[i] = Tile(b[i])
 		}
 	}
+	w.Clock = sd.Clock
+	w.DayOffset = sd.DayOffset
+	if sd.History != nil {
+		w.History = sd.History
+	}
+	w.applySeason(true)
 	for _, m := range w.MapList {
 		BakeGround(m)
 	}
-	w.Clock = sd.Clock
 	if sd.NextID > w.nextID {
 		w.nextID = sd.NextID
 	}

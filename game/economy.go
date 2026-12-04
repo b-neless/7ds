@@ -152,7 +152,8 @@ func (w *World) herbShop() *Building {
 
 func (w *World) newDay() {
 	day := w.Day()
-	w.Say("=== Day %d (%s) ===", day, WeekDays[w.WeekDay()])
+	w.Say("=== Day %d (%s, %s) ===", day, WeekDays[w.WeekDay()], w.DateString())
+	w.applySeason(false)
 	for _, a := range w.Actors {
 		if a.NPC != nil {
 			a.NPC.decayMemories()
@@ -161,6 +162,9 @@ func (w *World) newDay() {
 	for _, m := range w.MapList {
 		for _, o := range m.Objects {
 			if o.Kind == OCrop && !o.Hidden {
+				if w.Season() == 3 {
+					continue // nothing grows under the snow
+				}
 				grow := 0.35
 				if o.Lit || w.Weather.Raining() {
 					grow = 1

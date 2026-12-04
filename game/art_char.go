@@ -115,6 +115,14 @@ type Look struct {
 	Mark   int
 	Cape   bool
 	CapeC  uint32
+	// equipment and condition layers (drawn by the chibi painter)
+	Weapon    Held // equipped weapon shown on the hip or back when not in use
+	BigWeapon bool // two-handed: carried on the back
+	Shield    bool
+	ShieldC   uint32
+	Bandage   bool
+	NoArmL    bool
+	NoArmR    bool
 }
 
 type metrics struct {
@@ -1514,10 +1522,11 @@ type Sheet struct {
 }
 
 func NewSheet(l Look) *Sheet {
-	m := lookMetrics(&l)
+	m := chibiMetrics(&l)
 	return &Sheet{Look: l, frames: map[int][]*Img{}, W: m.fw, H: m.fh}
 }
 
+// Frame returns one animation frame in art pixels (see AS/RS).
 func (s *Sheet) Frame(a Anim, dir int, frame int, held Held) *Img {
 	key := (int(a)*int(NumHeld)+int(held))*4 + dir
 	fr := s.frames[key]
@@ -1533,12 +1542,12 @@ func (s *Sheet) Frame(a Anim, dir int, frame int, held Held) *Img {
 			case a == AnSleep:
 				fr[i] = s.lyingHead()
 			case a == AnKO:
-				fr[i] = rotate90(paintChar(&s.Look, DirDown, p))
+				fr[i] = rotate90(paintChibi(&s.Look, DirDown, p))
 			case a == AnDodge:
-				base := paintChar(&s.Look, dir, Pose{Sit: true, HandL: [2]int{2, -3}, HandR: [2]int{-2, -3}})
+				base := paintChibi(&s.Look, dir, Pose{Sit: true, HandL: [2]int{2, -3}, HandR: [2]int{-2, -3}})
 				fr[i] = rotateN(base, i)
 			default:
-				fr[i] = paintChar(&s.Look, dir, p)
+				fr[i] = paintChibi(&s.Look, dir, p)
 			}
 		}
 		s.frames[key] = fr
@@ -1550,15 +1559,13 @@ func (s *Sheet) Frame(a Anim, dir int, frame int, held Held) *Img {
 }
 
 func (s *Sheet) lyingHead() *Img {
-	full := paintChar(&s.Look, DirDown, Pose{Eyes: 1, HandL: [2]int{0, 1}, HandR: [2]int{0, 1}})
-	m := lookMetrics(&s.Look)
-	out := e.NewImage(full.W, full.H)
-	cut := m.feet - m.legH - m.torsoH + 3
-	out.CopyRegion(full, 0, 0, 0, 0, full.W, cut, 0)
-	return out
+	if s.head == nil {
+		s.head = chibiLyingHead(&s.Look)
+	}
+	return s.head
 }
 
-// Portrait returns a 3x enlarged head crop for dialogue boxes.
+// Portrait returns an enlarged head-and-shoulders crop for dialogue boxes.
 func (s *Sheet) Portrait(mouthOpen bool, mood int) *Img {
 	p := Pose{HandL: [2]int{0, 1}, HandR: [2]int{0, 1}}
 	switch mood {
@@ -1574,14 +1581,7 @@ func (s *Sheet) Portrait(mouthOpen bool, mood int) *Img {
 	if mouthOpen {
 		p.Mouth = 2
 	}
-	full := paintChar(&s.Look, DirDown, p)
-	m := lookMetrics(&s.Look)
-	top := m.feet - m.legH - m.torsoH - m.headH - 8
-	h := m.headH + 14
-	crop := full.Sub(m.cx-12, max(top, 0), 24, h)
-	out := e.NewImage(72, h*3)
-	out.DrawScaled(crop, 0, 0, 3)
-	return out
+	return chibiPortrait(&s.Look, p)
 }
 
 func rotate90(m *Img) *Img {
@@ -1613,7 +1613,10 @@ func rotateN(m *Img, n int) *Img {
 
 type WolfSheet struct {
 	frames [4][6]*Img // dir x frame: 0-3 run, 4 lunge, 5 hurt
+	Native bool
 }
+
+func (ws *WolfSheet) frame(dir, f int) *Img { return halfImg(ws.frames[dir][f], ws.Native) }
 
 func NewWolfSheet(fur, dark uint32, eye uint32, corrupt bool) *WolfSheet {
 	ws := &WolfSheet{}

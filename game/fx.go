@@ -27,6 +27,7 @@ type Weather struct {
 	Fog      float64
 	Cloud    float64
 	Wind     float64
+	Snow     float64 // 0..1 snowfall intensity
 	next     float64 // game minutes until next change
 	boltT    float64
 	Forced   bool

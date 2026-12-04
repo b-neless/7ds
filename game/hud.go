@@ -211,14 +211,14 @@ func (g *Game) drawMinimap(fb *Img, x, y, w, h int) {
 func (g *Game) drawOverlays(fb *Img, m *Map, vx, vy, zoom float64) {
 	w := g.W
 	p := w.Player
-	toS := func(x, y float64) (int, int) { return int((x - vx) * zoom), int((y - vy) * zoom) }
+	toS := func(x, y float64) (int, int) { return g.worldToScreen(x, y) }
 	for _, a := range w.Actors {
 		if a.Map != m || a.Removed || (a.Sheet == nil && a.Wolf == nil) || g.hiddenInside(m, a.X, a.Y) {
 			continue
 		}
 		h := 46.0
 		if a.Sheet != nil {
-			h = float64(a.Sheet.H) - 2
+			h = float64(a.Sheet.H*RS) - 6
 		}
 		if a.Seat != nil {
 			h -= 6
