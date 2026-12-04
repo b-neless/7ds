@@ -80,6 +80,16 @@ const (
 	IRelicLoom
 	IIronArm
 	IRelicShard
+	IChairKit
+	ITableKit
+	IBedKit
+	IChestKit
+	IRugKit
+	ILampKit
+	IShelfKit
+	IBookcaseKit
+	IStoolKit
+	IPlantKit
 	NumItems
 )
 

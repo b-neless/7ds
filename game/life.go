@@ -581,7 +581,7 @@ func (w *World) migration(alive []*Actor) {
 	// find a home with room: an ownerless or empty house
 	var home *Building
 	for _, b := range w.Buildings {
-		if (b.Kind == BHouse || b.Kind == BCabin || b.Kind == BFarmhouse) && len(b.Residents) == 0 && !b.Locked {
+		if (b.Kind == BHouse || b.Kind == BCabin || b.Kind == BFarmhouse) && len(b.Residents) == 0 && !b.Locked && b.Owner == nil {
 			home = b
 			break
 		}

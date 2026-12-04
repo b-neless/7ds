@@ -69,6 +69,25 @@ func initGear() {
 	rel(IRelicVeil, "The Dawnveil", SlotCloak, 8, "Woven from the first light. Corruption burns away from its hem (half damage from the Hollowing). Relic.", func(l *Look) { l.Cape, l.CapeC = true, 0xfff0c0 })
 	rel(IRelicLoom, "The Hollow Loom", SlotRing, 0, "A black shuttle that unpicks threads. Your spells bite deeper, but it hungers (-20 max health). Relic.", nil)
 	d(IRelicShard, "Relic shard", CatQuest, 0, "A fragment of something very old, warm to the touch. Three might be made whole at an anvil.")
+	for _, k := range []struct {
+		id    ItemID
+		name  string
+		price int
+		desc  string
+	}{
+		{IChairKit, "Chair kit", 12, "A chair in pieces. Use it in your home to set it up."},
+		{ITableKit, "Table kit", 18, "A round table, flat-packed. Use it in your home."},
+		{IBedKit, "Bed kit", 40, "Frame, straw mattress and a blanket. Use it in your home: you can sleep in your own bed."},
+		{IChestKit, "Chest kit", 30, "A lockable chest. Use it in your home to store things."},
+		{IRugKit, "Rug kit", 14, "A red wool rug. Use it in your home."},
+		{ILampKit, "Lamp kit", 16, "An iron lamp with a candle. Use it in your home."},
+		{IShelfKit, "Shelf kit", 12, "A wall shelf. Use it in your home."},
+		{IBookcaseKit, "Bookcase kit", 30, "A bookcase with a few books. Use it in your home; you can read from it."},
+		{IStoolKit, "Stool kit", 6, "A three-legged stool."},
+		{IPlantKit, "Potted plant", 8, "A herb in a clay pot."},
+	} {
+		d(k.id, k.name, CatMisc, k.price, k.desc)
+	}
 	d(IIronArm, "Iron arm", CatMisc, 160, "A forged arm with jointed fingers, strapped at the shoulder. Replaces a lost arm (use it).")
 	for id := ILeatherCap; id < NumItems; id++ {
 		if Items[id] != nil {
@@ -224,6 +243,14 @@ func paintGearIcon(id ItemID) *Img {
 	case IBandage:
 		m.FillRect(2, 5, 12, 6, e.Hex(0xf0ece0))
 		m.FillRect(6, 5, 4, 6, e.Hex(0xd04040))
+	case IChairKit, ITableKit, IBedKit, IChestKit, IRugKit, ILampKit, IShelfKit, IBookcaseKit, IStoolKit, IPlantKit:
+		wood := e.Hex(0xb07a44)
+		m.FillRect(2, 5, 12, 9, wood)
+		m.FillRect(2, 5, 12, 1, e.Lighten(wood, 0.25))
+		m.FillRect(2, 9, 12, 1, e.Shade(wood, 0.7))
+		m.FillRect(7, 3, 2, 3, e.Hex(0xd8c8a0))
+		tag := map[ItemID]uint32{IChairKit: 0x8a5a36, ITableKit: 0xc89464, IBedKit: 0x7a5aa8, IChestKit: 0x6a4a2a, IRugKit: 0xa83c3c, ILampKit: 0xffc070, IShelfKit: 0x9a7a5a, IBookcaseKit: 0x3c6eb8, IStoolKit: 0xb08a5a, IPlantKit: 0x4aa84a}[id]
+		m.FillRect(10, 10, 3, 3, e.Hex(tag))
 	case IRelicShard:
 		m.FillRect(5, 3, 6, 10, e.Hex(0xe8c060))
 		m.FillRect(6, 4, 3, 7, e.Hex(0xfff0a0))

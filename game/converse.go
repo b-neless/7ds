@@ -52,6 +52,7 @@ const (
 	ISickness
 	IRomance
 	ICompanion
+	IHouse
 	IDismiss
 	IUnknown
 )
@@ -216,6 +217,8 @@ func (w *World) Understand(u *utter, npc *Actor) (Intent, *Actor) {
 		return IInsult, nil
 	case u.any("thanks", "thank", "thx", "ty", "appreciate", "grateful"):
 		return IThanks, nil
+	case u.any("buy a house", "buy the house", "buy the cottage", "house for sale", "a home", "property", "vacant cottage", "buy a home"):
+		return IHouse, nil
 	case u.any("come with me", "follow me", "join me", "travel with me", "adventure with me", "come along", "join my party", "fight with me"):
 		return ICompanion, nil
 	case u.any("go home", "leave me", "you can go", "stop following", "wait here", "dismissed") && npc.NPC.Companion:
@@ -358,6 +361,14 @@ func (w *World) Converse(npc *Actor, said string) (string, string) {
 		return w.voice(npc, pickStr(w, "Well! I don't have to listen to this.", "How rude.", "...I think you should go."), in), "#end"
 	case IFlirt:
 		return say(w.flirtReply(npc, child))
+	case IHouse:
+		if npc.NPC.Role == RoleMerchant && npc != w.Caravan {
+			return say(w.BuyCottage(npc))
+		}
+		if b := w.buildingNamed("Vacant Cottage"); b != nil && b.Owner == nil {
+			return say("The Vacant Cottage by the south road's been empty a while. Oswin handles the deed.")
+		}
+		return say("No houses going that I know of.")
 	case ICompanion:
 		return say(w.AskCompanion(npc))
 	case IDismiss:

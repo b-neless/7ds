@@ -527,7 +527,14 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		g.selectHot(n, false)
 	}
 	if in.Pressed(e.AUse) {
-		g.UseItem(a.P.Hotbar[a.P.HotSel])
+		if a.Hauling != nil && a.Hauling.Placed {
+			o := a.Hauling
+			a.Hauling = nil
+			w.ShowObject(o)
+			w.Toast(w.PackUp(a, o), 0xe0e0e0)
+		} else {
+			g.UseItem(a.P.Hotbar[a.P.HotSel])
+		}
 	}
 	if in.Pressed(e.AInventory) {
 		in.Consume(e.AInventory)
@@ -700,6 +707,11 @@ func (g *Game) UseItem(id ItemID) {
 		a.Inv.Take(id, 1)
 		a.HP = math.Min(a.MaxHP, a.HP+it.Heal)
 		w.Toast(msg, 0xa0ffa0)
+		return
+	case isKit(id):
+		if msg := w.PlaceKit(a, id); msg != "" {
+			w.Toast(msg, 0xe0e0e0)
+		}
 		return
 	case id == IIronArm:
 		if msg := w.FitIronArm(a); msg != "" {

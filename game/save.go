@@ -98,6 +98,8 @@ type BldSave struct {
 	Stock  map[ItemID]int
 	Locked bool
 	Till   int
+	Owner  int    `json:",omitempty"` // actor ID (or the player's)
+	Title  string `json:",omitempty"`
 }
 
 type SaveData struct {
@@ -118,7 +120,8 @@ type SaveData struct {
 	Notices     []string
 	Admin       *AdminState
 	RelicsFound []string
-	RelicState  []*Relic `json:",omitempty"`
+	RelicState  []*Relic        `json:",omitempty"`
+	Furniture   []FurnitureSave `json:",omitempty"`
 	DayOffset   int
 	History     []*HistEntry
 	Realm       *Realm
@@ -174,8 +177,8 @@ func (g *Game) buildSave() (*SaveData, error) {
 		}
 		sd.Tiles[m.ID] = base64.StdEncoding.EncodeToString(b)
 		for _, o := range m.Objects {
-			if o.Kind == ORockWall {
-				continue
+			if o.Kind == ORockWall || o.Placed {
+				continue // rock walls are temporary; your furniture is saved apart
 			}
 			if o.Hidden || o.Kind == OCrop || o.Items != nil || o.HP != o.MaxHP || o.Owner == p {
 				sd.Objects = append(sd.Objects, ObjSave{ID: o.ID, Kind: o.Kind, Map: m.ID, TX: o.TX, TY: o.TY, Hidden: o.Hidden, HP: o.HP, Respawn: o.Respawn, Stage: o.Stage, Growth: o.Growth, Lit: o.Lit, Items: o.Items, Mine: o.Owner == p})
@@ -183,8 +186,13 @@ func (g *Game) buildSave() (*SaveData, error) {
 		}
 	}
 	for _, b := range w.Buildings {
-		sd.Blds = append(sd.Blds, BldSave{Name: b.Name, Map: b.Map.ID, Stock: b.Stock, Locked: b.Locked, Till: b.Till})
+		owner := 0
+		if b.Owner != nil {
+			owner = b.Owner.ID
+		}
+		sd.Blds = append(sd.Blds, BldSave{Name: b.Name, Map: b.Map.ID, Stock: b.Stock, Locked: b.Locked, Till: b.Till, Owner: owner, Title: b.Title})
 	}
+	sd.Furniture = w.saveFurniture()
 	sd.RelicState = w.Relics
 	for _, rl := range w.Relics {
 		if rl.Found {
@@ -352,7 +360,13 @@ func (g *Game) loadSave(sd *SaveData) error {
 	// objects
 	for _, os := range sd.Objects {
 		o := w.Obj(os.ID)
-		if os.Map != "" && (o == nil || o.Kind != os.Kind || o.TX != os.TX || o.TY != os.TY || o.Map.ID != os.Map) {
+		if os.Map != "" && o != nil && o.Kind == os.Kind && o.Map.ID == os.Map && (o.TX != os.TX || o.TY != os.TY) && carriable(o) {
+			// a prop that was carried somewhere else
+			o.TX, o.TY = os.TX, os.TY
+			o.X = float64(os.TX*TS) + TS/2
+			o.Y = float64((os.TY + 1) * TS)
+			o.Bld = o.Map.BldAt(os.TX, os.TY)
+		} else if os.Map != "" && (o == nil || o.Kind != os.Kind || o.TX != os.TX || o.TY != os.TY || o.Map.ID != os.Map) {
 			// the world was generated a little differently: find it by place
 			o = nil
 			if m := w.Maps[os.Map]; m != nil {
@@ -384,6 +398,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 			w.ShowObject(o)
 		}
 	}
+	pendingOwners := map[*Building]int{}
 	for _, bs := range sd.Blds {
 		for _, b := range w.Buildings {
 			if b.Name == bs.Name && b.Map.ID == bs.Map {
@@ -391,6 +406,12 @@ func (g *Game) loadSave(sd *SaveData) error {
 					b.Stock = bs.Stock
 				}
 				b.Locked, b.Till = bs.Locked, bs.Till
+				if bs.Title != "" {
+					b.Title = bs.Title
+				}
+				if bs.Owner != 0 {
+					pendingOwners[b] = bs.Owner
+				}
 			}
 		}
 	}
@@ -467,6 +488,15 @@ func (g *Game) loadSave(sd *SaveData) error {
 		p.ID = pid
 		savedIDs[pid] = true
 	}
+	// houses belong to whoever owned them (heirs, buyers), now IDs agree
+	for b, id := range pendingOwners {
+		if id == p.ID {
+			b.Owner = p
+		} else if a := w.actorByID(id); a != nil {
+			b.Owner = a
+		}
+	}
+	w.loadFurniture(sd.Furniture, p)
 	// anyone in the fresh world who wasn't in the save, and now clashes
 	for _, a := range w.Actors {
 		if a != p && !matched[a] && savedIDs[a.ID] && !(a.NPC != nil && a.NPC.Extra) {

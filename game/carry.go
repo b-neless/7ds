@@ -25,6 +25,9 @@ func carriable(o *Object) bool {
 	case OCrate, OBarrel, OSack, OHay, OStool, OPlant:
 		return !o.Hidden
 	}
+	if o.Placed && !o.Hidden && o.Kind != OBed && o.Kind != OBookshelf && o.Kind != OShelf {
+		return true // your own furniture: rearrange it as you like
+	}
 	return false
 }
 
@@ -77,6 +80,9 @@ func (g *Game) updateGrip(dt float64) {
 	switch {
 	case a.Hauling != nil:
 		g.gripHint = "[G] Set down · [J] Throw"
+		if a.Hauling.Placed {
+			g.gripHint += " · [R] Pack up"
+		}
 	case a.CarryingActor != nil:
 		g.gripHint = "[G] Put " + firstName(a.CarryingActor.Name) + " down"
 	default:

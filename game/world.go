@@ -170,6 +170,7 @@ type Building struct {
 	extHalf     *ExteriorArt
 	extSnow     *ExteriorArt
 	Owner       *Actor
+	Title       string // a display name, e.g. once the player owns it
 	Residents   []*Actor
 	Locked      bool
 	Public      bool
@@ -336,39 +337,42 @@ type Spot struct {
 }
 
 type Object struct {
-	ID       int
-	Kind     ObjKind
-	Map      *Map
-	X, Y     float64
-	TX, TY   int
-	TW, TH   int
-	Art      *Art
-	Over     *Img // drawn over occupants (bed blanket, chair back)
-	OverY    int
-	Flat     bool
-	Bld      int
-	Owner    *Actor
-	Spots    []*Spot
-	Lit      bool
-	HP       float64
-	MaxHP    float64
-	Growth   float64
-	Stage    int
-	Var      int
-	Items    map[ItemID]int
-	Light    float64
-	LightC   uint32
-	Hidden   bool
-	Respawn  float64
-	Table    *Object
-	Anim     float64
-	AnimRate float64
-	HitT     float64
-	Name     string
-	Portal   *Portal
-	Life     float64
-	SortDY   float64
-	Steam    bool
+	ID        int
+	Kind      ObjKind
+	Map       *Map
+	X, Y      float64
+	TX, TY    int
+	TW, TH    int
+	Art       *Art
+	Over      *Img // drawn over occupants (bed blanket, chair back)
+	OverY     int
+	Flat      bool
+	Bld       int
+	Placed    bool   // the player's furniture
+	Kit       ItemID // what it packs back into
+	PlacedDir int
+	Owner     *Actor
+	Spots     []*Spot
+	Lit       bool
+	HP        float64
+	MaxHP     float64
+	Growth    float64
+	Stage     int
+	Var       int
+	Items     map[ItemID]int
+	Light     float64
+	LightC    uint32
+	Hidden    bool
+	Respawn   float64
+	Table     *Object
+	Anim      float64
+	AnimRate  float64
+	HitT      float64
+	Name      string
+	Portal    *Portal
+	Life      float64
+	SortDY    float64
+	Steam     bool
 }
 
 func (o *Object) Label() string {

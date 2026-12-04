@@ -1808,7 +1808,7 @@ func (m *MapMenu) Draw(g *Game, fb *Img) {
 		fb.FillRect(bx, by, b.W*sc, b.H*sc, e.Hex(b.Style.RoofC))
 		fb.RectLine(bx, by, b.W*sc, b.H*sc, uiDark)
 		if mp.Explored[(b.Y+b.H-1)*mp.W+b.X] || p.P.Codex["place:"+b.Name] {
-			lbl := b.Name
+			lbl := b.Display()
 			fb.TextShadow(bx+b.W*sc/2-e.TextWidth(lbl)/2, by+b.H*sc+1, lbl, cWhite, uiDark, 1)
 		}
 	}

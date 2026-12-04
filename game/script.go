@@ -379,6 +379,40 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.Cam.init = false
 		ticks(10)
 		shot("x9_swimming")
+	case "home":
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Wildkin, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0xb06a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		pd.Race = Wildkin
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Hour() < 13 {
+			w.Step(1.0 / 60)
+		}
+		p.Coins = cottagePrice
+		w.BuyCottage(w.ByName["Oswin Pell"])
+		c := w.buildingNamed("Vacant Cottage")
+		kits := []ItemID{IBedKit, ITableKit, IChairKit, IChestKit, IBookcaseKit, IRugKit, ILampKit, IPlantKit, IShelfKit, IStoolKit}
+		k := 0
+		for y := c.Y + 1; y < c.Y+c.H-2 && k < len(kits); y++ {
+			for x := c.X + 1; x < c.X+c.W-1 && k < len(kits); x++ {
+				cx, cy := tileCenter(x, y+1)
+				w.Teleport(p, c.Map, cx, cy)
+				p.Dir = DirUp
+				p.Inv.Add(kits[k], 1)
+				if w.PlaceKit(p, kits[k]) != "" && p.Inv.Count(kits[k]) == 0 {
+					k++
+				} else {
+					p.Inv.Take(kits[k], 1)
+				}
+			}
+		}
+		cx, cy := tileCenter(c.X+c.W/2, c.Y+c.H-2)
+		w.Teleport(p, c.Map, cx, cy)
+		g.Cam.init = false
+		ticks(30)
+		shot("h1_home")
 	case "ui":
 		pd := NewPlayerData()
 

@@ -69,6 +69,16 @@ var Recipes = []Recipe{
 	{IRing, 1, StBench, map[ItemID]int{ICopperOre: 2}, 2},
 	{ISilverRing, 1, StBench, map[ItemID]int{ICopperOre: 2, ICrystal: 1}, 3},
 	{IFirewood, 3, StBench, map[ItemID]int{IWood: 1}, 1},
+	{IChairKit, 1, StBench, map[ItemID]int{IWood: 2}, 2},
+	{ITableKit, 1, StBench, map[ItemID]int{IWood: 3}, 2},
+	{IBedKit, 1, StBench, map[ItemID]int{IWood: 4, IWheat: 2, IPelt: 1}, 3},
+	{IChestKit, 1, StBench, map[ItemID]int{IWood: 3, IIronIngot: 1}, 3},
+	{IRugKit, 1, StBench, map[ItemID]int{IPelt: 2}, 2},
+	{ILampKit, 1, StAnvil, map[ItemID]int{IIronIngot: 1, IFirewood: 1}, 2},
+	{IShelfKit, 1, StBench, map[ItemID]int{IWood: 2}, 1},
+	{IBookcaseKit, 1, StBench, map[ItemID]int{IWood: 3, IBook: 1}, 2},
+	{IStoolKit, 1, StBench, map[ItemID]int{IWood: 1}, 1},
+	{IPlantKit, 1, StBench, map[ItemID]int{IHerb: 1, IWood: 1}, 1},
 }
 
 func stationOf(k ObjKind) (Station, bool) {

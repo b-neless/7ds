@@ -1334,3 +1334,103 @@ func TestCompanionsFollowSitRegroupAndFight(t *testing.T) {
 
 func tileCenterX(x int) float64 { cx, _ := tileCenter(x, 0); return cx }
 func tileCenterY(y int) float64 { _, cy := tileCenter(0, y); return cy }
+
+// A home of your own: buy the cottage, make furniture, set it up, sleep in
+// your own bed, rearrange and pack things up, and keep it all in a save.
+func TestHomeOfYourOwn(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	oswin := w.ByName["Oswin Pell"]
+	cottage := w.buildingNamed("Vacant Cottage")
+	p.Coins = 10
+	w.BuyCottage(oswin)
+	if cottage.Owner == p {
+		t.Fatal("bought a house with ten coins")
+	}
+	p.Coins = cottagePrice
+	w.BuyCottage(oswin)
+	if cottage.Owner != p || !w.HasKey(p, cottage) {
+		t.Fatal("the cottage isn't yours after paying")
+	}
+	// a bed from the workbench
+	var bed Recipe
+	for _, r := range Recipes {
+		if r.Out == IBedKit {
+			bed = r
+		}
+	}
+	p.Inv.Add(IWood, 4)
+	p.Inv.Add(IWheat, 2)
+	p.Inv.Add(IPelt, 1)
+	if !bed.TakeMaterials(p) {
+		t.Fatal("couldn't make a bed kit")
+	}
+	w.FinishCraft(p, bed, 1)
+	p.Inv.Add(IChairKit, 1)
+	p.Inv.Add(IChestKit, 1)
+	// outside, kits don't work
+	if msg := w.PlaceKit(p, IChairKit); !strings.Contains(msg, "home") {
+		t.Fatalf("placed furniture in the street: %q", msg)
+	}
+	// stand inside facing up, set things down on free floor
+	place := func(id ItemID) *Object {
+		for y := cottage.Y + 1; y < cottage.Y+cottage.H-2; y++ {
+			for x := cottage.X + 1; x < cottage.X+cottage.W-1; x++ {
+				cx, cy := tileCenter(x, y+1)
+				w.Teleport(p, cottage.Map, cx, cy)
+				p.Dir = DirUp
+				n := len(cottage.Map.Objects)
+				w.PlaceKit(p, id)
+				if len(cottage.Map.Objects) > n {
+					return cottage.Map.Objects[len(cottage.Map.Objects)-1]
+				}
+			}
+		}
+		return nil
+	}
+	bedObj := place(IBedKit)
+	chair := place(IChairKit)
+	chest := place(IChestKit)
+	if bedObj == nil || chair == nil || chest == nil {
+		t.Fatal("couldn't furnish the cottage")
+	}
+	if !w.mayUseBed(p, bedObj) || w.UseObject(p, bedObj) != "sleep" {
+		t.Fatal("can't sleep in your own bed")
+	}
+	chest.Items[IApple] = 3
+	// pick up the chair and pack it
+	w.PickUpProp(p, chair)
+	if p.Hauling != chair {
+		t.Fatal("couldn't pick up your own chair")
+	}
+	p.Hauling = nil
+	w.ShowObject(chair)
+	w.PackUp(p, chair)
+	if p.Inv.Count(IChairKit) != 1 {
+		t.Fatal("packing up didn't give the kit back")
+	}
+	if err := g.Save(1); err != nil {
+		t.Fatal(err)
+	}
+	if err := g.Load(1); err != nil {
+		t.Fatal(err)
+	}
+	w = g.W
+	c2 := w.buildingNamed("Vacant Cottage")
+	if c2.Owner != w.Player || c2.Display() == "Vacant Cottage" {
+		t.Fatal("house ownership or name lost on load")
+	}
+	beds, apples := 0, 0
+	for _, o := range c2.Map.Objects {
+		if o.Placed && o.Kind == OBed {
+			beds++
+		}
+		if o.Placed && o.Kind == OChest {
+			apples = o.Items[IApple]
+		}
+	}
+	if beds != 1 || apples != 3 {
+		t.Fatalf("furniture lost on load (beds %d, apples %d)", beds, apples)
+	}
+}

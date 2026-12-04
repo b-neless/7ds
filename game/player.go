@@ -676,7 +676,7 @@ func (w *World) discover(a *Actor) {
 	b := w.BuildingAt(a.Map, a.X, a.Y)
 	if b != nil && !a.P.Codex["place:"+b.Name] {
 		a.P.Codex["place:"+b.Name] = true
-		w.Toast("Discovered: "+b.Name, 0xe0d0a0)
+		w.Toast("Discovered: "+b.Display(), 0xe0d0a0)
 	}
 	if a.Map.Under && !a.P.Codex["place:mine"] {
 		a.P.Codex["place:mine"] = true
