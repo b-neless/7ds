@@ -455,7 +455,8 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.UI.open(sm)
 		ticks(2)
 		shot("st1_settings")
-		sm.l.sel = 22
+		sm.cat = 3
+		sm.l.sel = 2
 		ticks(2)
 		shot("st1b_settings_more")
 		g.UI.reset()

@@ -872,14 +872,15 @@ func (g *Game) Draw(fb *Img) {
 	}
 	g.DrawWorld(fb)
 	g.drawRareOverlay(fb)
+	if g.fade > 0 {
+		// transitions fade the world only: the HUD and menus stay readable
+		fb.BlendRect(0, 0, ScreenW, ScreenH, e.WithAlpha(0x000000, uint8(e.Clamp(g.fade*255, 0, 255))))
+	}
 	g.drawHUD(fb)
 	g.drawCaptions(fb)
 	g.drawPowerHUD(fb)
 	g.drawSenses(fb)
 	g.UI.Draw(fb)
-	if g.fade > 0 {
-		fb.BlendRect(0, 0, ScreenW, ScreenH, e.WithAlpha(0x000000, uint8(e.Clamp(g.fade*255, 0, 255))))
-	}
 }
 
 // SavePath returns the save file for a slot.

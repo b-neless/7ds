@@ -121,9 +121,9 @@ How the current build measures against the full Everwoven specification (*The Li
 | Area | Status | Where it lands |
 |---|---|---|
 | One-click Windows exe from GitHub (no installer, zip or runtime) | Done | Release link in README; built and self-tested by CI |
-| Diamond/Pearl presentation (16 px tiles, chibi sprites, elevation, DS camera) | Done for the valley | M1, M2 |
+| Diamond/Pearl presentation (16 px tiles, chibi sprites, elevation, DS camera) | Partial: real 3D renderer in place (software rasteriser, fixed raised perspective camera, low-poly terrain with stepped ledges, water with painted shorelines, plank bridges, 3D buildings with full-storey facades, gabled roofs, chimneys and a chapel tower, cutaway interiors, projected shadows, painted billboard trees and 1:1 sprites in one depth buffer). Still to do: redrawn furniture, more architecture types, portraits, animation sets, the rest of the UI | M1, M2 |
 | Layered sprites with visible armour, cloaks and injuries | Done (helmets, armour, cloaks, shields, sheathed weapons, bandages, lost and iron arms) | M2, M4 |
-| Terraria-style hotbar, HUD with gold coin | Done (10 slots, wheel, number keys) | M2 |
+| Terraria-style hotbar, HUD with gold coin | Done (10 slots, wheel, number keys; HUD redone in slate and gold with a portrait, bars and needs; minimap drawn from the painted ground with a facing arrow) | M2 |
 | Carrying objects, downed state, gripping and carrying characters, restraints | Done | M4 |
 | Survival needs: hunger, thirst, fatigue, hygiene, temperature | Done | M4 |
 | Persistent NPC identity, memory, relationships, schedules | Done at village scale | M3 extends to a continent |
@@ -156,5 +156,6 @@ How the current build measures against the full Everwoven specification (*The Li
 | Event engine, generated quests, books, libraries | Partial (7 emergent request types; generated library) | M12 |
 | SIN: activation, console, editors, god mode, spawning | Done | M5 |
 | SIN: history and fate editors, rewind, alternate realities | Done | M13 |
+| Settings screen | Done (seven sections with toggles, sliders and choices, and a description of what each setting changes) | M14 |
 | Accessibility (text size, colour-blind, subtitles) | Done for reading (shake, flashing, rebinding, volumes, sound captions, colour-blind markers; Large text doubles speech, conversation, books, captions and notices; menus, the HUD and the journal stay at standard size) | M14 |
 | macOS and Linux builds | Not started | M14 |

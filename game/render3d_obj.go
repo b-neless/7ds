@@ -214,7 +214,6 @@ func convexHull(p [][2]float64) [][2]float64 {
 
 func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 	w := g.W
-	p := g.focus()
 	X0, X1 := float64((x0-2)*TS), float64((x1+3)*TS)
 	Z0, Z1 := float64((z0-2)*TS), float64((z1+4)*TS)
 	// blob shadows first, so nobody is darkened by their own
@@ -295,7 +294,7 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 		if a.Sheet != nil && !a.Sleeping {
 			g.drawCarried3(s, a, px+img.W/2, py+img.H, d)
 		}
-		if a == p && p.Sheet != nil && !a.Sleeping {
+		if a == w.Player && a.Sheet != nil && !a.Sleeping {
 			// never lost behind scenery: a faint silhouette shows through
 			s.r.Sprite(img, px, py, d, e.SpriteOpt{Behind: 0xfff0f4ff, BehindA: 110, NoZWrite: true, Light: opt.Light, Flash: opt.Flash, DepthBias: 0.0005})
 		}

@@ -1668,10 +1668,25 @@ func TestCaptionsAndSettings(t *testing.T) {
 	m := &SettingsMenu{}
 	g.In = &e.Input{}
 	m.Update(g)
-	joined := strings.Join(m.l.items, "|")
+	joined := strings.Join(m.labels, "|")
 	for _, want := range []string{"Survival needs", "Handheld camera lens", "Sound captions", "Colour-blind markers", "Allow finishing", "Ask for SIN"} {
 		if !strings.Contains(joined, want) {
 			t.Fatalf("settings menu lacks %q", want)
+		}
+	}
+	// every setting is reachable from exactly one section, and described
+	seen := map[int]int{}
+	for _, c := range settingCats {
+		for _, r := range c.rows {
+			seen[r]++
+		}
+	}
+	for r := 0; r < len(m.labels)-1; r++ {
+		if seen[r] != 1 {
+			t.Fatalf("setting %q is in %d sections", m.labels[r], seen[r])
+		}
+		if settingDesc[r] == "" {
+			t.Fatalf("setting %q has no description", m.labels[r])
 		}
 	}
 }

@@ -964,7 +964,54 @@ func (m *LoadMenu) Draw(g *Game, fb *Img) {
 	m.l.draw(fb, uiInk)
 }
 
-type SettingsMenu struct{ l list }
+type SettingsMenu struct {
+	l      list
+	cat    int
+	vals   []string // the value text of every setting, by global row
+	labels []string
+	gsel   int // global row of the selection
+}
+
+// settingCats groups the settings rows (global indices) into tabs.
+var settingCats = []struct {
+	name string
+	rows []int
+}{
+	{"Display", []int{0, 1, 2, 3, 14}},
+	{"Graphics", []int{16, 9, 8, 23}},
+	{"Audio", []int{4, 5, 6, 7, 17}},
+	{"Interface", []int{10, 11, 21, 18}},
+	{"Gameplay", []int{13, 19, 20}},
+	{"Survival", []int{15}},
+	{"Simulation", []int{12, 22}},
+}
+
+var settingDesc = map[int]string{
+	0:  "Windowed, or borderless fullscreen on the current monitor.",
+	1:  "How many screen pixels each game pixel uses. Auto fits the window.",
+	2:  "Waits for the monitor's refresh, which avoids tearing.",
+	3:  "Caps the frame rate to save power.",
+	4:  "Everything you hear.",
+	5:  "The music.",
+	6:  "Footsteps, blows, doors and the like.",
+	7:  "Wind, rain, the tavern's murmur, birdsong.",
+	8:  "How much the screen shakes for blows and thunder.",
+	9:  "Softens lightning, spell flashes and the like.",
+	10: "Names over people's heads.",
+	11: "How fast speech appears in conversation.",
+	12: "How many real minutes one day lasts.",
+	13: "Whether fire can spread to wooden things nearby.",
+	14: "Show frames per second in the corner.",
+	15: "Hunger, thirst, sleep, hygiene and cold. Off, Gentle, Normal or Harsh.",
+	16: "The handheld-style perspective camera. Off draws the old flat view.",
+	17: "Written captions for sounds, with where they come from.",
+	18: "Shapes as well as colours on markers and warnings.",
+	19: "Whether you can finish off someone who's down. Off by default.",
+	20: "Ask for the administrator word every time the game starts.",
+	21: "Large text for speech, conversation, books, captions and notices.",
+	22: "How full the valley tends to be: settlers arrive or people move away.",
+	23: "Low-poly 3D trees instead of painted ones.",
+}
 
 func (m *SettingsMenu) Name() string { return "settings" }
 
@@ -1009,9 +1056,42 @@ func (m *SettingsMenu) Update(g *Game) bool {
 		"Ask for SIN every launch: " + onoff(s.SinEachRun),
 		"Text size: " + map[bool]string{true: "Large", false: "Standard"}[s.TextScale >= 2],
 		"Village population: " + PopNames[min(max(s.Population, 0), 2)],
+		"3D trees: " + onoff(s.Trees3D),
 		"Back",
 	}
-	m.l.x, m.l.y, m.l.w, m.l.rowH, m.l.max = 160, 62, 320, 12, 21
+	// split "Label: value" for the designed rows; show only this tab's rows
+	all := m.l.items
+	m.labels, m.vals = make([]string, len(all)), make([]string, len(all))
+	for i, it := range all {
+		if k := strings.Index(it, ": "); k >= 0 {
+			m.labels[i], m.vals[i] = it[:k], it[k+2:]
+		} else {
+			m.labels[i] = it
+		}
+	}
+	in0 := g.In
+	if in0.Pressed(e.AInventory) || in0.Pressed(e.ACast2) {
+		in0.Consume(e.AInventory)
+		in0.Consume(e.ACast2)
+		m.cat = (m.cat + 1) % len(settingCats)
+		m.l.sel = 0
+	}
+	if in0.MouseClicked(0) {
+		for i := range settingCats {
+			if mouseIn(g, 92, 66+i*22, 96, 18) {
+				in0.ConsumeMouse(0)
+				m.cat, m.l.sel = i, 0
+			}
+		}
+	}
+	rows := settingCats[m.cat].rows
+	vis := make([]string, 0, len(rows)+1)
+	for _, r := range rows {
+		vis = append(vis, m.labels[r])
+	}
+	vis = append(vis, "Back")
+	m.l.items = vis
+	m.l.x, m.l.y, m.l.w, m.l.rowH, m.l.max = 206, 70, 330, 18, 0
 	in := g.In
 	d := 0
 	if in.Pressed(e.ARight) {
@@ -1029,11 +1109,17 @@ func (m *SettingsMenu) Update(g *Game) bool {
 		d = 1
 		m.l.sel = c
 	}
+	if m.l.sel < len(rows) {
+		m.gsel = rows[m.l.sel]
+	} else {
+		m.gsel = -1
+		d = 0
+	}
 	if d != 0 {
 		step := func(v *float64, st, lo, hi float64) {
 			*v = math.Max(lo, math.Min(hi, math.Round((*v+st*float64(d))*100)/100))
 		}
-		switch m.l.sel {
+		switch m.gsel {
 		case 0:
 			s.Fullscreen = !s.Fullscreen
 			g.Applied = false
@@ -1098,6 +1184,8 @@ func (m *SettingsMenu) Update(g *Game) bool {
 			} else {
 				s.TextScale = 2
 			}
+		case 23:
+			s.Trees3D = !s.Trees3D
 		case 22:
 			// cycle Quiet <- Normal -> Bustling
 			order := []int{2, 0, 1}
@@ -1118,10 +1206,95 @@ func (m *SettingsMenu) Update(g *Game) bool {
 }
 func (m *SettingsMenu) Draw(g *Game, fb *Img) {
 	fb.BlendRect(0, 0, ScreenW, ScreenH, 0x90000000)
-	panel(fb, 140, 26, 360, 318)
-	header(fb, 156, 34, "Settings")
-	m.l.draw(fb, uiInk)
-	fb.Text(156, 330, "Left/Right to change. Changes apply immediately.", uiInk2, 1)
+	panel(fb, 76, 20, 488, 322)
+	header(fb, 94, 30, "Settings")
+	// category tabs down the left
+	for i, c := range settingCats {
+		y := 66 + i*22
+		sel := i == m.cat
+		bg := uiParch2
+		if sel {
+			bg = uiGold
+		}
+		fb.FillRect(92, y, 96, 18, bg)
+		if sel {
+			fb.FillRect(92, y, 2, 18, uiFrame)
+		}
+		col := uiInk2
+		if sel {
+			col = uiSel
+		}
+		fb.Text(100, y+5, c.name, col, 1)
+	}
+	fb.FillRect(196, 64, 1, 250, uiFrameD)
+	// rows: the label on the left, a control on the right
+	rows := settingCats[m.cat].rows
+	for i := range m.l.items {
+		y := m.l.y + i*m.l.rowH
+		sel := i == m.l.sel
+		if sel {
+			fb.BlendRect(204, y-4, 346, m.l.rowH-2, e.WithAlpha(0x5a4a26, 150))
+			fb.FillRect(204, y-4, 2, m.l.rowH-2, uiFrame)
+		}
+		label := m.l.items[i]
+		col := uiInk
+		if sel {
+			col = uiSel
+		}
+		fb.Text(212, y, label, col, 1)
+		if i >= len(rows) {
+			continue
+		}
+		g.drawControl(fb, 400, y-2, m.vals[rows[i]], sel)
+	}
+	// what the selected setting does
+	if m.gsel >= 0 {
+		for i, ln := range e.Wrap(settingDesc[m.gsel], 330) {
+			fb.Text(212, 284+i*10, ln, uiInk2, 1)
+		}
+	}
+	fb.Text(94, 324, "Up/Down choose  Left/Right change  F next section  Esc close", uiInk2, 1)
+}
+
+// drawControl draws a setting's value as a toggle, a slider or a choice.
+func (g *Game) drawControl(fb *Img, x, y int, v string, sel bool) {
+	switch {
+	case v == "On" || v == "Off":
+		on := v == "On"
+		bg := e.Hex(0x3a4252)
+		if on {
+			bg = e.Hex(0x4a7a4a)
+		}
+		fb.FillRect(x, y+1, 26, 11, e.Hex(0x0e1016))
+		fb.FillRect(x+1, y+2, 24, 9, bg)
+		kx := x + 2
+		if on {
+			kx = x + 14
+		}
+		fb.FillRect(kx, y+3, 10, 7, e.Hex(0xe8dcc0))
+		fb.FillRect(kx, y+3, 10, 1, e.Hex(0xffffff))
+		fb.Text(x+32, y+3, v, uiInk2, 1)
+	case strings.HasSuffix(v, "%"):
+		pc := 0
+		fmt.Sscanf(v, "%d%%", &pc)
+		w := 110
+		fill := int(float64(w) * math.Min(1, float64(pc)/150*1.5))
+		if pc <= 100 {
+			fill = w * pc / 100
+		}
+		fb.FillRect(x, y+5, w, 3, e.Hex(0x0e1016))
+		fb.FillRect(x, y+5, fill, 3, uiFrame)
+		fb.FillRect(x+min(fill, w-4), y+2, 4, 9, e.Hex(0xe8dcc0))
+		fb.Text(x+w+8, y+3, v, uiInk2, 1)
+	default:
+		c := uiInk
+		if sel {
+			c = uiSel
+		}
+		fb.Text(x, y+3, "<", uiFrame, 1)
+		fb.Text(x+10, y+3, v, c, 1)
+		fb.Text(x+16+e.TextWidth(v), y+3, ">", uiFrame, 1)
+	}
 }
 
 type ControlsMenu struct {
