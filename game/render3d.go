@@ -232,10 +232,35 @@ func (g *Game) scene() *scene3 {
 
 // DrawWorld3D renders the current map into fb.
 func (g *Game) DrawWorld3D(fb *Img) {
+	s := g.scene()
+	m, zoom := g.renderScene(s)
+	view := s.r.Color
+	// present: every scene pixel becomes a 2x2 block
+	for y := 0; y < ScreenH; y++ {
+		src := view.Pix[(y/2)*view.W : (y/2)*view.W+view.W]
+		dst := fb.Pix[y*ScreenW : y*ScreenW+ScreenW]
+		for x := range dst {
+			dst[x] = src[x>>1]
+		}
+	}
+	g.drawOverlays(fb, m, 0, 0, zoom)
+}
+
+// DSView renders the same moment through the same camera into a 256x192
+// view, the Nintendo DS screen size, for side-by-side comparison with
+// handheld captures (development only; the game itself stays widescreen).
+func (g *Game) DSView() *Img {
+	main := g.scene()
+	s := &scene3{r: e.NewRaster(256, 192), bld: main.bld, trees: main.trees}
+	g.renderScene(s)
+	return s.r.Color
+}
+
+// renderScene draws the world into a scene's raster (any size).
+func (g *Game) renderScene(s *scene3) (*Map, float64) {
 	w := g.W
 	p := g.focus()
 	m := p.Map
-	s := g.scene()
 	if s.m != m {
 		s.m = m
 	}
@@ -251,14 +276,16 @@ func (g *Game) DrawWorld3D(fb *Img) {
 	tx, tz := c.X+c.sx, c.Y+c.sy+16
 	ty := m.GroundY(p.X, p.Y)
 	focal := camDist / 2 * zoom
-	s.cam.Look(tx, ty, tz, camDist, camPitch, focal, view3W, view3H)
+	s.cam.Look(tx, ty, tz, camDist, camPitch, focal, s.r.W, s.r.H)
 	r := s.r
 	bg := e.Hex(0x0b0a10)
 	if !m.Indoor && !m.Under {
 		bg = e.Hex(0x2a4a2e)
 	}
 	r.Clear(bg)
-	g.R.vx0, g.R.vy0 = int(tx/RS)-view3W/2, int(tz/RS)-view3H/2
+	if s == g.R.s3 {
+		g.R.vx0, g.R.vy0 = int(tx/RS)-view3W/2, int(tz/RS)-view3H/2
+	}
 
 	x0, z0, x1, z1 := g.visibleArea(s, m)
 	g.drawTerrain3D(s, m, x0, z0, x1, z1)
@@ -277,22 +304,15 @@ func (g *Game) DrawWorld3D(fb *Img) {
 		}
 		view.BlendRect(0, 0, view.W, view.H, e.WithAlpha(0xf0f4ff, uint8(e.Clamp(f*150, 0, 255))))
 	}
-	// present: every scene pixel becomes a 2x2 block
-	for y := 0; y < ScreenH; y++ {
-		src := view.Pix[(y/2)*view.W : (y/2)*view.W+view.W]
-		dst := fb.Pix[y*ScreenW : y*ScreenW+ScreenW]
-		for x := range dst {
-			dst[x] = src[x>>1]
-		}
-	}
-	g.drawOverlays(fb, m, 0, 0, zoom)
+	return m, zoom
 }
 
 // visibleArea: the tiles the camera can see, with a margin.
 func (g *Game) visibleArea(s *scene3, m *Map) (x0, z0, x1, z1 int) {
 	minX, minZ, maxX, maxZ := math.Inf(1), math.Inf(1), math.Inf(-1), math.Inf(-1)
 	for _, py := range []float64{-20, levelH * 1.5} {
-		for _, c := range [][2]float64{{0, 0}, {view3W, 0}, {0, view3H}, {view3W, view3H}} {
+		vw, vh := float64(s.r.W), float64(s.r.H)
+		for _, c := range [][2]float64{{0, 0}, {vw, 0}, {0, vh}, {vw, vh}} {
 			x, z, ok := s.cam.Unproject(c[0], c[1], py)
 			if !ok {
 				continue

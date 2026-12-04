@@ -262,6 +262,7 @@ func GenerateWorld(seed uint64) *World {
 	w.placeRelics(m, w.Maps["mine"])
 	w.genBarrows(m, uint32(seed)+77)
 	w.reshapeSquare(m)
+	w.tidyBanks(m)
 	w.plantMeadows(m)
 	w.applySeason(true)
 	return w

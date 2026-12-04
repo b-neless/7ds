@@ -20,59 +20,62 @@ type pt struct{ X, Y int }
 
 // Actor is anything that moves: the player, villagers, wardens, wolves.
 type Actor struct {
-	ID       int
-	Name     string
-	Kind     ActorKind
-	Map      *Map
-	X, Y     float64
-	VX, VY   float64
-	Dir      int
-	AimX     float64
-	AimY     float64
-	Sheet    *Sheet
-	Wolf     *WolfSheet
-	Anim     Anim
-	AnimT    float64
-	Held     Held
-	AnimLock float64
-	Speed    float64
-	Moving   bool
-	Running  bool
-	HP       float64
-	MaxHP    float64
-	St       float64
-	MaxSt    float64
-	MP       float64
-	MaxMP    float64
-	HurtT    float64
-	Iframe   float64
-	KO       bool
-	KOT      float64
-	Bubble   string
-	BubbleT  float64
-	Emote    int
-	EmoteT   float64
-	Inv      *Inventory
-	Coins    int
-	Seat     *Object
-	SeatSpot int
-	Sleeping bool
-	NPC      *NPC
-	Mon      *Monster
-	P        *PlayerData
-	Cb       Combat
-	Path     []pt
-	PathI    int
-	GoalX    float64
-	GoalY    float64
-	GoalMap  *Map
-	HasGoal  bool
-	stuckT   float64
-	repaths  int
-	Size     float64
-	Follow   *Actor
-	stepT    float64
-	Carry    ItemID
+	ID     int
+	Name   string
+	Kind   ActorKind
+	Map    *Map
+	X, Y   float64
+	VX, VY float64
+	// walking frames follow distance travelled, so feet never slide
+	stride, strideX, strideY float64
+	strideOn                 bool
+	Dir                      int
+	AimX                     float64
+	AimY                     float64
+	Sheet                    *Sheet
+	Wolf                     *WolfSheet
+	Anim                     Anim
+	AnimT                    float64
+	Held                     Held
+	AnimLock                 float64
+	Speed                    float64
+	Moving                   bool
+	Running                  bool
+	HP                       float64
+	MaxHP                    float64
+	St                       float64
+	MaxSt                    float64
+	MP                       float64
+	MaxMP                    float64
+	HurtT                    float64
+	Iframe                   float64
+	KO                       bool
+	KOT                      float64
+	Bubble                   string
+	BubbleT                  float64
+	Emote                    int
+	EmoteT                   float64
+	Inv                      *Inventory
+	Coins                    int
+	Seat                     *Object
+	SeatSpot                 int
+	Sleeping                 bool
+	NPC                      *NPC
+	Mon                      *Monster
+	P                        *PlayerData
+	Cb                       Combat
+	Path                     []pt
+	PathI                    int
+	GoalX                    float64
+	GoalY                    float64
+	GoalMap                  *Map
+	HasGoal                  bool
+	stuckT                   float64
+	repaths                  int
+	Size                     float64
+	Follow                   *Actor
+	stepT                    float64
+	Carry                    ItemID
 	// carrying and gripping
 	Hauling       *Object // a prop held in both arms
 	CarryingActor *Actor  // a person over the shoulder
@@ -167,7 +170,26 @@ func (a *Actor) PlayAnim(an Anim, held Held, dur float64) {
 	a.AnimLock = dur
 }
 
-func (a *Actor) Frame() int { return int(a.AnimT * AnimFPS[a.Anim]) }
+// Frame is the animation frame to show. Walking and running advance one
+// frame per half map square travelled (a footfall every square, as on the
+// handheld), so the feet keep pace with the ground at any speed; everything
+// else runs on time.
+func (a *Actor) Frame() int {
+	if a.strideOn && (a.Anim == AnWalk || a.Anim == AnRun) {
+		return int(a.stride / (TS * 0.5))
+	}
+	return int(a.AnimT * AnimFPS[a.Anim])
+}
+
+// trackStride accumulates the distance walked since the last update.
+func (a *Actor) trackStride() {
+	d := math.Hypot(a.X-a.strideX, a.Y-a.strideY)
+	if d > 0 && d < TS {
+		a.stride += d
+		a.strideOn = true
+	}
+	a.strideX, a.strideY = a.X, a.Y
+}
 
 // canEnter reports whether this actor may stand on a tile (terrain, solid
 // props and locked doors).

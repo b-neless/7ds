@@ -509,7 +509,7 @@ func (g *Game) collectLights3D(s *scene3, m *Map) {
 		}
 		sx, sy, d := s.cam.Project(x, m.GroundY(x, y)+up, y)
 		pr := rad * s.cam.F / d
-		if sx+pr < 0 || sy+pr < 0 || sx-pr > view3W || sy-pr > view3H {
+		if sx+pr < 0 || sy+pr < 0 || sx-pr > float64(s.r.W) || sy-pr > float64(s.r.H) {
 			return
 		}
 		R.lights = append(R.lights, light{sx, sy, pr, c, i})
@@ -520,7 +520,7 @@ func (g *Game) collectLights3D(s *scene3, m *Map) {
 		}
 		sx, sy, d := s.cam.Project(x, h, z)
 		pr := rad * s.cam.F / d
-		if sx+pr < 0 || sy+pr < 0 || sx-pr > view3W || sy-pr > view3H {
+		if sx+pr < 0 || sy+pr < 0 || sx-pr > float64(s.r.W) || sy-pr > float64(s.r.H) {
 			return
 		}
 		R.lights = append(R.lights, light{sx, sy, pr, c, i})

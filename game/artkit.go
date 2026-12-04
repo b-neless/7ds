@@ -62,7 +62,7 @@ func ExportArtKit(dir string) error {
 	var cells []cell
 	for r, st := range []string{"short", "messy", "long", "bun", "bald"} {
 		for c, d := range dirs {
-			cells = append(cells, cell{Name: "head_" + st + "_" + d, X: c * 20, Y: r * 21, W: 18, H: 19, bottom: true})
+			cells = append(cells, cell{Name: "head_" + st + "_" + d, X: c * 18, Y: r * 21, W: 16, H: 19, bottom: true})
 		}
 	}
 	if err := writeSheet("characters_heads", cells); err != nil {
@@ -73,7 +73,7 @@ func ExportArtKit(dir string) error {
 		col := 0
 		for _, d := range dirs {
 			for f := 0; f < 3; f++ {
-				cells = append(cells, cell{Name: "body_" + st + "_" + d + "_" + itoa(f), X: col * 20, Y: r * 16, W: 18, H: 14})
+				cells = append(cells, cell{Name: "body_" + st + "_" + d + "_" + itoa(f), X: col * 20, Y: r * 14, W: 18, H: 12, bottom: true})
 				col++
 			}
 		}
@@ -262,16 +262,17 @@ func writeGuides(dir string) {
 	if fr := NewSheet(Look{Race: Human, Build: 1, Height: 1, Skin: 0xf4c99f, Hair: HairShort, HairC: 0xd0692e, Eye: 0x3a7bd5, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x5a4a3a, Boots: 0x3a2a22}).Frame(AnIdle, DirDown, 0, HNone); fr != nil {
 		g.DrawScaled(fr, 10, 10, z)
 	}
-	g.RectLine(10+7*z, 10+0*z, 18*z, 19*z, red)
-	g.RectLine(10+7*z, 10+17*z, 18*z, 14*z, blue)
+	g.RectLine(10+8*z, 10+1*z, 16*z, 19*z, red)
+	g.RectLine(10+7*z, 10+19*z, 18*z, 12*z, blue)
 	g.FillRect(10, 10+31*z-z/2, 32*z, 2, green)
 	g.FillRect(10+16*z-2, 10+31*z-z/2-6, 4, 12, green)
 	tx := 32*z + 22
 	g.Text(tx, 14, "Character frame 32x32", ink, 1)
-	g.Text(tx, 30, "red: head cell 18x19 at (7,0)", red, 1)
-	g.Text(tx, 42, "  bottom-aligned; most heads", red, 1)
-	g.Text(tx, 54, "  leave the top 3 rows clear", red, 1)
-	g.Text(tx, 70, "blue: body cell 18x14 at (7,17)", blue, 1)
+	g.Text(tx, 30, "red: head cell 16x19; its lowest", red, 1)
+	g.Text(tx, 42, "  row (chin) stands on row 19", red, 1)
+	g.Text(tx, 54, "  (most heads leave rows clear)", red, 1)
+	g.Text(tx, 70, "blue: body cell 18x12, soles", blue, 1)
+	g.Text(tx, 78, "  on row 30", blue, 1)
 	g.Text(tx, 86, "green: feet on row 30,", green, 1)
 	g.Text(tx, 98, "  anchor (16,31)", green, 1)
 	g.Text(tx, 114, "Head drawn over body.", ink, 1)

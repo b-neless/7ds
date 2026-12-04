@@ -172,7 +172,9 @@ Which family a slot belongs to is decided by its name prefix:
   draw all three right body frames and the right head).
 - Body frames per facing: `0` standing, `1` step (one foot forward), `2` the
   other step.
-- Walking plays `1, 0, 2, 0` at 8 frames a second; running the same at 12.
+- Walking and running play `1, 0, 2, 0`, advancing one frame per half map
+  square travelled (a footfall every square), so feet keep pace with the
+  ground at any speed.
   Standing idles on `0`, lowers the head 1 px every other beat (breathing)
   and blinks. Talking uses `0`.
 - Trees sway: the game leans the top third of the crown 1 px on a second
@@ -192,22 +194,26 @@ over your heads; `hat_` and `beard_` slots are reserved for them.
 
 ### 6.1 Characters — `sheets/characters_heads.png`, `characters_bodies.png`
 
-Frame: 32 × 32, feet on row 30, anchor (16, 31). The head is drawn over
-the body. See `guides/character_frame_guide.png`.
+Frame: 32 × 32, soles on row 30, anchor (16, 31). Every head and body is
+centred on column 16; a head's lowest painted row (the chin outline)
+stands on row 19 and a body's lowest row (the soles) on row 30, whatever the
+sprite's size. The head is drawn over the body. See
+`guides/character_frame_guide.png` and ART_STUDY.md for the measurements
+behind these numbers.
 
-| Slot | Size | Placed in the frame at | Notes |
-|---|---|---|---|
-| `head_<style>_<facing>` | 18 × 19 | (7, 0), bottom-aligned | styles: `short` (also Swept), `messy` (also Mohawk), `long` (also Braid, Pony, Bob, Curly), `bun`, `bald` (also under hoods, helmets, chef's hats, headscarves). Most heads leave the top 3 rows clear; the face sits in the lower half; the chin's bottom outline is the cell's row 17 |
-| `body_<outfit>_<facing>_<frame>` | 18 × 14 | (7, 17) | outfits: `tunic` (Tunic, Shirt & vest, Leather jerkin, Long coat, and recoloured as Plate armour), `apron` (Apron, Smock), `dress` (Dress, Robe) |
+| Slot | Size | Notes |
+|---|---|---|
+| `head_<style>_<facing>` | 16 × 16 (taller for a bun: 16 × 19) | styles: `short` (also Swept), `messy` (also Mohawk), `long` (also Braid, Pony, Bob, Curly), `bun`, `bald` (also under hoods, helmets, chef's hats, headscarves). Crown on row 0, eyes 2 × 3 on rows 9–11 with a glint, chin outline on row 15 |
+| `body_<outfit>_<facing>_<frame>` | 18 × 12 | outfits: `tunic` (Tunic, Shirt & vest, Leather jerkin, Long coat, and recoloured as Plate armour), `apron` (Apron, Smock), `dress` (Dress, Robe). Collar row 0 (under the chin), shoulders row 1, belt row 5, hem rows 6–8, legs row 9, boots rows 10–11 |
 
 Sheet layout: heads — rows short, messy, long, bun, bald; columns down, up,
-left, right; cells 18 × 19 on a 20 × 21 grid. Bodies — rows tunic, apron,
-dress; 12 columns: down 0-1-2, up 0-1-2, left 0-1-2, right 0-1-2; cells
-18 × 14 on a 20 × 16 grid.
+left, right; cells 16 × 19 on an 18 × 21 grid, bottom-aligned. Bodies —
+rows tunic, apron, dress; 12 columns: down 0-1-2, up 0-1-2, left 0-1-2,
+right 0-1-2; cells 18 × 12 on a 20 × 14 grid.
 
-Proportions (DS overworld): about 28 px tall, a big round head about 15
-wide, a short sturdy body, two-pixel separation between the legs, feet on
-row 30. Dark outlines all round; light from the upper left.
+Proportions: about 27 px tall from crown to sole, the head 16 of those, a
+short body of 11 rows, 2 × 3 eyes. Dark outlines tinted toward the colour
+they border; light from the upper left.
 
 ### 6.2 Trees and shrubs — `sheets/foliage.png`
 

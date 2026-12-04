@@ -18,6 +18,7 @@ import (
 func main() {
 	out := flag.String("out", "shots", "screenshot directory")
 	script := flag.String("script", "tour", "scenario: tour|title|create|day")
+	ds := flag.Bool("ds", false, "also write each shot's world view at the DS screen size (256x192) as NAME_ds.png")
 	artkit := flag.String("artkit", "", "write the art kit (editable PNG sheets, slots, palettes, guides) to this folder and exit")
 	flag.Parse()
 	if *artkit != "" {
@@ -39,6 +40,9 @@ func main() {
 		p := filepath.Join(*out, name+".png")
 		e.SavePNG(fb, p)
 		fmt.Println("wrote", p)
+		if *ds {
+			e.SavePNG(g.DSView(), filepath.Join(*out, name+"_ds.png"))
+		}
 	}
 	t0 := time.Now()
 	if err := game.RunScript(g, *script, shot); err != nil {

@@ -30,6 +30,40 @@ func (m *Map) bloomAt(tx, ty int) uint8 {
 	return m.Bloom[ty*m.W+tx]
 }
 
+// tidyBanks turns the scattered sand tiles along the river into grass, so
+// the banks are clean grass edges as on the handheld routes; real beaches
+// (sand with plenty of sand around it) stay.
+func (w *World) tidyBanks(m *Map) {
+	var turn [][2]int
+	for y := 0; y < m.H; y++ {
+		for x := 0; x < m.W; x++ {
+			if m.At(x, y) != TSand {
+				continue
+			}
+			sand, water := 0, false
+			for dy := -1; dy <= 1; dy++ {
+				for dx := -1; dx <= 1; dx++ {
+					if !m.In(x+dx, y+dy) || dx == 0 && dy == 0 {
+						continue
+					}
+					switch t := m.At(x+dx, y+dy); {
+					case t == TSand:
+						sand++
+					case t.IsWater():
+						water = true
+					}
+				}
+			}
+			if water && sand <= 3 && w.objAtTile(m, x, y) == nil {
+				turn = append(turn, [2]int{x, y})
+			}
+		}
+	}
+	for _, p := range turn {
+		m.Set(p[0], p[1], TGrass)
+	}
+}
+
 func (w *World) plantMeadows(m *Map) {
 	m.ensureBloom()
 	r := e.NewRand(uint64(m.Seed) + 919)

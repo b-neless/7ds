@@ -70,6 +70,7 @@ func (w *World) updateNPC(a *Actor, dt float64) {
 		a.AnimLock -= dt
 	}
 	a.AnimT += dt
+	a.trackStride()
 	if a.BubbleT > 0 {
 		a.BubbleT -= dt
 	}
