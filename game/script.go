@@ -266,6 +266,13 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		cm.picking, cm.psel = true, 1
 		ticks(1)
 		shot("t3_character_pick")
+		cm.picking = false
+		w.Player.P.Injury.LostArmL = true
+		w.Player.P.Prosthetic = true
+		w.Player.P.Injury.Head = 5
+		w.RefreshLook(w.Player)
+		ticks(2)
+		shot("t4_iron_arm")
 	case "realm":
 		pd := NewPlayerData()
 		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}

@@ -343,6 +343,7 @@ func (w *World) updatePlayerPassive(dt float64) {
 	}
 	w.updatePlayerStats(a, dt)
 	w.updatePlayerNeeds(a, w.gameMinutes(dt))
+	w.updateInjuries(a, dt, w.gameMinutes(dt))
 	if w.Tick%30 == 0 {
 		w.checkRelics()
 		w.playerExposure(30 * dt)
@@ -639,6 +640,21 @@ func (g *Game) UseItem(id ItemID) {
 	}
 	it := Items[id]
 	switch {
+	case id == IBandage:
+		msg := w.Bandage(a)
+		if msg == "" {
+			w.Toast("You've no wounds to bind.", 0xe0e0e0)
+			return
+		}
+		a.Inv.Take(id, 1)
+		a.HP = math.Min(a.MaxHP, a.HP+it.Heal)
+		w.Toast(msg, 0xa0ffa0)
+		return
+	case id == IIronArm:
+		if msg := w.FitIronArm(a); msg != "" {
+			w.Toast(msg, 0xe0e0e0)
+		}
+		return
 	case it.Weapon != nil:
 		a.P.Weapon = id
 		w.Toast("Equipped "+it.Name, 0xe0e0e0)

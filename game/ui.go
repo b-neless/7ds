@@ -1899,6 +1899,12 @@ func (m *SleepMenu) Update(g *Game) bool {
 			w.StandUp(a)
 			a.HP, a.St, a.MP = a.MaxHP, a.MaxSt, a.MaxMP
 			a.P.Needs.Energy = 100
+			if m.Bed.Name == "Healing cot" {
+				// Brother Aldo sees to your wounds
+				inj := &a.P.Injury
+				inj.Bleed, inj.Head, inj.Arm, inj.Leg, inj.Burn = 0, 0, 0, 0, 0
+				w.RefreshLook(a)
+			}
 			if s := a.P.Sick; s != nil {
 				// a night in bed is the best medicine
 				s.Days--

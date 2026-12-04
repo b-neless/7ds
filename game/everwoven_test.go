@@ -830,3 +830,82 @@ func TestPlayerRomanceAndFamily(t *testing.T) {
 		t.Fatal("couldn't end the marriage")
 	}
 }
+
+// Wounds land on a body part, armour helps, bleeding drains health until
+// bandaged, a hurt arm weakens your swing, and an iron arm can be fitted.
+func TestWoundsByBodyPart(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	w.Survival = 2
+	wolf := w.SpawnWolf(w.Over, p.X+200, p.Y, false, false, false)
+	parts := map[string]int{}
+	for i := 0; i < 400; i++ {
+		p.P.Injury = Injuries{}
+		p.HP = p.MaxHP
+		w.woundPlayer(p, wolf, 40, false)
+		inj := p.P.Injury
+		switch {
+		case inj.Head > 0:
+			parts["head"]++
+		case inj.Bleed > 0:
+			parts["torso"]++
+		case inj.Arm > 0:
+			parts["arm"]++
+		case inj.Leg > 0:
+			parts["leg"]++
+		}
+	}
+	t.Logf("unarmoured: %v", parts)
+	if len(parts) < 4 {
+		t.Fatalf("wounds don't land on every part: %v", parts)
+	}
+	// a helm makes head wounds rarer
+	p.Inv.Add(IIronHelm, 1)
+	w.Equip(p, IIronHelm)
+	heads := 0
+	for i := 0; i < 400; i++ {
+		p.P.Injury = Injuries{}
+		w.woundPlayer(p, wolf, 40, false)
+		if p.P.Injury.Head > 0 {
+			heads++
+		}
+	}
+	if heads >= parts["head"] {
+		t.Fatalf("a helm didn't protect the head (%d vs %d)", heads, parts["head"])
+	}
+	// bleeding drains health; a bandage stops it
+	p.P.Injury = Injuries{Bleed: 30}
+	p.HP = 80
+	w.updateInjuries(p, 5, 1)
+	if p.HP >= 80 {
+		t.Fatal("bleeding didn't drain health")
+	}
+	p.Inv.Add(IBandage, 1)
+	g.UseItem(IBandage)
+	if p.P.Injury.Bleed != 0 {
+		t.Fatal("the bandage didn't stop the bleeding")
+	}
+	// a hurt arm weakens the swing; a lost one more; iron helps
+	p.P.Injury = Injuries{Arm: 10}
+	if p.P.ArmFactor() >= 1 {
+		t.Fatal("hurt arm has no effect")
+	}
+	p.P.Injury = Injuries{LostArmR: true}
+	lost := p.P.ArmFactor()
+	w.RefreshLook(p)
+	if !p.Sheet.Look.NoArmR {
+		t.Fatal("the lost arm still shows")
+	}
+	p.Inv.Add(IIronArm, 1)
+	g.UseItem(IIronArm)
+	if !p.P.Prosthetic || p.P.ArmFactor() <= lost || !p.Sheet.Look.IronArmR || p.Sheet.Look.NoArmR {
+		t.Fatal("the iron arm wasn't fitted")
+	}
+	// wounds heal with time
+	p.P.Injury = Injuries{Leg: 2}
+	w.updateInjuries(p, 1, 180)
+	if p.P.Injury.Leg != 0 {
+		t.Fatal("leg didn't heal in three hours")
+	}
+}

@@ -68,6 +68,7 @@ func initGear() {
 	rel(IRelicEye, "The Stormglass Eye", SlotNeck, 0, "Through it you see the true flow of magic: Insight never lies. Relic.", nil)
 	rel(IRelicVeil, "The Dawnveil", SlotCloak, 8, "Woven from the first light. Corruption burns away from its hem (half damage from the Hollowing). Relic.", func(l *Look) { l.Cape, l.CapeC = true, 0xfff0c0 })
 	rel(IRelicLoom, "The Hollow Loom", SlotRing, 0, "A black shuttle that unpicks threads. Your spells bite deeper, but it hungers (-20 max health). Relic.", nil)
+	d(IIronArm, "Iron arm", CatMisc, 160, "A forged arm with jointed fingers, strapped at the shoulder. Replaces a lost arm (use it).")
 	for id := ILeatherCap; id < NumItems; id++ {
 		if Items[id] != nil {
 			Items[id].Icon = paintGearIcon(id)
@@ -103,8 +104,10 @@ func (p *PlayerData) EffectiveLook() Look {
 		l.Weapon = HNone
 	}
 	l.Bandage = p.Injury.Head > 0
-	l.NoArmL = p.Injury.LostArmL
-	l.NoArmR = p.Injury.LostArmR
+	l.NoArmL = p.Injury.LostArmL && !p.Prosthetic
+	l.NoArmR = p.Injury.LostArmR && !p.Prosthetic
+	l.IronArmL = p.Injury.LostArmL && p.Prosthetic
+	l.IronArmR = p.Injury.LostArmR && p.Prosthetic
 	return l
 }
 
@@ -220,6 +223,11 @@ func paintGearIcon(id ItemID) *Img {
 	case IBandage:
 		m.FillRect(2, 5, 12, 6, e.Hex(0xf0ece0))
 		m.FillRect(6, 5, 4, 6, e.Hex(0xd04040))
+	case IIronArm:
+		m.ThickLine(3, 3, 9, 10, 3, e.Hex(0x8a929c))
+		m.FillRect(9, 9, 4, 4, e.Hex(0xb8c2cc))
+		m.FillRect(12, 12, 2, 2, e.Hex(0x6a7078))
+		m.FillRect(2, 2, 3, 3, e.Hex(0x7a5232))
 	case IBow, ICrossbow:
 		m.Line(4, 2, 12, 14, e.Hex(0xe0e0e0))
 		for i := 0; i < 12; i++ {

@@ -64,6 +64,7 @@ type PlayerData struct {
 	Skills                                          map[string]float64
 	Sick                                            *Illness `json:",omitempty"`
 	Spouse                                          int
+	Prosthetic                                      bool
 	Courting                                        int
 	Children                                        []int
 	LastTogether                                    int

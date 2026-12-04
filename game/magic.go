@@ -35,6 +35,9 @@ func spellCost(a Affinity, secondary bool) float64 {
 func (w *World) spellPower(a *Actor) float64 {
 	p := a.P
 	pw := 1 + p.Arcana/35
+	if p.Injury.Head > 0 {
+		pw *= 0.8 // hard to hold a weave with your head ringing
+	}
 	if p.Weapon == IStaff && a.Inv.Count(IStaff) > 0 {
 		pw *= 1.2
 	}

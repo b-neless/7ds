@@ -133,11 +133,18 @@ func paintChibi(l *Look, dir int, p Pose) *Img {
 	if armour {
 		sleeve = e.Hex(0xaab2be)
 	}
+	iron := e.Hex(0x9aa2ac)
+	armC := func(ironArm bool, c uint32) uint32 {
+		if ironArm {
+			return iron
+		}
+		return c
+	}
 	if side && !l.NoArmL {
 		sx, sy := cx+1, shoulderY+1
 		hx, hy := sx+sc(p.HandL[0]), hipY+sc(p.HandL[1])
-		img.ThickLine(sx, sy, hx, hy, 2, e.Shade(sleeve, 0.7))
-		img.FillRect(hx, hy, 2, 2, e.Shade(skin, 0.8))
+		img.ThickLine(sx, sy, hx, hy, 2, e.Shade(armC(l.IronArmL, sleeve), 0.7))
+		img.FillRect(hx, hy, 2, 2, e.Shade(armC(l.IronArmL, skin), 0.8))
 	}
 
 	// ---- legs
@@ -161,8 +168,8 @@ func paintChibi(l *Look, dir int, p Pose) *Img {
 		if !l.NoArmR {
 			sx, sy := cx-1, shoulderY+1
 			hx, hy := sx+sc(p.HandR[0]), hipY+sc(p.HandR[1])
-			img.ThickLine(sx, sy, hx, hy, 2, sleeve)
-			img.FillRect(hx, hy, 2, 2, skin)
+			img.ThickLine(sx, sy, hx, hy, 2, armC(l.IronArmR, sleeve))
+			img.FillRect(hx, hy, 2, 2, armC(l.IronArmR, skin))
 			if p.Held != HNone {
 				chibiHeld(img, p, hx, hy, dir)
 			}
@@ -177,12 +184,12 @@ func paintChibi(l *Look, dir int, p Pose) *Img {
 			lsx, rsx = rsx, lsx
 		}
 		if !l.NoArmL {
-			img.ThickLine(lsx, sy, lhx, lhy, 2, sleeve)
-			img.FillRect(lhx, lhy, 2, 2, skin)
+			img.ThickLine(lsx, sy, lhx, lhy, 2, armC(l.IronArmL, sleeve))
+			img.FillRect(lhx, lhy, 2, 2, armC(l.IronArmL, skin))
 		}
 		if !l.NoArmR {
-			img.ThickLine(rsx, sy, rhx, rhy, 2, e.Shade(sleeve, 0.88))
-			img.FillRect(rhx, rhy, 2, 2, e.Shade(skin, 0.92))
+			img.ThickLine(rsx, sy, rhx, rhy, 2, e.Shade(armC(l.IronArmR, sleeve), 0.88))
+			img.FillRect(rhx, rhy, 2, 2, e.Shade(armC(l.IronArmR, skin), 0.92))
 		}
 		if armour {
 			pc := e.Hex(0xc8d0da)

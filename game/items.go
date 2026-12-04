@@ -78,6 +78,7 @@ const (
 	IRelicEye
 	IRelicVeil
 	IRelicLoom
+	IIronArm
 	NumItems
 )
 

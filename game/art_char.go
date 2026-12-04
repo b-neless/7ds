@@ -123,6 +123,8 @@ type Look struct {
 	Bandage   bool
 	NoArmL    bool
 	NoArmR    bool
+	IronArmL  bool
+	IronArmR  bool
 }
 
 type metrics struct {

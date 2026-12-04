@@ -208,7 +208,7 @@ func (w *World) meleeSweep(a *Actor, wp *Weapon, heavy bool) {
 			continue
 		}
 		cb.Hit[t] = true
-		dmg := wp.Dmg * (1 + a.P.Vigor/45)
+		dmg := wp.Dmg * (1 + a.P.Vigor/45) * a.P.ArmFactor()
 		if a.Big {
 			dmg *= 1.2
 		}
@@ -374,6 +374,9 @@ func (w *World) Damage(src, t *Actor, dmg, dx, dy, knock float64, magic bool) {
 		}
 	}
 	t.HP -= dmg
+	if t.P != nil {
+		w.woundPlayer(t, src, dmg, magic)
+	}
 	t.HurtT = 0.18
 	t.Cb.SinceHit = 0
 	t.Cb.KBX, t.Cb.KBY = dx*knock, dy*knock
