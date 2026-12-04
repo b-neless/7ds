@@ -411,3 +411,44 @@ func authoredTree(kind int, seed uint32) *Art {
 	}
 	return &Art{Frames: []*Img{img, sway}, OX: sp.w / 2, OY: base, Native: true, Plant: treePlant(kind)}
 }
+
+// pxl2x renders an authored sprite at double size, so it can stand in for
+// any prop painted for the old 2x pipeline: the halving step picks each 2x2
+// block's colour, giving back the authored pixels exactly.
+func pxl2x(name string, pal pxlPalette, flip bool) *Img {
+	sp := pxl(name)
+	if sp == nil {
+		return nil
+	}
+	n := e.NewImage(sp.w, sp.h)
+	drawPxl(n, sp, 0, 0, pal, false, flip)
+	out := e.NewImage(sp.w*2, sp.h*2)
+	out.DrawScaled(n, 0, 0, 2)
+	return out
+}
+
+func leafPal(ramp [4]uint32) pxlPalette {
+	return pxlPalette{'1': ramp[0], '2': ramp[1], '3': ramp[2], '4': ramp[3],
+		't': e.Hex(0x8a5a34), 'T': e.Hex(0x5e3c24), 'a': e.Hex(0xece8dc), 'A': e.Hex(0xb8b4a8), 'n': e.Hex(0x3c3c42)}
+}
+
+// tilePx samples an authored 16x16 ground tile at a world pixel, mapping
+// its classes 1-4 onto the given ramp; ok is false if there is no tile.
+func tilePx(name string, px, py int, r1, r2, r3, r4 uint32) (uint32, bool) {
+	sp := pxl(name)
+	if sp == nil {
+		return 0, false
+	}
+	c := sp.px[(py%sp.h)*sp.w+px%sp.w]
+	switch c {
+	case '1':
+		return r1, true
+	case '2':
+		return r2, true
+	case '3':
+		return r3, true
+	case '4':
+		return r4, true
+	}
+	return 0, false
+}

@@ -50,7 +50,7 @@ func blobShade(m *Img, cx, cy, rx, ry float64, ramp [4]uint32, seed uint32) {
 	}
 }
 
-var oakRamp = [4]uint32{e.Hex(0x2c4e2e), e.Hex(0x43723a), e.Hex(0x649a40), e.Hex(0x96c45a)}
+var oakRamp = [4]uint32{e.Hex(0x34502a), e.Hex(0x4e7034), e.Hex(0x66863e), e.Hex(0x8eb054)}
 var pineRamp = [4]uint32{e.Hex(0x1f4a3a), e.Hex(0x2a6248), e.Hex(0x3a805a), e.Hex(0x58a06a)}
 var birchRamp = [4]uint32{e.Hex(0x4a7e3a), e.Hex(0x62a046), e.Hex(0x86c05a), e.Hex(0xa8d878)}
 var autumnRamp = [4]uint32{e.Hex(0x8a3a22), e.Hex(0xb85a2a), e.Hex(0xd88a3a), e.Hex(0xf0b85a)}
@@ -195,6 +195,18 @@ func TreeArt(kind int, seed uint32) *Art {
 }
 
 func PaintBush(seed uint32, berries bool) *Img {
+	if img := pxl2x("bush_0", leafPal(oakRamp), seed%2 == 1); img != nil {
+		if berries {
+			for _, pt := range [][2]int{{5, 5}, {11, 4}, {8, 9}, {13, 8}, {4, 10}} {
+				x, y := pt[0]*2, pt[1]*2
+				if img.At(x, y)>>24 != 0 {
+					img.FillRect(x, y, 2, 2, e.Hex(0x5a5ad8))
+					img.FillRect(x, y, 1, 1, e.Hex(0xa0a0ff))
+				}
+			}
+		}
+		return img
+	}
 	m := e.NewImage(34, 26)
 	blobShade(m, 11, 15, 9, 8, oakRamp, seed)
 	blobShade(m, 23, 15, 9, 8, oakRamp, seed+1)

@@ -32,10 +32,10 @@ type GroundPal struct {
 }
 
 var palSummer = GroundPal{
-	Grass:   [5]uint32{0x2e8a58, 0x4ab874, 0x5ec886, 0x7ad69a, 0xa4e6b8},
-	Path:    [4]uint32{0xb89c64, 0xe2d29c, 0xf0e4b8, 0xcbb67e},
+	Grass:   [5]uint32{0x2a9658, 0x46c078, 0x5cd68a, 0x82e4a4, 0xaaf0c2},
+	Path:    [4]uint32{0xc4a466, 0xf4dc9a, 0xfcecba, 0xdec282},
 	Sand:    [3]uint32{0xdcbe7a, 0xf2dc9c, 0xfaecbc},
-	Pave:    [4]uint32{0xa29a8c, 0xc6beae, 0xd8d1c2, 0xeae5d8},
+	Pave:    [4]uint32{0x8a8270, 0xb0a88c, 0xc6be9c, 0xdad2b2},
 	Water:   [5]uint32{0x2a6898, 0x3c88cc, 0x58a8e4, 0x88c8f2, 0xe4f6ff},
 	Farm:    [3]uint32{0x7e5236, 0xa4704a, 0xbc8a5c},
 	Rock:    [4]uint32{0x6a4630, 0x9c6e48, 0xc29262, 0xe0b67e},
@@ -60,7 +60,7 @@ var palWinter = GroundPal{
 }
 
 var palSpring = GroundPal{
-	Grass: [5]uint32{0x308c5c, 0x4eba78, 0x62ca8a, 0x7ed89e, 0xa8e8bc},
+	Grass: [5]uint32{0x2c985c, 0x4cc27e, 0x62d892, 0x88e6aa, 0xb0f2c8},
 	Path:  palSummer.Path, Sand: palSummer.Sand, Pave: palSummer.Pave, Water: palSummer.Water,
 	Farm: palSummer.Farm, Rock: palSummer.Rock, Flowers: true,
 }
@@ -195,6 +195,9 @@ func (g *gbake) tex(c int, t Tile, px, py int) uint32 {
 			}
 			return hx(p.Grass[2])
 		}
+		if c, ok := tilePx("tile_grass_"+string(rune('0'+(tx*3+ty)%2)), px, py, hx(p.Grass[0]), hx(p.Grass[1]), hx(p.Grass[2]), hx(p.Grass[3])); ok {
+			return c
+		}
 		alt := (tx+ty)%2 == 1
 		marks := [][2]int{{3, 4}, {11, 3}, {7, 10}, {14, 12}}
 		if alt {
@@ -214,6 +217,9 @@ func (g *gbake) tex(c int, t Tile, px, py int) uint32 {
 		}
 		return hx(p.Grass[2])
 	case cDirt:
+		if c, ok := tilePx("tile_path", px, py, hx(p.Path[0]), hx(p.Path[3]), hx(p.Path[1]), hx(p.Path[2])); ok {
+			return c
+		}
 		// a packed sandy road: regular fine grains, no noise
 		if (px%4 == 1 && py%4 == 1) && (px/4+py/4)%2 == 0 {
 			return hx(p.Path[3])
@@ -235,6 +241,9 @@ func (g *gbake) tex(c int, t Tile, px, py int) uint32 {
 		}
 		return hx(p.Sand[1])
 	case cPave:
+		if c, ok := tilePx("tile_paving", px, py, hx(p.Pave[0]), hx(p.Pave[1]), hx(p.Pave[2]), hx(p.Pave[3])); ok {
+			return c
+		}
 		return hx(g.cobble(px, py))
 	case cWater:
 		if t == TDeep {
@@ -483,6 +492,9 @@ func (g *gbake) pixel(px, py int) (uint32, bool) {
 				return hx(0x9a3a3a), false
 			}
 		}
+		if c, ok := tilePx("tile_wood", px, py, hx(0x8e5e34), hx(0xbe8650), hx(0xd29c5e), hx(0xe2b072)); ok {
+			return c, false
+		}
 		// planks run left to right, 4px tall, staggered joints
 		row := py / 4
 		seg := 12 + int(e.Rnd01(row, 0, g.sd+31)*8)
@@ -505,6 +517,9 @@ func (g *gbake) pixel(px, py int) (uint32, bool) {
 		}
 		return hx(c), false
 	case TFloorStone:
+		if c, ok := tilePx("tile_stone", px, py, hx(0x948c80), hx(0xb4ac9e), hx(0xc8c2b6), hx(0xdcd6cc)); ok {
+			return c, false
+		}
 		sx, sy := px%8, py%8
 		if sx == 0 || sy == 0 {
 			return hx(0x9e978c), false
