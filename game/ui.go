@@ -748,7 +748,7 @@ func (m *Wheel) Update(g *Game) bool {
 		m.sel = (m.sel - 1 + n) % n
 		w.Sound("ui", nil)
 	}
-	cx, cy := g.worldToScreen(npc.X, npc.Y-20)
+	cx, cy := g.worldToScreenUp(npc.X, npc.Y, 20)
 	for i := range m.opts {
 		x, y := m.pos(i, cx, cy)
 		if mouseIn(g, x-50, y-6, 100, 13) {
@@ -816,7 +816,7 @@ func (m *Wheel) Draw(g *Game, fb *Img) {
 		}
 	}
 	npc := m.NPC
-	cx, cy := g.worldToScreen(npc.X, npc.Y-20)
+	cx, cy := g.worldToScreenUp(npc.X, npc.Y, 20)
 	fb.BlendRect(0, 0, ScreenW, ScreenH, 0x40000000)
 	// header card
 	n := npc.NPC

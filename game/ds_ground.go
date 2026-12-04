@@ -32,7 +32,7 @@ type GroundPal struct {
 }
 
 var palSummer = GroundPal{
-	Grass:   [5]uint32{0x2e7a3e, 0x5aae4c, 0x7ccb5c, 0x9ad874, 0xc4ee9c},
+	Grass:   [5]uint32{0x2a8048, 0x4cb862, 0x64cc7a, 0x84dc92, 0xb4eeb8},
 	Path:    [4]uint32{0xbc8e5a, 0xe4c288, 0xf2d6a0, 0xcca472},
 	Sand:    [3]uint32{0xdcbe7a, 0xf2dc9c, 0xfaecbc},
 	Pave:    [4]uint32{0xa29a8c, 0xc6beae, 0xd8d1c2, 0xeae5d8},
@@ -60,7 +60,7 @@ var palWinter = GroundPal{
 }
 
 var palSpring = GroundPal{
-	Grass: [5]uint32{0x2a7a46, 0x58b45a, 0x80d268, 0xa0e080, 0xccf2a8},
+	Grass: [5]uint32{0x2a8a58, 0x50c472, 0x6cd88a, 0x8ce6a2, 0xbaf4c8},
 	Path:  palSummer.Path, Sand: palSummer.Sand, Pave: palSummer.Pave, Water: palSummer.Water,
 	Farm: palSummer.Farm, Rock: palSummer.Rock, Flowers: true,
 }
@@ -206,6 +206,22 @@ func (g *gbake) tex(c int, t Tile, px, py int) uint32 {
 		if e.Rnd01(px, py, g.sd+6) > 0.985 {
 			return hx(p.Grass[4])
 		}
+		// broad patches of lusher and drier grass, clover and tiny flowers
+		if !p.Snowy {
+			n := e.ValueNoise(float64(px)*0.045, float64(py)*0.05, g.sd+90)
+			if n > 0.68 {
+				if e.Rnd01(px/2, py/2, g.sd+91) < 0.5 {
+					return hx(p.Grass[3])
+				}
+			} else if n < 0.3 {
+				if e.Rnd01(px, py, g.sd+92) < 0.35 {
+					return hx(e.Mix(p.Grass[2], 0xc8b060, 0.35))
+				}
+			}
+			if e.Rnd01(px/3, py/3, g.sd+93) > 0.992 && (px+py)%3 == 0 {
+				return hx([]uint32{0xf4f0f0, 0xf0d040, 0xe8a0d0}[(px/3+py/3)%3])
+			}
+		}
 		if t == TPlateau && (lx+ly*3)%11 == 0 && e.Rnd01(px/4, py/4, g.sd+7) > 0.6 {
 			return hx(p.Grass[3])
 		}
@@ -242,25 +258,7 @@ func (g *gbake) tex(c int, t Tile, px, py int) uint32 {
 		}
 		return hx(p.Sand[1])
 	case cPave:
-		// flagstones on an offset 8px grid
-		row := py / 8
-		off := (row % 2) * 4
-		sx, sy := (px+off)%8, py%8
-		if sx == 0 || sy == 0 {
-			return hx(p.Pave[0])
-		}
-		v := e.Rnd01((px+off)/8, row, g.sd+11)
-		c := p.Pave[2]
-		if v < 0.3 {
-			c = p.Pave[1]
-		}
-		if sx == 1 || sy == 1 {
-			return hx(p.Pave[3])
-		}
-		if sx == 7 || sy == 7 {
-			return hx(e.Mix(c, p.Pave[0], 0.35))
-		}
-		return hx(c)
+		return hx(g.cobble(px, py))
 	case cWater:
 		if t == TDeep {
 			return hx(p.Water[1])
@@ -731,4 +729,61 @@ func (w *World) SetTile(m *Map, tx, ty int, t Tile) {
 	}
 	m.Set(tx, ty, t)
 	m.MarkDirty(tx, ty, 1, 1)
+}
+
+// cobble: irregular rounded setts in mortar, each stone its own shade,
+// lit from the upper left, with moss in the joints and a broad tint so a
+// big square doesn't read as one repeated tile.
+func (g *gbake) cobble(px, py int) uint32 {
+	p := g.pal
+	const cs = 6
+	cx, cy := px/cs, py/cs
+	d1, d2 := 1e9, 1e9
+	var bx, by, bcx, bcy int
+	for j := -1; j <= 1; j++ {
+		for i := -1; i <= 1; i++ {
+			gx, gy := cx+i, cy+j
+			sx := gx*cs + 1 + int(e.Rnd01(gx, gy, g.sd+80)*float64(cs-2))
+			sy := gy*cs + 1 + int(e.Rnd01(gx, gy, g.sd+81)*float64(cs-2))
+			dx, dy := float64(px-sx), float64(py-sy)*1.15
+			d := dx*dx + dy*dy
+			if d < d1 {
+				d2 = d1
+				d1 = d
+				bx, by, bcx, bcy = sx, sy, gx, gy
+			} else if d < d2 {
+				d2 = d
+			}
+		}
+	}
+	gap := math.Sqrt(d2) - math.Sqrt(d1)
+	tint := e.ValueNoise(float64(px)*0.03, float64(py)*0.03, g.sd+82)
+	if gap < 1.0 {
+		c := p.Pave[0]
+		if !p.Snowy && e.Rnd01(px, py, g.sd+83) < 0.25 && tint > 0.45 {
+			c = e.Mix(c, 0x6a8a4a, 0.6) // moss in the joints
+		}
+		return c
+	}
+	v := e.Rnd01(bcx, bcy, g.sd+84)
+	c := p.Pave[2]
+	switch {
+	case v < 0.25:
+		c = p.Pave[1]
+	case v < 0.38:
+		c = e.Mix(p.Pave[2], 0xc8a882, 0.3) // warm sandstone
+	case v < 0.48:
+		c = e.Mix(p.Pave[2], 0x9aa4b4, 0.3) // blue-grey
+	}
+	if tint < 0.35 {
+		c = e.Mix(c, 0xb09c80, 0.18) // worn and dusty
+	}
+	dx, dy := px-bx, py-by
+	if dx+dy <= -2 && gap < 2.2 {
+		return e.Mix(c, p.Pave[3], 0.7) // lit edge
+	}
+	if dx+dy >= 2 && gap < 2.0 {
+		return e.Mix(c, p.Pave[0], 0.45) // shaded edge
+	}
+	return c
 }

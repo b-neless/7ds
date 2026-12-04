@@ -220,7 +220,7 @@ func (g *Game) drawSenses(fb *Img) {
 		if a == p || a.Removed || a.Map != p.Map || dist(a.X, a.Y, p.X, p.Y) > 30*TS || (a.NPC == nil && a.Mon == nil) {
 			continue
 		}
-		sx, sy := g.worldToScreen(a.X, a.Y-20)
+		sx, sy := g.worldToScreenUp(a.X, a.Y, 20)
 		if sx < 0 || sy < 0 || sx >= ScreenW || sy >= ScreenH {
 			continue
 		}

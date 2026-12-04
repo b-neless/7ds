@@ -397,6 +397,7 @@ func (g *Game) drawOverlays(fb *Img, m *Map, vx, vy, zoom float64) {
 	w := g.W
 	p := w.Player
 	toS := func(x, y float64) (int, int) { return g.worldToScreen(x, y) }
+	toUp := func(x, y, up float64) (int, int) { return g.worldToScreenUp(x, y, up) }
 	for _, a := range w.Actors {
 		if a.Map != m || a.Removed || (a.Sheet == nil && a.Wolf == nil) || g.hiddenInside(m, a.X, a.Y) {
 			continue
@@ -408,7 +409,7 @@ func (g *Game) drawOverlays(fb *Img, m *Map, vx, vy, zoom float64) {
 		if a.Seat != nil {
 			h -= 6
 		}
-		sx, sy := toS(a.X, a.Y-h)
+		sx, sy := toUp(a.X, a.Y, h)
 		if sx < -60 || sx > ScreenW+60 || sy < -40 || sy > ScreenH+40 {
 			continue
 		}

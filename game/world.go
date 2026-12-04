@@ -64,6 +64,9 @@ type Map struct {
 	Seed     uint32
 	dirty    [][4]int
 	Height   []uint8
+	ver      int       // bumped when a tile changes
+	h3       []float32 // 3D: surface height of each tile
+	h3ver    int
 	// the vaults' rooms: where beasts den and what guards the deepest
 	vaultRooms     int
 	guardX, guardY float64
@@ -90,6 +93,9 @@ func (m *Map) At(x, y int) Tile {
 
 func (m *Map) Set(x, y int, t Tile) {
 	if m.In(x, y) {
+		if m.T[y*m.W+x] != t {
+			m.ver++
+		}
 		m.T[y*m.W+x] = t
 	}
 }

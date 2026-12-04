@@ -44,6 +44,8 @@ type Renderer struct {
 	vx0, vy0   int // view origin in art pixels
 	lens       float64
 	lensK      float64
+	s3         *scene3
+	use3D      bool
 }
 
 type light struct {
@@ -285,6 +287,11 @@ func ap(v float64) int { return int(math.Floor(v / RS)) }
 
 // DrawWorld renders the current map into fb.
 func (g *Game) DrawWorld(fb *Img) {
+	g.R.use3D = !g.Set.Classic2D
+	if g.R.use3D {
+		g.DrawWorld3D(fb)
+		return
+	}
 	w := g.W
 	p := g.focus()
 	m := p.Map
@@ -958,7 +965,19 @@ func (g *Game) present(fb, view *Img) {
 // worldToScreen converts world coordinates to framebuffer coordinates,
 // following the camera lens.
 func (g *Game) worldToScreen(x, y float64) (int, int) {
+	return g.worldToScreenUp(x, y, 0)
+}
+
+// worldToScreenUp: a point up (in screen terms, as world units) above the
+// ground at x,y, e.g. over someone's head.
+func (g *Game) worldToScreenUp(x, y, up float64) (int, int) {
 	R := g.R
+	if R.use3D && R.s3 != nil && g.W != nil {
+		m := g.focus().Map
+		sx, sy, _ := R.s3.cam.Project(x, m.GroundY(x, y), y)
+		return int(sx * 2), int(sy*2 - up*g.Cam.Zoom)
+	}
+	y -= up
 	if R.view == nil {
 		return 0, 0
 	}
@@ -982,6 +1001,14 @@ func (g *Game) worldToScreen(x, y float64) (int, int) {
 
 func (g *Game) screenToWorld(sx, sy int) (float64, float64) {
 	R := g.R
+	if R.use3D && R.s3 != nil && g.W != nil {
+		p := g.focus()
+		x, z, ok := R.s3.cam.Unproject(float64(sx)/2, float64(sy)/2, p.Map.GroundY(p.X, p.Y))
+		if ok {
+			return x, z
+		}
+		return p.X, p.Y
+	}
 	if R.view == nil {
 		return 0, 0
 	}

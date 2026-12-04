@@ -286,6 +286,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 		for i := range b {
 			m.T[i] = Tile(b[i])
 		}
+		m.ver++
 	}
 	w.Clock = sd.Clock
 	w.DayOffset = sd.DayOffset
