@@ -563,6 +563,53 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 
 // movePlayer is moveBy with the Sylph's ability to glide over water.
 func (w *World) movePlayer(a *Actor, dx, dy float64) {
+	if a.P != nil && a.P.Race != Sylph {
+		// anyone can swim, slowly, if their hands are free
+		free := a.Hauling == nil && a.CarryingActor == nil
+		if a.Swimming {
+			dx, dy = dx*0.5, dy*0.5
+		}
+		hw := a.Size
+		ok := func(x, y float64) bool {
+			for _, c := range [][2]float64{{x - hw, y - 3}, {x + hw, y - 3}, {x - hw, y + 1}, {x + hw, y + 1}} {
+				tx, ty := int(math.Floor(c[0]/TS)), int(math.Floor(c[1]/TS))
+				t := a.Map.At(tx, ty)
+				if !a.Map.In(tx, ty) || a.Map.Block[ty*a.Map.W+tx] != 0 {
+					return false
+				}
+				if t.IsWater() {
+					if !free {
+						return false
+					}
+					continue
+				}
+				if !t.Walkable() {
+					return false
+				}
+			}
+			return true
+		}
+		if a.Map.Indoor || a.Map.Under || (!w.waterNear(a, dx, dy) && !a.Swimming) {
+			w.moveBy(a, dx, dy)
+		} else {
+			if ok(a.X+dx, a.Y) {
+				a.X += dx
+			}
+			if ok(a.X, a.Y+dy) {
+				a.Y += dy
+			}
+		}
+		wasSwimming := a.Swimming
+		a.Swimming = a.Map.At(int(a.X)/TS, int(a.Y-2)/TS).IsWater()
+		if a.Swimming && !wasSwimming {
+			w.Emit(a.Map, PSplash, a.X, a.Y, 0, 8, 0xc0e0ff)
+			w.Sound("splash", a)
+		}
+		if a.Swimming && (dx != 0 || dy != 0) && w.Rng.Chance(0.12) {
+			w.Emit(a.Map, PSplash, a.X, a.Y-2, 0, 1, 0xc0e0ff)
+		}
+		return
+	}
 	if a.P != nil && a.P.Race == Sylph {
 		hw := a.Size
 		over := func(x, y float64) bool {
@@ -754,4 +801,14 @@ func (g *Game) Draw(fb *Img) {
 // SavePath returns the save file for a slot.
 func (g *Game) SavePath(slot int) string {
 	return filepath.Join(g.SaveDir, "slot"+itoa(slot+1)+".json")
+}
+
+// waterNear: is there water where this step would go (so the swimming rules apply)?
+func (w *World) waterNear(a *Actor, dx, dy float64) bool {
+	for _, c := range [][2]float64{{a.X + dx - a.Size, a.Y + dy}, {a.X + dx + a.Size, a.Y + dy}, {a.X + dx, a.Y + dy - 4}, {a.X + dx, a.Y + dy + 2}} {
+		if a.Map.At(int(math.Floor(c[0]/TS)), int(math.Floor(c[1]/TS))).IsWater() {
+			return true
+		}
+	}
+	return false
 }

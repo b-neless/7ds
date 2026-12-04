@@ -203,10 +203,20 @@ func (w *World) useRelicObject(a *Actor, o *Object) (string, bool) {
 	case OGlint:
 		tx, ty := int(o.X)/TS, int(o.Y-1)/TS
 		frozen := o.Map.At(tx, ty) == TIce
-		if !frozen && p.Race != Sylph {
-			return "Something glints on the riverbed, far out of reach. The current is too strong to wade. If only the river would hold still...", true
+		if frozen {
+			return w.takeRelicFrom(a, o, "You kneel on the ice and chip it free."), true
 		}
-		return w.takeRelicFrom(a, o, "You kneel on the ice and chip it free."), true
+		if !a.Swimming {
+			return "Something glints on the riverbed, far out in the current. If only the river would hold still...", true
+		}
+		if a.St < 60 {
+			return "You'd need more breath than you have to dive this deep in the current.", true
+		}
+		a.St -= 60
+		if !w.Admin.On(CheatGod) {
+			a.HP = math.Max(1, a.HP-8)
+		}
+		return w.takeRelicFrom(a, o, "You fill your lungs and dive. The current drags at you, the cold bites, and your fingers close on something hard."), true
 	case ORubble:
 		wp := p.Weapon
 		if wp != IPickaxe && wp != IAxe && wp != IHammer && wp != IHammerWar {

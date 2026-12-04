@@ -495,6 +495,14 @@ func (g *Game) DrawWorld(fb *Img) {
 		if a.KO && a.Sheet != nil {
 			y = ap(a.Y) - img.H + 3 - vy0
 		}
+		if a.Swimming && a.Sheet != nil && !a.KO {
+			// only head and shoulders above the water
+			ch := img.H * 13 / 20
+			img = img.Sub(0, 0, img.W, ch)
+			y = ap(a.Y) - ch + 2 - vy0
+			rx, ry := ap(a.X)-7-vx0, ap(a.Y)-1-vy0
+			R.draws = append(R.draws, drawable{y: a.Y + 0.1, img: rippleImg(g.Time), x: rx, iy: ry})
+		}
 		if !inView(x, y, img.W, img.H) {
 			continue
 		}
@@ -1069,3 +1077,25 @@ func (b *Building) backWall() *Img {
 	}
 	return halfImg(b.BackWall, false)
 }
+
+var ripples [2]*Img
+
+// rippleImg is the ring of water around a swimmer.
+func rippleImg(t float64) *Img {
+	if ripples[0] == nil {
+		for f := 0; f < 2; f++ {
+			m := e.NewImage(14, 5)
+			c := e.WithAlpha(0xe8f4ff, uint32ToAlpha(200-f*60))
+			// an ellipse outline, drawn point by point
+			cx, cy, rx, ry := 6.5, 2.0, 6.5-float64(f), 2.0
+			for i := 0; i < 48; i++ {
+				a := float64(i) / 48 * 2 * math.Pi
+				m.Set(int(math.Round(cx+math.Cos(a)*rx)), int(math.Round(cy+math.Sin(a)*ry)), c)
+			}
+			ripples[f] = m
+		}
+	}
+	return ripples[int(t*3)%2]
+}
+
+func uint32ToAlpha(v int) uint8 { return uint8(max(0, min(255, v))) }

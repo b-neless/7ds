@@ -359,6 +359,26 @@ func RunScript(g *Game, name string, shot func(string)) error {
 				n++
 			}
 		}
+		for y := 40; y < w.Over.H-2; y++ {
+			found := false
+			for x := 2; x < 40; x++ {
+				if !w.Over.At(x, y).IsWater() && w.Over.At(x, y).Walkable() && w.Over.At(x+1, y).IsWater() && w.Over.At(x+3, y).IsWater() {
+					px, py := tileCenter(x, y)
+					w.Teleport(w.Player, w.Over, px, py)
+					for i := 0; i < 60; i++ {
+						w.movePlayer(w.Player, 1.2, 0)
+					}
+					found = true
+					break
+				}
+			}
+			if found {
+				break
+			}
+		}
+		g.Cam.init = false
+		ticks(10)
+		shot("x9_swimming")
 	case "ui":
 		pd := NewPlayerData()
 

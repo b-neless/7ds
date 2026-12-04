@@ -80,6 +80,8 @@ type Actor struct {
 	DownT         float64
 	Restrained    bool
 	Invisible     float64 // >0: unseen (admin power or magic)
+	Swimming      bool    // in the water up to the shoulders
+	drownWarned   bool
 	Valor         float64
 	Removed       bool
 	Ghost         bool

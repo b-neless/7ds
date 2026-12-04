@@ -1183,3 +1183,54 @@ func TestRelicsCanBeFoundWhereHistoryPutThem(t *testing.T) {
 		t.Fatal("couldn't buy the relic")
 	}
 }
+
+// Anyone can swim, slowly; it tires you, and an empty breath means drowning.
+func TestSwimming(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	// find a river tile with water to the east and dry land west of it
+	var sx, sy int
+	for y := 30; y < w.Over.H-2 && sx == 0; y++ {
+		for x := 2; x < 40; x++ {
+			if !w.Over.At(x, y).IsWater() && w.Over.At(x, y).Walkable() && w.Over.At(x+1, y).IsWater() && w.Over.At(x+2, y).IsWater() && w.Over.Block[y*w.Over.W+x] == 0 {
+				sx, sy = x, y
+				break
+			}
+		}
+	}
+	if sx == 0 {
+		t.Fatal("no river bank found")
+	}
+	x, y := tileCenter(sx, sy)
+	w.Teleport(p, w.Over, x, y)
+	for i := 0; i < 90 && !p.Swimming; i++ {
+		w.movePlayer(p, 1.2, 0)
+	}
+	if !p.Swimming {
+		t.Fatalf("couldn't wade in (at %d,%d)", int(p.X)/TS, int(p.Y)/TS)
+	}
+	st := p.St
+	w.updatePlayerStats(p, 1)
+	if p.St >= st {
+		t.Fatal("swimming didn't tire you")
+	}
+	p.St = 0
+	hp := p.HP
+	w.Survival = 2
+	w.updatePlayerStats(p, 1)
+	if p.HP >= hp {
+		t.Fatal("no danger with an empty breath")
+	}
+	// you can't swim carrying something
+	p.Swimming = false
+	w.Teleport(p, w.Over, x, y)
+	p.Hauling = &Object{Kind: OCrate}
+	for i := 0; i < 90; i++ {
+		w.movePlayer(p, 1.2, 0)
+	}
+	if p.Swimming {
+		t.Fatal("swam while carrying a crate")
+	}
+	p.Hauling = nil
+}

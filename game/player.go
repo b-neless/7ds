@@ -618,7 +618,26 @@ func (w *World) ownsContainer(a *Actor, o *Object) bool {
 // updatePlayerStats regenerates resources and applies racial traits.
 func (w *World) updatePlayerStats(a *Actor, dt float64) {
 	p := a.P
-	a.St = math.Min(a.MaxSt, a.St+dt*22)
+	if a.Swimming {
+		drain := 9.0
+		if p.Equip[SlotBody] == IPlateArmour || p.Equip[SlotBody] == IChainShirt {
+			drain = 16 // metal drags you down
+		}
+		if p.Race == Wyrmblood || p.Race == Wildkin {
+			drain *= 0.7
+		}
+		a.St = math.Max(0, a.St-dt*drain)
+		if a.St <= 0 && w.Survival > 0 && !w.Admin.On(CheatGod) {
+			a.HP -= dt * 7
+			if !a.drownWarned {
+				a.drownWarned = true
+				w.Toast("You're out of breath and going under! Get to the bank!", 0xff8080)
+			}
+		}
+	} else {
+		a.drownWarned = false
+		a.St = math.Min(a.MaxSt, a.St+dt*22)
+	}
 	regen := 1.4
 	if p.Race == Sylph {
 		regen = 2.2
