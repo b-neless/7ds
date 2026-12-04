@@ -108,3 +108,45 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Off-screen time | Changed: time does not pass while the game is closed (bounded, deterministic, explained in-game docs) |
 | Settings: display, scale, VSync, frame cap, 4 volume sliders, shake, reduce flashing, name tags, text speed, day length, fire spread, FPS counter | Done |
 | Colour-blind indicators, subtitles options, NPC density | Not started |
+
+## Everwoven specification coverage
+
+How the current build measures against the full Everwoven specification (*The Living Realms*, SIN, master requirements and the Diamond/Pearl visual lock). "M#" is the milestone in [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) that delivers or extends it.
+
+| Area | Status | Where it lands |
+|---|---|---|
+| One-click Windows exe from GitHub (no installer, zip or runtime) | Done | Release link in README; built and self-tested by CI |
+| Diamond/Pearl presentation (16 px tiles, chibi sprites, elevation, DS camera) | Not started (current look is the old 32 px style) | M1 prototype, M2 rollout |
+| Layered sprites with visible armour, cloaks and injuries | Partial (held items and hats only) | M2, M4 |
+| Terraria-style hotbar, HUD with gold coin | Partial (5-slot hotbar, gold shown) | M2 |
+| Carrying objects, downed state, gripping and carrying characters, restraints | Not started | M4 |
+| Survival needs: hunger, thirst, fatigue, hygiene, temperature | Partial (player stamina/health; NPCs have hunger/energy) | M4 |
+| Persistent NPC identity, memory, relationships, schedules | Done at village scale | M3 extends to a continent |
+| Simulation levels of detail (4 levels) | Partial (3 tiers inside one village) | M3 |
+| Chunked world streaming, very large world | Not started | M3, M6 |
+| Calendar: months, seasons, years | Not started | M3 |
+| Data-driven content and mod folder | Not started | M3 |
+| Continent, kingdoms, 25 biomes, generated settlements | Not started (one village, ~7 local biomes) | M6, then M11 |
+| World history generation and chronicle | Partial (event log and chronicle of play only) | M6, M12 |
+| World map with fog of war, markers, notes | Partial (fog of war; no markers or notes) | M6 |
+| Travel: horses, carts, boats, swimming, climbing, flight | Partial (Sylph water-glide only) | M6, M9 |
+| Families, genetics, childhood, ageing, death, inheritance, descendants | Not started | M7 |
+| Romance and marriage (adults only) | Not started | M7 |
+| NPC knowledge with sources, rumour distortion, lies and secrets | Partial (witness and gossip spreading; no lies or distortion) | M8 |
+| Typed natural-language conversation (offline) | Not started | M8 |
+| Regional fame and rankings | Not started | M8 |
+| 11 races with lifespans and racial powers | Partial (5 races) | M9 |
+| Magic profiles and 40 disciplines, training, schools, transformations | Partial (6 affinities × 2 spells) | M9 |
+| Injuries by body location, missing limbs, prosthetics | Not started | M4, M9 |
+| Seven original relics | Not started | M9 |
+| Banks, regional prices, businesses, hundreds of jobs | Partial (13 working occupations, shop prices) | M10 |
+| Crafting with quality, cooking/fishing minigames | Not started | M10 |
+| Housing, building and functional furniture | Partial (NPCs use furniture; player can't build) | M10 |
+| Crime, witnesses, wanted levels | Done at village scale | M11 adds evidence and investigations |
+| Prisons with prison life and escapes | Partial (a cell and sentences) | M11 |
+| Kingdoms, politics, wars, guilds, adventuring parties | Not started | M11 |
+| Event engine, generated quests, books, libraries | Partial (7 emergent request types) | M12 |
+| SIN: activation, console, editors, god mode, spawning | Not started | M5 |
+| SIN: history and fate editors, rewind, alternate realities | Not started | M13 |
+| Accessibility (text size, colour-blind, subtitles) | Partial (shake, flashing, rebinding, volumes) | M14 |
+| macOS and Linux builds | Not started | M14 |
