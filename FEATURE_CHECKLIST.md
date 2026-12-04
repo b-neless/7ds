@@ -133,7 +133,7 @@ How the current build measures against the full Everwoven specification (*The Li
 | Data-driven content and mod folder | Not started | M3 |
 | Continent, kingdoms, 25 biomes, generated settlements | Partial (generated continent, 5 kingdoms, ~35 settlements, 16 biomes, simulated and mapped; only the valley is walkable) | M6, then M11 |
 | World history generation and chronicle | Done (deep history, live chronicle, remote news marked known only when it arrives) | M6, M12 |
-| World map with fog of war, markers, notes | Partial (valley map with fog of war; realm map of known places and wars; no player markers or notes) | M6 |
+| World map with fog of war, markers, notes | Done (valley map with fog of war; realm map of known places and wars; up to 40 pins with written notes, shown on the minimap, one can be followed with an edge arrow and distance) | M6 |
 | Travel: horses, carts, boats, swimming, climbing, flight | Partial (horses, swimming, Sylph water-glide; no carts, boats or flight) | M6, M9 |
 | Families, genetics, childhood, ageing, death, inheritance, descendants | Done (including the player: you age and die, and can continue as your grown child or start a new life in the same world) | M7 |
 | Romance and marriage (adults only) | Done | M7 |

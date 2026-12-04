@@ -1755,13 +1755,25 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 }
 
 type MapMenu struct {
-	img   *Img
-	realm bool
+	img     *Img
+	realm   bool
+	editing int // index of the pin whose note is being written, or -1
+	opened  bool
 }
 
 func (m *MapMenu) Name() string { return "map" }
 func (m *MapMenu) Update(g *Game) bool {
 	in := g.In
+	if !m.opened {
+		m.opened = true
+		m.editing = -1
+	}
+	if !m.realm {
+		mp, x0, y0, sc := m.valleyLayout(g)
+		if m.markerUpdate(g, x0, y0, sc, mp) {
+			return false
+		}
+	}
 	if in.Pressed(e.AMap) || in.Pressed(e.ACancel) || in.Pressed(e.AMenu) || in.MouseClicked(1) {
 		in.Consume(e.AMap)
 		in.Consume(e.ACancel)
@@ -1843,16 +1855,8 @@ func (m *MapMenu) Draw(g *Game, fb *Img) {
 	defer m.tabs(fb)
 	w := g.W
 	p := w.Player
-	mp := p.Map
-	if mp.Indoor {
-		mp = w.Over
-	}
-	sc := 4
-	if mp.W*4 > 600 || mp.H*4 > 320 {
-		sc = 3
-	}
+	mp, x0, y0, sc := m.valleyLayout(g)
 	W, H := mp.W*sc, mp.H*sc
-	x0, y0 := ScreenW/2-W/2, ScreenH/2-H/2+6
 	fb.BlendRect(0, 0, ScreenW, ScreenH, 0xa0000000)
 	panel(fb, x0-10, y0-22, W+20, H+32)
 	fb.Text(x0, y0-14, mp.Name+" — "+w.TimeString()+", day "+itoa(w.Day()), uiInk, 1)
@@ -1889,7 +1893,26 @@ func (m *MapMenu) Draw(g *Game, fb *Img) {
 		}
 		fb.RectLine(px-3, py-3, 7, 7, cWhite)
 	}
-	fb.Text(x0, y0+H+2, "M / Esc to close   Left/Right: the wider realm", uiInk2, 1)
+	m.drawMarkers(g, fb, x0, y0, sc, mp)
+	help := "Click: pin a note  Right-click: remove  Shift+click: follow  E: pin here  M: close"
+	if m.editing >= 0 {
+		help = "Type a note for the pin, Enter when done"
+	}
+	fb.Text(x0, y0+H+2, help, uiInk2, 1)
+}
+
+// valleyLayout is where the valley map sits on screen.
+func (m *MapMenu) valleyLayout(g *Game) (*Map, int, int, int) {
+	mp := g.W.Player.Map
+	if mp.Indoor {
+		mp = g.W.Over
+	}
+	sc := 4
+	if mp.W*4 > 600 || mp.H*4 > 320 {
+		sc = 3
+	}
+	W, H := mp.W*sc, mp.H*sc
+	return mp, ScreenW/2 - W/2, ScreenH/2 - H/2 + 6, sc
 }
 
 type NoticeMenu struct{}

@@ -2133,3 +2133,56 @@ func TestBarrowsDigAndDonate(t *testing.T) {
 		}
 	}
 }
+
+// Map pins: placed, written on, followed, removed, and kept in saves.
+func TestMapMarkers(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	pd := w.Player.P
+	i := pd.AddMark("over", 40, 30, "Fox den")
+	if i != 0 || pd.MarkNear("over", 41, 31, 2) != 0 || pd.MarkNear("over", 50, 30, 2) != -1 {
+		t.Fatal("pins aren't where they were put")
+	}
+	if pd.MarkNear("mine", 40, 30, 2) != -1 {
+		t.Fatal("a valley pin showed up in the mine")
+	}
+	pd.AddMark("over", 10, 10, "")
+	pd.FollowMark(1)
+	if !pd.Marks[1].Follow || pd.Marks[0].Follow {
+		t.Fatal("following a pin")
+	}
+	pd.FollowMark(0)
+	if !pd.Marks[0].Follow || pd.Marks[1].Follow {
+		t.Fatal("only one pin can be followed")
+	}
+	// the map menu: typing writes the note and doesn't leak into the game
+	mm := &MapMenu{}
+	g.UI.open(mm)
+	mm.Update(g)
+	mm.editing = 1
+	g.In.Text = append(g.In.Text, []rune("Old well\n")...)
+	mm.Update(g)
+	if pd.Marks[1].Note != "Old well" || mm.editing != -1 {
+		t.Fatalf("note written as %q", pd.Marks[1].Note)
+	}
+	if err := g.Save(1); err != nil {
+		t.Fatal(err)
+	}
+	if err := g.Load(1); err != nil {
+		t.Fatal(err)
+	}
+	pd = g.W.Player.P
+	if len(pd.Marks) != 2 || pd.Marks[0].Note != "Fox den" || !pd.Marks[0].Follow {
+		t.Fatal("pins lost in the save")
+	}
+	pd.RemoveMark(0)
+	if len(pd.Marks) != 1 || pd.Marks[0].Note != "Old well" {
+		t.Fatal("removing a pin")
+	}
+	for k := 0; k < maxMarks+5; k++ {
+		pd.AddMark("over", k, 5, "")
+	}
+	if len(pd.Marks) != maxMarks {
+		t.Fatal("pins without limit")
+	}
+}

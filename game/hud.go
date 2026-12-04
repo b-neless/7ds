@@ -98,6 +98,7 @@ func (g *Game) drawHUD(fb *Img) {
 	w := g.W
 	p := w.Player
 	pd := p.P
+	g.drawFollowArrow(fb)
 	// ---- vitals panel (top left)
 	darkPanel(fb, 4, 4, 156, 62)
 	needIcon(fb, 9, 9, 0)
@@ -378,6 +379,7 @@ func (g *Game) drawMinimap(fb *Img, x, y, w, h int) {
 			fb.FillRect(x+i*sc, y+j*sc, 2, 2, e.Hex(col))
 		}
 	}
+	g.drawMarkersMini(fb, x, y, w, h, sc, ptx, pty)
 	fb.FillRect(x+w/2-1, y+h/2-1, 3, 3, e.Hex(0xffffff))
 	fb.RectLine(x-1, y-1, w+2, h+2, e.WithAlpha(0xc8a040, 200))
 }
