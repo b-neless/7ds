@@ -36,7 +36,7 @@ func (u *UI) TopIs(n string) bool { t := u.top(); return t != nil && t.Name() ==
 func (u *UI) Paused() bool {
 	for _, p := range u.stack {
 		switch p.Name() {
-		case "pause", "settings", "controls", "load", "inventory", "journal", "map", "credits", "arrest", "sleep", "character", "death":
+		case "pause", "settings", "controls", "load", "inventory", "journal", "map", "credits", "arrest", "sleep", "character", "death", "prison":
 			return true
 		}
 	}

@@ -148,7 +148,7 @@ How the current build measures against the full Everwoven specification (*The Li
 | Crafting with quality, cooking/fishing minigames | Partial (crafting timing game with masterworks; fishing is timed; no cooking minigame) | M10 |
 | Housing, building and functional furniture | Partial (buy or inherit a house; 10 furniture kits that work; no construction) | M10 |
 | Crime, witnesses, wanted levels | Done at village scale | M11 adds evidence and investigations |
-| Prisons with prison life and escapes | Partial (a cell and sentences) | M11 |
+| Prisons with prison life and escapes | Done (sit out the sentence, work it off, talk to other prisoners, bribe a night warden, pick the lock; escaping makes you wanted again) | M11 |
 | Kingdoms, politics, wars, guilds, adventuring parties | Partial (simulated at realm scale; you can't join them yet) | M11 |
 | Event engine, generated quests, books, libraries | Partial (7 emergent request types; generated library) | M12 |
 | SIN: activation, console, editors, god mode, spawning | Done | M5 |

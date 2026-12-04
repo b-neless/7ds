@@ -244,16 +244,8 @@ func (g *Game) Update() {
 	if !modal && w.Crime.Arrest != nil && w.Crime.Jailed <= 0 {
 		g.UI.open(&ArrestMenu{})
 	}
-	if w.Crime.Jailed > 0 && g.skipTo == 0 {
-		end := w.Clock + w.Crime.Jailed
-		w.Crime.Jailed = 0
-		g.SkipTime(end, "Time passes in the cells...", func() {
-			post := w.BuildingByKind(BWarden)
-			x, y := post.Outside()
-			px, py := tileCenter(x, y+1)
-			w.Teleport(w.Player, w.Over, px, py)
-			w.Toast("You are released. Behave yourself.", 0xffd080)
-		})
+	if w.Crime.Jailed > 0 && g.skipTo == 0 && !g.UI.TopIs("prison") && !g.UI.TopIs("talk") && !g.UI.TopIs("dialogue") {
+		g.UI.open(&PrisonMenu{})
 	}
 	g.updateMusic()
 	if g.Mix != nil {

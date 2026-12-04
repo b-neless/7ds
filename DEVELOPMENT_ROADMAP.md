@@ -213,7 +213,7 @@ Your four reference images are 2D tile art in this style.
 | 8 | Knowledge and dialogue | ✅ Typed conversation grounded in knowledge, knowledge with sources, rumours that distort, culprits who lie, travelling news, regional fame |
 | 9 | Races, magic and combat 2.0 | 🟡 11 races, magic profiles, injuries, relics, more weapons. Not done: disciplines as data, academies, transformations, boss phases |
 | 10 | Economy, jobs, crafting, housing | 🟡 Crafting with quality and skills, prices that react to the realm, buying a house and furnishing it. Not done: banks, businesses with employees, constructing buildings |
-| 11 | Law, prisons, politics | 🟡 Kingdoms, rulers, wars, guilds and adventuring parties simulated at realm scale. Not done: investigations and evidence, prison life and escapes, joining guilds or parties |
+| 11 | Law, prisons, politics | 🟡 Kingdoms, rulers, wars, guilds and adventuring parties simulated at realm scale. Prison life and escapes. Not done: investigations and evidence, joining guilds or parties |
 | 12 | Emergent stories | 🟡 Generated library, seasonal chronicles, illness, emergent requests. Not done: a general event engine and generated quest chains |
 | 13 | SIN advanced | ✅ History and fate editors, rewind, alternate realities, legend creator, custom items |
 | 14 | Release quality | ⏳ Not started |

@@ -75,6 +75,7 @@ Environment:
 | Beginnings: traveller, orphan, noble and soldier start differently; only traveller and soldier begin the Wardens' story; anyone can ask to join later | `TestBeginnings` | **Passed** |
 | Racial powers: each of the eleven works as described, with a cooldown | `TestRacialPowers` | **Passed** |
 | Warmth: winter nights chill, a cloak helps, indoors warms; rare events (a dragon, falling stars) are chronicled and leave things to find | `TestWarmthAndRareEvents` | **Passed** |
+| Prison: the cells offer choices; yard work halves the time; escaping frees you and makes you wanted | `TestPrisonChoicesAndEscape` | **Passed** |
 | Eleven peoples paint and differ (size, health, armour, learning, Hollowing resistance, village wariness) | `TestElevenPeoples` | **Passed** |
 | SIN commands change the real world and persist | `TestSinCommandsChangeTheRealWorld` | **Passed** |
 | SIN undo/redo | `TestSinUndoAndRedo` | **Passed** |

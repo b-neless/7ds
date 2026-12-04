@@ -2009,3 +2009,42 @@ func TestWarmthAndRareEvents(t *testing.T) {
 		t.Fatal("no fallen star to find")
 	}
 }
+
+// Prison life: the cells offer choices; escaping makes you wanted again.
+func TestPrisonChoicesAndEscape(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	w.Jail(nil)
+	if w.Crime.Jailed <= 0 {
+		t.Fatal("not jailed")
+	}
+	g.Update()
+	if !g.UI.TopIs("prison") {
+		t.Fatal("the cells offer no choices")
+	}
+	m := g.UI.top().(*PrisonMenu)
+	opts := strings.Join(m.options(g), "|")
+	for _, want := range []string{"Sit out", "Work it off", "Try the lock"} {
+		if !strings.Contains(opts, want) {
+			t.Fatalf("no %q in the cells: %s", want, opts)
+		}
+	}
+	// working it off halves the time
+	jail := w.Crime.Jailed
+	m.l.sel = 1
+	g.In = &e.Input{}
+	g.In.SetAction(e.AConfirm, true)
+	m.Update(g)
+	g.In.EndTick()
+	if g.skipTo == 0 || g.skipTo-w.Clock > jail/2+1 {
+		t.Fatal("work didn't shorten the sentence")
+	}
+	// an escape is a new crime
+	g.skipTo = 0
+	w.Jail(nil)
+	w.Escape("picked the lock")
+	if w.Crime.Jailed != 0 || w.Crime.Level < 2 || !w.Crime.Pursuing || w.BuildingAt(p.Map, p.X, p.Y) != nil {
+		t.Fatal("escape didn't free you and make you wanted")
+	}
+}
