@@ -21,7 +21,9 @@ type cmetrics struct {
 
 func chibiMetrics(l *Look) cmetrics {
 	// handheld-trainer proportions: a big round head on a sturdy little body
-	m := cmetrics{fw: 32, fh: 32, headW: 15, headH: 14, torsoW: 10, torsoH: 8, legH: 5}
+	// measured against Diamond/Pearl captures: a short body under a big head
+	// (shoulders on row 20, feet on row 30)
+	m := cmetrics{fw: 32, fh: 32, headW: 15, headH: 14, torsoW: 10, torsoH: 6, legH: 4}
 	switch l.Build {
 	case 0:
 		m.torsoW = 9
@@ -239,7 +241,7 @@ func paintChibi(l *Look, dir int, p Pose) *Img {
 	chibiOutline(img)
 	if authHead {
 		hd := e.NewImage(m.fw, m.fh)
-		drawAuthoredHead(hd, l, dir, headTop-2+p.Bow*0, p.Eyes == 1)
+		drawAuthoredHead(hd, l, dir, shoulderY-1+p.Bow, p.Eyes == 1)
 		img.Draw(hd, cx-16, 0)
 	}
 	if p.Glow || l.Race == Lumen {

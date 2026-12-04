@@ -51,6 +51,8 @@ func blobShade(m *Img, cx, cy, rx, ry float64, ramp [4]uint32, seed uint32) {
 }
 
 var oakRamp = [4]uint32{e.Hex(0x34502a), e.Hex(0x4e7034), e.Hex(0x66863e), e.Hex(0x8eb054)}
+// tall grass is brighter and greener than tree leaves, as on the handheld routes
+var tallGrassRamp = [4]uint32{e.Hex(0x1a6e18), e.Hex(0x249a1e), e.Hex(0x3ab426), e.Hex(0x68d850)}
 var pineRamp = [4]uint32{e.Hex(0x1f4a3a), e.Hex(0x2a6248), e.Hex(0x3a805a), e.Hex(0x58a06a)}
 var birchRamp = [4]uint32{e.Hex(0x4a7e3a), e.Hex(0x62a046), e.Hex(0x86c05a), e.Hex(0xa8d878)}
 var autumnRamp = [4]uint32{e.Hex(0x8a3a22), e.Hex(0xb85a2a), e.Hex(0xd88a3a), e.Hex(0xf0b85a)}
@@ -283,6 +285,9 @@ func PaintFlowers(col uint32, seed uint32, frame int) *Img {
 // so a patch of them reads as one deep leafy mass. Two rows of blades, the
 // back row taller and darker; the second frame sways the tips.
 func PaintTallGrass(seed uint32, frame int) *Img {
+	if img := pxl2x("tallgrass_"+itoa(frame%2), leafPal(tallGrassRamp), seed%2 == 1); img != nil {
+		return img
+	}
 	// painted at double size like the other props: 36x32, halved on screen
 	// to a clump that covers its whole tile
 	m := e.NewImage(36, 32)

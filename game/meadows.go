@@ -100,11 +100,8 @@ func (g *gbake) bloomPixel(px, py int) (uint32, bool) {
 	if g.m.bloomAt(px/AS, py/AS) == bloomDeepGrass {
 		// short dark blades in staggered rows
 		lx, ly := px%4, (py+(px/4)%2*2)%4
-		if lx == 1 && ly <= 1 {
+		if lx == 1 && ly == 0 {
 			return hx(g.pal.Grass[0]), true
-		}
-		if lx == 2 && ly == 0 {
-			return hx(g.pal.Grass[2]), true
 		}
 		return hx(g.pal.Grass[1]), true
 	}

@@ -50,6 +50,8 @@ func (a *Art) seasonal() *Art {
 		from = birchRamp
 	case plantMaple:
 		from = autumnRamp
+	case plantGrass:
+		from = tallGrassRamp
 	default:
 		from = oakRamp
 	}

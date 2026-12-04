@@ -456,19 +456,37 @@ func authoredOK(l *Look) bool {
 
 // head overlay geometry matching the authored heads, for hats, beards and
 // race features that are still drawn by code
-func authoredHeadBox(dir, top int) (x0, x1, y1, eyeY, cx int) {
+func authoredHeadBox(dir, chinY int) (x0, x1, top, y1, eyeY, cx int) {
 	cx = 16
 	x0, x1 = 9, 22
 	if dir == DirLeft {
 		x0, x1 = 8, 21
 	}
-	return x0, x1, top + 11, top + 6, cx
+	return x0, x1, chinY - 12, chinY - 1, chinY - 5, cx
 }
 
-// drawAuthoredHead draws the hand-drawn head with its top-left at (7, y)
-// plus the hat, beard and race details layered over it. headY is where the
-// head sprite's first row lands.
-func drawAuthoredHead(img *Img, l *Look, dir int, headY int, blink bool) {
+// Character layout in the 32x32 frame: the head's lowest row (the chin
+// outline) stands on row 19 and the body's lowest row (the soles) on row 30,
+// both centred on column 16.
+const (
+	headChinRow = 19
+	bodyFootRow = 30
+)
+
+func (sp *pxlSprite) lastRow() int {
+	for y := sp.h - 1; y >= 0; y-- {
+		for x := 0; x < sp.w; x++ {
+			if sp.px[y*sp.w+x] != '.' {
+				return y
+			}
+		}
+	}
+	return sp.h - 1
+}
+
+// drawAuthoredHead draws the hand-drawn head with its chin on row chinY,
+// plus the hat, beard and race details layered over it.
+func drawAuthoredHead(img *Img, l *Look, dir int, chinY int, blink bool) {
 	pal := lookPalette(l)
 	name := "head_" + headStyle(l) + "_" + dirName(dir)
 	sp := pxl(name)
@@ -483,11 +501,10 @@ func drawAuthoredHead(img *Img, l *Look, dir int, headY int, blink bool) {
 		sp, flip = pxl("head_short_left"), dir == DirRight
 	}
 	// taller heads (a bun) grow upward from the same crown line
-	drawPxl(img, sp, 7, headY-(sp.h-16), pal, blink, flip)
+	drawPxl(img, sp, 16-sp.w/2, chinY-sp.lastRow(), pal, blink, flip)
 	// code-drawn details on their own outlined layer
 	over := e.NewImage(img.W, img.H)
-	top := headY + 3
-	x0, x1, y1, eyeY, cx := authoredHeadBox(dir, top)
+	x0, x1, top, y1, eyeY, cx := authoredHeadBox(dir, chinY)
 	if dir != DirUp {
 		chibiBeard(over, l, dir, x0, x1, top, y1, eyeY, cx)
 	}
@@ -535,7 +552,7 @@ func paintAuthored(l *Look, dir, kind, bob int, blink bool) *Img {
 		return nil
 	}
 	p := Pose{}
-	cx, hipY, sy := 16, 25, 18
+	cx, hipY, sy := 16, 27, 20
 	// behind the body
 	back := e.NewImage(32, 32)
 	if l.Race == Sylph || l.Race == Lumen {
@@ -557,8 +574,8 @@ func paintAuthored(l *Look, dir, kind, bob int, blink bool) *Img {
 	}
 	chibiOutline(back)
 	img.Draw(back, 0, 0)
-	drawPxl(img, body, 7, 17, lookPalette(l), false, false)
-	drawAuthoredHead(img, l, dir, 3+bob, blink)
+	drawPxl(img, body, 16-body.w/2, bodyFootRow-body.lastRow(), lookPalette(l), false, false)
+	drawAuthoredHead(img, l, dir, headChinRow+bob, blink)
 	// over the back, or the shield in front
 	front := e.NewImage(32, 32)
 	if dir == DirUp {

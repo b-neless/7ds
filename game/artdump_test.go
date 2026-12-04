@@ -67,3 +67,20 @@ func TestArtDumpChars(t *testing.T) {
 	}
 	e.SavePNG(wi, "../out/wolves.png")
 }
+
+// Rowan, the master character, frame by frame for the art study.
+func TestArtDumpRowan(t *testing.T) {
+	if os.Getenv("ARTDUMP") == "" {
+		t.Skip("set ARTDUMP=1")
+	}
+	l := Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+	s := NewSheet(l)
+	os.MkdirAll("../out/study", 0o755)
+	for d, dn := range []string{"down", "left", "right", "up"} {
+		dir := []int{DirDown, DirLeft, DirRight, DirUp}[d]
+		for f := 0; f < 4; f++ {
+			e.SavePNG(s.Frame(AnWalk, dir, f, HNone), "../out/study/rowan_"+dn+"_walk"+itoa(f)+".png")
+		}
+		e.SavePNG(s.Frame(AnIdle, dir, 0, HNone), "../out/study/rowan_"+dn+"_idle.png")
+	}
+}
