@@ -223,6 +223,15 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 		})
 	}
 	if npc.Name == "Mira Venn" {
+		has := false
+		for _, t := range artifactTable {
+			if isArtifact(t.id) && p.Inv.Count(t.id) > 0 {
+				has = true
+			}
+		}
+		if has {
+			add("Donate finds to the Archive", func() string { return w.DonateFinds(npc) })
+		}
 		add("Magic lesson (20)", func() string {
 			if p.Coins < 20 {
 				return "Lessons are twenty coins. Books don't buy themselves."

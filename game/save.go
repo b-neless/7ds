@@ -392,7 +392,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 			continue
 		}
 		o.HP, o.Respawn, o.Lit, o.Items = os.HP, os.Respawn, os.Lit, os.Items
-		if o.Kind == OGrave {
+		if o.Kind == OGrave || o.Kind == ODig {
 			o.Stage = os.Stage
 		}
 		if o.Kind == OCrop {

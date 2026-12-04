@@ -65,6 +65,7 @@ type PlayerData struct {
 	Skills                                          map[string]float64
 	Sick                                            *Illness `json:",omitempty"`
 	Spouse                                          int
+	Donated                                         int
 	PowerCD, PowerT, Ward                           float64
 	Start                                           int // how this life began (StartNames)
 	Deeds                                           map[string]int
@@ -436,6 +437,14 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		return w.relicObjectAction(a, o)
 	case OGlint, ORubble:
 		return w.relicObjectAction(a, o)
+	case ODig:
+		if o.Stage > 0 {
+			return ""
+		}
+		if a.P.Weapon == IPickaxe || a.P.Weapon == IAxe {
+			return "Dig here"
+		}
+		return "Examine the disturbed earth"
 	case OCrop:
 		if o.Stage >= 3 {
 			return "Harvest"
@@ -473,6 +482,9 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		if m, ok := w.useRelicObject(a, o); ok {
 			return m
 		}
+	}
+	if o.Kind == ODig {
+		return w.dig(a, o)
 	}
 	if o.Kind == OAltar && w.altarRelicReady() {
 		return w.altarRelic(a)
@@ -700,9 +712,15 @@ func (w *World) discover(a *Actor) {
 		a.P.Codex["place:"+b.Name] = true
 		w.Toast("Discovered: "+b.Display(), 0xe0d0a0)
 	}
-	if a.Map.Under && !a.P.Codex["place:mine"] {
-		a.P.Codex["place:mine"] = true
-		w.Toast("Discovered: Old Thistle Mine", 0xe0d0a0)
+	if a.Map.Under {
+		key := "place:" + a.Map.ID
+		if a.Map.ID == "mine" {
+			key = "place:mine"
+		}
+		if !a.P.Codex[key] {
+			a.P.Codex[key] = true
+			w.Toast("Discovered: "+a.Map.Name, 0xe0d0a0)
+		}
 	}
 	for _, x := range w.Actors {
 		if x.NPC != nil && x.Map == a.Map && dist(x.X, x.Y, a.X, a.Y) < 3*TS && !a.P.Codex["npc:"+x.Name] && x.Kind == KNPC {

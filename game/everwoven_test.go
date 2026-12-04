@@ -2048,3 +2048,88 @@ func TestPrisonChoicesAndEscape(t *testing.T) {
 		t.Fatal("escape didn't free you and make you wanted")
 	}
 }
+
+// The barrows: vaults under the ruin, reachable by stairs, with beasts,
+// treasure and dig sites; finds can go to the Archive.
+func TestBarrowsDigAndDonate(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	b := w.Maps["barrows"]
+	if b == nil {
+		t.Fatal("no vaults under the ruin")
+	}
+	linked := false
+	for _, pt := range w.Over.Portals {
+		if pt.To == b {
+			linked = true
+		}
+	}
+	if !linked {
+		t.Fatal("no way down to the vaults")
+	}
+	w.Clock += 1440
+	w.newDay()
+	beasts, guard := 0, false
+	for _, a := range w.Actors {
+		if a.Map == b && a.Mon != nil {
+			beasts++
+			if a.Name == "Vault-warden" {
+				guard = true
+			}
+		}
+	}
+	if beasts < 3 || !guard {
+		t.Fatalf("the vaults are empty (%d beasts, guard %v)", beasts, guard)
+	}
+	var site *Object
+	for _, o := range b.Objects {
+		if o.Kind == ODig {
+			site = o
+			break
+		}
+	}
+	if site == nil {
+		t.Fatal("no dig sites")
+	}
+	p.P.Weapon = ISword
+	if msg := w.dig(p, site); site.Stage != 0 || !strings.Contains(msg, "pick") {
+		t.Fatalf("dug without a pick: %q", msg)
+	}
+	p.Inv.Add(IPickaxe, 1)
+	p.P.Weapon = IPickaxe
+	before := 0
+	for _, t := range artifactTable {
+		before += p.Inv.Count(t.id)
+	}
+	w.dig(p, site)
+	after := 0
+	for _, t := range artifactTable {
+		after += p.Inv.Count(t.id)
+	}
+	if after != before+1 || site.Stage != 1 {
+		t.Fatal("digging found nothing")
+	}
+	if msg := w.dig(p, site); !strings.Contains(msg, "already") {
+		t.Fatal("dug the same site twice")
+	}
+	p.Inv.Add(IDominionCoin, 2)
+	mira := w.ByName["Mira Venn"]
+	lore := len(p.P.Lore)
+	w.DonateFinds(mira)
+	if p.Inv.Count(IDominionCoin) != 0 || len(p.P.Lore) <= lore || p.P.Donated < 2 {
+		t.Fatal("the Archive didn't take the finds")
+	}
+	// a dug site stays dug after a save
+	if err := g.Save(1); err != nil {
+		t.Fatal(err)
+	}
+	if err := g.Load(1); err != nil {
+		t.Fatal(err)
+	}
+	for _, o := range g.W.Maps["barrows"].Objects {
+		if o.Kind == ODig && o.TX == site.TX && o.TY == site.TY && o.Stage != 1 {
+			t.Fatal("the dug site was refilled on load")
+		}
+	}
+}

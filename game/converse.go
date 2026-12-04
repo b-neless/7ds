@@ -56,6 +56,7 @@ const (
 	IHorseBuy
 	ISource
 	IBank
+	IDonate
 	IDismiss
 	IUnknown
 )
@@ -220,6 +221,8 @@ func (w *World) Understand(u *utter, npc *Actor) (Intent, *Actor) {
 		return IInsult, nil
 	case u.any("thanks", "thank", "thx", "ty", "appreciate", "grateful"):
 		return IThanks, nil
+	case u.any("donate", "artifact", "artifacts", "my finds", "found these", "dominion coin", "the archive's collection"):
+		return IDonate, nil
 	case u.any("bank", "deposit", "withdraw", "loan", "borrow", "savings", "strongbox", "lend me"):
 		return IBank, nil
 	case u.any("how do you know", "who told you", "says who", "where did you hear", "are you sure", "who said", "how did you hear", "really"):
@@ -370,6 +373,11 @@ func (w *World) Converse(npc *Actor, said string) (string, string) {
 		return w.voice(npc, pickStr(w, "Well! I don't have to listen to this.", "How rude.", "...I think you should go."), in), "#end"
 	case IFlirt:
 		return say(w.flirtReply(npc, child))
+	case IDonate:
+		if npc.Name == "Mira Venn" {
+			return say(w.DonateFinds(npc))
+		}
+		return say("Mira at the Archive collects old things. Oswin might buy them, if you'd rather have coin.")
 	case IBank:
 		if npc.NPC.Role == RoleMerchant && npc != w.Caravan {
 			if why := w.RefusesService(npc); why != "" {

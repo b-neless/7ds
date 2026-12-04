@@ -64,6 +64,10 @@ type Map struct {
 	Seed     uint32
 	dirty    [][4]int
 	Height   []uint8
+	// the vaults' rooms: where beasts den and what guards the deepest
+	vaultRooms     int
+	guardX, guardY float64
+	denX, denY     float64
 }
 
 func NewMap(id, name string, w, h int, fill Tile) *Map {
@@ -304,6 +308,7 @@ const (
 	OWorkbench
 	OGlint
 	ORubble
+	ODig
 	NumObjKinds
 )
 
@@ -314,7 +319,7 @@ var objNames = map[ObjKind]string{
 	OStove: "Stove", OOven: "Oven", OFurnace: "Furnace", OAnvil: "Anvil", OQuench: "Quench barrel", OBookshelf: "Bookshelf",
 	ODesk: "Desk", OAltar: "Altar", OPew: "Pew", OShelf: "Shelf", OWardrobe: "Wardrobe", OChest: "Chest", OPantry: "Pantry",
 	OCave: "Mine entrance", OStairs: "Stairs", OCrop: "Crop", OWoodpile: "Woodpile", OKnead: "Kneading table",
-	OCampfire: "Campfire", OFishSpot: "Fishing spot", OBellRope: "Bell rope", OGarden: "Herb bed", OWorkbench: "Workbench", OGlint: "Glint", ORubble: "Rubble",
+	OCampfire: "Campfire", OFishSpot: "Fishing spot", OBellRope: "Bell rope", OGarden: "Herb bed", OWorkbench: "Workbench", OGlint: "Glint", ORubble: "Rubble", ODig: "Dig site",
 }
 
 type SpotKind int

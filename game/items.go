@@ -92,6 +92,13 @@ const (
 	IPlantKit
 	IStarmetal
 	IStarBlade
+	IDominionCoin
+	IPotsherd
+	IOldBones
+	IBurntScroll
+	IWatchBadge
+	ISealRing
+	IDominionMask
 	NumItems
 )
 

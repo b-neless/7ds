@@ -98,7 +98,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Prologue questline (7 stages + boss) | Done | |
 | Emergent personal requests (7 kinds) with expiry and broken-promise memory | Done | |
 | Chapters I–XII | Not started | |
-| Bosses | Partial | 1 (Hollow Alpha) |
+| Bosses | Partial | 2 (Hollow Alpha, the Vault-warden) |
 | Enemy types | Partial | Grey wolf, Hollow wolf, Hollow Alpha, Kingsbridge knight |
 | Journal (quests, people, codex, chronicle, family, deeds), world map with fog of war, minimap | Done | |
 | Achievements | Done | 21 deeds in the journal, recorded with the day you first did them |
@@ -143,6 +143,7 @@ How the current build measures against the full Everwoven specification (*The Li
 | 11 races with lifespans and racial powers | Done (lifespans, passive gifts and an active power each) | M9 |
 | Magic profiles and 40 disciplines, training, schools, transformations | Partial (every person has a magic profile with rare gifts; 6 affinities × 2 spells for the player) | M9 |
 | Injuries by body location, missing limbs, prosthetics | Done | M4, M9 |
+| Dungeons, archaeology and collecting | Partial (one generated vault complex under the ruined watchtower, different per world, with beasts, a guardian, strongboxes and dig sites; 6 kinds of Dominion finds to dig up and donate to the Archive for lore and fame; one dungeon only) | M9, M12 |
 | Seven original relics | Done (each hidden where its generated history says; different per world) | M9 |
 | Banks, regional prices, businesses, hundreds of jobs | Partial (Oswin's strongbox: deposits with interest, loans and debt; 13 working occupations; prices that move with wars and plagues; no businesses rising and failing) | M10 |
 | Crafting with quality, cooking/fishing minigames | Partial (crafting timing game with masterworks; fishing is timed; no cooking minigame) | M10 |

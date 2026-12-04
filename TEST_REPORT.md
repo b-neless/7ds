@@ -68,6 +68,7 @@ Environment:
 | Horses: buy, ride (about 1.85x walking), get down at doors, whistle, persist | `TestHorses` | **Passed** |
 | Rumours: sources recorded and told on request; retellings grow and misattribute; culprits never confess; opinion follows belief | `TestRumoursDistortAndHaveSources` | **Passed** |
 | Warden promotion: lose the Captain's exam, nothing; win it, promoted and the Wardens hear | `TestWardenPromotionExam` | **Passed** |
+| The vaults: generated under the ruin, linked by stairs, restocked with beasts and a guardian; dig sites need a pick, give one find each and stay dug after saves; the Archive takes finds and teaches their history | `TestBarrowsDigAndDonate` | **Passed** |
 | Banking: deposits survive a knockout and earn interest; trusted loans; unpaid debt goes to the Wardens | `TestBanking` | **Passed** |
 | Sound captions appear for nearby sounds only when enabled and fade; the settings menu reaches survival difficulty, camera lens, captions, colour-blind markers, finishing the downed and SIN-per-launch | `TestCaptionsAndSettings` | **Passed** |
 | Generations: the player dies; the grown child carries on with the family's house and savings and keeps their own friendships; the ancestor's grave persists; a newcomer can start over in the same world | `TestDeathAndSuccession` | **Passed** |
@@ -82,7 +83,7 @@ Environment:
 | SIN hourly rewind and alternate realities | `TestSinRewindAndRealities` | **Passed** |
 | SIN possession and the life viewer | `TestSinPossessionAndLifeViewer` | **Passed** |
 
-Visual checks for the new systems come from scripted screenshots: `-script craft` (workbench, recipes, timing bar), `-script talk` (typed conversation, character sheet, iron arm), `-script realm` (realm map, chronicle, realm talk, bookshelf, an open book), `-script create` (new peoples), `-script sin`, `-script vistas`.
+Visual checks for the new systems come from scripted screenshots: `-script craft` (workbench, recipes, timing bar), `-script talk` (typed conversation, character sheet, iron arm), `-script realm` (realm map, chronicle, realm talk, bookshelf, an open book), `-script create` (new peoples), `-script sin`, `-script vistas`, `-script vaults` (the steps by the ruin, the vaults and their guardian).
 
 ## Windows self-test (GitHub Actions, clean `windows-latest`)
 

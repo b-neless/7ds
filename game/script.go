@@ -488,6 +488,27 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.UI.open(&DeathMenu{})
 		ticks(150)
 		shot("d1_death")
+	case "vaults":
+		pd := NewPlayerData()
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		w.Clock += 1440
+		w.newDay()
+		b := w.Maps["barrows"]
+		for _, pt := range w.Over.Portals {
+			if pt.To == b {
+				x, y := tileCenter(pt.TX+2, pt.TY+2)
+				w.Teleport(w.Player, w.Over, x, y)
+			}
+		}
+		g.Cam.init = false
+		ticks(20)
+		shot("v1_steps")
+		w.Teleport(w.Player, b, b.denX-40, b.denY)
+		g.Cam.init = false
+		ticks(20)
+		shot("v2_vaults")
 	case "ui":
 		pd := NewPlayerData()
 
