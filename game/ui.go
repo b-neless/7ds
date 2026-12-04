@@ -1545,6 +1545,9 @@ func (m *JournalMenu) rows(g *Game) []string {
 					mine = true
 				}
 			}
+			if h.Remote && !h.Known {
+				continue // that news hasn't reached you
+			}
 			if h.Ancient && pd.Lore[h.Text] || !h.Ancient && (h.Importance >= 2 || mine) {
 				m.chron = append(m.chron, h)
 			}
@@ -1552,7 +1555,7 @@ func (m *JournalMenu) rows(g *Game) []string {
 		for _, h := range m.chron {
 			t := h.Text
 			if len(t) > 30 {
-				t = t[:29] + "…"
+				t = t[:28] + ".."
 			}
 			r = append(r, h.DateString()+": "+t)
 		}
@@ -1681,7 +1684,10 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 	}
 }
 
-type MapMenu struct{ img *Img }
+type MapMenu struct {
+	img   *Img
+	realm bool
+}
 
 func (m *MapMenu) Name() string { return "map" }
 func (m *MapMenu) Update(g *Game) bool {
@@ -1692,7 +1698,31 @@ func (m *MapMenu) Update(g *Game) bool {
 		in.Consume(e.AMenu)
 		return true
 	}
+	if g.W.Realm != nil && (in.Pressed(e.ALeft) || in.Pressed(e.ARight) || in.Pressed(e.AInventory) || in.Pressed(e.ACast2)) {
+		in.Consume(e.AInventory)
+		m.realm = !m.realm
+	}
+	if in.MouseClicked(0) {
+		for i := 0; i < 2; i++ {
+			if mouseIn(g, 20+i*70, 6, 66, 14) {
+				in.ConsumeMouse(0)
+				m.realm = i == 1
+			}
+		}
+	}
 	return false
+}
+
+func (m *MapMenu) tabs(fb *Img) {
+	for i, t := range []string{"Valley", "Realm"} {
+		bg := uiParch2
+		if (i == 1) == m.realm {
+			bg = uiGold
+		}
+		fb.FillRect(20+i*70, 6, 66, 14, uiDark)
+		fb.FillRect(21+i*70, 7, 64, 12, bg)
+		fb.TextCentered(20+i*70+33, 9, t, uiInk, 1)
+	}
 }
 
 func tileMapColor(t Tile) uint32 {
@@ -1734,6 +1764,13 @@ func tileMapColor(t Tile) uint32 {
 }
 
 func (m *MapMenu) Draw(g *Game, fb *Img) {
+	if m.realm && g.W.Realm != nil {
+		fb.BlendRect(0, 0, ScreenW, ScreenH, 0xa0000000)
+		g.W.drawRealmMap(g, fb)
+		m.tabs(fb)
+		return
+	}
+	defer m.tabs(fb)
 	w := g.W
 	p := w.Player
 	mp := p.Map
@@ -1782,7 +1819,7 @@ func (m *MapMenu) Draw(g *Game, fb *Img) {
 		}
 		fb.RectLine(px-3, py-3, 7, 7, cWhite)
 	}
-	fb.Text(x0, y0+H+2, "M / Esc to close", uiInk2, 1)
+	fb.Text(x0, y0+H+2, "M / Esc to close   Left/Right: the wider realm", uiInk2, 1)
 }
 
 type NoticeMenu struct{}

@@ -137,6 +137,7 @@ const (
 	EvMurder
 	EvDiscovery
 	EvLegend
+	EvRealm
 )
 
 type Event struct {

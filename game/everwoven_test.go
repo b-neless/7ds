@@ -577,3 +577,94 @@ func TestCharacterSheetEquips(t *testing.T) {
 		t.Fatal("using the helm from the inventory did not wear it")
 	}
 }
+
+// The wider realm lives on its own: over a few years rulers change, wars
+// are fought and end, towns grow or empty, parties come and go, and news
+// reaches Thistledown only after travelling there.
+func TestRealmLivesAndNewsTravels(t *testing.T) {
+	run := func(seed uint64) *World {
+		w := GenerateWorld(seed)
+		w.SpawnRoster()
+		w.Clock = 8 * 60
+		simulateDays(w, 6*DaysPerYear)
+		return w
+	}
+	a, b := run(21), run(22)
+	for i, w := range []*World{a, b} {
+		r := w.Realm
+		if r == nil || len(r.Kingdoms) < 4 || len(r.Settlements) < 20 {
+			t.Fatalf("world %d: realm too small", i)
+		}
+		wars := len(r.Wars)
+		rulers := len(chronicleOf(w, HRuler))
+		news := 0
+		late := 0
+		for _, n := range r.News {
+			if n.Delivered {
+				news++
+				if n.Arrive <= n.Day {
+					late++
+				}
+			}
+		}
+		parties := len(r.Parties)
+		t.Logf("world %d: %d wars, %d ruler changes, %d parties, %d news delivered, %d remote chronicle entries", i, wars, rulers, parties, news, len(chronicleOf(w, HWar, HRuler, HDisaster, HFounding, HDiscovery, HBusiness, HGeneral, HDeath)))
+		if news == 0 {
+			t.Errorf("world %d: no news ever reached Thistledown", i)
+		}
+		if late > 0 {
+			t.Errorf("world %d: %d news items arrived the same day they happened", i, late)
+		}
+		if wars+rulers+parties == 0 {
+			t.Errorf("world %d: nothing happened in the realm in six years", i)
+		}
+		// villagers know some of it, and only delivered news
+		heard := 0
+		for _, ev := range w.Events {
+			if ev.Kind != EvRealm {
+				continue
+			}
+			for _, x := range w.Actors {
+				if x.NPC != nil && x.NPC.Knows[ev.ID] {
+					heard++
+					break
+				}
+			}
+		}
+		if heard == 0 {
+			t.Errorf("world %d: no villager heard any realm news", i)
+		}
+		for _, h := range w.History {
+			if h.Remote && h.Known {
+				found := false
+				for _, n := range r.News {
+					if n.Text == h.Text && n.Delivered {
+						found = true
+					}
+				}
+				if !found {
+					t.Fatalf("world %d: chronicle marks %q known without its news arriving", i, h.Text)
+				}
+			}
+		}
+	}
+	// two seeds, two different continents and histories
+	if a.Realm.Kingdoms[1].Name == b.Realm.Kingdoms[1].Name && a.Realm.Settlements[6].Name == b.Realm.Settlements[6].Name {
+		t.Error("two seeds produced the same realm")
+	}
+	// the realm survives saving, and the clock of news keeps running
+	g := newTestGame(t)
+	simulateDays(g.W, 40)
+	nk := len(g.W.Realm.Settlements)
+	k0 := g.W.Realm.Kingdoms[0].Ruler
+	nn := len(g.W.Realm.News)
+	if err := g.Save(1); err != nil {
+		t.Fatal(err)
+	}
+	if err := g.Load(1); err != nil {
+		t.Fatal(err)
+	}
+	if len(g.W.Realm.Settlements) != nk || g.W.Realm.Kingdoms[0].Ruler != k0 || len(g.W.Realm.News) != nn {
+		t.Fatal("realm changed across save/load")
+	}
+}

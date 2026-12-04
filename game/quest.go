@@ -309,6 +309,7 @@ func (w *World) QuestTalk(npc *Actor) (string, bool) {
 			if done {
 				q.State = QDone
 				q.Expire = w.Clock
+				w.AddFame(3)
 				p.Coins += q.Reward
 				npc.NPC.R(p.ID).Aff += 12
 				npc.NPC.R(p.ID).Trust += 10

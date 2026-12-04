@@ -48,6 +48,7 @@ const (
 	IWeather
 	ITime
 	IVillage
+	IRealm
 	IUnknown
 )
 
@@ -232,6 +233,8 @@ func (w *World) Understand(u *utter, npc *Actor) (Intent, *Actor) {
 		return IAboutPerson, who
 	case u.any("think of me", "think about me", "like me", "about me", "trust me", "know me", "who am i", "know who i am", "hate me", "opinion of me", "feel about me", "friends"):
 		return IAboutMe, nil
+	case u.any("war", "wars", "kingdom", "kingdoms", "realm", "guild", "guilds", "adventurers", "adventuring", "army", "armies", "battle", "plague", "sickness", "kingsbridge", "abroad", "far away", "outside world", "other lands", "neighbours", "border") || w.realmPlaceIn(u) != "":
+		return IRealm, nil
 	case u.any("history", "legend", "legends", "story", "stories", "old days", "ancient", "relic", "relics", "thread", "threads", "loom", "ruins", "tower", "war", "wars", "king", "queen", "ruler", "rules", "founded", "past", "lore", "myth", "tale", "tales", "long ago"):
 		return IHistory, nil
 	case u.any("crime", "crimes", "thief", "thieves", "steal", "stolen", "stole", "murder", "murdered", "killed", "prison", "jail", "cells", "bounty", "wanted", "law", "criminal", "criminals", "safe"):
@@ -410,6 +413,8 @@ func (w *World) Converse(npc *Actor, said string) (string, string) {
 		return say(fmt.Sprintf("It's about %d o'clock. %s.", int(w.Hour()), w.DateString()))
 	case IVillage:
 		return say(w.villageTalk(npc))
+	case IRealm:
+		return say(w.realmTalk(npc, u))
 	}
 	// not understood
 	if child {
@@ -679,9 +684,18 @@ func (w *World) aboutPerson(npc, who *Actor) string {
 	return strings.Join(parts, " ")
 }
 
-// pickByLook would choose a gendered kin word; the world records no gender,
-// so the neutral word is used.
-func pickByLook(a *Actor, male, female, neutral string) string { return neutral }
+// pickByLook chooses a kin word from the person's pronouns.
+func pickByLook(a *Actor, male, female, neutral string) string {
+	if a.NPC != nil {
+		switch a.NPC.Pron {
+		case "he":
+			return male
+		case "she":
+			return female
+		}
+	}
+	return neutral
+}
 
 func contains(xs []int, v int) bool {
 	for _, x := range xs {
@@ -1222,3 +1236,113 @@ func (m *TalkPanel) Draw(g *Game, fb *Img) {
 }
 
 func wrapText(s string, width int) []string { return e.Wrap(s, width) }
+
+// realmPlaceIn finds a kingdom or settlement of the wider realm named in the
+// sentence (Thistledown itself doesn't count).
+func (w *World) realmPlaceIn(u *utter) string {
+	if w.Realm == nil {
+		return ""
+	}
+	for _, k := range w.Realm.Kingdoms {
+		if k.Name != "Hearthmoor" && u.any(strings.ToLower(k.Name)) {
+			return k.Name
+		}
+	}
+	if u.any("hearthmoor") {
+		return "Hearthmoor"
+	}
+	for _, s := range w.Realm.Settlements {
+		if !s.Home && u.any(strings.ToLower(s.Name)) {
+			return s.Name
+		}
+	}
+	return ""
+}
+
+// realmTalk: what this villager has heard of the wider world. Only news that
+// has reached the valley, and only what they personally heard.
+func (w *World) realmTalk(npc *Actor, u *utter) string {
+	n := npc.NPC
+	r := w.Realm
+	if r == nil {
+		return "The world beyond the valley? I couldn't tell you."
+	}
+	place := w.realmPlaceIn(u)
+	// who rules?
+	if u.any("rules", "ruler", "rule", "king", "queen", "throne", "crown", "reigns") {
+		k := r.K("Hearthmoor")
+		if place != "" && r.K(place) != nil {
+			k = r.K(place)
+		}
+		return fmt.Sprintf("%s sits the throne of %s, in %s. Last I heard, anyway.", k.KnownRuler, k.Name, k.Capital)
+	}
+	// what kind of news are they after?
+	var topic []string
+	switch {
+	case u.any("war", "wars", "battle", "army", "armies", "fighting", "border"):
+		topic = []string{"war", "War", "Battle", "battle", "sacked", "Peace", "raiders", "Raiders", "blows"}
+	case u.any("plague", "sickness", "fever", "disease", "sick"):
+		topic = []string{"sickness", "fever"}
+	case u.any("guild", "guilds"):
+		topic = []string{"guild", "Company", "Brotherhood", "Order", "Circle", "Collegium", "Society", "Sisters", "Hands"}
+	case u.any("adventurers", "adventuring", "party", "parties"):
+		topic = []string{"party", "returned", "came back", "never came back", "hung up"}
+	}
+	var heard []*Event
+	for _, ev := range w.Events {
+		if ev.Kind != EvRealm || !n.Knows[ev.ID] {
+			continue
+		}
+		if place != "" && !strings.Contains(ev.Text, place) && ev.Place != place {
+			continue
+		}
+		if len(topic) > 0 {
+			hit := false
+			for _, t := range topic {
+				if strings.Contains(ev.Text, t) {
+					hit = true
+				}
+			}
+			if !hit {
+				continue
+			}
+		}
+		heard = append(heard, ev)
+	}
+	sort.SliceStable(heard, func(i, j int) bool { return heard[i].Day > heard[j].Day })
+	var bits []string
+	if place != "" {
+		if k := r.K(place); k != nil {
+			bits = append(bits, fmt.Sprintf("%s? Ruled by %s, last I heard, from %s.", k.Name, k.KnownRuler, k.Capital))
+		} else if s := r.S(place); s != nil && s.Known {
+			bits = append(bits, fmt.Sprintf("%s is a %s in %s.", s.Name, s.Kind, s.Kingdom))
+		} else if s != nil {
+			bits = append(bits, "Never heard of it.")
+		}
+	}
+	if u.any("war", "wars", "battle", "army", "fighting") {
+		for _, wr := range r.Wars {
+			if wr.End == 0 && wr.Known && (wr.A == "Hearthmoor" || wr.B == "Hearthmoor") {
+				foe := wr.B
+				if foe == "Hearthmoor" {
+					foe = wr.A
+				}
+				bits = append(bits, fmt.Sprintf("We're at war with %s. %s.", foe, pickStr(w, "Pray it stays far from here", "Prices are up already", "The Wardens are worried")))
+			}
+		}
+	}
+	switch {
+	case len(heard) > 0:
+		bits = append(bits, "Latest I heard: "+heard[0].Text)
+		if len(heard) > 1 && n.Tr.Social > 0.5 {
+			bits = append(bits, "And before that: "+heard[1].Text)
+		}
+	case len(topic) > 0 && len(bits) == 0:
+		bits = append(bits, "I haven't heard anything about that.")
+	case len(bits) == 0 && n.Role == RoleTraveller:
+		bits = append(bits, "Quiet on the roads, for once.")
+	case len(bits) == 0:
+		bits = append(bits, pickStr(w, "News from outside comes with the caravan. Ask Corin when he's in.", "I don't hear much from beyond the valley. Marta at the Kettle might."))
+	}
+	return strings.Join(bits, " ")
+}

@@ -417,6 +417,7 @@ type World struct {
 	Clock       float64
 	DayOffset   int // calendar day the game started on
 	History     []*HistEntry
+	Realm       *Realm
 	Admin       *AdminState
 	Survival    int // survival difficulty index (see SurvivalNames)
 	startPop    int

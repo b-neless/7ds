@@ -36,6 +36,8 @@ type HistEntry struct {
 	Importance int  // 0 trivial .. 5 epoch-defining
 	Ancient    bool // before the game began
 	Disputed   bool // sources disagree; books may tell it differently
+	Remote     bool // happened far away
+	Known      bool // a remote event whose news has reached Thistledown
 }
 
 // Chronicle records an event at the current date.

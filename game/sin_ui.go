@@ -669,10 +669,10 @@ func (m *SinPanel) Draw(g *Game, fb *Img) {
 			if cat == "History & fate" {
 				lbl = r.label + "  " + r.value
 				if e.TextWidth(lbl) > pw-10 {
-					for e.TextWidth(lbl+"…") > pw-10 && len(lbl) > 4 {
+					for e.TextWidth(lbl+"..") > pw-10 && len(lbl) > 4 {
 						lbl = lbl[:len(lbl)-1]
 					}
-					lbl += "…"
+					lbl += ".."
 				}
 				fb.Text(x0, y, lbl, col, 1)
 				continue
@@ -708,10 +708,10 @@ func (m *SinPanel) Draw(g *Game, fb *Img) {
 			col = e.Hex(0x9080a8)
 		}
 		if e.TextWidth(l) > ScreenW-30 {
-			for e.TextWidth(l+"…") > ScreenW-30 && len(l) > 4 {
+			for e.TextWidth(l+"..") > ScreenW-30 && len(l) > 4 {
 				l = l[:len(l)-1]
 			}
-			l += "…"
+			l += ".."
 		}
 		fb.Text(14, oy+4+i*11, l, col, 1)
 	}

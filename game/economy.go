@@ -22,6 +22,7 @@ func (w *World) Price(b *Building, id ItemID, buying bool) int {
 		}
 	}
 	f = e_clamp(f, 0.75, 1.6)
+	f *= w.realmPriceFactor(id)
 	if !buying {
 		f *= 0.45
 	}
@@ -158,6 +159,7 @@ func (w *World) newDay() {
 	w.Say("=== Day %d (%s, %s) ===", day, WeekDays[w.WeekDay()], w.DateString())
 	w.applySeason(false)
 	w.lifeDay()
+	w.realmDay()
 	for _, a := range w.Actors {
 		if a.NPC != nil {
 			a.NPC.decayMemories()
@@ -189,7 +191,11 @@ func (w *World) newDay() {
 	}
 	// a caravan from Kingsbridge every third day
 	if day%3 == 0 && w.Caravan == nil {
-		w.Notices = append(w.Notices, "A merchant caravan from Kingsbridge is expected today.")
+		if why := w.caravanBlocked(day); why != "" {
+			w.Notices = append(w.Notices, "No caravan from Kingsbridge today: "+why+" has closed the road.")
+		} else {
+			w.Notices = append(w.Notices, "A merchant caravan from Kingsbridge is expected today.")
+		}
 	}
 	w.Festival = false
 	if w.IsRestDay() {
@@ -269,7 +275,7 @@ func (w *World) updateWorldRhythm(dm float64) {
 		}
 	}
 	// caravan arrives at 10:00 every third day
-	if w.Day()%3 == 0 && h >= 10 && h < 10.2 && w.Caravan == nil {
+	if w.Day()%3 == 0 && h >= 10 && h < 10.2 && w.Caravan == nil && w.caravanBlocked(w.Day()) == "" {
 		w.spawnCaravan()
 	}
 	if w.Caravan != nil && w.Caravan.Removed {
@@ -339,6 +345,7 @@ func (w *World) spawnCaravan() {
 	w.ByName[a.Name] = a
 	ev := w.NewEvent(EvCaravan, a, nil, "east road", 0.5, false)
 	n.Knows[ev.ID] = true
+	w.deliverNews(w.Day(), true) // the caravan brings word from the wider realm
 	for _, name := range []string{"Oswin Pell", "Marta Hollis", "Bram Ironvale"} {
 		if x := w.ByName[name]; x != nil {
 			x.NPC.Knows[ev.ID] = true

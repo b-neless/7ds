@@ -436,6 +436,7 @@ func (w *World) knockOut(src, t *Actor) {
 			w.questEvent("wolf", t.Name)
 			if t.Map == w.Over && t.Mon.Raid {
 				ev := w.NewEvent(EvHeroic, src, nil, w.placeName(t.X, t.Y), 0.7, false)
+				w.AddFame(6)
 				for _, a := range w.Actors {
 					if a.NPC != nil && a.Map == t.Map && dist(a.X, a.Y, t.X, t.Y) < 14*TS {
 						a.NPC.Knows[ev.ID] = true

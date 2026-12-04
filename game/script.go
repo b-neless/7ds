@@ -266,6 +266,45 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		cm.picking, cm.psel = true, 1
 		ticks(1)
 		shot("t3_character_pick")
+	case "realm":
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 22)
+		g.UI.reset()
+		w := g.W
+		for i := 0; i < 4*DaysPerYear; i++ {
+			w.Clock += 1440
+			w.newDay()
+		}
+		for w.Hour() < 11 {
+			w.Step(1.0 / 60)
+		}
+		g.Cam.init = false
+		ticks(10)
+		mm := &MapMenu{realm: true}
+		g.UI.open(mm)
+		ticks(2)
+		shot("r1_realm_map")
+		g.UI.reset()
+		g.UI.open(&JournalMenu{})
+		ticks(2)
+		jm := g.UI.top().(*JournalMenu)
+		jm.tab = 3
+		ticks(2)
+		shot("r2_chronicle")
+		g.UI.reset()
+		marta := w.ByName["Marta Hollis"]
+		w.Teleport(w.Player, marta.Map, marta.X, marta.Y+30)
+		g.Cam.init = false
+		ticks(10)
+		tp := &TalkPanel{NPC: marta}
+		g.UI.open(tp)
+		ticks(2)
+		for _, q := range []string{"Any news from the kingdoms?", "Is there a war?", "Who rules Hearthmoor?"} {
+			tp.ask(g, q)
+		}
+		ticks(2)
+		shot("r3_realm_talk")
 	case "ui":
 		pd := NewPlayerData()
 

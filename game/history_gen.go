@@ -164,6 +164,7 @@ func (w *World) GenerateHistory() {
 		}
 	}
 	w.Ruler = ruler
+	w.Realm = h.generateRealm(ruler)
 	// Thistledown
 	td := StartYear - 280 - r.Intn(200)
 	tf := h.person()
@@ -369,7 +370,7 @@ func (w *World) checkRelics() {
 		if p.P.Fame == nil {
 			p.P.Fame = map[string]float64{}
 		}
-		p.P.Fame[w.Over.Name] += 40
+		w.AddFame(40)
 		ev := w.NewEvent(EvDiscovery, p, nil, w.Over.Name, 0.9, false)
 		ev.Text = "they found " + rl.Name + "!"
 	}

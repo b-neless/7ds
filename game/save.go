@@ -116,6 +116,7 @@ type SaveData struct {
 	RelicsFound []string
 	DayOffset   int
 	History     []*HistEntry
+	Realm       *Realm
 }
 
 // buildSave captures the whole world as save data.
@@ -126,7 +127,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	}
 	p := w.Player
 	sd := &SaveData{Version: SaveVersion, Seed: w.Seed, Clock: w.Clock, NextID: w.nextID, Weather: *w.Weather, Tiles: map[string]string{},
-		Events: w.Events, Quests: w.Quests, Crime: *w.Crime, Notices: w.Notices, DayOffset: w.DayOffset, History: w.History, Admin: w.Admin}
+		Events: w.Events, Quests: w.Quests, Crime: *w.Crime, Notices: w.Notices, DayOffset: w.DayOffset, History: w.History, Admin: w.Admin, Realm: w.Realm}
 	sd.Crime.Arrest = nil
 	place := p.Map.Name
 	if b := w.BuildingAt(p.Map, p.X, p.Y); b != nil {
@@ -275,6 +276,12 @@ func (g *Game) loadSave(sd *SaveData) error {
 		w.Admin = sd.Admin
 		for _, ci := range w.Admin.Custom {
 			w.addCustomItem(ci)
+		}
+	}
+	if sd.Realm != nil {
+		w.Realm = sd.Realm
+		if k := w.Realm.K("Hearthmoor"); k != nil && k.KnownRuler != "" {
+			w.Ruler = k.KnownRuler
 		}
 	}
 	if sd.History != nil {

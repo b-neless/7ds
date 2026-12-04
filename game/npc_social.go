@@ -506,6 +506,8 @@ func (w *World) eventText(ev *Event, teller *Actor) string {
 		return who + " killed " + victim + "! In cold blood!"
 	case EvDiscovery:
 		return who + " found something remarkable: " + ev.Text
+	case EvRealm:
+		return ev.Text
 	case EvLegend:
 		if ev.Who == 0 {
 			return "There's an old story: " + ev.Text
