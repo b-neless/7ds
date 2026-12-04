@@ -173,6 +173,7 @@ type NPC struct {
 	Hometown  string
 	ApproachCool float64
 	graveDay     int
+	relayT       float64
 	DuelWith     *Actor
 }
 

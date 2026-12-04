@@ -96,6 +96,88 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		for _, l := range w.Log[max(0, len(w.Log)-60):] {
 			fmt.Println(l)
 		}
+	case "ui":
+		pd := NewPlayerData()
+		pd.Race = Sylph
+		pd.Aff = AffEmber
+		pd.Background = 2
+		pd.Look = Look{Race: Sylph, Build: 0, Height: 1, Skin: 0xeef6e0, Hair: HairLong, HairC: 0xe8c46a, Eye: 0x8a4ad0, Top: TopRobe, C1: 0x7a4ab0, C2: 0xd9a23a}
+		g.StartNew("Wren", pd, 99)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Hour() < 10.5 {
+			w.Step(1.0 / 60)
+		}
+		marta := w.ByName["Marta Hollis"]
+		w.Teleport(p, marta.Map, marta.X, marta.Y+30)
+		p.FaceToward(marta.X, marta.Y)
+		g.Cam.init = false
+		ticks(20)
+		g.UI.open(&Wheel{NPC: marta})
+		ticks(5)
+		shot("10_wheel")
+		g.UI.Say(marta, "", w.dayReport(marta))
+		ticks(200)
+		shot("11_dialogue")
+		g.UI.reset()
+		marta.Talking = nil
+		g.UI.open(&ShopMenu{B: w.BuildingByKind(BTavern), Keeper: marta})
+		ticks(3)
+		shot("12_shop")
+		g.UI.reset()
+		g.UI.open(&InventoryMenu{})
+		ticks(3)
+		shot("13_inventory")
+		g.UI.reset()
+		g.UI.open(&JournalMenu{tab: 1})
+		ticks(3)
+		shot("14_journal")
+		g.UI.reset()
+		g.UI.open(&MapMenu{})
+		ticks(3)
+		shot("15_map")
+		g.UI.reset()
+		// combat in the woods
+		x, y := tileCenter(30, 22)
+		w.Teleport(p, w.Over, x, y)
+		g.Cam.init = false
+		for i := 0; i < 3; i++ {
+			w.SpawnWolf(w.Over, x+60+float64(i)*20, y-30+float64(i)*25, i == 2, false, false)
+		}
+		ticks(60 * 2)
+		p.FaceToward(x+80, y)
+		w.Cast(p, false, 1, 0)
+		ticks(14)
+		shot("16_combat")
+		ticks(60 * 4)
+		shot("17_fire")
+		g.UI.open(&PauseMenu{})
+		ticks(3)
+		shot("18_pause")
+		g.UI.reset()
+		g.UI.open(&SettingsMenu{})
+		ticks(3)
+		shot("19_settings")
+		g.UI.reset()
+		// festival evening on Restday
+		for _, a := range w.Actors {
+			if a.Mon != nil {
+				a.Removed = true
+			}
+		}
+		p.HP = p.MaxHP
+		w.Teleport(p, w.Maps["kettle_up"], p.X, p.Y)
+		x, y = tileCenter(6, 6)
+		w.Teleport(p, w.Maps["kettle_up"], x, y)
+		for w.WeekDay() != 6 || w.Hour() < 19 {
+			w.Step(1.0 / 60)
+		}
+		x, y = tileCenter(60, 47)
+		w.Teleport(p, w.Over, x, y)
+		g.Cam.init = false
+		ticks(60 * 3)
+		shot("20_festival")
 	default:
 		return fmt.Errorf("unknown script %q", name)
 	}

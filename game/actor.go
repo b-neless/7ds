@@ -80,6 +80,8 @@ type Actor struct {
 	PathFail bool
 	Talking  *Actor
 	Big      bool
+	res      []*Spot
+	ghostEnd bool
 }
 
 func (a *Actor) Pos() (float64, float64) { return a.X, a.Y }
@@ -211,6 +213,12 @@ func (w *World) moveBy(a *Actor, dx, dy float64) bool {
 		}
 		return true
 	}
+	if !a.Ghost && !free(a.X, a.Y) {
+		// already overlapping something solid: let them walk out
+		a.X += dx
+		a.Y += dy
+		return true
+	}
 	if dx != 0 {
 		if free(a.X+dx, a.Y) {
 			a.X += dx
@@ -218,7 +226,7 @@ func (w *World) moveBy(a *Actor, dx, dy float64) bool {
 		} else {
 			// slide around corners
 			for _, s := range []float64{-1, 1} {
-				if free(a.X+dx, a.Y+s*1.5) && math.Abs(dy) < 0.01 {
+				if free(a.X+dx, a.Y+s*1.5) && free(a.X, a.Y+s) && math.Abs(dy) < 0.01 {
 					a.Y += s * 1.0
 					break
 				}
@@ -231,7 +239,7 @@ func (w *World) moveBy(a *Actor, dx, dy float64) bool {
 			moved = true
 		} else {
 			for _, s := range []float64{-1, 1} {
-				if free(a.X+s*1.5, a.Y+dy) && math.Abs(dx) < 0.01 {
+				if free(a.X+s*1.5, a.Y+dy) && free(a.X+s, a.Y) && math.Abs(dx) < 0.01 {
 					a.X += s * 1.0
 					break
 				}
@@ -255,10 +263,20 @@ func (w *World) Teleport(a *Actor, m *Map, x, y float64) {
 	}
 }
 
+func (w *World) reserve(a *Actor, s *Spot) {
+	s.Res = a
+	for _, x := range a.res {
+		if x == s {
+			return
+		}
+	}
+	a.res = append(a.res, s)
+}
+
 // SitOn seats an actor at an object's spot.
 func (w *World) SitOn(a *Actor, o *Object, spot int) {
 	s := o.Spots[spot]
-	s.Res = a
+	w.reserve(a, s)
 	a.Seat = o
 	a.SeatSpot = spot
 	a.X, a.Y = o.SpotPos(spot)
@@ -300,6 +318,37 @@ func (w *World) StandUp(a *Actor) {
 		if best.X >= 0 {
 			a.X, a.Y = tileCenter(best.X, best.Y)
 		}
+	}
+	w.Unstick(a)
+}
+
+// Unstick moves an actor standing inside something solid to the nearest
+// free tile (preferring the same building).
+func (w *World) Unstick(a *Actor) {
+	m := a.Map
+	tx, ty := a.TileXY()
+	if w.canEnter(a, m, tx, ty) || a.Seat != nil {
+		return
+	}
+	gb := m.BldAt(tx, ty)
+	best, bd := pt{-1, -1}, 1e9
+	for dy := -4; dy <= 4; dy++ {
+		for dx := -4; dx <= 4; dx++ {
+			x, y := tx+dx, ty+dy
+			if !w.canEnter(a, m, x, y) {
+				continue
+			}
+			d := float64(dx*dx + dy*dy)
+			if m.BldAt(x, y) != gb {
+				d += 50
+			}
+			if d < bd {
+				bd, best = d, pt{x, y}
+			}
+		}
+	}
+	if best.X >= 0 {
+		a.X, a.Y = tileCenter(best.X, best.Y)
 	}
 }
 

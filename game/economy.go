@@ -108,8 +108,12 @@ func (w *World) ShopKeeper(b *Building) *Actor {
 		if a.NPC == nil || a.KO || a.Sleeping {
 			continue
 		}
-		if a.NPC.Work == b && a.NPC.Act != nil && a.NPC.Act.Kind == ActWork && w.BuildingAt(a.Map, a.X, a.Y) == b {
-			return a
+		if a.NPC.Work == b && a.NPC.Act != nil && a.NPC.Act.Kind == ActWork {
+			ox, oy := b.Outside()
+			dx, dy := tileCenter(ox, oy)
+			if w.BuildingAt(a.Map, a.X, a.Y) == b || (a.Map == b.Map && dist(a.X, a.Y, dx, dy) < 3*TS) {
+				return a
+			}
 		}
 	}
 	return nil

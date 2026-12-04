@@ -98,8 +98,13 @@ func (w *World) updateNPC(a *Actor, dt float64) {
 	if n.Act != nil {
 		w.runActivity(a, dt, dm)
 	}
-	if n.Tier == 1 {
-		w.ambientSocial(a)
+	w.ambientSocial(a)
+	// wardens on duty notice monsters by themselves
+	if n.Role == RoleWarden && !a.Sleeping && (w.Tick+a.ID)%30 == 0 && n.Act != nil && n.Act.Kind != ActRespond && n.Act.Kind != ActPursue {
+		if m := w.monsterNear(a, 9*TS); m != nil {
+			a.Say(pickStr(w, "Wolf! Stand back!", "Beast in the village!", "I've got it!"), 2.5)
+			w.SetActivity(a, w.planRespond(a, m))
+		}
 	}
 	// default animation
 	if a.AnimLock <= 0 {
@@ -202,15 +207,18 @@ func (w *World) endActivity(a *Actor) {
 }
 
 func (w *World) releaseSpots(a *Actor) {
-	for _, m := range w.MapList {
-		for _, o := range m.Objects {
-			for _, s := range o.Spots {
-				if s.Res == a && !(a.Seat == o) {
-					s.Res = nil
-				}
-			}
+	keep := a.res[:0]
+	for _, s := range a.res {
+		if s.Res != a {
+			continue
 		}
+		if a.Seat != nil && a.Seat.Spots[a.SeatSpot] == s {
+			keep = append(keep, s)
+			continue
+		}
+		s.Res = nil
 	}
+	a.res = keep
 }
 
 // SetActivity replaces an NPC's current activity.
@@ -242,6 +250,20 @@ func outdoorsAct(k ActKind) bool {
 	switch k {
 	case ActRelax, ActStroll, ActPlay, ActFestival, ActGrave, ActWander:
 		return true
+	}
+	return false
+}
+
+// outdoorsFor reports whether doing k keeps this NPC outside.
+func (w *World) outdoorsFor(a *Actor, k ActKind) bool {
+	if outdoorsAct(k) {
+		return true
+	}
+	if k == ActWork {
+		switch a.NPC.Role {
+		case RoleFarmer, RoleWoodcutter, RoleHerbalist, RoleFisher:
+			return true
+		}
 	}
 	return false
 }
@@ -299,7 +321,7 @@ func (w *World) chooseActivity(a *Actor) {
 	if act == nil {
 		act = w.planWander(a)
 	}
-	if w.Weather.Raining() && outdoorsAct(act.Kind) && !w.rainproof(a) {
+	if w.Weather.Raining() && w.outdoorsFor(a, act.Kind) && !w.rainproof(a) {
 		if s := w.planShelter(a); s != nil {
 			act = s
 		}
@@ -319,6 +341,10 @@ func (w *World) reconsider(a *Actor) {
 	// schedule changed (e.g. work hours ended)
 	switch cur.Kind {
 	case ActWork:
+		if w.Weather.Raining() && w.outdoorsFor(a, ActWork) && !w.rainproof(a) && w.BuildingAt(a.Map, a.X, a.Y) == nil {
+			cur.Done = true
+			return
+		}
 		if blk != ActWork || (w.IsRestDay() && n.Role != RoleInnkeeper && n.Role != RoleCook && n.Role != RoleBard && n.Role != RolePriest && n.Role != RoleWarden) {
 			cur.Done = true
 			return
@@ -349,7 +375,7 @@ func (w *World) reconsider(a *Actor) {
 		cur.Done = true
 		return
 	}
-	if w.Weather.Raining() && outdoorsAct(cur.Kind) && !w.rainproof(a) && w.BuildingAt(a.Map, a.X, a.Y) == nil {
+	if w.Weather.Raining() && w.outdoorsFor(a, cur.Kind) && !w.rainproof(a) && w.BuildingAt(a.Map, a.X, a.Y) == nil {
 		cur.Done = true
 		return
 	}
@@ -420,10 +446,16 @@ func (w *World) runActivity(a *Actor, dt, dm float64) {
 				return
 			}
 			st.Spot = idx
-			o.Spots[idx].Res = a
+			if a.Seat == o && a.SeatSpot == idx {
+				next()
+				return
+			}
+			w.reserve(a, o.Spots[idx])
 			x, y := o.SpotPos(idx)
-			if !w.GoTo(a, o.Map, x, y) {
-				o.Spots[idx].Res = nil
+			if !w.GoToSpot(a, o.Map, x, y) {
+				if a.Seat != o {
+					o.Spots[idx].Res = nil
+				}
 				act.Failed = true
 				return
 			}
@@ -442,7 +474,9 @@ func (w *World) runActivity(a *Actor, dt, dm float64) {
 			}
 			next()
 		} else if a.PathFail {
-			o.Spots[st.Spot].Res = nil
+			if a.Seat != o {
+				o.Spots[st.Spot].Res = nil
+			}
 			act.Failed = true
 		}
 	case SUse:
@@ -558,7 +592,7 @@ func pickStr(w *World, opts ...string) string { return opts[w.Rng.Intn(len(opts)
 // ambientSocial handles greetings and spontaneous conversations.
 func (w *World) ambientSocial(a *Actor) {
 	n := a.NPC
-	if (w.Tick+a.ID)%20 != 0 || a.Sleeping || n.Conv != nil || a.Talking != nil {
+	if (w.Tick+a.ID)%20 > 3 || a.Sleeping || n.Conv != nil || a.Talking != nil {
 		return
 	}
 	for _, b := range w.Actors {

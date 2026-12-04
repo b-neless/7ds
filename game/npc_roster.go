@@ -259,6 +259,7 @@ func (w *World) spawnNPC(d npcDef) *Actor {
 			w.SitOn(a, n.Bed, n.BedSpot)
 		} else {
 			a.Y += 40
+			w.Unstick(a)
 		}
 	} else if n.Home != nil {
 		a.X, a.Y = n.Home.Center()

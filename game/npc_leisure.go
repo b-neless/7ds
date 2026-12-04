@@ -442,9 +442,29 @@ func (w *World) react(a *Actor, st *Stimulus) {
 		if a.Sleeping && st.Severity < 0.8 {
 			return
 		}
-		if warden && n.Act != nil && n.Act.Kind != ActPursue && n.Act.Kind != ActRespond {
-			w.SetActivity(a, w.planInvestigate(a, st.Map, st.X, st.Y))
+		if warden && (n.Act == nil || (n.Act.Kind != ActPursue && n.Act.Kind != ActRespond && n.Act.Kind != ActInvestigate)) {
+			if a.Sleeping {
+				w.StandUp(a)
+			}
+			tx, ty := st.Target()
+			w.SetActivity(a, w.planInvestigate(a, st.Map, tx, ty))
 		} else if !warden {
+			// pass the alarm along: news travels by voice
+			if st.Severity >= 0.8 && w.Clock-n.relayT > 3 && n.Role != RoleChild {
+				n.relayT = w.Clock
+				tx, ty := st.Target()
+				if a.BubbleT <= 0 {
+					a.Say(pickStr(w, "Wardens! Trouble by the "+w.placeName(tx, ty)+"!", "Help! Someone fetch the Wardens!"), 2.5)
+				}
+				w.Broadcast(&Stimulus{Kind: StShout, Map: a.Map, X: a.X, Y: a.Y, TX: tx, TY: ty, Radius: 16 * TS, Actor: a, Severity: st.Severity * 0.95})
+				// one brave soul runs to fetch a Warden
+				if n.Tr.Brave >= 0.5 && n.Role != RoleElder && (w.alarmRunner == nil || w.alarmRunner.NPC.Act == nil || w.alarmRunner.NPC.Act.Kind != ActReport) {
+					if act := w.planFetchWarden(a, st.Map, tx, ty); act != nil {
+						w.alarmRunner = a
+						w.SetActivity(a, act)
+					}
+				}
+			}
 			n.Emo.Fear = math.Min(1, n.Emo.Fear+0.15*st.Severity)
 			a.FaceToward(st.X, st.Y)
 			if a.BubbleT <= 0 && w.Rng.Chance(0.5) {
@@ -468,6 +488,7 @@ func (w *World) react(a *Actor, st *Stimulus) {
 		} else if n.Emo.Fear > 0.25 {
 			if a.BubbleT <= 0 {
 				a.Say(pickStr(w, "Wolves! Run!", "Help! Wardens!", "Get inside!", "Eek!"), 2.5)
+				w.Broadcast(&Stimulus{Kind: StShout, Map: a.Map, X: a.X, Y: a.Y, TX: st.X, TY: st.Y, Radius: 16 * TS, Actor: a, Severity: 0.9})
 			}
 			w.SetActivity(a, w.planFlee(a, st.X, st.Y))
 			n.Remember(w, MemWolves, 0, 0.6, "wolves came into the village")
@@ -547,9 +568,41 @@ func (w *World) planInvestigate(a *Actor, m *Map, x, y float64) *Activity {
 			a.Dir = w.Rng.Intn(4)
 		}
 		w.wardenLook(a)
+		if m := w.monsterNear(a, 10*TS); m != nil {
+			w.SetActivity(a, w.planRespond(a, m))
+		}
 	}, nil))
 	act.Interruptible = true
 	return act
+}
+
+func (w *World) planFetchWarden(a *Actor, m *Map, tx, ty float64) *Activity {
+	wd := w.nearestWarden(a)
+	if wd == nil || wd.Map != a.Map {
+		return nil
+	}
+	act := newAct(ActReport, "running for the Wardens", &Step{Kind: SFollow, Who: wd, Run: true, Dur: 120, Fx: func(w *World, a *Actor) bool {
+		a.Say("Wolves by the "+w.placeName(tx, ty)+"! Hurry!", 3)
+		if wd.Sleeping {
+			w.StandUp(wd)
+		}
+		if wd.NPC.Act == nil || (wd.NPC.Act.Kind != ActRespond && wd.NPC.Act.Kind != ActPursue) {
+			wd.Say("On my way!", 2)
+			w.SetActivity(wd, w.planInvestigate(wd, m, tx, ty))
+		}
+		return true
+	}}, use(AnIdle, HNone, 2, nil))
+	act.Interruptible = false
+	return act
+}
+
+func (w *World) monsterNear(a *Actor, r float64) *Actor {
+	for _, m := range w.Actors {
+		if m.Mon != nil && !m.Removed && m.Map == a.Map && dist(m.X, m.Y, a.X, a.Y) < r && w.LineOfSight(a.Map, a.X, a.Y-14, m.X, m.Y-10) {
+			return m
+		}
+	}
+	return nil
 }
 
 func (w *World) planRespond(a *Actor, target *Actor) *Activity {

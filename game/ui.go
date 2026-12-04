@@ -281,7 +281,7 @@ func (m *TitleMenu) Draw(g *Game, fb *Img) {
 	fb.TextCentered(ScreenW/2, y+40, "Book I: The Thistledown Chronicles", e.Hex(0xf0e0c0), 1)
 	panel(fb, ScreenW/2-66, 200, 132, 124)
 	m.l.draw(fb, uiInk)
-	fb.Text(6, ScreenH-12, "v0.3 · an original fan-made fantasy · offline single-player", e.Hex(0xc8b898), 1)
+	fb.Text(6, ScreenH-12, "v0.1.0 · original fantasy RPG · offline single-player", e.Hex(0xc8b898), 1)
 }
 
 // ---------------------------------------------------------------------------
@@ -1590,9 +1590,9 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 			fb.Text(dx+80, 94, "Mood: "+mood, uiInk, 1)
 			fb.Text(dx+80, 106, fmt.Sprintf("Opinion of you: %+.0f  Trust %.0f  Respect %.0f", r.Aff, r.Trust, r.Respect), uiInk, 1)
 			for i, l := range e.Wrap(n.Bio, 290) {
-				fb.Text(dx, 136+i*10, l, uiInk, 1)
+				fb.Text(dx, 152+i*10, l, uiInk, 1)
 			}
-			y := 172
+			y := 182
 			fb.Text(dx, y, "Remembers about you:", uiInk2, 1)
 			cnt := 0
 			for _, mm := range n.Mem {
@@ -1604,7 +1604,7 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 			if cnt == 0 {
 				fb.Text(dx+6, y+12, "- nothing in particular yet", uiInk2, 1)
 			}
-			y += 64
+			y += 56
 			fb.Text(dx, y, "Close to:", uiInk2, 1)
 			type kv struct {
 				id  int

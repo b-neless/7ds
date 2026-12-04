@@ -437,6 +437,8 @@ type World struct {
 	Spawns    float64
 	wolfT     float64
 	thaw      []thawCell
+	alarmRunner *Actor
+	NoSpread    bool
 	evtT      float64
 }
 

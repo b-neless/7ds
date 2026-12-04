@@ -36,21 +36,28 @@ func (w *World) FindPath(a *Actor, m *Map, sx, sy, gx, gy int, avoid *pt) []pt {
 		return nil
 	}
 	if !w.canEnter(a, m, gx, gy) {
-		// pick the nearest enterable tile around the goal
-		found := false
-		for r := 1; r <= 3 && !found; r++ {
-			for dy := -r; dy <= r && !found; dy++ {
-				for dx := -r; dx <= r && !found; dx++ {
-					if w.canEnter(a, m, gx+dx, gy+dy) {
-						gx, gy = gx+dx, gy+dy
-						found = true
-					}
+		// pick the nearest enterable tile around the goal, in the same building
+		gb := m.BldAt(gx, gy)
+		best, bd := pt{-1, -1}, 1e9
+		for dy := -3; dy <= 3; dy++ {
+			for dx := -3; dx <= 3; dx++ {
+				x, y := gx+dx, gy+dy
+				if !w.canEnter(a, m, x, y) {
+					continue
+				}
+				d := float64(dx*dx + dy*dy)
+				if m.BldAt(x, y) != gb || (gb >= 0 && !w.Buildings[gb].Inside(x, y)) {
+					d += 100
+				}
+				if d < bd {
+					bd, best = d, pt{x, y}
 				}
 			}
 		}
-		if !found {
+		if best.X < 0 {
 			return nil
 		}
+		gx, gy = best.X, best.Y
 	}
 	ps := scratch[m]
 	if ps == nil || len(ps.g) != m.W*m.H {
@@ -162,10 +169,37 @@ func (w *World) portalRoute(from, to *Map) *Portal {
 
 // GoTo sets a navigation goal (any map). Returns false if unreachable.
 func (w *World) GoTo(a *Actor, m *Map, x, y float64) bool {
+	a.ghostEnd = false
+	// plain destinations always land on a free tile
+	if tx, ty := int(x)/TS, int(y)/TS; !w.canEnter(a, m, tx, ty) {
+		best, bd := pt{-1, -1}, 1e9
+		for dy := -3; dy <= 3; dy++ {
+			for dx := -3; dx <= 3; dx++ {
+				if w.canEnter(a, m, tx+dx, ty+dy) && m.BldAt(tx+dx, ty+dy) == m.BldAt(tx, ty) {
+					if d := float64(dx*dx + dy*dy); d < bd {
+						bd, best = d, pt{tx + dx, ty + dy}
+					}
+				}
+			}
+		}
+		if best.X >= 0 {
+			x, y = tileCenter(best.X, best.Y)
+		}
+	}
 	a.GoalMap, a.GoalX, a.GoalY = m, x, y
 	a.HasGoal = true
 	a.repaths = 0
 	a.PathFail = false
+	return w.repath(a, nil)
+}
+
+// GoToSpot targets an exact furniture spot (may be on a blocked tile).
+func (w *World) GoToSpot(a *Actor, m *Map, x, y float64) bool {
+	a.GoalMap, a.GoalX, a.GoalY = m, x, y
+	a.HasGoal = true
+	a.repaths = 0
+	a.PathFail = false
+	a.ghostEnd = true
 	return w.repath(a, nil)
 }
 
@@ -252,7 +286,7 @@ func (w *World) Navigate(a *Actor, dt, speed float64) bool {
 	ox, oy := a.X, a.Y
 	vx, vy := dx/d*step, dy/d*step
 	saved := a.Ghost
-	if final && d < 20 {
+	if final && a.ghostEnd && d < 52 && w.LineOfSight(a.Map, a.X, a.Y-4, tx, ty-4) {
 		a.Ghost = true // allow stepping onto furniture spots
 	}
 	w.moveBy(a, vx, vy)
@@ -275,9 +309,8 @@ func (w *World) Navigate(a *Actor, dt, speed float64) bool {
 				return false
 			}
 			if !w.repath(a, av) {
-				// nudge out of corners
-				a.X += float64(w.Rng.Intn(5) - 2)
-				a.Y += float64(w.Rng.Intn(5) - 2)
+				// nudge out of corners (with collision)
+				w.moveBy(a, float64(w.Rng.Intn(5)-2), float64(w.Rng.Intn(5)-2))
 			}
 		}
 	} else {

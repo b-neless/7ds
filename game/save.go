@@ -312,6 +312,8 @@ func (g *Game) Load(slot int) error {
 		n.Act = nil
 		if as.Sleeping && n.Bed != nil && n.Bed.Map == a.Map {
 			w.SitOn(a, n.Bed, n.BedSpot)
+		} else {
+			w.Unstick(a)
 		}
 	}
 	g.attach(w)

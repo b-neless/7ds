@@ -301,7 +301,7 @@ func (w *World) updateFires(dt float64) {
 		if f.spread <= 0 && f.Life > 2 {
 			f.spread = 1.2 + w.Rng.Float()
 			d := [][2]int{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}[w.Rng.Intn(4)]
-			if w.Rng.Chance(0.55 - w.Weather.Rain*0.5) {
+			if !w.NoSpread && w.Rng.Chance(0.55-w.Weather.Rain*0.5) {
 				w.Ignite(f.Map, f.TX+d[0], f.TY+d[1])
 			}
 		}
@@ -373,4 +373,12 @@ type Stimulus struct {
 	NeedLOS  bool
 	Event    *Event
 	Crime    CrimeKind
+	TX, TY   float64 // where the trouble is, if different from the source
+}
+
+func (s *Stimulus) Target() (float64, float64) {
+	if s.TX != 0 || s.TY != 0 {
+		return s.TX, s.TY
+	}
+	return s.X, s.Y
 }

@@ -125,6 +125,9 @@ func (g *Game) Update() {
 	dt := 1.0 / 60
 	g.Time += dt
 	in := g.In
+	if g.W != nil {
+		g.W.NoSpread = !g.Set.FireSpread
+	}
 	defer in.EndTick()
 	if g.fade > 0 {
 		g.fade = math.Max(0, g.fade-dt*1.5)
@@ -228,6 +231,7 @@ func (w *World) Step(dt float64) {
 		w.checkBoss()
 	}
 	w.updateWorldRhythm(dm)
+	w.Flash = math.Max(0, w.Flash-dt*4)
 	for _, m := range w.MapList {
 		if m != w.Player.Map && w.Tick%8 != 0 {
 			continue

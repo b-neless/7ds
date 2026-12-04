@@ -764,6 +764,15 @@ func (w *World) wilderness(m *Map, sd uint32) {
 		return dx*dx+dy*dy < 1
 	}
 	treeAt := map[int]bool{}
+	keep := map[int]bool{}
+	for _, o := range m.Objects {
+		ox, oy := int(o.X)/TS, int(o.Y-1)/TS
+		for dy := -1; dy <= 2; dy++ {
+			for dx := -1; dx <= 1; dx++ {
+				keep[(oy+dy)*m.W+ox+dx] = true
+			}
+		}
+	}
 	near := func(x, y, rr int) bool {
 		for dy := -rr; dy <= rr; dy++ {
 			for dx := -rr; dx <= rr; dx++ {
@@ -780,7 +789,7 @@ func (w *World) wilderness(m *Map, sd uint32) {
 			if t != TGrass && t != TPlateau {
 				continue
 			}
-			if occupied(x, y) || m.At(x, y+1) == TDirt || m.At(x, y-1) == TDirt || m.At(x+1, y) == TDirt || m.At(x-1, y) == TDirt || m.At(x, y+1) == TCliff {
+			if occupied(x, y) || keep[y*m.W+x] || m.At(x, y+1) == TDirt || m.At(x, y-1) == TDirt || m.At(x+1, y) == TDirt || m.At(x-1, y) == TDirt || m.At(x, y+1) == TCliff {
 				continue
 			}
 			n := e.FBM(float64(x)*0.08, float64(y)*0.08, 3, sd+40)

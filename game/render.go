@@ -603,7 +603,6 @@ func (g *Game) DrawWorld(fb *Img) {
 			f *= 0.25
 		}
 		view.BlendRect(0, 0, vw, vh, e.WithAlpha(0xf0f4ff, uint8(e.Clamp(f*150, 0, 255))))
-		w.Flash = math.Max(0, w.Flash-1.0/60*4)
 	}
 
 	// upscale into the framebuffer
@@ -711,6 +710,15 @@ func (g *Game) applyLighting(view *Img, m *Map, vx0, vy0 int) {
 			}
 		}
 	}
+	rowR := make([]float32, lw)
+	rowG := make([]float32, lw)
+	rowB := make([]float32, lw)
+	cap13 := func(v float32) float32 {
+		if v > 1.3 {
+			return 1.3
+		}
+		return v
+	}
 	for y := 0; y < vh; y++ {
 		fy := float32(y) / lightCell
 		j := int(fy)
@@ -718,25 +726,22 @@ func (g *Game) applyLighting(view *Img, m *Map, vx0, vy0 int) {
 		if j >= lh-1 {
 			j, ty = lh-2, 1
 		}
-		row := view.Pix[y*vw:]
-		for x := 0; x < vw; x++ {
-			fx := float32(x) / lightCell
-			i := int(fx)
-			tx := fx - float32(i)
+		k0, k1 := j*lw, (j+1)*lw
+		for i := 0; i < lw; i++ {
+			rowR[i] = cap13(R.lr[k0+i] + (R.lr[k1+i]-R.lr[k0+i])*ty)
+			rowG[i] = cap13(R.lg[k0+i] + (R.lg[k1+i]-R.lg[k0+i])*ty)
+			rowB[i] = cap13(R.lb[k0+i] + (R.lb[k1+i]-R.lb[k0+i])*ty)
+		}
+		row := view.Pix[y*vw : y*vw+vw]
+		for x := range row {
+			i := x / lightCell
+			tx := float32(x%lightCell) / lightCell
 			if i >= lw-1 {
 				i, tx = lw-2, 1
 			}
-			k := j*lw + i
-			l := func(a []float32) float32 {
-				top := a[k] + (a[k+1]-a[k])*tx
-				bot := a[k+lw] + (a[k+lw+1]-a[k+lw])*tx
-				v := top + (bot-top)*ty
-				if v > 1.3 {
-					v = 1.3
-				}
-				return v
-			}
-			lr, lg, lb := l(R.lr), l(R.lg), l(R.lb)
+			lr := rowR[i] + (rowR[i+1]-rowR[i])*tx
+			lg := rowG[i] + (rowG[i+1]-rowG[i])*tx
+			lb := rowB[i] + (rowB[i+1]-rowB[i])*tx
 			c := row[x]
 			r := float32(c>>16&255) * lr
 			gg := float32(c>>8&255) * lg
@@ -790,17 +795,14 @@ func (g *Game) drawWeather(view *Img, m *Map) {
 			}
 		}
 	}
-	if w.Weather.Fog > 0.02 {
+	if w.Weather.Fog > 0.05 {
 		f := w.Weather.Fog
-		for y := 0; y < view.H; y += 2 {
-			for x := 0; x < view.W; x += 2 {
+		const bs = 6
+		for y := 0; y < view.H; y += bs {
+			for x := 0; x < view.W; x += bs {
 				n := e.ValueNoise((float64(x+g.R.ox)+g.Time*6)*0.012, float64(y+g.R.oy)*0.018, 5)
 				a := uint8(e.Clamp((n*0.8+0.2)*f*150, 0, 200))
-				col := e.WithAlpha(0xd8dce4, a)
-				view.Blend(x, y, col)
-				view.Blend(x+1, y, col)
-				view.Blend(x, y+1, col)
-				view.Blend(x+1, y+1, col)
+				view.BlendRect(x, y, bs, bs, e.WithAlpha(0xd8dce4, a))
 			}
 		}
 	}
