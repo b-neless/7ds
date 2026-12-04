@@ -89,7 +89,7 @@ Environment:
 | SIN hourly rewind and alternate realities | `TestSinRewindAndRealities` | **Passed** |
 | SIN possession and the life viewer | `TestSinPossessionAndLifeViewer` | **Passed** |
 
-Visual checks for the new systems come from scripted screenshots: `-script craft` (workbench, recipes, timing bar), `-script talk` (typed conversation, character sheet, iron arm), `-script realm` (realm map, chronicle, realm talk, bookshelf, an open book), `-script create` (new peoples), `-script sin`, `-script vistas`, `-script vaults` (the steps by the ruin, the vaults and their guardian), `-script guilds` (notice board, guilds and companies).
+Visual checks come from scripted screenshots of the 3D renderer (measured at about 2.5–4 ms per frame on the build machine at 320×180 internal, 2× upscaled): `-script vistas` (street, plaza and fountain, ledges and stairs, chapel, river crossing, farm, forest, cottages, night, winter, ruins), `-script tour` (tavern interior cutaway, night, rain, mine), `-script ui` (dialogue, inventory, journal, map, settings), `-script craft` (workbench, recipes, timing bar), `-script talk` (typed conversation, character sheet, iron arm), `-script realm` (realm map, chronicle, realm talk, bookshelf, an open book), `-script create` (new peoples), `-script sin`, `-script vistas`, `-script vaults` (the steps by the ruin, the vaults and their guardian), `-script guilds` (notice board, guilds and companies).
 
 ## Windows self-test (GitHub Actions, clean `windows-latest`)
 
