@@ -77,7 +77,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Innate magic: 6 affinities × 2 spells with environment effects and mastery | Done | |
 | Valor (Arcana+Vigor+Resolve), base/equipped/temporary, Insight readings with suppression | Done | |
 | Diminishing returns vs weak enemies | Done | |
-| Warden ranks | Partial | Rank 1 via the prologue; higher ranks defined but no exams yet |
+| Warden ranks | Done | Rank 1 via the prologue; higher ranks by the Captain's exam once your Valor qualifies |
 | Crime: theft, trespass, assault, vandalism; 5 notoriety levels; fines, jail, resisting, knights | Done | |
 | Sparring duels | Done | |
 | Inventory with categories, 10-slot hotbar, equipment slots, character sheet | Done | About 70 items, not 1000 |
@@ -144,7 +144,7 @@ How the current build measures against the full Everwoven specification (*The Li
 | Magic profiles and 40 disciplines, training, schools, transformations | Partial (every person has a magic profile with rare gifts; 6 affinities × 2 spells for the player) | M9 |
 | Injuries by body location, missing limbs, prosthetics | Done | M4, M9 |
 | Seven original relics | Done (each hidden where its generated history says; different per world) | M9 |
-| Banks, regional prices, businesses, hundreds of jobs | Partial (13 working occupations, shop prices that move with wars and plagues; no banks) | M10 |
+| Banks, regional prices, businesses, hundreds of jobs | Partial (Oswin's strongbox: deposits with interest, loans and debt; 13 working occupations; prices that move with wars and plagues; no businesses rising and failing) | M10 |
 | Crafting with quality, cooking/fishing minigames | Partial (crafting timing game with masterworks; fishing is timed; no cooking minigame) | M10 |
 | Housing, building and functional furniture | Partial (buy or inherit a house; 10 furniture kits that work; no construction) | M10 |
 | Crime, witnesses, wanted levels | Done at village scale | M11 adds evidence and investigations |

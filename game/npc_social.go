@@ -513,6 +513,8 @@ func (w *World) plainEventText(ev *Event, teller *Actor) string {
 		return who + " found something remarkable: " + ev.Text
 	case EvRealm:
 		return ev.Text
+	case EvPromotion:
+		return who + " was made " + ev.Text + " by the Wardens!"
 	case EvCourt:
 		if ev.Text == "engaged" {
 			return who + " and " + victim + " are engaged! A Restday wedding!"

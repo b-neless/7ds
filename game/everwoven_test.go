@@ -1566,3 +1566,74 @@ func TestRumoursDistortAndHaveSources(t *testing.T) {
 		t.Fatal("the wrongly blamed suffered nothing")
 	}
 }
+
+// Warden ranks: the Captain examines you when your Valor is enough; beat
+// her in a spar and you're promoted.
+func TestWardenPromotionExam(t *testing.T) {
+	w := newTestWorld(t)
+	p := w.Player
+	rhea := w.ByName["Captain Rhea Stonehart"]
+	p.P.Rank = 1
+	p.P.RankExam = true
+	w.StartSpar(p, rhea)
+	w.endSpar(rhea, p) // she wins
+	if p.P.Rank != 1 || p.P.RankExam {
+		t.Fatal("promoted after losing the exam")
+	}
+	p.P.RankExam = true
+	w.StartSpar(p, rhea)
+	w.endSpar(p, rhea)
+	if p.P.Rank != 2 {
+		t.Fatal("not promoted after beating the Captain")
+	}
+	heard := false
+	for _, ev := range w.Events {
+		if ev.Kind == EvPromotion && w.ByName["Tobin Reed"].NPC.Knows[ev.ID] {
+			heard = true
+		}
+	}
+	if !heard {
+		t.Fatal("the other Wardens didn't hear about the promotion")
+	}
+}
+
+// Banking: deposits survive a knockout and earn interest; loans must be repaid.
+func TestBanking(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	oswin := w.ByName["Oswin Pell"]
+	p.Coins = 500
+	w.Deposit(400)
+	if p.Coins != 100 || p.P.Bank != 400 {
+		t.Fatal("deposit failed")
+	}
+	g.recoverFromKO()
+	if p.P.Bank != 400 {
+		t.Fatal("a knockout touched the strongbox")
+	}
+	for i := 0; i < 10; i++ {
+		w.Clock += 1440
+		w.newDay()
+	}
+	if p.P.Bank <= 400 {
+		t.Fatal("no interest after ten days")
+	}
+	if msg := w.Borrow(oswin); p.P.Loan != 0 && oswin.NPC.R(p.ID).Trust < 15 && oswin.NPC.R(p.ID).Aff < 30 {
+		t.Fatalf("lent to a stranger: %q", msg)
+	}
+	oswin.NPC.R(p.ID).Trust = 40
+	coins := p.Coins
+	w.Borrow(oswin)
+	if p.Coins != coins+loanAmount || p.P.Loan <= loanAmount {
+		t.Fatal("loan not given with interest owed")
+	}
+	// let it go unpaid
+	for i := 0; i < loanDays+12; i++ {
+		w.Clock += 1440
+		w.newDay()
+	}
+	if p.P.Loan != 0 || w.Crime.Bounty <= 0 {
+		t.Fatal("an unpaid debt never reached the Wardens")
+	}
+}

@@ -1,6 +1,7 @@
 package game
 
 import (
+	"fmt"
 	"math"
 
 	e "github.com/b-neless/7ds/engine"
@@ -559,12 +560,19 @@ func (w *World) endSpar(winner, loser *Actor) {
 		n.Knows[ev.ID] = true
 		w.questEvent("spar", npc.Name)
 		w.Toast("You won the sparring match!", 0xffe060)
+		if p.P.RankExam && npc.Name == "Captain Rhea Stonehart" {
+			w.Promote(npc)
+		}
 	} else {
 		npc.Say(pickStr(w, "Not bad. Train harder.", "Get up. You'll do better next time.", "Ha! Back to the dummies with you."), 3.5)
 		n.Remember(w, MemDuelWon, p.ID, 0.4, "lost a sparring match to me")
 		w.Grow(p, "resolve", 0.5, w.ValorOf(npc))
 		w.Toast("You lost the sparring match.", 0xffa060)
+		if p.P.RankExam {
+			npc.Say("You're not ready. Train, and come back.", 4)
+		}
 	}
+	p.P.RankExam = false
 }
 
 // ---------------------------------------------------------------------------
@@ -939,4 +947,27 @@ func (w *World) maintainWildlife() {
 		k++
 	}
 	w.Actors = w.Actors[:k]
+}
+
+// Promote raises the player a Warden rank after the Captain's exam.
+func (w *World) Promote(captain *Actor) {
+	p := w.Player
+	if p.P.Rank >= len(RankNames)-1 {
+		return
+	}
+	p.P.Rank++
+	r := RankNames[p.P.Rank]
+	pay := 60 * p.P.Rank
+	p.Coins += pay
+	captain.Say("On your feet, "+r+". You've earned it.", 4)
+	w.ChronicleKind(HPlayer, 3, fmt.Sprintf("%s passed the Captain's exam and was made %s.", p.Name, r), p.ID)
+	w.AddFame(10)
+	w.Toast(fmt.Sprintf("Promoted to %s! (+%d gold)", r, pay), 0xffe060)
+	ev := w.NewEvent(EvPromotion, p, nil, "Warden Post", 0.6, false)
+	ev.Text = r
+	for _, a := range w.Actors {
+		if a.NPC != nil && (a.NPC.Role == RoleWarden || a.NPC.R(p.ID).Aff > 30) {
+			a.NPC.Knows[ev.ID] = true
+		}
+	}
 }

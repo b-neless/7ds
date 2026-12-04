@@ -121,6 +121,13 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 		add(fmt.Sprintf("Buy a horse (%d)", horsePrice), func() string { return w.BuyHorse(npc) })
 	}
 	if n.Role == RoleMerchant && npc != w.Caravan {
+		add("Banking", func() string {
+			if why := w.RefusesService(npc); why != "" {
+				return why
+			}
+			g.UI.open(&BankMenu{Banker: npc})
+			return ""
+		})
 		if b := w.buildingNamed("Vacant Cottage"); b != nil && b.Owner == nil {
 			add(fmt.Sprintf("Buy the Vacant Cottage (%d)", cottagePrice), func() string { return w.BuyCottage(npc) })
 		}
@@ -177,6 +184,22 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			n.Remember(w, MemApology, p.ID, 0.3, "apologised")
 			n.Emo.Anger *= 0.5
 			return pickStr(w, "...Fine. I accept your apology. Don't make me regret it.", "Hm. Thank you for saying so.", "Alright. Water under the bridge. Mostly.")
+		})
+	}
+	if npc.Name == "Captain Rhea Stonehart" && p.P.Rank >= 1 && p.P.Rank < len(RankNames)-1 {
+		add("Ask for promotion", func() string {
+			next := p.P.Rank + 1
+			if w.ValorOf(p) < RankValor[next] {
+				return fmt.Sprintf("A %s needs Valor of %.0f. You're at %.0f. Fight the Hollowing, train, and come back.", RankNames[next], RankValor[next], w.ValorOf(p))
+			}
+			if p.HP < p.MaxHP*0.6 {
+				return "Not like that. Get yourself patched up first."
+			}
+			p.P.RankExam = true
+			g.UI.close(g.UI.top())
+			w.StartSpar(p, npc)
+			npc.Say("The exam is simple: beat me. Ready?", 3)
+			return "#close"
 		})
 	}
 	if n.Role == RoleWarden || npc.Name == "Dorrin Ashby" || npc.Name == "Bram Ironvale" {

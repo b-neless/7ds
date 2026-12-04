@@ -55,6 +55,7 @@ const (
 	IHouse
 	IHorseBuy
 	ISource
+	IBank
 	IDismiss
 	IUnknown
 )
@@ -219,6 +220,8 @@ func (w *World) Understand(u *utter, npc *Actor) (Intent, *Actor) {
 		return IInsult, nil
 	case u.any("thanks", "thank", "thx", "ty", "appreciate", "grateful"):
 		return IThanks, nil
+	case u.any("bank", "deposit", "withdraw", "loan", "borrow", "savings", "strongbox", "lend me"):
+		return IBank, nil
 	case u.any("how do you know", "who told you", "says who", "where did you hear", "are you sure", "who said", "how did you hear", "really"):
 		return ISource, nil
 	case u.any("buy a horse", "horse for sale", "sell me a horse", "horses for sale", "need a horse"):
@@ -367,6 +370,14 @@ func (w *World) Converse(npc *Actor, said string) (string, string) {
 		return w.voice(npc, pickStr(w, "Well! I don't have to listen to this.", "How rude.", "...I think you should go."), in), "#end"
 	case IFlirt:
 		return say(w.flirtReply(npc, child))
+	case IBank:
+		if npc.NPC.Role == RoleMerchant && npc != w.Caravan {
+			if why := w.RefusesService(npc); why != "" {
+				return say(why)
+			}
+			return w.voice(npc, "Your money's safe with me. Let's see.", in), "#bank"
+		}
+		return say("Oswin keeps the strongbox. He'll hold your gold, or lend you some.")
 	case ISource:
 		return say(w.sourceTalk(npc))
 	case IHorseBuy:
@@ -1136,6 +1147,10 @@ func (m *TalkPanel) ask(g *Game, text string) bool {
 	switch act {
 	case "#end":
 		m.closed = true
+		return true
+	case "#bank":
+		g.UI.close(m)
+		g.UI.open(&BankMenu{Banker: m.NPC})
 		return true
 	case "#shop":
 		b := w.ShopOf(m.NPC)
