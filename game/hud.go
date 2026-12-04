@@ -100,6 +100,7 @@ func (g *Game) drawHUD(fb *Img) {
 	p := w.Player
 	pd := p.P
 	g.drawFollowArrow(fb)
+	g.drawRace(fb)
 	// ---- vitals panel (top left)
 	darkPanel(fb, 4, 4, 156, 62)
 	needIcon(fb, 9, 9, 0)

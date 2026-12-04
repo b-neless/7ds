@@ -71,6 +71,8 @@ type PlayerData struct {
 	Party                                           string      `json:",omitempty"`
 	PartyMissed                                     int         `json:",omitempty"`
 	Letters                                         []Letter    `json:",omitempty"`
+	FestEntered                                     int         `json:",omitempty"`
+	FestWins                                        int         `json:",omitempty"`
 	PowerCD, PowerT, Ward                           float64
 	Start                                           int // how this life began (StartNames)
 	Deeds                                           map[string]int

@@ -362,7 +362,7 @@ func (w *World) planFestival(a *Actor) *Activity {
 	if dance {
 		an = AnDance
 	}
-	act := newAct(ActFestival, "at the Restday festival", goTo(w.Over, x, y), useTick(an, HNone, 30+w.Rng.Float()*30, func(w *World, a *Actor, dm float64) {
+	act := newAct(ActFestival, "at "+w.FestivalName(), goTo(w.Over, x, y), useTick(an, HNone, 30+w.Rng.Float()*30, func(w *World, a *Actor, dm float64) {
 		a.NPC.Needs[NFun] = math.Min(100, a.NPC.Needs[NFun]+dm*0.5)
 		if w.Rng.Chance(dm * 0.05) {
 			w.Emit(a.Map, PHeart, a.X, a.Y-30, 0, 1, 0)

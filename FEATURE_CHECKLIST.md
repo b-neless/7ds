@@ -152,6 +152,7 @@ How the current build measures against the full Everwoven specification (*The Li
 | Crime, witnesses, wanted levels | Done at village scale | M11 adds evidence and investigations |
 | Prisons with prison life and escapes | Done (sit out the sentence, work it off, talk to other prisoners, bribe a night warden, pick the lock; escaping makes you wanted again) | M11 |
 | Kingdoms, politics, wars, guilds, adventuring parties | Partial (simulated at realm scale; join any guild Thistledown has heard of by letter, with admission rules, seasonal dues, four ranks and a real benefit for each of the six kinds; join a party by letter and ride out with them for days while the valley goes on; no part in politics or wars yet) | M11 |
+| Festivals | Done (four seasonal festivals with decorations, a contest each for three of them (flower crowns, a timed footrace, a supper dish), a winner every year whether you enter or not, Longnight gifts from friends; plus the Restday evening dance) | M12 |
 | Event engine, generated quests, books, libraries | Partial (7 emergent request types; generated library) | M12 |
 | SIN: activation, console, editors, god mode, spawning | Done | M5 |
 | SIN: history and fate editors, rewind, alternate realities | Done | M13 |

@@ -434,7 +434,10 @@ type World struct {
 	Survival       int // survival difficulty index (see SurvivalNames)
 	startPop       int
 	Density        float64 // population setting: how full the valley tends to be
-	Possessed      *Actor  // SIN possession: the NPC under the player's control
+	Race           *Footrace
+	FestJudged     int // the day this year's contest was decided
+	festObjs       []*Object
+	Possessed      *Actor // SIN possession: the NPC under the player's control
 	Relics         []*Relic
 	Ruler          string
 	pendingLore    []*HistEntry

@@ -293,6 +293,7 @@ func (w *World) Step(dt float64) {
 	}
 	w.updateHorses(dt)
 	w.updateRare(dt)
+	w.updateRace(dt)
 	for i := 0; i < len(w.Captions); i++ {
 		w.Captions[i].T -= dt
 		if w.Captions[i].T <= 0 {

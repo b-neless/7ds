@@ -2,6 +2,7 @@ package game
 
 import (
 	"fmt"
+	"math"
 	"strings"
 	"testing"
 
@@ -2470,5 +2471,142 @@ func TestGuildsAndParties(t *testing.T) {
 	}
 	if g.W.Player.P.Guild == nil || g.W.Player.P.Guild.Paid != 3 {
 		t.Fatal("guild membership lost in the save")
+	}
+}
+
+// Seasonal festivals: announced the day before, the square dressed, a
+// contest the player can win or lose, somebody wins regardless, and gifts at
+// Longnight.
+func TestSeasonalFestivals(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	toDay := func(season, sday int) {
+		for !(w.Season() == season && w.SeasonDay() == sday) {
+			w.Clock += 1440
+			w.newDay()
+		}
+	}
+	at := func(h float64) {
+		w.Clock = math.Floor(w.Clock/1440)*1440 + h*60
+		w.updateWorldRhythm(0)
+	}
+	// spring: the notice goes up the day before
+	toDay(0, festivalDay-1)
+	if w.Season() != 0 {
+		toDay(0, festivalDay-1)
+	}
+	posted := false
+	for _, n := range w.Notices {
+		posted = posted || strings.Contains(n, "Blossom Fair")
+	}
+	if !posted {
+		t.Fatal("no notice for tomorrow's festival")
+	}
+	w.Clock += 1440
+	w.newDay()
+	w.Weather.Rain = 0
+	at(10)
+	if !w.Festival || w.FestivalName() != "the Blossom Fair" || len(w.festObjs) == 0 {
+		t.Fatalf("the fair didn't start (festival %v, %d decorations)", w.Festival, len(w.festObjs))
+	}
+	judge := w.festJudge()
+	if msg := w.EnterContest(judge); !strings.Contains(msg, "flowers") {
+		t.Fatalf("entered without flowers: %q", msg)
+	}
+	p.Inv.Add(IFlowers, 8)
+	coins := p.Coins
+	msg := w.EnterContest(judge)
+	if p.Inv.Count(IFlowers) != 0 || !w.contestEntered() {
+		t.Fatalf("crown not entered: %q", msg)
+	}
+	if strings.Contains(msg, "prize") != (p.Coins > coins) {
+		t.Fatal("the result and the prize disagree")
+	}
+	if again := w.EnterContest(judge); !strings.Contains(again, "turn") {
+		t.Fatal("entered twice")
+	}
+	recorded := false
+	for _, h := range w.History {
+		recorded = recorded || strings.Contains(h.Text, "flower-crown contest")
+	}
+	if !recorded {
+		t.Fatal("nobody remembers who won the crown")
+	}
+	at(22)
+	if w.Festival || len(w.festObjs) != 0 {
+		t.Fatal("the fair didn't end, or the decorations stayed up")
+	}
+	// summer: the footrace
+	toDay(1, festivalDay)
+	w.Weather.Rain = 0
+	at(11)
+	sx, sy, cx, cy := w.raceRoute()
+	w.Teleport(p, w.Over, sx, sy)
+	w.EnterContest(w.festJudge())
+	if w.Race == nil || w.Race.Best <= 0 {
+		t.Fatal("the race didn't start")
+	}
+	best := w.Race.Best
+	// a runner who teleports to the post and back beats any time
+	w.Race.T = best * 0.2
+	w.Teleport(p, w.Over, cx, cy)
+	w.updateRace(1.0 / 60)
+	if !w.Race.Turned {
+		t.Fatal("touching the chapel door didn't count")
+	}
+	coins = p.Coins
+	w.Teleport(p, w.Over, sx, sy)
+	w.updateRace(1.0 / 60)
+	if w.Race != nil || p.Coins != coins+40 || p.P.FestWins < 1 {
+		t.Fatal("a fast race wasn't won")
+	}
+	// autumn: nobody enters, someone still wins
+	toDay(2, festivalDay)
+	w.Weather.Rain = 0
+	at(10)
+	at(21.5)
+	won := false
+	for _, h := range w.History {
+		won = won || strings.Contains(h.Text, "supper contest")
+	}
+	if !won {
+		t.Fatal("the supper contest went unjudged")
+	}
+	// winter: Longnight gifts from friends, once each
+	toDay(3, festivalDay)
+	at(12)
+	if !w.Festival {
+		t.Fatal("no Longnight")
+	}
+	var friend *Actor
+	for _, a := range w.Actors {
+		if a.NPC != nil && !a.Removed && !a.NPC.Dead && a.Map == w.Over && !a.Sleeping {
+			friend = a
+			break
+		}
+	}
+	friend.NPC.R(p.ID).Aff = 60
+	w.Teleport(p, friend.Map, friend.X+10, friend.Y)
+	before := len(p.Inv.Items)
+	total := 0
+	for _, c := range p.Inv.Items {
+		total += c
+	}
+	w.longnightGifts()
+	after := 0
+	for _, c := range p.Inv.Items {
+		after += c
+	}
+	if after <= total {
+		t.Fatalf("no Longnight gift (%d kinds before)", before)
+	}
+	w.longnightGifts()
+	again := 0
+	for _, c := range p.Inv.Items {
+		again += c
+	}
+	if again != after {
+		t.Fatal("the same friend gave twice")
 	}
 }

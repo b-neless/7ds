@@ -787,6 +787,11 @@ func (m *Wheel) choose(g *Game, i int) bool {
 	if reply == "#close" {
 		return true
 	}
+	if strings.HasSuffix(reply, "#close") {
+		// something starts right now: say it in passing and get out of the way
+		m.NPC.Say(strings.TrimSuffix(reply, "#close"), 4)
+		return true
+	}
 	if reply != "" {
 		g.UI.Say(m.NPC, "", reply)
 	}

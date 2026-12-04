@@ -222,6 +222,16 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			return "#close"
 		})
 	}
+	if f := w.FestivalToday(); f >= 0 && f != 3 && w.Festival && npc == w.festJudge() && !w.contestEntered() && w.FestJudged != w.dayIndex() {
+		label := map[int]string{0: "Enter the flower-crown contest", 1: "Run the footrace", 2: "Enter a dish for the supper"}[f]
+		add(label, func() string {
+			r := w.EnterContest(npc)
+			if w.Race != nil {
+				return r + "#close"
+			}
+			return r
+		})
+	}
 	if npc.Name == "Mira Venn" {
 		has := false
 		for _, t := range artifactTable {

@@ -230,6 +230,7 @@ type NPCLife struct {
 	Companion   bool     `json:",omitempty"`
 	ImmuneUntil int      `json:",omitempty"`
 	Away        string   `json:",omitempty"` // moved away: where to
+	GiftDay     int      `json:",omitempty"`
 }
 
 // Block is part of a daily schedule.

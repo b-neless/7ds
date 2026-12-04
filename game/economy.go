@@ -211,7 +211,11 @@ func (w *World) newDay() {
 			w.PostNotice("A merchant caravan from Kingsbridge is expected today.")
 		}
 	}
+	if w.Festival {
+		w.dressSquare(false)
+	}
 	w.Festival = false
+	w.festivalMorning()
 	if w.IsRestDay() {
 		ev := w.NewEvent(EvFestival, nil, nil, "square", 0.4, false)
 		for _, a := range w.Actors {
@@ -240,13 +244,19 @@ func (w *World) updateWorldRhythm(dm float64) {
 		}
 	}
 	// festival on Restday evenings
-	fest := w.IsRestDay() && h >= 17 && h < 22 && !w.Weather.Raining()
+	fest := w.festivalHours()
 	if fest != w.Festival {
 		w.Festival = fest
+		w.dressSquare(fest)
 		if fest {
 			w.Broadcast(&Stimulus{Kind: StFestival, Global: true})
-			w.Toast("The Restday festival has begun in the square!", 0xffd060)
+			w.Toast(e_cap(w.FestivalName())+" has begun in the square!", 0xffd060)
+		} else {
+			w.festivalEnds()
 		}
+	}
+	if w.Tick%30 == 0 {
+		w.longnightGifts()
 	}
 	// lock homes at night when everyone is home and asleep
 	if w.Tick%30 == 0 {
@@ -424,4 +434,11 @@ func (w *World) PostNotice(s string) {
 	if len(w.Notices) > 6 {
 		w.Notices = w.Notices[len(w.Notices)-6:]
 	}
+}
+
+func e_cap(s string) string {
+	if s == "" {
+		return s
+	}
+	return strings.ToUpper(s[:1]) + s[1:]
 }

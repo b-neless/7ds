@@ -561,6 +561,40 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(2)
 		shot("g1_guilds")
 		fmt.Println("known guilds", len(w.KnownGuilds()), "parties", len(w.KnownParties()), "all parties", len(w.Realm.Parties))
+	case "festival":
+		pd := NewPlayerData()
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for !(w.Season() == 1 && w.SeasonDay() == festivalDay) {
+			w.Clock += 1440
+			w.newDay()
+		}
+		w.Weather.Kind, w.Weather.Forced, w.Weather.Rain = WClear, true, 0
+		for w.Hour() < 13 {
+			w.Step(1.0 / 60)
+		}
+		sx, sy, _, _ := w.raceRoute()
+		w.Teleport(p, w.Over, sx, sy+20)
+		g.Cam.init = false
+		ticks(30)
+		shot("f1_midsummer")
+		w.EnterContest(w.festJudge())
+		ticks(60)
+		shot("f2_footrace")
+		for !(w.Season() == 3 && w.SeasonDay() == festivalDay) {
+			w.Clock += 1440
+			w.newDay()
+		}
+		for w.Hour() < 19 {
+			w.Weather.Rain = 0
+			w.Step(1.0 / 60)
+		}
+		w.Teleport(p, w.Over, sx+70, sy+90)
+		g.Cam.init = false
+		ticks(30)
+		shot("f3_longnight")
 	case "vaults":
 		pd := NewPlayerData()
 		g.StartNew("Rowan", pd, 4242)
