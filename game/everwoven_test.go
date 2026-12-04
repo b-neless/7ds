@@ -1839,3 +1839,109 @@ func TestBeginnings(t *testing.T) {
 		t.Fatal("couldn't ask to join the Wardens")
 	}
 }
+
+// Racial powers: each people's gift works, and has a cooldown.
+func TestRacialPowers(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	x, y := tileCenter(60, 46)
+	w.Teleport(p, w.Over, x, y)
+	try := func(r Race) {
+		p.P.Race = r
+		p.P.PowerCD, p.P.PowerT, p.P.Ward = 0, 0, 0
+	}
+	// Human: stamina back, and the cooldown holds
+	try(Human)
+	p.St = 0
+	w.UseRacePower(p)
+	if p.St != p.MaxSt {
+		t.Fatal("Second Wind didn't restore stamina")
+	}
+	if msg := w.UseRacePower(p); !strings.Contains(msg, "isn't ready") {
+		t.Fatal("no cooldown")
+	}
+	// Stoneborn: hits hurt less
+	try(Stoneborn)
+	wolf := w.SpawnWolf(w.Over, x+40, y, false, false, false)
+	p.HP = 100
+	p.Iframe = 0
+	w.Damage(wolf, p, 20, 1, 0, 0, false)
+	plain := 100 - p.HP
+	p.HP = 100
+	p.Iframe = 0
+	w.UseRacePower(p)
+	w.Damage(wolf, p, 20, 1, 0, 0, false)
+	if 100-p.HP >= plain {
+		t.Fatal("Stone Skin didn't reduce damage")
+	}
+	// Lumen: the ward soaks a blow
+	try(Lumen)
+	w.UseRacePower(p)
+	p.HP = 100
+	p.Iframe = 0
+	w.Damage(wolf, p, 20, 1, 0, 0, false)
+	if p.HP < 100 {
+		t.Fatal("the Radiant Ward didn't absorb")
+	}
+	// Duskborn: hits heal
+	try(Duskborn)
+	w.UseRacePower(p)
+	p.HP = 50
+	w.racePowerOnHit(p, 20)
+	if p.HP <= 50 {
+		t.Fatal("Night Hunger didn't heal")
+	}
+	// Wyrmblood: beasts flee
+	try(Wyrmblood)
+	wolf.Mon.State = MChase
+	w.UseRacePower(p)
+	if wolf.Mon.State != MFlee {
+		t.Fatal("the roar didn't scatter the wolf")
+	}
+	// Giant: thrown back and hurt
+	try(Giant)
+	wolf.X, wolf.Y, wolf.Iframe = x+30, y, 0
+	hp := wolf.HP
+	w.UseRacePower(p)
+	if wolf.HP >= hp {
+		t.Fatal("Earthshaker didn't hit")
+	}
+	// Hollowborn: a step forward through anything
+	try(Hollowborn)
+	p.Dir = DirRight
+	px := p.X
+	w.UseRacePower(p)
+	if p.X <= px {
+		t.Fatal("Hollow Step didn't move you")
+	}
+	// Faelorn: mends over time
+	try(Faelorn)
+	p.HP = 40
+	w.UseRacePower(p)
+	for i := 0; i < 60; i++ {
+		w.updateRacePower(p, tick)
+	}
+	if p.HP <= 40 {
+		t.Fatal("Verdant Mend didn't heal")
+	}
+	// Cinderkin: stronger, then spent
+	try(Cinderkin)
+	w.UseRacePower(p)
+	if p.P.racePowerDamageDealt() <= 1 {
+		t.Fatal("Infernal Form isn't stronger")
+	}
+	p.St = p.MaxSt
+	for i := 0; i < 60*13; i++ {
+		w.updateRacePower(p, tick)
+	}
+	if p.St != 0 {
+		t.Fatal("Infernal Form didn't leave you spent")
+	}
+	// Sylph: on the wing
+	try(Sylph)
+	w.UseRacePower(p)
+	if !p.P.flying() {
+		t.Fatal("Take Wing didn't fly")
+	}
+}

@@ -90,6 +90,7 @@ func DefaultBindings() [e.NumActions][]int {
 	b[e.AUse] = []int{'R'}
 	b[e.ACharacter] = []int{'C'}
 	b[e.AWhistle] = []int{'H'}
+	b[e.ARacePower] = []int{'X'}
 	return b
 }
 

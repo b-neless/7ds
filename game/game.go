@@ -364,6 +364,7 @@ func (w *World) updatePlayerPassive(dt float64) {
 	}
 	w.updatePlayerStats(a, dt)
 	w.updatePlayerNeeds(a, w.gameMinutes(dt))
+	w.updateRacePower(a, dt)
 	w.updateInjuries(a, dt, w.gameMinutes(dt))
 	if w.Tick%30 == 0 {
 		w.checkRelics()
@@ -453,6 +454,9 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 			speed *= 0.6
 		}
 		speed *= a.P.NeedSpeed() * a.P.SickSpeed()
+		if a.P.powerActive(Human) {
+			speed *= 1.3
+		}
 		if a.Riding != nil {
 			speed = a.Speed * 1.85 // the horse does the work
 			if running {
@@ -546,6 +550,15 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 	if in.Pressed(e.AWhistle) {
 		in.Consume(e.AWhistle)
 		w.Toast(w.Whistle(a), 0xe0e0e0)
+	}
+	if in.Pressed(e.ARacePower) {
+		in.Consume(e.ARacePower)
+		msg := w.UseRacePower(a)
+		if a.P.PowerCD == racePowers[a.P.Race].Cooldown {
+			w.Float(a.Map, a.X, a.Y-44, msg, 0xffe060)
+		} else if msg != "" {
+			w.Toast(msg, 0xe0e0e0)
+		}
 	}
 	g.interact = w.FindInteract(a)
 	if a.Riding != nil {
@@ -662,6 +675,9 @@ func (w *World) movePlayer(a *Actor, dx, dy float64) {
 			for _, c := range [][2]float64{{x - hw, y - 3}, {x + hw, y - 3}, {x - hw, y + 1}, {x + hw, y + 1}} {
 				tx, ty := int(math.Floor(c[0]/TS)), int(math.Floor(c[1]/TS))
 				t := a.Map.At(tx, ty)
+				if a.P.flying() && t != TVoid && a.Map.In(tx, ty) && a.Map.BldAt(tx, ty) < 0 {
+					continue // on the wing: over hedges, rocks and water
+				}
 				if !(t.Walkable() && a.Map.Block[ty*a.Map.W+tx] == 0) && !t.IsWater() {
 					return false
 				}
@@ -855,6 +871,8 @@ func (g *Game) Draw(fb *Img) {
 	g.DrawWorld(fb)
 	g.drawHUD(fb)
 	g.drawCaptions(fb)
+	g.drawPowerHUD(fb)
+	g.drawSenses(fb)
 	g.UI.Draw(fb)
 	if g.fade > 0 {
 		fb.BlendRect(0, 0, ScreenW, ScreenH, e.WithAlpha(0x000000, uint8(e.Clamp(g.fade*255, 0, 255))))

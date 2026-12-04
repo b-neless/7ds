@@ -520,6 +520,9 @@ func (g *Game) DrawWorld(fb *Img) {
 			opt.Alpha = 70
 		}
 		sy := a.Y
+		if a.P != nil && a.P.flying() {
+			y -= 7 + int(math.Sin(g.Time*6)*1.5)
+		}
 		if a.Riding != nil {
 			// up in the saddle
 			y -= 9

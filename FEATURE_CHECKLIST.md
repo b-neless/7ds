@@ -47,7 +47,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | 8-direction sprites | Changed | 8-direction movement with 4-direction sprites (DS-style) |
 | Animated portraits for dialogue | Done | Talking mouth + moods |
 | Character creation: name, race, beginning, body, height, skin, hair, eyes, beard, outfit, colours, headwear, marking, cloak, background, magic | Done | Four beginnings: traveller with a letter, orphan of the chapel, minor noble, returning soldier |
-| 11 playable races with distinct mechanics | Partial | Looks, lifespans, coming of age, magic leanings, stats and passive gifts for all 11; village attitudes per race. Active racial abilities only for Sylph (glide); no flight or transformations |
+| 11 playable races with distinct mechanics | Done | Looks, lifespans, coming of age, magic leanings, stats, passive gifts and one active power each (including Sylph flight and the Cinderkin's infernal form); village attitudes per race |
 
 ## Living NPC simulation (see NPC_SIMULATION.md)
 | Feature | Status |
@@ -140,7 +140,7 @@ How the current build measures against the full Everwoven specification (*The Li
 | NPC knowledge with sources, rumour distortion, lies and secrets | Done (every piece of hearsay records who told whom; stories grow and can blame the wrong person; culprits keep quiet and lie; ask "how do you know?") | M8 |
 | Typed natural-language conversation (offline) | Done (intent reader grounded in each villager's knowledge; no generative model) | M8 |
 | Regional fame and rankings | Partial (fame in Thistledown and Hearthmoor; ranking of renowned adventurers) | M8 |
-| 11 races with lifespans and racial powers | Partial (11 races with lifespans and passive gifts; few active powers) | M9 |
+| 11 races with lifespans and racial powers | Done (lifespans, passive gifts and an active power each) | M9 |
 | Magic profiles and 40 disciplines, training, schools, transformations | Partial (every person has a magic profile with rare gifts; 6 affinities × 2 spells for the player) | M9 |
 | Injuries by body location, missing limbs, prosthetics | Done | M4, M9 |
 | Seven original relics | Done (each hidden where its generated history says; different per world) | M9 |

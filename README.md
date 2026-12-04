@@ -35,6 +35,7 @@ Saves, settings, screenshots and crash logs go to `%APPDATA%\Everwoven\`. Saves 
 | Hotbar | 1–0 / mouse wheel | — |
 | Inventory · Journal · Map (Left/Right: the realm) · Character | I · U · M · C | Back · R-stick · L-stick · — |
 | Whistle for your horse (E to ride, E again to get down) | H | — |
+| Your people's power | X | — |
 | Zoom | Z / Shift + wheel | — |
 | Pause | Esc | Start |
 | Fullscreen · Screenshot | F11 or Alt+Enter · F12 | — |
@@ -49,7 +50,7 @@ Saves, settings, screenshots and crash logs go to `%APPDATA%\Everwoven\`. Saves 
 - A deep generated past: the weaving of the world, old realms, the Dominion and its Burning, seven relics passed hand to hand. Ruins on the ridge, books in the Archive, and old people's stories tell it, sometimes in disagreement.
 
 **You**
-- Eleven peoples to be born as: Human, Sylph, Stoneborn, Duskborn, Lumen, Wildkin, Faelorn, Cinderkin, Wyrmblood, Giant and the rare Hollowborn, each with its own look, lifespan, gifts and place in people's opinions.
+- Eleven peoples to be born as: Human, Sylph, Stoneborn, Duskborn, Lumen, Wildkin, Faelorn, Cinderkin, Wyrmblood, Giant and the rare Hollowborn, each with its own look, lifespan, passive gifts, an active power (X: take wing, stone skin, infernal form, dragon's roar, earthshaker, hollow step...) and a place in people's opinions.
 - Survival needs (hunger, thirst, energy, hygiene; four difficulty settings), a 10-slot hotbar, and equipment you can see on your sprite.
 - Wounds by body part (head, body, arm, leg), bleeding, bandages, scars, and on Harsh, lost limbs and forged iron arms.
 - Grip and carry anything light, including people: carry the injured to the chapel, or carry off a thief, restrained with rope, to the Warden Post.

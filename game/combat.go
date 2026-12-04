@@ -209,7 +209,7 @@ func (w *World) meleeSweep(a *Actor, wp *Weapon, heavy bool) {
 			continue
 		}
 		cb.Hit[t] = true
-		dmg := wp.Dmg * (1 + a.P.Vigor/45) * a.P.ArmFactor()
+		dmg := wp.Dmg * (1 + a.P.Vigor/45) * a.P.ArmFactor() * a.P.racePowerDamageDealt()
 		if a.Big {
 			dmg *= 1.2
 		}
@@ -222,7 +222,9 @@ func (w *World) meleeSweep(a *Actor, wp *Weapon, heavy bool) {
 			dmg *= 2.2
 			kn *= 2
 		}
-		w.Damage(a, t, dmg*w.Rng.FRange(0.9, 1.1), ax, ay, kn, false)
+		hit := dmg * w.Rng.FRange(0.9, 1.1)
+		w.Damage(a, t, hit, ax, ay, kn, false)
+		w.racePowerOnHit(a, hit)
 	}
 	for _, o := range a.Map.Objects {
 		if o.Hidden || cb.HitObj[o] {
@@ -371,6 +373,7 @@ func (w *World) Damage(src, t *Actor, dmg, dx, dy, knock float64, magic bool) {
 			dmg *= 0.5
 		}
 		dmg *= 1 - math.Min(0.6, t.P.ArmourValue()/100)
+		dmg = w.racePowerDamageTaken(t, dmg)
 		if w.Admin.On(CheatGod) && t == w.Player {
 			dmg = 0
 		}

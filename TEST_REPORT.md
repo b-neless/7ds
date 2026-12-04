@@ -73,6 +73,7 @@ Environment:
 | Generations: the player dies; the grown child carries on with the family's house and savings and keeps their own friendships; the ancestor's grave persists; a newcomer can start over in the same world | `TestDeathAndSuccession` | **Passed** |
 | Deeds recorded only once done; the family tab lists spouse and children | `TestDeedsAndFamilyTree` | **Passed** |
 | Beginnings: traveller, orphan, noble and soldier start differently; only traveller and soldier begin the Wardens' story; anyone can ask to join later | `TestBeginnings` | **Passed** |
+| Racial powers: each of the eleven works as described, with a cooldown | `TestRacialPowers` | **Passed** |
 | Eleven peoples paint and differ (size, health, armour, learning, Hollowing resistance, village wariness) | `TestElevenPeoples` | **Passed** |
 | SIN commands change the real world and persist | `TestSinCommandsChangeTheRealWorld` | **Passed** |
 | SIN undo/redo | `TestSinUndoAndRedo` | **Passed** |
