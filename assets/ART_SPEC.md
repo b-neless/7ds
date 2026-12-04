@@ -203,13 +203,15 @@ behind these numbers.
 
 | Slot | Size | Notes |
 |---|---|---|
-| `head_<style>_<facing>` | 16 × 16 (taller for a bun: 16 × 19) | styles: `short` (also Swept), `messy` (also Mohawk), `long` (also Braid, Pony, Bob, Curly), `bun`, `bald` (also under hoods, helmets, chef's hats, headscarves). Crown on row 0, eyes 2 × 3 on rows 9–11 with a glint, chin outline on row 15 |
-| `body_<outfit>_<facing>_<frame>` | 18 × 12 | outfits: `tunic` (Tunic, Shirt & vest, Leather jerkin, Long coat, and recoloured as Plate armour), `apron` (Apron, Smock), `dress` (Dress, Robe). Collar row 0 (under the chin), shoulders row 1, belt row 5, hem rows 6–8, legs row 9, boots rows 10–11 |
+| `head_<style>_<facing>` | cell 18 × 19; the master heads inside are 16 × 16 (16 × 19 with a bun) | styles: `short` (also Swept), `messy` (also Mohawk), `long` (also Braid, Pony, Bob, Curly), `bun`, `bald` (also under hoods, helmets, chef's hats, headscarves). Crown on row 0, eyes 2 × 3 on rows 9–11 with a glint, chin outline on row 15 |
+| `body_<outfit>_<facing>_<frame>` | cell 18 × 14; the master bodies inside are 18 × 12 | outfits: `tunic` (Tunic, Shirt & vest, Leather jerkin, Long coat, and recoloured as Plate armour), `apron` (Apron, Smock), `dress` (Dress, Robe). Counting from the body's top row: collar 0 (under the chin), shoulders 1, belt 5, hem 6–8, legs 9, boots 10–11 |
 
 Sheet layout: heads — rows short, messy, long, bun, bald; columns down, up,
-left, right; cells 16 × 19 on an 18 × 21 grid, bottom-aligned. Bodies —
-rows tunic, apron, dress; 12 columns: down 0-1-2, up 0-1-2, left 0-1-2,
-right 0-1-2; cells 18 × 12 on a 20 × 14 grid.
+left, right; cells 18 × 19 on a 20 × 21 grid, art bottom-aligned and
+centred. Bodies — rows tunic, apron, dress; 12 columns: down 0-1-2, up
+0-1-2, left 0-1-2, right 0-1-2; cells 18 × 14 on a 20 × 16 grid, art
+bottom-aligned. Placement uses only the lowest painted row and the centre,
+so you can draw a taller head or a longer coat inside the same cells.
 
 Proportions: about 27 px tall from crown to sole, the head 16 of those, a
 short body of 11 rows, 2 × 3 eyes. Dark outlines tinted toward the colour

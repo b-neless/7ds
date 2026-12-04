@@ -2,6 +2,11 @@
 
 ## 0.3.0-pre — the living realm
 
+Art study (new)
+- ART_STUDY.md: measured comparison against genuine Diamond/Pearl captures (which references were and weren't available, character proportions, camera and tile projection, tall grass, water), the changes made and what is still different.
+- Master character (Rowan) rebuilt to the measured proportions in all four facings with stand and step frames; egg-shaped heads, 2×3 eyes, a short body; walk frames follow distance travelled with a pixel of lift on each step. Every villager's head and body uses the same construction.
+- Tall grass rebuilt as one leaf rosette per square in the measured greens; water and riverbanks matched to the route capture. `-ds` renders 256×192 comparison views; `cmd/artstudy` measures and compares sprites.
+
 Art pipeline (new)
 - Replace any art without rebuilding: PNGs (single sprites, or sheets with JSON manifests) in an `art` folder beside Everwoven.exe override the built-in art of the same slot at startup; the same files in `assets/art/` are compiled into the official build. Recoloured families (characters, trees, ground, walls, windows, doors, roofs) use exact key colours from `assets/palettes.json`; any other colour is kept as painted. Portraits (`portrait_<npc>`), item icons (`icon_<item>`), every prop and furniture kind or named object (`prop_<slot>`) and low-poly models (`model_<slot>.obj` + `.png`, Wavefront OBJ) are replaceable too.
 - `Everwoven.exe --artkit DIR` writes the art kit: editable PNG sheets with manifests, every prop/icon/portrait slot, key palettes (.gpl, JSON, swatch), guides and ART_SPEC.md. Exporting and re-importing the sheets reproduces the game pixel for pixel (tested).

@@ -98,6 +98,29 @@ neighbour) are generated locally as `references/study/*` and the
 `artstudy side` outputs. They are not committed because they contain
 reference pixels.
 
+### 2.3b Second pass (critique of the first master)
+
+Problems found by looking at all 20 frames at 7×:
+
+- **Boxy heads.** The front head was 16 px wide over 7 straight rows. The
+  references are egg-shaped: narrower at the crown, widest about 60% of
+  the way down, tapering for 3–4 rows to a small chin (route NPC widths
+  run 6, 8, 12, 13, 13, 15, 16, 15, 17, 18, 18, 16, 15, 13…).
+  - Fixed: crown rows narrowed to 14, full width only on rows 6–10,
+    then 14, 12, 10, 8 down to a 4 px chin outline.
+  - The back and side views and the short, long, bun and bald cuts
+    follow the same profile.
+- **Stray single pixels.** Isolated dark pixels in the back hair read as
+  noise; removed.
+- **Stiff walk.** The steps only lifted one boot. Now on a step:
+  - the whole figure rises a pixel;
+  - the forward foot reaches a row lower;
+  - the hands swing in opposition to the feet.
+  Step frames are 13 rows; the stand frame is 12.
+
+Measured after the pass: stand 16 × 27, step 16 × 28; foot anchor
+unchanged at row 30.
+
 ### 2.4 Animation
 
 - **Reference:** no native walk frames were available, so I could not

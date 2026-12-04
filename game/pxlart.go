@@ -616,11 +616,12 @@ func authoredFrame(l *Look, a Anim, dir, f int, held Held) *Img {
 	case AnTalk:
 		return paintAuthored(l, dir, 0, 0, false)
 	case AnWalk, AnRun:
+		// on a step the body rises a pixel and the forward foot reaches down
 		switch f % 4 {
 		case 0:
-			return paintAuthored(l, dir, 1, 0, false)
+			return paintAuthored(l, dir, 1, -1, false)
 		case 2:
-			return paintAuthored(l, dir, 2, 0, false)
+			return paintAuthored(l, dir, 2, -1, false)
 		}
 		return paintAuthored(l, dir, 0, 0, false)
 	}
