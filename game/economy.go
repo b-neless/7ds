@@ -26,6 +26,7 @@ func (w *World) Price(b *Building, id ItemID, buying bool) int {
 	}
 	f = e_clamp(f, 0.75, 1.6)
 	f *= w.realmPriceFactor(id)
+	f *= seasonPrice(id, w.Season())
 	if !buying {
 		f *= 0.45
 	}
@@ -33,6 +34,30 @@ func (w *World) Price(b *Building, id ItemID, buying bool) int {
 }
 
 func e_clamp(v, lo, hi float64) float64 { return math.Max(lo, math.Min(hi, v)) }
+
+// seasonPrice: what's plentiful is cheap and what's scarce is dear. Apples
+// are cheap at harvest and dear by summer; firewood dear in winter;
+// strawberries only cheap in their season; milk and eggs plentiful in
+// spring; fleece cheap after the shearing; fish dearer once the river's
+// iced.
+func seasonPrice(id ItemID, season int) float64 {
+	table := map[ItemID][4]float64{
+		IApple:      {1.25, 1.35, 0.7, 1.0},
+		IFirewood:   {1.0, 0.8, 1.1, 1.4},
+		IStrawberry: {1.4, 0.8, 1.5, 1.6},
+		IMilk:       {0.85, 1.0, 1.05, 1.2},
+		IEgg:        {0.85, 1.0, 1.05, 1.25},
+		IFleece:     {0.8, 0.95, 1.1, 1.25},
+		IFish:       {1.0, 0.95, 1.0, 1.3},
+		IMushroom:   {1.3, 1.2, 0.8, 1.3},
+		IHazelnuts:  {1.2, 1.25, 0.8, 1.0},
+		IPumpkin:    {1.3, 1.25, 0.8, 1.0},
+	}
+	if t, ok := table[id]; ok {
+		return t[season]
+	}
+	return 1
+}
 
 // PlayerPrice applies the keeper's opinion of the player.
 func (w *World) PlayerPrice(b *Building, keeper *Actor, id ItemID, buying bool) int {

@@ -36,6 +36,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Sun-angle tree shadows, blob shadows | Done | |
 | Particles: smoke, embers, leaves, fireflies, birds, bats, splashes, sparks | Done | |
 | Worms and bait | Done | Rain brings up to eight worms around you (spring-autumn), gone two hours after; one baits each cast for better odds; hens eat them (TestWormsAfterRain, TestNoWormsDry) |
+| Seasonal prices | Done | Ten seasonal goods priced by season for buying and selling (TestSeasonalPrices) |
 | Restday chapel service | Done | Bell at 9:15, villagers attend by piety (pews then standing), sermon by season and events, resolve for attending, hushed greetings (TestRestdayService) |
 | Fireside tales | Done | Autumn/winter evenings at the Kettle hearth, eldest free regular tells an unknown ancient chronicle entry; listeners cheered, you learn it (TestFiresideTale) |
 | Dreams | Done | ~40% of nights, drawn from your life and the season, in the morning summary (TestDreams) |

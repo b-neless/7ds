@@ -41,6 +41,7 @@ The world lives
 - Blood on your clothes: a fight leaves its mark. Bloodied, you look it, people like you less, and they say so (Wardens want to know whose it is). Wash at the well, swim, stand in the rain or take a bath.
 - Lights at night: villagers out after dark carry a torch home (fewer on a bright full-moon night, all of them on a dark one), so you see lights moving through the village.
 - Well fed: a proper cooked meal stays with you for half a day. Stews and roasts are hearty (your wind comes back faster), broths and pottage warm you through in the cold, pies, tarts and cakes sweeten your temper (people warm to you), and fish suppers make the fish bite sooner. The latest meal is the one you feel; it shows in the status line and on the character sheet.
+- Seasonal prices: apples are cheap at harvest and dear by summer, firewood dear in winter, strawberries cheap only in summer, and so on, in the shops and at your stall alike.
 - The Restday service: Brother Aldo rings the bell on Restday mornings and the village fills the chapel while he preaches on what's on everyone's mind. Be there and you come away steadier.
 - The evening rise: fish rise at dawn and dusk with a plop and a ring on the water, and bite a little better then.
 - Mist and dew: still mornings bring a low mist on the river at first light, gone as the sun gets up; summer grass glitters with dew.
