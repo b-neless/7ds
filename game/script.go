@@ -981,6 +981,44 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		}
 		ticks(30)
 		shot("b1_ballad")
+	case "wolfhunt":
+		// a wolf pack at a fresh kill at the edge of the woods
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Hour() < 15 {
+			w.Step(1.0 / 60)
+		}
+		w.Admin.Cheats[CheatInvisible] = true
+		for _, a := range w.Actors {
+			if a.Mon != nil || a.Wild != nil || a.Pet != nil {
+				a.Removed = true
+			}
+		}
+		mx, my := w.openMeadow(8, 14, 12, 5)
+		x, y := tileCenter(mx+1, my+2)
+		wf := w.SpawnWolf(w.Over, x, y, false, false, false)
+		w.SpawnWolf(w.Over, x-30, y+20, false, false, false)
+		w.SpawnWolf(w.Over, x-10, y-24, false, false, false)
+		wf.Mon.hungerT = 0
+		w.SpawnWild(w.Over, x+220, y, WildRabbit)
+		w.Teleport(p, w.Over, x+60, y+400)
+		for i := 0; i < 120*60 && wf.Mon.kill == nil; i++ {
+			w.Step(1.0 / 60)
+		}
+		if k := wf.Mon.kill; k != nil {
+			for i := 0; i < 12*60; i++ {
+				w.Step(1.0 / 60)
+			}
+			w.Teleport(p, w.Over, k.X, k.Y+120)
+		}
+		p.Dir = DirUp
+		g.Cam.init = false
+		ticks(70)
+		shot("wh1_wolves_at_a_kill")
 	case "prints":
 		// trails in the snow across the square, and mud after rain
 		pd := NewPlayerData()

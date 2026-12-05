@@ -645,6 +645,10 @@ type Monster struct {
 	Hit     bool
 	shoutT  float64
 	Boss    bool
+	// hunting (wolfhunt.go)
+	Prey                           *Actor
+	kill                           *Object
+	hungerT, feedT, sprintT, lookT float64
 }
 
 var wolfSheets map[int]*WolfSheet
@@ -680,6 +684,7 @@ func (w *World) SpawnWolf(m *Map, x, y float64, corrupt, alpha, raid bool) *Acto
 		a.Speed = 76
 	}
 	a.HP = a.MaxHP
+	a.Mon.hungerT = w.amb().Float() * 240 // not every wolf is hungry at once
 	w.Actors = append(w.Actors, a)
 	return a
 }
@@ -754,7 +759,7 @@ func (w *World) updateMonster(a *Actor, dt float64) {
 		var best *Actor
 		bd := sense
 		for _, t := range w.Actors {
-			if t.Map != a.Map || t.Mon != nil || t.Removed || t.KO || t.Sleeping || t.Horse != nil || t.Cart != nil || t.Boat != nil || t.Wild != nil || (t.Pet != nil && t.Pet.Owner == 0) {
+			if t.Map != a.Map || t.Mon != nil || t.Removed || t.KO || t.Sleeping || t.Horse != nil || t.Cart != nil || t.Boat != nil || t.Wild != nil || t.Bug != nil || (t.Pet != nil && t.Pet.Owner == 0) {
 				continue
 			}
 			if t.P != nil && t.P.Suppress && !m.Corrupt {
@@ -795,6 +800,9 @@ func (w *World) updateMonster(a *Actor, dt float64) {
 	case MIdle, MWander:
 		if t != nil {
 			m.State = MChase
+			break
+		}
+		if w.wolfHunts(a, speed, dt) {
 			break
 		}
 		if m.T <= 0 {

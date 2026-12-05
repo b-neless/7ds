@@ -502,6 +502,8 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		return "Pick up the glinting thing"
 	case OTrophy:
 		return "Admire the trophy"
+	case OCarcass:
+		return "Pick over the carcass"
 	case OCatTree:
 		return "Coax the cat down"
 	case OSnare:
@@ -645,6 +647,8 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		return w.UseVessel(a, o)
 	case OLostRing:
 		return w.PickUpRing(a, o)
+	case OCarcass:
+		return w.PickCarcass(a, o)
 	case OTrophy:
 		return o.Name + "."
 	case OCatTree:

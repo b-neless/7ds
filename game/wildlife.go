@@ -57,6 +57,8 @@ type Wildlife struct {
 	tx, ty        float64
 	graze         bool
 	chargeT, cool float64 // a boar's charge, and its breather after one
+	runT          float64 // seconds it's been running (it tires)
+	from          *Actor  // what it's running from
 }
 
 func init() {
@@ -222,14 +224,23 @@ func (w *World) updateWildlife(dt float64) {
 		if sp.Charge > 0 && w.boarTurn(a, p, sp, dt) {
 			continue
 		}
-		// bolt from anyone close (riding horses spook them too)
-		if p != nil && p.Map == a.Map && !p.Removed && dist(a.X, a.Y, p.X, p.Y) < sp.Flee {
+		// bolt from anyone close (riding horses spook them too), or a wolf
+		if th := w.threatTo(a, sp.Flee); th != nil {
 			wl.fleeT = 2.5
+			wl.from = th
 		}
-		if wl.fleeT > 0 && p != nil {
-			dx, dy := a.X-p.X, a.Y-p.Y
+		if wl.fleeT <= 0 {
+			wl.runT = math.Max(0, wl.runT-dt*0.5)
+		}
+		src := wl.from
+		if src == nil || src.Removed || src.Map != a.Map {
+			src = p
+		}
+		if wl.fleeT > 0 && src != nil {
+			dx, dy := a.X-src.X, a.Y-src.Y
 			d := math.Max(1, math.Hypot(dx, dy))
-			step := sp.Run * dt
+			step := wildSpeed(wl, sp.Run) * dt
+			wl.runT += dt
 			ox, oy := a.X, a.Y
 			w.moveBy(a, dx/d*step, dy/d*step)
 			if math.Hypot(a.X-ox, a.Y-oy) < step*0.3 {

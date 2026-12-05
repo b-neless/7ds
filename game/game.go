@@ -328,6 +328,7 @@ func (w *World) Step(dt float64) {
 	}
 	if int(w.Clock) != int(w.Clock-dm) {
 		w.stallTick()
+		w.updateCarcasses(1)
 	}
 	w.ceremoniesTick()
 	w.updateRare(dt)

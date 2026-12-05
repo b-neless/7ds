@@ -129,6 +129,10 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Writing letters: notes, apologies, love letters, replies | `TestWritingLetters` | **Passed** |
 | The Old King of the Wend: only at autumn dawn over deep water, only once; trophy at the Kettle survives saves | `TestTheOldKing` | **Passed** |
 | Arrangements: firewood, bread and watering, weekly payment, lapse when unpaid | `TestArrangements` | **Passed** |
+| A hungry wolf stalks a rabbit, which bolts; the wolf sprints, kills and eats, the pack joins; the carcass is picked clean and goes in a day | `TestWolvesHunt` | **Passed** |
+| A deer carcass still gives a haunch and a hide, once | `TestDeerCarcass` | **Passed** |
+| Deer run from a nearby wolf, and tire after a few seconds | `TestDeerRunFromWolves` | **Passed** |
+| Wolves don't target insects | `TestWolvesIgnoreInsects` | **Passed** |
 | Puddles fill with rain on paths and the square (not in buildings or the river), splash and wet your feet, dry out, and don't lie on snow | `TestPuddles` | **Passed** |
 | Breath shows in winter, not on a summer noon or indoors, without touching the world's random numbers | `TestBreathInTheCold` | **Passed** |
 | Snow trails: alternating boot prints, hooves and paws; they last hours, and falling snow fills them | `TestSnowTrails` | **Passed** |
