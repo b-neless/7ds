@@ -840,6 +840,21 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.UI.open(&PetMenu{Pet: dog})
 		ticks(3)
 		shot("p6_pet_menu")
+		g.UI.reset()
+		// a game of Three Crowns at the inn
+		if opp := w.ByName["Lark"]; opp != nil {
+			tv := w.BuildingByKind(BTavern)
+			cx, cy := tv.Center()
+			w.Teleport(p, tv.Map, cx, cy+20)
+			w.Teleport(opp, tv.Map, cx+20, cy)
+			opp.Coins = 40
+			g.Cam.init = false
+			ticks(20)
+			dm := &DiceMenu{Opp: opp, stake: 10, started: true, round: 1, won: 1, mine: diceThrow{4, 4, 2}, theirs: diceThrow{6, 3, 1}, msg: "Your pair of fours beats six high."}
+			g.UI.open(dm)
+			ticks(2)
+			shot("p7_dice")
+		}
 		fmt.Println("pets:", dog.Name, dog.Pet.Owner == p.ID, petModeNames[dog.Pet.Mode])
 	case "ui":
 		pd := NewPlayerData()

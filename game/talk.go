@@ -40,6 +40,13 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 		})
 	}
 	o = append(o, g.caseOptions(npc)...)
+	if w.willDice(npc) {
+		add("Fancy a game of dice?", func() string {
+			g.UI.close(g.UI.top())
+			g.UI.open(&DiceMenu{Opp: npc})
+			return "#close"
+		})
+	}
 	if n.Role == RoleSmith && !npc.Sleeping {
 		if price, ids := w.mendPrice(p); len(ids) > 0 {
 			add(fmt.Sprintf("Mend my gear (%d coins)", price), func() string { return w.Mend(p, npc) })
