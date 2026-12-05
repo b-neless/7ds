@@ -36,6 +36,9 @@ func paintGoatIcon(m *Img, id ItemID) bool {
 
 // goatMilkable: fed today or yesterday, and not milked yet today.
 func (w *World) goatMilkable(p *Pet) bool {
+	if p.Sex == 1 || p.Born != 0 && !w.grownStock(p) {
+		return false // a billy, or a kid
+	}
 	return p.Kind == PetGoat && p.FedDay > 0 && w.Day()-p.FedDay <= 1 && p.MilkDay != w.Day() && !p.Loose
 }
 
@@ -48,6 +51,9 @@ func (w *World) MilkGoat(pl, a *Actor) string {
 	n := 1
 	if w.Season() <= 1 {
 		n = 2
+	}
+	if p.Genes.Fertility > 0.68 {
+		n++ // a good milker
 	}
 	p.MilkDay = w.Day()
 	pl.Inv.Add(IMilk, n)

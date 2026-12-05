@@ -862,7 +862,11 @@ func (ec *Eco) hunt(c *census, day, s int) {
 				// hunters learn to look for what's common and give up on
 				// what's grown scarce: a scarce prey gets a breathing space
 				l := float64(live)
-				wt := pref.w * l * l / (l*l + huntHalf*huntHalf)
+				hh := float64(huntHalf)
+				if e := Species[pi].Elusive; e > 0 {
+					hh = e
+				}
+				wt := pref.w * l * l / (l*l + hh*hh)
 				opts = append(opts, opt{pref.key, prey, wt})
 				tot += wt
 			}

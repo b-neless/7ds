@@ -139,6 +139,8 @@ type SaveData struct {
 	Flood       int             `json:",omitempty"` // the Wend in flood till this day (day+1)
 	HayDay      int             `json:",omitempty"` // the hay meadow last mown (day+1)
 	EcoZ        []byte          `json:",omitempty"` // the country's animals (gzipped JSON EcoSave)
+	Herdbook    []*HerdRec      `json:",omitempty"`
+	NextLID     int             `json:",omitempty"`
 	eco         *EcoSave
 	Happening   *Happening `json:",omitempty"`
 	Legend      int        `json:",omitempty"` // 1 caught, 2 hung at the Kettle
@@ -235,6 +237,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Flock = true
 	sd.Flood = w.FloodUntil
 	sd.HayDay = w.HayDay
+	sd.Herdbook, sd.NextLID = w.Herdbook, w.NextLID
 	if w.Eco != nil {
 		z, err := packEco(w.Eco.save())
 		if err != nil {
@@ -588,6 +591,9 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.ensureMailbox()
 	w.FloodUntil = sd.Flood
 	w.HayDay = sd.HayDay
+	if sd.Herdbook != nil {
+		w.Herdbook, w.NextLID = sd.Herdbook, sd.NextLID
+	}
 	es, err := sd.ecoData()
 	if err != nil {
 		return err

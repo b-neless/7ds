@@ -129,6 +129,13 @@ type Pet struct {
 	YardX     float64 // goats: where her yard is
 	YardY     float64
 	Shorn     bool // sheep: fleece off (shearing to the autumn regrowth)
+	// farm animals' lines (husbandry.go)
+	Sex       uint8 // 0 female, 1 male
+	Born      int   // day index + 1 (0: grown, age unknown till the herdbook takes it)
+	LID       int   // its herdbook number
+	Genes     Genes
+	Due, Sire int // young due (day index + 1), and their father's LID
+	young     bool
 
 	thinkT, biteT, fleeT, idleT, lagT, growlT float64
 	target                                    *Actor
@@ -889,7 +896,8 @@ func petFrame(a *Actor) *Img {
 	if p.Kind == PetSheep && p.Shorn {
 		noun = "sheepshorn" // thin and leggy without her fleece
 	}
-	key := fmt.Sprintf("%s/%d/%s/%d/%v/%v", noun, p.Coat, dn, f, flip, collar)
+	young := p.young
+	key := fmt.Sprintf("%s/%d/%s/%d/%v/%v/%v", noun, p.Coat, dn, f, flip, collar, young)
 	if img, ok := petFrameCache[key]; ok {
 		return img
 	}
@@ -933,6 +941,9 @@ func petFrame(a *Actor) *Img {
 		img.FillEllipse(1, 1, 10, 8, petPalette(p, collar)['3']|0xff000000)
 		img.Outline(cOutline)
 	}
+	if young {
+		img = shrinkImg(img, 0.68)
+	}
 	petFrameCache[key] = img
 	return img
 }
@@ -972,6 +983,12 @@ type PetSave struct {
 	Loose     bool    `json:",omitempty"`
 	YardX     float64 `json:",omitempty"`
 	YardY     float64 `json:",omitempty"`
+	Sex       uint8   `json:",omitempty"`
+	Born      int     `json:",omitempty"`
+	LID       int     `json:",omitempty"`
+	Genes     *Genes  `json:",omitempty"`
+	Due       int     `json:",omitempty"`
+	Sire      int     `json:",omitempty"`
 }
 
 func (w *World) savePets() []PetSave {
@@ -981,7 +998,12 @@ func (w *World) savePets() []PetSave {
 		s := PetSave{Kind: p.Kind, Coat: p.Coat, Name: p.PetName, Owner: p.Owner, Trust: p.Trust, Affection: p.Affection,
 			FedDay: p.FedDay, PetDay: p.PetDay, HurtDay: p.HurtDay, Gift: p.Gift, Mode: p.Mode,
 			Map: a.Map.ID, X: a.X, Y: a.Y, StayX: p.StayX, StayY: p.StayY, HomeX: p.HomeX, HomeY: p.HomeY,
-			MilkDay: p.MilkDay, Loose: p.Loose, YardX: p.YardX, YardY: p.YardY, Shorn: p.Shorn}
+			MilkDay: p.MilkDay, Loose: p.Loose, YardX: p.YardX, YardY: p.YardY, Shorn: p.Shorn,
+			Sex: p.Sex, Born: p.Born, LID: p.LID, Due: p.Due, Sire: p.Sire}
+		if p.LID != 0 {
+			g := p.Genes
+			s.Genes = &g
+		}
 		if p.StayMap != nil {
 			s.StayMap = p.StayMap.ID
 		}
@@ -1020,6 +1042,10 @@ func (w *World) loadPets(ps []PetSave) {
 		p.StayMap, p.StayX, p.StayY = w.Maps[s.StayMap], s.StayX, s.StayY
 		p.HomeX, p.HomeY = s.HomeX, s.HomeY
 		p.MilkDay, p.Loose, p.YardX, p.YardY, p.Shorn = s.MilkDay, s.Loose, s.YardX, s.YardY, s.Shorn
+		p.Sex, p.Born, p.LID, p.Due, p.Sire = s.Sex, s.Born, s.LID, s.Due, s.Sire
+		if s.Genes != nil {
+			p.Genes = *s.Genes
+		}
 		if hm := w.Maps[s.HomeMap]; hm != nil {
 			p.HomeMap = hm
 		}
@@ -1036,6 +1062,10 @@ func (w *World) loadPets(ps []PetSave) {
 // egg where they roost; other folk's go into their keeper's crate.
 func (w *World) layEgg(a *Actor, since int) {
 	p := a.Pet
+	w.stockOf(a)
+	if p.Sex == 1 || !w.grownStock(p) || w.broody(a) {
+		return // a cockerel, a chick, or a hen sitting on her clutch
+	}
 	chance := 0.0
 	switch {
 	case since <= 1 && p.FedDay > 0:
@@ -1043,7 +1073,7 @@ func (w *World) layEgg(a *Actor, since int) {
 	case w.Season() <= 1:
 		chance = 0.4
 	}
-	if !w.amb().Chance(chance) {
+	if !w.amb().Chance(chance * (0.7 + 0.6*float64(p.Genes.Fertility))) {
 		return
 	}
 	if w.Player != nil && p.Owner == w.Player.ID {
@@ -1092,13 +1122,16 @@ func (w *World) placeFarmHens(m *Map) {
 	}
 	ox, oy := farm.Outside()
 	n := 0
-	for r := 1; r < 5 && n < 3; r++ {
+	for r := 1; r < 5 && n < 4; r++ {
 		for _, d := range [][2]int{{r, 1}, {-r, 1}, {r, 2}, {-r, 2}} {
 			x, y := ox+d[0], oy+d[1]
-			if n < 3 && m.Walkable(x, y) && m.BldAt(x, y) < 0 {
+			if n < 4 && m.Walkable(x, y) && m.BldAt(x, y) < 0 {
 				cx, cy := tileCenter(x, y)
 				h := w.SpawnPet(m, cx, cy, PetHen, n%2)
 				h.Pet.PetName = petSpeciesList[PetHen].Names[n]
+				if n == 3 {
+					h.Pet.Sex, h.Pet.PetName = 1, "Duke" // three hens and the farm cockerel
+				}
 				if gil != nil {
 					h.Pet.Owner = gil.ID
 				}

@@ -134,6 +134,9 @@ func (w *World) placeFarmSheep(m *Map) {
 		p.HomeX, p.HomeY, p.HomeMap = hx, hy, m
 		p.PetName = petSpeciesList[PetSheep].Names[i]
 		p.Shorn = w.Season() == 1 // the farm's (Owner 0): Gil keeps them
+		if i == 5 {
+			p.Sex = 1 // Sooty, the black sheep, is the flock's ram
+		}
 	}
 }
 
@@ -216,11 +219,19 @@ func (w *World) shearSteps(a *Actor) []*Step {
 		}, func(w *World, a *Actor) bool {
 			if !s.Pet.Shorn {
 				w.shear(s)
-				a.Inv.Add(IFleece, 1)
+				a.Inv.Add(IFleece, fleeceOf(s.Pet))
 			}
 			return true
 		}),
 	}
+}
+
+// fleeceOf: a heavy-fleeced sheep gives two.
+func fleeceOf(p *Pet) int {
+	if p.Genes.Coat > 0.75 {
+		return 2
+	}
+	return 1
 }
 
 // shear takes a sheep's fleece.
@@ -236,7 +247,7 @@ func (w *World) shearAll(by *Actor) int {
 	for _, s := range w.flock() {
 		if !s.Pet.Shorn && s.Pet.Owner == 0 {
 			w.shear(s)
-			n++
+			n += fleeceOf(s.Pet)
 		}
 	}
 	by.Inv.Add(IFleece, n)

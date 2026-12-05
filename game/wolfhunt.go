@@ -59,6 +59,9 @@ func (w *World) wolfHunts(a *Actor, speed, dt float64) bool {
 			if t.Map != a.Map || !isPrey(t) {
 				continue
 			}
+			if a.Map == w.Over && dist(t.X, t.Y, 60*TS, 45.5*TS) < 24*TS {
+				continue // not that close to the village and its dogs
+			}
 			if d := dist(a.X, a.Y, t.X, t.Y); d < bd {
 				bd, pr = d, t
 			}

@@ -67,7 +67,7 @@ type SpeciesDef struct {
 	Eggs                     bool
 	Litter                   [2]int
 	Wean                     int     // days the young depend on their parents
-	Gap                      int     // fewest days between litters
+	Gap                      int     // fewest days from one birth to the next mating (under a year, for a once-a-year breeder)
 	Conceive                 float64 // daily chance a ready female conceives
 	AdultMort, JuvMort       float64 // background deaths a year
 	Hibernates               bool
@@ -77,6 +77,7 @@ type SpeciesDef struct {
 	Forage                   float64 // a hunter's fallback: the share of its need it can find in worms, beetles and berries
 	Disperse                 float64
 	Speed                    float64 // how well it escapes (prey)
+	Elusive                  float64 // prey in reach at which hunters find it half as often (0: huntHalf); scattered, wary prey is hard to find when few
 	Crowd                    float64 // per habitat unit before crowding brings disease
 	Aggregate                bool    // counted, not named
 	Rare                     bool
@@ -93,24 +94,24 @@ var Species = []*SpeciesDef{
 		Desc: "Lives in warrens dug into the meadow edges and grazes at dawn and dusk. Breeds through spring and summer, litter after litter; foxes, wolves and hard winters keep their numbers in check."},
 	{Key: "deer", Name: "Roe deer", Plural: "roe deer", Class: "Mammal", Diet: DietBrowser, Meadow: 0.5, Forest: 1,
 		Social: "herd", Need: 0.45, Meat: 25, Lifespan: 14, Maturity: 1.2,
-		Breed: [4]bool{false, true, false, false}, Gestation: 30, Litter: [2]int{1, 3}, Wean: 12, Gap: 40, Conceive: 0.3,
-		AdultMort: 0.07, JuvMort: 0.2, Disperse: 0.3, Speed: 0.8, Crowd: 0.022, Live: WildDeer,
+		Breed: [4]bool{false, true, false, false}, Gestation: 30, Litter: [2]int{1, 3}, Wean: 12, Gap: 25, Conceive: 0.3,
+		AdultMort: 0.07, JuvMort: 0.2, Disperse: 0.3, Speed: 0.8, Elusive: 28, Crowd: 0.022, Live: WildDeer,
 		Desc: "Browses young shoots and brambles along the woodland edges, wandering in small herds with no home but its range. The rut is in high summer; the fawns are born the next spring. Wolves are its great enemy."},
 	{Key: "boar", Name: "Wild boar", Plural: "wild boar", Class: "Mammal", Diet: DietRooter, Meadow: 0.3, Forest: 1,
 		Home: HomeWallow, Social: "sounder", GroupMax: 14, Need: 0.4, Meat: 20, Lifespan: 12, Maturity: 1.3,
-		Breed: [4]bool{false, false, false, true}, Gestation: 13, Litter: [2]int{3, 7}, Wean: 8, Gap: 40, Conceive: 0.3,
+		Breed: [4]bool{false, false, false, true}, Gestation: 13, Litter: [2]int{3, 7}, Wean: 8, Gap: 25, Conceive: 0.3,
 		AdultMort: 0.08, JuvMort: 0.3, Disperse: 0.25, Speed: 0.45, Crowd: 0.012, Live: WildBoar,
 		Desc: "Roots through the forest floor for anything it can eat. Sows and their young keep together in sounders round a wallow; the boars wander alone. Mates in winter, farrows in spring. Bad-tempered when cornered."},
 	{Key: "wolf", Name: "Grey wolf", Plural: "grey wolves", Class: "Mammal", Diet: DietHunter,
 		Prey:   map[string]float64{"deer": 1, "boar": 0.8, "rabbit": 0.3},
 		Meadow: 0.4, Forest: 1, Home: HomeDen, Social: "pack", GroupMax: 12, Need: 1.4, Lifespan: 13, Maturity: 2,
-		Breed: [4]bool{false, false, false, true}, Gestation: 7, Litter: [2]int{3, 6}, Wean: 12, Gap: 40, Conceive: 0.5,
+		Breed: [4]bool{false, false, false, true}, Gestation: 7, Litter: [2]int{3, 6}, Wean: 12, Gap: 25, Conceive: 0.5,
 		AdultMort: 0.08, JuvMort: 0.2, OnlyAlphas: true, Range: 1, Disperse: 0.75, Crowd: 0.009, Live: -1,
 		Desc: "Hunts in packs over a great range of woods and hills, the pack's leading pair the only ones to breed. The cubs are born in a den in late winter, and the whole pack brings them food. Young wolves leave to find a mate and a range of their own."},
 	{Key: "fox", Name: "Red fox", Plural: "red foxes", Class: "Mammal", Diet: DietHunter,
 		Prey:   map[string]float64{"vole": 1.6, "rabbit": 1, "duck": 0.15},
 		Meadow: 1, Forest: 0.7, Gardens: 0.3, Home: HomeEarth, Social: "pair", GroupMax: 9, Need: 0.32, Lifespan: 8, Maturity: 0.9,
-		Breed: [4]bool{false, false, false, true}, Gestation: 6, Litter: [2]int{3, 6}, Wean: 8, Gap: 40, Conceive: 0.4,
+		Breed: [4]bool{false, false, false, true}, Gestation: 6, Litter: [2]int{3, 6}, Wean: 8, Gap: 25, Conceive: 0.4,
 		AdultMort: 0.15, JuvMort: 0.35, Disperse: 0.6, Crowd: 0.004, Forage: 0.7, Live: -1,
 		Desc: "Hunts voles and rabbits on the meadows and raids the ducks' nests in spring; when they're scarce it gets by on earthworms, beetles and berries. A pair holds a stretch of country and raises its cubs in an earth dug into a bank."},
 	{Key: "hedgehog", Name: "Hedgehog", Plural: "hedgehogs", Class: "Mammal", Diet: DietInsects, Meadow: 0.7, Forest: 0.5, Gardens: 1,
@@ -120,7 +121,7 @@ var Species = []*SpeciesDef{
 		Desc: "Comes out at dusk to hunt worms, beetles and slugs through gardens and hedges, and rolls into a ball of spines when frightened. Fattens in autumn and sleeps through the winter in a nest of leaves; a thin one may not wake."},
 	{Key: "duck", Name: "Mallard", Plural: "mallards", Class: "Bird", Diet: DietWaterfowl, Water: 1, Meadow: 0.15,
 		Home: HomeRiverNest, Social: "flock", GroupMax: 1, Need: 0.07, Meat: 1.5, Lifespan: 10, Maturity: 0.9,
-		Breed: [4]bool{true, false, false, false}, Gestation: 3, Eggs: true, Litter: [2]int{7, 11}, Wean: 6, Gap: 40, Conceive: 0.3,
+		Breed: [4]bool{true, false, false, false}, Gestation: 3, Eggs: true, Litter: [2]int{7, 11}, Wean: 6, Gap: 25, Conceive: 0.3,
 		AdultMort: 0.18, JuvMort: 0.45, Migrates: true, Disperse: 0.15, Speed: 0.85, Crowd: 0.045, Live: WildDuck,
 		Desc: "Dabbles for pondweed and water insects along the Wend. The duck lays her eggs in a nest in the reeds and sits on them alone; the ducklings follow her on the water. When the river freezes they leave for the open water of the marshes."},
 	{Key: "vole", Name: "Field vole", Plural: "field voles", Class: "Mammal", Diet: DietGrazer, Meadow: 1, Forest: 0.1,

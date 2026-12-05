@@ -147,6 +147,7 @@ func (g *Game) attach(w *World) {
 	w.syncHomeFire()
 	w.syncApples()
 	w.applyHay()
+	w.refreshYoung()
 	w.ecoDay()
 	w.clearShopFloors()
 	w.syncLamps()

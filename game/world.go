@@ -529,7 +529,9 @@ type World struct {
 	banks          []paddleBank          // the banks of the shallows, for paddling
 	derby          *derbyState           // the Wend Derby, on its day
 	Eco            *Eco                  // the country's animals (ecoworld.go)
-	homeObjs       map[int32]*Object     // the valley's dens, warrens and nests on the map
+	Herdbook       []*HerdRec            // every farm animal's line (husbandry.go)
+	NextLID        int
+	homeObjs       map[int32]*Object // the valley's dens, warrens and nests on the map
 	ecoG           *ecoGrid
 	galeDay        int     // the last day (day+1) a gale blew
 	lastWatch      float64 // the clock when the watch last called the hour

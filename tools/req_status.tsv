@@ -1,0 +1,84 @@
+# key	pattern (regex on the section title)	status	note
+# --- specific documents first (first match wins)
+ECO	Individual animal existence	Done	Every wild animal is a record: ID, species, sex, birthday, parents, home, condition, injuries, illness, caution, pack, six inherited traits (ecology.go)
+ECO	Permanent animal homes	Done	Dens, warrens, earths, wallows, nests and duck nests are records, placed on the valley map and lookable (ecolive.go)
+ECO	Natural reproduction	Done	Seasons, gestation, eggs and brooding, litters, weaning, maturity, crowding brake
+ECO	Animal families	Done	Mothers raise young; orphans die without a mother (packs raise their own); kin tracked
+ECO	artificial respawning	Done	No respawn anywhere; live creatures are records shown by region (TestEcoNoRespawn, TestEcoLiveCreaturesAreRecords)
+ECO	Natural extinction	Done	Local, regional and global extinction recorded and permanent (TestEcoExtinctionIsFinal)
+ECO	Population recovery	Done	Recovery only by births and immigration from neighbouring regions
+ECO	Predator and prey	Done	Wolves (packs), foxes; type III prey switching, carrion, nest raids, refuges
+ECO	Territories and social	Partial	Packs with dens and pack room, warrens, sounders; no explicit territory boundaries within a region
+ECO	intelligence and memory	Partial	Learned caution of people, inherited from mothers, fading; no individual spatial memory yet
+ECO	Genetics and inheritance	Done	Six traits with costs, mixing, mutation, rare markings, inbreeding effects; farm animals bred across generations
+ECO	Domestication and ownership	Partial	Sheep, goats, hens breed across generations with a herdbook; taming wild animals of the ecology still to do
+ECO	Entire animal kingdom	Partial	8 ecology species (target 250)
+ECO	off-screen simulation	Done	19 regions simulated daily; the valley shown at level of detail
+ECO	Environmental consequences	Partial	Felled trees reduce browse (valley re-measured daily); droughts, hard winters, mast years; no fire or construction effects yet
+ECO	Wildlife discovery and research	Done	Bestiary journal tab (TestBestiary)
+ECO	SIN integration	Done	eco census/species/inspect/ancestry/log/fertility/accelerate/cull/introduce
+ECO	Mandatory simulation tests	Partial	Ecology tests in TEST_REPORT.md; long runs in ECOSYSTEM_REPORT.md; not every listed scenario yet
+ECO	Integration with existing	Partial	Hunting, wolves, raids, hedgehogs, ducks, saves, bestiary integrated; fishing still separate
+ENV3D	Extend genuine environmental geometry	Partial	Buildings, terrain, bridges, water and optional 3D trees are geometry; most props still sprites
+ENV3D	Trees and vegetation	Partial	Optional 3D tree meshes (Trees3D setting) and see-through canopies; branch geometry still to do
+ENV3D	Furniture	Open	Furniture is still drawn as sprites
+ENV3D	terrain elevation	Partial	Stepped ledges, cliffs and stairs; no rolling hills yet
+ENV3D	Consistent graphical perspective	Partial
+ENV3D	shadows	Partial	Buildings and trees cast projected shadows; furniture contact shadows still to do
+ENV3D	Character sprites	Done	Directional pixel sprites with upright depth occlusion against geometry
+ENV3D	Small environmental details	Done
+ENV3D	Pixel-textured models	Partial	OBJ + PNG models with nearest sampling supported; few authored
+ENV3D	asset pipeline	Partial	OBJ importer and replaceable models exist (art kit)
+ENV3D	Connect geometry to gameplay	Open
+ENV3D	visual validation	Open
+# --- across all documents
+*	bestiar|encyclopa	Partial	Bestiary journal tab for wildlife; no historical encyclopaedia yet
+*	animal|wildlife|ecosystem|extinct	Partial	Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO)
+*	domestic|breeding|livestock	Partial	Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do
+*	\bSIN\b|admin	Partial	SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands
+*	weather|storm|season	Partial	Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat
+*	romanc|marri|wedding	Partial	Romance (adults only), proposals, weddings
+*	funeral|grave|cemeter|burial	Partial	Funerals attended by villagers; graves; no wilderness burials or excavation yet
+*	birthday|calendar	Partial	Birthdays and calendar in the journal
+*	letter|post|messenger|raven	Partial	Post: letters, gifts, writing to villagers; no messenger birds yet
+*	tavern|inn\b	Partial	Tavern table service, rooms, dice, brawls, performing, overheard gossip
+*	crime|theft|criminal|prison|jail|bounty|guard|law	Partial	Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet
+*	rumou?r|gossip	Partial	Gossip spreads knowledge; overheard rumours page
+*	fishing|fish\b	Partial	Fishing, species, traps, ice fishing, derby, legendary fish
+*	farm|crop|harvest|plant	Partial	Gil's farm, player garden, seasonal crops, compost, haymaking; no plant breeding yet
+*	cook|food|meal|preserv	Partial	Cooking, campfires, spoilage, preserves, brewing, meal buffs
+*	hygiene|bath|wash	Partial	Hygiene, baths, washstand, laundry lines, barber
+*	hunger|thirst|survival|needs	Partial	Survival needs (hunger, thirst, energy, hygiene), heat
+*	injur|wound|limb|prosthe	Partial	Wounds by body part, bleeding, scars, lost limbs, prosthetics
+*	illness|disease|sick|epidemic|health	Partial	Illness for people; outbreaks among animals; no contagion model between people yet
+*	child|infan|pregnan|birth	Partial	Villager births, naming days, children's games; no playable childhood yet
+*	family|lineage|ancestr|inherit	Partial	Family tree page, succession, inheritance, ancestors
+*	pets?\b|dog|cat\b	Partial	Strays and pets (dog, cat, fox), fetch, care
+*	horse|mount|riding	Partial	Horse care, trust and riding
+*	boat|ship|sail	Partial	Rowboats on the river; no ships or sea
+*	market|merchant|shop|business|economy|trade	Partial	Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices
+*	festival|celebrat|competition	Partial	Festivals, derby, midsummer fire, longnight
+*	magic|spell	Partial	Innate magic: 6 affinities with environmental effects and mastery
+*	combat|battle|fight|weapon	Partial	Real-time melee with combos, parry, weapons, sparring, brawls
+*	quest	Partial	Main questline prologue and emergent personal requests
+*	journal	Partial	Journal: quests, people, calendar, cases, codex, bestiary, chronicle, rumours, family, deeds, letters
+*	\bmap\b|minimap	Partial	World map with fog of war and minimap
+*	book|librar	Partial	Books and libraries
+*	save|load	Partial	Three slots, versioned JSON, atomic writes, backup recovery
+*	dig|excavat	Partial	Treasure maps and digging strongboxes; no persistent underground layers yet
+*	build|construct|house|home|dwelling	Partial	Player house ownership, furniture placement, village works; NPC construction still to do
+*	npc|villager|inhabitant|individual	Partial	NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals
+*	history|chronicle	Partial	Generated history and chronicle of events
+*	sound|music|audio	Partial	Synthesised sound effects and captions, songs
+*	light|lighting|night	Partial	Day/night lighting, lamps, fires, moon
+*	render|graphic|camera|art|sprite|visual|portrait|pixel	Partial	Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md
+*	interface|\bUI\b|HUD|menu|dialogue	Partial	DS-style windows, HUD, dialogue, menus
+*	test	Partial	Acceptance tests in TEST_REPORT.md
+# --- chat requests
+CHAT	CHAT-1$	Ongoing	Continuous; this register is the checklist
+CHAT	CHAT-2$	Ongoing
+CHAT	CHAT-3$	Done	Bestiary journal tab: locked until seen, hunted, heard or a home found; standing from the real census including extinct (TestBestiary)
+CHAT	CHAT-4$	Partial	Balanced model with no artificial safeguards; 300-year checks in the test suite; long runs and ECOSYSTEM_REPORT.md in progress
+CHAT	CHAT-5$	Ongoing	This register
+CHAT	CHAT-6$	Open	Next major system after the ecology
+CHAT	CHAT-7$	Ongoing	This register

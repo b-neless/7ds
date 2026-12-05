@@ -256,7 +256,7 @@ func (w *World) materialise(an *Animal, region int) *Actor {
 	m := w.Over
 	x, y, ok := float64(an.X), float64(an.Y), false
 	if an.X != 0 && w.ecoRegionAt(m, x, y) == region && m.Walkable(int(x)/TS, int(y)/TS) && !w.inSight(m, x, y) {
-		ok = true
+		ok = sp.Key != "wolf" || math.Hypot(x/TS-60, y/TS-45.5) >= 30 && !w.nearHouses(int(x)/TS, int(y)/TS, 12)
 	}
 	if !ok {
 		if h := w.Eco.HomeOf(an.Home); h != nil && h.TX >= 0 {
@@ -264,7 +264,7 @@ func (w *World) materialise(an *Animal, region int) *Actor {
 		}
 	}
 	if !ok && sp.Key == "wolf" && an.Pack != 0 {
-		if h := w.Eco.HomeOf(an.Pack); h != nil && h.TX >= 0 {
+		if h := w.Eco.HomeOf(an.Pack); h != nil && h.TX >= 0 && !w.nearHouses(int(h.TX), int(h.TY), 12) {
 			x, y, ok = w.nearTile(int(h.TX), int(h.TY), 4, region, uint64(an.ID))
 		}
 	}
@@ -279,7 +279,7 @@ func (w *World) materialise(an *Animal, region int) *Actor {
 		a = w.SpawnWolf(m, x, y, false, false, false)
 		a.Mon.Rec = an.ID
 		a.Mon.recRegion = region
-		if h := w.Eco.HomeOf(an.Pack); h != nil && h.TX >= 0 {
+		if h := w.Eco.HomeOf(an.Pack); h != nil && h.TX >= 0 && !w.nearHouses(int(h.TX), int(h.TY), 12) {
 			a.Mon.HomeX, a.Mon.HomeY = tileCenter(int(h.TX), int(h.TY))
 		}
 		a.Mon.hungerT *= 0.5 + float64(an.Fed)
@@ -344,7 +344,7 @@ func (w *World) ecoSpot(sp *SpeciesDef, region int, salt uint64) (float64, float
 	case "boar":
 		minHome, trees = 24, 3
 	case "wolf":
-		minHome, trees = 22, 2
+		minHome, trees = 30, 2 // wolves keep well away from the village
 	}
 	for tries := 0; tries < 200; tries++ {
 		tx, ty := rg.X0+rng.Intn(rg.X1-rg.X0), rg.Y0+rng.Intn(rg.Y1-rg.Y0)
@@ -359,6 +359,9 @@ func (w *World) ecoSpot(sp *SpeciesDef, region int, salt uint64) (float64, float
 			continue
 		}
 		if trees > 0 && w.treesNear(tx, ty, 4) < trees {
+			continue
+		}
+		if sp.Key == "wolf" && w.nearHouses(tx, ty, 12) {
 			continue
 		}
 		return x, y, true
@@ -537,8 +540,8 @@ func (w *World) homeSpot(h *AnimalHome) (int, int, bool) {
 				continue // a bank under the hedges and trees
 			}
 		case HomeDen:
-			if fromSquare < 26 || w.treesNear(tx, ty, 4) < 4 {
-				continue
+			if fromSquare < 26 || w.treesNear(tx, ty, 4) < 4 || w.nearHouses(tx, ty, 14) {
+				continue // deep in the woods, well away from anyone's door
 			}
 		case HomeEarth:
 			if fromSquare < 18 || w.treesNear(tx, ty, 3) == 0 {
@@ -571,6 +574,16 @@ func (w *World) underEaves(tx, ty int) bool {
 			if m.In(tx+dx, ty+dy) && m.BldAt(tx+dx, ty+dy) >= 0 {
 				return true
 			}
+		}
+	}
+	return false
+}
+
+// nearHouses: a building of the valley within r tiles.
+func (w *World) nearHouses(tx, ty, r int) bool {
+	for _, b := range w.Buildings {
+		if b.Map == w.Over && tx >= b.X-r && tx < b.X+b.W+r && ty >= b.Y-r && ty < b.Y+b.H+r {
+			return true
 		}
 	}
 	return false

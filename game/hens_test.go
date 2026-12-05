@@ -11,7 +11,7 @@ func TestHensAndEggs(t *testing.T) {
 	p := w.Player
 	farm := 0
 	for _, a := range w.pets() {
-		if a.Pet.Kind == PetHen {
+		if a.Pet.Kind == PetHen && a.Pet.Sex == 0 {
 			farm++
 		}
 	}

@@ -60,7 +60,8 @@ func TestLittleHappenings(t *testing.T) {
 		t.Fatal("returning the ring went wrong")
 	}
 
-	// a cat up a tree
+	// a cat up a tree (on a dry day: in the rain the child rightly shelters)
+	w.Weather.Kind, w.Weather.Forced, w.Weather.Rain, w.Weather.Snow = WClear, true, 0, 0
 	w.clearHappening()
 	w.catUpTree()
 	h = w.Happening
