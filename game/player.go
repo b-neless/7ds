@@ -92,6 +92,8 @@ type PlayerData struct {
 	Outbox                                          []Outgoing     `json:",omitempty"` // letters you've sent, read tomorrow
 	Services                                        []Service      `json:",omitempty"` // arrangements with villagers
 	Stall                                           *PlayerStall   `json:",omitempty"` // the common stall on the square
+	Bedroll                                         *BedrollSpot   `json:",omitempty"` // where your bedroll's unrolled
+	SleptOut                                        int            `json:",omitempty"` // nights under the stars
 	FestEntered                                     int            `json:",omitempty"`
 	FestWins                                        int            `json:",omitempty"`
 	PowerCD, PowerT, Ward                           float64
@@ -504,6 +506,10 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		return "Admire the trophy"
 	case OCarcass:
 		return "Pick over the carcass"
+	case OBedroll:
+		if o.Owner == a {
+			return "Your bedroll"
+		}
 	case OCatTree:
 		return "Coax the cat down"
 	case OSnare:
@@ -649,6 +655,10 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		return w.PickUpRing(a, o)
 	case OCarcass:
 		return w.PickCarcass(a, o)
+	case OBedroll:
+		if o.Owner == a {
+			return "sleep"
+		}
 	case OTrophy:
 		return o.Name + "."
 	case OCatTree:

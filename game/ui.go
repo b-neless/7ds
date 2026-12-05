@@ -2481,10 +2481,27 @@ type SleepMenu struct {
 func (m *SleepMenu) Name() string { return "sleep" }
 func (m *SleepMenu) Update(g *Game) bool {
 	m.l.items = []string{"Sleep until morning", "Nap for 2 hours", "Never mind"}
+	roll := m.Bed.Kind == OBedroll
+	if roll {
+		m.l.items = []string{"Sleep until morning", "Nap for 2 hours", "Roll up the bedroll", "Never mind"}
+	}
 	m.l.x, m.l.y, m.l.w, m.l.rowH = ScreenW/2-80, 160, 180, 16
 	c := m.l.update(g)
 	w := g.W
 	a := w.Player
+	if roll && c == 2 {
+		w.Toast(w.RollUp(a, m.Bed), 0xd0e0c0)
+		return true
+	}
+	if roll && c == 3 {
+		c = 2
+	}
+	if roll && (c == 0 || c == 1) {
+		if why := w.campDanger(a); why != "" {
+			w.Toast(why, 0xffc0a0)
+			return true
+		}
+	}
 	switch c {
 	case 0, 1:
 		target := w.Clock + 120
@@ -2524,7 +2541,11 @@ func (m *SleepMenu) Update(g *Game) bool {
 				s.Days--
 				s.Sev = math.Max(0, s.Sev-0.1)
 			}
-			w.Toast("You wake up rested. "+WeekDays[w.WeekDay()]+", "+w.DateString()+".", 0xffe0a0)
+			if roll {
+				w.Toast(w.wakeOnBedroll(a, m.Bed, c == 0)+" "+WeekDays[w.WeekDay()]+", "+w.DateString()+".", 0xffe0a0)
+			} else {
+				w.Toast("You wake up rested. "+WeekDays[w.WeekDay()]+", "+w.DateString()+".", 0xffe0a0)
+			}
 			if a.P.RentDays > 0 && c == 0 {
 				a.P.RentDays--
 			}
@@ -2536,6 +2557,12 @@ func (m *SleepMenu) Update(g *Game) bool {
 	return false
 }
 func (m *SleepMenu) Draw(g *Game, fb *Img) {
+	if m.Bed.Kind == OBedroll {
+		panel(fb, ScreenW/2-96, 130, 200, 100)
+		fb.Text(ScreenW/2-84, 140, "Bed down here for the night?", uiInk, 1)
+		m.l.draw(fb, uiInk)
+		return
+	}
 	panel(fb, ScreenW/2-96, 130, 200, 84)
 	fb.Text(ScreenW/2-84, 140, "Rest in your bed?", uiInk, 1)
 	m.l.draw(fb, uiInk)

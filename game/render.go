@@ -543,6 +543,9 @@ func (g *Game) DrawWorld(fb *Img) {
 		if a.Sleeping && a.Sheet != nil {
 			// the head rests on the pillow; the blanket covers the rest
 			y = ap(a.Y-33) - img.H/2 - vy0
+			if a.Seat != nil && a.Seat.Kind == OBedroll {
+				y = ap(a.Y-8) - img.H/2 - vy0
+			}
 		}
 		if a.KO && a.Sheet != nil {
 			y = ap(a.Y) - img.H + 3 - vy0

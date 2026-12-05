@@ -275,6 +275,9 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 		if a.Sleeping && a.Sheet != nil {
 			up = 33 * 0.8
 			oy = img.H / 2
+			if a.Seat != nil && a.Seat.Kind == OBedroll {
+				up = 6 // on the ground
+			}
 		}
 		if a.KO && a.Sheet != nil {
 			oy = img.H - 3

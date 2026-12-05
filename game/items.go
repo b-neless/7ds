@@ -162,6 +162,7 @@ const (
 	IBrewBarrelKit
 	ILostRing
 	ILegendPike
+	IBedroll
 	NumItems
 )
 

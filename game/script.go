@@ -981,6 +981,43 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		}
 		ticks(30)
 		shot("b1_ballad")
+	case "camp":
+		// a night under the stars by the travellers' campfire
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Hour() < 21.5 {
+			w.Step(1.0 / 60)
+		}
+		for _, a := range w.Actors {
+			if a.Mon != nil {
+				a.Removed = true
+			}
+		}
+		var fire *Object
+		for _, o := range w.Over.Objects {
+			if o.Kind == OCampfire {
+				fire = o
+			}
+		}
+		if fire != nil {
+			w.Teleport(p, w.Over, fire.X+40, fire.Y+6)
+			p.Inv.Add(IBedroll, 1)
+			w.Toast(w.UnrollBedroll(p), 0xd0e0c0)
+			if o := w.bedrollObj(); o != nil {
+				g.UI.open(&SleepMenu{Bed: o})
+				g.Cam.init = false
+				ticks(70)
+				shot("c1_bed_down")
+				g.UI.reset()
+				w.SitOn(p, o, 0)
+				ticks(20)
+				shot("c2_asleep_by_the_fire")
+			}
+		}
 	case "wolfhunt":
 		// a wolf pack at a fresh kill at the edge of the woods
 		pd := NewPlayerData()

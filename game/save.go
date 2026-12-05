@@ -570,6 +570,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 		w.placeTreasure(t.TX, t.TY)
 	}
 	w.restoreHappening(sd.Happening)
+	w.restoreBedroll()
 	w.LegendCaught, w.LegendHung = sd.Legend >= 1, sd.Legend >= 2
 	if w.LegendHung {
 		w.hangLegend()
