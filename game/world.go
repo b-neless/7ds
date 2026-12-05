@@ -185,6 +185,7 @@ type Building struct {
 	Residents   []*Actor
 	Locked      bool
 	Public      bool
+	Ledger      *Ledger // trades keep weekly books
 	OpenFrom    float64
 	OpenTo      float64
 	Stock       map[ItemID]int
@@ -235,6 +236,9 @@ func (b *Building) Center() (float64, float64) {
 }
 
 func (b *Building) IsOpen(hour float64) bool {
+	if b.IsClosedTrade() {
+		return false
+	}
 	if !b.Public {
 		return false
 	}

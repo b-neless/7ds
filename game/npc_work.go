@@ -726,6 +726,7 @@ func (w *World) deliverSteps(a *Actor, from *Object, items []ItemID, to *Buildin
 		a.Carry = INone
 		if to.Owner != nil && to.Owner.Coins >= total {
 			to.Owner.Coins -= total
+			to.recordCost(total)
 			a.Coins += total
 		} else {
 			a.Coins += total / 2

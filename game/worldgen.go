@@ -265,6 +265,7 @@ func GenerateWorld(seed uint64) *World {
 	w.tidyBanks(m)
 	w.plantMeadows(m)
 	w.applySeason(true)
+	w.openLedgers()
 	return w
 }
 

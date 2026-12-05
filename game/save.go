@@ -99,8 +99,9 @@ type BldSave struct {
 	Stock  map[ItemID]int
 	Locked bool
 	Till   int
-	Owner  int    `json:",omitempty"` // actor ID (or the player's)
-	Title  string `json:",omitempty"`
+	Owner  int     `json:",omitempty"` // actor ID (or the player's)
+	Title  string  `json:",omitempty"`
+	Ledger *Ledger `json:",omitempty"`
 }
 
 type SaveData struct {
@@ -151,7 +152,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Meta = SaveMeta{Name: p.Name, Day: w.Day(), Time: w.TimeString(), Place: place, Saved: time.Now().Format("2006-01-02 15:04")}
 	sd.Player = PlayerSave{ID: p.ID, Name: p.Name, PD: p.P, Map: p.Map.ID, X: p.X, Y: p.Y, HP: p.HP, St: p.St, MP: p.MP, MaxHP: p.MaxHP, MaxSt: p.MaxSt, MaxMP: p.MaxMP, Coins: p.Coins, Inv: p.Inv.Items}
 	for _, a := range w.Actors {
-		if a.NPC == nil || a.Kind != KNPC || a == w.Caravan || (a.Removed && !a.NPC.Dead) {
+		if a.NPC == nil || a.Kind != KNPC || a == w.Caravan || (a.Removed && !a.NPC.Dead && a.NPC.Away == "" && !onTrip(a)) {
 			continue
 		}
 		n := a.NPC
@@ -196,7 +197,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 		if b.Owner != nil {
 			owner = b.Owner.ID
 		}
-		sd.Blds = append(sd.Blds, BldSave{Name: b.Name, Map: b.Map.ID, Stock: b.Stock, Locked: b.Locked, Till: b.Till, Owner: owner, Title: b.Title})
+		sd.Blds = append(sd.Blds, BldSave{Name: b.Name, Map: b.Map.ID, Stock: b.Stock, Locked: b.Locked, Till: b.Till, Owner: owner, Title: b.Title, Ledger: b.Ledger})
 	}
 	sd.Stars = w.FallenStars
 	sd.Ancestors = w.Ancestors
@@ -423,6 +424,9 @@ func (g *Game) loadSave(sd *SaveData) error {
 					b.Stock = bs.Stock
 				}
 				b.Locked, b.Till = bs.Locked, bs.Till
+				if bs.Ledger != nil {
+					b.Ledger = bs.Ledger
+				}
 				if bs.Title != "" {
 					b.Title = bs.Title
 				}

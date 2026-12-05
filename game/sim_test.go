@@ -634,3 +634,114 @@ func TestMarketStalls(t *testing.T) {
 		}
 	}
 }
+
+// Trades keep books, fail when they can't pay, and are taken on by people
+// whose goal is a business of their own; goals steer and finish.
+func TestVenturesAndGoals(t *testing.T) {
+	w := newTestWorld(t)
+	var bakery *Building
+	for _, b := range w.Buildings {
+		if b.Ledger != nil && b.Kind != BTavern && b.Owner != nil {
+			bakery = b
+			break
+		}
+	}
+	if bakery == nil {
+		t.Fatal("no trade with books")
+	}
+	// villagers with money shop there
+	for _, a := range w.Actors {
+		if a.NPC != nil && a != bakery.Owner {
+			a.Coins = 200
+		}
+	}
+	for i := 0; i < 6; i++ {
+		w.everydayShopping()
+	}
+	if bakery.Ledger.Sales == 0 {
+		t.Fatal("nobody bought anything from " + bakery.Name)
+	}
+	// a ruinous stretch: nobody can afford anything and the owner is broke
+	for _, a := range w.Actors {
+		a.Coins = 0
+	}
+	for i := 0; i < 4 && !bakery.Ledger.Closed; i++ {
+		bakery.Ledger.Sales = 0
+		w.ledgersWeek()
+	}
+	if !bakery.IsClosedTrade() || bakery.IsOpen(bakery.OpenFrom+0.5) {
+		t.Fatalf("%s should have closed (strikes %d)", bakery.Name, bakery.Ledger.Strikes)
+	}
+	// someone saves up and takes it on
+	var hopeful *Actor
+	for _, a := range w.Actors {
+		if a.NPC != nil && a != bakery.Owner && a.NPC.Role != RoleChild && !a.Removed {
+			hopeful = a
+			break
+		}
+	}
+	hopeful.NPC.Goal = &Goal{Kind: GoalOpenShop, Target: 150, Since: w.Day()}
+	hopeful.Coins = 200
+	bakery.Ledger.ClosedDay = w.Day() - 20
+	w.goalsDay()
+	if bakery.IsClosedTrade() || bakery.Owner != hopeful || !hopeful.NPC.Goal.Done {
+		t.Fatalf("the shop wasn't taken on: closed %v owner %v", bakery.IsClosedTrade(), bakery.Owner.Name)
+	}
+	// saving and travelling
+	var saver, traveller *Actor
+	for _, a := range w.Actors {
+		if a.NPC == nil || a == hopeful || a.Removed || a.NPC.Role == RoleChild || a.NPC.Home == nil {
+			continue
+		}
+		if saver == nil {
+			saver = a
+		} else if traveller == nil {
+			traveller = a
+		}
+	}
+	saver.NPC.Goal = &Goal{Kind: GoalSave, Target: 50}
+	saver.Coins = 60
+	traveller.NPC.Goal = &Goal{Kind: GoalTravel, Target: 60, TripTo: "the coast"}
+	traveller.Coins = 100
+	for d := 0; d < 60 && !traveller.Removed; d++ {
+		w.goalsDay()
+	}
+	if !saver.NPC.Goal.Done {
+		t.Fatal("the saver never reached their goal")
+	}
+	if !traveller.Removed {
+		t.Fatal("the traveller never set off")
+	}
+	// the books and goals survive a save
+	g2 := &Game{Set: DefaultSettings(), SaveDir: t.TempDir(), R: &Renderer{}}
+	g2.UI = newUI(g2)
+	g2.W = w
+	g2.State = StPlay
+	if err := g2.Save(0); err != nil {
+		t.Fatal(err)
+	}
+	if err := g2.Load(0); err != nil {
+		t.Fatal(err)
+	}
+	var b2 *Building
+	for _, b := range g2.W.Buildings {
+		if b.Name == bakery.Name {
+			b2 = b
+		}
+	}
+	if b2 == nil || b2.Ledger == nil || b2.Owner == nil || b2.Owner.Name != hopeful.Name {
+		t.Fatal("the business's books or new owner were lost in the save")
+	}
+	tr := g2.W.ByName[traveller.Name]
+	if tr == nil || !tr.Removed || tr.NPC.Goal == nil || tr.NPC.Goal.TripBack == 0 {
+		t.Fatal("the traveller's trip was lost in the save")
+	}
+	// and they come home
+	for d := 0; d < 15 && tr.Removed; d++ {
+		g2.W.Clock += 1440
+		g2.W.goalsDay()
+	}
+	if tr.Removed || !tr.NPC.Goal.Done {
+		t.Fatal("the traveller never came home")
+	}
+}

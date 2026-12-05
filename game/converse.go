@@ -461,6 +461,9 @@ func (w *World) Converse(npc *Actor, said string) (string, string) {
 	case IName:
 		return say(w.introduce(npc))
 	case IJob:
+		if t := w.tradeTalk(npc); t != "" {
+			return say(w.jobTalk(npc) + " " + t)
+		}
 		return say(w.jobTalk(npc))
 	case IDoing:
 		return say(w.dayReport(npc))
@@ -473,7 +476,11 @@ func (w *World) Converse(npc *Actor, said string) (string, string) {
 		if r.Fam < 15 && n.Tr.Social < 0.5 {
 			return say("That's a personal question for someone I barely know.")
 		}
-		return say(pickStr(w, "One day I'd like to "+n.Ambition+".", "Honestly? I want to "+n.Ambition+". Don't laugh.", "Someday I'll "+n.Ambition+". You'll see."))
+		line := pickStr(w, "One day I'd like to "+n.Ambition+".", "Honestly? I want to "+n.Ambition+". Don't laugh.", "Someday I'll "+n.Ambition+". You'll see.")
+		if t := w.goalTalk(npc); t != "" {
+			line += " " + t
+		}
+		return say(line)
 	case IMagic:
 		return say(w.magicTalk(npc))
 	case IWeather:

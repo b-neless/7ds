@@ -230,6 +230,7 @@ type NPCLife struct {
 	Companion   bool     `json:",omitempty"`
 	ImmuneUntil int      `json:",omitempty"`
 	Away        string   `json:",omitempty"` // moved away: where to
+	Goal        *Goal    `json:",omitempty"` // what they're working toward
 	GiftDay     int      `json:",omitempty"`
 }
 

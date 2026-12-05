@@ -94,6 +94,7 @@ func (w *World) Purchase(buyer *Actor, b *Building, id ItemID) bool {
 }
 
 func (w *World) payOwner(b *Building, amt int) {
+	b.recordSale(amt)
 	if b.Owner != nil {
 		b.Owner.Coins += amt
 	} else {
@@ -174,6 +175,12 @@ func (w *World) newDay() {
 	w.rareDay()
 	w.populateBarrows()
 	w.guildsDay()
+	w.everydayShopping()
+	w.repairsDay()
+	w.goalsDay()
+	if w.WeekDay() == 0 {
+		w.ledgersWeek()
+	}
 	for _, a := range w.Actors {
 		if a.NPC != nil {
 			a.NPC.decayMemories()
