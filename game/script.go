@@ -812,6 +812,66 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.Cam.init = false
 		ticks(30)
 		shot("w2_funeral")
+	case "traps":
+		// a snare with a catch and a full hive beside the cottage
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Hour() < 10 {
+			w.Step(1.0 / 60)
+		}
+		m := w.Over
+		gx, gy := 44, 70
+	find:
+		for ty := 30; ty < m.H-5; ty++ {
+			for tx := 20; tx < m.W-5; tx++ {
+				ok := true
+				for dy := -2; dy <= 2 && ok; dy++ {
+					for dx := -2; dx <= 5; dx++ {
+						if m.At(tx+dx, ty+dy) != TGrass || !m.Walkable(tx+dx, ty+dy) || m.BldAt(tx+dx, ty+dy) >= 0 || w.objAt(m, tx+dx, ty+dy) {
+							ok = false
+							break
+						}
+					}
+				}
+				if ok {
+					gx, gy = tx, ty
+					break find
+				}
+			}
+		}
+		x, y := tileCenter(gx, gy)
+		w.Teleport(p, w.Over, x, y)
+		p.Inv.Add(ISnare, 1)
+		p.Inv.Add(IBeehiveKit, 1)
+		set := func(id ItemID) {
+			for _, d := range []int{DirRight, DirLeft, DirUp, DirDown} {
+				p.Dir = d
+				if _, _, ok := w.grassAhead(p); ok {
+					w.SetTrap(p, id)
+					return
+				}
+			}
+		}
+		set(IBeehiveKit)
+		w.Teleport(p, w.Over, x+64, y)
+		set(ISnare)
+		for _, o := range w.Over.Objects {
+			if o.Kind == OSnare {
+				o.Stage, o.Art = 1, snareImg(true)
+			}
+			if o.Kind == OHive {
+				o.Stage, o.Art = 3, hiveImg(true)
+			}
+		}
+		w.Teleport(p, w.Over, x+32, y+70)
+		p.Dir = DirUp
+		g.Cam.init = false
+		ticks(30)
+		shot("t1_snare_and_hive")
 	case "daysum":
 		// the summary after a night's sleep
 		pd := NewPlayerData()

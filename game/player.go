@@ -487,6 +487,20 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		}
 	case OShrine:
 		return "Pray at the shrine"
+	case OSnare:
+		if o.Owner == a {
+			if o.Stage > 0 {
+				return "Take the rabbit from the snare"
+			}
+			return "Check the snare"
+		}
+	case OHive:
+		if o.Owner == a {
+			if o.Stage >= 3 {
+				return "Take the honey"
+			}
+			return "Look in on the bees"
+		}
 	case OMailbox:
 		if n := len(w.postWaiting()); n > 0 {
 			return fmt.Sprintf("Check the post (%d)", n)
@@ -602,6 +616,10 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		return "post"
 	case OShrine:
 		return w.PrayAtShrine(a)
+	case OSnare, OHive:
+		if o.Owner == a {
+			return w.UseTrap(a, o)
+		}
 	case OWardrobe:
 		if w.ownsWardrobe(a, o) {
 			return "wardrobe"

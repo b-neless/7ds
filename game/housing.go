@@ -162,7 +162,7 @@ func (w *World) saveFurniture() []FurnitureSave {
 	var out []FurnitureSave
 	for _, m := range w.MapList {
 		for _, o := range m.Objects {
-			if o.Placed && !o.Hidden {
+			if o.Placed && !o.Hidden && o.Kind != OSnare && o.Kind != OHive {
 				out = append(out, FurnitureSave{Kit: o.Kit, Map: m.ID, TX: o.TX, TY: o.TY, Dir: o.PlacedDir, Items: o.Items})
 			}
 		}

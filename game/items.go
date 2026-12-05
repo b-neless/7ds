@@ -138,6 +138,8 @@ const (
 	IBugStagBeetle
 	IBugMoth
 	IBugGlowWorm
+	ISnare
+	IBeehiveKit
 	NumItems
 )
 

@@ -871,6 +871,9 @@ func (g *Game) UseItem(id ItemID) {
 	case id == ISeeds:
 		w.Toast(w.Sow(a), 0xd0e8a0)
 		return
+	case id == ISnare || id == IBeehiveKit:
+		w.Toast(w.SetTrap(a, id), 0xd0e0c0)
+		return
 	case id == IBugNet:
 		if msg := w.SwingNet(a); msg != "" {
 			w.Toast(msg, 0xd0e0c0)
