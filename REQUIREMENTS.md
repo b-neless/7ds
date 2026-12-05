@@ -3138,7 +3138,7 @@ Totals: Done 103, Ongoing 4, Open 2148, Partial 1482.
 | WORLD | 235. Administrative building permissions | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
 | | **VOLUME XXV — BALANCE, PERFORMANCE AND WORLD CONSISTENCY** | | |
 | WORLD | 236. Magic rarity must be measured | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| WORLD | 237. Bird ecosystems must remain sustainable | Partial | Six seeds for 1,000 years with no restocking: five lose nothing, one loses its golden eagles in year 450, and no animal or fish is lost in any (ECOSYSTEM_REPORT.md); 10,000-year runs are under way |
+| WORLD | 237. Bird ecosystems must remain sustainable | Partial | Six seeds for 1,000 years with no restocking: five lose nothing, one loses its golden eagles in year 450, and no animal or fish is lost in any; over 10,000 years 30 of 31 birds last in both runs, the golden eagle is lost in both and seed 2's wolves in year 9,549 (ECOSYSTEM_REPORT.md) |
 | WORLD | 238. Sensible social behaviour | Open |  |
 | WORLD | 239. Build Mode must remain practical | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | WORLD | 240. Wilderness survival should be achievable | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |

@@ -177,7 +177,16 @@ The birds eat from the same country, and it shows. Voles are about half as many 
 4. **Ravens starved when the carcasses went to the wolves.** Their diet was too narrow; it's now the raven's real one: anything at all.
 5. **Hunger made the big birds too many.** Letting every large bird endure hunger longer filled the country with crows and magpies, which then took the wolves' winter carrion. Only the hunters hold out now.
 
-`TestBirdsKeepGoing` checks thirty years in every build with no kind lost and the swallows going and coming. The run summaries are `docs/ecoruns/*_1k_birds.txt`; `go run ./cmd/ecosim -seed 5 -years 1000` reproduces seed 5's, and the `bird_` columns of any run's CSV hold each kind's numbers and the valley's share. Runs of 10,000 years are under way and will be reported here.
+`TestBirdsKeepGoing` checks thirty years in every build with no kind lost and the swallows going and coming. The run summaries are `docs/ecoruns/*_1k_birds.txt`; `go run ./cmd/ecosim -seed 5 -years 1000` reproduces seed 5's, and the `bird_` columns of any run's CSV hold each kind's numbers and the valley's share. 
+
+### Left alone for 10,000 years
+
+Seeds 777 and 2 ran for 10,000 years. Of the 31 kinds of bird, 30 lasted in both; every fish and every land animal lasted in seed 777. Two things were lost:
+
+- **The golden eagles**, in both runs (year 866 in seed 777, year 1,453 in seed 2). In seed 777 they were 35 to 38 strong for decades, then fell by about a quarter a year for eight years after a dip in the rabbits, and the last few faded out. The eagle is the bird the country can least afford to lose and the one it is likeliest to lose: few, slow to breed and tied to the rabbits of the hill country. Variations tried on the eagle (more crag, more carrion, letting hungry eagles wander to better hunting) moved the losses between seeds but did not remove them, and some of them cost the wolves or the barn owls instead, so they were not kept. This is the open problem in the birds.
+- **The wolves of seed 2**, in year 9,549. They had boomed to 120 (half as many again as usual) while the deer were falling, and starved, 34 and then 55 in two years, until three were left; the last died alone. That is the land animals' own boom and bust rather than the birds', but it is the first time the wolves have been lost in a long run, and it stays open with the eagles.
+
+Every other bird, including the buzzards, ravens, barn owls and falcons that died out in earlier versions, held for the whole 10,000 years in both runs. The summaries are `docs/ecoruns/s777_10k_birds.txt` and `docs/ecoruns/s2_10k_birds.txt`.
 
 
 ## Detailed tables
