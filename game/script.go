@@ -1158,6 +1158,27 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.Cam.init = false
 		ticks(40)
 		shot("mo4_lights_home")
+		// a summer dusk by the river: bats out after moths, frogs starting up
+		for w.Season() != 1 {
+			w.Clock += 1440
+		}
+		w.Clock = float64(int(w.Clock/1440))*1440 + 20.6*60
+		w.applySeason(true)
+		w.SetWeather(WClear)
+		w.Weather.Cloud, w.Weather.Rain, w.Weather.Wind = 0, 0, 0.1
+		s := w.ObjectsOf(w.Over, OFishSpot)[0]
+		x, y := s.SpotPos(0)
+		w.Teleport(p, w.Over, x+2*TS, y)
+		p.Dir = DirLeft
+		g.Cam.init = false
+		for i := 0; i < 8*60; i++ {
+			w.Step(1.0 / 60)
+		}
+		for i := 0; i < 6; i++ {
+			w.EmitAmb(w.Over, PBat, p.X+w.amb().FRange(-5, 5)*TS, p.Y+w.amb().FRange(-4, 3)*TS, 0, 1, 0)
+		}
+		ticks(20)
+		shot("mo5_bats_at_dusk")
 	case "goats":
 		// your yard with a nanny goat or two and the hens
 		pd := NewPlayerData()

@@ -155,6 +155,8 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | A warming broth keeps the winter cold out | `TestWarmingMealInTheCold` | **Passed** |
 | Lightning fells a tree in view (not beside you) and fires its foot; storms strike on their own; nothing struck while you're indoors | `TestLightningStrikes` | **Passed** |
 | A distant flash comes before its thunder | `TestThunderAfterTheFlash` | **Passed** |
+| A summer night by the river has owls, frogs and crickets, and a summer dusk has bats | `TestSummerNightSounds` | **Passed** |
+| Winter nights have owls only; noon, rain and indoors are quiet | `TestNightSoundsInSeason` | **Passed** |
 | A thrown stick flies, the dog fetches it back and is fonder of you; cats won't; not indoors | `TestFetch` | **Passed** |
 | Sitting on a bench and waiting until evening runs the world for nine hours; you stay seated and get hungrier | `TestWaitOnABench` | **Passed** |
 | No waiting with a wolf beside you | `TestNoWaitingInDanger` | **Passed** |

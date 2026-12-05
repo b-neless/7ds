@@ -749,6 +749,15 @@ func (g *Game) drawParticles(view *Img, m *Map, vx0, vy0 int) {
 			view.Set(x, y, col)
 			view.Set(x-1, y-f, col)
 			view.Set(x+1, y-f, col)
+		case PBat:
+			col := e.Hex(0x1c1820)
+			f := int(pt.Life*16) % 2 // quick, fluttering wingbeats
+			view.Set(x, y, col)
+			view.Set(x, y+1, col)
+			view.Set(x-1, y-f, col)
+			view.Set(x+1, y-f, col)
+			view.Set(x-2, y-1+f*2, col)
+			view.Set(x+2, y-1+f*2, col)
 		default:
 			col := e.WithAlpha(pt.Col, uint8(e.Clamp(a*255+60, 0, 255)))
 			view.Blend(x, y, col)

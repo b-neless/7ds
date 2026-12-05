@@ -128,6 +128,7 @@ const (
 	PRing
 	PBreath
 	PBolt
+	PBat
 )
 
 type Particle struct {
@@ -213,6 +214,10 @@ func (w *World) emitWith(r *e.Rand, m *Map, k PKind, x, y, z float64, n int, col
 		case PBird:
 			p.VX, p.VY, p.VZ = r.FRange(-60, 60), r.FRange(-30, -10), r.FRange(30, 50)
 			p.Max = 3
+		case PBat:
+			p.VX, p.VY, p.VZ = r.FRange(-80, 80), r.FRange(-40, 40), 0
+			p.Z = r.FRange(34, 60)
+			p.Max = r.FRange(4, 7)
 		case PBreath:
 			p.VX, p.VY, p.VZ = r.FRange(-2, 2)+w.Weather.Wind*6, r.FRange(-1, 1), r.FRange(3, 6)
 			p.Max = r.FRange(1.0, 1.4)
@@ -248,6 +253,12 @@ func (w *World) updateParticles(dt float64) {
 				p.Z = 0
 				p.VX, p.VY, p.VZ = 0, 0, 0
 			}
+		case PBat:
+			// jinking after moths: sudden turns, never a straight line for long
+			if r := w.amb(); r.Chance(dt * 2.5) {
+				p.VX, p.VY = r.FRange(-90, 90), r.FRange(-45, 45)
+			}
+			p.Z = math.Max(24, p.Z+math.Sin(p.Life*7)*14*dt)
 		case PFirefly:
 			p.VX += (w.amb().Float() - 0.5) * 40 * dt
 			p.VY += (w.amb().Float() - 0.5) * 40 * dt
