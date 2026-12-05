@@ -299,6 +299,7 @@ func (w *World) dressSquare(on bool) {
 			fire.Name = "Longnight bonfire"
 			add(fire)
 		}
+		w.hangLanterns(add)
 	}
 	if f == 1 {
 		_, _, cx, cy := w.raceRoute()

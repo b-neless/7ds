@@ -363,6 +363,7 @@ func (w *World) Step(dt float64) {
 		w.keepWormsUp()
 		w.wormTick()
 		w.birdsongTick()
+		w.longnightTick()
 	}
 	w.ceremoniesTick()
 	w.updateRare(dt)

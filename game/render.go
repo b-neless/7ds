@@ -752,6 +752,17 @@ func (g *Game) drawParticles(view *Img, m *Map, vx0, vy0 int) {
 			view.Set(x, y, col)
 			view.Set(x-1, y-f, col)
 			view.Set(x+1, y-f, col)
+		case PLantern:
+			// a paper lantern rising: warm paper, a bright heart
+			fade := math.Min(1, pt.Life/6)
+			paper := e.WithAlpha(0xffa040, uint8(220*fade))
+			heart := e.WithAlpha(0xfff0b0, uint8(255*fade))
+			view.Blend(x, y, paper)
+			view.Blend(x+1, y, paper)
+			view.Blend(x, y+1, heart)
+			view.Blend(x+1, y+1, paper)
+			view.Blend(x, y+2, paper)
+			view.Blend(x+1, y+2, paper)
 		case PGoose:
 			// a grey goose seen from below: long neck forward, slow wingbeats
 			col, dark := e.Hex(0x2e2e36), e.Hex(0x141418)

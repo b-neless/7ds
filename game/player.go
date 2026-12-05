@@ -46,6 +46,7 @@ type PlayerData struct {
 	Caught                                          map[ItemID]int     `json:",omitempty"` // fishing and foraging log
 	Spoiled                                         map[ItemID]int     `json:",omitempty"` // went off since you last heard
 	HomeFire                                        float64            `json:",omitempty"` // game minutes the stove at home will burn
+	LanternDay                                      int                `json:",omitempty"` // the Longnight you lit your lantern (day+1)
 	Cabinet                                         map[ItemID]bool    `json:",omitempty"` // specimens given to the Archive's cabinet
 	ColdHomeDay                                     int                `json:",omitempty"` // told the house was cold (day+1)
 	Wear                                            map[ItemID]float64 `json:",omitempty"` // how worn each tool and weapon is (0 new, 1 worn out)
@@ -633,6 +634,9 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 	case OBellRope:
 		return "Ring the bell"
 	case OCampfire:
+		if o.Name == "Longnight bonfire" && w.longnightEvening() && a.P != nil && a.P.LanternDay != w.today1() {
+			return "Light a sky lantern"
+		}
 		return "By the fire"
 	case OKeg:
 		return "Pour a drink"
@@ -841,6 +845,9 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		}
 		return "BONG! The whole village hears it."
 	case OCampfire:
+		if msg := w.LightLantern(a); msg != "" {
+			return msg
+		}
 		return "campfire"
 	case OKeg:
 		b := w.BuildingAt(o.Map, o.X, o.Y-8)

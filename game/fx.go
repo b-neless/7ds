@@ -130,6 +130,7 @@ const (
 	PBolt
 	PBat
 	PGoose
+	PLantern
 )
 
 type Particle struct {
@@ -256,6 +257,9 @@ func (w *World) updateParticles(dt float64) {
 				p.Z = 0
 				p.VX, p.VY, p.VZ = 0, 0, 0
 			}
+		case PLantern:
+			p.VX += (w.Weather.Wind*14 - p.VX) * 0.2 * dt
+			p.X += math.Sin(p.Life*0.8+p.Size) * 4 * dt
 		case PBat:
 			// jinking after moths: sudden turns, never a straight line for long
 			if r := w.amb(); r.Chance(dt * 2.5) {

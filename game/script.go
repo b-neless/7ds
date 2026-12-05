@@ -861,6 +861,38 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(2)
 		shot("l1_write_letter")
 		g.UI.reset()
+	case "longnight":
+		// the longest night: lanterns round the square, sky lanterns rising
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Season() != 3 || w.SeasonDay() != festivalDay {
+			w.Clock += 1440
+		}
+		w.Clock = float64(int(w.Clock/1440))*1440 + 19.6*60
+		w.applySeason(true)
+		w.SetWeather(WClear)
+		w.Weather.Forced = true
+		w.Weather.Cloud, w.Weather.Wind = 0, 0.25
+		for i := 0; i < 20*60; i++ {
+			w.Step(1.0 / 60)
+		}
+		if fire := w.longnightFire(); fire != nil {
+			w.Teleport(p, w.Over, fire.X, fire.Y+2*TS)
+			p.Dir = DirUp
+			for i := 0; i < 6; i++ {
+				w.skyLantern(w.Over, fire.X+w.amb().FRange(-60, 60), fire.Y-10)
+				for k := 0; k < 90; k++ {
+					w.Step(1.0 / 60)
+				}
+			}
+		}
+		g.Cam.init = false
+		ticks(30)
+		shot("ln1_longnight")
 	case "games":
 		// children's games: a kite on a breezy afternoon, stones skimmed on the Wend
 		pd := NewPlayerData()
