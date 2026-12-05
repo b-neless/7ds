@@ -45,6 +45,7 @@ var RankValor = []float64{0, 60, 150, 400, 1000, 2500, 6000}
 type PlayerData struct {
 	Caught                                          map[ItemID]int     `json:",omitempty"` // fishing and foraging log
 	Wear                                            map[ItemID]float64 `json:",omitempty"` // how worn each tool and weapon is (0 new, 1 worn out)
+	PlayedDay                                       int                `json:",omitempty"` // last evening you played the inn's stage
 	Race                                            Race
 	Look                                            Look
 	Background                                      int
@@ -498,6 +499,8 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		return "Fish"
 	case OForage:
 		return "Gather " + lower(o.Name)
+	case OStage:
+		return w.stageAction(a, o)
 	case OBellRope:
 		return "Ring the bell"
 	case OCampfire:
@@ -632,6 +635,11 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		return "fish"
 	case OForage:
 		return w.PickForage(a, o)
+	case OStage:
+		if w.stageAction(a, o) == "Play the lute" {
+			return "perform"
+		}
+		return "You've played tonight. Give the regulars a rest; come back tomorrow."
 	case OBellRope:
 		w.Sound("bell", nil)
 		w.Broadcast(&Stimulus{Kind: StBell, Global: true})

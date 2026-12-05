@@ -860,6 +860,14 @@ func RunScript(g *Game, name string, shot func(string)) error {
 			g.UI.open(dm)
 			ticks(2)
 			shot("p7_dice")
+			g.UI.reset()
+			if st := w.objIn(tv, OStage); st != nil {
+				p.Inv.Add(ILute, 1)
+				pm := &PerformMenu{Stage: st, t: 0.47, notes: []float64{0.95, 0.6, 0.2}}
+				g.UI.open(pm)
+				ticks(1)
+				shot("p8_lute")
+			}
 		}
 		fmt.Println("pets:", dog.Name, dog.Pet.Owner == p.ID, petModeNames[dog.Pet.Mode])
 	case "ui":

@@ -791,6 +791,8 @@ func (g *Game) doInteract(it *Interactable) {
 		g.UI.open(&ContainerMenu{Obj: o})
 	case "notices":
 		g.UI.open(&NoticeMenu{})
+	case "perform":
+		g.UI.open(&PerformMenu{Stage: o})
 	case "library":
 		g.UI.open(&LibraryMenu{Obj: o})
 	case "craft":
