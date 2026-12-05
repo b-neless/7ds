@@ -21,8 +21,19 @@ func TestVillageLifeSoak(t *testing.T) {
 	w.BuyHorse(w.ByName["Gil Barrow"])
 	p.Inv.Add(ITreasureMap, 1)
 	w.ReadTreasureMap(p)
-	x, y := tileCenter(60, 47)
-	w.Teleport(p, w.Over, x, y)
+	// the newer life: a goat and hens, a stall on the square with goods
+	// out, a scarecrow; the player minds the stall all day
+	p.Coins += 200
+	w.BuyGoat(p)
+	w.BuyHen(p)
+	w.ensureCommonStall()
+	w.Clock = float64(w.Day()-1)*1440 + 9*60
+	w.RentStall(p)
+	for _, id := range []ItemID{IApple, IPie, IFish, IHoney} {
+		p.Inv.Add(id, 6)
+		w.SetOut(p, id, 6)
+	}
+	w.StepBehind(p)
 	for _, a := range w.Actors {
 		if a.NPC != nil {
 			a.NPC.R(p.ID).Aff, a.NPC.R(p.ID).Fam = 55, 40
@@ -31,6 +42,9 @@ func TestVillageLifeSoak(t *testing.T) {
 	start := w.dayIndex()
 	for w.dayIndex() < start+1 || w.Hour() < 12 {
 		w.Step(tick)
+		if w.Tick%3600 == 0 && w.stallLet() && w.Hour() < 18 {
+			w.StepBehind(p)
+		}
 		if w.Tick%600 == 0 {
 			for _, a := range w.Actors {
 				if a.Removed {
