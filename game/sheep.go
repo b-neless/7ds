@@ -81,13 +81,14 @@ func (w *World) flock() []*Actor {
 func (w *World) pastureSpot(m *Map, farm *Building) (float64, float64, bool) {
 	fx, fy := farm.X+farm.W/2, farm.Y+farm.H/2
 	best, bx, by := math.Inf(1), 0, 0
+	taken := takenTiles(m, nil)
 	for y := fy - 16; y <= fy+16; y++ {
 		for x := fx - 18; x <= fx+18; x++ {
 			ok := true
 			for dy := -2; dy <= 2 && ok; dy++ {
 				for dx := -3; dx <= 3 && ok; dx++ {
 					tx, ty := x+dx, y+dy
-					ok = m.In(tx, ty) && m.At(tx, ty) == TGrass && m.Walkable(tx, ty) && m.BldAt(tx, ty) < 0 && w.objAtTile(m, tx, ty) == nil
+					ok = m.In(tx, ty) && m.At(tx, ty) == TGrass && m.Walkable(tx, ty) && m.BldAt(tx, ty) < 0 && !taken[ty*m.W+tx]
 				}
 			}
 			if !ok {

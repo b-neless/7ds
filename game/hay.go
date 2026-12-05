@@ -43,13 +43,10 @@ func (w *World) placeHayMeadow(m *Map) {
 	px, py, havePasture := w.pastureSpot(m, farm)
 	fx, fy := farm.X+farm.W/2, farm.Y+farm.H/2
 	// wild long grass and flowers may be there already (the meadow takes
-	// them in); nothing else may
+	// them in); nothing else may. Which tiles are taken is worked out once.
+	taken := takenTiles(m, func(o *Object) bool { return o.Kind == OGrass || o.Kind == OFlowers })
 	free := func(tx, ty int) bool {
-		if !m.In(tx, ty) || m.At(tx, ty) != TGrass || !m.Walkable(tx, ty) || m.BldAt(tx, ty) >= 0 || w.inAllotment(m, tx, ty) {
-			return false
-		}
-		o := w.objAtTile(m, tx, ty)
-		return o == nil || o.Kind == OGrass || o.Kind == OFlowers
+		return m.In(tx, ty) && m.At(tx, ty) == TGrass && m.Walkable(tx, ty) && m.BldAt(tx, ty) < 0 && !taken[ty*m.W+tx] && !w.inAllotment(m, tx, ty)
 	}
 	best, bx, by := math.Inf(1), 0, 0
 	for y := fy - 22; y <= fy+22; y++ {
@@ -99,6 +96,26 @@ func (w *World) placeHayMeadow(m *Map) {
 			w.hayTufts = append(w.hayTufts, g)
 		}
 	}
+}
+
+// takenTiles: which tiles of a map have something (shown) on them, the
+// same as objAtTile would say, worked out in one pass. Objects ignore
+// says yes to are left out.
+func takenTiles(m *Map, ignore func(*Object) bool) []bool {
+	taken := make([]bool, m.W*m.H)
+	for _, o := range m.Objects {
+		if o.Hidden || (ignore != nil && ignore(o)) {
+			continue
+		}
+		for ty := o.TY; ty < o.TY+max(o.TH, 1); ty++ {
+			for tx := o.TX; tx < o.TX+max(o.TW, 1); tx++ {
+				if m.In(tx, ty) {
+					taken[ty*m.W+tx] = true
+				}
+			}
+		}
+	}
+	return taken
 }
 
 // inHayField: a tile of the hay meadow.
