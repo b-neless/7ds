@@ -861,6 +861,46 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(2)
 		shot("l1_write_letter")
 		g.UI.reset()
+	case "tale":
+		// an autumn evening at the Kettle: a tale by the fire
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Season() != 2 {
+			w.Clock += 1440
+		}
+		w.Clock = float64(int(w.Clock/1440))*1440 + 19*60
+		w.applySeason(true)
+		inn := w.BuildingByKind(BTavern)
+		hearth := w.objIn(inn, OHearth)
+		n := 0
+		for _, a := range w.Actors {
+			if a.NPC != nil && !isChild(a) && a.NPC.Role != RoleInnkeeper && a.NPC.Role != RoleCook && n < 4 {
+				w.Teleport(a, hearth.Map, hearth.X+float64(n-2)*TS, hearth.Y+2*TS+float64(n%2)*20)
+				w.SetActivity(a, newAct(ActTavern, "having a drink", waitS(30)))
+				n++
+			}
+		}
+		w.Teleport(p, hearth.Map, hearth.X+TS, hearth.Y+3*TS)
+		p.Dir = DirUp
+		for i := 0; i < 60*60; i++ {
+			w.Step(1.0 / 60)
+			told := false
+			for _, a := range w.Actors {
+				if a.NPC != nil && a.NPC.Act != nil && a.NPC.Act.Label == "telling a tale by the fire" && a.NPC.Act.I >= 5 && a.BubbleT > 2 {
+					told = true
+				}
+			}
+			if told {
+				break
+			}
+		}
+		g.Cam.init = false
+		ticks(10)
+		shot("ta1_fireside_tale")
 	case "flood":
 		// the Wend over its banks after a spring soaking
 		pd := NewPlayerData()
