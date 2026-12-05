@@ -812,6 +812,18 @@ func (w *World) herbLoop(_ *World, a *Actor) []*Step {
 }
 
 func (w *World) woodLoop(_ *World, a *Actor) []*Step {
+	if w.Hour() < 13 && w.Season() == 2 && !w.gale() {
+		// after a gale: out with the barrow for the windfall
+		if act := w.planWindfall(a, 5, "gathering windfall"); act != nil {
+			if a.NPC.Act != nil {
+				a.NPC.Act.Label = act.Label
+			}
+			return act.Steps
+		}
+	}
+	if a.NPC.Act != nil && a.NPC.Act.Label == "gathering windfall" {
+		a.NPC.Act.Label = "chopping wood"
+	}
 	if a.Inv.Count(IFirewood) < 3 && w.Hour() >= 9 && w.Hour() < 12 {
 		// take an armful from the woodpile to sell
 		if c := w.objNamedKind(w.Over, OCrate, 34, 15); c != nil && c.Items[IFirewood] >= 6 {

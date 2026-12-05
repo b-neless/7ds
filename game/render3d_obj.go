@@ -478,6 +478,15 @@ func (g *Game) drawParticles3D(s *scene3, m *Map) {
 				view.Set(wx, y-k, col)
 				view.Set(wx, y+k, col)
 			}
+		case PLeaf:
+			// a leaf, tumbling: edge-on, then flat
+			col := e.WithAlpha(pt.Col, uint8(e.Clamp(a*255+90, 0, 255)))
+			view.Blend(x, y, col)
+			if int(pt.Life*7+pt.X)%2 == 0 {
+				view.Blend(x+1, y, col)
+			} else {
+				view.Blend(x, y+1, col)
+			}
 		case PBat:
 			col := e.Hex(0x1c1820)
 			f := int(pt.Life*16) % 2 // quick, fluttering wingbeats

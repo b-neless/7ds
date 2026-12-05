@@ -210,6 +210,8 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Gil offers a haymaking shift while he mows | `TestHaymakingShift` | **Passed** |
 | On Midsummer evening the fire is lit, villagers dance and leap it, the player leaps it and lands on the far side, and it is all over by midnight | `TestMidsummerFire` | **Passed** |
 | No Midsummer fire in the rain | `TestMidsummerRain` | **Passed** |
+| An autumn storm is a gale; next morning branches are down; you can gather them for firewood, villagers go out for the rest, and any left rot after a few days | `TestGaleWindfall` | **Passed** |
+| A summer storm is not a gale, and there is no windfall without one | `TestNoGaleOutOfSeason` | **Passed** |
 | No worms in winter | `TestNoWormsDry` | **Passed** |
 | A thrown stick flies, the dog fetches it back and is fonder of you; cats won't; not indoors | `TestFetch` | **Passed** |
 | Sitting on a bench and waiting until evening runs the world for nine hours; you stay seated and get hungrier | `TestWaitOnABench` | **Passed** |

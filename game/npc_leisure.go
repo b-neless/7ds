@@ -58,6 +58,9 @@ func (w *World) planLeisure(a *Actor) *Activity {
 	if n.Role == RoleChild {
 		add(60, func() *Activity { return w.planPlay(a) })
 	}
+	if w.Season() == 2 && n.Role != RoleChild && !w.gale() && len(w.windfallLeft()) > 0 {
+		add(30+(1-tr.Social)*20, func() *Activity { return w.planWindfall(a, 3, "gathering windfall") }) // free firewood
+	}
 	if w.hot() && n.Role != RoleChild {
 		add(45+(100-n.Needs[NComfort])*0.2, func() *Activity { return w.planShade(a) })
 		add(40, func() *Activity { return w.planCoolWell(a) })
@@ -345,6 +348,11 @@ func (w *World) planPlay(a *Actor) *Activity {
 	}
 	if w.hot() && w.Rng.Chance(0.6) {
 		if act := w.planPaddle(a); act != nil {
+			return act
+		}
+	}
+	if w.Season() == 2 && !w.gale() && w.Rng.Chance(0.35) {
+		if act := w.planWindfall(a, 2, "gathering sticks"); act != nil {
 			return act
 		}
 	}

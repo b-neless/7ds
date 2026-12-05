@@ -279,8 +279,8 @@ func (w *World) spawnForage() {
 	}
 	keep := m.Objects[:0]
 	for _, o := range m.Objects {
-		if o.Kind != OForage || ItemID(o.Var) == IEgg {
-			keep = append(keep, o) // eggs stay where they were laid
+		if o.Kind != OForage || ItemID(o.Var) == IEgg || w.keepWindfall(o) {
+			keep = append(keep, o) // eggs stay where they were laid; branches lie a few days
 		}
 	}
 	m.Objects = keep
