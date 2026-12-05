@@ -49,9 +49,10 @@ func TestGeeseMigrate(t *testing.T) {
 		t.Fatalf("spring geese flying %.0f,%.0f, not north-west", vx, vy)
 	}
 	w.flySkein(w.Player) // and they fly on together
-	before := w.Parts[len(w.Parts)-1].X
+	goose := w.Parts[len(w.Parts)-1]
+	before := goose.X
 	w.Step(1)
-	if after := w.Parts[len(w.Parts)-1].X; after >= before {
+	if goose.Kind != PGoose || goose.X >= before {
 		t.Fatal("the skein didn't move")
 	}
 	// summer days and spring nights: none

@@ -60,3 +60,41 @@ func (w *World) riverMist(p *Actor, r *e.Rand) {
 		return
 	}
 }
+
+// theRise: dawn and dusk, when the fish come up to feed (and bite better).
+func (w *World) theRise() bool {
+	if w.Season() == 3 {
+		return false
+	}
+	h := w.Hour()
+	rise, set := w.sunTimes()
+	return h >= rise-1 && h < rise+1.5 || h >= set-1.5 && h < set+1
+}
+
+// fishRising: at dawn and dusk on calm days from spring to autumn, fish
+// rise to the fly: a plop and a spreading ring out on the water.
+func (w *World) fishRising() {
+	p := w.Player
+	if p == nil || p.Map != w.Over || w.Season() == 3 || w.Weather.Wind > 0.5 || w.Weather.Kind == WStorm {
+		return
+	}
+	odds := 0.03
+	if w.theRise() {
+		odds = 0.3 // the evening rise, the morning rise
+	}
+	r := w.amb()
+	if !r.Chance(odds) {
+		return
+	}
+	m := w.Over
+	for tries := 0; tries < 8; tries++ {
+		x, y := p.X+r.FRange(-300, 300), p.Y+r.FRange(-170, 170)
+		if t := m.At(int(x)/TS, int(y)/TS); t != TWater && t != TDeep {
+			continue
+		}
+		w.Parts = append(w.Parts, &Particle{Kind: PRing, Map: m, X: x, Y: y, Z: 0, Life: 1.4, Max: 1.4, Size: 2, Col: 0xd8ecff})
+		w.EmitAmb(m, PSplash, x, y, 0, 2, 0xc0e0ff)
+		w.soundAt("plop", m, x, y)
+		return
+	}
+}

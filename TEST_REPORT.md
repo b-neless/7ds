@@ -190,6 +190,7 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Making six more worlds (as loads do) doesn't grow the heap: the old world is let go | `TestWorldsDontLeak` | **Passed** |
 | A clear late-autumn dawn has frost that's gone by mid-morning; none under cloud or in summer; a winter evening after sunset is lit as night and noon as noon | `TestHoarfrostAndSolarLight` | **Passed** |
 | Mist lies on the water at a still spring dawn (never on land), gone by mid-morning, none in wind or winter; summer mornings have dew | `TestMistAndDew` | **Passed** |
+| Fish rise far more at dusk than at noon | `TestFishRising` | **Passed** |
 | Some nights bring dreams, including of a dead friend and the flood; long summary lines wrap inside the panel | `TestDreams` | **Passed** |
 | An autumn evening at the Kettle: a regular tells a tale by the fire and you, listening, learn a piece of history | `TestFiresideTale` | **Passed** |
 | No worms in winter | `TestNoWormsDry` | **Passed** |

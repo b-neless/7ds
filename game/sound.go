@@ -97,6 +97,7 @@ func initAudio() {
 	add("door", e.NoiseBurst(0.22, 0.01, 0.2, 0.2, 0.05, 17))
 	add("charge", e.Tone(e.Sine, 280, 640, 0.4, 0.05, 0.2))
 	add("splash", e.NoiseBurst(0.3, 0.005, 0.4, 0.8, 0.2, 18))
+	add("plop", mix(e.Tone(e.Sine, 520, 180, 0.08, 0.002, 0.12), e.NoiseBurst(0.08, 0.002, 0.08, 0.5, 0.2, 44)))
 	add("talk", e.Tone(e.Square, 420, 420, 0.03, 0.001, 0.06), e.Tone(e.Square, 480, 480, 0.03, 0.001, 0.06), e.Tone(e.Square, 380, 380, 0.03, 0.001, 0.06))
 	loops = map[string]*e.Sound{
 		"rain":  e.LoopNoise(4, 0.35, 0.45, 2, 21),

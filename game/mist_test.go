@@ -61,3 +61,30 @@ func TestMistAndDew(t *testing.T) {
 		t.Fatal("dew at mid-morning")
 	}
 }
+
+// Fish rise at dusk: rings on the water, mostly then.
+func TestFishRising(t *testing.T) {
+	w := newTestWorld(t)
+	atSeason(w, 1)
+	w.SetWeather(WClear)
+	w.Weather.Forced = true
+	w.Weather.Wind = 0.1
+	s := w.ObjectsOf(w.Over, OFishSpot)[0]
+	x, y := s.SpotPos(0)
+	w.Teleport(w.Player, w.Over, x, y)
+	plops := map[string]int{}
+	w.Sfx = func(name string, x, y float64, m *Map, vol float32) { plops[name]++ }
+	count := func(hour float64) int {
+		w.Clock = float64(int(w.Clock/1440))*1440 + hour*60
+		plops["plop"] = 0
+		for i := 0; i < 60; i++ {
+			w.fishRising()
+		}
+		return plops["plop"]
+	}
+	_, set := w.sunTimes()
+	dusk, noon := count(set-0.5), count(13)
+	if dusk < 8 || dusk <= noon*2 {
+		t.Fatalf("an hour of dusk: %d rises; noon: %d", dusk, noon)
+	}
+}

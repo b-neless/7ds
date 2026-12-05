@@ -367,6 +367,7 @@ func (w *World) Step(dt float64) {
 		w.longnightTick()
 		w.floodTick()
 		w.taleTick()
+		w.fishRising()
 	}
 	w.ceremoniesTick()
 	w.updateRare(dt)
@@ -531,6 +532,9 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 			}
 			baited := a.Inv.Take(IWorm, 1) // a worm on the hook, if you've one
 			odds = baitOdds(odds, baited)
+			if w.theRise() && w.iceHoleAhead(a) == nil {
+				odds = math.Min(0.95, odds+0.08) // they're feeding
+			}
 			if w.Rng.Chance(odds) {
 				id := w.FishCatch(a)
 				a.Inv.Add(id, n)
