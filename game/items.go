@@ -124,6 +124,7 @@ const (
 	IHarvestBake
 	IBramblePudding
 	IChowder
+	IWardrobeKit
 	NumItems
 )
 
@@ -230,6 +231,19 @@ func init() {
 		}
 	}
 	initGear()
+}
+
+// finishItems paints icons for items defined in files whose init runs
+// after this one's (Go runs init functions file by file, in name order).
+func finishItems(ids ...ItemID) {
+	for _, id := range ids {
+		if Items[id] != nil && Items[id].Icon == nil {
+			Items[id].Icon = paintIcon(id)
+			if ov := iconOverride(id); ov != nil {
+				Items[id].Icon = ov
+			}
+		}
+	}
 }
 
 func paintIcon(id ItemID) *Img {

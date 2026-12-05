@@ -51,6 +51,9 @@ func (w *World) PlayerPrice(b *Building, keeper *Actor, id ItemID, buying bool) 
 	if k := w.guildPerk("merchants"); k > 0 {
 		f -= 0.06 * k
 	}
+	if pd := w.Player.P; pd != nil {
+		f *= pd.HygienePrice()
+	}
 	if k := w.guildPerk("healers"); k > 0 && buying && (id == IPotion || id == IBandage) {
 		f *= 1 - 0.25*k
 	}

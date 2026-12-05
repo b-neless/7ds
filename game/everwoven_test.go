@@ -2626,3 +2626,16 @@ func TestSeasonalFestivals(t *testing.T) {
 		t.Fatal("the same friend gave twice")
 	}
 }
+
+// Every item needs a definition and an icon, wherever it was defined.
+func TestEveryItemHasAnIcon(t *testing.T) {
+	for id := ItemID(1); id < NumItems; id++ {
+		if Items[id] == nil {
+			t.Errorf("item %d has no definition", id)
+			continue
+		}
+		if Items[id].Icon == nil {
+			t.Errorf("%s has no icon", Items[id].Name)
+		}
+	}
+}

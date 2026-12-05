@@ -812,6 +812,46 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.Cam.init = false
 		ticks(30)
 		shot("w2_funeral")
+	case "groom":
+		// grubby and remarked on, the barber's chair, the wardrobe
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Hour() < 12 {
+			w.Step(1.0 / 60)
+		}
+		p.P.Needs.Hygiene = 6
+		hettie := w.ByName["Hettie Crumb"]
+		w.Teleport(p, hettie.Map, hettie.X-26, hettie.Y+6)
+		p.FaceToward(hettie.X, hettie.Y)
+		g.Cam.init = false
+		ticks(30)
+		g.UI.Say(hettie, "", w.smellRemark(hettie))
+		ticks(30)
+		shot("g1_grubby")
+		g.UI.reset()
+		g.UI.open(&LookMenu{Barber: true, Keeper: w.ByName["Marta Hollis"]})
+		ticks(2)
+		lm := g.UI.top().(*LookMenu)
+		lm.fields[0].set(&lm.look, HairBraid)
+		lm.fields[2].set(&lm.look, 2)
+		lm.refresh(g)
+		ticks(2)
+		shot("g2_barber")
+		g.UI.reset()
+		g.UI.open(&LookMenu{})
+		ticks(2)
+		lm = g.UI.top().(*LookMenu)
+		lm.sel = 1
+		lm.fields[0].set(&lm.look, 5)
+		lm.fields[1].set(&lm.look, 3)
+		lm.refresh(g)
+		ticks(2)
+		shot("g3_wardrobe")
+		g.UI.reset()
 	case "drink":
 		// an evening at the Kettle, and the morning after
 		pd := NewPlayerData()

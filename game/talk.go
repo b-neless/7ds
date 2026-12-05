@@ -43,6 +43,14 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	if (n.Role == RoleFarmer || n.Role == RoleFisher) && !npc.Sleeping {
 		add("What'll the weather do tomorrow?", func() string { return w.forecastLine() })
 	}
+	if n.Role == RoleInnkeeper && n.Work != nil && n.Work.IsOpen(w.Hour()) {
+		add(fmt.Sprintf("A hot bath (%d gold)", bathPrice), func() string { return g.TakeBath(npc) })
+		add(fmt.Sprintf("A trim and a shave (%d gold)", barberPrice), func() string {
+			g.UI.close(g.UI.top())
+			g.UI.open(&LookMenu{Barber: true, Keeper: npc})
+			return "#close"
+		})
+	}
 	if n.Role == RoleInnkeeper && w.playerHouse() == nil && len(w.postWaiting()) > 0 {
 		add(fmt.Sprintf("Any post for me? (%d)", len(w.postWaiting())), func() string {
 			g.UI.close(g.UI.top())
@@ -117,14 +125,21 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			return "Leave me alone."
 		}
 		r.Fam = math.Min(100, r.Fam+2)
+		if s := w.newLookRemark(npc); s != "" {
+			return s
+		}
 		if s := w.drunkChat(npc); s != "" && w.amb().Chance(0.6) {
 			return s
 		}
+		smell := w.smellRemark(npc)
 		if w.Clock-n.Greeted[-p.ID] > 60 {
 			n.Greeted[-p.ID] = w.Clock
-			r.Aff = math.Min(100, r.Aff+1.5)
+			r.Aff = math.Min(100, r.Aff+1.5*p.P.hygieneCharm())
 			if drunkLevel(p.P.Drink) == 1 {
 				r.Aff = math.Min(100, r.Aff+1) // merry company
+			}
+			if smell != "" {
+				return smell
 			}
 			n.Needs[NSocial] = math.Min(100, n.Needs[NSocial]+10)
 		}

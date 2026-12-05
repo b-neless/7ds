@@ -61,7 +61,9 @@ func (w *World) updatePlayerNeeds(a *Actor, dm float64) {
 	if a.Running || a.Cb.AtkT > 0 {
 		hyg *= 2
 	}
-	if w.Weather.Raining() && !a.Map.Indoor && w.BuildingAt(a.Map, a.X, a.Y) == nil {
+	if a.Swimming {
+		n.Hygiene = math.Min(100, n.Hygiene+40*dm/60) // a dip in the river
+	} else if w.Weather.Raining() && !a.Map.Indoor && w.BuildingAt(a.Map, a.X, a.Y) == nil {
 		n.Hygiene = math.Min(100, n.Hygiene+6*dm/60)
 	} else {
 		n.Hygiene = math.Max(0, n.Hygiene-hyg*h)

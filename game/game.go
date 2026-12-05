@@ -813,6 +813,8 @@ func (g *Game) doInteract(it *Interactable) {
 		g.UI.open(&NoticeMenu{})
 	case "post":
 		g.UI.open(&LetterMenu{})
+	case "wardrobe":
+		g.UI.open(&LookMenu{})
 	case "perform":
 		g.UI.open(&PerformMenu{Stage: o})
 	case "library":

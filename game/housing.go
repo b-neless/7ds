@@ -119,6 +119,9 @@ func (w *World) makeFurniture(m *Map, id ItemID, tx, ty, dir int) *Object {
 	case IStoolKit:
 		o = w.put(m, OStool, tx, ty, 0, 0, single(PaintStool(), 9, 22))
 		o.addSpot(0, 0, DirDown, SpSit)
+	case IWardrobeKit:
+		o = w.put(m, OWardrobe, tx, ty, 1, 1, single(PaintWardrobe(), 17, 59))
+		o.useBelow()
 	default:
 		o = w.put(m, OPlant, tx, ty, 0, 0, single(PaintPlant(), 9, 26))
 	}

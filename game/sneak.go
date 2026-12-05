@@ -29,10 +29,14 @@ func (w *World) sneakFactor(a, p *Actor) float64 {
 	if p == nil || p.P == nil || !p.P.Sneaking {
 		return 1
 	}
-	if behind(a, p) && !a.Sleeping {
-		return 0.3
+	smell := 1.0
+	if p.P.hygieneLevel() == 0 {
+		smell = 1.5 // they smell you coming
 	}
-	return 0.5
+	if behind(a, p) && !a.Sleeping {
+		return 0.3 * smell
+	}
+	return 0.5 * smell
 }
 
 func (w *World) ToggleSneak(p *Actor) {

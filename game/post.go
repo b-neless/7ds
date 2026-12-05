@@ -66,6 +66,7 @@ func init() {
 	def(IHarvestBake, "Harvest bake", 18, 60, "Garden vegetables baked in egg. Made on the last day of reaping.")
 	def(IBramblePudding, "Bramble pudding", 20, 55, "A steamed pudding dark with wild berries. An old family recipe.")
 	def(IChowder, "Fisher's chowder", 18, 58, "Fish and carrot in milk. Pip's own.")
+	finishItems(ISweetPlait, IHerbBread, ISmokedEel, IPottage, IHarvestBake, IBramblePudding, IChowder)
 	Recipes = append(Recipes,
 		Recipe{ISweetPlait, 2, StOven, map[ItemID]int{IFlour: 1, IEgg: 1, IHoney: 1}, 2},
 		Recipe{IHerbBread, 2, StOven, map[ItemID]int{IFlour: 1, IHerb: 1, IRamsons: 1}, 1},

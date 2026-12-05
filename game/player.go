@@ -79,6 +79,8 @@ type PlayerData struct {
 	PostOnce                                        map[string]int `json:",omitempty"` // what's been sent, and when
 	Drink, DrinkPeak                                float64        `json:",omitempty"` // mugs of ale in you, and the most tonight
 	Hangover                                        float64        `json:",omitempty"` // game minutes of sore head left
+	LookDay                                         int            `json:",omitempty"` // when you last changed your look (+1)
+	LookWhat                                        string         `json:",omitempty"` // "hair" or "clothes"
 	FestEntered                                     int            `json:",omitempty"`
 	FestWins                                        int            `json:",omitempty"`
 	PowerCD, PowerT, Ward                           float64
@@ -465,6 +467,10 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		return "Drink and wash at the well"
 	case ONotice:
 		return "Read the notice board"
+	case OWardrobe:
+		if w.ownsWardrobe(a, o) {
+			return "Change your clothes"
+		}
 	case OMailbox:
 		if n := len(w.postWaiting()); n > 0 {
 			return fmt.Sprintf("Check the post (%d)", n)
@@ -578,6 +584,10 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		return "notices"
 	case OMailbox:
 		return "post"
+	case OWardrobe:
+		if w.ownsWardrobe(a, o) {
+			return "wardrobe"
+		}
 	case ORuin:
 		p.Codex["place:Ruined watchtower"] = true
 		return w.ruinLore(a)

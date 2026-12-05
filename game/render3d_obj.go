@@ -287,6 +287,11 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 		if a.Iframe > 0 && a.Cb.Dodge > 0 {
 			opt.Alpha = 200
 		}
+		if a.P != nil {
+			if r, gg, b, ok := a.P.dingy(); ok {
+				opt.Light = [3]float32{r, gg, b}
+			}
+		}
 		if a.P != nil && a.P.Glow > 0.2 {
 			t := e.Mix(0xffffff, a.P.GlowC, a.P.Glow*0.3)
 			opt.Light = [3]float32{float32(t>>16&255) / 255, float32(t>>8&255) / 255, float32(t&255) / 255}

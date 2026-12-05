@@ -59,6 +59,7 @@ func init() {
 	def(IDeerHide, "Deer hide", CatMaterial, 14, "A supple hide, worth good coin to a leatherworker.")
 	def(IRabbitStew, "Rabbit stew", CatFood, 15, "Rabbit and carrots, slow cooked.").Food = 55
 	def(IRoastVenison, "Roast venison", CatFood, 18, "Seared over the fire. A hunter's supper.").Food = 50
+	finishItems(IRabbitMeat, IVenison, IDeerHide, IRabbitStew, IRoastVenison)
 }
 
 func paintWildIcon(m *Img, id ItemID) bool {
