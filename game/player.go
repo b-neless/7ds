@@ -88,6 +88,8 @@ type PlayerData struct {
 	FishLessons                                     []string              `json:",omitempty"` // the kinds they've told you about
 	Cage                                            *Cage                 `json:",omitempty"` // a box trap you carry with an animal in it
 	Martial                                         *Practice             `json:",omitempty"` // your fighting styles (martial.go)
+	BuildRecent                                     []ItemID              `json:",omitempty"` // build mode: what you put up lately
+	BuildFav                                        map[ItemID]bool       `json:",omitempty"` // build mode: favourites
 	beastSeen                                       map[int32]bool
 	Injury                                          Injuries
 	Age                                             float64 // years

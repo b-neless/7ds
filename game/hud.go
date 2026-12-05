@@ -273,6 +273,7 @@ func (g *Game) drawHUD(fb *Img) {
 		k := itoa((i + 1) % 10)
 		fb.TextShadow(x+2, yy+1, k, e.Hex(0xd8c8a8), e.Hex(0x140e14), 1)
 	}
+	g.drawBuildButton(fb)
 	// tooltip for the selected slot
 	if id := pd.Hotbar[pd.HotSel]; id != INone && Items[id] != nil && p.Inv.Count(id) > 0 {
 		it := Items[id]

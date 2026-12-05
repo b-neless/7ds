@@ -1262,6 +1262,84 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		w.ToggleGate(p, gate)
 		ticks(2)
 		shot("fb2_gate_shut")
+	case "build":
+		// build mode: the panel, a fence going up beside another, and a
+		// refusal with its reason
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		w.Clock = float64(int(w.Clock/1440))*1440 + 11*60
+		w.Weather.Kind, w.Weather.Forced, w.Weather.Rain = WClear, true, 0
+		m := w.Over
+		ox, oy, found := 0, 0, false
+		for y := 30; y < m.H-8 && !found; y++ {
+			for x := 20; x < m.W-10 && !found; x++ {
+				ok := true
+				for yy := y; yy <= y+5 && ok; yy++ {
+					for xx := x; xx <= x+7 && ok; xx++ {
+						o := w.objAtTile(m, xx, yy)
+						ok = m.At(xx, yy) == TGrass && m.Walkable(xx, yy) && m.BldAt(xx, yy) < 0 && (o == nil || o.Kind == OFlowers || o.Kind == OGrass) && w.othersLand(p, m, xx, yy) == nil
+					}
+				}
+				if ok {
+					ox, oy, found = x, y, true
+				}
+			}
+		}
+		if !found {
+			return fmt.Errorf("no room")
+		}
+		for _, o := range append([]*Object(nil), m.Objects...) {
+			if (o.Kind == OFlowers || o.Kind == OGrass) && o.TX >= ox && o.TX <= ox+7 && o.TY >= oy && o.TY <= oy+5 {
+				w.RemoveObject(o)
+			}
+		}
+		p.Inv.Add(IRailFence, 6)
+		p.Inv.Add(IHurdle, 4)
+		p.Inv.Add(IHammer, 1)
+		p.Inv.Add(IWood, 6)
+		p.Inv.Add(IStone, 8)
+		w.Teleport(p, m, float64((ox+3)*TS+TS/2), float64((oy+4)*TS+TS/2))
+		p.Dir = DirUp
+		bm := &BuildMenu{}
+		g.UI.open(bm)
+		ticks(2)
+		bm.cat = 2
+		for i, id := range bm.entries(g) {
+			if id == IRailFence {
+				bm.sel = i
+			}
+		}
+		for x := 1; x <= 3; x++ {
+			fmt.Println(g.BuildAt(IRailFence, ox+x, oy+1, DirDown))
+		}
+		fmt.Println(g.BuildAt(IStoneWall, ox+5, oy+1, DirDown))
+		if g.skipTo > 0 {
+			w.Clock = g.skipTo
+			g.skipTo = 0
+		}
+		bm.cx, bm.cy = ox+4, oy+1
+		g.Cam.init = false
+		ticks(30)
+		w.Messages = nil
+		shot("bm0_build")
+		// on the road
+		for d := 1; d < 8; d++ {
+			if t := m.At(ox+3, oy+4+d); t == TCobble || t == TDirt {
+				bm.cx, bm.cy = ox+3, oy+4+d
+				break
+			}
+		}
+		bm.cx, bm.cy = ox+3, oy+3
+		p.Inv.Take(IRailFence, p.Inv.Count(IRailFence))
+		p.Inv.Take(IWood, p.Inv.Count(IWood))
+		ticks(2)
+		shot("bm1_missing")
+		ok, why, _ := w.buildCheck(p, IRailFence, m, bm.cx, bm.cy)
+		fmt.Println(ok, why)
 	case "arts":
 		// a training post, and the journal's Arts page after some lessons
 		pd := NewPlayerData()

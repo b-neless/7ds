@@ -42,6 +42,7 @@ const (
 	ASneak
 	AGesture
 	APhoto
+	ABuild
 	NumActions
 )
 
@@ -50,7 +51,7 @@ var ActionNames = [NumActions]string{
 	"Attack (hold: heavy)", "Dodge roll", "Block / Parry", "Cast spell", "Cast secondary",
 	"Insight (read power)", "Inventory", "Journal", "World map", "Pause menu",
 	"Confirm", "Cancel", "Hotbar 1", "Hotbar 2", "Hotbar 3", "Hotbar 4", "Hotbar 5", "Toggle zoom",
-	"Hotbar 6", "Hotbar 7", "Hotbar 8", "Hotbar 9", "Hotbar 10", "Grip / Carry / Drop", "Console", "Use selected item", "Character & equipment", "Whistle for your horse", "Racial power", "Sneak", "Gesture", "Photo mode (hide HUD)",
+	"Hotbar 6", "Hotbar 7", "Hotbar 8", "Hotbar 9", "Hotbar 10", "Grip / Carry / Drop", "Console", "Use selected item", "Character & equipment", "Whistle for your horse", "Racial power", "Sneak", "Gesture", "Photo mode (hide HUD)", "Build mode",
 }
 
 // Input is the per-tick input state. Platforms write into it; the game reads.

@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 87, Ongoing 4, Open 1353, Partial 1099.
+Totals: Done 91, Ongoing 4, Open 1348, Partial 1100.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -3001,22 +3001,22 @@ Totals: Done 87, Ongoing 4, Open 1353, Partial 1099.
 | WORLD | 111. Pack animals | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
 | WORLD | 112. Stables | Open |  |
 | | **VOLUME XII — COMPLETE BUILDING MODE** | | |
-| WORLD | 113. Dedicated construction control | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| WORLD | 114. Left-side construction panel | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| WORLD | 115. Building categories | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| WORLD | 116. Transparent placement previews | Open |  |
-| WORLD | 117. Valid and invalid placement | Open |  |
-| WORLD | 118. Rotation | Open |  |
-| WORLD | 119. Construction snapping | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| WORLD | 120. Resource requirements | Open |  |
+| WORLD | 113. Dedicated construction control | Done | Build mode on K (rebindable) and a hammer button by the hotbar; the world keeps running and stays in view |
+| WORLD | 114. Left-side construction panel | Done | The panel runs down the left with icons, names, counts and kinds; the cursor, the character and the ground stay visible |
+| WORLD | 115. Building categories | Partial | Recent, favourites, fences, gates, animal pieces, yard, furniture, storage, lighting, all; no walls, floors, roofs, doors, windows, stairs, bridges or prefabs yet |
+| WORLD | 116. Transparent placement previews | Partial | A see-through preview at the cursor tile, joined to the fences around it, with a footprint and a facing arrow; no height readout |
+| WORLD | 117. Valid and invalid placement | Done | Green or red with the reason: missing materials or tools, something or someone in the way, someone else's land, water, the road, tilled field, a doorway, too far, indoors or outdoors |
+| WORLD | 118. Rotation | Partial | R turns a piece: furniture faces that way, a lone fence panel or gate runs north-south when turned side-on; fences joined to others follow their neighbours |
+| WORLD | 119. Construction snapping | Partial | Everything snaps to the tile grid and fences join automatically; no free placement for decorations |
+| WORLD | 120. Resource requirements | Done | Kits in the bag, where it's made and from what (with what you have), the tool and time to build it on the spot; building uses up real materials |
 | WORLD | 121. Construction planning | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | WORLD | 122. Small building prefabs | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | WORLD | 123. Prefabs are plans, not free buildings | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | WORLD | 124. Editable prefabs | Open |  |
 | WORLD | 125. No instant castle prefabs | Open |  |
-| WORLD | 126. Demolition and modification | Open |  |
+| WORLD | 126. Demolition and modification | Partial | Pieces of yours come down to their kit (never more than went in); full chests and bins refuse; a pen's panel asks twice; no building demolition yet |
 | WORLD | 127. Hiring builders | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| WORLD | 128. Building interface usability | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| WORLD | 128. Building interface usability | Partial | Search, a can-build filter, recent pieces, favourites, icons, number keys, the wheel and the mouse; no material variants or progress bars yet |
 | | **VOLUME XIII — FENCING AND ENVIRONMENTAL ART RECONSTRUCTION** | | |
 | WORLD | 129. Correct the current fence artwork | Done | Fences are connected low-poly geometry with pixel textures, not a flat picture per tile (fence3d.go) |
 | WORLD | 130. Connected fence topology | Partial | Straight runs, corners, end posts, T-junctions, crossings and gates join automatically with no gaps; different kinds meet at the shared edge but heights don't step between them |

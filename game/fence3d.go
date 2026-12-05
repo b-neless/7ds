@@ -74,7 +74,7 @@ func (g *Game) fenceMesh(s *scene3, m *Map, idx map[int]*Object, o *Object) *mes
 	if CurrentSeason == 3 && !m.Indoor {
 		snow = 1
 	}
-	key := links | o.Var<<4 | o.Stage<<8 | rot<<10 | snow<<11 | int(o.Kind)<<12 | m.ver<<20
+	key := links | o.Var<<4 | o.Stage<<8 | rot<<10 | snow<<11 | int(o.Kind)<<12 | o.PlacedDir<<17 | m.ver<<20
 	if s.fences == nil || len(s.fences) > 4096 {
 		s.fences = map[*Object]*fenceCached{} // let go of fences long gone
 	}
@@ -446,7 +446,7 @@ type fenceArm struct {
 	dx, dz int // the direction (east +1, south +1)
 }
 
-func fenceArms(links int) []fenceArm {
+func fenceArms(links, dir int) []fenceArm {
 	var arms []fenceArm
 	if links&lkN != 0 {
 		arms = append(arms, fenceArm{0, -1})
@@ -461,8 +461,12 @@ func fenceArms(links int) []fenceArm {
 		arms = append(arms, fenceArm{-1, 0})
 	}
 	if len(arms) == 0 {
-		// a panel on its own stands east to west, a whole length
+		// a panel on its own stands a whole length, the way it was turned:
+		// east to west unless turned side-on
 		arms = []fenceArm{{-1, 0}, {1, 0}}
+		if dir == DirLeft || dir == DirRight {
+			arms = []fenceArm{{0, -1}, {0, 1}}
+		}
 	}
 	return arms
 }
@@ -472,7 +476,7 @@ func buildFence(m *Map, o *Object, links int, rot, snow bool) *mesh3 {
 	cx, cz := o.X, o.Y-TS/2
 	gy := m.GroundY(cx, cz)
 	k := float32(1)
-	arms := fenceArms(links)
+	arms := fenceArms(links, o.PlacedDir)
 	isolated := links == 0
 	end := func(a fenceArm) (float64, float64, float64) {
 		ex, ez := cx+float64(a.dx)*fenceHalf, cz+float64(a.dz)*fenceHalf
@@ -633,7 +637,7 @@ func buildGate(m *Map, o *Object, links int, snow bool) *mesh3 {
 	wd, pt := fenceWoodTex(false), fencePostTex(false)
 	top := fenceTop(wd, "fwood0", snow)
 	capT := fenceTop(fenceEndTex(), "fend", snow)
-	ns := gateRunsNS(links)
+	ns := gateRunsNS(links) || links == 0 && (o.PlacedDir == DirLeft || o.PlacedDir == DirRight)
 	open := o.Stage == 1
 	ph := gatePostH * kV
 	pw := 3.0

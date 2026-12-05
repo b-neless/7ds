@@ -233,7 +233,7 @@ func (g *Game) Update() {
 		g.openSin()
 		modal = g.UI.Modal()
 	}
-	if !modal || g.UI.TopIs("dialogue") || g.UI.TopIs("wheel") {
+	if !modal || g.UI.TopIs("dialogue") || g.UI.TopIs("wheel") || g.UI.TopIs("build") {
 		if !g.UI.Paused() {
 			if w.Possessed != nil {
 				g.updatePossessed(dt)
@@ -684,6 +684,19 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 	if in.Pressed(e.APhoto) {
 		in.Consume(e.APhoto)
 		g.togglePhoto()
+	}
+	bx, by, bw, bh := buildButtonRect()
+	clicked := in.UsingMouse && in.MouseClicked(0) && in.MouseX >= bx && in.MouseX < bx+bw && in.MouseY >= by && in.MouseY < by+bh
+	if (in.Pressed(e.ABuild) || clicked) && !modal {
+		in.Consume(e.ABuild)
+		if clicked {
+			in.ConsumeMouse(0)
+		}
+		if a.Riding != nil || a.Seat != nil || a.InBoat != nil || g.fight != nil {
+			w.Toast("Not now.", 0xd0d0d0)
+		} else {
+			g.UI.open(&BuildMenu{})
+		}
 	}
 	if in.Pressed(e.AGesture) {
 		in.Consume(e.AGesture)
