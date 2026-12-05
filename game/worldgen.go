@@ -290,7 +290,8 @@ func GenerateWorld(seed uint64) *World {
 	w.applyHay()
 	w.noteWaters()
 	w.notePlain()
-	w.ecoDay() // the country's animals, and the valley's share of them on the map
+	w.ecoDay()
+	w.sinkFinds() // the country's animals, and the valley's share of them on the map
 	return w
 }
 

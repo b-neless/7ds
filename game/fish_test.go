@@ -829,3 +829,86 @@ func TestStewPondAndTub(t *testing.T) {
 		t.Fatal("a fish lived on in a tub nobody fed")
 	}
 }
+
+// The riverbed holds a few things lost long ago; a cast nearby can snag
+// one, and once it's up it's gone. The fisher, once a friend, teaches you
+// a little a day about the kinds they've caught. The fish you can see in
+// the shallows follow how many there are.
+func TestRiverFindsLessonsAndShadows(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	if len(w.Sunk) != 6 {
+		t.Fatalf("%d things on the riverbed", len(w.Sunk))
+	}
+	for _, s := range w.Sunk {
+		if !w.Over.At(s.TX, s.TY).IsWater() {
+			t.Fatalf("%s lies on dry land", Items[s.Item].Name)
+		}
+	}
+	s0 := *w.Sunk[0]
+	var got *SunkThing
+	for i := 0; i < 500 && got == nil; i++ {
+		got = w.snag(s0.TX, s0.TY)
+	}
+	if got == nil || got.Item != s0.Item || len(w.Sunk) != 5 {
+		t.Fatalf("snagging: %+v, %d left", got, len(w.Sunk))
+	}
+	for i := 0; i < 500; i++ {
+		if s := w.snag(s0.TX, s0.TY); s != nil && s.TX == s0.TX && s.TY == s0.TY && s.Item == s0.Item {
+			t.Fatal("the same thing came up twice")
+		}
+	}
+	// lessons
+	var wen *Actor
+	for _, a := range w.Actors {
+		if a.NPC != nil && a.NPC.Role == RoleFisher {
+			wen = a
+		}
+	}
+	if wen == nil {
+		t.Skip("no fisher")
+	}
+	if w.mayTeachFishing(wen) {
+		t.Fatal("a stranger offered lessons")
+	}
+	wen.NPC.R(p.ID).Aff = 30
+	w.AnglerLog = map[int]map[string]int{wen.ID: {"trout": 12, "perch": 2}}
+	sk := p.P.Skill("fishing")
+	msg := w.LearnFishing(wen)
+	if !strings.Contains(msg, "Trout") || !hasStr(p.P.FishLessons, "trout") || hasStr(p.P.FishLessons, "perch") || p.P.Skill("fishing") <= sk {
+		t.Fatalf("lesson: %q, learnt %v", msg, p.P.FishLessons)
+	}
+	if w.mayTeachFishing(wen) {
+		t.Fatal("two lessons in a day")
+	}
+	// the shadows follow the stock
+	ec := w.eco()
+	tx, ty, found := 0, 0, false
+	for _, i := range w.shallows {
+		x, y := int(i)%w.Over.W, int(i)/w.Over.W
+		if w.ecoRegionAt(w.Over, float64(x*TS), float64(y*TS)) == 3 {
+			tx, ty, found = x, y, true
+			break
+		}
+	}
+	if !found {
+		t.Skip("no shallows in the middle reach")
+	}
+	seen := func() int {
+		n := 0
+		for y := ty - 8; y <= ty+8; y++ {
+			for x := tx - 8; x <= tx+8; x++ {
+				n += w.fishSeen(w.Over, x, y)
+			}
+		}
+		return n
+	}
+	full := seen()
+	for fi := range Fishes {
+		ec.TakeFish(3, fi, 100000)
+	}
+	if empty := seen(); full == 0 || empty >= full {
+		t.Fatalf("fish seen: %d before the reach was emptied, %d after", full, empty)
+	}
+}

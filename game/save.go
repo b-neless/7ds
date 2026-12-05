@@ -122,32 +122,35 @@ type SaveData struct {
 	Notices     []string
 	Admin       *AdminState
 	RelicsFound []string
-	RelicState  []*Relic        `json:",omitempty"`
-	Furniture   []FurnitureSave `json:",omitempty"`
-	Horses      []HorseSave     `json:",omitempty"`
-	Pets        []PetSave       `json:",omitempty"`
-	Cases       []*Case         `json:",omitempty"`
-	Boats       []BoatSave      `json:",omitempty"`
-	Carts       []CartSave      `json:",omitempty"`
-	Plots       []PlotSave      `json:",omitempty"`
-	Ceremonies  []*Ceremony     `json:",omitempty"`
-	Works       []*Work         `json:",omitempty"`
-	Visit       *Visit          `json:",omitempty"`
-	Traps       []TrapSave      `json:",omitempty"`
-	Campfires   []CampfireSave  `json:",omitempty"`
-	Flock       bool            `json:",omitempty"` // saved since Gil kept sheep
-	Flood       int             `json:",omitempty"` // the Wend in flood till this day (day+1)
-	HayDay      int             `json:",omitempty"` // the hay meadow last mown (day+1)
-	EcoZ        []byte          `json:",omitempty"` // the country's animals (gzipped JSON EcoSave)
-	Herdbook    []*HerdRec      `json:",omitempty"`
-	Dwellings   []*Dwelling     `json:",omitempty"`
-	FishTally   [][2]float64    `json:",omitempty"`
-	FishClosed  map[int]int     `json:",omitempty"`
-	Ponds       []*Pond         `json:",omitempty"`
-	NextPondID  int             `json:",omitempty"`
-	TubFish     []*TubFish      `json:",omitempty"`
-	NextDwellID int             `json:",omitempty"`
-	NextLID     int             `json:",omitempty"`
+	RelicState  []*Relic               `json:",omitempty"`
+	Furniture   []FurnitureSave        `json:",omitempty"`
+	Horses      []HorseSave            `json:",omitempty"`
+	Pets        []PetSave              `json:",omitempty"`
+	Cases       []*Case                `json:",omitempty"`
+	Boats       []BoatSave             `json:",omitempty"`
+	Carts       []CartSave             `json:",omitempty"`
+	Plots       []PlotSave             `json:",omitempty"`
+	Ceremonies  []*Ceremony            `json:",omitempty"`
+	Works       []*Work                `json:",omitempty"`
+	Visit       *Visit                 `json:",omitempty"`
+	Traps       []TrapSave             `json:",omitempty"`
+	Campfires   []CampfireSave         `json:",omitempty"`
+	Flock       bool                   `json:",omitempty"` // saved since Gil kept sheep
+	Flood       int                    `json:",omitempty"` // the Wend in flood till this day (day+1)
+	HayDay      int                    `json:",omitempty"` // the hay meadow last mown (day+1)
+	EcoZ        []byte                 `json:",omitempty"` // the country's animals (gzipped JSON EcoSave)
+	Herdbook    []*HerdRec             `json:",omitempty"`
+	Dwellings   []*Dwelling            `json:",omitempty"`
+	FishTally   [][2]float64           `json:",omitempty"`
+	FishClosed  map[int]int            `json:",omitempty"`
+	Ponds       []*Pond                `json:",omitempty"`
+	NextPondID  int                    `json:",omitempty"`
+	TubFish     []*TubFish             `json:",omitempty"`
+	Sunk        []*SunkThing           `json:",omitempty"`
+	SunkLaid    bool                   `json:",omitempty"`
+	AnglerLog   map[int]map[string]int `json:",omitempty"`
+	NextDwellID int                    `json:",omitempty"`
+	NextLID     int                    `json:",omitempty"`
 	eco         *EcoSave
 	Happening   *Happening `json:",omitempty"`
 	Legend      int        `json:",omitempty"` // 1 caught, 2 hung at the Kettle
@@ -249,6 +252,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.FishTally, sd.FishClosed = w.FishTally, w.FishClosed
 	sd.Ponds, sd.NextPondID = w.Ponds, w.NextPondID
 	sd.TubFish = w.TubFish
+	sd.Sunk, sd.SunkLaid, sd.AnglerLog = w.Sunk, w.SunkLaid, w.AnglerLog
 	if w.Eco != nil {
 		z, err := packEco(w.Eco.save())
 		if err != nil {
@@ -609,6 +613,8 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.FishTally, w.FishClosed = sd.FishTally, sd.FishClosed
 	w.Ponds, w.NextPondID = sd.Ponds, sd.NextPondID
 	w.TubFish = sd.TubFish
+	w.Sunk, w.SunkLaid, w.AnglerLog = sd.Sunk, sd.SunkLaid, sd.AnglerLog
+	w.sinkFinds() // a save from before the riverbed was counted
 	w.restorePonds()
 	for _, m := range w.MapList {
 		for _, o := range m.Objects {

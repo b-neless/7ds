@@ -201,6 +201,8 @@ const (
 	ISpade
 	IPondStakes
 	IFishTubKit
+	IHorseshoe
+	IOldKnife
 	NumItems
 )
 

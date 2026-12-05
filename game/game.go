@@ -1128,6 +1128,7 @@ func (g *Game) Draw(fb *Img) {
 		return
 	}
 	g.DrawWorld(fb)
+	g.drawFishShadows(fb)
 	g.drawFishing(fb)
 	g.drawRareOverlay(fb)
 	if g.fade > 0 {

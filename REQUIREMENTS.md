@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 44, Ongoing 4, Open 1259, Partial 972.
+Totals: Done 45, Ongoing 4, Open 1258, Partial 972.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -2687,9 +2687,9 @@ Totals: Done 44, Ongoing 4, Open 1259, Partial 972.
 | FISH | 14. Fish sizes | Done | Weights come from the stock's mean age and condition: hard-fished water gives younger, smaller fish; bests recorded in the bestiary |
 | FISH | 15. Legendary fish | Done | The Old King of the Wend: one persistent fish, gone once caught |
 | FISH | 16. Fishing skill | Partial | Fishing skill grows by practice: longer casts, more bites, fewer lost fish; NPC fishers learn from their own catches by reach, not a shared skill yet |
-| FISH | 17. Fishing teachers | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 17. Fishing teachers | Partial | The village fisher, once a friend, teaches a little each day: practice, and tips on the kinds they've landed often enough (their knowledge comes from their own catches); parents don't teach children yet |
 | FISH | 18. Weather and seasonal effects | Partial | Per kind: season, dawn and dusk, rain, bright summer days, ice; no wind, clarity, water level or tides yet |
-| FISH | 19. Visible aquatic activity | Partial | Rises follow the numbers of surface-feeding fish; glimmerdace shoals glow at night by their numbers; no fish visible under the water yet |
+| FISH | 19. Visible aquatic activity | Partial | Fish shadows in clear shallows by day, as many as the water holds (none in the deep, at night or in rain); rises follow the surface-feeders; glimmerdace glow at night by their numbers; no jumping or chasing yet |
 | FISH | 20. Fishing from boats | Partial | Rowboats reach the deep water and its fish; no ships or expeditions |
 | FISH | 21. Commercial fishing | Partial | The village fisher sells real catches to the tavern; no boats, crews, markets or exports yet |
 | FISH | 22. Overfishing | Partial | Catches thin the stocks; fishers track catches by reach, move to better water, put small fish back, and close the worst-fished reach for the spawning with a notice; no fish farms yet |
@@ -2700,7 +2700,7 @@ Totals: Done 44, Ongoing 4, Open 1259, Partial 972.
 | FISH | 27. Preparing caught fish | Partial | Eaten raw or cooked at a campfire (grilled trout, fried fish, crayfish tails, smoked eel), sold, kept in a pantry, spoiling by season; not yet used as bait |
 | FISH | 28. Fishing competitions | Done | The Wend Derby |
 | FISH | 29. Fishing journals | Done | Bestiary fish pages: landed, released and lost, best weight with where and when, baits and hours that worked; unknown kinds stay locked |
-| FISH | 30. Unusual catches | Open |  |
+| FISH | 30. Unusual catches | Done | A handful of real things lie on each world's riverbed (and only those); a cast near one may snag it once, then it's gone; nearly every cast is fish or nothing |
 | | **PART II — COMPLETE ANIMAL INTERACTION** | | |
 | FISH | 31. Animals are individuals | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
 | FISH | 32. Petting animals | Partial | Pets and strays can be petted; trust gates it; no defensive reactions yet |

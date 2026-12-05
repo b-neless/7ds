@@ -87,6 +87,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			add(fmt.Sprintf("Sell Gil %s the %s (%d coins)", a.Pet.PetName, stockNoun(a.Pet, w), stockPrice(a.Pet)), func() string { return w.SellStock(p, a) })
 		}
 	}
+	if w.mayTeachFishing(npc) {
+		add("Fish beside "+firstName(npc.Name)+" and learn", func() string { return w.LearnFishing(npc) })
+	}
 	if w.nextBond(npc) != nil && !npc.Sleeping {
 		add("Spend a while with "+firstName(npc.Name), func() string { return w.ShareMoment(npc) })
 	}

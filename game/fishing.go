@@ -156,6 +156,12 @@ func (w *World) biteFor(a *Actor, bait ItemID) (FishCast, int, int, int) {
 	ec := w.eco()
 	c, ok := w.castFor(a, bait)
 	tx, ty, _ := w.fishTileAhead(a)
+	if ok && c.Pond == nil {
+		if s := w.snag(tx, ty); s != nil {
+			w.landSnag(a, s)
+			return c, tx, ty, -1
+		}
+	}
 	if !ok || ec == nil || !w.Rng.Chance(w.biteOdds(a, c)) {
 		w.Float(a.Map, a.X, a.Y-36, pickAmb(w, "Nothing's biting.", "Not a nibble.", "The float sits still."), 0xc0c0c0)
 		if a.P != nil {
@@ -290,6 +296,7 @@ func (w *World) npcCast(a *Actor, m *Map, tx, ty int, odds float64) (ItemID, int
 	if !w.Rng.Chance(landChance(a, Fishes[fi], oz)) || ec.TakeFish(c.Region, fi, 1) == 0 {
 		return INone, 0
 	}
+	w.noteAngler(a, fi)
 	// when the catches have gone thin, the fishers put the small ones
 	// back to grow on and spawn
 	if a.NPC != nil && a.NPC.Role == RoleFisher && w.fishingPoor() && float64(oz) < Fishes[fi].AvgOz {
@@ -501,6 +508,9 @@ func (w *World) fishPage(fi int) (string, []string) {
 		lines = append(lines, fmt.Sprintf("Your best: %s, from %s on day %d.", weightStr(n.Best), n.BestAt, n.BestDay))
 	}
 	lines = append(lines, f.Lore)
+	if l := w.fishLessonLine(fi); l != "" {
+		lines = append(lines, l)
+	}
 	var waters []string
 	for k := WRiver; k <= WTarn; k++ {
 		if f.Waters[k] >= 0.5 {

@@ -54,6 +54,8 @@ FISH	Fishing equipment	Partial	Hand line, hazel and ash rods (reach, strain, ree
 FISH	Crafting fishing equipment	Partial	Hooks at the anvil; rods, nets and keepnets at the workbench from wood, cord, hooks and iron; flies from fleece; the smith mends worn rods; NPCs don't make tackle yet
 FISH	Fish farming	Partial	Stew ponds the player digs near the river and stocks from the keepnet: natural spawning, feeding, crowding and foul water with sickness, predation within the pond, harvesting by rod or net; limited by what the pond can raise. NPCs don't keep ponds yet
 FISH	Keeping fish at home	Done	A fish tub at home keeps up to four small fish as individuals (kind, weight, day in); they need feeding every day or two and big fish pine and die; take one out to let it go; the stew pond for bigger fish
+FISH	Unusual catches	Done	A handful of real things lie on each world's riverbed (and only those); a cast near one may snag it once, then it's gone; nearly every cast is fish or nothing
+FISH	Fishing teachers	Partial	The village fisher, once a friend, teaches a little each day: practice, and tips on the kinds they've landed often enough (their knowledge comes from their own catches); parents don't teach children yet
 FISH	Fish behaviour	Partial	Takes depend on numbers, condition, light, season, rain, bright days, depth, ice and bait; no reaction to disturbance yet
 FISH	Fish sizes	Done	Weights come from the stock's mean age and condition: hard-fished water gives younger, smaller fish; bests recorded in the bestiary
 FISH	Fishing skill	Partial	Fishing skill grows by practice: longer casts, more bites, fewer lost fish; NPC fishers learn from their own catches by reach, not a shared skill yet
@@ -61,7 +63,7 @@ FISH	Overfishing	Partial	Catches thin the stocks; fishers track catches by reach
 FISH	Fish reproduction	Done	Spawning seasons and grounds, fry and young, maturity, mortality; salmon and sturgeon run from the sea, eels go down to it; felled banks and hard winters spoil spawning
 FISH	Live capture and release	Done	Fish stay alive in the keepnet for a while and can be let go at the water; derby anglers put back all but their best; released fish rejoin that reach
 FISH	Fishing journals	Done	Bestiary fish pages: landed, released and lost, best weight with where and when, baits and hours that worked; unknown kinds stay locked
-FISH	Visible aquatic activity	Partial	Rises follow the numbers of surface-feeding fish; glimmerdace shoals glow at night by their numbers; no fish visible under the water yet
+FISH	Visible aquatic activity	Partial	Fish shadows in clear shallows by day, as many as the water holds (none in the deep, at night or in rain); rises follow the surface-feeders; glimmerdace glow at night by their numbers; no jumping or chasing yet
 FISH	Sustainable fish populations	Done	100- and 1,000-year runs with and without fishing pressure (TestFishStocksPersist, TestOverfishingAndRecovery, ECOSYSTEM_REPORT.md)
 FISH	Fishing persistence test	Done	TestCatchTakesFromWater, TestFishSaveLoad, TestSturgeonCanBeLost
 FISH	NPC fishing test	Done	Fishers, derby anglers, ice holes and traps fish the same stocks (TestWendDerby, TestFishersRestAPoorReach, TestFishTrap)

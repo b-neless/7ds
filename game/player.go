@@ -83,6 +83,8 @@ type PlayerData struct {
 	Angling                                         map[string]*FishNote  `json:",omitempty"` // fishing.go: the fish you've landed
 	Live                                            []LiveFish            `json:",omitempty"` // fish in your keepnet, still alive
 	Bait                                            ItemID                `json:",omitempty"` // what you fish with (bait.go)
+	LessonDay                                       int                   `json:",omitempty"` // the day the fisher last taught you
+	FishLessons                                     []string              `json:",omitempty"` // the kinds they've told you about
 	beastSeen                                       map[int32]bool
 	Injury                                          Injuries
 	Age                                             float64 // years

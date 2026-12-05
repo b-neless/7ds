@@ -542,6 +542,9 @@ type World struct {
 	dugAt          map[int]int           // ground dug for worms, and when
 	Ponds          []*Pond               // stew ponds dug (ponds.go)
 	TubFish        []*TubFish            // fish kept in tubs at home (fishtub.go)
+	Sunk           []*SunkThing          // things lying on the riverbed (riverlife.go)
+	SunkLaid       bool
+	AnglerLog      map[int]map[string]int // fish each villager has landed, by kind
 	NextPondID     int
 	NextDwellID    int
 	NextLID        int
