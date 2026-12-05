@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 120, Ongoing 4, Open 2111, Partial 1502.
+Totals: Done 120, Ongoing 4, Open 2110, Partial 1503.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -3043,13 +3043,13 @@ Totals: Done 120, Ongoing 4, Open 2111, Partial 1502.
 | WORLD | 150. Wilderness shelters | Partial | A lean-to made by hand and put up in build mode keeps rain and wind off you and your bedroll; bedrolls; no tents, cabins or treehouses in the wild yet |
 | | **VOLUME XV — EXTENSIVE CRAFTING AND USEFUL ITEMS** | | |
 | WORLD | 151. Crafting must support the entire simulation | Open |  |
-| WORLD | 152. Tool categories | Partial | Axes (iron and flint), pickaxe, hammer, spade, fishing rods, nets, bug net, lockpick, watering can, flasks; materials matter (flint blunts fast); no saws, chisels, shears, tongs, brooms |
+| WORLD | 152. Tool categories | Partial | Axes (iron and flint), pickaxe, hammer, spade, fishing rods, nets, bug net, lockpick, watering can, flasks and a bone needle kept for sewing; materials matter (flint blunts fast); no saws, chisels, shears, tongs, brooms |
 | WORLD | 153. Construction components | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | WORLD | 154. Household furniture | Open |  |
 | WORLD | 155. Household utensils | Open |  |
 | WORLD | 156. Animal equipment | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| WORLD | 157. Clothing and textiles | Open |  |
-| WORLD | 158. Crafting stations | Partial | Anvil, furnace, oven, stove, workbench, campfire and by hand, each with its own skill and recipes; no loom, potter's wheel or leatherworking bench |
+| WORLD | 157. Clothing and textiles | Partial | Fleece spun into yarn, woven on a loom into cloth and blankets, sewn with a needle into wool tunics, cloaks and hoods; clothes change your look and your warmth (woollens warmest), a blanket for nights out (TestWoolToClothes); no trousers, dresses, gloves, bags, curtains or dyeing yet |
+| WORLD | 158. Crafting stations | Partial | Anvil, furnace, oven, stove, workbench, campfire, loom and by hand, each with its own skill and recipes; no potter's wheel or leatherworking bench |
 | WORLD | 159. Recipe discovery | Open |  |
 | WORLD | 160. Crafting quality | Partial | The timing game and your skill give masterworks (an extra one) or rough work; no material grades yet |
 | WORLD | 161. Crafting catalogue usability | Done | Stations and by-hand lists; search by product or ingredient; a can-make filter; required and owned materials; the station; family-recipe knowledge; yield, strokes of work and value; product picture and description; what it's used for (TestCraftCatalogue) |

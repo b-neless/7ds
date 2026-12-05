@@ -688,7 +688,7 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		return "Check the post"
 	case ORuin:
 		return "Examine the ruins"
-	case OAnvil, OFurnace, OOven, OStove, OWorkbench:
+	case OAnvil, OFurnace, OOven, OStove, OWorkbench, OLoom:
 		if st, ok := stationOf(o.Kind); ok {
 			return "Work at the " + StationNames[st]
 		}
@@ -900,7 +900,7 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 	case ORuin:
 		p.Codex["place:Ruined watchtower"] = true
 		return w.ruinLore(a)
-	case OAnvil, OFurnace, OOven, OStove, OWorkbench:
+	case OAnvil, OFurnace, OOven, OStove, OWorkbench, OLoom:
 		for _, s := range o.Spots {
 			if s.Res != nil && s.Res != a && s.Res.NPC != nil && s.Res.Map == a.Map && dist(s.Res.X, s.Res.Y, o.X+s.DX, o.Y+s.DY) < 24 {
 				return s.Res.Name + " is working there right now."

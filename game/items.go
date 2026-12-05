@@ -245,6 +245,13 @@ const (
 	IFineWine
 	IWine
 	IBeer
+	IYarn
+	ICloth
+	INeedle
+	ILoomKit
+	IWoolBlanket
+	IWoolTunic
+	IWoolCloak
 	NumItems
 )
 

@@ -82,6 +82,7 @@ func (p *PlayerData) insulation() float64 {
 	if p.Equip[SlotFeet] != INone {
 		ins += 0.5
 	}
+	ins += p.woolWarmth()
 	switch p.Race {
 	case Stoneborn, Wyrmblood, Giant:
 		ins += 1.5

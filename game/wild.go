@@ -21,9 +21,7 @@ import (
 const StHand = StCampfire + 1
 
 func init() {
-	StationNames = append(StationNames, "hands")
-	stationVerb = append(stationVerb, "Work it")
-	stationSkill = append(stationSkill, "woodcraft")
+	setStation(StHand, "hands", "Work it", "woodcraft")
 	Items[IReed] = &ItemDef{Name: "Reeds", Cat: CatMaterial, Price: 1, Desc: "Cut reeds from the water's edge. Woven into traps, mats and the roof of a lean-to."}
 	Items[IFibre] = &ItemDef{Name: "Nettle fibre", Cat: CatMaterial, Price: 1, Desc: "Stripped nettle stems. Twist three into a cord, or bind things with it."}
 	Items[IFlint] = &ItemDef{Name: "Flint", Cat: CatMaterial, Price: 1, Desc: "A knapped nodule from the river shingle, sharp enough to cut. Bound to a stick, it makes an axe."}

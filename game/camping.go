@@ -158,6 +158,9 @@ func (w *World) wakeOnBedroll(p *Actor, o *Object, night bool) string {
 		cold += 1.5
 	}
 	under := w.leanToNear(o.Map, o.X, o.Y)
+	if blanketNight(p) {
+		cold -= 1.5 // wrapped in good wool
+	}
 	if w.Weather.Raining() && !under {
 		cold += 1.5
 	}

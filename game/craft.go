@@ -101,11 +101,16 @@ func stationOf(k ObjKind) (Station, bool) {
 		return StStove, true
 	case OWorkbench:
 		return StBench, true
+	case OLoom:
+		return StLoom, true
 	}
 	return 0, false
 }
 
 func (r Recipe) canMake(a *Actor) bool {
+	if t, ok := recipeTool[r.Out]; ok && a.Inv.Count(t) == 0 {
+		return false
+	}
 	for id, n := range r.In {
 		if a.Inv.Count(id) < n {
 			return false
@@ -410,6 +415,14 @@ func (m *CraftMenu) Draw(g *Game, fb *Img) {
 				y += 10
 			}
 		}
+		if t, ok := recipeTool[r.Out]; ok {
+			col := uiInk2
+			if a.Inv.Count(t) == 0 {
+				col = e.Hex(0xb04030)
+			}
+			fb.Text(x, y+2, "Needs a "+lower(Items[t].Name)+" on hand (kept).", col, 1)
+			y += 10
+		}
 		if _, fam := familyRecipes[r.Out]; fam {
 			fb.Text(x, y+2, "A family recipe, taught you in a friend's letter.", e.Hex(0x6a5a2a), 1)
 			y += 10
@@ -596,4 +609,15 @@ func recipeUses(id ItemID) string {
 		names = append(names[:5], "and more")
 	}
 	return strings.Join(names, ", ")
+}
+
+// setStation names a station added outside this file (files' init
+// functions run in name order, so by index, not by appending).
+func setStation(st Station, name, verb, skill string) {
+	for len(StationNames) <= int(st) {
+		StationNames = append(StationNames, "")
+		stationVerb = append(stationVerb, "")
+		stationSkill = append(stationSkill, "")
+	}
+	StationNames[st], stationVerb[st], stationSkill[st] = name, verb, skill
 }

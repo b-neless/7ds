@@ -44,6 +44,11 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Wool, the loom and warm clothes (new)
+- Spin a fleece into yarn by hand (shearing at Gil's gives you one; Oswin sells them too). Build a loom at the bench and set it up at home: it weaves yarn into woollen cloth, or straight into a thick wool blanket.
+- With a needle (bone, made by hand from a fang, or from Oswin), sew cloth by hand into a wool tunic, a wool cloak or a hood. The needle is kept, not used up; the crafting list says when a recipe needs one and whether you have it.
+- Woollens keep you warm: the wool tunic more than the leather jerkin, the wool cloak more than any other cloak. A blanket in your bag takes the edge off a cold night on a bedroll.
+
 Trade-fed shelves and a better crafting list (new)
 - Oswin's shelves fill only from his back room, and his back room only from the caravan: nothing turns up on them from nowhere any more. If the road's closed and the caravan doesn't come, what's sold runs out and stays out until it does. (With Bram forging from iron, Hettie baking from flour and Marta brewing from grain, every shop in the village now sells only what was made or brought.)
 - The crafting list can be searched (I, by product or ingredient) and cut down to what you have the makings of (K). Each recipe shows how many it makes, the strokes of work, roughly what it sells for, what else it's used for, and whether it was a family recipe from a friend's letter.

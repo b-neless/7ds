@@ -138,6 +138,9 @@ func (w *World) makeFurniture(m *Map, id ItemID, tx, ty, dir int) *Object {
 	case IFishTubKit:
 		o = w.put(m, OFishTub, tx, ty, 1, 1, single(PaintFishTub(0), 11, 19))
 		o.useBelow()
+	case ILoomKit:
+		o = w.put(m, OLoom, tx, ty, 1, 1, single(PaintLoom(), 17, 49))
+		o.useBelow()
 	case IStoveKit:
 		o = w.put(m, OStove, tx, ty, 1, 1, single(PaintStove(0), 18, 46))
 		o.Light, o.LightC, o.Steam = 45, 0xff8a30, true
