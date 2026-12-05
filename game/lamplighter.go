@@ -70,33 +70,7 @@ func (w *World) lampTick() {
 // lamplighterFor: a Warden on duty if one's free, else a free grown-up,
 // nearest the first lamp.
 func (w *World) lamplighterFor(first *Object) *Actor {
-	var best *Actor
-	bd := math.Inf(1)
-	for _, warden := range []bool{true, false} {
-		for _, a := range w.Actors {
-			n := a.NPC
-			if n == nil || a.Removed || n.Dead || a.KO || a.Sleeping || a.Map != w.Over || isChild(a) || n.Companion || n.Conv != nil {
-				continue
-			}
-			if (n.Role == RoleWarden) != warden {
-				continue
-			}
-			if c := n.Act; c != nil && (!c.Interruptible || c.Kind == ActCeremony || c.Kind == ActFlee || c.Kind == ActRespond || c.Kind == ActPursue || c.Kind == ActVisit) {
-				continue
-			}
-			blk := n.BlockAt(w.Hour())
-			if blk == ActSleep || !warden && blk == ActWork && !w.IsRestDay() {
-				continue
-			}
-			if d := dist(a.X, a.Y, first.X, first.Y); d < bd {
-				best, bd = a, d
-			}
-		}
-		if best != nil {
-			return best
-		}
-	}
-	return nil
+	return w.freeHandNear(first.X, first.Y)
 }
 
 // sendLamplighter plans the round, nearest lamp first.

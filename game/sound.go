@@ -85,6 +85,7 @@ func initAudio() {
 	add("owl", owlCall(0), owlCall(1))
 	add("frog", frogCroak(0), frogCroak(1), frogCroak(2))
 	add("cricket", cricketChirp(0), cricketChirp(1))
+	add("handbell", handbell())
 	add("step", e.NoiseBurst(0.04, 0.002, 0.12, 0.3, 0.05, 15), e.NoiseBurst(0.04, 0.002, 0.12, 0.25, 0.05, 16))
 	add("ui", e.Tone(e.Square, 880, 880, 0.04, 0.001, 0.12))
 	add("ui2", e.Tone(e.Triangle, 660, 990, 0.07, 0.002, 0.25))
@@ -262,7 +263,7 @@ var captionText = map[string]string{
 	"howl": "a wolf howls", "growl": "growling", "bark": "a dog barks", "meow": "a cat mews", "yip": "a fox yips", "cluck": "a hen clucks", "bleat": "a goat bleats", "caw": "crows caw", "hiss": "hissing", "thunder": "thunder", "bell": "a bell rings",
 	"fire": "fire crackles", "splash": "splash", "door": "a door opens", "sin": "a deep resonance", "zap": "lightning crackles",
 	"rumble": "stone rumbles", "clang": "hammer on anvil", "chop": "chopping wood", "fall": "something falls",
-	"charge": "a charging roar", "levelup": "a bright chime", "parry": "steel rings", "ice": "ice cracks", "owl": "an owl hoots", "frog": "frogs croak", "cricket": "crickets chirp",
+	"charge": "a charging roar", "levelup": "a bright chime", "parry": "steel rings", "ice": "ice cracks", "owl": "an owl hoots", "frog": "frogs croak", "cricket": "crickets chirp", "handbell": "a handbell rings",
 }
 
 func (w *World) caption(name string, a *Actor) {

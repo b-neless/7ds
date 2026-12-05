@@ -167,6 +167,9 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | A crate walling off the store counter is shifted aside, staying in the shop | `TestShopFloorsKeptClear` | **Passed** |
 | At dusk a villager lights the lamps one at a time (some lit, some not), all are lit by night, and a morning round puts them out | `TestLamplighter` | **Passed** |
 | A game loaded at night has its lamps lit | `TestLampsOnLoad` | **Passed** |
+| On a market morning a crier rings the handbell and cries the news (market first) where you can hear it; none on Restday | `TestTownCrier` | **Passed** |
+| The news names tomorrow's wedding and the works' wants, and stays short | `TestCrierNews` | **Passed** |
+| Item names pluralise properly ("4 iron ingots", "6 firewood", "2 bread loaves") | `TestPluralNames` | **Passed** |
 | A thrown stick flies, the dog fetches it back and is fonder of you; cats won't; not indoors | `TestFetch` | **Passed** |
 | Sitting on a bench and waiting until evening runs the world for nine hours; you stay seated and get hungrier | `TestWaitOnABench` | **Passed** |
 | No waiting with a wolf beside you | `TestNoWaitingInDanger` | **Passed** |

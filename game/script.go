@@ -861,6 +861,35 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(2)
 		shot("l1_write_letter")
 		g.UI.reset()
+	case "crier":
+		// half past nine: the news cried by the well
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		w.Clock = float64(int(w.Clock/1440)+1)*1440 + 9*60
+		for w.WeekDay() != marketWeekDay {
+			w.Clock += 1440
+		}
+		w.SetWeather(WClear)
+		var crier *Actor
+		for i := 0; i < 90*60 && crier == nil; i++ {
+			w.Step(1.0 / 60)
+			for _, a := range w.Actors {
+				if a.NPC != nil && a.NPC.Act != nil && a.NPC.Act.Label == "crying the news" && a.NPC.Act.I >= 6 && a.BubbleT > 0 {
+					crier = a
+				}
+			}
+		}
+		if crier != nil {
+			w.Teleport(p, w.Over, crier.X+2*TS, crier.Y+TS)
+			p.Dir = DirLeft
+			g.Cam.init = false
+			ticks(20)
+			shot("cr1_town_crier")
+		}
 	case "washday":
 		// Moonday: the washing out on the lines, then the rain catching it
 		pd := NewPlayerData()

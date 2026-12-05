@@ -1,7 +1,6 @@
 package game
 
 import (
-	"fmt"
 	"strings"
 
 	e "github.com/b-neless/7ds/engine"
@@ -174,7 +173,7 @@ func (w *World) spoiledNote() string {
 	}
 	var parts []string
 	for _, id := range sortedIDs(pd.Spoiled) {
-		parts = append(parts, fmt.Sprintf("%d %s", pd.Spoiled[id], lower(Items[id].Name)))
+		parts = append(parts, countName(id, pd.Spoiled[id]))
 	}
 	pd.Spoiled = nil
 	return "Gone off: " + strings.Join(parts, ", ") + "."

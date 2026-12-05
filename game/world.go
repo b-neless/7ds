@@ -505,6 +505,7 @@ type World struct {
 	trees          map[*Map][]*Object
 	lampEve        int  // the evening the lamplighter last went out (day+1)
 	lampMorn       int  // the morning they last went round to douse
+	crierDay       int  // the morning the news was last cried (day+1)
 	LegendCaught   bool // the Old King of the Wend has been landed
 	LegendHung     bool // and hangs over the Kettle's bar
 	Crime          *CrimeState

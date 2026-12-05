@@ -356,6 +356,7 @@ func (w *World) Step(dt float64) {
 		w.spoilTick()
 		w.homeFireTick()
 		w.lampTick()
+		w.crierTick()
 	}
 	w.ceremoniesTick()
 	w.updateRare(dt)
