@@ -204,6 +204,13 @@ func ExportArtKit(dir string) error {
 			}
 		}
 	}
+	// the handcart is a movable thing now, but keeps its prop slot
+	if !done["prop_cart"] {
+		c := cartFrame(&Actor{Dir: DirLeft})
+		if err := single("props", "prop_cart", c, c.W/2, c.H-1); err != nil {
+			return err
+		}
+	}
 	for id := ItemID(1); int(id) < len(Items); id++ {
 		if it := Items[id]; it != nil && it.Icon != nil {
 			if err := single("icons", "icon_"+artSlug(it.Name), it.Icon, -1, -1); err != nil {

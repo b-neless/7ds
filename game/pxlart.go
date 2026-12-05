@@ -920,6 +920,8 @@ func roofOverride(st BStyle) *Img {
 func resetArt() {
 	pxlSprites = nil
 	petFrameCache = map[string]*Img{}
+	boatCache = map[string]*Img{}
+	cartCache = map[string]*Img{}
 	propArtCache = map[string]*Art{}
 	modelCache = map[string]*mesh3{}
 }

@@ -346,11 +346,34 @@ type Interactable struct {
 }
 
 func (w *World) FindInteract(a *Actor) *Interactable {
+	if a.Pushing != nil {
+		return &Interactable{Label: "Let go of the cart", Act: a.Pushing, X: a.Pushing.X, Y: a.Pushing.Y}
+	}
+	if a.InBoat != nil {
+		if _, _, ok := w.landAhead(a); ok {
+			return &Interactable{Label: "Go ashore", Act: a.InBoat, X: a.X, Y: a.Y}
+		}
+		return &Interactable{Label: "Fish from the boat", Act: a.InBoat, X: a.X, Y: a.Y}
+	}
 	fx, fy := dirVec(a.Dir)
 	px, py := a.X+fx*16, a.Y+fy*12-4
 	var best *Interactable
 	bd := 40.0
 	for _, b := range w.Actors {
+		if b.Cart != nil && b.Map == a.Map && !b.Removed {
+			if d := dist(px, py, b.X, b.Y-6); d < bd {
+				bd = d
+				best = &Interactable{Label: "Use the handcart", Act: b, X: b.X, Y: b.Y}
+			}
+			continue
+		}
+		if b.Boat != nil && b.Map == a.Map && !b.Removed {
+			if d := boatDist(b, px, py) + 10; d < bd {
+				bd = d
+				best = &Interactable{Label: "Board the rowboat", Act: b, X: b.X, Y: b.Y}
+			}
+			continue
+		}
 		if b.Pet != nil && b.Map == a.Map && !b.Removed {
 			if d := dist(px, py, b.X, b.Y-4); d < bd {
 				bd = d

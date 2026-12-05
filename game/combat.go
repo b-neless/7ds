@@ -338,6 +338,9 @@ func (w *World) Damage(src, t *Actor, dmg, dx, dy, knock float64, magic bool) {
 	if t.Pet != nil && (src == nil || src.Mon == nil) {
 		return // only wild things hurt the animals
 	}
+	if t.Cart != nil || t.Boat != nil {
+		return
+	}
 	// blocking / parry
 	if t.P != nil && t.Cb.Block {
 		if t.Cb.BlockT < 0.2 && !magic {
@@ -742,7 +745,7 @@ func (w *World) updateMonster(a *Actor, dt float64) {
 		var best *Actor
 		bd := sense
 		for _, t := range w.Actors {
-			if t.Map != a.Map || t.Mon != nil || t.Removed || t.KO || t.Sleeping || t.Horse != nil || (t.Pet != nil && t.Pet.Owner == 0) {
+			if t.Map != a.Map || t.Mon != nil || t.Removed || t.KO || t.Sleeping || t.Horse != nil || t.Cart != nil || t.Boat != nil || (t.Pet != nil && t.Pet.Owner == 0) {
 				continue
 			}
 			if t.P != nil && t.P.Suppress && !m.Corrupt {

@@ -231,7 +231,7 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 		if a.Map != m || a.Removed || a.Sleeping || a.CarriedBy != nil || a.X < X0 || a.X > X1 || a.Y < Z0 || a.Y > Z1 || g.hiddenInside(m, a.X, a.Y) {
 			continue
 		}
-		if a.Swimming {
+		if a.Swimming || a.Boat != nil || a.InBoat != nil {
 			continue
 		}
 		sw := 10.0
@@ -243,6 +243,9 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 		}
 		if a.Pet != nil {
 			sw = 9
+		}
+		if a.Cart != nil {
+			sw = 22
 		}
 		sx, sy, d := g.project3(m, a.X, a.Y, 0)
 		s.r.ShadowEllipse(sx, sy, sw/2+1, 2.2, d*0.97, 0.36)
@@ -291,6 +294,12 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 		if a.Riding != nil {
 			oy += 9
 		}
+		if a.Boat != nil {
+			oy = img.H/2 + 1
+		}
+		if a.InBoat != nil {
+			oy -= boatSeatDrop
+		}
 		sx, sy, d := g.project3(m, a.X, a.Y, up)
 		if a.Seat != nil && a.Seat.Kind == OChair && a.Seat.Spots[a.SeatSpot].Dir == DirUp {
 			d = s.cam.Depth(a.X, m.GroundY(a.X, a.Y), a.Seat.Y+a.Seat.SortDY-0.5)
@@ -299,6 +308,17 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 			d = s.cam.Depth(a.X, m.GroundY(a.X, a.Y), a.Y+4)
 		}
 		px, py := int(math.Floor(sx))-ox, int(math.Floor(sy))-oy
+		if a.Boat != nil {
+			// the hull behind whoever sits in it, the near side in front
+			s.r.Sprite(img, px, py, d*1.002, opt)
+			for _, o := range w.Actors {
+				if o.InBoat == a {
+					rim, _ := boatRimImg(a)
+					s.r.Sprite(rim, px, py, d*0.996, opt)
+				}
+			}
+			continue
+		}
 		s.r.Sprite(img, px, py, d, opt)
 		if a.Swimming && a.Sheet != nil && !a.KO {
 			rp := rippleImg(g.Time)

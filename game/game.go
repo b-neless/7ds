@@ -294,6 +294,7 @@ func (w *World) Step(dt float64) {
 	}
 	w.updateHorses(dt)
 	w.updatePets(dt)
+	w.cartTrade(dm)
 	w.updateRare(dt)
 	w.updateRace(dt)
 	for i := 0; i < len(w.Captions); i++ {
@@ -430,9 +431,24 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		if moving || in.Pressed(e.ACancel) {
 			g.fishT = 0
 		} else if g.fishT <= 0 {
-			if w.Rng.Chance(0.55) {
-				a.Inv.Add(IFish, 1)
-				w.Float(a.Map, a.X, a.Y-36, "+River trout", 0xa0d0ff)
+			odds, n := 0.55, 1
+			if a.InBoat != nil {
+				// out on the water the fish are bigger and bolder
+				odds = 0.65
+				if a.Map.At(int(a.X)/TS, int(a.Y)/TS) == TDeep {
+					odds = 0.78
+				}
+				if w.Rng.Chance(0.2) {
+					n = 2
+				}
+			}
+			if w.Rng.Chance(odds) {
+				a.Inv.Add(IFish, n)
+				lbl := "+River trout"
+				if n > 1 {
+					lbl = "+2 River trout"
+				}
+				w.Float(a.Map, a.X, a.Y-36, lbl, 0xa0d0ff)
 				w.Sound("splash", a)
 			} else {
 				w.Float(a.Map, a.X, a.Y-36, "It got away...", 0xc0c0c0)
@@ -626,6 +642,14 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 
 // movePlayer is moveBy with the Sylph's ability to glide over water.
 func (w *World) movePlayer(a *Actor, dx, dy float64) {
+	if a.InBoat != nil {
+		w.rowBoat(a, dx, dy)
+		return
+	}
+	if a.Pushing != nil {
+		w.pushMove(a, dx, dy)
+		return
+	}
 	if a.P != nil && a.P.Race != Sylph {
 		// anyone can swim, slowly, if their hands are free
 		free := a.Hauling == nil && a.CarryingActor == nil
@@ -708,6 +732,25 @@ func (w *World) movePlayer(a *Actor, dx, dy float64) {
 func (g *Game) doInteract(it *Interactable) {
 	w := g.W
 	a := w.Player
+	if it.Act != nil && it.Act.Cart != nil {
+		if a.Pushing == it.Act {
+			w.LetGo(a)
+		} else {
+			g.UI.open(&CartMenu{Cart: it.Act})
+		}
+		return
+	}
+	if it.Act != nil && it.Act.Boat != nil {
+		switch {
+		case a.InBoat == nil:
+			w.Toast(w.Board(a, it.Act), 0xc0e0ff)
+		case it.Label == "Go ashore":
+			w.GoAshore(a)
+		default:
+			g.fishT = 3.5 + w.Rng.Float()*3
+		}
+		return
+	}
 	if it.Act != nil && it.Act.Pet != nil {
 		g.petInteract(it.Act)
 		return

@@ -579,7 +579,11 @@ func (w *World) updateOwnedPet(a, pl *Actor, dt float64) {
 		}
 		return
 	}
-	// following
+	// following; a pet waits on the bank while you're out in a boat
+	if pl.InBoat != nil {
+		a.HasGoal, a.Moving = false, false
+		return
+	}
 	if a.Map != pl.Map {
 		// through the door behind you, a moment later
 		p.lagT += dt

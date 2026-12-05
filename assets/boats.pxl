@@ -1,0 +1,51 @@
+# EVERWOVEN rowboat, hand-placed pixels at native resolution.
+# boat_left faces left (bow on the left); facing right mirrors it.
+# boat_down is seen lengthwise with the bow nearest you; facing up uses it too.
+# The boat is centred on its position. Rows from the near gunwale down
+# (boat_left from row 8, boat_down from row 15) are drawn in front of
+# whoever sits in it, so they sit inside rather than on top.
+# Classes: 1-4 wood dark to light, k outline.
+
+@boat_left
+........kkkkkkkkkkkkkkkkkkkkkkkkkk......
+.....kkk44444444444444444444444444kkk...
+...kk44333333333333333333333333333344k..
+..k44222222222433222222224332222222233k.
+.k442222222222433222222224332222222233k.
+k4411111111111433111111114331111111133k.
+.k442222222222433222222224332222222233k.
+..k44222222222433222222224332222222233k.
+...k4444444444444444444444444444444444k.
+....k33333333333333333333333333333333k..
+.....kk33333333333333333333333333333k...
+.......kkk222222222222222222222222kk....
+..........kkkkkkkkkkkkkkkkkkkkkkkk......
+
+@boat_down
+......kkkkkkkk......
+....kk44444444kk....
+...k443333333344k...
+..k42222221222223k..
+..k42222221222223k..
+..k42222221222223k..
+..k42222221222223k..
+..k44444444444443k..
+..k43333333333333k..
+..k42222221222223k..
+..k42222221222223k..
+..k42222221222223k..
+..k42222221222223k..
+..k42222221222223k..
+..k44444444444443k..
+..k43333333333333k..
+..k42222221222223k..
+..k42222221222223k..
+..k42222221222223k..
+..k42222221222223k..
+...k422222122223k...
+....k4222212223k....
+.....k42221223k.....
+......k444444k......
+......k333333k......
+.......k2222k.......
+........kkkk........

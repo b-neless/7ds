@@ -15,6 +15,8 @@ const (
 	KKnight
 	KHorse
 	KPet
+	KBoat
+	KCart
 )
 
 type pt struct{ X, Y int }
@@ -88,6 +90,10 @@ type Actor struct {
 	Swimming      bool    // in the water up to the shoulders
 	Horse         *Horse  // this actor is a horse
 	Pet           *Pet    // this actor is a stray or someone's pet
+	Boat          *Boat   // this actor is a rowboat
+	InBoat        *Actor  // the boat this actor is sitting in
+	Cart          *Cart   // this actor is a handcart
+	Pushing       *Actor  // the cart this actor is pushing
 	Riding        *Actor  // the horse the player sits on
 	outX, outY    float64 // last outdoor spot (where a horse is left)
 	drownWarned   bool
@@ -295,6 +301,8 @@ func (w *World) Teleport(a *Actor, m *Map, x, y float64) {
 	if a.Seat != nil {
 		w.StandUp(a)
 	}
+	a.InBoat = nil  // wherever they're going, the boat stays
+	a.Pushing = nil // and so does the cart
 	a.Map = m
 	a.X, a.Y = x, y
 	a.Path = nil

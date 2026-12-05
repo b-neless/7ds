@@ -694,6 +694,77 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(3)
 		shot("c3_confirm")
 		fmt.Println("case:", cs.Place, "thief", thief.Name, "suspects", len(w.caseSuspects(cs, false)))
+	case "boat":
+		// the moored rowboat, rowing on the Wend, fishing from it, going ashore
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Hour() < 10 {
+			w.Step(1.0 / 60)
+		}
+		bs := w.boats()
+		if len(bs) == 0 {
+			return fmt.Errorf("no boat")
+		}
+		b := bs[0]
+		// stand on the bank beside it
+		bx, by := int(b.X)/TS, int(b.Y)/TS
+	bank:
+		for r := 1; r <= 3; r++ {
+			for _, d := range [][2]int{{0, -r}, {0, r}, {r, 0}, {-r, 0}} {
+				if w.Over.Walkable(bx+d[0], by+d[1]) {
+					x, y := tileCenter(bx+d[0], by+d[1])
+					w.Teleport(p, w.Over, x, y)
+					break bank
+				}
+			}
+		}
+		p.FaceToward(b.X, b.Y)
+		g.Cam.init = false
+		ticks(30)
+		shot("b1_moored")
+		fmt.Println("boarding:", w.Board(p, b))
+		for _, d := range []e.Action{e.ALeft, e.ADown, e.ARight} {
+			g.In.SetAction(d, true)
+			ticks(40)
+			g.In.SetAction(d, false)
+			ticks(2)
+			shot("b2_rowing_" + map[e.Action]string{e.ALeft: "left", e.ADown: "down", e.ARight: "right"}[d])
+		}
+		g.fishT = 3
+		ticks(20)
+		shot("b3_fishing")
+		fmt.Println("in boat:", p.InBoat != nil, "at", int(p.X)/TS, int(p.Y)/TS)
+		// the handcart: take hold, push it into the square, sell from it
+		cs := w.carts()
+		if len(cs) == 0 {
+			return fmt.Errorf("no cart")
+		}
+		c := cs[0]
+		g.fishT = 0
+		w.Teleport(p, c.Map, c.X-30, c.Y)
+		p.Dir = DirRight
+		g.Cam.init = false
+		ticks(20)
+		shot("b4_cart_by_market")
+		w.PushCart(p, c)
+		for _, d := range []e.Action{e.ARight, e.ADown} {
+			g.In.SetAction(d, true)
+			ticks(45)
+			g.In.SetAction(d, false)
+		}
+		ticks(2)
+		shot("b5_pushing_cart")
+		w.LetGo(p)
+		c.Cart.Store.Items[ICarrot] = 5
+		c.Cart.Store.Items[IApple] = 5
+		g.UI.open(&CartMenu{Cart: c})
+		ticks(3)
+		shot("b6_cart_menu")
+		g.UI.reset()
 	case "pets":
 		// the strays, taming the dog, a pet at heel and its menu
 		pd := NewPlayerData()

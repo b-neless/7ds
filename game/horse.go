@@ -192,7 +192,7 @@ func (w *World) myHorse() *Actor {
 
 // Mount and Dismount.
 func (w *World) Mount(p, h *Actor) string {
-	if p.Hauling != nil || p.CarryingActor != nil || p.Swimming {
+	if p.Hauling != nil || p.CarryingActor != nil || p.Swimming || p.InBoat != nil || p.Pushing != nil {
 		return "You can't climb up with your hands full."
 	}
 	if h.Horse.Owner != p.ID {

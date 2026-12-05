@@ -267,6 +267,8 @@ func GenerateWorld(seed uint64) *World {
 	w.applySeason(true)
 	w.openLedgers()
 	w.spawnStrays(m)
+	w.placeBoats(m)
+	w.placeCart(m)
 	return w
 }
 
@@ -620,7 +622,7 @@ func (w *World) decorateSquare(m *Map) {
 		w.put(m, OCrate, p[0], p[1], 1, 1, single(PaintCrate(), 13, 25))
 	}
 	w.put(m, OBarrel, 63, 50, 1, 1, single(PaintBarrel(false), 11, 27))
-	w.put(m, OCart, 44, 47, 2, 1, single(PaintCart(), 34, 44))
+	// (the handcart by the market is an actor now: see placeCart)
 	w.put(m, OSign, 63, 47, 0, 0, single(PaintSign(), 14, 41)).Name = "Signpost: ←Wend Bridge  →Kingsbridge  ↑Chapel"
 	// flower beds along the square
 	for i := 0; i < 10; i++ {

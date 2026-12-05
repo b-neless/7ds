@@ -763,6 +763,15 @@ func (g *Game) actorFrame(a *Actor) *Img {
 	if a.Pet != nil {
 		return petFrame(a)
 	}
+	if a.Boat != nil {
+		return boatFrame(a)
+	}
+	if a.Cart != nil {
+		return cartFrame(a)
+	}
+	if a.InBoat != nil && a.Sheet != nil && a.Anim != AnFish {
+		return a.Sheet.Frame(AnSit, a.Dir, 0, HNone)
+	}
 	if a.Horse != nil {
 		f := 0
 		if a.Moving {
