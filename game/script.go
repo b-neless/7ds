@@ -831,6 +831,56 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(2)
 		shot("l1_write_letter")
 		g.UI.reset()
+	case "market":
+		// the plaza on a market morning, and your own stall
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Hour() < 10 {
+			w.Step(1.0 / 60)
+		}
+		p.Coins = 60
+		for _, id := range []ItemID{IPumpkinPie, IStrawberryTart, IHoney, IApple, IFlowers, IFish} {
+			p.Inv.Add(id, 5)
+		}
+		g.UI.open(&StallMenu{})
+		ticks(2)
+		shot("m1_stall_menu")
+		w.RentStall(p)
+		m := &StallMenu{laying: true}
+		g.UI.reset()
+		g.UI.open(m)
+		ticks(2)
+		for _, id := range []ItemID{IPumpkinPie, IStrawberryTart, IHoney, IApple, IFlowers, IFish} {
+			w.SetOut(p, id, 4)
+		}
+		ticks(2)
+		shot("m2_laying_out")
+		g.UI.reset()
+		w.StepBehind(p)
+		g.Cam.init = false
+		o := w.commonStallObj()
+		for i := 0; i < 6*60*60; i++ {
+			w.Step(1.0 / 60)
+			w.StepBehind(p)
+			near := false
+			for _, a := range w.Actors {
+				if a.NPC != nil && a.NPC.Act != nil && a.NPC.Act.Label == stallLabel && dist(a.X, a.Y, o.X, o.Y) < TS && a.BubbleT > 0 {
+					near = true
+				}
+			}
+			if near {
+				break
+			}
+		}
+		ticks(10)
+		shot("m3_customer")
+		g.UI.open(&StallMenu{})
+		ticks(2)
+		shot("m4_takings")
 	case "happenings":
 		// a cat stuck up a tree, and a lost ring glinting in the grass
 		pd := NewPlayerData()

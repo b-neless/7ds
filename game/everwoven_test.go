@@ -2647,6 +2647,16 @@ func TestEveryItemHasAnIcon(t *testing.T) {
 		}
 		if Items[id].Icon == nil {
 			t.Errorf("%s has no icon", Items[id].Name)
+			continue
+		}
+		n := 0
+		for _, c := range Items[id].Icon.Pix {
+			if c>>24 != 0 {
+				n++
+			}
+		}
+		if n < 12 {
+			t.Errorf("%s's icon is blank (%d pixels)", Items[id].Name, n)
 		}
 	}
 }

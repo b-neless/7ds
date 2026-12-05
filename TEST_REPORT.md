@@ -129,6 +129,13 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Writing letters: notes, apologies, love letters, replies | `TestWritingLetters` | **Passed** |
 | The Old King of the Wend: only at autumn dawn over deep water, only once; trophy at the Kettle survives saves | `TestTheOldKing` | **Passed** |
 | Arrangements: firewood, bread and watering, weekly payment, lapse when unpaid | `TestArrangements` | **Passed** |
+| The common stall stands on clear cobbles, once, with art | `TestCommonStallOnTheSquare` | **Passed** |
+| Renting by the day, laying out and taking back goods; quest items and worn clothes can't be sold | `TestRentAndLayOut` | **Passed** |
+| Villagers walk to the counter and buy with their own coin while you mind it; nothing sells when you're away | `TestStallCustomersBuy` | **Passed** |
+| Buyers' tastes: loves, hates, their own trade, children, an empty purse | `TestStallTastes` | **Passed** |
+| Goods, prices, takings and regulars survive a save; the counter shows the goods | `TestStallSaved` | **Passed** |
+| Minding the stall through the afternoon runs the world and reports the sales | `TestMindTheStall` | **Passed** |
+| Talk choices scroll and stay on screen | `TestWheelScrolls` | **Passed** |
 | End-of-day summary after sleeping to morning | `TestDayBehindYou` | **Passed** |
 | Snares and beehives, saved | `TestSnaresAndBeehives` | **Passed** |
 | Snow days: snowball fights and snowmen, saved, melt in spring | `TestSnowDays` | **Passed** |
@@ -140,7 +147,7 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Tavern brawls and breaking them up | `TestTavernBrawls` | **Passed** |
 | Little happenings: lost ring and cat up a tree, saved | `TestLittleHappenings` | **Passed** |
 | Attire reactions: respect, wariness, charm and prices | `TestDressedTheirPart` | **Passed** |
-| Every item has a definition and an icon | `TestEveryItemHasAnIcon` | **Passed** |
+| Every item has a definition and an icon that isn't blank | `TestEveryItemHasAnIcon` | **Passed** |
 | A day and a half of village life with every new system active (house, post, horse, treasure hunt, friends): no panics, nobody off the map, nothing piling up, saves cleanly | `TestVillageLifeSoak` | **Passed** |
 | Wildlife art round-trips through the art kit | `TestWildArtRoundTrip` | **Passed** |
 

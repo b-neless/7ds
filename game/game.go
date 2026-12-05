@@ -138,6 +138,7 @@ func (g *Game) StartNew(name string, pd *PlayerData, seed uint64) {
 
 func (g *Game) attach(w *World) {
 	g.W = w
+	w.ensureCommonStall()
 	w.applySeason(true)
 	w.Sfx = g.playSfx
 	g.Cam = Camera{Zoom: 1, TZoom: 1}
@@ -322,6 +323,9 @@ func (w *World) Step(dt float64) {
 	}
 	if int(w.Clock/15) != int((w.Clock-dm)/15) {
 		w.bugsAbout()
+	}
+	if int(w.Clock) != int(w.Clock-dm) {
+		w.stallTick()
 	}
 	w.ceremoniesTick()
 	w.updateRare(dt)
@@ -858,6 +862,8 @@ func (g *Game) doInteract(it *Interactable) {
 		g.UI.open(&NoticeMenu{})
 	case "post":
 		g.UI.open(&LetterMenu{})
+	case "stall":
+		g.UI.open(&StallMenu{})
 	case "wardrobe":
 		g.UI.open(&LookMenu{})
 	case "perform":

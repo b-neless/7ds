@@ -23,6 +23,7 @@ type DaySnap struct {
 	Fame    float64
 	Valor   float64
 	Letters int
+	Stall   [2]int `json:",omitempty"` // sold and taken at your stall
 }
 
 func (w *World) fameTotal() float64 {
@@ -44,6 +45,9 @@ func (w *World) snapDay() {
 		Fame: w.fameTotal(), Valor: pd.Arcana + pd.Vigor + pd.Resolve, Letters: len(pd.Post)}
 	for k, v := range pd.Caught {
 		s.Caught[k] = v
+	}
+	if st := pd.Stall; st != nil {
+		s.Stall = [2]int{st.Sold, st.Takings}
 	}
 	for k, v := range pd.Skills {
 		s.Skills[k] = v
@@ -80,6 +84,10 @@ func (w *World) daySummary() []string {
 		if n > 0 {
 			out = append(out, fmt.Sprintf("%s: %d.", title, n))
 		}
+	}
+	if st := pd.Stall; st != nil && st.Sold > s.Stall[0] {
+		n := st.Sold - s.Stall[0]
+		out = append(out, fmt.Sprintf("Sold %d at your stall, for %d gold.", n, st.Takings-s.Stall[1]))
 	}
 	group("Fish caught", fishKinds)
 	group("Forage gathered", forageKinds)

@@ -424,7 +424,7 @@ func PaintStall(awn uint32, goods int, frame int) *Img {
 	}
 	// goods
 	r := e.NewRand(uint64(goods) + 3)
-	for i := 0; i < 9; i++ {
+	for i := 0; i < 9 && goods >= 0; i++ {
 		x := 9 + i*7
 		var c uint32
 		switch goods {

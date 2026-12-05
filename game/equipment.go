@@ -25,8 +25,12 @@ const (
 var SlotNames = [NumSlots]string{"", "Head", "Body", "Feet", "Cloak", "Off hand", "Neck", "Ring"}
 
 func initGear() {
+	// the items defined here get gear icons; nothing else does (items from
+	// files initialised earlier already have their own)
+	var mine []ItemID
 	def := func(id ItemID, name string, cat ItemCat, price int, slot EquipSlot, armour float64, desc string, look func(l *Look)) {
 		Items[id] = &ItemDef{Name: name, Cat: cat, Price: price, Slot: slot, Armour: armour, Desc: desc, Look: look}
+		mine = append(mine, id)
 	}
 	def(ILeatherCap, "Leather cap", CatMisc, 14, SlotHead, 3, "A snug leather cap.", func(l *Look) { l.Hat, l.HatC = HatCap, 0x7a5232 })
 	def(IIronHelm, "Iron helm", CatMisc, 55, SlotHead, 9, "Heavy, dented, reliable.", func(l *Look) { l.Hat, l.HatC = HatHelm, 0xb8c2cc })
@@ -45,6 +49,7 @@ func initGear() {
 	Items[IRing].Slot = SlotRing
 	d := func(id ItemID, name string, cat ItemCat, price int, desc string) *ItemDef {
 		Items[id] = &ItemDef{Name: name, Cat: cat, Price: price, Desc: desc}
+		mine = append(mine, id)
 		return Items[id]
 	}
 	d(IWater, "Water flask", CatFood, 2, "Clean water. Refill at any well.").Drink = 45
@@ -58,6 +63,7 @@ func initGear() {
 	// the seven relics (see the world history for their stories)
 	rel := func(id ItemID, name string, slot EquipSlot, armour float64, desc string, look func(l *Look)) *ItemDef {
 		Items[id] = &ItemDef{Name: name, Cat: CatQuest, Price: 0, Slot: slot, Armour: armour, Desc: desc, Look: look}
+		mine = append(mine, id)
 		return Items[id]
 	}
 	rel(IRelicEmber, "The Emberspindle", SlotNone, 0, "A sword spun from the thread of flame. Relic.", nil).Weapon = &Weapon{Dmg: 38, Reach: 32, Speed: 1.05, Knock: 180, Held: HSword, Style: "Relic blade"}
@@ -92,9 +98,10 @@ func initGear() {
 	d(IStarmetal, "Starmetal", CatMaterial, 120, "A fragment of a fallen star, still faintly warm. A smith could make something remarkable of it.")
 	d(IStarBlade, "Starfall blade", CatWeapon, 400, "Forged from a fallen star. Light as a reed, and it never dulls.").Weapon = &Weapon{Dmg: 28, Reach: 32, Speed: 1.15, Knock: 150, Held: HSword, Style: "Sword"}
 	d(IIronArm, "Iron arm", CatMisc, 160, "A forged arm with jointed fingers, strapped at the shoulder. Replaces a lost arm (use it).")
-	for id := ILeatherCap; id < NumItems; id++ {
-		if Items[id] != nil {
-			Items[id].Icon = paintGearIcon(id)
+	for _, id := range mine {
+		Items[id].Icon = paintGearIcon(id)
+		if ov := iconOverride(id); ov != nil {
+			Items[id].Icon = ov
 		}
 	}
 }
