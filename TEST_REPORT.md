@@ -219,6 +219,7 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Gossip is overheard from 3 tiles but not 9, from 5.5 while sneaking, flagged when about you, resented at their elbow, and both overheard and told rumours appear on the Rumours page | `TestOverhearingGossip` | **Passed** |
 | A birth schedules a naming with a letter and the crier; on the day the family and priest are at the altar, and the player's attendance is noted | `TestNamingDay` | **Passed** |
 | Hedgehogs come out near home gardens at a summer dusk, go in the codex, roll into a still ball when the player is close, are gone by noon and stay in during winter | `TestHedgehogsAtDusk` | **Passed** |
+| Red sky before fair, watery before wet, red dawn on a wet day; swallows low before rain and high when fair; the sayings are taught and shown in the codex | `TestWeatherLore` | **Passed** |
 | No worms in winter | `TestNoWormsDry` | **Passed** |
 | A thrown stick flies, the dog fetches it back and is fonder of you; cats won't; not indoors | `TestFetch` | **Passed** |
 | Sitting on a bench and waiting until evening runs the world for nine hours; you stay seated and get hungrier | `TestWaitOnABench` | **Passed** |

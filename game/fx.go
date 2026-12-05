@@ -132,6 +132,7 @@ const (
 	PGoose
 	PLantern
 	PMist
+	PSwallow
 )
 
 type Particle struct {
@@ -219,6 +220,14 @@ func (w *World) emitWith(r *e.Rand, m *Map, k PKind, x, y, z float64, n int, col
 			p.Max = 3
 		case PGoose:
 			p.Max = 40 // set by the skein; long enough to cross the sky
+		case PSwallow:
+			sp := r.FRange(80, 120)
+			if r.Chance(0.5) {
+				sp = -sp
+			}
+			p.VX, p.VY, p.VZ = sp, r.FRange(-25, 25), 0
+			p.Max = r.FRange(2.5, 4)
+			p.Size = r.Float() * 6
 		case PBat:
 			p.VX, p.VY, p.VZ = r.FRange(-80, 80), r.FRange(-40, 40), 0
 			p.Z = r.FRange(34, 60)
@@ -263,6 +272,12 @@ func (w *World) updateParticles(dt float64) {
 		case PLantern:
 			p.VX += (w.Weather.Wind*14 - p.VX) * 0.2 * dt
 			p.X += math.Sin(p.Life*0.8+p.Size) * 4 * dt
+		case PSwallow:
+			// long swooping arcs after flies, banking side to side
+			p.VY = math.Sin(p.Life*4+p.Size) * 45
+			if w.amb().Chance(dt * 0.8) {
+				p.VX = -p.VX * 0.9 // a sharp turn back
+			}
 		case PBat:
 			// jinking after moths: sudden turns, never a straight line for long
 			if r := w.amb(); r.Chance(dt * 2.5) {

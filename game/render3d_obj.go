@@ -495,6 +495,24 @@ func (g *Game) drawParticles3D(s *scene3, m *Map) {
 			} else {
 				view.Blend(x, y+1, col)
 			}
+		case PSwallow:
+			// a swallow: swept-back wings and the forked tail
+			col, belly := e.Hex(0x1c2440), e.Hex(0xe8e0d0)
+			f := int(pt.Life*12+pt.Size) % 2
+			dir := 1
+			if pt.VX < 0 {
+				dir = -1
+			}
+			view.Set(x, y, col)
+			view.Set(x+dir, y, col)
+			view.Set(x, y+1, belly)
+			view.Set(x-dir, y-1+f, col) // wings
+			view.Set(x-dir*2, y-2+f*2, col)
+			view.Set(x-dir, y+1-f, col)
+			view.Set(x-dir*2, y+2-f*2, col)
+			view.Set(x-dir*2, y, col) // tail streamers
+			view.Set(x-dir*3, y-1, col)
+			view.Set(x-dir*3, y+1, col)
 		case PBat:
 			col := e.Hex(0x1c1820)
 			f := int(pt.Life*16) % 2 // quick, fluttering wingbeats

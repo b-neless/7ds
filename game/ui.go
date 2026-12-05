@@ -1889,11 +1889,12 @@ func (m *ShopMenu) Draw(g *Game, fb *Img) {
 // Journal, map, notices, sleep, arrest
 
 type JournalMenu struct {
-	tab     int
-	l       list
-	chron   []*HistEntry
-	letters []int
-	checked bool
+	tab       int
+	l         list
+	chron     []*HistEntry
+	codexKeys []string
+	letters   []int
+	checked   bool
 }
 
 var journalTabs = []string{"Quests", "People", "Calendar", "Cases", "Codex", "Chronicle", "Rumours", "Family", "Deeds", "Letters"}
@@ -2010,17 +2011,7 @@ func (m *JournalMenu) rows(g *Game) []string {
 			r = append(r, a.Name)
 		}
 	case jtCodex:
-		for k := range w.Player.P.Codex {
-			if strings.HasPrefix(k, "bday:") {
-				continue // birthdays live on the Calendar page
-			}
-			if strings.HasPrefix(k, "find:") {
-				r = append(r, "Found: "+strings.TrimPrefix(k, "find:"))
-				continue
-			}
-			r = append(r, strings.TrimPrefix(strings.TrimPrefix(k, "place:"), "npc:"))
-		}
-		sort.Strings(r)
+		r, m.codexKeys = codexEntries(w.Player.P.Codex)
 	case jtRumours:
 		rs := w.Player.P.Rumours
 		for i := len(rs) - 1; i >= 0; i-- {
@@ -2215,7 +2206,13 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 			fb.Text(dx+col*150, 150+row*10, l, c, 1)
 			row++
 		}
-		for i, l := range e.Wrap("The Hollowing: a violet blight older than the kingdom of Hearthmoor. It twists beasts and stone alike. The Wardens of Kingsbridge keep watch over the valley villages.", 290) {
+		about := "The Hollowing: a violet blight older than the kingdom of Hearthmoor. It twists beasts and stone alike. The Wardens of Kingsbridge keep watch over the valley villages."
+		if m.l.sel < len(m.codexKeys) {
+			if t := codexText(m.codexKeys[m.l.sel]); t != "" {
+				about = t
+			}
+		}
+		for i, l := range e.Wrap(about, 290) {
 			fb.Text(dx, 96+i*10, l, uiInk, 1)
 		}
 	case jtRumours:

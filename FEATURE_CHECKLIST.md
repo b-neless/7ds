@@ -36,6 +36,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Sun-angle tree shadows, blob shadows | Done | |
 | Particles: smoke, embers, leaves, fireflies, birds, bats, splashes, sparks | Done | |
 | Worms and bait | Done | Rain brings up to eight worms around you (spring-autumn), gone two hours after; one baits each cast for better odds; hens eat them (TestWormsAfterRain, TestNoWormsDry) |
+| Weather lore | Done | Sunset and dawn tint follow tomorrow's and today's outlook; swallows (new particle) fly low before rain and high in fair spells, late spring to early autumn; three villagers teach four sayings into the codex; codex shows readable labels and lore text (TestWeatherLore) |
 | Hedgehogs | Done | Up to 3 at dusk until just after dawn, spring to autumn, in home gardens; snuffle and amble, roll into a ball near the player and keep still; codex entry; gone by day, hibernate in winter; not game; new pxl sprites (TestHedgehogsAtDusk) |
 | Naming days | Done | Births schedule a chapel naming three days on at 14:00: family and child at the altar with the priest, guests in pews; notice, crier, calendar, letter to a friend of the parents; attendance remembered (TestNamingDay) |
 | Overhearing and the Rumours page | Done | Gossip heard within 4.5 tiles (6 sneaking) and not through walls, in the teller's distorted words; special caption when it's about you; caught listening at their elbow costs goodwill; journal Rumours tab with day, source and text for both told and overheard news (TestOverhearingGossip) |

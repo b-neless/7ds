@@ -218,6 +218,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			add("How's the derby going?", func() string { return w.DerbyStanding() })
 		}
 	}
+	if loreTeacher(npc) && !npc.Sleeping {
+		add("Any weather lore?", func() string { return w.TeachLore(npc) })
+	}
 	add("Any rumours?", func() string { return w.rumour(npc) })
 	if b := w.ShopOf(npc); b != nil || n.Role == RoleInnkeeper {
 		if b == nil {

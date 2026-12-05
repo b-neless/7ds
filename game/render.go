@@ -170,6 +170,17 @@ func (g *Game) ambient(m *Map) (float64, float64, float64) {
 		// a hoarfrost morning: cold, pale, blue-white
 		r, gg, b = r*(1-0.12*f), gg*(1-0.03*f), math.Min(1.12, b*(1+0.1*f))
 	}
+	if gl := w.skyGlow(); gl != 0 && !m.Indoor {
+		if gl > 0 {
+			// a red sky, sunset or dawn
+			r, gg, b = math.Min(1.15, r*(1+0.14*gl)), gg*(1-0.08*gl), b*(1-0.14*gl)
+		} else {
+			// pale and watery: the colour drains out of it
+			k := -gl
+			avg := (r + gg + b) / 3
+			r, gg, b = r+(avg-r)*0.45*k, gg+(avg-gg)*0.45*k, b+(avg*1.04-b)*0.45*k
+		}
+	}
 	if ht := w.heat(); ht > 0 && !m.Indoor {
 		// a scorcher: the light goes hard and golden
 		r, gg, b = math.Min(1.1, r*(1+0.07*ht)), gg*(1+0.01*ht), b*(1-0.1*ht)
