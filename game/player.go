@@ -89,6 +89,7 @@ type PlayerData struct {
 	Cage                                            *Cage                 `json:",omitempty"` // a box trap you carry with an animal in it
 	Martial                                         *Practice             `json:",omitempty"` // your fighting styles (martial.go)
 	BuildRecent                                     []ItemID              `json:",omitempty"` // build mode: what you put up lately
+	BirdLog                                         map[string]*BirdNote  `json:",omitempty"` // birds you've seen (birdwatch.go)
 	BuildFav                                        map[ItemID]bool       `json:",omitempty"` // build mode: favourites
 	beastSeen                                       map[int32]bool
 	Injury                                          Injuries
@@ -490,6 +491,9 @@ func (w *World) FindInteract(a *Actor) *Interactable {
 		if o.TW > 1 {
 			d -= float64(o.TW-1) * 12
 		}
+		if o.Kind == OTree && lbl == "Look up into the tree" {
+			d += 16 // a nest overhead gives way to whatever's at your feet
+		}
 		if d < bd {
 			bd = d
 			best = &Interactable{Label: lbl, Obj: o, X: o.X, Y: o.Y}
@@ -705,6 +709,17 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		if isAppleTree(o) && w.applesOn() && !w.picked(o) {
 			return "Pick apples"
 		}
+		if w.Eco != nil && len(w.Eco.NestsIn(o.ID)) > 0 {
+			return "Look up into the tree"
+		}
+	case ONestBox:
+		return "Look in the nest box"
+	case OBirdTable:
+		return "Put seed on the bird table"
+	case OHangingFeeder:
+		return "Fill the seed feeder"
+	case OBirdBath:
+		return "Fill the bird bath"
 	case OIceHole:
 		return "Fish through the ice"
 	case OWorm:
@@ -955,7 +970,19 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 			return "pond"
 		}
 	case OTree:
+		if isAppleTree(o) && w.applesOn() && !w.picked(o) {
+			return w.PickApples(a, o)
+		}
+		if l := w.nestLook(o.ID, o.TX, o.TY); len(l) > 0 {
+			return strings.Join(l, " ")
+		}
 		return w.PickApples(a, o)
+	case ONestBox:
+		return w.lookInBox(o)
+	case OBirdTable, OHangingFeeder:
+		return w.FillFeeder(a, o)
+	case OBirdBath:
+		return w.FillBirdBath(a, o)
 	case OForage:
 		return w.PickForage(a, o)
 	case OStage:

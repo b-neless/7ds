@@ -112,6 +112,74 @@ That is seed 777; seed 2 ran the same way. Hard angling cut the valley's game fi
 `TestFishStocksPersist`, `TestOverfishingAndRecovery`, `TestSturgeonCanBeLost` and `TestTarnsDifferByWorld` keep these checks in every build. The run summaries are in `docs/ecoruns/` (the `*_press` files are the angling runs); `go run ./cmd/ecosim -seed 777 -years 300 -fishing 60 -fishfrom 50 -fishto 150 -csv out.csv` reproduces the angling run with every year's numbers, and the `fish_` columns of any run's CSV hold each kind's numbers, the valley's share and the catch.
 
 
+## The birds
+
+Thirty-one kinds of bird were added to the same country after the fish, and run with the animals and fish in the same simulator, a day at a time. Each land counts each kind's grown birds and this year's young, with their condition. Seed and berries, insects and mice are the birds' own foods, growing and falling with the seasons in each land; worms, carcasses, small fish and pond weed are shared with the other animals; and the hunters take real voles, mice, small birds, pigeons, fish, young rabbits and ducks. Ravens, crows and eagles take the scraps the wolves leave at their kills and a little of any carcass. Birds breed in their seasons and raise as many young as their food allows, die of age, frost and hunger (the hawks and owls hold out longer between kills than the small birds do), migrate, and spread to lands with room. A lone bird with no mate flies to the nearest land with others of its kind before the breeding season, and a land that has lost a kind it could hold is found again by a few of the young of a neighbouring land. Nothing comes from outside the country.
+
+### Left alone for 1,000 years
+
+Six seeds ran for 1,000 years with nobody hunting, fishing or felling. Five lost nothing at all. In seed 5 the golden eagles died out in year 450. They are the rarest bird in the country (about thirty, on the crags of the hills and fells) and live mostly on rabbits, and seed 5's rabbits fell lowest of the six runs (to 311). No land animal or fish was lost in any of the six. The table counts every bird in the country at the year's end, here or away for the season.
+
+| Bird | Seed 777 (min / mean / max) | Seed 2 | Seed 3 |
+|---|---|---|---|
+| House sparrow | 1,425 / 1,670 / 1,852 | 1,436 / 1,680 / 1,847 | 1,448 / 1,679 / 1,819 |
+| Chaffinch | 2,521 / 3,024 / 3,364 | 2,604 / 3,034 / 3,327 | 2,570 / 3,020 / 3,325 |
+| Goldfinch | 602 / 727 / 798 | 632 / 731 / 795 | 647 / 730 / 794 |
+| Robin | 1,405 / 1,782 / 2,073 | 1,458 / 1,783 / 2,033 | 1,447 / 1,784 / 2,053 |
+| Blackbird | 1,655 / 2,027 / 2,313 | 1,700 / 2,029 / 2,283 | 1,729 / 2,034 / 2,303 |
+| Swallow | 1,430 / 1,687 / 1,754 | 1,485 / 1,688 / 1,763 | 1,503 / 1,690 / 1,766 |
+| Starling | 568 / 683 / 780 | 569 / 688 / 778 | 573 / 690 / 773 |
+| Great spotted woodpecker | 388 / 494 / 560 | 399 / 496 / 559 | 399 / 494 / 560 |
+| Blue tit | 1,092 / 1,478 / 1,740 | 1,160 / 1,483 / 1,707 | 1,154 / 1,478 / 1,678 |
+| Wood pigeon | 928 / 1,039 / 1,158 | 941 / 1,042 / 1,157 | 917 / 1,025 / 1,148 |
+| Rock dove | 226 / 263 / 299 | 229 / 263 / 310 | 226 / 264 / 301 |
+| Pheasant | 520 / 633 / 755 | 542 / 623 / 737 | 555 / 637 / 749 |
+| Grey partridge | 481 / 570 / 665 | 484 / 566 / 662 | 498 / 571 / 656 |
+| Quail | 425 / 478 / 509 | 426 / 475 / 505 | 422 / 478 / 512 |
+| Carrion crow | 334 / 451 / 552 | 347 / 449 / 540 | 332 / 445 / 534 |
+| Raven | 47 / 80 / 126 | 46 / 80 / 125 | 41 / 80 / 122 |
+| Magpie | 510 / 630 / 733 | 506 / 632 / 730 | 499 / 628 / 724 |
+| Jay | 588 / 685 / 766 | 598 / 687 / 774 | 590 / 675 / 769 |
+| Kestrel | 46 / 79 / 107 | 43 / 77 / 104 | 48 / 78 / 104 |
+| Buzzard | 90 / 141 / 183 | 112 / 149 / 178 | 114 / 147 / 191 |
+| Peregrine falcon | 5 / 18 / 30 | 6 / 18 / 28 | 6 / 18 / 29 |
+| Golden eagle | 15 / 29 / 49 | 19 / 34 / 54 | 7 / 31 / 54 |
+| Tawny owl | 90 / 117 / 144 | 89 / 115 / 140 | 90 / 116 / 143 |
+| Barn owl | 32 / 75 / 109 | 26 / 75 / 111 | 28 / 76 / 108 |
+| Grey heron | 231 / 261 / 312 | 224 / 249 / 292 | 245 / 273 / 329 |
+| Kingfisher | 194 / 219 / 299 | 193 / 213 / 274 | 193 / 222 / 304 |
+| Greylag goose | 98 / 183 / 418 | 97 / 208 / 539 | 98 / 208 / 432 |
+| Mute swan | 160 / 233 / 296 | 145 / 231 / 298 | 155 / 237 / 301 |
+| Black-headed gull | 279 / 333 / 369 | 269 / 321 / 359 | 282 / 341 / 396 |
+| White stork | 84 / 112 / 140 | 88 / 108 / 132 | 86 / 113 / 137 |
+| Common crane | 32 / 54 / 76 | 35 / 54 / 80 | 35 / 54 / 80 |
+
+The small birds are the steadiest, held by their food and their numbers. The hunters swing most, with their prey: kestrels, buzzards and barn owls with the voles and mice, the eagles with the rabbits. The water birds and the swallows come and go from the valley's few reaches many times over the centuries, as they would.
+
+### What the birds did to the other animals
+
+The birds eat from the same country, and it shows. Voles are about half as many as before, because the kestrels, buzzards and owls now hunt them; rabbits and foxes are a little fewer; the wolves are as many as before.
+
+| Animal | Before the birds (lowest / mean, six seeds) | With the birds |
+|---|---|---|
+| rabbit | 686 / 1,885 | 311 / 1,555 |
+| vole | 356 / 661 | 110 / 307 |
+| fox | 160 / 264 | 85 / 238 |
+| wolf | 5 / 79 | 9 / 77 |
+| duck | 226 / 437 | 161 / 399 |
+| deer | 44 / 202 | 60 / 214 |
+
+### What the long runs found in the birds, and what was fixed
+
+1. **Every nest abandoned on its first day.** A new world copies the grown country it starts from, and the copy left out the birds' own dice, which then always came up the same way: every nest in the valley was given up the morning after it was built. The copy also shared each land's birds with the country it was copied from, so two worlds changed each other's birds. Both are fixed, and `TestBirdsOfTheCountry` checks them.
+2. **Buzzards and eagles faded out over the centuries.** Each land's handful of hunters starved at the same rate as sparrows when food ran short, and the eagles could take far too few rabbits to live on. Hunters now hold out longer between kills, and they can take a little more of the young rabbits (three in a thousand of a land's rabbits a day rather than two). Lands that lose a kind are found again by young birds from next door, and a lone bird looks for a mate.
+3. **The wolves were starved by the crows.** At first the birds took a share of every carcass the wolves relied on in winter, and the wolves died out in one of two 10,000-year runs and in one of three 1,000-year runs; kept off the carcasses entirely, the wolves of that same seed held. A pack's kill now leaves scraps (the part a wolf won't eat) that are the ravens' and crows' share, and the birds take only a little of a carcass. The wolves are back to where they were before the birds.
+4. **Ravens starved when the carcasses went to the wolves.** Their diet was too narrow; it's now the raven's real one: anything at all.
+5. **Hunger made the big birds too many.** Letting every large bird endure hunger longer filled the country with crows and magpies, which then took the wolves' winter carrion. Only the hunters hold out now.
+
+`TestBirdsKeepGoing` checks thirty years in every build with no kind lost and the swallows going and coming. The run summaries are `docs/ecoruns/*_1k_birds.txt`; `go run ./cmd/ecosim -seed 5 -years 1000` reproduces seed 5's, and the `bird_` columns of any run's CSV hold each kind's numbers and the valley's share. Runs of 10,000 years are under way and will be reported here.
+
+
 ## Detailed tables
 
 Columns:

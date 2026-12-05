@@ -102,11 +102,11 @@ func TestEcoCaution(t *testing.T) {
 func TestBestiary(t *testing.T) {
 	w := newTestWorld(t)
 	rows, idx := w.bestiaryRows()
-	if len(rows) != len(Species)+len(Fishes) || len(idx) != len(rows) {
-		t.Fatalf("%d rows for %d species and %d fish", len(rows), len(Species), len(Fishes))
+	if len(rows) != len(Species)+len(Fishes)+len(Birds) || len(idx) != len(rows) {
+		t.Fatalf("%d rows for %d species, %d fish and %d birds", len(rows), len(Species), len(Fishes), len(Birds))
 	}
 	for _, r := range rows {
-		if r != "???" && r != "~ ???" {
+		if r != "???" && r != "~ ???" && r != "^ ???" {
 			t.Fatalf("an entry unlocked before you've met anything: %q", r)
 		}
 	}

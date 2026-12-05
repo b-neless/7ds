@@ -283,6 +283,27 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		w.RefreshLook(w.Player)
 		ticks(2)
 		shot("t4_iron_arm")
+	case "seedmaps":
+		// a world's maps: the valley, all of it explored, and the realm
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		for i := range w.Over.Explored {
+			w.Over.Explored[i] = true
+		}
+		for _, b := range w.Buildings {
+			w.Player.P.Codex["place:"+b.Name] = true
+		}
+		g.UI.open(&MapMenu{})
+		ticks(3)
+		shot("sm0_valley_map")
+		g.UI.reset()
+		g.UI.open(&MapMenu{realm: true})
+		ticks(3)
+		shot("sm1_realm_map")
+		g.UI.reset()
 	case "realm":
 		pd := NewPlayerData()
 		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
@@ -1262,6 +1283,124 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		w.ToggleGate(p, gate)
 		ticks(2)
 		shot("fb2_gate_shut")
+	case "birds":
+		// the birds in sight: by the houses, over the meadow, at the river
+		// and in the woods, on a spring morning; then a few put up
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Season() != 0 {
+			w.Clock += 1440
+		}
+		w.Clock = float64(int(w.Clock/1440))*1440 + 8*60
+		w.Weather.Kind, w.Weather.Forced, w.Weather.Rain = WClear, true, 0
+		m := w.Over
+		// the spots: count trees, water and houses about each tile
+		type spot struct{ x, y, trees, water, houses, grass int }
+		best := map[string]spot{}
+		score := map[string]func(s spot) int{
+			"houses": func(s spot) int { return s.houses*4 + s.trees + s.grass/8 },
+			"meadow": func(s spot) int { return s.grass - s.houses*30 - s.water*3 + min(s.trees, 6)*2 },
+			"river":  func(s spot) int { return min(s.water, 40)*2 + s.grass/4 - s.houses*10 },
+			"woods":  func(s spot) int { return s.trees*3 - s.houses*20 - s.water },
+		}
+		for y := 12; y < m.H-12; y += 3 {
+			for x := 12; x < m.W-12; x += 3 {
+				if !m.Walkable(x, y) || m.BldAt(x, y) >= 0 {
+					continue
+				}
+				sp := spot{x: x, y: y}
+				for yy := y - 6; yy <= y+6; yy++ {
+					for xx := x - 9; xx <= x+9; xx++ {
+						t := m.At(xx, yy)
+						switch {
+						case t.IsWater():
+							sp.water++
+						case m.BldAt(xx, yy) >= 0:
+							sp.houses++
+						case t == TGrass:
+							sp.grass++
+						}
+					}
+				}
+				for _, o := range m.Objects {
+					if o.Kind == OTree && abs(o.TX-x) <= 9 && abs(o.TY-y) <= 6 {
+						sp.trees++
+					}
+				}
+				for k, f := range score {
+					if b, ok := best[k]; !ok || f(sp) > f(b) {
+						best[k] = sp
+					}
+				}
+			}
+		}
+		for i, k := range []string{"houses", "meadow", "river", "woods"} {
+			sp := best[k]
+			w.LiveBirds, w.lbFilled = nil, false
+			w.Teleport(p, m, float64(sp.x*TS+TS/2), float64(sp.y*TS+TS/2))
+			p.Dir = DirUp
+			g.Cam.init = false
+			ticks(300)
+			w.Messages = nil
+			fmt.Println(k, "at", sp.x, sp.y, w.liveBirdCensusLine())
+
+			shot(fmt.Sprintf("bd%d_%s", i, k))
+		}
+		// walk at them: they go
+		ticks(2)
+		var near *LiveBird
+		for _, b := range w.LiveBirds {
+			if b.State != lbFly && b.State != lbSoar && (near == nil || dist(b.X, b.Y, p.X, p.Y) < dist(near.X, near.Y, p.X, p.Y)) {
+				near = b
+			}
+		}
+		if near != nil {
+			w.Teleport(p, m, near.X+TS, near.Y+TS/2)
+			ticks(12)
+			shot("bd4_put_up")
+		}
+		// feeding: seed scattered, a table and a feeder by the houses
+		{
+			sp := best["meadow"]
+			w.LiveBirds, w.lbFilled = nil, false
+			w.Teleport(p, m, float64(sp.x*TS+TS/2), float64(sp.y*TS+TS/2))
+			tx, ty := p.TileXY()
+			var feeders []*Object
+			for dy := 1; dy < 5 && len(feeders) < 2; dy++ {
+				for dx := -3; dx <= 3 && len(feeders) < 2; dx += 3 {
+					x, y := tx+dx, ty+dy
+					if m.Walkable(x, y) && m.BldAt(x, y) < 0 && w.objAtTile(m, x, y) == nil {
+						id := IBirdTable
+						if len(feeders) == 1 {
+							id = IHangingFeeder
+						}
+						o := w.makePenPiece(m, id, x, y)
+						o.Items[IBirdSeed] = 6
+						feeders = append(feeders, o)
+					}
+				}
+			}
+			p.Inv.Add(IBirdSeed, 2)
+			p.Dir = DirDown
+			w.Teleport(p, m, p.X, p.Y+2*TS)
+			w.ScatterSeed(p)
+			w.Teleport(p, m, p.X, p.Y-4*TS)
+			ticks(60 * 50)
+			fmt.Println("feeding", w.liveBirdCensusLine())
+			shot("bd6_feeding")
+		}
+		// dusk: the owls
+		w.Clock = float64(int(w.Clock/1440))*1440 + 21.5*60
+		w.LiveBirds, w.lbFilled = nil, false
+		sp := best["woods"]
+		w.Teleport(p, m, float64(sp.x*TS+TS/2), float64(sp.y*TS+TS/2))
+		ticks(200)
+		fmt.Println("dusk", w.liveBirdCensusLine())
+		shot("bd5_dusk")
 	case "build":
 		// build mode: the panel, a fence going up beside another, and a
 		// refusal with its reason

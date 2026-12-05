@@ -298,6 +298,7 @@ func (g *Game) renderScene(s *scene3) (*Map, float64) {
 	g.drawObjects3D(s, m, x0, z0, x1, z1)
 	g.drawActors3D(s, m, x0, z0, x1, z1)
 	g.drawParticles3D(s, m)
+	g.drawLiveBirds3D(s, m)
 	view := r.Color
 	g.drawWeather(view, m)
 	g.light3D(s, m)

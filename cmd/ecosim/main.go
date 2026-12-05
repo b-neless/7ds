@@ -35,7 +35,9 @@ func main() {
 	n := len(keys)
 	fkeys := game.FishKeys()
 	nf := len(fkeys)
-	fmt.Printf("seed %d: start: %s\n   fish: %s\n", *seed, ec.CensusLine(), ec.FishCensusLine())
+	bkeys := game.BirdKeys()
+	nb := len(bkeys)
+	fmt.Printf("seed %d: start: %s\n   fish: %s\n  birds: %s\n", *seed, ec.CensusLine(), ec.FishCensusLine(), ec.BirdCensusLine())
 	rng := e.NewRand(*seed + 99)
 
 	var csv *bufio.Writer
@@ -58,6 +60,9 @@ func main() {
 		for _, k := range fkeys {
 			cols = append(cols, "fish_"+k+"_pop", "fish_"+k+"_valley", "fish_"+k+"_caught")
 		}
+		for _, k := range bkeys {
+			cols = append(cols, "bird_"+k+"_pop", "bird_"+k+"_valley")
+		}
 		fmt.Fprintln(csv, strings.Join(cols, ","))
 	}
 
@@ -75,6 +80,11 @@ func main() {
 		fst[i].min = math.MaxInt
 	}
 	prevFish := make([]int, nf)
+	bst := make([]stat, nb)
+	for i := range bst {
+		bst[i].min = math.MaxInt
+	}
+	prevBird := make([]int, nb)
 	landed := 0
 	for y := 1; y <= *years; y++ {
 		for d := 0; d < 40; d++ {
@@ -117,6 +127,9 @@ func main() {
 			for fi := 0; fi < nf && len(yr.FishPop) == nf; fi++ {
 				row = append(row, fmt.Sprint(yr.FishPop[fi]), fmt.Sprint(yr.FishValley[fi]), fmt.Sprint(yr.FishCaught[fi]))
 			}
+			for bi := 0; bi < nb && len(yr.BirdPop) == nb; bi++ {
+				row = append(row, fmt.Sprint(yr.BirdPop[bi]), fmt.Sprint(yr.BirdValley[bi]))
+			}
 			fmt.Fprintln(csv, strings.Join(row, ","))
 		}
 		for fi := 0; fi < nf && len(yr.FishPop) == nf; fi++ {
@@ -132,8 +145,21 @@ func main() {
 				fst[fi].add(yr.FishPop[fi])
 			}
 		}
+		for bi := 0; bi < nb && len(yr.BirdPop) == nb; bi++ {
+			v := yr.BirdValley[bi]
+			if v == 0 && prevBird[bi] > 0 {
+				bst[bi].valleyLost++
+			}
+			if v > 0 && prevBird[bi] == 0 && y > 1 {
+				bst[bi].valleyBack++
+			}
+			prevBird[bi] = v
+			if y >= 10 {
+				bst[bi].add(yr.BirdPop[bi])
+			}
+		}
 		if y%*every == 0 {
-			fmt.Printf("year %5d: %s\n            fish: %s\n", y, ec.CensusLine(), ec.FishCensusLine())
+			fmt.Printf("year %5d: %s\n            fish: %s\n           birds: %s\n", y, ec.CensusLine(), ec.FishCensusLine(), ec.BirdCensusLine())
 			if *packs {
 				fmt.Println("   packs:", ec.PackSummary())
 			}
@@ -163,6 +189,16 @@ func main() {
 		s := &fst[fi]
 		ext := "-"
 		if d, ok := ec.FishExtinct(fi); ok {
+			ext = fmt.Sprintf("day %d (year %d)", d, d/40)
+		}
+		fmt.Printf("%-12s %7d %7.0f %7d %6.2f %5d %7d %6d %6d %s\n", k, s.minOr0(), s.mean(), s.max, s.cv(), s.crashes, s.recoveries, s.valleyLost, s.valleyBack, ext)
+	}
+	fmt.Printf("\nbirds (here and away at the year's end; vLost/vBack: the valley):\n")
+	fmt.Printf("%-12s %7s %7s %7s %6s %5s %7s %6s %6s %s\n", "bird", "min", "mean", "max", "cv", "crash", "recover", "vLost", "vBack", "extinct")
+	for bi, k := range bkeys {
+		s := &bst[bi]
+		ext := "-"
+		if d, ok := ec.BirdExtinct(bi); ok {
 			ext = fmt.Sprintf("day %d (year %d)", d, d/40)
 		}
 		fmt.Printf("%-12s %7d %7.0f %7d %6.2f %5d %7d %6d %6d %s\n", k, s.minOr0(), s.mean(), s.max, s.cv(), s.crashes, s.recoveries, s.valleyLost, s.valleyBack, ext)

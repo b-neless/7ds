@@ -94,6 +94,7 @@ When caught, you choose: pay the fine, go to the cells (8 hours, stolen goods co
 - Shops hold real stock with targets. Prices range from 0.75× to 1.6× depending on scarcity. Opinion gives up to 15% off, or 30% on top if they dislike you.
 - Producers sell to each other (fish and vegetables to the tavern, firewood to the forge and bakery, herbs to the chapel).
 - Fish are stocks, not a loot table: every water holds counted fish of each kind, and the fisher's catch, the player's, the traps' and the derby's all come out of them. A reach fished hard gives fewer, smaller fish until spawning and fish moving in refill it; the fishers notice and respond.
+- Birds are counted the same way: every land holds grown birds and young of thirty-one kinds that eat its seed, insects, mice, voles, fish and carrion, and in the valley each pair's nest sits on a real tree, hole, eave, reed bed, bank or crag. Fell a tree and its nest goes with it; put up a box and the birds may take it; what you hear singing is what lives there.
 - The caravan restocks every third day at 10:00.
 
 ## Quests

@@ -35,6 +35,9 @@ ORDER = [  # (file id, short key, when it was sent) in the order received
     ("a1ef81eb", "FISH", "Complete fishing, aquatic ecosystems, animal interaction and companionship"),
     ("540b60b3", "ZOO", "Animal enclosures, zoos, wildlife parks, capture and animal management"),
     ("fb6ae831", "WORLD", "The Complete Living World (conversation, individual magic, birds, carrying, building mode, survival, guilds, academies, continents)"),
+    ("86505370", "THREADS", "The Seven Threads: the complete magic expansion (powers, moves, Legendary Laws and abilities)"),
+    ("e694f22c", "HUMAN", "The Human Experience (individual simulation, emotion, memory, knowledge, conversation, persuasion, family, play)"),
+    ("5d34d374", "INTERACT", "The Complete Interactive World (accessibility loops, grief, gatherings, attention, romance, traps, cultures, caves, food, crafting)"),
 ]
 
 CHAT = [  # requests sent as chat messages rather than files

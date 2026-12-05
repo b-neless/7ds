@@ -244,11 +244,16 @@ func (w *World) bestiaryRows() ([]string, []int) {
 		idx = append(idx, si)
 	}
 	fr, fi := w.fishRows()
-	return append(rows, fr...), append(idx, fi...)
+	br, bx := w.birdRows()
+	rows = append(append(rows, fr...), br...)
+	return rows, append(append(idx, fi...), bx...)
 }
 
 // bestiaryPage: what the bestiary says of a species.
 func (w *World) bestiaryPage(si int) (title string, lines []string) {
+	if si <= birdRowBase {
+		return w.birdPage(birdRowBase - si)
+	}
 	if si < 0 {
 		return w.fishPage(-1 - si)
 	}

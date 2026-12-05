@@ -182,6 +182,16 @@ func (w *World) makePenPiece(m *Map, id ItemID, tx, ty int) *Object {
 		o.Items = map[ItemID]int{}
 	case ITrainingPost:
 		o = w.put(m, OTrainingPost, tx, ty, 1, 1, single(PaintTrainingPost(), 8, 33))
+	case INestBox:
+		o = w.put(m, ONestBox, tx, ty, 1, 1, single(PaintNestBox(), 6, 29))
+	case IBirdTable:
+		o = w.put(m, OBirdTable, tx, ty, 1, 1, single(PaintBirdTable(), 7, 29))
+		o.Items = map[ItemID]int{}
+	case IHangingFeeder:
+		o = w.put(m, OHangingFeeder, tx, ty, 1, 1, single(PaintSeedFeeder(), 3, 31))
+		o.Items = map[ItemID]int{}
+	case IBirdBath:
+		o = w.put(m, OBirdBath, tx, ty, 1, 1, single(PaintBirdBath(), 8, 17))
 	default:
 		return nil
 	}

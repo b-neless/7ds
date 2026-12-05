@@ -369,6 +369,9 @@ func (w *World) Step(dt float64) {
 		w.keepWormsUp()
 		w.wormTick()
 		w.birdsongTick()
+		if int(w.Clock)%60 == 0 {
+			w.birdFoodTick()
+		}
 		w.longnightTick()
 		w.floodTick()
 		w.taleTick()
@@ -404,6 +407,7 @@ func (w *World) Step(dt float64) {
 	w.updateProjectiles(dt)
 	w.updateFires(dt)
 	w.updateParticles(dt)
+	w.liveBirdsStep(dt)
 	if w.Player != nil && w.Player.Name != "" {
 		w.updateCrime(dt)
 		w.checkBoss()
@@ -1024,6 +1028,9 @@ func (g *Game) UseItem(id ItemID) {
 		return
 	case id == IScarecrow:
 		w.Toast(w.PutUpScarecrow(a), 0xd0e0c0)
+		return
+	case id == IBirdSeed:
+		w.Toast(w.ScatterSeed(a), 0xd0e0c0)
 		return
 	case id == IFirewood:
 		w.Toast(w.BuildCampfire(a), 0xffd0a0)

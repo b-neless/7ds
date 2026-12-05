@@ -90,6 +90,16 @@ func initAudio() {
 	add("honk", honkCall(0), honkCall(1))
 	add("blackbird", blackbirdSong(0), blackbirdSong(1), blackbirdSong(2))
 	add("robin", robinSong(0), robinSong(1))
+	add("finch", finchSong(0), finchSong(1))
+	add("twitter", twitterCall(0), twitterCall(1), twitterCall(2))
+	add("drum", drumRoll(0), drumRoll(1))
+	add("coo", cooCall(0), cooCall(1))
+	add("kok", kokCall(0), kokCall(1))
+	add("cronk", cronkCall(0), cronkCall(1))
+	add("chack", chackCall(0), chackCall(1))
+	add("kek", kekCall(0), kekCall(1))
+	add("mew", mewCall(0), mewCall(1))
+	add("gull", gullCall(0), gullCall(1))
 	add("step", e.NoiseBurst(0.04, 0.002, 0.12, 0.3, 0.05, 15), e.NoiseBurst(0.04, 0.002, 0.12, 0.25, 0.05, 16))
 	addStepSounds(add)
 	add("ui", e.Tone(e.Square, 880, 880, 0.04, 0.001, 0.12))
@@ -270,6 +280,8 @@ var captionText = map[string]string{
 	"fire": "fire crackles", "splash": "splash", "door": "a door opens", "sin": "a deep resonance", "zap": "lightning crackles",
 	"rumble": "stone rumbles", "clang": "hammer on anvil", "chop": "chopping wood", "fall": "something falls",
 	"charge": "a charging roar", "levelup": "a bright chime", "parry": "steel rings", "ice": "ice cracks", "owl": "an owl hoots", "frog": "frogs croak", "cricket": "crickets chirp", "handbell": "a handbell rings", "baa": "a sheep bleats", "honk": "geese honk overhead", "blackbird": "a blackbird sings", "robin": "a robin sings",
+	"finch": "a finch sings", "twitter": "small birds twitter", "drum": "a woodpecker drums", "coo": "a pigeon coos", "kok": "a pheasant calls", "cronk": "a deep croak overhead",
+	"chack": "a magpie chatters", "kek": "a falcon cries", "mew": "a buzzard mews high up", "gull": "a gull cries",
 }
 
 func (w *World) caption(name string, a *Actor) {

@@ -63,7 +63,7 @@ func buildCatOf(id ItemID) string {
 		return "Fences"
 	case id == IGateKit:
 		return "Gates"
-	case id == ITrough || id == IHutch || id == IFeedBin || id == IParkSign:
+	case id == ITrough || id == IHutch || id == IFeedBin || id == IParkSign || id == IBirdTable || id == IHangingFeeder || id == IBirdBath || id == INestBox:
 		return "Animals"
 	case isOutdoorKit(id):
 		return "Yard"

@@ -123,10 +123,12 @@ func buildRegions(m *Map, trees []*Object) []*EcoRegion {
 
 // measure counts a valley region's meadow, woods, water and gardens.
 func (r *EcoRegion) measure(m *Map, trees []*Object) {
-	r.Meadow, r.Forest, r.Water, r.Garden = 0, 0, 0, 0
+	r.Meadow, r.Forest, r.Water, r.Garden, r.Cliff = 0, 0, 0, 0, 0
 	for y := r.Y0; y < r.Y1; y++ {
 		for x := r.X0; x < r.X1; x++ {
 			switch t := m.At(x, y); {
+			case t == TCliff:
+				r.Cliff++
 			case m.BldAt(x, y) >= 0:
 				r.Garden += 1.5
 			case t == TGrass:
@@ -303,6 +305,7 @@ func newEcoBurn(m *Map, trees []*Object, seed uint64, startDay, burn int) *Eco {
 		}
 	}
 	ec.index()
+	ec.stockBirds(seed) // after the voles and the carrion: the hawks need them
 	for ec.Day < startDay {
 		ec.Step()
 	}
@@ -425,6 +428,7 @@ func (ec *Eco) Step() {
 	}
 	for _, rg := range ec.Regions {
 		rg.Carrion *= 0.9 // crows, foxes, rot
+		rg.Pickings *= 0.7
 		rg.Frozen = rg.Water > 0 && s == 3 && ec.freezes(rg, emod(day, DaysPerSeason))
 		rg.grow(s, ec.Clim)
 	}
@@ -442,6 +446,7 @@ func (ec *Eco) Step() {
 	ec.settle(c, day)
 	ec.outbreaks(c, day)
 	ec.fishDay(day, s)
+	ec.birdsDay(day, s)
 	ec.checkGone(c, day)
 	ec.checkFishGone(day)
 	if y := ec.year; y != nil {
@@ -931,6 +936,10 @@ func (ec *Eco) hunt(c *census, day, s int) {
 					meat *= 0.5
 				}
 				store += meat
+				if Species[p.Sp].Meat >= 10 {
+					// what a pack leaves at a kill: the ravens' and crows' share
+					ec.Regions[p.Region].Pickings += meat * 0.12
+				}
 			}
 		}
 		// a fox finds a duck's nest
@@ -1691,7 +1700,8 @@ func (ec *Eco) newYearRec(year int) *EcoYear {
 	nf := len(Fishes)
 	return &EcoYear{Year: year, Pop: make([]int, n), Valley: make([]int, n), Births: make([]int, n), Starved: make([]int, n),
 		Killed: make([]int, n), Old: make([]int, n), Ill: make([]int, n), Hunted: make([]int, n), Other: make([]int, n),
-		FishPop: make([]int, nf), FishValley: make([]int, nf), FishCaught: make([]int, nf)}
+		FishPop: make([]int, nf), FishValley: make([]int, nf), FishCaught: make([]int, nf),
+		BirdPop: make([]int, len(Birds)), BirdValley: make([]int, len(Birds))}
 }
 
 // closeYear: the year's tally goes in the record.
@@ -1704,6 +1714,11 @@ func (ec *Eco) closeYear() {
 		if len(y.FishPop) == len(Fishes) {
 			for fi := range Fishes {
 				y.FishPop[fi], y.FishValley[fi] = ec.fishCount(fi)
+			}
+		}
+		if len(y.BirdPop) == len(Birds) {
+			for bi := range Birds {
+				y.BirdPop[bi], y.BirdValley[bi] = ec.birdYearCount(bi)
 			}
 		}
 		ec.History = append(ec.History, y)

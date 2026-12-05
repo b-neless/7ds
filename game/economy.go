@@ -255,6 +255,7 @@ func (w *World) newDay() {
 	w.liveTrapsDay()
 	w.capturesDay()
 	w.fencesDay()
+	w.birdBathsDay()
 	w.keepersDay()
 	w.martialDay()
 	w.buildersDay()
@@ -468,10 +469,6 @@ func (w *World) ambientParticles() {
 	}
 	if !w.IsNight() && w.Weather.Wind > 0.45 && r.Chance(0.3) {
 		w.EmitAmb(w.Over, PLeaf, p.X+r.FRange(-340, 200), p.Y+r.FRange(-200, 160), 60, 1, []uint32{0x52a04c, 0x76c060, 0xd88a3a}[r.Intn(3)])
-	}
-	if !w.IsNight() && r.Chance(0.02) {
-		w.EmitAmb(w.Over, PBird, p.X+r.FRange(-200, 200), p.Y+r.FRange(-100, 100), 0, 3, 0)
-		w.Sound("bird", nil)
 	}
 }
 

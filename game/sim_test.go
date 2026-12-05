@@ -278,6 +278,7 @@ func TestWolvesCausePanicAndResponse(t *testing.T) {
 	// the test doesn't hang on where the morning happened to take people
 	if by := w.ByName["Nanette Fairweather"]; by != nil {
 		bx, byy := tileCenter(63, 46)
+		by.NPC.Act = nil // (whatever she was about, she's crossing the square now)
 		w.Teleport(by, w.Over, bx, byy)
 	}
 	fled, fought := 0, 0

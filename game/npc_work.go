@@ -883,7 +883,7 @@ func (w *World) woodLoop(_ *World, a *Actor) []*Step {
 		for _, o := range w.Over.Objects {
 			if o.Kind == OTree && !o.Hidden && o.Var != 3 {
 				d := dist(o.X, o.Y, a.X, a.Y)
-				if d < bd && d > 3*TS && o.Y < 22*TS {
+				if d < bd && d > 3*TS && o.Y < 22*TS && !w.spareTree(a, o) {
 					bd, best = d, o
 				}
 			}
@@ -936,6 +936,7 @@ func (w *World) woodLoop(_ *World, a *Actor) []*Step {
 
 // FellTree removes a tree, leaves a stump and schedules regrowth.
 func (w *World) FellTree(t *Object) {
+	w.treeFelled(t)
 	w.HideObject(t)
 	t.Respawn = 60 * 24 * 3
 	w.Emit(t.Map, PLeaf, t.X, t.Y-40, 30, 16, 0x52a04c)

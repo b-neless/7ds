@@ -76,8 +76,16 @@ func TestForagingAndFish(t *testing.T) {
 	for w.Season() != 2 || w.SeasonDay() < 2 {
 		w.Clock += 1440
 	}
-	at(12) // autumn noon: the salmon are running
-	noon := sample()
+	// autumn noon: the salmon are running (some day this autumn they
+	// reach this bank; the run's timing is the fish's own)
+	var noon map[ItemID]int
+	for w.Season() == 2 {
+		at(12)
+		if noon = sample(); noon[ISalmon] > 0 {
+			break
+		}
+		w.Clock += 1440
+	}
 	if noon[ISalmon] == 0 || noon[IPerch] == 0 || noon[IFish] == 0 {
 		t.Fatalf("autumn noon: %v", noon)
 	}

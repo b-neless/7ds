@@ -159,7 +159,6 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Winter nights have owls only; noon, rain and indoors are quiet | `TestNightSoundsInSeason` | **Passed** |
 | A spring day sees a V of geese go over north-west, honking, flying on together; none in summer | `TestGeeseMigrate` | **Passed** |
 | Footfalls match the ground (grass, cobbles, bridge boards, water, winter snow) and each has a sound | `TestFootstepsByGround` | **Passed** |
-| A spring dawn has far more birdsong than midday; winter days have robins and no blackbirds; rain is quiet | `TestBirdsong` | **Passed** |
 | Winter mornings see households sweep the snow from their doorsteps | `TestSnowyDoorsteps` | **Passed** |
 | Raw fish and milk go off over days into spoiled food while cooked food, apples and cheese keep; you're told once; spoiled food isn't food | `TestFoodSpoils` | **Passed** |
 | Nothing spoils with needs off; winter and Gentle slow it, summer quickens it; a home pantry halves it | `TestSpoilageRates` | **Passed** |
@@ -221,6 +220,24 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Every creature in the valley is a living record of the part of the valley it stands in; a part emptied of rabbits shows none; dens, warrens and nests are on the map and describe themselves | `TestEcoLiveCreaturesAreRecords` | **Passed** |
 | Killing a deer kills its record and makes the other deer of that part of the valley warier | `TestEcoCaution` | **Passed** |
 | A solitary unmarried adult (and only a few villagers at most) has reason to live apart; they make camp in the woods away from houses, fell real trees, build a shelter, sleep at it, and the home's history and residency survive a save; the hermit's bedroll isn't mistaken for the player's | `TestHermitBuildsAHome` | **Passed** |
+| Every kind of bird lives in the country from the start and the common ones in the valley; two worlds grown from one country don't share their birds and the birds' chances are seeded; the bestiary has a locked page for every bird that opens once one is seen | `TestBirdsOfTheCountry` | **Passed** |
+| A bird family: chaffinch pairs build nests in real trees, lay two days later, hatch only good eggs after their sitting time, feed the chicks and fledge them into the count (the young go up by exactly the number fledged); a starving pair raises none | `TestBirdFamily` | **Passed** |
+| A tree with a nest offers "Look up into the tree" and shows the eggs; woodcutters sometimes spare it; felling it destroys the nest and its eggs | `TestTreeNests` | **Passed** |
+| A nest box is an empty box until blue tits, with every hole in the trees taken by starlings, settle in it; looking in shows them and notes the nest in the bird book | `TestNestBox` | **Passed** |
+| Kestrels take voles out of the country's count, and herons take small fish out of the water they live by | `TestBirdsEatTheCountry` | **Passed** |
+| Thirty years left alone: no kind of bird dies out, and the swallows go in autumn and come back in spring | `TestBirdsKeepGoing` | **Passed** |
+| A region's bird numbers, its nests and your bird book come through a save | `TestBirdsSave` | **Passed** |
+| SIN: `eco birds` lists every kind, `eco birdset` refuses indoors and sets a kind's numbers outdoors, refuses a bird that isn't one, `eco insight` and `eco nests` answer | `TestSinBirds` | **Passed** |
+| Dawn in spring brings a chorus of the birds that live there (well over twice midday's songs, blackbirds and others among them); winter has robins and no blackbirds or finches; rain silences the song birds; with the blackbirds gone from that part of the valley none sing but others do; the robin heard is in the bird book | `TestBirdsong` | **Passed** |
+| Birds in sight on a spring morning among trees: some perched (above the ground, on real perches), some on the ground; only kinds living there; seen birds noted in the bird book; with the blackbirds gone from that part of the valley none stay or turn up, and with every bird gone nothing is in sight | `TestBirdsInSight` | **Passed** |
+| Walking up to a sitting bird puts it up, to somewhere further from you or away; its flock goes with it; a bird in flight lands where it was going | `TestBirdsTakeFlight` | **Passed** |
+| At night only owls are about (none of the day's birds), and with owls living there some are seen; heavy rain means fewer birds about; none indoors | `TestBirdsKeepHours` | **Passed** |
+| By the river, swans swim only on water and herons wade at the edge | `TestWaterBirdsOnWater` | **Passed** |
+| Seed scattered is a real pile taken from the bag; with you stepped back, seed-eaters that live there come and eat it a peck at a time, no bird that isn't a seed-eater or doesn't live there; no bird numbers rise; with no seed-eaters living there it lies untouched and nobody comes | `TestBirdFeeding` | **Passed** |
+| A hanging feeder and a bird table filled from the bag (refused with no seed); only small birds at the hanging feeder, birds at the table, seed taken from both; a bath dries out by the day; seed on the ground survives a save | `TestFeedersAndBath` | **Passed** |
+| Seed left where you aren't is found and eaten by the birds of that part of the valley; none where no seed-eaters live | `TestFoodEatenUnseen` | **Passed** |
+| Food put out at the same spot four days running is expected there (found at once); a new spot isn't | `TestFeedingHabit` | **Passed** |
+| Nanette scatters crumbs on the ground from her bench (when she sits out in the days run) | `TestNanetteFeedsTheBirds` | **Passed** |
 | A century of the waters left alone: no kind of fish dies out, every Wend kind is still in the valley, the salmon still run up it in autumn, and the moor's peat pools stay fishless | `TestFishStocksPersist` | **Passed** |
 | Eight years of hard angling in the valley cut its trout and perch and the yearly catch; fifteen years' rest brings them back from spawning and fish moving in, with no restocking | `TestOverfishingAndRecovery` | **Passed** |
 | Netting every sturgeon that runs up the rivers wipes them out within decades, the loss is noted, and none come back in thirty years more | `TestSturgeonCanBeLost` | **Passed** |

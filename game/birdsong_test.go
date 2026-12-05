@@ -2,11 +2,15 @@ package game
 
 import "testing"
 
-// Spring mornings ring with the dawn chorus; winter days have the robin;
-// the rain and the night are quiet.
+// Spring mornings ring with the dawn chorus of whatever birds live there;
+// winter days have the robin; the rain and the night are quiet; a kind
+// that's gone from the valley isn't heard; what you hear goes in your
+// bird book.
 func TestBirdsong(t *testing.T) {
-	listen := func(season int, from, mins float64, rain bool) map[string]int {
+	var lastW *World
+	listen := func(season int, from, mins float64, rain bool, prep func(w *World)) map[string]int {
 		w := newTestWorld(t)
+		lastW = w
 		atSeason(w, season)
 		w.Clock = float64(int(w.Clock/1440))*1440 + from*60
 		w.SetWeather(WClear)
@@ -19,22 +23,52 @@ func TestBirdsong(t *testing.T) {
 		}
 		x, y := tileCenter(60, 47)
 		w.Teleport(w.Player, w.Over, x, y)
+		if prep != nil {
+			prep(w)
+		}
 		heard := map[string]int{}
 		w.Sfx = func(name string, x, y float64, m *Map, vol float32) { heard[name]++ }
 		runMinutes(w, mins)
 		return heard
 	}
-	dawn := listen(0, 5, 120, false)
-	noon := listen(0, 11, 120, false)
-	if dawn["blackbird"] < 15 || dawn["blackbird"] <= noon["blackbird"]*2 {
-		t.Fatalf("dawn chorus %d songs, midday %d", dawn["blackbird"], noon["blackbird"])
+	songs := func(h map[string]int) int {
+		calls := map[string]bool{}
+		for _, v := range birdVoices {
+			if v.Sound != "bird" { // (sparrows' chirps are heard about the yards anyway)
+				calls[v.Sound] = true
+			}
+		}
+		n := 0
+		for k, v := range h {
+			if calls[k] {
+				n += v
+			}
+		}
+		return n
 	}
-	winter := listen(3, 10, 180, false)
-	if winter["robin"] == 0 || winter["blackbird"] > 0 {
+	dawn := listen(0, 5, 120, false, nil)
+	noon := listen(0, 11, 120, false, nil)
+	if songs(dawn) < 25 || songs(dawn) <= songs(noon)*2 || dawn["blackbird"] == 0 || dawn["robin"]+dawn["finch"]+dawn["twitter"] == 0 {
+		t.Fatalf("dawn chorus %v, midday %v", dawn, noon)
+	}
+	winter := listen(3, 10, 180, false, nil)
+	if winter["robin"] == 0 || winter["blackbird"]+winter["finch"] > 0 {
 		t.Fatalf("winter: %v", winter)
 	}
-	if wet := listen(0, 5, 120, true); wet["blackbird"] > 0 {
-		t.Fatal("birds singing in the rain")
+	if wet := listen(0, 5, 120, true, nil); songs(wet)-wet["honk"] > 0 { // (geese fly over in any weather)
+		t.Fatalf("birds singing in the rain: %v", wet)
+	}
+	// the blackbirds gone from this part of the valley: none sing
+	quiet := listen(0, 5, 120, false, func(w *World) {
+		ri := w.ecoRegionAt(w.Player.Map, w.Player.X, w.Player.Y)
+		st := &w.eco().Regions[ri].Birds[birdIdx("blackbird")]
+		st.Adult, st.Young = 0, 0
+	})
+	if quiet["blackbird"] > 0 || songs(quiet) == 0 {
+		t.Fatalf("with no blackbirds: %v", quiet)
+	}
+	if n := lastW.birdNote("robin"); n == nil || !n.Heard {
+		t.Fatal("the robin you heard isn't in your bird book")
 	}
 }
 

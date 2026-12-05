@@ -39,7 +39,7 @@ LEGACY	Family recipes	Done	Family recipes arrive by post
 LEGACY	Children playing	Done	Children's games
 LEGACY	Morning fog	Done	River mist at dawn
 LEGACY	Fireflies	Partial	Firefly particles on summer nights; not yet tied to habitat
-LEGACY	Migrating birds	Partial	Geese go over in spring and autumn; swallows; not yet part of the ecology
+LEGACY	Migrating birds	Done	Swallows, storks and cranes go south and come back, geese come for the winter, water birds leave frozen water; real numbers move between lands, and geese go over in spring and autumn
 LEGACY	Frozen lakes and rivers	Partial	The river freezes in winter; ice fishing; no ice crossing judgement yet
 FISH	Actual fish populations	Done	19 kinds of fish live as stocks in every water (fry, young, grown, mean age, condition); rods, traps, ice holes and derby pegs take from them (fish.go)
 FISH	Fishing anywhere suitable	Partial	Any bank of the Wend, boats over deep water, holes in the ice; marsh, fen, brook and tarn waters are simulated but beyond the map; the moor's peat pools hold no fish; no sea coast in this world yet
@@ -183,8 +183,42 @@ WORLD	^123\. Prefabs are plans, not free buildings	Done	A plan is free to mark o
 WORLD	^124\. Editable prefabs	Partial	Finished buildings are homes of yours to furnish and rearrange in build mode, with storage; rooms, walls, windows, doors and roofs can't be changed yet
 WORLD	^125\. No instant castle prefabs	Partial	Nothing bigger than a workshop is on offer and nothing goes up without materials and hours; no modular construction of large buildings yet
 WORLD	^127\. Hiring builders	Partial	Builders are taken on at the site, come in the mornings, walk there, work a shift with a hammer while there's material, are paid daily from the site or your purse, rest and keep their own lives, and quit after three unpaid days; they don't fetch materials themselves yet
+WORLD	^58\. Substantial bird diversity	Partial	31 kinds with their own food, habitat, nest, clutch, sitting time, broods, travels and enemies: sparrow, chaffinch, goldfinch, robin, blackbird, swallow, starling, woodpecker, blue tit, wood pigeon, dove, pheasant, partridge, quail, crow, raven, magpie, jay, kestrel, buzzard, falcon, eagle, tawny and barn owl, heron, kingfisher, goose, swan, gull, stork, crane (birds.go); no vultures, terns, pelicans, peacocks or parrots yet, as the realm has no coast, desert or jungle to hold them
+WORLD	^59\. Bird habitats	Partial	Each kind's numbers in a land follow that land's woods, meadow, gardens, water and crags (the valley's cliffs measured from its tiles); there's no coast, desert or jungle in the realm yet
+WORLD	^60\. Actual bird flight	Partial	Birds in sight take off, fly, land, flap, glide, soar, hover, stoop on prey, flock and flee, drawn from the country's real numbers by the habitat in view (birdlife.go); migration moves the counts but isn't seen as flocks travelling, and birds aren't individual records
+WORLD	^61\. Perching	Partial	Perches are the real crowns of trees, roof ridges, fence and gate posts, signs, lamps, wells, bushes and boulders, at their true heights; no statues, towers or bridges yet
+WORLD	^62\. Nest construction	Partial	Valley nests on real trees (branches and holes), eaves, reeds, banks, meadow grass, crags and nest boxes, kept in the save and running on their own; elsewhere nesting is counted, not placed; no nests in abandoned buildings yet; nests aren't drawn
+WORLD	^63\. Eggs	Partial	Each nest holds its clutch with species, laying day and how many are good; bad eggs never hatch; eggs aren't individual records with parents yet, and you can't take or hold one
+WORLD	^64\. Incubation	Partial	The kind's own sitting time before hatching; frost and lost parents end a sitting; parents' trips for food aren't seen
+WORLD	^65\. Chicks	Partial	Chicks are fed from what the parents find, starve when it's short, and fledge after the kind's own time into the region's young, who grow up the next year
+WORLD	^66\. Birds feeding their young	Partial	Chicks live on the parents' real food intake that day (no nest food from nowhere); the trips to and from the nest aren't visible
+WORLD	^67\. Bird predation	Done	Kestrels, buzzards, owls, falcons, eagles, herons and kingfishers take real voles, mice, small birds, pigeons, fish, young rabbits and ducks from the counts and the animal records, with prey switching and limits on what the prey can spare (TestBirdsEatTheCountry)
+WORLD	^68\. Scavenging birds	Partial	Ravens, crows and eagles take the scraps the wolves leave at their kills and a little of any carcass; carrion birds aren't seen gathering over a carcass yet
+WORLD	^69\. Bird feeding by players and NPCs	Partial	Bird seed scattered from the bag is a real pile eaten a peck at a time by seed-eaters that live there; Nanette scatters crumbs from her bench; no fruit, insects or scraps put out yet
+WORLD	^70\. Attracting birds	Done	Food draws only kinds that eat it and live there (crows, magpies and jays find it soonest, a hanging feeder only the small birds, a table pigeons too); nothing is spawned for it (TestBirdFeeding, TestFeedersAndBath)
+WORLD	^71\. Bird feeders	Done	Bird tables, hanging seed feeders and bird baths from the workbench, filled with real seed or carried water, used up by the birds and drying out (TestFeedersAndBath)
+WORLD	^72\. Bird nesting boxes	Partial	Nest boxes from the workbench, put up in build mode; blue tits, starlings and sparrows that live there take them in spring only when short of holes; look in to see who is there or why not (TestNestBox); villagers don't put boxes up yet
+WORLD	^73\. Cutting down occupied trees	Done	Felling a tree with a nest destroys the nest and its eggs or chicks, told plainly; woodcutters who know a tree is in use often spare it for now (TestTreeNests)
+WORLD	^74\. Finding nests	Partial	Look up into a tree with a nest, or into a nest box; found nests go in the bird book; no climbing, abandoned-building or fallen-branch finds yet
+WORLD	^75\. Bird cages and aviaries	Open	
+WORLD	^76\. Falconry	Open	
+WORLD	^77\. Messenger birds	Open	The post carries letters; there are no messenger birds yet
+WORLD	^78\. Bird migration	Done	Swallows, storks and cranes leave in autumn and return in spring, geese come for the winter, water birds leave frozen water for open water; the numbers really move between lands (TestBirdsKeepGoing)
+WORLD	^79\. Bird calls	Partial	Ten new calls besides the blackbird, robin and owl; songs and calls come from the kinds really living where you stand, from the very bird in sight where there is one, by time of day and season (TestBirdsong); mountains and coasts have no birds of their own to hear yet
+WORLD	^80\. Birdwatching	Partial	Every bird you see in the world, hear or find the nest of goes in the bestiary's bird book: first meeting, sightings and where, nests and their fates, food and this year's numbers; NPC birdwatchers and books still to do
+WORLD	^231\. Bird population overlay	Partial	SIN `eco birds`, `eco nests`, `eco insight` (birds in sight and food put out) and `eco birdset`; no map overlay of birds yet
+WORLD	^237\. Bird ecosystems must remain sustainable	Partial	Six seeds for 1,000 years with no restocking: five lose nothing, one loses its golden eagles in year 450, and no animal or fish is lost in any (ECOSYSTEM_REPORT.md); 10,000-year runs are under way
+WORLD	^249\. Bird family test	Partial	TestBirdFamily follows nests from building through laying, sitting, hatching and feeding to fledging into the count, and TestBirdsSave keeps them through a load; birds aren't individual records to follow one by one
+WORLD	^250\. Bird feeding test	Done	TestBirdFeeding: seed scattered near birds that live there is found and eaten by seed-eaters only, untouched where none live, and no bird numbers rise
+WORLD	^251\. Tree and nest interaction test	Done	TestTreeNests: an occupied tree, a real felling, the nest and eggs lost
+INTERACT	^72\. Animals perceive food	Partial	Birds find food put out in time, sooner where there are more of them and soonest for crows, magpies and jays, never where no seed-eaters live, and at once at a spot where food is regularly put; land animals don't notice dropped food yet
+INTERACT	^73\. Approaching food	Partial	Birds come to food only by kind and diet and won't come down near you; hunger, trust and past experience aren't weighed yet
+INTERACT	^74\. Dropping food	Partial	Seed and crumbs on the ground are real piles eaten a peck at a time and gone when eaten; other foods can't be put down for animals yet
+INTERACT	^75\. Scattering seeds	Done	Bird seed scattered from the bag lies where it fell, shown as so much seed, and the birds that live there come to it by kind (TestBirdFeeding)
+INTERACT	^76\. Habitual feeding	Partial	Birds come to expect food at a spot where it's put out day after day (TestFeedingHabit); no animal recognises the person who feeds it yet
+INTERACT	^79\. Feeding animations	Partial	You scatter seed with a sweep of the arm; birds approach, peck, and fly off when you come near; no holding out food to an animal yet
 *	bestiar|encyclopa	Partial	Bestiary journal tab for wildlife; no historical encyclopaedia yet
-*	animal|wildlife|ecosystem|extinct	Partial	Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO)
+*	animal|wildlife|ecosystem|extinct	Partial	Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO)
 *	domestic|breeding|livestock	Partial	Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do
 *	\bSIN\b|admin	Partial	SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands
 *	weather|storm|season	Partial	Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat

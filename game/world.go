@@ -362,11 +362,15 @@ const (
 	OFeedBin
 	OTrainingPost
 	OSite
+	ONestBox
+	OBirdTable
+	OHangingFeeder
+	OBirdBath
 	NumObjKinds
 )
 
 var objNames = map[ObjKind]string{
-	OForage: "Forage", OMailbox: "Post box", OShrine: "Wayside shrine", OSnare: "Snare", OHive: "Beehive", OSnowman: "Snowman", OTreasure: "Turned earth", OCrock: "Preserving crock", OBrewBarrel: "Brewing barrel", OLostRing: "Something glinting", OCatTree: "A cat up a tree", OTrophy: "Trophy", OCarcass: "Carcass", OBedroll: "Bedroll", OScarecrow: "Scarecrow", OCrow: "Crow", OStick: "Stick", OFishTrap: "Fish trap", OWashstand: "Washstand", OBathtub: "Bathtub", OIceHole: "Ice hole", OWashLine: "Washing line", OWorm: "Earthworm", OAnimalHome: "Burrow", OShelter: "Shelter", OPond: "Stew pond", OFishTub: "Fish tub", OGate: "Gate", OTrough: "Trough", OHutch: "Hutch", OLiveTrap: "Box trap", OParkSign: "Park sign", OFeedBin: "Feed bin", OTrainingPost: "Training post", OSite: "Building site",
+	OForage: "Forage", OMailbox: "Post box", OShrine: "Wayside shrine", OSnare: "Snare", OHive: "Beehive", OSnowman: "Snowman", OTreasure: "Turned earth", OCrock: "Preserving crock", OBrewBarrel: "Brewing barrel", OLostRing: "Something glinting", OCatTree: "A cat up a tree", OTrophy: "Trophy", OCarcass: "Carcass", OBedroll: "Bedroll", OScarecrow: "Scarecrow", OCrow: "Crow", OStick: "Stick", OFishTrap: "Fish trap", OWashstand: "Washstand", OBathtub: "Bathtub", OIceHole: "Ice hole", OWashLine: "Washing line", OWorm: "Earthworm", OAnimalHome: "Burrow", OShelter: "Shelter", OPond: "Stew pond", OFishTub: "Fish tub", OGate: "Gate", OTrough: "Trough", OHutch: "Hutch", OLiveTrap: "Box trap", OParkSign: "Park sign", OFeedBin: "Feed bin", OTrainingPost: "Training post", OSite: "Building site", ONestBox: "Nest box", OBirdTable: "Bird table", OHangingFeeder: "Seed feeder", OBirdBath: "Bird bath",
 	OTree: "Tree", OBush: "Bush", ORock: "Boulder", OOre: "Ore vein", OStump: "Stump", OWell: "Well", OStall: "Market stall",
 	OCrate: "Crate", OBarrel: "Barrel", OBench: "Bench", OSign: "Signpost", ONotice: "Notice board", ODummy: "Training dummy",
 	OBed: "Bed", OTable: "Table", OChair: "Chair", OStool: "Stool", OCounter: "Counter", OKeg: "Keg", OHearth: "Hearth",
@@ -483,7 +487,19 @@ type World struct {
 	Maps           map[string]*Map
 	MapList        []*Map
 	Buildings      []*Building
-	bugHaunt       *bugHaunts // where the insects live (see insects.go)
+	bugHaunt       *bugHaunts  // where the insects live (see insects.go)
+	LiveBirds      []*LiveBird // the birds in sight (birdlife.go)
+	BirdFood       []*FoodPile // food put out for the birds (birdfeed.go)
+	FeedSpots      map[int]*FeedSpot
+	feederFound    map[int]float64
+	feederPecks    map[int]float64
+	nanCrumbs      int
+	lbT            float64
+	lbFlock        int
+	lbFilled       bool
+	lbClock        float64
+	lbRng          *e.Rand
+	lbPX, lbPY     float64
 	Actors         []*Actor
 	Player         *Actor
 	Clock          float64

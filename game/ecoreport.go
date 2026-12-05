@@ -196,3 +196,29 @@ func (ec *Eco) Angle(ri, casts int, r *e.Rand) int {
 	}
 	return got
 }
+
+// BirdKeys: the kinds of bird, in order.
+func BirdKeys() []string {
+	var out []string
+	for _, b := range Birds {
+		out = append(out, b.Key)
+	}
+	return out
+}
+
+// BirdCensusLine: one line of bird numbers (here and away; the valley in
+// brackets).
+func (ec *Eco) BirdCensusLine() string {
+	var b strings.Builder
+	for bi, bd := range Birds {
+		all, valley := ec.birdYearCount(bi)
+		fmt.Fprintf(&b, "%s %d(%d) ", bd.Key, all, valley)
+	}
+	return b.String()
+}
+
+// BirdExtinct: the day a kind of bird died out, if it did.
+func (ec *Eco) BirdExtinct(bi int) (int, bool) {
+	d, ok := ec.Extinct["bird:"+Birds[bi].Key]
+	return d, ok
+}

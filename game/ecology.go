@@ -218,11 +218,15 @@ type EcoRegion struct {
 	foodQ                         [4]float64
 	volesFed                      float64
 	Carrion                       float64 // meat lying dead out here
+	Pickings                      float64 // what the hunters left at their kills (the birds' share)
 	Kind                          WaterKind
 	Fish                          []FishStock // what lives in its water
 	Wood0                         float64     // the woods along its banks at the start
 	Feed                          float64     // food thrown in for the fish (a stew pond)
 	fed                           float64     // how much of it they ate today
+	Birds                         []BirdStock // the birds of this land (birds.go)
+	Seeds, Flies, Mice            float64     // the birds' own food: seed and berries, insects in the air and leaves, and mice
+	Cliff                         float64     // crags, in tiles
 }
 
 // EcoClimate: what kind of year it is. Some summers are droughts, some
@@ -241,6 +245,7 @@ type EcoYear struct {
 	Ill, Hunted, Other           []int
 	FishPop, FishValley          []int   `json:",omitempty"` // fish big enough to catch, at the year's end
 	FishCaught                   []int   `json:",omitempty"` // taken on lines, in traps and nets
+	BirdPop, BirdValley          []int   `json:",omitempty"` // birds, here and away, at the year's end
 	Grass                        float64 // the year's mean standing food, all regions
 	Browse, Bugs, Pond, Carrion  float64 `json:",omitempty"`
 	Clim                         EcoClimate
@@ -248,29 +253,35 @@ type EcoYear struct {
 
 // Eco: the whole living country.
 type Eco struct {
-	Day      int
-	Epoch    int         // the country day on the world's day 0
-	Clim     EcoClimate  // this year's weather, as the animals feel it
-	Sea      []FishStock // the sea-run fish while they're at sea
-	FishRng  e.Rand      // the fish's own chances (kept apart from the land animals')
-	Kept     []*Animal   // animals taken into people's keeping (captivity.go)
-	Rng      e.Rand
-	Regions  []*EcoRegion
-	Animals  []*Animal
-	Homes    []*AnimalHome
-	NextID   int32
-	History  []*EcoYear
-	Extinct  map[string]int // species key: the day the last one died
-	Gone     map[string]int // gone from the valley (may come back)
-	Log      []string       // notable happenings, newest last
-	year     *EcoYear
-	byID     map[int32]*Animal
-	homeByID map[int32]*AnimalHome
-	place    func(*AnimalHome) // gives a valley home a spot on the map
-	unplace  func(*AnimalHome)
-	packs    map[int32][]*Animal // today's packs
-	cen      census
-	scratch  []*Animal
+	Day        int
+	Epoch      int         // the country day on the world's day 0
+	Clim       EcoClimate  // this year's weather, as the animals feel it
+	Sea        []FishStock // the sea-run fish while they're at sea
+	FishRng    e.Rand      // the fish's own chances (kept apart from the land animals')
+	Kept       []*Animal   // animals taken into people's keeping (captivity.go)
+	BirdRng    e.Rand      // the birds' own chances
+	Nests      []*Nest     // the valley's nests (nests.go)
+	NextNest   int32
+	birdPrerun bool
+	nestSites  func(region, kind int) []nestSite
+	isBox      func(obj int) bool
+	Rng        e.Rand
+	Regions    []*EcoRegion
+	Animals    []*Animal
+	Homes      []*AnimalHome
+	NextID     int32
+	History    []*EcoYear
+	Extinct    map[string]int // species key: the day the last one died
+	Gone       map[string]int // gone from the valley (may come back)
+	Log        []string       // notable happenings, newest last
+	year       *EcoYear
+	byID       map[int32]*Animal
+	homeByID   map[int32]*AnimalHome
+	place      func(*AnimalHome) // gives a valley home a spot on the map
+	unplace    func(*AnimalHome)
+	packs      map[int32][]*Animal // today's packs
+	cen        census
+	scratch    []*Animal
 }
 
 func (ec *Eco) index() {

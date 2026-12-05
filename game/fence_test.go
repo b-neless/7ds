@@ -33,6 +33,14 @@ func openPatch(t *testing.T, w *World, pw, ph int) (int, int) {
 					ok = m.At(xx, yy) == TGrass && m.Walkable(xx, yy) && m.BldAt(xx, yy) < 0 && (o == nil || o.Kind == OFlowers || o.Kind == OGrass)
 				}
 			}
+			// and no fence or gate on its edge to join up with
+			for yy := y - 1; yy <= y+ph && ok; yy++ {
+				for xx := x - 1; xx <= x+pw && ok; xx++ {
+					if o := w.objAtTile(m, xx, yy); o != nil && (o.Kind == OFence || o.Kind == OGate) {
+						ok = false
+					}
+				}
+			}
 			if ok {
 				for _, o := range append([]*Object(nil), m.Objects...) {
 					if (o.Kind == OFlowers || o.Kind == OGrass) && o.TX >= x && o.TX < x+pw && o.TY >= y && o.TY < y+ph {

@@ -136,7 +136,20 @@ func (w *World) crowsDay() {
 				crops = append(crops, o)
 			}
 		}
-		if len(crops) == 0 || !w.amb().Chance(0.35) {
+		if len(crops) == 0 {
+			continue
+		}
+		// only where there are crows: the more there are about, the likelier
+		odds := 0.35
+		if w.Eco != nil && m == w.Over {
+			ri := w.ecoRegionAt(m, crops[0].X, crops[0].Y)
+			if ri >= 0 {
+				rg := w.Eco.Regions[ri]
+				ci := birdIdx("crow")
+				odds *= math.Min(1, rg.Birds[ci].count()/12)
+			}
+		}
+		if !w.amb().Chance(odds) {
 			continue
 		}
 		// a few of them come down on part of the garden

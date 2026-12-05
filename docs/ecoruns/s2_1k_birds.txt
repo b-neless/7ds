@@ -1,0 +1,102 @@
+seed 2: start: rabbit 1990(637) deer 797(47) boar 587(54) wolf 52(2) fox 365(35) hedgehog 774(160) duck 511(10) vole 576(367) 
+   fish: trout 3987(1156) perch 1853(236) eel 3288(352) salmon 722(0) pike 146(15) burbot 580(134) roach 2071(734) bream 3251(163) tench 1288(19) carp 551(2) chub 655(295) gudgeon 4750(1889) minnow 40753(9285) grayling 1269(513) sturgeon 102(0) crayfish 7681(2077) char 443(0) glimmerdace 4095(1843) bogjaw 983(0) 
+  birds: sparrow 1657(776) chaffinch 3052(391) goldfinch 703(238) robin 1908(395) blackbird 2355(497) swallow 1676(0) starling 788(240) woodpecker 474(31) bluetit 1479(213) woodpigeon 518(93) dove 230(140) pheasant 718(89) partridge 624(170) quail 468(0) crow 519(101) raven 114(6) magpie 710(166) jay 817(43) kestrel 90(27) buzzard 169(36) falcon 23(0) eagle 58(5) tawnyowl 110(3) barnowl 75(21) heron 277(0) kingfisher 245(0) goose 166(0) swan 277(0) gull 308(14) stork 124(0) crane 94(0) 
+year   100: rabbit 1637(586) deer 224(16) boar 568(62) wolf 78(5) fox 190(37) hedgehog 718(134) duck 488(11) vole 347(240) 
+            fish: trout 4580(1320) perch 1902(249) eel 3356(357) salmon 882(0) pike 149(13) burbot 740(161) roach 2325(789) bream 3622(176) tench 1436(21) carp 560(2) chub 699(319) gudgeon 5062(1967) minnow 39650(8610) grayling 1208(478) sturgeon 105(0) crayfish 8346(2219) char 554(0) glimmerdace 4324(1870) bogjaw 1005(0) 
+           birds: sparrow 1696(797) chaffinch 3058(402) goldfinch 734(252) robin 1792(383) blackbird 2096(457) swallow 1697(0) starling 693(211) woodpecker 507(44) bluetit 1461(216) woodpigeon 1000(176) dove 253(154) pheasant 700(90) partridge 609(157) quail 498(0) crow 484(70) raven 94(5) magpie 689(146) jay 683(25) kestrel 76(23) buzzard 138(24) falcon 22(0) eagle 29(0) tawnyowl 133(7) barnowl 86(21) heron 256(2) kingfisher 195(2) goose 407(4) swan 207(0) gull 336(20) stork 107(0) crane 70(0) 
+year   200: rabbit 1611(489) deer 250(33) boar 524(49) wolf 87(4) fox 195(47) hedgehog 724(131) duck 427(5) vole 330(237) 
+            fish: trout 4237(1225) perch 2257(265) eel 3488(362) salmon 779(0) pike 164(17) burbot 700(142) roach 2855(813) bream 4109(179) tench 1603(21) carp 572(2) chub 721(327) gudgeon 5275(1997) minnow 41528(8709) grayling 1300(515) sturgeon 104(0) crayfish 8967(2273) char 526(0) glimmerdace 4550(1924) bogjaw 1031(0) 
+           birds: sparrow 1632(757) chaffinch 2930(375) goldfinch 693(234) robin 1680(368) blackbird 1943(431) swallow 1728(0) starling 670(205) woodpecker 491(39) bluetit 1413(199) woodpigeon 1027(181) dove 232(138) pheasant 610(81) partridge 562(149) quail 484(0) crow 420(70) raven 82(6) magpie 616(134) jay 699(44) kestrel 75(21) buzzard 143(19) falcon 15(0) eagle 38(5) tawnyowl 117(3) barnowl 77(19) heron 234(2) kingfisher 198(2) goose 263(2) swan 259(0) gull 330(12) stork 116(0) crane 47(0) 
+year   300: rabbit 1930(497) deer 319(32) boar 520(43) wolf 81(5) fox 241(53) hedgehog 785(135) duck 431(5) vole 403(278) 
+            fish: trout 4245(1235) perch 2247(262) eel 3443(357) salmon 802(0) pike 172(16) burbot 678(138) roach 2761(824) bream 3958(184) tench 1582(21) carp 613(3) chub 731(334) gudgeon 5276(2016) minnow 45882(9701) grayling 1351(535) sturgeon 107(0) crayfish 8895(2290) char 520(0) glimmerdace 4561(1951) bogjaw 1062(0) 
+           birds: sparrow 1644(763) chaffinch 3002(401) goldfinch 714(234) robin 1763(379) blackbird 1979(437) swallow 1728(0) starling 687(211) woodpecker 487(34) bluetit 1495(220) woodpigeon 1002(169) dove 245(149) pheasant 590(75) partridge 521(128) quail 484(0) crow 448(73) raven 67(5) magpie 608(120) jay 673(38) kestrel 75(22) buzzard 154(31) falcon 26(0) eagle 36(5) tawnyowl 111(7) barnowl 79(20) heron 248(2) kingfisher 211(2) goose 188(2) swan 202(0) gull 323(15) stork 104(0) crane 48(0) 
+year   400: rabbit 1660(534) deer 223(18) boar 567(35) wolf 75(4) fox 200(39) hedgehog 722(125) duck 410(1) vole 295(197) 
+            fish: trout 4502(1307) perch 1801(246) eel 3223(351) salmon 873(0) pike 149(15) burbot 687(152) roach 2126(765) bream 3387(172) tench 1365(18) carp 560(1) chub 688(312) gudgeon 4924(1940) minnow 38288(8524) grayling 1225(484) sturgeon 107(0) crayfish 7998(2157) char 551(0) glimmerdace 4227(1870) bogjaw 1011(0) 
+           birds: sparrow 1639(761) chaffinch 2967(386) goldfinch 711(234) robin 1695(365) blackbird 1942(425) swallow 1701(0) starling 661(196) woodpecker 495(41) bluetit 1436(211) woodpigeon 992(174) dove 259(161) pheasant 608(75) partridge 546(135) quail 481(0) crow 456(68) raven 98(3) magpie 629(136) jay 665(37) kestrel 78(20) buzzard 163(26) falcon 24(0) eagle 34(4) tawnyowl 104(1) barnowl 60(15) heron 248(2) kingfisher 213(2) goose 122(2) swan 204(0) gull 315(14) stork 111(0) crane 56(0) 
+year   500: rabbit 1007(304) deer 167(17) boar 651(47) wolf 79(3) fox 270(50) hedgehog 687(130) duck 447(7) vole 196(141) 
+            fish: trout 4325(1254) perch 2296(285) eel 3325(358) salmon 826(0) pike 178(17) burbot 679(145) roach 2807(859) bream 3990(192) tench 1608(22) carp 653(4) chub 749(335) gudgeon 5497(2105) minnow 36007(7727) grayling 1360(540) sturgeon 109(0) crayfish 9167(2366) char 546(0) glimmerdace 4726(2025) bogjaw 1085(0) 
+           birds: sparrow 1594(735) chaffinch 2853(374) goldfinch 689(232) robin 1557(336) blackbird 1802(397) swallow 1628(0) starling 635(198) woodpecker 450(30) bluetit 1336(195) woodpigeon 1042(175) dove 266(168) pheasant 581(64) partridge 531(131) quail 454(0) crow 393(70) raven 75(8) magpie 552(113) jay 645(30) kestrel 82(26) buzzard 138(27) falcon 26(0) eagle 27(0) tawnyowl 120(5) barnowl 46(6) heron 249(2) kingfisher 209(2) goose 164(2) swan 234(0) gull 310(13) stork 106(0) crane 52(0) 
+year   600: rabbit 1821(539) deer 274(20) boar 569(49) wolf 93(6) fox 236(47) hedgehog 768(129) duck 455(9) vole 281(193) 
+            fish: trout 4001(1157) perch 1829(252) eel 3405(355) salmon 706(0) pike 141(15) burbot 633(139) roach 2256(769) bream 3512(174) tench 1392(20) carp 521(2) chub 672(305) gudgeon 5128(1988) minnow 41113(8891) grayling 1276(508) sturgeon 103(0) crayfish 8296(2190) char 498(0) glimmerdace 4436(1937) bogjaw 976(0) 
+           birds: sparrow 1647(779) chaffinch 2934(400) goldfinch 704(242) robin 1679(379) blackbird 1959(455) swallow 1716(0) starling 672(206) woodpecker 487(37) bluetit 1411(215) woodpigeon 973(169) dove 242(149) pheasant 610(78) partridge 527(130) quail 475(0) crow 444(67) raven 90(8) magpie 602(108) jay 661(34) kestrel 64(16) buzzard 142(25) falcon 20(0) eagle 35(5) tawnyowl 121(5) barnowl 84(23) heron 228(2) kingfisher 194(2) goose 242(2) swan 234(0) gull 328(11) stork 105(0) crane 52(0) 
+year   700: rabbit 1334(394) deer 317(31) boar 555(49) wolf 108(6) fox 227(39) hedgehog 809(160) duck 496(5) vole 227(161) 
+            fish: trout 4433(1281) perch 2347(270) eel 3415(354) salmon 832(0) pike 177(18) burbot 728(152) roach 2929(842) bream 4151(190) tench 1632(26) carp 630(1) chub 740(337) gudgeon 5477(2067) minnow 39493(8333) grayling 1294(510) sturgeon 107(0) crayfish 9204(2351) char 551(0) glimmerdace 4681(1965) bogjaw 1073(0) 
+           birds: sparrow 1601(741) chaffinch 2901(374) goldfinch 703(236) robin 1612(338) blackbird 1862(403) swallow 1669(0) starling 642(192) woodpecker 477(40) bluetit 1374(191) woodpigeon 994(166) dove 265(162) pheasant 578(70) partridge 547(150) quail 477(0) crow 455(64) raven 80(6) magpie 623(131) jay 655(29) kestrel 84(29) buzzard 144(25) falcon 22(0) eagle 40(5) tawnyowl 107(4) barnowl 58(11) heron 243(3) kingfisher 190(2) goose 233(2) swan 231(0) gull 327(14) stork 109(0) crane 50(0) 
+year   800: rabbit 1647(487) deer 196(10) boar 569(52) wolf 79(3) fox 283(66) hedgehog 758(149) duck 359(4) vole 244(162) 
+            fish: trout 3855(1119) perch 1834(235) eel 3169(353) salmon 663(0) pike 149(14) burbot 591(130) roach 2122(746) bream 3347(168) tench 1406(19) carp 565(2) chub 678(317) gudgeon 4644(1835) minnow 36687(8284) grayling 1208(479) sturgeon 106(0) crayfish 7761(2090) char 508(0) glimmerdace 3995(1781) bogjaw 1016(0) 
+           birds: sparrow 1607(752) chaffinch 2852(377) goldfinch 696(240) robin 1630(353) blackbird 1870(418) swallow 1666(0) starling 647(200) woodpecker 457(34) bluetit 1373(209) woodpigeon 1024(171) dove 249(153) pheasant 601(88) partridge 525(128) quail 469(0) crow 424(71) raven 101(5) magpie 560(114) jay 646(35) kestrel 71(19) buzzard 141(19) falcon 16(0) eagle 30(4) tawnyowl 109(4) barnowl 70(19) heron 252(2) kingfisher 211(2) goose 135(2) swan 192(0) gull 278(12) stork 125(0) crane 55(0) 
+year   900: rabbit 1801(469) deer 379(26) boar 564(55) wolf 86(6) fox 300(68) hedgehog 830(172) duck 363(17) vole 309(210) 
+            fish: trout 4137(1198) perch 2267(271) eel 3391(363) salmon 757(0) pike 177(16) burbot 642(134) roach 2760(830) bream 3952(189) tench 1600(23) carp 639(3) chub 733(336) gudgeon 5263(2014) minnow 43517(9272) grayling 1358(540) sturgeon 108(0) crayfish 8904(2298) char 526(0) glimmerdace 4533(1944) bogjaw 1077(0) 
+           birds: sparrow 1639(772) chaffinch 2952(401) goldfinch 698(232) robin 1684(371) blackbird 1923(431) swallow 1734(0) starling 670(211) woodpecker 483(40) bluetit 1414(198) woodpigeon 989(163) dove 243(142) pheasant 537(64) partridge 498(118) quail 459(0) crow 436(63) raven 64(7) magpie 617(133) jay 674(31) kestrel 68(16) buzzard 150(32) falcon 19(0) eagle 26(0) tawnyowl 121(5) barnowl 84(25) heron 243(2) kingfisher 198(2) goose 159(2) swan 248(0) gull 331(16) stork 104(0) crane 69(0) 
+year  1000: rabbit 1754(522) deer 230(19) boar 648(48) wolf 74(3) fox 309(55) hedgehog 827(156) duck 430(23) vole 279(193) 
+            fish: trout 3643(1056) perch 1960(245) eel 3330(354) salmon 617(0) pike 156(16) burbot 553(125) roach 2341(778) bream 3565(171) tench 1445(19) carp 572(1) chub 707(322) gudgeon 4952(1913) minnow 40703(8801) grayling 1355(542) sturgeon 106(0) crayfish 8304(2172) char 466(0) glimmerdace 4284(1862) bogjaw 1021(0) 
+           birds: sparrow 1607(762) chaffinch 2857(387) goldfinch 689(238) robin 1626(361) blackbird 1858(418) swallow 1721(0) starling 637(196) woodpecker 480(43) bluetit 1374(204) woodpigeon 1049(164) dove 259(153) pheasant 543(60) partridge 502(120) quail 474(0) crow 432(73) raven 69(7) magpie 592(125) jay 647(37) kestrel 66(12) buzzard 141(27) falcon 20(2) eagle 34(5) tawnyowl 121(5) barnowl 50(6) heron 245(3) kingfisher 207(2) goose 112(2) swan 201(0) gull 298(14) stork 105(0) crane 36(0) 
+
+summary, seed 2, 1000 years (populations from year 10):
+species      min   mean    max     cv crash recover    births    deaths  vLost  vBack extinct
+rabbit       717   1650   2202   0.19    10      10   2621421   2836135      0      0 -
+deer          89    252    518   0.28     1       1     93686     94274      0      0 -
+boar         331    556    788   0.13     0       0    304143    304083      0      0 -
+wolf          39     81    123   0.16     1       1     22556     22536      5      5 -
+fox          154    253    357   0.12     0       0    105465    105516      0      0 -
+hedgehog     673    768    887   0.04     0       0    316200    316154      0      0 -
+duck         255    417    602   0.12     0       0    328408    334373     26     26 -
+vole         116    292    456   0.20    20      20    628521    194484      0      0 -
+food (grass+browse, yearly mean): min 975 mean 4691 max 8266
+
+fish (big enough to catch, all waters and the sea; vLost/vBack: the valley's reaches):
+fish             min    mean     max     cv crash recover  vLost  vBack extinct
+trout           3347    4280    4947   0.07     0       0      0      0 -
+perch           1453    2134    2743   0.11     0       0      0      0 -
+eel             3056    3465    3702   0.03     0       0      0      0 -
+salmon           502     787     982   0.10     0       0      0      0 -
+pike             120     164     200   0.09     0       0      0      0 -
+burbot           528     682     822   0.08     0       0      0      0 -
+roach           1650    2636    3599   0.13     0       0      0      0 -
+bream           2873    3835    4581   0.08     0       0      0      0 -
+tench           1209    1538    1814   0.07     0       0      0      0 -
+carp             458     598     728   0.08     0       0      1      1 -
+chub             615     722     798   0.04     0       0      0      0 -
+gudgeon         3972    5289    6138   0.07     0       0      0      0 -
+minnow          8822   12479   14883   0.09     0       0      0      0 -
+grayling        1061    1308    1503   0.06     0       0      0      0 -
+sturgeon         101     106     110   0.02     0       0      0      0 -
+crayfish        6749    8825   10386   0.07     0       0      0      0 -
+char             447     532     610   0.05     0       0      0      0 -
+glimmerdace     3409    4545    5262   0.07     0       0      0      0 -
+bogjaw           923    1041    1137   0.04     0       0      0      0 -
+
+birds (here and away at the year's end; vLost/vBack: the valley):
+bird             min    mean     max     cv crash recover  vLost  vBack extinct
+sparrow         1436    1680    1847   0.04     0       0      0      0 -
+chaffinch       2604    3034    3327   0.04     0       0      0      0 -
+goldfinch        632     731     795   0.03     0       0      0      0 -
+robin           1458    1783    2033   0.06     0       0      0      0 -
+blackbird       1700    2029    2283   0.05     0       0      0      0 -
+swallow         1485    1688    1763   0.02     0       0      0      0 -
+starling         569     688     778   0.05     0       0      0      0 -
+woodpecker       399     496     559   0.05     0       0      0      0 -
+bluetit         1160    1483    1707   0.06     0       0      0      0 -
+woodpigeon       941    1042    1157   0.03     0       0      0      0 -
+dove             229     263     310   0.05     0       0      0      0 -
+pheasant         542     623     737   0.06     0       0      0      0 -
+partridge        484     566     662   0.05     0       0      0      0 -
+quail            426     475     505   0.03     0       0      0      0 -
+crow             347     449     540   0.07     0       0      0      0 -
+raven             46      80     125   0.16     0       0      2      2 -
+magpie           506     632     730   0.05     0       0      0      0 -
+jay              598     687     774   0.04     0       0      0      0 -
+kestrel           43      77     104   0.13     0       0      0      0 -
+buzzard          112     149     178   0.08     0       0      0      0 -
+falcon             6      18      28   0.25    14      14     19     19 -
+eagle             19      34      54   0.17     0       0     25     25 -
+tawnyowl          89     115     140   0.08     0       0      6      6 -
+barnowl           26      75     111   0.18     2       2      0      0 -
+heron            224     249     292   0.04     0       0     74     75 -
+kingfisher       193     213     274   0.07     0       0     74     75 -
+goose             97     208     539   0.35     4       4      1      1 -
+swan             145     231     298   0.12     0       0     74     75 -
+gull             269     321     359   0.05     0       0      0      0 -
+stork             88     108     132   0.07     0       0      0      0 -
+crane             35      54      80   0.15     0       0     56     56 -
+extinct: map[]  (441.6s)

@@ -143,7 +143,15 @@ func (w *World) planRelax(a *Actor) *Activity {
 	return newAct(ActRelax, "relaxing", goObj(seat, SpSit), useTick(AnSit, HNone, dur, func(w *World, a *Actor, dm float64) {
 		n.Needs[NComfort] = math.Min(100, n.Needs[NComfort]+dm*0.3)
 		if isNan && w.Rng.Chance(dm*0.08) {
-			w.Emit(a.Map, PBird, a.X+w.Rng.FRange(-30, 30), a.Y+10, 0, 1, 0)
+			// the crusts from her breakfast, for the birds: real crumbs on
+			// the ground, there for whatever comes (once a day)
+			ox := w.Rng.FRange(-30, 30)
+			sx, sy := w.Rng.FRange(-60, 60), w.Rng.FRange(-30, -10)
+			w.Rng.FRange(30, 50)
+			if a.Map == w.Over && w.nanCrumbs != w.Day() {
+				w.nanCrumbs = w.Day()
+				w.putFood(a.Map, a.X+ox*0.5+sx*0.1, a.Y+16+sy*0.1, 1, 20)
+			}
 			if a.BubbleT <= 0 {
 				a.Say(pickStr(w, "Here, little ones.", "Shoo, greedy thing.", "Crumbs for everyone."), 2.5)
 			}

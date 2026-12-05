@@ -17,6 +17,30 @@ func ducks(w *World) []*Actor {
 func TestDucks(t *testing.T) {
 	w := newTestWorld(t)
 	w.Clock += float64(DaysPerSeason) * 1440 // summer
+	// the valley's mallards come and go with the years; for the test, a
+	// few fly in from the lands around to each reach with water
+	di := spIdx("duck")
+	for _, rg := range w.Eco.Regions {
+		if !rg.Valley || rg.Water < 20 {
+			continue
+		}
+		have := 0
+		for _, an := range w.Eco.Animals {
+			if an.alive() && int(an.Sp) == di && int(an.Region) == rg.ID {
+				have++
+			}
+		}
+		for _, an := range w.Eco.Animals {
+			if have >= 4 {
+				break
+			}
+			if an.alive() && int(an.Sp) == di && !w.Eco.Regions[an.Region].Valley && an.ageYears(w.Eco.Day) >= 1 {
+				an.Region = uint8(rg.ID)
+				an.Home = 0
+				have++
+			}
+		}
+	}
 	w.ducksDay()
 	ds := ducks(w)
 	if len(ds) < 2 {

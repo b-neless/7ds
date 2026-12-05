@@ -221,6 +221,11 @@ const (
 	IPicketFence
 	IStoneWall
 	IIronRailing
+	INestBox
+	IBirdSeed
+	IBirdTable
+	IHangingFeeder
+	IBirdBath
 	NumItems
 )
 

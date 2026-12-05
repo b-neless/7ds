@@ -156,6 +156,8 @@ type SaveData struct {
 	StyleLost   map[string]float64     `json:",omitempty"`
 	LostTech    map[string]bool        `json:",omitempty"`
 	Projects    []*Project             `json:",omitempty"`
+	BirdFood    []*FoodPile            `json:",omitempty"`
+	FeedSpots   map[int]*FeedSpot      `json:",omitempty"`
 	NextProject int                    `json:",omitempty"`
 	Raised      []*Raised              `json:",omitempty"`
 	NextDwellID int                    `json:",omitempty"`
@@ -266,6 +268,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Park = w.Park
 	sd.Martial, sd.MastersSeed, sd.StyleLost, sd.LostTech = w.Martial, w.MastersSeeded, w.StyleLost, w.LostTech
 	sd.Projects, sd.NextProject, sd.Raised = w.Projects, w.NextProject, w.Raised
+	sd.BirdFood, sd.FeedSpots = w.BirdFood, w.FeedSpots
 	if w.Eco != nil {
 		z, err := packEco(w.Eco.save())
 		if err != nil {
@@ -636,6 +639,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.Park = sd.Park
 	w.Martial, w.MastersSeeded, w.StyleLost, w.LostTech = sd.Martial, sd.MastersSeed, sd.StyleLost, sd.LostTech
 	w.Projects, w.NextProject = sd.Projects, sd.NextProject
+	w.BirdFood, w.FeedSpots = sd.BirdFood, sd.FeedSpots
 	w.restoreProjects()
 	w.seedMasters() // a save from before the fighting styles
 	w.restorePonds()
