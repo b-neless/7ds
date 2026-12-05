@@ -393,7 +393,7 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		p.Coins = cottagePrice
 		w.BuyCottage(w.ByName["Oswin Pell"])
 		c := w.buildingNamed("Vacant Cottage")
-		kits := []ItemID{IBedKit, ITableKit, IChairKit, IChestKit, IBookcaseKit, IRugKit, ILampKit, IPlantKit, IShelfKit, IStoolKit}
+		kits := []ItemID{IBedKit, ITableKit, IChairKit, IChestKit, IBookcaseKit, IRugKit, ILampKit, IPlantKit, IShelfKit, IStoolKit, IWashstandKit, IBathtubKit}
 		k := 0
 		for y := c.Y + 1; y < c.Y+c.H-2 && k < len(kits); y++ {
 			for x := c.X + 1; x < c.X+c.W-1 && k < len(kits); x++ {

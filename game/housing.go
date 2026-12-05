@@ -129,6 +129,12 @@ func (w *World) makeFurniture(m *Map, id ItemID, tx, ty, dir int) *Object {
 	case IBrewBarrelKit:
 		o = w.put(m, OBrewBarrel, tx, ty, 1, 1, vesselArt(OBrewBarrel, false))
 		o.useBelow()
+	case IWashstandKit:
+		o = w.put(m, OWashstand, tx, ty, 1, 1, single(PaintWashstand(), 11, 33))
+		o.useBelow()
+	case IBathtubKit:
+		o = w.put(m, OBathtub, tx, ty, 1, 1, single(PaintBathtub(), 23, 24))
+		o.useBelow()
 	case IStoveKit:
 		o = w.put(m, OStove, tx, ty, 1, 1, single(PaintStove(0), 18, 46))
 		o.Light, o.LightC, o.Steam = 45, 0xff8a30, true

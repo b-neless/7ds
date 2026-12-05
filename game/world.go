@@ -341,11 +341,13 @@ const (
 	OCrow
 	OStick
 	OFishTrap
+	OWashstand
+	OBathtub
 	NumObjKinds
 )
 
 var objNames = map[ObjKind]string{
-	OForage: "Forage", OMailbox: "Post box", OShrine: "Wayside shrine", OSnare: "Snare", OHive: "Beehive", OSnowman: "Snowman", OTreasure: "Turned earth", OCrock: "Preserving crock", OBrewBarrel: "Brewing barrel", OLostRing: "Something glinting", OCatTree: "A cat up a tree", OTrophy: "Trophy", OCarcass: "Carcass", OBedroll: "Bedroll", OScarecrow: "Scarecrow", OCrow: "Crow", OStick: "Stick", OFishTrap: "Fish trap",
+	OForage: "Forage", OMailbox: "Post box", OShrine: "Wayside shrine", OSnare: "Snare", OHive: "Beehive", OSnowman: "Snowman", OTreasure: "Turned earth", OCrock: "Preserving crock", OBrewBarrel: "Brewing barrel", OLostRing: "Something glinting", OCatTree: "A cat up a tree", OTrophy: "Trophy", OCarcass: "Carcass", OBedroll: "Bedroll", OScarecrow: "Scarecrow", OCrow: "Crow", OStick: "Stick", OFishTrap: "Fish trap", OWashstand: "Washstand", OBathtub: "Bathtub",
 	OTree: "Tree", OBush: "Bush", ORock: "Boulder", OOre: "Ore vein", OStump: "Stump", OWell: "Well", OStall: "Market stall",
 	OCrate: "Crate", OBarrel: "Barrel", OBench: "Bench", OSign: "Signpost", ONotice: "Notice board", ODummy: "Training dummy",
 	OBed: "Bed", OTable: "Table", OChair: "Chair", OStool: "Stool", OCounter: "Counter", OKeg: "Keg", OHearth: "Hearth",

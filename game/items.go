@@ -168,6 +168,8 @@ const (
 	IGrilledFish
 	IRoastRabbit
 	IFishTrap
+	IWashstandKit
+	IBathtubKit
 	NumItems
 )
 

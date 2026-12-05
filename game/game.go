@@ -882,6 +882,8 @@ func (g *Game) doInteract(it *Interactable) {
 		g.UI.open(&WaitMenu{Seat: o})
 	case "campfire":
 		g.UI.open(&CampfireMenu{Fire: o})
+	case "homebath":
+		g.HomeBath()
 	case "wardrobe":
 		g.UI.open(&LookMenu{})
 	case "perform":
