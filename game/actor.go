@@ -96,6 +96,8 @@ type Actor struct {
 	hopT, hopDur   float64 // how far through it, in real seconds
 	jumpDrop       float64 // how far below the take-off the landing is (jump.go)
 	InTree         int     // the tree they're up (climb.go)
+	Sink           float64 // how deep in sinking mud, 0..1 (hazards.go)
+	stuckTold      bool
 	treeH          float64
 	treeFX, treeFY float64
 	Horse          *Horse    // this actor is a horse

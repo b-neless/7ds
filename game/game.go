@@ -540,6 +540,7 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 	// movement
 	mx, my := in.MoveVector()
 	moving := (mx != 0 || my != 0) && !busy && !a.Cb.Block
+	w.mireStep(a, dt, moving, moving && in.Held(e.ARun))
 	a.Moving = false
 	if g.fight != nil {
 		g.interact = nil
@@ -615,6 +616,7 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		if a.P.Injury.Leg > 0 {
 			speed *= 0.7
 		}
+		speed *= a.mireSpeed() * w.mudSpeed(a)
 		if a.CarryingActor != nil || a.Hauling != nil {
 			speed *= w.carrySpeed(a)
 		}
@@ -893,6 +895,14 @@ func (g *Game) doInteract(it *Interactable) {
 	}
 	if it.Tree {
 		w.Toast(w.ClimbDown(a), 0xd0e0c0)
+		return
+	}
+	if it.Mire {
+		msg := w.HaulOut(a)
+		if msg == "" {
+			msg = w.CallForHelp(a)
+		}
+		w.Toast(msg, 0xd0e0c0)
 		return
 	}
 	if it.Bank {

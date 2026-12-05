@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 107, Ongoing 4, Open 2138, Partial 1488.
+Totals: Done 110, Ongoing 4, Open 2135, Partial 1488.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -2987,10 +2987,10 @@ Totals: Done 107, Ongoing 4, Open 2138, Partial 1488.
 | WORLD | 99. Animal scent capabilities | Partial | Deer, boar, rabbits, hedgehogs and ducks smell you from downwind, each by its own nose, from further off than they'd see you (TestDeerSmellYou); dogs don't track by scent yet |
 | WORLD | 100. Food and atmosphere | Done | Bread from the bakery of a morning, cooking and ale at the Kettle, flowers, smoke and damp, told as a line now and then, each kind at most once an hour and one line every twenty minutes |
 | | **VOLUME X — QUICKSAND AND NATURAL ENVIRONMENTAL HAZARDS** | | |
-| WORLD | 101. Quicksand | Open |  |
-| WORLD | 102. Physical interaction with unstable ground | Open |  |
-| WORLD | 103. NPC risk awareness | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| WORLD | 104. Additional terrain variation | Open |  |
+| WORLD | 101. Quicksand | Done | A few patches of sinking mud only on soft banks where the river cuts in, away from paths, bridges and houses, the same for a given map (hazards.go, TestSinkingMud) |
+| WORLD | 102. Physical interaction with unstable ground | Done | You sink slower going carefully, faster struggling or running, deeper in armour; it slows you and takes your breath; stuck past the waist; keeping still floats you up (not in mail or plate); a villager comes when you call and hauls you out; a rope round a post or tree lets you haul yourself out (TestSinkingMud) |
+| WORLD | 103. NPC risk awareness | Done | Villagers' paths go round the mud, a villager who sees you about to step in shouts a warning, and each patch has a post: SINKING MUD. KEEP OFF. |
+| WORLD | 104. Additional terrain variation | Partial | Paths and fields turn to slow mud after heavy rain, the river meadows flood in spring, rivers freeze; no scree, slippery rocks, thin ice, steep slopes or dense undergrowth yet |
 | | **VOLUME XI — RIDING AND MOUNTABLE ANIMALS** | | |
 | WORLD | 105. Expanded mount system | Partial | Horse care, trust and riding |
 | WORLD | 106. Species-specific riding | Partial | Horse care, trust and riding |

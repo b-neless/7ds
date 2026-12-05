@@ -69,7 +69,9 @@ type Map struct {
 	Seed     uint32
 	dirty    [][4]int
 	Height   []uint8
-	ver      int       // bumped when a tile changes
+	ver      int        // bumped when a tile changes
+	mires    [][][2]int // patches of sinking mud (hazards.go)
+	miresVer int
 	h3       []float32 // 3D: surface height of each tile
 	h3ver    int
 	// the vaults' rooms: where beasts den and what guards the deepest
@@ -499,6 +501,7 @@ type World struct {
 	scentAt        int
 	smelt          map[scentKind]float64
 	smeltAny       float64
+	mireWarned     float64
 	lbT            float64
 	lbFlock        int
 	lbFilled       bool

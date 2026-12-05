@@ -332,6 +332,12 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 		}
 		up += a.hopLift() / math.Cos(camPitch)
 		up += a.climbLift()
+		sunk := 0
+		if a.Sink > 0 && img.H > 8 {
+			// in the mud: the legs gone under, the rest lower down
+			sunk = int(a.Sink * float64(img.H) * 0.5)
+			img = img.Sub(0, 0, img.W, img.H-sunk)
+		}
 		if a.Riding != nil {
 			oy += 9
 		}
@@ -353,10 +359,11 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 		}
 		px, py := int(math.Floor(sx))-ox, int(math.Floor(sy))-oy
 		px += actorSway(a, g.Time)
+		py += sunk
 		if !a.Sleeping && !a.KO && a.Boat == nil && a.InBoat == nil && a.Seat == nil && a.hopDur == 0 && up == 0 {
 			// stood upright on the ground: a vertical plane, so walls
 			// behind don't cut off heads
-			opt.Upright, opt.BaseRow = &s.cam, oy
+			opt.Upright, opt.BaseRow = &s.cam, oy-sunk
 		}
 		if a.Boat != nil {
 			// the hull behind whoever sits in it, the near side in front

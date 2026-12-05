@@ -405,12 +405,20 @@ type Interactable struct {
 	Ice   bool      // a sheet of ice to cut a fishing hole in
 	Bank  bool      // open water to cast into from the bank
 	Tree  bool      // you're up a tree: climb down
+	Mire  bool      // you're stuck in the mud
 	X, Y  float64
 }
 
 func (w *World) FindInteract(a *Actor) *Interactable {
 	if a.InTree != 0 {
 		return &Interactable{Label: "Climb down", Tree: true, X: a.X, Y: a.Y}
+	}
+	if a.Sink >= 0.3 {
+		lbl := "Call for help"
+		if a.Inv.Count(IRope) > 0 && w.ropeAnchor(a) != nil {
+			lbl = "Haul yourself out on your rope"
+		}
+		return &Interactable{Label: lbl, Mire: true, X: a.X, Y: a.Y}
 	}
 	if a.Pushing != nil {
 		return &Interactable{Label: "Let go of the cart", Act: a.Pushing, X: a.Pushing.X, Y: a.Pushing.Y}

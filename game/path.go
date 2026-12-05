@@ -120,6 +120,9 @@ func (w *World) FindPath(a *Actor, m *Map, sx, sy, gx, gy int, avoid *pt) []pt {
 			if avoid != nil && nx == avoid.X && ny == avoid.Y {
 				cost += 12
 			}
+			if w.knownHazard(a, m, nx, ny) {
+				cost += 40 // the villagers know where the mud is
+			}
 			ni := ny*m.W + nx
 			if ps.closed[ni] == closed {
 				continue

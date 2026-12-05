@@ -236,6 +236,10 @@ WORLD	^97\. Smell is not omniscience	Done	A smell tells you what and roughly whi
 WORLD	^98\. Decomposition odour	Partial	A carcass smells, worse with the days, villagers remark on it, and the carrion birds that live there gather at it and pick it over; wolves and foxes don't follow the smell yet
 WORLD	^99\. Animal scent capabilities	Partial	Deer, boar, rabbits, hedgehogs and ducks smell you from downwind, each by its own nose, from further off than they'd see you (TestDeerSmellYou); dogs don't track by scent yet
 WORLD	^100\. Food and atmosphere	Done	Bread from the bakery of a morning, cooking and ale at the Kettle, flowers, smoke and damp, told as a line now and then, each kind at most once an hour and one line every twenty minutes
+WORLD	^101\. Quicksand	Done	A few patches of sinking mud only on soft banks where the river cuts in, away from paths, bridges and houses, the same for a given map (hazards.go, TestSinkingMud)
+WORLD	^102\. Physical interaction with unstable ground	Done	You sink slower going carefully, faster struggling or running, deeper in armour; it slows you and takes your breath; stuck past the waist; keeping still floats you up (not in mail or plate); a villager comes when you call and hauls you out; a rope round a post or tree lets you haul yourself out (TestSinkingMud)
+WORLD	^103\. NPC risk awareness	Done	Villagers' paths go round the mud, a villager who sees you about to step in shouts a warning, and each patch has a post: SINKING MUD. KEEP OFF.
+WORLD	^104\. Additional terrain variation	Partial	Paths and fields turn to slow mud after heavy rain, the river meadows flood in spring, rivers freeze; no scree, slippery rocks, thin ice, steep slopes or dense undergrowth yet
 *	bestiar|encyclopa	Partial	Bestiary journal tab for wildlife; no historical encyclopaedia yet
 *	animal|wildlife|ecosystem|extinct	Partial	Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO)
 *	domestic|breeding|livestock	Partial	Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do

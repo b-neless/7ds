@@ -1458,6 +1458,22 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		fmt.Println("climb:", msg)
 		ticks(20)
 		shot("cl1_up_the_tree")
+		w.ClimbDown(p)
+		// the sinking mud by the river, and someone in it
+		if ms := m.mireSpots(); len(ms) > 0 {
+			c := ms[0][0]
+			x, y := tileCenter(c[0], c[1]+2)
+			w.Teleport(p, m, x, y)
+			p.Dir = DirUp
+			g.Cam.init = false
+			ticks(30)
+			shot("cl2_mud_ahead")
+			x, y = tileCenter(c[0], c[1])
+			w.Teleport(p, m, x, y)
+			p.Sink = 0.7
+			ticks(10)
+			shot("cl3_in_the_mud")
+		}
 	case "build":
 		// build mode: the panel, a fence going up beside another, and a
 		// refusal with its reason

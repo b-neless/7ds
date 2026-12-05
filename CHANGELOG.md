@@ -44,6 +44,11 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Sinking mud (new)
+- A few patches of sinking mud lie on the soft banks where the river cuts in (only there, away from paths, bridges and houses), each with a post: SINKING MUD. KEEP OFF. Villagers' paths go round them, and a villager who sees you about to step in shouts a warning.
+- Walk in and you sink: slowly going carefully, faster struggling, fastest running, deeper in mail or plate, and it takes your breath. Past the waist you're stuck. Keep still and you float up out of it a little at a time (not in heavy armour); or call for help (interact) and the nearest villager comes and hauls you out; or, with a rope and a post or tree in reach, haul yourself out. You come out plastered and needing a wash. Nobody drowns in it.
+- After heavy rain the paths and fields are mud: slower going.
+
 Smell (new)
 - The air carries what's really there: bread from the bakery while it's baking, cooking and ale from the Kettle at mealtimes and in the evening, wood smoke from lit fires, thick smoke from a burning field, flowers in bloom, animals, damp in the rain and fog, spoiled food in a store or your bag, someone unwashed, drink on someone's breath, and a carcass, worse as the days go. Smells carry further downwind and hardly upwind (the wind now has a direction, and shifts through the day), and a wall keeps most of a smell in or out.
 - You notice a smell when you come into it, as a line now and then (each kind at most once an hour): what it is and roughly which way, never exactly where, and smoke might be a chimney or something burning. You don't smell yourself; others do.
