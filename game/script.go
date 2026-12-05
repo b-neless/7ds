@@ -861,6 +861,46 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(2)
 		shot("l1_write_letter")
 		g.UI.reset()
+	case "rumours":
+		// an evening in the Kettle with your ears open, then the journal
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		w.Clock = float64(int(w.Clock/1440))*1440 + 1440 + 18.5*60
+		marta, bram := w.ByName["Marta Hollis"], w.ByName["Bram Ironvale"]
+		for _, txt := range []*Actor{bram, w.ByName["Dorrin Ashby"], p} {
+			ev := w.NewEvent(EvHeroic, txt, nil, "north woods", 0.7, false)
+			marta.NPC.Knows[ev.ID] = true
+		}
+		tav := w.BuildingByKind(BTavern)
+		x, y := w.insidePoint(tav)
+		w.Teleport(marta, tav.Map, x, y)
+		w.Teleport(bram, tav.Map, x+TS, y)
+		w.Teleport(p, tav.Map, x+TS/2, y+2*TS)
+		p.P.Sneaking = true
+		g.Cam.init = false
+		for i := 0; i < 6 && len(p.P.Rumours) < 2; i++ {
+			c := &Conv{A: marta, B: bram}
+			w.buildConv(c)
+			if c.Ev == nil {
+				continue
+			}
+			for _, l := range c.Lines {
+				l.Who.Say(l.Text, 3)
+				ticks(20)
+			}
+			w.overhear(c)
+		}
+		ticks(10)
+		shot("ru1_overheard")
+		w.rumour(marta)
+		w.Messages = nil
+		g.UI.open(&JournalMenu{tab: jtRumours})
+		ticks(4)
+		shot("ru2_rumours_page")
 	case "grinder":
 		// the knife-grinder's day in the square
 		pd := NewPlayerData()

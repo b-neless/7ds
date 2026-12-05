@@ -1896,7 +1896,7 @@ type JournalMenu struct {
 	checked bool
 }
 
-var journalTabs = []string{"Quests", "People", "Calendar", "Cases", "Codex", "Chronicle", "Family", "Deeds", "Letters"}
+var journalTabs = []string{"Quests", "People", "Calendar", "Cases", "Codex", "Chronicle", "Rumours", "Family", "Deeds", "Letters"}
 
 // journal tab indices
 const (
@@ -1906,12 +1906,13 @@ const (
 	jtCases
 	jtCodex
 	jtChronicle
+	jtRumours
 	jtFamily
 	jtDeeds
 	jtLetters
 )
 
-const jtabW = 61
+const jtabW = 55
 
 func (m *JournalMenu) Name() string { return "journal" }
 func (m *JournalMenu) Update(g *Game) bool {
@@ -2020,6 +2021,18 @@ func (m *JournalMenu) rows(g *Game) []string {
 			r = append(r, strings.TrimPrefix(strings.TrimPrefix(k, "place:"), "npc:"))
 		}
 		sort.Strings(r)
+	case jtRumours:
+		rs := w.Player.P.Rumours
+		for i := len(rs) - 1; i >= 0; i-- {
+			t := rs[i].Text
+			if len(t) > 30 {
+				t = t[:28] + ".."
+			}
+			r = append(r, fmt.Sprintf("Day %d: %s", rs[i].Day, t))
+		}
+		if len(r) == 0 {
+			r = append(r, "(nothing yet: ask about, or keep your ears open)")
+		}
 	case jtChronicle:
 		// the world chronicle as you know it: history you have learned,
 		// news that has reached you, and your own deeds
@@ -2204,6 +2217,19 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 		}
 		for i, l := range e.Wrap("The Hollowing: a violet blight older than the kingdom of Hearthmoor. It twists beasts and stone alike. The Wardens of Kingsbridge keep watch over the valley villages.", 290) {
 			fb.Text(dx, 96+i*10, l, uiInk, 1)
+		}
+	case jtRumours:
+		fb.Text(dx, 72, "What you've heard, and how.", uiInk2, 1)
+		rs := w.Player.P.Rumours
+		if i := len(rs) - 1 - m.l.sel; i >= 0 && i < len(rs) {
+			rn := rs[i]
+			fb.Text(dx, 88, fmt.Sprintf("Day %d. %s.", rn.Day, rn.How), uiSel, 1)
+			y := 100
+			for _, l := range e.Wrap("\""+rn.Text+"\"", 290) {
+				fb.Text(dx, y, l, uiInk, 1)
+				y += 10
+			}
+			fb.Text(dx, y+6, "Gossip grows in the telling. It may not be quite so.", uiInk2, 1)
 		}
 	case jtChronicle:
 		fb.Text(dx, 72, "The chronicle as you know it.", uiInk2, 1)

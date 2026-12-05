@@ -216,6 +216,7 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | The watch calls at least four night hours including midnight; rain and wolves change the call; no daytime calls | `TestNightWatchCalls` | **Passed** |
 | The grinder comes on his day, villagers bring knives, he sharpens the player's sword (not the pick) for less than the smith, and he leaves by evening | `TestKnifeGrinderDay` | **Passed** |
 | No grinder in the rain | `TestNoGrinderInRain` | **Passed** |
+| Gossip is overheard from 3 tiles but not 9, from 5.5 while sneaking, flagged when about you, resented at their elbow, and both overheard and told rumours appear on the Rumours page | `TestOverhearingGossip` | **Passed** |
 | No worms in winter | `TestNoWormsDry` | **Passed** |
 | A thrown stick flies, the dog fetches it back and is fonder of you; cats won't; not indoors | `TestFetch` | **Passed** |
 | Sitting on a bench and waiting until evening runs the world for nine hours; you stay seated and get hungrier | `TestWaitOnABench` | **Passed** |

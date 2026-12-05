@@ -22,6 +22,7 @@ type Conv struct {
 	T      float64
 	Topic  string
 	Ev     *Event
+	EvText string // the gossip as it was told
 	Effect func(w *World)
 }
 
@@ -92,6 +93,7 @@ func (w *World) convAnim(a *Actor, c *Conv) {
 }
 
 func (w *World) endConv(c *Conv) {
+	w.overhear(c)
 	for _, x := range []*Actor{c.A, c.B} {
 		if x.NPC != nil {
 			x.NPC.Conv = nil
@@ -303,7 +305,8 @@ func (w *World) buildConv(c *Conv) {
 	switch choice {
 	case "gossip":
 		c.Ev = ev
-		add(a, "Did you hear? "+w.eventText(ev, a))
+		c.EvText = w.eventText(ev, a)
+		add(a, "Did you hear? "+c.EvText)
 		opinion := 0.0
 		if ev.Who != 0 {
 			opinion = m.R(ev.Who).Aff

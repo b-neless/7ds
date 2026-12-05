@@ -78,6 +78,7 @@ type PlayerData struct {
 	DerbyWins                                       int
 	LeapDay                                         int  // the Midsummer you last leapt the fire (day+1)
 	LeptFire                                        bool // ever
+	Rumours                                         []RumourNote
 	Injury                                          Injuries
 	Age                                             float64 // years
 	Fame                                            map[string]float64

@@ -479,6 +479,7 @@ func (w *World) rumour(npc *Actor) string {
 		p.P.Heard[best.ID] = true
 		n.lastTold = best.ID
 		t := w.eventText(best, npc)
+		w.noteRumour(best, t, firstName(npc.Name)+" told you")
 		if best.Who == p.ID {
 			if best.Crime {
 				return "Folk say " + t + " ...That's you, isn't it?"
