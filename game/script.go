@@ -1159,6 +1159,16 @@ func RunScript(g *Game, name string, shot func(string)) error {
 				w.SitOn(p, o, 0)
 				ticks(20)
 				shot("c2_asleep_by_the_fire")
+				w.StandUp(p)
+				p.Inv.Add(IFish, 2)
+				p.Inv.Add(IRabbitMeat, 1)
+				g.UI.open(&CampfireMenu{Fire: fire})
+				ticks(3)
+				shot("c3_campfire_menu")
+				g.UI.reset()
+				g.UI.open(&CraftMenu{Obj: fire, St: StCampfire})
+				ticks(3)
+				shot("c4_cook_on_the_fire")
 			}
 		}
 	case "wolfhunt":
