@@ -159,13 +159,30 @@ func (m *DaySummaryMenu) Update(g *Game) bool {
 	return false
 }
 func (m *DaySummaryMenu) Draw(g *Game, fb *Img) {
-	h := 70 + len(m.Lines)*13
+	// long lines (a dream, a list of what went off) wrap within the panel
+	type row struct {
+		text  string
+		first bool
+	}
+	var rows []row
+	for _, l := range m.Lines {
+		for i, part := range e.Wrap(l, 296) {
+			rows = append(rows, row{part, i == 0})
+		}
+	}
+	h := 70 + len(rows)*12
 	y0 := ScreenH/2 - h/2
 	panel(fb, ScreenW/2-170, y0, 340, h)
 	header(fb, ScreenW/2-154, y0+8, "The day behind you")
 	fb.Text(ScreenW/2-154, y0+32, m.Date, uiInk2, 1)
-	for i, l := range m.Lines {
-		fb.Text(ScreenW/2-154, y0+48+i*13, "- "+l, uiInk, 1)
+	for i, r := range rows {
+		x, t := ScreenW/2-154, r.text
+		if r.first {
+			t = "- " + t
+		} else {
+			x += e.TextWidth("- ")
+		}
+		fb.Text(x, y0+48+i*12, t, uiInk, 1)
 	}
 	fb.Text(ScreenW/2-154, y0+h-14, "Press any key to start the new day.", uiInk2, 1)
 }

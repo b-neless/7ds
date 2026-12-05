@@ -1937,7 +1937,9 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		w.Grow(p, "vigor", 1, 0)
 		w.ByName["Hettie Crumb"].NPC.R(p.ID).Aff += 5
 		w.ByName["Gil Barrow"].NPC.R(p.ID).Aff += 4
-		g.UI.open(&DaySummaryMenu{Date: WeekDays[w.WeekDay()] + ", " + w.DateString(), Lines: w.daySummary()})
+		lines := w.daySummary()
+		lines = append(lines, "Gone off: 2 river trout, 1 milk.", "You dreamt of the Old King of the Wend, turning slow in green water, watching you.")
+		g.UI.open(&DaySummaryMenu{Date: WeekDays[w.WeekDay()] + ", " + w.DateString(), Lines: lines})
 		ticks(2)
 		shot("s1_day_summary")
 		g.UI.reset()

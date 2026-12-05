@@ -2529,6 +2529,9 @@ func (m *SleepMenu) Update(g *Game) bool {
 				if l := w.spoiledNote(); l != "" {
 					summary = append(summary, l)
 				}
+				if d := w.dreamLine(); d != "" {
+					summary = append(summary, d)
+				}
 				if len(summary) > 0 {
 					g.UI.open(&DaySummaryMenu{Date: ended, Lines: summary})
 				}
