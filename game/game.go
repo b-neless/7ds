@@ -984,6 +984,8 @@ func (g *Game) doInteract(it *Interactable) {
 		g.UI.open(&NoticeMenu{})
 	case "post":
 		g.UI.open(&LetterMenu{})
+	case "write":
+		g.UI.open(&WriteMenu{})
 	case "stall":
 		g.UI.open(&StallMenu{})
 	case "wait":

@@ -138,6 +138,14 @@ func (w *World) makeFurniture(m *Map, id ItemID, tx, ty, dir int) *Object {
 	case IFishTubKit:
 		o = w.put(m, OFishTub, tx, ty, 1, 1, single(PaintFishTub(0), 11, 19))
 		o.useBelow()
+	case IBenchKit:
+		o = w.put(m, OBench, tx, ty, 1, 1, single(PaintBench(true), 25, 26))
+		o.addSpot(-12, -2, DirDown, SpSit).addSpot(12, -2, DirDown, SpSit)
+	case IDeskKit:
+		o = w.put(m, ODesk, tx, ty, 1, 1, single(PaintDesk(), 26, 38))
+		o.useBelow()
+	case ICrateKit:
+		o = w.container(m, OCrate, tx, ty, PaintCrate(), map[ItemID]int{})
 	case ILoomKit:
 		o = w.put(m, OLoom, tx, ty, 1, 1, single(PaintLoom(), 17, 49))
 		o.useBelow()

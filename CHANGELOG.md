@@ -44,6 +44,11 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Household things that do something (new)
+- A bench (seats two), a writing desk (at home, write your letters at it; the carrier takes them) and a storage crate, all made at the workbench and set up at home.
+- A cooking pot (forged at the anvil from an ingot, or from Oswin) is needed to boil water or brew herb tea over a campfire; a kitchen stove has its own pots.
+- Weave a rush basket by hand from reeds: carry it and every find you gather in the wild gives one more.
+
 Wool, the loom and warm clothes (new)
 - Spin a fleece into yarn by hand (shearing at Gil's gives you one; Oswin sells them too). Build a loom at the bench and set it up at home: it weaves yarn into woollen cloth, or straight into a thick wool blanket.
 - With a needle (bone, made by hand from a fang, or from Oswin), sew cloth by hand into a wool tunic, a wool cloak or a hood. The needle is kept, not used up; the crafting list says when a recipe needs one and whether you have it.

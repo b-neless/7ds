@@ -104,6 +104,11 @@ func TestHomeBrewing(t *testing.T) {
 		if r.Out == IHerbTea && r.Station == StCampfire {
 			p.Inv.Add(IHerb, 1)
 			p.Inv.Add(IWater, 1)
+			p.Inv.Take(ICookingPot, p.Inv.Count(ICookingPot))
+			if r.canMake(p) {
+				t.Fatal("brewed tea over a campfire without a pot")
+			}
+			p.Inv.Add(ICookingPot, 1)
 			fl := p.Inv.Count(IEmptyFlask)
 			r.TakeMaterials(p)
 			w.FinishCraft(p, r, 1)

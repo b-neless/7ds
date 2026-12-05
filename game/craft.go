@@ -111,6 +111,9 @@ func (r Recipe) canMake(a *Actor) bool {
 	if t, ok := recipeTool[r.Out]; ok && a.Inv.Count(t) == 0 {
 		return false
 	}
+	if t := stationTool(r); t != INone && a.Inv.Count(t) == 0 {
+		return false
+	}
 	for id, n := range r.In {
 		if a.Inv.Count(id) < n {
 			return false
@@ -415,7 +418,11 @@ func (m *CraftMenu) Draw(g *Game, fb *Img) {
 				y += 10
 			}
 		}
-		if t, ok := recipeTool[r.Out]; ok {
+		t, ok := recipeTool[r.Out]
+		if st := stationTool(r); st != INone {
+			t, ok = st, true
+		}
+		if ok {
 			col := uiInk2
 			if a.Inv.Count(t) == 0 {
 				col = e.Hex(0xb04030)

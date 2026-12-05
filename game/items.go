@@ -252,6 +252,11 @@ const (
 	IWoolBlanket
 	IWoolTunic
 	IWoolCloak
+	IBenchKit
+	IDeskKit
+	ICrateKit
+	ICookingPot
+	IBasket
 	NumItems
 )
 

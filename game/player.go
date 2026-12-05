@@ -772,6 +772,10 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		return "By the fire"
 	case OPrivy:
 		return "Use the privy"
+	case ODesk:
+		if o.Placed && o.Owner == a {
+			return "Write a letter"
+		}
 	case OKeg:
 		return "Pour a drink"
 	case OGarden:
@@ -1056,6 +1060,10 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		return "campfire"
 	case OPrivy:
 		return w.UsePrivy(a, o)
+	case ODesk:
+		if o.Placed && o.Owner == a {
+			return "write"
+		}
 	case OKeg:
 		b := w.BuildingAt(o.Map, o.X, o.Y-8)
 		if b != nil && w.brewsOwnAle(b) {
