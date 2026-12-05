@@ -107,11 +107,3 @@ func (w *World) PickWorm(a *Actor, o *Object) string {
 	}
 	return "Another worm for the tin (" + itoa(n) + ")."
 }
-
-// baitOdds: how a worm on the hook changes a bite's odds.
-func baitOdds(odds float64, baited bool) float64 {
-	if !baited {
-		return odds
-	}
-	return odds + (1-odds)*0.4
-}

@@ -88,11 +88,13 @@ func (ec *Eco) clone() *Eco {
 		c.Gone[k] = v
 	}
 	c.Log = append([]string(nil), ec.Log...)
+	c.Sea = append([]FishStock(nil), ec.Sea...)
 	for _, r := range ec.Regions {
 		nr := *r
 		nr.Agg = append([]float64(nil), r.Agg...)
 		nr.Sick = append([]int32(nil), r.Sick...)
 		nr.Near = append([]int(nil), r.Near...)
+		nr.Fish = append([]FishStock(nil), r.Fish...)
 		c.Regions = append(c.Regions, &nr)
 	}
 	c.Animals = make([]*Animal, 0, len(ec.Animals))
@@ -129,6 +131,7 @@ type EcoSave struct {
 	Extinct map[string]int
 	Gone    map[string]int
 	Log     []string
+	Sea     []FishStock `json:",omitempty"`
 }
 
 // EcoRegionSave: a region's food and troubles (its lie of the land comes
@@ -138,14 +141,16 @@ type EcoRegionSave struct {
 	Agg                                []float64
 	Sick                               []int32
 	Meadow, Forest, Water, Garden      float64
+	Fish                               []FishStock `json:",omitempty"`
+	Wood0                              float64     `json:",omitempty"`
 }
 
 func (ec *Eco) save() *EcoSave {
 	s := &EcoSave{Day: ec.Day, Epoch: ec.Epoch, Clim: ec.Clim, Rng: ec.Rng.S, NextID: ec.NextID, Animals: ec.Animals, Homes: ec.Homes, History: ec.History,
-		Year: ec.year, Extinct: ec.Extinct, Gone: ec.Gone, Log: ec.Log}
+		Year: ec.year, Extinct: ec.Extinct, Gone: ec.Gone, Log: ec.Log, Sea: ec.Sea}
 	for _, r := range ec.Regions {
 		s.Regions = append(s.Regions, EcoRegionSave{Grass: r.Grass, Browse: r.Browse, Bugs: r.Bugs, Pond: r.Pond, Carrion: r.Carrion,
-			Agg: r.Agg, Sick: r.Sick, Meadow: r.Meadow, Forest: r.Forest, Water: r.Water, Garden: r.Garden})
+			Agg: r.Agg, Sick: r.Sick, Meadow: r.Meadow, Forest: r.Forest, Water: r.Water, Garden: r.Garden, Fish: r.Fish, Wood0: r.Wood0})
 	}
 	return s
 }
@@ -177,6 +182,17 @@ func (w *World) loadEco(s *EcoSave) {
 		if !r.Valley {
 			r.Meadow, r.Forest, r.Water, r.Garden = rs.Meadow, rs.Forest, rs.Water, rs.Garden
 		}
+		r.Kind = r.waterKindOf()
+		if len(rs.Fish) == len(Fishes) {
+			r.Fish, r.Wood0 = rs.Fish, rs.Wood0
+		}
+	}
+	if len(s.Sea) == len(Fishes) {
+		ec.Sea = s.Sea
+	} else {
+		// a save from before the fish were counted: the waters stocked as
+		// they'd be after long years left alone
+		ec.stockWaters(uint64(s.Day)*31 + uint64(s.NextID))
 	}
 	if ec.Extinct == nil {
 		ec.Extinct = map[string]int{}
@@ -227,5 +243,6 @@ func (y *EcoYear) clone() *EcoYear {
 	cp := func(s []int) []int { return append([]int(nil), s...) }
 	n.Pop, n.Valley, n.Births, n.Starved, n.Killed = cp(y.Pop), cp(y.Valley), cp(y.Births), cp(y.Starved), cp(y.Killed)
 	n.Old, n.Ill, n.Hunted, n.Other = cp(y.Old), cp(y.Ill), cp(y.Hunted), cp(y.Other)
+	n.FishPop, n.FishValley, n.FishCaught = cp(y.FishPop), cp(y.FishValley), cp(y.FishCaught)
 	return &n
 }

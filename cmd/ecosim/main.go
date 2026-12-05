@@ -13,6 +13,7 @@ import (
 	"strings"
 	"time"
 
+	e "github.com/b-neless/7ds/engine"
 	"github.com/b-neless/7ds/game"
 )
 
@@ -24,12 +25,18 @@ func main() {
 	burn := flag.Int("burn", 4, "years the country runs before the start")
 	detail := flag.String("detail", "", "species to print yearly births and deaths for")
 	csvPath := flag.String("csv", "", "write one row per year (populations, births, deaths by cause, food) to this file")
+	fishing := flag.Int("fishing", 0, "casts a day of angling in each of the valley's reaches of the Wend (fishing pressure)")
+	fishFrom := flag.Int("fishfrom", 0, "year the angling starts")
+	fishTo := flag.Int("fishto", 0, "year the angling stops (0: never)")
 	flag.Parse()
 	t0 := time.Now()
 	ec := game.NewEcosystem(*seed, *burn)
 	keys := game.SpeciesKeys()
 	n := len(keys)
-	fmt.Printf("seed %d: start: %s\n", *seed, ec.CensusLine())
+	fkeys := game.FishKeys()
+	nf := len(fkeys)
+	fmt.Printf("seed %d: start: %s\n   fish: %s\n", *seed, ec.CensusLine(), ec.FishCensusLine())
+	rng := e.NewRand(*seed + 99)
 
 	var csv *bufio.Writer
 	if *csvPath != "" {
@@ -48,6 +55,9 @@ func main() {
 			}
 		}
 		cols = append(cols, "grass", "browse", "bugs", "pond", "carrion", "summer", "winter", "mast")
+		for _, k := range fkeys {
+			cols = append(cols, "fish_"+k+"_pop", "fish_"+k+"_valley", "fish_"+k+"_caught")
+		}
 		fmt.Fprintln(csv, strings.Join(cols, ","))
 	}
 
@@ -60,9 +70,20 @@ func main() {
 	var foodMin, foodMax, foodSum float64
 	foodMin = math.MaxFloat64
 	prevValley := make([]int, n)
+	fst := make([]stat, nf)
+	for i := range fst {
+		fst[i].min = math.MaxInt
+	}
+	prevFish := make([]int, nf)
+	landed := 0
 	for y := 1; y <= *years; y++ {
 		for d := 0; d < 40; d++ {
 			ec.Step()
+			if *fishing > 0 && y >= *fishFrom && (*fishTo == 0 || y < *fishTo) {
+				for _, ri := range []int{0, 3, 6} {
+					landed += ec.Angle(ri, *fishing, rng)
+				}
+			}
 		}
 		if len(ec.History) == 0 {
 			continue
@@ -93,10 +114,26 @@ func main() {
 			}
 			row = append(row, fmt.Sprintf("%.0f", yr.Grass), fmt.Sprintf("%.0f", yr.Browse), fmt.Sprintf("%.0f", yr.Bugs), fmt.Sprintf("%.0f", yr.Pond), fmt.Sprintf("%.0f", yr.Carrion),
 				fmt.Sprintf("%.2f", yr.Clim.Summer), fmt.Sprintf("%.2f", yr.Clim.Winter), fmt.Sprint(yr.Clim.Mast))
+			for fi := 0; fi < nf && len(yr.FishPop) == nf; fi++ {
+				row = append(row, fmt.Sprint(yr.FishPop[fi]), fmt.Sprint(yr.FishValley[fi]), fmt.Sprint(yr.FishCaught[fi]))
+			}
 			fmt.Fprintln(csv, strings.Join(row, ","))
 		}
+		for fi := 0; fi < nf && len(yr.FishPop) == nf; fi++ {
+			v := yr.FishValley[fi]
+			if v == 0 && prevFish[fi] > 0 {
+				fst[fi].valleyLost++
+			}
+			if v > 0 && prevFish[fi] == 0 && y > 1 {
+				fst[fi].valleyBack++
+			}
+			prevFish[fi] = v
+			if y >= 10 {
+				fst[fi].add(yr.FishPop[fi])
+			}
+		}
 		if y%*every == 0 {
-			fmt.Printf("year %5d: %s\n", y, ec.CensusLine())
+			fmt.Printf("year %5d: %s\n            fish: %s\n", y, ec.CensusLine(), ec.FishCensusLine())
 			if *packs {
 				fmt.Println("   packs:", ec.PackSummary())
 			}
@@ -120,6 +157,19 @@ func main() {
 		fmt.Printf("%-9s %6d %6.0f %6d %6.2f %5d %7d %9d %9d %6d %6d %s\n", k, s.minOr0(), s.mean(), s.max, s.cv(), s.crashes, s.recoveries, births[si], deaths[si], s.valleyLost, s.valleyBack, ext)
 	}
 	fmt.Printf("food (grass+browse, yearly mean): min %.0f mean %.0f max %.0f\n", foodMin, foodSum/float64(*years), foodMax)
+	fmt.Printf("\nfish (big enough to catch, all waters and the sea; vLost/vBack: the valley's reaches):\n")
+	fmt.Printf("%-12s %7s %7s %7s %6s %5s %7s %6s %6s %s\n", "fish", "min", "mean", "max", "cv", "crash", "recover", "vLost", "vBack", "extinct")
+	for fi, k := range fkeys {
+		s := &fst[fi]
+		ext := "-"
+		if d, ok := ec.FishExtinct(fi); ok {
+			ext = fmt.Sprintf("day %d (year %d)", d, d/40)
+		}
+		fmt.Printf("%-12s %7d %7.0f %7d %6.2f %5d %7d %6d %6d %s\n", k, s.minOr0(), s.mean(), s.max, s.cv(), s.crashes, s.recoveries, s.valleyLost, s.valleyBack, ext)
+	}
+	if *fishing > 0 {
+		fmt.Printf("landed by anglers: %d\n", landed)
+	}
 	fmt.Printf("extinct: %v  (%.1fs)\n", ec.Extinct, time.Since(t0).Seconds())
 }
 

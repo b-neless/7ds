@@ -50,7 +50,7 @@ func TestFishTrap(t *testing.T) {
 		t.Fatal("twenty nights and nothing in the trap")
 	}
 	caught := ItemID(trap.Stage)
-	if caught != IEel && caught != IFish && caught != IPerch {
+	if fishOfItem(caught) < 0 {
 		t.Fatalf("caught %d", caught)
 	}
 	// saved full

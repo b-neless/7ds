@@ -69,28 +69,6 @@ func (w *World) derbyHost() *Actor {
 	return w.festJudge()
 }
 
-// fishWeight: how heavy a fish of this kind comes out of the water, in
-// ounces. Most are middling; a few are monsters.
-func (w *World) fishWeight(id ItemID) int {
-	lo, hi := 4.0, 20.0
-	switch id {
-	case IPerch:
-		lo, hi = 6, 36
-	case IEel:
-		lo, hi = 12, 60
-	case ISalmon:
-		lo, hi = 64, 240
-	case IPike:
-		lo, hi = 48, 250
-	case IBurbot:
-		lo, hi = 16, 70
-	case ILegendPike:
-		lo, hi = 560, 660
-	}
-	u := w.Rng.Float()
-	return int(lo + (hi-lo)*u*u)
-}
-
 // weightStr: "3 lb 4 oz".
 func weightStr(oz int) string {
 	if oz < 16 {
@@ -104,19 +82,8 @@ func weightStr(oz int) string {
 
 // fishShort: what anglers call it.
 func fishShort(id ItemID) string {
-	switch id {
-	case IFish:
-		return "trout"
-	case IPerch:
-		return "perch"
-	case IEel:
-		return "eel"
-	case ISalmon:
-		return "salmon"
-	case IPike:
-		return "pike"
-	case IBurbot:
-		return "burbot"
+	if fi := fishOfItem(id); fi >= 0 {
+		return Fishes[fi].Key
 	}
 	return "fish"
 }
@@ -350,11 +317,10 @@ func (w *World) DerbyStanding() string {
 
 // derbyCatch: the player lands a fish during the derby. It's weighed,
 // and noted if it's the best yet.
-func (w *World) derbyCatch(a *Actor, id ItemID) {
+func (w *World) derbyCatch(a *Actor, id ItemID, oz int) {
 	if a != w.Player || a.P == nil || a.P.DerbyDay != w.today1() || !w.derbyOn() || a.Map != w.Over {
 		return
 	}
-	oz := w.fishWeight(id)
 	w.Float(a.Map, a.X, a.Y-50, weightStr(oz), 0xffe080)
 	if oz > a.P.DerbyBest {
 		a.P.DerbyBest, a.P.DerbyFish = oz, id
@@ -408,37 +374,34 @@ func (w *World) planDerby(a *Actor) *Activity {
 		}
 	}
 	x, y := tileCenter(s.X, s.Y)
+	wtx, wty := int(fx)/TS, int(fy)/TS
 	act := newAct(ActRelax, "fishing in the derby", goTo(w.Over, x, y), &Step{Kind: SFace, X: fx, Y: fy},
 		useTick(AnFish, HRod, 600, func(w *World, a *Actor, dm float64) {
-			if !w.derbyOn() || !w.Rng.Chance(dm*0.012) {
+			if !w.derbyOn() || !w.Rng.Chance(dm*0.03) {
 				return
 			}
-			id := w.derbyNPCBite()
-			oz := w.fishWeight(id)
+			id, oz := w.npcCast(a, w.Over, wtx, wty, 1)
+			if id == INone {
+				return
+			}
 			w.Emit(a.Map, PSplash, (a.X+fx)/2, (a.Y+fy)/2, 0, 4, 0xa0d0ff)
 			if oz > d.best[a] {
+				// the new best goes in the keepnet; the old best back in the river
+				if d.fish[a] != INone && d.best[a] > 0 && a.Inv.Take(d.fish[a], 1) {
+					w.releaseFish(a, d.fish[a], wtx, wty)
+				}
+				a.Inv.Add(id, 1)
 				d.best[a], d.fish[a] = oz, id
 				a.Say(pickAmb(w, "Got one! A beauty!", "Look at the size of it!", "That'll take some beating!")+" "+capFirst(weightStr(oz))+"!", 2.5)
-			} else if a.BubbleT <= 0 {
-				a.Say(pickAmb(w, "Tiddler. Back you go.", "Not big enough.", "Hm. Small."), 2)
+			} else {
+				w.releaseFish(a, id, wtx, wty)
+				if a.BubbleT <= 0 {
+					a.Say(pickAmb(w, "Tiddler. Back you go.", "Not big enough.", "Hm. Small."), 2)
+				}
 			}
 		}, nil))
 	act.Until = until
 	return act
-}
-
-// derbyNPCBite: what takes a villager's bait from the bank in autumn.
-func (w *World) derbyNPCBite() ItemID {
-	r := w.Rng.Float() * 11
-	switch {
-	case r < 5:
-		return IFish
-	case r < 8:
-		return IPerch
-	case r < 10.5:
-		return ISalmon
-	}
-	return IPike
 }
 
 // derbyWeighIn: at two bells, the fish on the steelyard and the purse

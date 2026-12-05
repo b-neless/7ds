@@ -24,8 +24,9 @@ func TestFishWeights(t *testing.T) {
 	}
 	w := newTestWorld(t)
 	for i := 0; i < 200; i++ {
-		if s, f := w.fishWeight(ISalmon), w.fishWeight(IFish); s < 64 || s > 240 || f < 4 || f > 20 {
-			t.Fatalf("salmon %d oz, fish %d oz", s, f)
+		s, f := w.fishWeight(ISalmon), w.fishWeight(IFish)
+		if s < 35 || s > 560 || f < 2 || f > 150 {
+			t.Fatalf("salmon %d oz, trout %d oz", s, f)
 		}
 	}
 }
@@ -74,7 +75,7 @@ func TestWendDerby(t *testing.T) {
 		t.Fatalf("entering: %q, coins %d", msg, p.Coins)
 	}
 	w.Teleport(p, w.Over, d.table.X+TS, d.table.Y+TS)
-	w.derbyCatch(p, ILegendPike)
+	w.derbyCatch(p, ILegendPike, w.fishWeight(ILegendPike))
 	p.Inv.Add(ILegendPike, 1)
 	if p.P.DerbyBest < 560 {
 		t.Fatalf("the Old King weighed %d oz", p.P.DerbyBest)

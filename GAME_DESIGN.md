@@ -92,6 +92,7 @@ When caught, you choose: pay the fine, go to the cells (8 hours, stolen goods co
 
 - Shops hold real stock with targets. Prices range from 0.75× to 1.6× depending on scarcity. Opinion gives up to 15% off, or 30% on top if they dislike you.
 - Producers sell to each other (fish and vegetables to the tavern, firewood to the forge and bakery, herbs to the chapel).
+- Fish are stocks, not a loot table: every water holds counted fish of each kind, and the fisher's catch, the player's, the traps' and the derby's all come out of them. A reach fished hard gives fewer, smaller fish until spawning and fish moving in refill it; the fishers notice and respond.
 - The caravan restocks every third day at 10:00.
 
 ## Quests

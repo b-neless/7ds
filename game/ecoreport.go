@@ -3,6 +3,8 @@ package game
 import (
 	"fmt"
 	"strings"
+
+	e "github.com/b-neless/7ds/engine"
 )
 
 // NewEcosystem grows the country's animals for a world seed, without the
@@ -148,4 +150,49 @@ func (ec *Eco) PackDebug() string {
 		fmt.Fprintf(&b, "[r%d n%d y%d fed%.2f st%.0f deer%d boar%d] ", s.reg, s.n, s.young, s.fed/float64(max(1, s.n)), s.store, d, bo)
 	}
 	return b.String()
+}
+
+// FishKeys: the kinds of fish, in order.
+func FishKeys() []string {
+	var out []string
+	for _, f := range Fishes {
+		out = append(out, f.Key)
+	}
+	return out
+}
+
+// FishCensusLine: one line of fish numbers (grown and growing, all
+// waters and the sea; the valley's Wend in brackets).
+func (ec *Eco) FishCensusLine() string {
+	var b strings.Builder
+	for fi, f := range Fishes {
+		all, valley := ec.fishCount(fi)
+		fmt.Fprintf(&b, "%s %d(%d) ", f.Key, all, valley)
+	}
+	return b.String()
+}
+
+// FishExtinct: the day a kind of fish died out, if it did.
+func (ec *Eco) FishExtinct(fi int) (int, bool) {
+	d, ok := ec.Extinct["fish:"+Fishes[fi].Key]
+	return d, ok
+}
+
+// Angle: a day's fishing in one reach, casts spread over the daylight
+// hours with a worm on the hook. Returns the fish landed (they're gone
+// from the water). For the long-run simulator's fishing pressure.
+func (ec *Eco) Angle(ri, casts int, r *e.Rand) int {
+	got := 0
+	s := ec.season(ec.Day)
+	for c := 0; c < casts; c++ {
+		h := 6 + c%14
+		fc := FishCast{Region: ri, Hour: h, Season: s, Light: lightAt(float64(h), 6, 19), Bait: IWorm}
+		if !r.Chance(ec.BiteChance(fc)) {
+			continue
+		}
+		if fi := ec.HookFish(fc, r); fi >= 0 {
+			got += ec.TakeFish(ri, fi, 1)
+		}
+	}
+	return got
 }

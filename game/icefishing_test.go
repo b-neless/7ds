@@ -69,10 +69,11 @@ func TestIceFishing(t *testing.T) {
 	}
 	// what bites: winter fish only, burbot in the dark
 	night, day := map[ItemID]int{}, map[ItemID]int{}
+	w.Clock += 3 * 60 // full dark
 	for i := 0; i < 400; i++ {
 		night[w.FishCatch(p)]++
 	}
-	w.Clock += 18 * 60 // noon tomorrow-ish: a fresh look in daylight
+	w.Clock += 15 * 60 // noon tomorrow-ish: a fresh look in daylight
 	for w.Hour() != 12 {
 		w.Clock += 60
 	}
@@ -84,7 +85,7 @@ func TestIceFishing(t *testing.T) {
 			t.Fatalf("summer fish under the ice: %v", c)
 		}
 	}
-	if night[IBurbot] < 80 || day[IBurbot] >= night[IBurbot] || night[IPerch] == 0 || night[IPike] == 0 {
+	if night[IBurbot] < 80 || day[IBurbot] >= night[IBurbot] || day[IPerch]+day[IPike] == 0 {
 		t.Fatalf("night %v, day %v", night, day)
 	}
 	// overnight a skin of ice closes it

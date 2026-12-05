@@ -213,15 +213,14 @@ func (w *World) iceFisherSteps(a *Actor, s *Object) []*Step {
 			a.Say(pickAmb(w, "Cold enough to freeze the line.", "They're down there. Sulking.", "Burbot after dark. Worth the chill."), 2.5)
 		}
 	}, func(w *World, a *Actor) bool {
-		if w.Rng.Chance(0.55) {
-			id := IFish
-			if r := w.Rng.Float(); r < 0.35 {
-				id = IPerch
-			} else if r < 0.5 && (w.Hour() >= 16 || w.Hour() < 8) {
-				id = IBurbot
+		got := 0
+		for cast := 0; cast < 3; cast++ {
+			if id, _ := w.npcCast(a, s.Map, tx, ty, 0.8); id != INone {
+				a.Inv.Add(id, 1)
+				got++
 			}
-			a.Inv.Add(id, 1)
 		}
+		w.tallyFishing(s.Map, tx, ty, 3, got)
 		return true
 	}))
 	return st

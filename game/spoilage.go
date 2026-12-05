@@ -45,8 +45,11 @@ func paintSpoiledIcon(m *Img, id ItemID) bool {
 // (normal survival, spring or autumn). Zero keeps.
 func perishRate(id ItemID) float64 {
 	switch id {
-	case IFish, IPerch, IPike, IEel, ISalmon, IBurbot:
+	case IFish, IPerch, IPike, IEel, ISalmon, IBurbot, IRoach, IBream, ITench, ICarp, IChub, IGudgeon, IMinnow,
+		IGrayling, ISturgeon, ICrayfish, IChar, IGlimmerdace, IBogjaw:
 		return 0.25
+	case IFriedFish, ICrayfishTails:
+		return 0.12
 	case IRabbitMeat, IVenison, IBoarMeat:
 		return 0.2
 	case IMilk:

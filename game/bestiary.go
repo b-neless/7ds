@@ -243,11 +243,15 @@ func (w *World) bestiaryRows() ([]string, []int) {
 		rows = append(rows, label)
 		idx = append(idx, si)
 	}
-	return rows, idx
+	fr, fi := w.fishRows()
+	return append(rows, fr...), append(idx, fi...)
 }
 
 // bestiaryPage: what the bestiary says of a species.
 func (w *World) bestiaryPage(si int) (title string, lines []string) {
+	if si < 0 {
+		return w.fishPage(-1 - si)
+	}
 	sp := Species[si]
 	n := w.beastNote(sp.Key)
 	ec := w.Eco

@@ -217,6 +217,9 @@ func (m *CraftMenu) Update(g *Game) bool {
 		if r.N > 1 {
 			label += fmt.Sprintf(" x%d", r.N)
 		}
+		if sameOut(r, m.St) {
+			label += " (" + recipeInputs(r) + ")"
+		}
 		items = append(items, label)
 		off = append(off, !r.canMake(a) && !w.Admin.On(CheatInstantCraft))
 	}
@@ -454,4 +457,30 @@ func (w *World) objAtTile(m *Map, x, y int) *Object {
 		}
 	}
 	return nil
+}
+
+// sameOut: another recipe at this station makes the same thing.
+func sameOut(r Recipe, st Station) bool {
+	n := 0
+	for _, o := range Recipes {
+		if o.Station == st && o.Out == r.Out {
+			n++
+		}
+	}
+	return n > 1
+}
+
+// recipeInputs: "3 gudgeon", "1 striped perch".
+func recipeInputs(r Recipe) string {
+	var parts []string
+	for _, id := range sortedItems(r.In) {
+		n := r.In[id]
+		name := lower(Items[id].Name)
+		if n > 1 {
+			parts = append(parts, fmt.Sprintf("%d %s", n, name))
+		} else {
+			parts = append(parts, name)
+		}
+	}
+	return strings.Join(parts, ", ")
 }

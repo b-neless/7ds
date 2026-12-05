@@ -80,6 +80,8 @@ type PlayerData struct {
 	LeptFire                                        bool // ever
 	Rumours                                         []RumourNote
 	Bestiary                                        map[string]*BeastNote `json:",omitempty"` // bestiary.go
+	Angling                                         map[string]*FishNote  `json:",omitempty"` // fishing.go: the fish you've landed
+	Live                                            []LiveFish            `json:",omitempty"` // fish in your keepnet, still alive
 	beastSeen                                       map[int32]bool
 	Injury                                          Injuries
 	Age                                             float64 // years
@@ -392,6 +394,7 @@ type Interactable struct {
 	Act   *Actor
 	Door  *Building // a locked door
 	Ice   bool      // a sheet of ice to cut a fishing hole in
+	Bank  bool      // open water to cast into from the bank
 	X, Y  float64
 }
 
@@ -495,6 +498,12 @@ func (w *World) FindInteract(a *Actor) *Interactable {
 		if tx, ty, ok := w.iceAhead(a); ok {
 			x, y := tileCenter(tx, ty)
 			best = &Interactable{Label: "Cut a fishing hole", Ice: true, X: x, Y: y}
+		}
+	}
+	if best == nil && a.Map == w.Over && !a.Map.At(a.TileXY()).IsWater() {
+		if tx, ty, ok := w.fishTileAhead(a); ok && w.iceHoleAhead(a) == nil {
+			x, y := tileCenter(tx, ty)
+			best = &Interactable{Label: "Fish here", Bank: true, X: x, Y: y}
 		}
 	}
 	return best

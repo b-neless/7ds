@@ -174,6 +174,21 @@ const (
 	ISpoiled
 	IFleece
 	IWorm
+	IRoach
+	IBream
+	ITench
+	ICarp
+	IChub
+	IGudgeon
+	IMinnow
+	IGrayling
+	ISturgeon
+	ICrayfish
+	IChar
+	IGlimmerdace
+	IBogjaw
+	IFriedFish
+	ICrayfishTails
 	NumItems
 )
 

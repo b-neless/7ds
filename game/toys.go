@@ -59,17 +59,32 @@ func (w *World) openGround(a *Actor, rad int) (float64, float64, bool) {
 	m := w.Over
 	tx, ty := a.TileXY()
 	r := w.Rng
-	for k := 0; k < 60; k++ {
-		x, y := tx+r.Intn(2*rad+1)-rad, ty+r.Intn(2*rad+1)-rad
-		ok := true
-		for dy := -2; dy <= 2 && ok; dy++ {
-			for dx := -2; dx <= 2 && ok; dx++ {
-				ok = m.In(x+dx, y+dy) && m.At(x+dx, y+dy) == TGrass && m.Walkable(x+dx, y+dy) && m.BldAt(x+dx, y+dy) < 0
+	open := func(x, y int) bool {
+		for dy := -2; dy <= 2; dy++ {
+			for dx := -2; dx <= 2; dx++ {
+				if !(m.In(x+dx, y+dy) && m.At(x+dx, y+dy) == TGrass && m.Walkable(x+dx, y+dy) && m.BldAt(x+dx, y+dy) < 0) {
+					return false
+				}
 			}
 		}
-		if ok {
+		return true
+	}
+	for k := 0; k < 60; k++ {
+		x, y := tx+r.Intn(2*rad+1)-rad, ty+r.Intn(2*rad+1)-rad
+		if open(x, y) {
 			cx, cy := tileCenter(x, y)
 			return cx, cy, true
+		}
+	}
+	// no luck at random: the nearest open patch within reach
+	for d := 1; d <= rad; d++ {
+		for dy := -d; dy <= d; dy++ {
+			for dx := -d; dx <= d; dx++ {
+				if (abs(dx) == d || abs(dy) == d) && open(tx+dx, ty+dy) {
+					cx, cy := tileCenter(tx+dx, ty+dy)
+					return cx, cy, true
+				}
+			}
 		}
 	}
 	return 0, 0, false

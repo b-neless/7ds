@@ -1,6 +1,10 @@
 package game
 
-import e "github.com/b-neless/7ds/engine"
+import (
+	"math"
+
+	e "github.com/b-neless/7ds/engine"
+)
 
 // Mist and dew. On still mornings from spring to autumn a low mist lies
 // on the Wend at first light, drifting slowly over the water and thinning
@@ -91,6 +95,9 @@ func (w *World) fishRising() {
 		x, y := p.X+r.FRange(-300, 300), p.Y+r.FRange(-170, 170)
 		if t := m.At(int(x)/TS, int(y)/TS); t != TWater && t != TDeep {
 			continue
+		}
+		if ec := w.Eco; ec != nil && !r.Chance(math.Min(1, ec.surfaceFeeders(w.ecoRegionAt(m, x, y), w.lightNow(), w.Season())*1.2)) {
+			return // few fish in this water to rise
 		}
 		w.Parts = append(w.Parts, &Particle{Kind: PRing, Map: m, X: x, Y: y, Z: 0, Life: 1.4, Max: 1.4, Size: 2, Col: 0xd8ecff})
 		w.EmitAmb(m, PSplash, x, y, 0, 2, 0xc0e0ff)

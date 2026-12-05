@@ -221,6 +221,15 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Every creature in the valley is a living record of the part of the valley it stands in; a part emptied of rabbits shows none; dens, warrens and nests are on the map and describe themselves | `TestEcoLiveCreaturesAreRecords` | **Passed** |
 | Killing a deer kills its record and makes the other deer of that part of the valley warier | `TestEcoCaution` | **Passed** |
 | A solitary unmarried adult (and only a few villagers at most) has reason to live apart; they make camp in the woods away from houses, fell real trees, build a shelter, sleep at it, and the home's history and residency survive a save; the hermit's bedroll isn't mistaken for the player's | `TestHermitBuildsAHome` | **Passed** |
+| A century of the waters left alone: no kind of fish dies out, every Wend kind is still in the valley, the salmon still run up it in autumn, and the moor's peat pools stay fishless | `TestFishStocksPersist` | **Passed** |
+| Eight years of hard angling in the valley cut its trout and perch and the yearly catch; fifteen years' rest brings them back from spawning and fish moving in, with no restocking | `TestOverfishingAndRecovery` | **Passed** |
+| Netting every sturgeon that runs up the rivers wipes them out within decades, the loss is noted, and none come back in thirty years more | `TestSturgeonCanBeLost` | **Passed** |
+| Cut-off tarns hold different fish in different worlds | `TestTarnsDifferByWorld` | **Passed** |
+| Landing a fish takes exactly that fish out of its reach (nothing else changes); it's logged in the bestiary with its weight and place, the list shows it, and fishing skill grows | `TestCatchTakesFromWater` | **Passed** |
+| Facing open water from any bank offers "Fish here" and casts into that reach; facing dry land doesn't | `TestFishFromAnyBank` | **Passed** |
+| Fish stocks in every water and the sea survive a save exactly; an older save without them gets its waters stocked | `TestFishSaveLoad` | **Passed** |
+| A fresh fish let go at the water rejoins its reach and is noted as released; one kept too long can't be | `TestCatchAndRelease` | **Passed** |
+| Thin catches make the fishers close the worst-fished reach with a notice; they keep off it, mind you fishing it, and open it again when its time is up | `TestFishersRestAPoorReach` | **Passed** |
 | No in-game text (items, books, dialogue, notices) mentions industrial, modern or science-fiction things; the setting stays strictly medieval | `TestStaysMedieval` | **Passed** |
 | Gil's flock has one ram, lambs a season after autumn tupping with both parents on the herdbook and a coat between theirs, draws lambs smaller, sells down to ten in autumn, and loses a very old ewe to age | `TestFlockBreeds` | **Passed** |
 | Your hens with a cockerel go broody and hatch chicks; the chicks and their lines survive a save; Gil buys the young you bred | `TestHensHatch` | **Passed** |

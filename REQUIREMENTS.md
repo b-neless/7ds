@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
+Totals: Done 41, Ongoing 4, Open 1263, Partial 971.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -260,7 +260,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | SIN1 | NPC appearance editor | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | SIN1 | NPC personality editor | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | SIN1 | NPC memory editor | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| SIN1 | NPC relationship editor | Partial | Rowboats on the river; no ships or sea |
+| SIN1 | NPC relationship editor | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | SIN1 | NPC control commands | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | | **6. NPC SPAWNING AND POPULATION CONTROL** | | |
 | | **7. MAGIC AND RACE ADMINISTRATION** | | |
@@ -346,7 +346,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | SIN2 | Immortal Witness | Open |  |
 | SIN2 | World Architect | Open |  |
 | SIN2 | Event Creator | Open |  |
-| SIN2 | Relationship Manipulator | Partial | Rowboats on the river; no ships or sea |
+| SIN2 | Relationship Manipulator | Open |  |
 | SIN2 | Memory Vision | Open |  |
 | SIN2 | Soul Transfer | Open |  |
 | SIN2 | Hidden Observer | Open |  |
@@ -372,7 +372,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | | **SECTION 3 — COMPLETE ART DIRECTION** | | |
 | LR1 | 3.1 Camera and perspective | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | LR1 | 3.2 Pixel-art quality | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR1 | 3.3 Character sprite construction | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| LR1 | 3.3 Character sprite construction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | LR1 | 3.4 Animation library | Partial | Books and libraries |
 | LR1 | 3.5 Environmental animation | Open |  |
 | LR1 | 3.6 Lighting | Partial | Day/night lighting, lamps, fires, moon |
@@ -407,15 +407,15 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | LR1 | 9.4 Daily routines | Open |  |
 | LR1 | 9.5 NPC interactions | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | LR1 | 9.6 NPC memories | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LR1 | 9.7 NPC relationships | Partial | Rowboats on the river; no ships or sea |
+| LR1 | 9.7 NPC relationships | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | LR1 | 9.8 NPC conversations | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | LR1 | 9.9 Rumours and information networks | Partial | Gossip spreads knowledge; overheard rumours page |
 | LR1 | 9.10 NPC persistence | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | | **SECTION 10 — SOCIAL LIFE AND RELATIONSHIPS** | | |
-| LR1 | 10.1 Friendship | Partial | Rowboats on the river; no ships or sea |
+| LR1 | 10.1 Friendship | Open |  |
 | LR1 | 10.2 Romance | Partial | Romance (adults only), proposals, weddings |
 | LR1 | 10.3 Marriage and family | Partial | Romance (adults only), proposals, weddings |
-| LR1 | 10.4 Mentorship | Partial | Rowboats on the river; no ships or sea |
+| LR1 | 10.4 Mentorship | Open |  |
 | | **SECTION 11 — RACES, BLOODLINES AND SUPERNATURAL DEVELOPMENT** | | |
 | LR1 | 11.1 Fairy development | Open |  |
 | LR1 | 11.2 Giant development | Open |  |
@@ -459,9 +459,9 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | LR1 | 16.5 Economic events | Open |  |
 | | **SECTION 17 — JOBS AND OCCUPATIONS** | | |
 | | **SECTION 18 — HOUSING AND PROPERTY** | | |
-| LR1 | 18.1 Building system | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| LR1 | 18.1 Building system | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | LR1 | 18.2 Functional furniture | Open |  |
-| LR1 | 18.3 Household simulation | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| LR1 | 18.3 Household simulation | Open |  |
 | | **SECTION 19 — CRAFTING AND RESOURCE GATHERING** | | |
 | LR1 | 19.1 Resource gathering | Open |  |
 | LR1 | 19.2 Crafting professions | Open |  |
@@ -492,7 +492,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | | **SECTION 26 — FAME AND SOCIAL RECOGNITION** | | |
 | LR1 | 26.1 Famous encounters | Open |  |
 | | **SECTION 27 — POLITICS AND KINGDOMS** | | |
-| LR1 | 27.1 Leadership | Partial | Rowboats on the river; no ships or sea |
+| LR1 | 27.1 Leadership | Open |  |
 | LR1 | 27.2 Player influence | Open |  |
 | LR1 | 27.3 Wars | Open |  |
 | | **SECTION 28 — WEATHER AND NATURAL DISASTERS** | | |
@@ -557,7 +557,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | LR1 | 46.5 Festivals and culture | Partial | Festivals, derby, midsummer fire, longnight |
 | LR1 | 46.6 Entertainment | Open |  |
 | LR1 | 46.7 Collecting and hobbies | Open |  |
-| LR1 | 46.8 Architecture and construction professions | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| LR1 | 46.8 Architecture and construction professions | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | LR1 | 46.9 Inheritance and dynasties | Partial | Family tree page, succession, inheritance, ancestors |
 | LR1 | 46.10 Rare world encounters | Open |  |
 | | **SECTION 47 — GAME MODES AND REPLAYABILITY** | | |
@@ -690,7 +690,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | | **100X DEFINITIVE ARTISTIC RECONSTRUCTION, RENDERING ENGINEERING, ASSET PRODUCTION, INTERFACE DESIGN & VISUAL QUALITY MASTER SPECIFICATION** | | |
 | | **PART I — UNDERSTANDING THE PROJECT AND THE VISUAL PROBLEM** | | |
 | LR3 | 1. Complete project context | Open |  |
-| LR3 | 2. Understand why the latest build is still visually incorrect | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| LR3 | 2. Understand why the latest build is still visually incorrect | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | LR3 | 3. Definitive visual target | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | LR3 | 4. Distinguish technical rendering from artistic quality | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | | **PART II — RENDERING ARCHITECTURE AND TECHNICAL INVESTIGATION** | | |
@@ -745,7 +745,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | LR3 | 47. Lighting direction within artwork | Partial | Day/night lighting, lamps, fires, moon |
 | LR3 | 48. Material recognition | Open |  |
 | | **PART IX — TERRAIN AND NATURAL ENVIRONMENTS** | | |
-| LR3 | 49. Reconstruct grass textures | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| LR3 | 49. Reconstruct grass textures | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | LR3 | 50. Terrain transition assets | Open |  |
 | LR3 | 51. Pathway design | Open |  |
 | LR3 | 52. Cobblestone improvement | Open |  |
@@ -755,15 +755,15 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | LR3 | 56. Vegetation placement | Open |  |
 | LR3 | 57. Environmental variety | Open |  |
 | | **PART X — ARCHITECTURE AND ENVIRONMENTAL DEPTH** | | |
-| LR3 | 58. Building reconstruction | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| LR3 | 58. Building reconstruction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | LR3 | 59. Architectural proportions | Open |  |
 | LR3 | 60. Modular architectural components | Open |  |
-| LR3 | 61. Building texture quality | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| LR3 | 61. Building texture quality | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | LR3 | 62. Architectural decoration | Open |  |
 | LR3 | 63. Regional architecture | Open |  |
 | | **PART XI — HANDCRAFTED WORLD COMPOSITION** | | |
 | LR3 | 64. Understand composition | Open |  |
-| LR3 | 65. Reconstruct Thistledown's visual identity | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| LR3 | 65. Reconstruct Thistledown's visual identity | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | LR3 | 66. Market square | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
 | LR3 | 67. Residential streets | Open |  |
 | LR3 | 68. Forest composition | Open |  |
@@ -893,7 +893,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 |---|---|---|---|
 | | **PART I — THE DEFINITIVE VISION** | | |
 | LR4 | 1. Project identity and overarching objective | Open |  |
-| LR4 | 2. Relationship to previous specifications | Partial | Rowboats on the river; no ships or sea |
+| LR4 | 2. Relationship to previous specifications | Open |  |
 | LR4 | 3. Core design philosophy | Open |  |
 | | **PART II — ADVANCED NPC INTELLIGENCE** | | |
 | LR4 | 4. Persistent NPC identity architecture | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
@@ -934,7 +934,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | LR4 | 33. Adult relationships and romance | Partial | Romance (adults only), proposals, weddings |
 | LR4 | 34. Family traditions | Partial | Family tree page, succession, inheritance, ancestors |
 | LR4 | 35. Family reputation and dynasties | Partial | Family tree page, succession, inheritance, ancestors |
-| LR4 | 36. Adoption and changing households | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| LR4 | 36. Adoption and changing households | Open |  |
 | LR4 | 37. Aging and life stages | Open |  |
 | LR4 | 38. Inheritance and succession | Partial | Family tree page, succession, inheritance, ancestors |
 | LR4 | 39. Generational continuity | Open |  |
@@ -942,8 +942,8 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | LR4 | 40. Ordinary schools | Open |  |
 | LR4 | 41. Magical academies | Partial | Innate magic: 6 affinities with environmental effects and mastery |
 | LR4 | 42. Universities and scholarly institutions | Open |  |
-| LR4 | 43. Apprenticeship system | Partial | Rowboats on the river; no ships or sea |
-| LR4 | 44. Teaching and mentorship | Partial | Rowboats on the river; no ships or sea |
+| LR4 | 43. Apprenticeship system | Open |  |
+| LR4 | 44. Teaching and mentorship | Open |  |
 | LR4 | 45. Qualifications and professional reputation | Open |  |
 | LR4 | 46. Occupation depth | Open |  |
 | | **PART VI — COMPLETE MAGIC RECONSTRUCTION AND EXPANSION** | | |
@@ -996,18 +996,18 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | LR4 | 91. World seed identity | Open |  |
 | | **PART IX — KINGDOMS, POLITICS AND DIPLOMACY** | | |
 | LR4 | 92. Political entities | Open |  |
-| LR4 | 93. Leadership and government | Partial | Rowboats on the river; no ships or sea |
+| LR4 | 93. Leadership and government | Open |  |
 | LR4 | 94. Royal succession | Open |  |
 | LR4 | 95. Royal courts | Open |  |
-| LR4 | 96. Political relationships | Partial | Rowboats on the river; no ships or sea |
+| LR4 | 96. Political relationships | Open |  |
 | LR4 | 97. Diplomacy | Open |  |
 | LR4 | 98. Laws and regional legal differences | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
 | LR4 | 99. Taxation and government budgets | Open |  |
 | LR4 | 100. Public approval | Open |  |
 | LR4 | 101. Political instability | Open |  |
 | LR4 | 102. Warfare simulation | Open |  |
-| LR4 | 103. Peace and reconstruction | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
-| LR4 | 104. Player leadership | Partial | Rowboats on the river; no ships or sea |
+| LR4 | 103. Peace and reconstruction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LR4 | 104. Player leadership | Open |  |
 | LR4 | 105. Establishing a settlement | Open |  |
 | LR4 | 106. Political legacy | Open |  |
 | | **PART X — COMPLETE ECONOMY AND TRADE** | | |
@@ -1017,7 +1017,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | LR4 | 110. Merchant inventories | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
 | LR4 | 111. Trade routes | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
 | LR4 | 112. Regional specialisation | Open |  |
-| LR4 | 113. Business ownership | Partial | Rowboats on the river; no ships or sea |
+| LR4 | 113. Business ownership | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
 | LR4 | 114. Employment contracts and wages | Open |  |
 | LR4 | 115. Banking and financial services | Open |  |
 | LR4 | 116. Multiple currencies | Open |  |
@@ -1055,7 +1055,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | LR4 | 145. Item identity | Open |  |
 | LR4 | 146. Legendary weapons | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
 | LR4 | 147. Family heirlooms | Partial | Family tree page, succession, inheritance, ancestors |
-| LR4 | 148. Equipment craftsmanship | Partial | Rowboats on the river; no ships or sea |
+| LR4 | 148. Equipment craftsmanship | Open |  |
 | LR4 | 149. Equipment history | Partial | Generated history and chronicle of events |
 | LR4 | 150. Collectors and museums | Open |  |
 | | **PART XIV — DYNAMIC EVENTS AND EMERGENT STORIES** | | |
@@ -1063,7 +1063,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | LR4 | 152. Event chains | Open |  |
 | LR4 | 153. Personal story arcs | Open |  |
 | LR4 | 154. Dynamic quests | Partial | Main questline prologue and emergent personal requests |
-| LR4 | 155. Quest ownership and competition | Partial | Rowboats on the river; no ships or sea |
+| LR4 | 155. Quest ownership and competition | Partial | Festivals, derby, midsummer fire, longnight |
 | LR4 | 156. Multiple outcomes | Open |  |
 | LR4 | 157. Consequence propagation | Open |  |
 | LR4 | 158. Natural disasters | Open |  |
@@ -1189,7 +1189,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | LR5 | 5. CAMERA ENGINEERING | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | LR5 | 6. RESOLUTION AND PIXEL INTEGRITY | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | LR5 | 7. ESTABLISH A MEASURABLE VISUAL SCALE SYSTEM | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR5 | 8. COMPLETELY RECONSTRUCT CHARACTER ARTWORK | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| LR5 | 8. COMPLETELY RECONSTRUCT CHARACTER ARTWORK | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | LR5 | 9. MODULAR CHARACTER ART PIPELINE | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | LR5 | 10. CHARACTER DIRECTIONAL ANIMATION | Open |  |
 | LR5 | 11. CHARACTER SHADOWS AND GROUND CONTACT | Open |  |
@@ -1201,10 +1201,10 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | LR5 | 17. TERRAIN HEIGHT AND ELEVATION | Open |  |
 | LR5 | 18. VEGETATION ART DIRECTION | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | LR5 | 19. NATURAL ENVIRONMENT COMPOSITION | Open |  |
-| LR5 | 20. RECONSTRUCT THISTLEDOWN'S VISUAL DESIGN | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| LR5 | 20. RECONSTRUCT THISTLEDOWN'S VISUAL DESIGN | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | LR5 | 21. THISTLEDOWN VISUAL COMPOSITION REQUIREMENTS | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | LR5 | 22. INTERIOR RENDERING ARCHITECTURE | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR5 | 23. THE GILDED KETTLE INTERIOR RECONSTRUCTION | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| LR5 | 23. THE GILDED KETTLE INTERIOR RECONSTRUCTION | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | LR5 | 24. INTERIOR FURNITURE ARTWORK | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | LR5 | 25. WATER RENDERING | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | LR5 | 26. LIGHTING SYSTEM | Partial | Day/night lighting, lamps, fires, moon |
@@ -1213,7 +1213,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | LR5 | 29. ENVIRONMENTAL ANIMATION | Open |  |
 | LR5 | 30. DEPTH SORTING AND OCCLUSION | Open |  |
 | LR5 | 31. ORIGINAL MEDIEVAL UI DESIGN LANGUAGE | Partial | DS-style windows, HUD, dialogue, menus |
-| LR5 | 32. HUD RECONSTRUCTION | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| LR5 | 32. HUD RECONSTRUCTION | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | LR5 | 33. HOTBAR ARTWORK AND FUNCTIONALITY | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | LR5 | 34. TYPOGRAPHY AND READABILITY | Open |  |
 | LR5 | 35. DIALOGUE PRESENTATION | Partial | DS-style windows, HUD, dialogue, menus |
@@ -1261,11 +1261,11 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | LR6 | 5. Create a sprite analysis utility | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | LR6 | 6. Understand canvas size versus visible character size | Open |  |
 | LR6 | 7. Analyse character anatomy in pixel units | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR6 | 8. Study silhouette construction | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
-| LR6 | 9. Study head construction | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| LR6 | 8. Study silhouette construction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LR6 | 9. Study head construction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | LR6 | 10. Study facial pixel placement | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | LR6 | 11. Study hairstyles | Open |  |
-| LR6 | 12. Study torso construction | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| LR6 | 12. Study torso construction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | LR6 | 13. Study legs and feet | Open |  |
 | LR6 | 14. Study outlines | Open |  |
 | LR6 | 15. Study colour palettes | Open |  |
@@ -1274,7 +1274,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | | **PART III — MASTER CHARACTER RECONSTRUCTION** | | |
 | LR6 | 18. Establish an isolated reference comparison | Open |  |
 | LR6 | 19. Create a definitive original master character | Open |  |
-| LR6 | 20. Build the character pixel by pixel | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| LR6 | 20. Build the character pixel by pixel | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | LR6 | 21. Use actual pixel matrices when appropriate | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | LR6 | 22. Compare the master character properly | Open |  |
 | LR6 | 23. Master character refinement | Open |  |
@@ -1286,8 +1286,8 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | LR6 | 28. Movement speed and animation timing | Open |  |
 | | **PART V — EXPAND THE MASTER STYLE ACROSS THE POPULATION** | | |
 | LR6 | 29. Establish a reusable artistic framework | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR6 | 30. Build multiple original body templates | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
-| LR6 | 31. Build modular original artwork | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| LR6 | 30. Build multiple original body templates | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LR6 | 31. Build modular original artwork | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | LR6 | 32. Create character variation through design | Open |  |
 | LR6 | 33. Preserve existing NPC identities | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
 | LR6 | 34. Apply the style everywhere | Open |  |
@@ -1298,31 +1298,31 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | LR6 | 38. Calibrate projection using actual geometry | Open |  |
 | | **PART VII — TERRAIN ARTISTIC RECONSTRUCTION** | | |
 | LR6 | 39. Study authentic grass artwork | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR6 | 40. Correct tall grass construction | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| LR6 | 40. Correct tall grass construction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | LR6 | 41. Create a complete tall grass tileset | Open |  |
 | LR6 | 42. Flowers and small vegetation | Open |  |
 | LR6 | 43. Ground transition analysis | Open |  |
 | LR6 | 44. Terrain texture consistency | Open |  |
 | | **PART VIII — VEGETATION AND ENVIRONMENTAL OBJECTS** | | |
-| LR6 | 45. Study original tree construction | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| LR6 | 45. Study original tree construction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | LR6 | 46. Establish master vegetation assets | Open |  |
 | LR6 | 47. Tree placement and occlusion | Open |  |
 | | **PART IX — BUILDINGS AND ARCHITECTURAL GEOMETRY** | | |
-| LR6 | 48. Study original building presentation | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| LR6 | 48. Study original building presentation | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | LR6 | 49. Create a definitive original medieval cottage | Open |  |
 | LR6 | 50. Study architectural texture placement | Open |  |
 | LR6 | 51. Expand the architecture standard | Open |  |
 | | **PART X — INTERIOR GRAPHICAL STUDY** | | |
 | LR6 | 52. Do not assume every interior uses the outdoor camera | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | LR6 | 53. Correct the current interior problems | Open |  |
-| LR6 | 54. Reconstruct the Gilded Kettle | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| LR6 | 54. Reconstruct the Gilded Kettle | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | | **PART XI — PALETTE AND LIGHTING STUDY** | | |
 | LR6 | 55. Compare complete scene palettes | Open |  |
 | LR6 | 56. Understand visual hierarchy | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | LR6 | 57. Lighting consistency | Partial | Day/night lighting, lamps, fires, moon |
 | | **PART XII — PROFESSIONAL ARTWORK TOOLS AND PIPELINE** | | |
 | LR6 | 58. Preserve the existing Go rendering engine where suitable | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| LR6 | 59. Build useful tools with available capabilities | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| LR6 | 59. Build useful tools with available capabilities | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | LR6 | 60. Preserve editable asset files | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
 | LR6 | 61. Separate references from production artwork | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | | **PART XIII — VISUAL VALIDATION SYSTEM** | | |
@@ -1362,7 +1362,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 |---|---|---|---|
 | GFX2 | 1. Rendering architecture | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | GFX2 | 2. Completely improve the character artwork | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| GFX2 | 3. Rebuild environmental artwork | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| GFX2 | 3. Rebuild environmental artwork | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | GFX2 | 4. Redesign Thistledown | Open |  |
 | GFX2 | 5. Improve interiors | Open |  |
 | GFX2 | 6. Lighting and atmosphere | Partial | Day/night lighting, lamps, fires, moon |
@@ -1380,7 +1380,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | DPLOCK | 1. Camera and perspective | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | DPLOCK | 2. Environment graphics | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | DPLOCK | 3. Character graphics | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| DPLOCK | 4. Buildings and interiors | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| DPLOCK | 4. Buildings and interiors | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | DPLOCK | 5. Colour, lighting and atmosphere | Partial | Day/night lighting, lamps, fires, moon |
 | DPLOCK | 6. Interface design | Partial | DS-style windows, HUD, dialogue, menus |
 | DPLOCK | 7. Consistency requirements | Open |  |
@@ -1394,10 +1394,10 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | PIXEL | 1. Study the original artwork | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | PIXEL | 2. Measure it | Open |  |
 | PIXEL | 3. Understand it | Open |  |
-| PIXEL | 4. Rebuild one original EVERWOVEN master character using those rules | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| PIXEL | 4. Rebuild one original EVERWOVEN master character using those rules | Open |  |
 | PIXEL | 5. Compare it directly against the reference | Open |  |
 | PIXEL | 6. Refine until it actually feels right | Open |  |
-| PIXEL | 7. Then apply that same quality and construction logic to the rest of the game | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| PIXEL | 7. Then apply that same quality and construction logic to the rest of the game | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | PIXEL | 1. Canvas size | Open |  |
 | PIXEL | 2. Visible character size | Open |  |
 | PIXEL | 3. Head width and height | Open |  |
@@ -1465,13 +1465,13 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | ECO | 10. Animal intelligence and memory | Partial | Learned caution of people, inherited from mothers, fading; no individual spatial memory yet |
 | ECO | 11. Genetics and inheritance | Done | Six traits with costs, mixing, mutation, rare markings, inbreeding effects; farm animals bred across generations |
 | ECO | 12. Domestication and ownership | Partial | Sheep, goats, hens breed across generations with a herdbook; taming wild animals of the ecology still to do |
-| ECO | 13. Entire animal kingdom | Partial | 8 ecology species (target 250) |
+| ECO | 13. Entire animal kingdom | Partial | 8 land species and 19 kinds of fish (target 250) |
 | ECO | 14. Complete off-screen simulation | Done | 19 regions simulated daily; the valley shown at level of detail |
 | ECO | 15. Environmental consequences | Partial | Felled trees reduce browse (valley re-measured daily); droughts, hard winters, mast years; no fire or construction effects yet |
 | ECO | 16. Wildlife discovery and research | Done | Bestiary journal tab (TestBestiary) |
 | ECO | 17. SIN integration | Done | eco census/species/inspect/ancestry/log/fertility/accelerate/cull/introduce |
 | ECO | 18. Mandatory simulation tests | Partial | Ecology tests in TEST_REPORT.md; long runs in ECOSYSTEM_REPORT.md; not every listed scenario yet |
-| ECO | 19. Integration with existing systems | Partial | Hunting, wolves, raids, hedgehogs, ducks, saves, bestiary integrated; fishing still separate |
+| ECO | 19. Integration with existing systems | Partial | Hunting, wolves, raids, hedgehogs, ducks, fishing, traps, derby, saves and bestiary integrated; fish and land animals don't eat each other yet |
 | ECO | 20. Fundamental philosophy | Open |  |
 
 ## ENV3D: Complete environmental 2.5D and 3D graphical reconstruction
@@ -1523,14 +1523,14 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | | **VOLUME IV — SECRETS, PRIVACY AND HIDDEN KNOWLEDGE** | | |
 | WWL | 21. Genuine personal secrets | Open |  |
 | WWL | 22. Separate truth from individual knowledge | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| WWL | 23. Secret ownership | Partial | Rowboats on the river; no ships or sea |
+| WWL | 23. Secret ownership | Open |  |
 | WWL | 24. NPCs hiding possessions | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | WWL | 25. Reasons for hiding things | Open |  |
 | WWL | 26. Forgotten stashes | Open |  |
 | WWL | 27. Secret rooms and architectural concealment | Open |  |
 | WWL | 28. Evidence-based discovery | Open |  |
 | WWL | 29. Rumours and misinformation | Partial | Gossip spreads knowledge; overheard rumours page |
-| WWL | 30. Confidential relationships | Partial | Rowboats on the river; no ships or sea |
+| WWL | 30. Confidential relationships | Open |  |
 | WWL | 31. Secrets that die with people | Open |  |
 | | **VOLUME V — DIGGING, EXCAVATION AND THE WORLD BENEATH YOUR FEET** | | |
 | WWL | 32. Universal excavation system | Partial | Treasure maps and digging strongboxes; no persistent underground layers yet |
@@ -1575,14 +1575,14 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | WWL | 69. Dragons and world destruction | Open |  |
 | WWL | 70. Social reaction to a rediscovered dragon | Open |  |
 | WWL | 71. Reputation and historical significance | Open |  |
-| WWL | 72. Dragon ownership is not absolute | Partial | Rowboats on the river; no ships or sea |
+| WWL | 72. Dragon ownership is not absolute | Open |  |
 | WWL | 73. Dragon reproduction | Open |  |
 | WWL | 74. NPC dragon riders | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | WWL | 75. Historical extinction remains possible | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
 | | **VOLUME VIII — UNRESTRICTED HABITATION AND WORLD CONSTRUCTION** | | |
-| WWL | 76. Homes can exist anywhere suitable | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
-| WWL | 77. NPC construction capability | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
-| WWL | 78. Treehouses and elevated settlements | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| WWL | 76. Homes can exist anywhere suitable | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| WWL | 77. NPC construction capability | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| WWL | 78. Treehouses and elevated settlements | Open |  |
 | WWL | 79. Underground habitation | Partial | Hermits build and live in their own homes out in the country with full histories (habitation.go); see CHAT-6 |
 | WWL | 80. Refugee settlements | Open |  |
 | WWL | 81. Isolated communities | Open |  |
@@ -1620,7 +1620,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | WWL | 111. Political freedom | Open |  |
 | WWL | 112. Found new governments | Open |  |
 | WWL | 113. Political legitimacy | Open |  |
-| WWL | 114. Leadership succession | Partial | Rowboats on the river; no ships or sea |
+| WWL | 114. Leadership succession | Open |  |
 | WWL | 115. Diplomacy | Open |  |
 | WWL | 116. Political secrets | Open |  |
 | WWL | 117. Local laws | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
@@ -1659,7 +1659,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | WWL | 147. Physical books and documents | Partial | Books and libraries |
 | WWL | 148. Conflicting historical sources | Open |  |
 | WWL | 149. Schools and academies | Open |  |
-| WWL | 150. Apprenticeships | Partial | Rowboats on the river; no ships or sea |
+| WWL | 150. Apprenticeships | Open |  |
 | | **VOLUME XIV — LANGUAGES, CULTURES AND BELIEFS** | | |
 | WWL | 151. Cultural development | Open |  |
 | WWL | 152. Language knowledge | Open |  |
@@ -1724,7 +1724,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | WWL | 205. NPCs react to persistent consequences | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | WWL | 206. Become historically important or remain ordinary | Open |  |
 | | **VOLUME XXI — SIMULATION ENGINE ARCHITECTURE** | | |
-| WWL | 207. Build interoperable systems rather than isolated features | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| WWL | 207. Build interoperable systems rather than isolated features | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | WWL | 208. Stable identifiers | Open |  |
 | WWL | 209. Action requirement system | Open |  |
 | WWL | 210. Intent, commitment and execution | Open |  |
@@ -1749,7 +1749,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | WWL | 227. Preserve the original graphical direction | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
 | WWL | 228. Visual representation of individual differences | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | WWL | 229. Dragon artwork and animation | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| WWL | 230. Construction representation | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| WWL | 230. Construction representation | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | WWL | 231. Archaeology interface | Partial | DS-style windows, HUD, dialogue, menus |
 | WWL | 232. Personal journal | Partial | Journal: quests, people, calendar, cases, codex, bestiary, chronicle, rumours, family, deeds, letters |
 | WWL | 233. Item history interface | Partial | Generated history and chronicle of events |
@@ -1887,22 +1887,22 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | FREE | 78. Legendary disappearances and returns | Open |  |
 | FREE | 79. Famous family names | Partial | Family tree page, succession, inheritance, ancestors |
 | FREE | 80. Naming conventions | Open |  |
-| FREE | 81. Renowned houses | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| FREE | 81. Renowned houses | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | FREE | 82. Family disgrace | Partial | Family tree page, succession, inheritance, ancestors |
 | FREE | 83. Biographies and books about individuals | Partial | Books and libraries |
 | FREE | 84. Songs and stories | Open |  |
 | FREE | 85. Statues, monuments and celebrations | Partial | Festivals, derby, midsummer fire, longnight |
 | | **VOLUME IX — COMPLETE HOUSEHOLDS, FAMILY LIFE AND SOCIAL BEHAVIOUR** | | |
-| FREE | 86. Houses must contain genuine households | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| FREE | 86. Houses must contain genuine households | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | FREE | 87. Individual bedrooms | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | FREE | 88. Shared family meals | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| FREE | 89. Household responsibilities | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| FREE | 89. Household responsibilities | Open |  |
 | FREE | 90. Personal privacy | Open |  |
 | FREE | 91. Changing clothes and private routines | Open |  |
-| FREE | 92. Adult romantic relationships | Partial | Rowboats on the river; no ships or sea |
+| FREE | 92. Adult romantic relationships | Open |  |
 | FREE | 93. Physical affection | Open |  |
 | FREE | 94. Marriage | Partial | Romance (adults only), proposals, weddings |
-| FREE | 95. Adult infidelity and relationship conflict | Partial | Rowboats on the river; no ships or sea |
+| FREE | 95. Adult infidelity and relationship conflict | Open |  |
 | FREE | 96. Divorce and separation | Open |  |
 | FREE | 97. Social gatherings | Open |  |
 | | **VOLUME X — PREGNANCY, BIRTH, INFANCY AND CHILDHOOD** | | |
@@ -1957,13 +1957,13 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | | **VOLUME XIV — SURVIVAL EXPEDITIONS AND LONG-DISTANCE TRAVEL** | | |
 | FREE | 143. Travel should feel substantial | Open |  |
 | FREE | 144. Travelling groups | Open |  |
-| FREE | 145. Group leadership | Partial | Rowboats on the river; no ships or sea |
+| FREE | 145. Group leadership | Open |  |
 | FREE | 146. Expedition supplies | Open |  |
 | FREE | 147. Rest and sleeping | Open |  |
-| FREE | 148. Camp construction | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| FREE | 148. Camp construction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | FREE | 149. Group meals | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
 | FREE | 150. Companion mortality | Open |  |
-| FREE | 151. Changing group membership | Partial | Rowboats on the river; no ships or sea |
+| FREE | 151. Changing group membership | Open |  |
 | FREE | 152. Hiking and mountaineering | Partial | Horse care, trust and riding |
 | | **VOLUME XV — MASSIVE MOUNTAINS, MONASTERIES AND REMOTE CIVILISATIONS** | | |
 | FREE | 153. Monumental mountain ranges | Partial | Horse care, trust and riding |
@@ -2007,9 +2007,9 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | FREE | 188. Crew management | Open |  |
 | FREE | 189. Long voyages | Open |  |
 | FREE | 190. Storms at sea | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
-| FREE | 191. Shipwrecks | Partial | Rowboats on the river; no ships or sea |
+| FREE | 191. Shipwrecks | Open |  |
 | FREE | 192. Hopeless situations | Open |  |
-| FREE | 193. Shipwreck remains | Partial | Rowboats on the river; no ships or sea |
+| FREE | 193. Shipwreck remains | Open |  |
 | FREE | 194. Docks and harbours | Open |  |
 | FREE | 195. Docking fees and permissions | Open |  |
 | FREE | 196. Maritime trade | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
@@ -2024,17 +2024,17 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | FREE | 204. Underwater ruins | Open |  |
 | FREE | 205. Underwater habitation | Partial | Hermits build and live in their own homes out in the country with full histories (habitation.go); see CHAT-6 |
 | | **VOLUME XX — BUILDING, HOUSING AND COMPLETE CUSTOMISATION** | | |
-| FREE | 206. Build homes almost anywhere suitable | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
-| FREE | 207. Highly editable building systems | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| FREE | 206. Build homes almost anywhere suitable | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| FREE | 207. Highly editable building systems | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | FREE | 208. Multiple floors | Open |  |
-| FREE | 209. Treehouses | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
-| FREE | 210. Treehouse expansion | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| FREE | 209. Treehouses | Open |  |
+| FREE | 210. Treehouse expansion | Open |  |
 | FREE | 211. Furniture placement | Open |  |
-| FREE | 212. Persistent household storage | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| FREE | 212. Persistent household storage | Open |  |
 | FREE | 213. Personal decoration | Open |  |
-| FREE | 214. Hiring builders | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
-| FREE | 215. Collaborative construction | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
-| FREE | 216. Construction projects as real activities | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| FREE | 214. Hiring builders | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| FREE | 215. Collaborative construction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| FREE | 216. Construction projects as real activities | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | FREE | 217. Repair and deterioration | Open |  |
 | | **VOLUME XXI — MINING, LOGGING, TOOLS AND NATURAL RESOURCES** | | |
 | FREE | 218. Mining | Open |  |
@@ -2085,7 +2085,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | FREE | 259. Clothing production | Open |  |
 | FREE | 260. Anticipating demand | Open |  |
 | FREE | 261. Generosity | Open |  |
-| FREE | 262. Clothing ownership and storage | Partial | Rowboats on the river; no ships or sea |
+| FREE | 262. Clothing ownership and storage | Open |  |
 | FREE | 263. Clothing damage | Open |  |
 | | **VOLUME XXVI — FIRE, WETNESS AND ENVIRONMENTAL MATERIALS** | | |
 | FREE | 264. Fire as a genuine environmental system | Open |  |
@@ -2130,7 +2130,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | FREE | 299. Bullying and social exclusion | Open |  |
 | FREE | 300. Personality development | Open |  |
 | | **VOLUME XXXI — HOMELESSNESS, POVERTY, CHARITY AND SOCIAL MOBILITY** | | |
-| FREE | 301. Homeless individuals | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| FREE | 301. Homeless individuals | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | FREE | 302. Survival without a permanent home | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |
 | FREE | 303. Charitable organisations | Open |  |
 | FREE | 304. Generosity and gifts | Open |  |
@@ -2209,7 +2209,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | FREE | 371. Abandoned projects | Open |  |
 | FREE | 372. Seasonal migration of communities | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
 | FREE | 373. Pilgrimages | Open |  |
-| FREE | 374. Discovering former homes | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| FREE | 374. Discovering former homes | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | FREE | 375. Historical maps becoming obsolete | Open |  |
 | | **VOLUME XXXVIII — SIMULATION ARCHITECTURE AND SYSTEM INTEGRATION** | | |
 | FREE | 376. Universal entity model | Open |  |
@@ -2236,15 +2236,15 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | FREE | 396. Historical remains test | Partial | Acceptance tests in TEST_REPORT.md |
 | FREE | 397. Famous family test | Partial | Family tree page, succession, inheritance, ancestors |
 | FREE | 398. Legendary return test | Partial | Acceptance tests in TEST_REPORT.md |
-| FREE | 399. Complete household test | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| FREE | 399. Complete household test | Partial | Acceptance tests in TEST_REPORT.md |
 | FREE | 400. Childhood development test | Partial | Villager births, naming days, children's games; no playable childhood yet |
 | FREE | 401. Expedition test | Partial | Acceptance tests in TEST_REPORT.md |
 | FREE | 402. Mountain exploration test | Partial | Horse care, trust and riding |
 | FREE | 403. Severe weather test | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
 | FREE | 404. River hydrology test | Partial | Acceptance tests in TEST_REPORT.md |
 | FREE | 405. Ship voyage test | Partial | Rowboats on the river; no ships or sea |
-| FREE | 406. Shipwreck test | Partial | Rowboats on the river; no ships or sea |
-| FREE | 407. Treehouse construction test | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| FREE | 406. Shipwreck test | Partial | Acceptance tests in TEST_REPORT.md |
+| FREE | 407. Treehouse construction test | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | FREE | 408. Farming and breeding test | Partial | Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do |
 | FREE | 409. Animal breeding test | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
 | FREE | 410. Adaptive village test | Partial | Acceptance tests in TEST_REPORT.md |
@@ -2254,7 +2254,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | FREE | 414. Rewind test | Partial | Acceptance tests in TEST_REPORT.md |
 | FREE | 415. Rarity frequency test | Partial | Acceptance tests in TEST_REPORT.md |
 | | **VOLUME XL — DEVELOPMENT QUALITY, PERFORMANCE AND COMPLETION** | | |
-| FREE | 416. Build real mechanics | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| FREE | 416. Build real mechanics | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | FREE | 417. Complete vertical functionality | Open |  |
 | FREE | 418. Test interconnected systems | Partial | Acceptance tests in TEST_REPORT.md |
 | FREE | 419. Maintain practical performance | Open |  |
@@ -2322,7 +2322,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | BAL | 43. Ordinary changes | Open |  |
 | BAL | 44. Extraordinary changes | Open |  |
 | BAL | 45. Reunions | Open |  |
-| BAL | 46. Maintaining relationships from afar | Partial | Rowboats on the river; no ships or sea |
+| BAL | 46. Maintaining relationships from afar | Open |  |
 | | **PART VII — RAVENS, MESSENGERS AND REGIONAL NEWS** | | |
 | BAL | 47. Trained messenger birds | Partial | Post: letters, gifts, writing to villagers; no messenger birds yet |
 | BAL | 48. Message delivery | Open |  |
@@ -2350,13 +2350,13 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | BAL | 67. Equip companions | Open |  |
 | BAL | 68. Companions retain independence | Open |  |
 | BAL | 69. Protection of employers | Open |  |
-| BAL | 70. Relationships beyond employment | Partial | Rowboats on the river; no ships or sea |
+| BAL | 70. Relationships beyond employment | Open |  |
 | | **PART XI — MULTIPLE ADULT PARTNERS AND MARRIAGE CUSTOMS** | | |
 | BAL | 71. Diverse marriage traditions | Partial | Romance (adults only), proposals, weddings |
 | BAL | 72. Individual preferences | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| BAL | 73. Existing relationship agreements | Partial | Rowboats on the river; no ships or sea |
-| BAL | 74. Complex households | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
-| BAL | 75. Relationship conflict and cooperation | Partial | Rowboats on the river; no ships or sea |
+| BAL | 73. Existing relationship agreements | Open |  |
+| BAL | 74. Complex households | Open |  |
+| BAL | 75. Relationship conflict and cooperation | Open |  |
 | BAL | 76. Marriage ceremonies | Partial | Romance (adults only), proposals, weddings |
 | | **PART XII — PREVENTING A CONSTANTLY CHAOTIC WORLD** | | |
 | BAL | 77. Separate possibility from probability | Open |  |
@@ -2377,7 +2377,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | § | Requirement | Status | Notes |
 |---|---|---|---|
 | | **THE ART OF LIVING, LEARNING AND LEAVING A LEGACY** | | |
-| LEGACY | MASTER EXPANSION — MARTIAL ARTS, FIGHTING STYLES, APPRENTICESHIPS, PERSONAL IDENTITY, NATURAL BEAUTY, CULTURAL DEVELOPMENT, DISCOVERY AND GENERATIONAL LEGACIES | Partial | Rowboats on the river; no ships or sea |
+| LEGACY | MASTER EXPANSION — MARTIAL ARTS, FIGHTING STYLES, APPRENTICESHIPS, PERSONAL IDENTITY, NATURAL BEAUTY, CULTURAL DEVELOPMENT, DISCOVERY AND GENERATIONAL LEGACIES | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
 | | **SUPREME DEVELOPMENT DIRECTIVE** | | |
 | | **VOLUME I — PERMANENT WORLD SETTING RESTRICTIONS** | | |
 | LEGACY | 1. Strictly medieval fantasy forever | Done | Permanent constraint, enforced by TestStaysMedieval (scans every piece of in-game text for anachronisms); no technology tree exists |
@@ -2414,8 +2414,8 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | LEGACY | 30. Individual student aptitude | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | LEGACY | 31. Apprentices may surpass their masters | Open |  |
 | LEGACY | 32. Multiple teachers | Open |  |
-| LEGACY | 33. Teacher-student relationships | Partial | Rowboats on the river; no ships or sea |
-| LEGACY | 34. Interrupted apprenticeships | Partial | Rowboats on the river; no ships or sea |
+| LEGACY | 33. Teacher-student relationships | Open |  |
+| LEGACY | 34. Interrupted apprenticeships | Open |  |
 | LEGACY | 35. A master's death | Open |  |
 | | **VOLUME IV — CREATING ORIGINAL FIGHTING STYLES** | | |
 | LEGACY | 36. Players can invent disciplines | Open |  |
@@ -2471,7 +2471,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | LEGACY | 82. Personal nicknames | Open |  |
 | LEGACY | 83. Visiting friends | Open |  |
 | LEGACY | 84. Hospitality | Open |  |
-| LEGACY | 85. House guests | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| LEGACY | 85. House guests | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | | **VOLUME IX — COMPLETE CONVERSATION EXPANSION** | | |
 | LEGACY | 86. Conversations based on actual lives | Open |  |
 | LEGACY | 87. Ask about fighting styles | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
@@ -2545,7 +2545,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | LEGACY | 148. Ambitions can survive individuals | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | LEGACY | 149. Family research projects | Partial | Family tree page, succession, inheritance, ancestors |
 | LEGACY | 150. Multi-generational expeditions | Open |  |
-| LEGACY | 151. Long construction projects | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| LEGACY | 151. Long construction projects | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | LEGACY | 152. Project abandonment | Open |  |
 | LEGACY | 153. Family obligations and freedom | Partial | Family tree page, succession, inheritance, ancestors |
 | | **VOLUME XVII — TRADITIONS, FESTIVALS AND CULTURAL MEMORY** | | |
@@ -2563,7 +2563,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | LEGACY | 164. Preserving ordinary possessions | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
 | LEGACY | 165. Writing wills | Open |  |
 | LEGACY | 166. Borrowing possessions | Open |  |
-| LEGACY | 167. Recognisable craftsmanship | Partial | Rowboats on the river; no ships or sea |
+| LEGACY | 167. Recognisable craftsmanship | Open |  |
 | LEGACY | 168. Artisan marks | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | LEGACY | 169. Personal diaries | Open |  |
 | LEGACY | 170. Commissioning portraits | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
@@ -2671,35 +2671,35 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 |---|---|---|---|
 | | **COMPLETE FISHING, AQUATIC ECOSYSTEMS, ANIMAL INTERACTION AND COMPANIONSHIP EXPANSION** | | |
 | | **PART I — COMPLETE FISHING SYSTEM** | | |
-| FISH | 1. Fishing anywhere suitable | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
-| FISH | 2. Actual fish populations | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
-| FISH | 3. Extensive fish species | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
-| FISH | 4. Species-specific characteristics | Open |  |
+| FISH | 1. Fishing anywhere suitable | Partial | Any bank of the Wend, boats over deep water, holes in the ice; marsh, fen, brook and tarn waters are simulated but beyond the map; the moor's peat pools hold no fish; no sea coast in this world yet |
+| FISH | 2. Actual fish populations | Done | 19 kinds of fish live as stocks in every water (fry, young, grown, mean age, condition); rods, traps, ice holes and derby pegs take from them (fish.go) |
+| FISH | 3. Extensive fish species | Partial | 19 kinds (trout, perch, eel, salmon, pike, burbot, roach, bream, tench, carp, chub, gudgeon, minnow, grayling, sturgeon, crayfish, char, and the original glimmerdace and bogjaw); freshwater only so far |
+| FISH | 4. Species-specific characteristics | Done | Each kind: waters, temperature, depth, diet, average and greatest size, lifespan, maturity, spawning season and grounds, migration, baits, feeding hours, food value and price |
 | FISH | 5. Fishing equipment | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
 | FISH | 6. Crafting fishing equipment | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
 | FISH | 7. Fishing bait | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
 | FISH | 8. Gathering bait naturally | Open |  |
 | FISH | 9. Bait condition | Open |  |
 | FISH | 10. Actual casting | Open |  |
-| FISH | 11. Waiting for fish | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
-| FISH | 12. Fish behaviour | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 11. Waiting for fish | Partial | A cast waits; some bite fast, some never: nothing is guaranteed |
+| FISH | 12. Fish behaviour | Partial | Takes depend on numbers, condition, light, season, rain, bright days, depth, ice and bait; no reaction to disturbance yet |
 | FISH | 13. Bites and reeling | Open |  |
-| FISH | 14. Fish sizes | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 14. Fish sizes | Done | Weights come from the stock's mean age and condition: hard-fished water gives younger, smaller fish; bests recorded in the bestiary |
 | FISH | 15. Legendary fish | Done | The Old King of the Wend: one persistent fish, gone once caught |
-| FISH | 16. Fishing skill | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 16. Fishing skill | Partial | Fishing skill grows by practice: longer casts, more bites, fewer lost fish; NPC fishers learn from their own catches by reach, not a shared skill yet |
 | FISH | 17. Fishing teachers | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
-| FISH | 18. Weather and seasonal effects | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
-| FISH | 19. Visible aquatic activity | Open |  |
-| FISH | 20. Fishing from boats | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
-| FISH | 21. Commercial fishing | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
-| FISH | 22. Overfishing | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
-| FISH | 23. Fish reproduction | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 18. Weather and seasonal effects | Partial | Per kind: season, dawn and dusk, rain, bright summer days, ice; no wind, clarity, water level or tides yet |
+| FISH | 19. Visible aquatic activity | Partial | Rises follow the numbers of surface-feeding fish; glimmerdace shoals glow at night by their numbers; no fish visible under the water yet |
+| FISH | 20. Fishing from boats | Partial | Rowboats reach the deep water and its fish; no ships or expeditions |
+| FISH | 21. Commercial fishing | Partial | The village fisher sells real catches to the tavern; no boats, crews, markets or exports yet |
+| FISH | 22. Overfishing | Partial | Catches thin the stocks; fishers track catches by reach, move to better water, put small fish back, and close the worst-fished reach for the spawning with a notice; no fish farms yet |
+| FISH | 23. Fish reproduction | Done | Spawning seasons and grounds, fry and young, maturity, mortality; salmon and sturgeon run from the sea, eels go down to it; felled banks and hard winters spoil spawning |
 | FISH | 24. Fish farming | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
 | FISH | 25. Keeping fish at home | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
-| FISH | 26. Live capture and release | Open |  |
-| FISH | 27. Preparing caught fish | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 26. Live capture and release | Done | Fish stay alive in the keepnet for a while and can be let go at the water; derby anglers put back all but their best; released fish rejoin that reach |
+| FISH | 27. Preparing caught fish | Partial | Eaten raw or cooked at a campfire (grilled trout, fried fish, crayfish tails, smoked eel), sold, kept in a pantry, spoiling by season; not yet used as bait |
 | FISH | 28. Fishing competitions | Done | The Wend Derby |
-| FISH | 29. Fishing journals | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 29. Fishing journals | Done | Bestiary fish pages: landed, released and lost, best weight with where and when, baits and hours that worked; unknown kinds stay locked |
 | FISH | 30. Unusual catches | Open |  |
 | | **PART II — COMPLETE ANIMAL INTERACTION** | | |
 | FISH | 31. Animals are individuals | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
@@ -2708,8 +2708,8 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | FISH | 34. Animal body language | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
 | FISH | 35. Friendly animals | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
 | FISH | 36. Hostile and fearful animals | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 37. Individual relationships | Partial | Rowboats on the river; no ships or sea |
-| FISH | 38. Building trust | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| FISH | 37. Individual relationships | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| FISH | 38. Building trust | Partial | Pets and strays can be petted; trust gates it; no defensive reactions yet |
 | FISH | 39. Animal memory | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
 | FISH | 40. Feeding animals | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
 | FISH | 41. Playing with animals | Partial | Fetch with dogs |
@@ -2748,13 +2748,13 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | FISH | 71. Peaceful fishing atmosphere | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
 | | **PART VI — BALANCING AND SIMULATION TESTING** | | |
 | FISH | 72. Normal animal behaviour | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 73. Sustainable fish populations | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 73. Sustainable fish populations | Done | 100- and 1,000-year runs with and without fishing pressure (TestFishStocksPersist, TestOverfishingAndRecovery, ECOSYSTEM_REPORT.md) |
 | FISH | 74. Meaningful fishing difficulty | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
 | FISH | 75. Animal relationship test | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
 | FISH | 76. Hostile animal interaction test | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 77. Fishing persistence test | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 77. Fishing persistence test | Done | TestCatchTakesFromWater, TestFishSaveLoad, TestSturgeonCanBeLost |
 | FISH | 78. Animal lifetime test | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 79. NPC fishing test | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 79. NPC fishing test | Done | Fishers, derby anglers, ice holes and traps fish the same stocks (TestWendDerby, TestFishersRestAPoorReach, TestFishTrap) |
 | FISH | 80. SIN administration | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
 | FISH | 81. Full integration | Open |  |
 
@@ -2781,14 +2781,14 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | ZOO | 14. Purchasing animals | Partial | Hens, cockerels, nanny and billy goats bought from Gil with lines on the herdbook |
 | | **PART III — FOUNDING A MEDIEVAL ZOO** | | |
 | ZOO | 15. Establish wildlife parks | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 16. Genuine zoo construction | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
-| ZOO | 17. Zoo ownership | Partial | Rowboats on the river; no ships or sea |
+| ZOO | 16. Genuine zoo construction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| ZOO | 17. Zoo ownership | Open |  |
 | ZOO | 18. Starting small | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | ZOO | 19. NPC-created zoos | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | ZOO | 20. Different reasons for establishing zoos | Open |  |
 | | **PART IV — ACTUAL ANIMAL HABITATS AND WELFARE** | | |
 | ZOO | 21. Species-specific habitats | Open |  |
-| ZOO | 22. Natural habitat construction | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| ZOO | 22. Natural habitat construction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | ZOO | 23. Animal happiness and stress | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
 | ZOO | 24. Feeding schedules | Open |  |
 | ZOO | 25. Drinking water | Open |  |
@@ -2814,7 +2814,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | ZOO | 43. Free wildlife parks | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
 | ZOO | 44. Zoo workers | Open |  |
 | ZOO | 45. Animal keepers | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 46. Keeper relationships | Partial | Rowboats on the river; no ships or sea |
+| ZOO | 46. Keeper relationships | Open |  |
 | ZOO | 47. Visitor experiences | Open |  |
 | ZOO | 48. Rare animal attractions | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
 | ZOO | 49. Visitor reviews and reputation | Open |  |
@@ -2844,7 +2844,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | ZOO | 70. School visits | Open |  |
 | ZOO | 71. Famous animals | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
 | ZOO | 72. Animal memorials | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 73. Generational zoo ownership | Partial | Rowboats on the river; no ships or sea |
+| ZOO | 73. Generational zoo ownership | Open |  |
 | ZOO | 74. Abandoned zoos | Open |  |
 | | **PART X — SIN ADMINISTRATION AND ANIMAL MANAGEMENT** | | |
 | ZOO | 75. Animal location inspection | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
@@ -2860,7 +2860,7 @@ Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 | | **PART XII — BALANCING AND FUNCTIONAL VALIDATION** | | |
 | ZOO | 84. Zoos should generally function normally | Open |  |
 | ZOO | 85. Animal autonomy | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 86. Construction test | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| ZOO | 86. Construction test | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | ZOO | 87. Animal escape test | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
 | ZOO | 88. Zoo economy test | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
 | ZOO | 89. Breeding test | Partial | Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do |

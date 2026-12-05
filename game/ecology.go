@@ -218,6 +218,9 @@ type EcoRegion struct {
 	foodQ                         [4]float64
 	volesFed                      float64
 	Carrion                       float64 // meat lying dead out here
+	Kind                          WaterKind
+	Fish                          []FishStock // what lives in its water
+	Wood0                         float64     // the woods along its banks at the start
 }
 
 // EcoClimate: what kind of year it is. Some summers are droughts, some
@@ -234,6 +237,8 @@ type EcoYear struct {
 	Pop, Valley                  []int
 	Births, Starved, Killed, Old []int
 	Ill, Hunted, Other           []int
+	FishPop, FishValley          []int   `json:",omitempty"` // fish big enough to catch, at the year's end
+	FishCaught                   []int   `json:",omitempty"` // taken on lines, in traps and nets
 	Grass                        float64 // the year's mean standing food, all regions
 	Browse, Bugs, Pond, Carrion  float64 `json:",omitempty"`
 	Clim                         EcoClimate
@@ -242,8 +247,9 @@ type EcoYear struct {
 // Eco: the whole living country.
 type Eco struct {
 	Day      int
-	Epoch    int        // the country day on the world's day 0
-	Clim     EcoClimate // this year's weather, as the animals feel it
+	Epoch    int         // the country day on the world's day 0
+	Clim     EcoClimate  // this year's weather, as the animals feel it
+	Sea      []FishStock // the sea-run fish while they're at sea
 	Rng      e.Rand
 	Regions  []*EcoRegion
 	Animals  []*Animal

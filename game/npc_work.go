@@ -761,8 +761,8 @@ func (w *World) fisherLoop(_ *World, a *Actor) []*Step {
 	if st := w.hawkSteps(a, "Fish stall", 2); st != nil && w.Rng.Chance(0.7) {
 		return st
 	}
-	if a.Inv.Count(IFish) >= 4 && w.Hour() >= 13 {
-		return w.deliverSteps(a, nil, []ItemID{IFish}, w.BuildingByKind(BTavern), 6)
+	if fishInBag(a) >= 4 && w.Hour() >= 13 {
+		return w.deliverSteps(a, nil, fishItems(), w.BuildingByKind(BTavern), 6)
 	}
 	spots := w.ObjectsOf(w.Over, OFishSpot)
 	if w.flooding() && a.NPC.Home != nil {
@@ -777,22 +777,52 @@ func (w *World) fisherLoop(_ *World, a *Actor) []*Step {
 	if len(spots) == 0 {
 		return []*Step{waitS(10)}
 	}
+	// the reach that's been fishing best lately, now and then another to
+	// see how it's doing
+	ri := w.fishersReach()
 	s := spots[w.Rng.Intn(len(spots))]
 	if st := w.iceFisherSteps(a, s); st != nil {
 		return st
 	}
-	return []*Step{goObj(s, SpUse), useTick(AnFish, HRod, 40, func(w *World, a *Actor, dm float64) {
+	var st []*Step
+	var tx, ty int
+	if ri == w.ecoRegionAt(w.Over, s.X, s.Y) || ri < 0 {
+		tx, ty = spotWater(s)
+		st = append(st, goObj(s, SpUse))
+	} else {
+		bx, by, wx, wy, ok := w.bankIn(ri)
+		if !ok {
+			tx, ty = spotWater(s)
+			st = append(st, goObj(s, SpUse))
+		} else {
+			x, y := tileCenter(bx, by)
+			fx, fy := tileCenter(wx, wy)
+			tx, ty = wx, wy
+			st = append(st, goTo(w.Over, x, y), &Step{Kind: SFace, X: fx, Y: fy})
+		}
+	}
+	return append(st, useTick(AnFish, HRod, 40, func(w *World, a *Actor, dm float64) {
 		if w.Rng.Chance(dm * 0.2) {
 			dx, _ := dirVec(a.Dir)
 			w.Emit(a.Map, PSplash, a.X+dx*28, a.Y+4, 0, 2, 0xa0d0ff)
 		}
 	}, func(w *World, a *Actor) bool {
-		if w.Rng.Chance(0.65) {
-			a.Inv.Add(IFish, 1+w.Rng.Intn(2))
-			a.Say(pickStr(w, "There's a beauty.", "Got one!", "Supper for someone."), 2.5)
+		got := 0
+		for cast := 0; cast < 4; cast++ {
+			if id, _ := w.npcCast(a, w.Over, tx, ty, 0.9); id != INone {
+				a.Inv.Add(id, 1)
+				got++
+			}
+		}
+		w.tallyFishing(a.Map, tx, ty, 4, got)
+		switch {
+		case got >= 2:
+			a.Say(pickStr(w, "There's a beauty.", "Got one!", "Supper for someone.", "They're biting today."), 2.5)
+		case got == 0 && w.fishingPoor():
+			a.Say(pickStr(w, "Nothing. Again.", "The Wend's fished thin.", "Where've they all gone?"), 2.5)
 		}
 		return true
-	})}
+	}))
 }
 
 func (w *World) herbLoop(_ *World, a *Actor) []*Step {

@@ -249,6 +249,8 @@ func (w *World) newDay() {
 	}
 	w.forecastDay()
 	w.ducksDay()
+	w.fishTallyDay()
+	w.fishClosingDay()
 	w.goalsDay()
 	w.settlersDay()
 	if w.WeekDay() == 0 {

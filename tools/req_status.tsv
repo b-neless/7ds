@@ -12,13 +12,13 @@ ECO	Territories and social	Partial	Packs with dens and pack room, warrens, sound
 ECO	intelligence and memory	Partial	Learned caution of people, inherited from mothers, fading; no individual spatial memory yet
 ECO	Genetics and inheritance	Done	Six traits with costs, mixing, mutation, rare markings, inbreeding effects; farm animals bred across generations
 ECO	Domestication and ownership	Partial	Sheep, goats, hens breed across generations with a herdbook; taming wild animals of the ecology still to do
-ECO	Entire animal kingdom	Partial	8 ecology species (target 250)
+ECO	Entire animal kingdom	Partial	8 land species and 19 kinds of fish (target 250)
 ECO	off-screen simulation	Done	19 regions simulated daily; the valley shown at level of detail
 ECO	Environmental consequences	Partial	Felled trees reduce browse (valley re-measured daily); droughts, hard winters, mast years; no fire or construction effects yet
 ECO	Wildlife discovery and research	Done	Bestiary journal tab (TestBestiary)
 ECO	SIN integration	Done	eco census/species/inspect/ancestry/log/fertility/accelerate/cull/introduce
 ECO	Mandatory simulation tests	Partial	Ecology tests in TEST_REPORT.md; long runs in ECOSYSTEM_REPORT.md; not every listed scenario yet
-ECO	Integration with existing	Partial	Hunting, wolves, raids, hedgehogs, ducks, saves, bestiary integrated; fishing still separate
+ECO	Integration with existing	Partial	Hunting, wolves, raids, hedgehogs, ducks, fishing, traps, derby, saves and bestiary integrated; fish and land animals don't eat each other yet
 ENV3D	Extend genuine environmental geometry	Partial	Buildings, terrain, bridges, water and optional 3D trees are geometry; most props still sprites
 ENV3D	Trees and vegetation	Partial	Optional 3D tree meshes (Trees3D setting) and see-through canopies; branch geometry still to do
 ENV3D	Furniture	Open	Furniture is still drawn as sprites
@@ -41,9 +41,29 @@ LEGACY	Morning fog	Done	River mist at dawn
 LEGACY	Fireflies	Partial	Firefly particles on summer nights; not yet tied to habitat
 LEGACY	Migrating birds	Partial	Geese go over in spring and autumn; swallows; not yet part of the ecology
 LEGACY	Frozen lakes and rivers	Partial	The river freezes in winter; ice fishing; no ice crossing judgement yet
+FISH	Actual fish populations	Done	19 kinds of fish live as stocks in every water (fry, young, grown, mean age, condition); rods, traps, ice holes and derby pegs take from them (fish.go)
+FISH	Fishing anywhere suitable	Partial	Any bank of the Wend, boats over deep water, holes in the ice; marsh, fen, brook and tarn waters are simulated but beyond the map; the moor's peat pools hold no fish; no sea coast in this world yet
+FISH	Extensive fish species	Partial	19 kinds (trout, perch, eel, salmon, pike, burbot, roach, bream, tench, carp, chub, gudgeon, minnow, grayling, sturgeon, crayfish, char, and the original glimmerdace and bogjaw); freshwater only so far
+FISH	Species-specific characteristics	Done	Each kind: waters, temperature, depth, diet, average and greatest size, lifespan, maturity, spawning season and grounds, migration, baits, feeding hours, food value and price
+FISH	Fish behaviour	Partial	Takes depend on numbers, condition, light, season, rain, bright days, depth, ice and bait; no reaction to disturbance yet
+FISH	Fish sizes	Done	Weights come from the stock's mean age and condition: hard-fished water gives younger, smaller fish; bests recorded in the bestiary
+FISH	Fishing skill	Partial	Fishing skill grows by practice: longer casts, more bites, fewer lost fish; NPC fishers learn from their own catches by reach, not a shared skill yet
+FISH	Overfishing	Partial	Catches thin the stocks; fishers track catches by reach, move to better water, put small fish back, and close the worst-fished reach for the spawning with a notice; no fish farms yet
+FISH	Fish reproduction	Done	Spawning seasons and grounds, fry and young, maturity, mortality; salmon and sturgeon run from the sea, eels go down to it; felled banks and hard winters spoil spawning
+FISH	Live capture and release	Done	Fish stay alive in the keepnet for a while and can be let go at the water; derby anglers put back all but their best; released fish rejoin that reach
+FISH	Fishing journals	Done	Bestiary fish pages: landed, released and lost, best weight with where and when, baits and hours that worked; unknown kinds stay locked
+FISH	Visible aquatic activity	Partial	Rises follow the numbers of surface-feeding fish; glimmerdace shoals glow at night by their numbers; no fish visible under the water yet
+FISH	Sustainable fish populations	Done	100- and 1,000-year runs with and without fishing pressure (TestFishStocksPersist, TestOverfishingAndRecovery, ECOSYSTEM_REPORT.md)
+FISH	Fishing persistence test	Done	TestCatchTakesFromWater, TestFishSaveLoad, TestSturgeonCanBeLost
+FISH	NPC fishing test	Done	Fishers, derby anglers, ice holes and traps fish the same stocks (TestWendDerby, TestFishersRestAPoorReach, TestFishTrap)
+FISH	Commercial fishing	Partial	The village fisher sells real catches to the tavern; no boats, crews, markets or exports yet
+FISH	Waiting for fish	Partial	A cast waits; some bite fast, some never: nothing is guaranteed
+FISH	Weather and seasonal effects	Partial	Per kind: season, dawn and dusk, rain, bright summer days, ice; no wind, clarity, water level or tides yet
+FISH	Preparing caught fish	Partial	Eaten raw or cooked at a campfire (grilled trout, fried fish, crayfish tails, smoked eel), sold, kept in a pantry, spoiling by season; not yet used as bait
+FISH	Fishing from boats	Partial	Rowboats reach the deep water and its fish; no ships or expeditions
 FISH	Legendary fish	Done	The Old King of the Wend: one persistent fish, gone once caught
 FISH	Fishing competitions	Done	The Wend Derby
-FISH	Petting animals|Animals can refuse affection	Partial	Pets and strays can be petted; trust gates it; no defensive reactions yet
+FISH	Petting animals|Animals can refuse affection|Building trust	Partial	Pets and strays can be petted; trust gates it; no defensive reactions yet
 FISH	Stray animals	Done	Strays (dog, cat, fox) earn trust with feeding and can be adopted
 FISH	Naming animals	Done	Tamed pets are named; farm animals have names on the herdbook
 FISH	Playing with animals	Partial	Fetch with dogs
@@ -74,7 +94,7 @@ CHAT	CHAT-8$	Done	Permanent constraint, enforced by TestStaysMedieval; recorded 
 *	family|lineage|ancestr|inherit	Partial	Family tree page, succession, inheritance, ancestors
 *	pets?\b|dog|cat\b	Partial	Strays and pets (dog, cat, fox), fetch, care
 *	horse|mount|riding	Partial	Horse care, trust and riding
-*	boat|ship|sail	Partial	Rowboats on the river; no ships or sea
+*	\bboats?\b|\bships?\b|\bsail	Partial	Rowboats on the river; no ships or sea
 *	market|merchant|shop|business|economy|trade	Partial	Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices
 *	festival|celebrat|competition	Partial	Festivals, derby, midsummer fire, longnight
 *	magic|spell	Partial	Innate magic: 6 affinities with environmental effects and mastery
@@ -85,7 +105,7 @@ CHAT	CHAT-8$	Done	Permanent constraint, enforced by TestStaysMedieval; recorded 
 *	book|librar	Partial	Books and libraries
 *	save|load	Partial	Three slots, versioned JSON, atomic writes, backup recovery
 *	dig|excavat	Partial	Treasure maps and digging strongboxes; no persistent underground layers yet
-*	build|construct|house|home|dwelling	Partial	Player house ownership, furniture placement, village works; NPC construction still to do
+*	\bbuild(?!ing trust)|construct|\bhouses?\b|\bhomes?\b|dwelling	Partial	Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do
 *	npc|villager|inhabitant|individual	Partial	NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals
 *	history|chronicle	Partial	Generated history and chronicle of events
 *	sound|music|audio	Partial	Synthesised sound effects and captions, songs

@@ -53,7 +53,19 @@ func TestForagingAndFish(t *testing.T) {
 	if n == 0 || kinds[IMushroom]+kinds[IHazelnuts] != n {
 		t.Fatalf("autumn forage: %d %v", n, kinds)
 	}
-	// what bites depends on season, hour and water
+	// what bites depends on season, hour and water: from a bank spot,
+	// out of the fish that live in that reach
+	s := w.ObjectsOf(w.Over, OFishSpot)[0]
+	sx, sy := s.SpotPos(0)
+	w.Teleport(p, w.Over, sx, sy)
+	p.Dir = DirRight
+	if dirOfSpot(s) < 0 {
+		p.Dir = DirLeft
+	}
+	at := func(hour float64) {
+		w.Clock = float64(int(w.Clock/1440))*1440 + hour*60
+		w.ecoDay()
+	}
 	sample := func() map[ItemID]int {
 		got := map[ItemID]int{}
 		for i := 0; i < 400; i++ {
@@ -61,20 +73,27 @@ func TestForagingAndFish(t *testing.T) {
 		}
 		return got
 	}
-	w.Clock = float64(int(w.Clock/1440))*1440 + 12*60 // autumn noon
-	if got := sample(); got[ISalmon] == 0 || got[IPerch] == 0 || got[IEel] > 0 {
-		t.Fatalf("autumn noon: %v", got)
+	for w.Season() != 2 || w.SeasonDay() < 2 {
+		w.Clock += 1440
 	}
-	w.Clock = float64(int(w.Clock/1440))*1440 + 23*60
-	if got := sample(); got[IEel] == 0 {
-		t.Fatalf("night should bring eels: %v", got)
+	at(12) // autumn noon: the salmon are running
+	noon := sample()
+	if noon[ISalmon] == 0 || noon[IPerch] == 0 || noon[IFish] == 0 {
+		t.Fatalf("autumn noon: %v", noon)
+	}
+	at(23)
+	if night := sample(); night[IEel] < 30 || night[IEel] < noon[IEel]*3 {
+		t.Fatalf("night should bring the eels out: noon %v, night %v", noon, night)
 	}
 	for w.Season() != 3 {
 		w.Clock += 1440
 	}
-	w.Clock = float64(int(w.Clock/1440))*1440 + 12*60
-	if got := sample(); got[IFish] != 400 {
-		t.Fatalf("a winter noon from the bank is trout only: %v", got)
+	at(12)
+	got := sample()
+	warm := got[IEel] + got[ITench] + got[IBream] + got[ICarp] + got[IRoach]
+	cold := got[IFish] + got[IGrayling] + got[IPerch] + got[IBurbot] + got[IPike] + got[IChub]
+	if warm*8 > cold || got[ISalmon] > 0 {
+		t.Fatalf("a winter noon is for the cold-water fish: %v", got)
 	}
 	// pike from the boat on deep water
 	b := w.boats()[0]
@@ -88,8 +107,8 @@ func TestForagingAndFish(t *testing.T) {
 			}
 		}
 	}
-	if got := sample(); got[IPike] == 0 {
-		t.Fatalf("deep water from a boat should hold pike: %v", got)
+	if got := sample(); got[IPike]+got[IBurbot] == 0 {
+		t.Fatalf("deep water from a boat should hold pike and burbot: %v", got)
 	}
 	p.InBoat = nil
 	rows := logRows(p)

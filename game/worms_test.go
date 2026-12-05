@@ -42,12 +42,16 @@ func TestWormsAfterRain(t *testing.T) {
 		t.Fatalf("%d worms still out on a dry afternoon", n)
 	}
 	// a worm on the hook: better odds, and it's used up
-	if baitOdds(0.55, true) <= 0.55 || baitOdds(0.55, false) != 0.55 {
-		t.Fatal("bait makes no difference")
-	}
 	s := w.ObjectsOf(w.Over, OFishSpot)[0]
 	sx, sy := s.SpotPos(0)
 	w.Teleport(p, w.Over, sx, sy)
+	p.Dir = DirLeft
+	if dirOfSpot(s) > 0 {
+		p.Dir = DirRight
+	}
+	if c, ok := w.castFor(p, IWorm); !ok || w.eco().BiteChance(c) <= w.eco().BiteChance(FishCast{Region: c.Region, Hour: c.Hour, Season: c.Season, Bait: INone}) {
+		t.Fatal("bait makes no difference")
+	}
 	g.fishT = 0.0001
 	g.updatePlayer(1.0/60, false)
 	if p.Inv.Count(IWorm) != 0 {

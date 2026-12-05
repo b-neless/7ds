@@ -141,6 +141,8 @@ type SaveData struct {
 	EcoZ        []byte          `json:",omitempty"` // the country's animals (gzipped JSON EcoSave)
 	Herdbook    []*HerdRec      `json:",omitempty"`
 	Dwellings   []*Dwelling     `json:",omitempty"`
+	FishTally   [][2]float64    `json:",omitempty"`
+	FishClosed  map[int]int     `json:",omitempty"`
 	NextDwellID int             `json:",omitempty"`
 	NextLID     int             `json:",omitempty"`
 	eco         *EcoSave
@@ -241,6 +243,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.HayDay = w.HayDay
 	sd.Herdbook, sd.NextLID = w.Herdbook, w.NextLID
 	sd.Dwellings, sd.NextDwellID = w.Dwellings, w.NextDwellID
+	sd.FishTally, sd.FishClosed = w.FishTally, w.FishClosed
 	if w.Eco != nil {
 		z, err := packEco(w.Eco.save())
 		if err != nil {
@@ -598,6 +601,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 		w.Herdbook, w.NextLID = sd.Herdbook, sd.NextLID
 	}
 	w.Dwellings, w.NextDwellID = sd.Dwellings, sd.NextDwellID
+	w.FishTally, w.FishClosed = sd.FishTally, sd.FishClosed
 	w.restoreDwellings()
 	es, err := sd.ecoData()
 	if err != nil {

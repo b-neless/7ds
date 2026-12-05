@@ -1602,6 +1602,10 @@ func (m *InventoryMenu) Update(g *Game) bool {
 		in.Consume(e.AInteract)
 		g.UseItem(id)
 	}
+	if in.Pressed(e.ABlock) && fishOfItem(id) >= 0 {
+		in.Consume(e.ABlock)
+		g.W.Toast(g.W.ReleaseFish(a, id), 0x9ad0f0)
+	}
 	for i, act := range []e.Action{e.AHot1, e.AHot2, e.AHot3, e.AHot4, e.AHot5, e.AHot6, e.AHot7, e.AHot8, e.AHot9, e.AHot10} {
 		if in.Pressed(act) {
 			a.P.Hotbar[i] = id
@@ -1672,6 +1676,10 @@ func (m *InventoryMenu) Draw(g *Game, fb *Img) {
 		}
 		if l := keepsLine(ids[m.sel], g.W.Survival); l != "" {
 			fb.Text(dx, y, l, e.Hex(0xc8b890), 1)
+			y += 10
+		}
+		if g.W.canRelease(a, ids[m.sel]) {
+			fb.Text(dx, y, "Still alive in your keepnet: L to let it go.", e.Hex(0x9ad0f0), 1)
 		}
 	}
 	// stats
@@ -2220,7 +2228,7 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 			fb.Text(dx, 96+i*10, l, uiInk, 1)
 		}
 	case jtBestiary:
-		fb.Text(dx, 72, "The creatures of the country, as you've met them.", uiInk2, 1)
+		fb.Text(dx, 72, "The creatures of the country and its waters, as you've met them.", uiInk2, 1)
 		if m.l.sel < len(m.beasts) {
 			title, lines := w.bestiaryPage(m.beasts[m.l.sel])
 			fb.Text(dx, 88, title, uiSel, 1)

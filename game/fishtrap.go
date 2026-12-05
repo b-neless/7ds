@@ -66,12 +66,16 @@ func (w *World) fishTrapDay(o *Object) {
 	if o.Stage != 0 || o.Map.At(o.TX, o.TY) != TWater {
 		return // already full, or frozen in
 	}
-	r := w.amb()
-	if !r.Chance(0.6) {
+	ec := w.eco()
+	if ec == nil {
 		return
 	}
-	catch := []ItemID{IEel, IEel, IFish, IFish, IPerch}[r.Intn(5)]
-	o.Stage = int(catch)
+	ri := w.ecoRegionAt(o.Map, o.X, o.Y)
+	fi := ec.trapCatch(ri, w.amb())
+	if fi < 0 || ec.TakeFish(ri, fi, 1) == 0 {
+		return // nothing swam in: a trap in fished-out water stays empty
+	}
+	o.Stage = int(Fishes[fi].Item)
 	o.Art = fishTrapImg(true)
 }
 

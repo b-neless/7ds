@@ -44,7 +44,7 @@ func init() {
 
 // paintExtraIcon draws the icons for items defined outside items.go.
 func paintExtraIcon(m *Img, id ItemID) {
-	if paintPostIcon(m, id) || paintWildIcon(m, id) || paintGroomIcon(m, id) || paintLockIcon(m, id) || paintBugIcon(m, id) || paintTrapIcon(m, id) || paintCropIcon(m, id) || paintTreasureIcon(m, id) || paintArtisanIcon(m, id) || paintLostRingIcon(m, id) || paintLegendIcon(m, id) || paintBedrollIcon(m, id) || paintGoatIcon(m, id) || paintScarecrowIcon(m, id) || paintCampfireIcon(m, id) || paintFishTrapIcon(m, id) || paintWashIcon(m, id) || paintIceFishIcon(m, id) || paintSpoiledIcon(m, id) || paintFleeceIcon(m, id) || paintWormIcon(m, id) {
+	if paintPostIcon(m, id) || paintWildIcon(m, id) || paintGroomIcon(m, id) || paintLockIcon(m, id) || paintBugIcon(m, id) || paintTrapIcon(m, id) || paintCropIcon(m, id) || paintTreasureIcon(m, id) || paintArtisanIcon(m, id) || paintLostRingIcon(m, id) || paintLegendIcon(m, id) || paintBedrollIcon(m, id) || paintGoatIcon(m, id) || paintScarecrowIcon(m, id) || paintCampfireIcon(m, id) || paintFishTrapIcon(m, id) || paintWashIcon(m, id) || paintIceFishIcon(m, id) || paintSpoiledIcon(m, id) || paintFleeceIcon(m, id) || paintWormIcon(m, id) || paintFishKindIcon(m, id) {
 		return
 	}
 	fish := func(body, belly, fin uint32, long float64) {
@@ -135,47 +135,6 @@ func paintExtraIcon(m *Img, id ItemID) {
 
 // ---- fishing
 
-// FishCatch decides what bites, from the season, the hour and the water.
-func (w *World) FishCatch(a *Actor) ItemID {
-	if w.iceHoleAhead(a) != nil {
-		return w.IceCatch(a)
-	}
-	h := w.Hour()
-	s := w.Season()
-	deep := a.InBoat != nil && a.Map.At(int(a.X)/TS, int(a.Y)/TS) == TDeep
-	type bite struct {
-		id ItemID
-		wt float64
-	}
-	bites := []bite{{IFish, 5}}
-	if (s == 1 || s == 2) && h > 6 && h < 19 {
-		bites = append(bites, bite{IPerch, 3})
-	}
-	if h >= 21 || h < 4 {
-		bites = append(bites, bite{IEel, 4})
-	}
-	if s == 2 {
-		bites = append(bites, bite{ISalmon, 2.5})
-	}
-	if deep {
-		bites = append(bites, bite{IPike, 3})
-	} else if a.InBoat != nil {
-		bites = append(bites, bite{IPike, 0.6})
-	}
-	total := 0.0
-	for _, b := range bites {
-		total += b.wt
-	}
-	r := w.amb().Float() * total
-	for _, b := range bites {
-		if r < b.wt {
-			return b.id
-		}
-		r -= b.wt
-	}
-	return IFish
-}
-
 // logCatch notes a catch or a find in the player's log.
 func logCatch(a *Actor, id ItemID, n int) {
 	if a.P == nil {
@@ -187,7 +146,7 @@ func logCatch(a *Actor, id ItemID, n int) {
 	a.P.Caught[id] += n
 }
 
-var fishKinds = []ItemID{IFish, IPerch, IEel, ISalmon, IPike, IBurbot, ILegendPike}
+var fishKinds = append(fishItems(), ILegendPike)
 var forageKinds = []ItemID{IRamsons, IFlowers, IBerries, IMushroom, IHazelnuts}
 var huntKinds = []ItemID{IRabbitMeat, IVenison, IDeerHide, IBoarMeat, ITusk}
 
@@ -348,7 +307,7 @@ func logRows(a *Actor) []string {
 			}
 		}
 	}
-	add("Fish of the Wend", fishKinds)
+	add("Fish of the waters", fishKinds)
 	add("Foraging", forageKinds)
 	add("Hunting", huntKinds)
 	add("Insects", bugKinds)

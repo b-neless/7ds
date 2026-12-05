@@ -372,6 +372,7 @@ func (w *World) Step(dt float64) {
 		w.floodTick()
 		w.taleTick()
 		w.fishRising()
+		w.glimmerdaceGlow()
 		w.serviceTick()
 		w.picnicTick()
 		w.heatTick()
@@ -526,45 +527,17 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		if moving || in.Pressed(e.ACancel) {
 			g.fishT = 0
 		} else if g.fishT <= 0 {
-			odds, n := 0.55, 1
-			if w.iceHoleAhead(a) != nil {
-				odds = 0.5
-			}
-			if a.InBoat != nil {
-				// out on the water the fish are bigger and bolder
-				odds = 0.65
-				if a.Map.At(int(a.X)/TS, int(a.Y)/TS) == TDeep {
-					odds = 0.78
-				}
-				if w.Rng.Chance(0.2) {
-					n = 2
-				}
-			}
 			if w.legendBites(a) {
 				w.landLegend(a)
 				logCatch(a, ILegendPike, 1)
-				w.derbyCatch(a, ILegendPike)
+				w.derbyCatch(a, ILegendPike, w.fishWeight(ILegendPike))
 				w.Sound("splash", a)
 				return
 			}
-			baited := a.Inv.Take(IWorm, 1) // a worm on the hook, if you've one
-			odds = baitOdds(odds, baited)
-			if w.theRise() && w.iceHoleAhead(a) == nil {
-				odds = math.Min(0.95, odds+0.08) // they're feeding
-			}
-			if w.Rng.Chance(odds) {
-				id := w.FishCatch(a)
-				a.Inv.Add(id, n)
-				logCatch(a, id, n)
-				w.derbyCatch(a, id)
-				lbl := "+" + Items[id].Name
-				if n > 1 {
-					lbl = "+2 " + Items[id].Name
-				}
-				w.Float(a.Map, a.X, a.Y-36, lbl, 0xa0d0ff)
+			// a worm on the hook if you've one; what bites is one of the
+			// fish living in the water you cast into
+			if w.resolveCast(a, w.baitOn(a)) != INone {
 				w.Sound("splash", a)
-			} else {
-				w.Float(a.Map, a.X, a.Y-36, "It got away...", 0xc0c0c0)
 			}
 		}
 		return
@@ -866,6 +839,10 @@ func (g *Game) doInteract(it *Interactable) {
 	a := w.Player
 	if it.Ice {
 		w.Toast(w.CutIceHole(a), 0xc8e4f8)
+		return
+	}
+	if it.Bank {
+		g.fishT = (4 + w.Rng.Float()*3) * w.mealBite(a)
 		return
 	}
 	if it.Door != nil {

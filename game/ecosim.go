@@ -25,17 +25,18 @@ const (
 var outerLands = []struct {
 	Name                          string
 	Meadow, Forest, Water, Garden float64
+	Wet                           WaterKind
 }{
-	{"the North Woods", 700, 5200, 120, 0},
-	{"the Deep Forest", 400, 7800, 160, 0},
-	{"the Eastern Hills", 3800, 1400, 90, 40},
-	{"the Southern Marsh", 1600, 600, 2600, 20},
-	{"the Western Moor", 3300, 700, 220, 20},
-	{"Kingsbridge Downs", 4200, 600, 300, 500},
-	{"the Greywood", 900, 6400, 200, 0},
-	{"the Pine Hills", 2200, 4200, 150, 0},
-	{"the High Fells", 3400, 900, 250, 0},
-	{"the Fenlands", 1500, 400, 2200, 30},
+	{"the North Woods", 700, 5200, 120, 0, WStream},
+	{"the Deep Forest", 400, 7800, 160, 0, WStream},
+	{"the Eastern Hills", 3800, 1400, 90, 40, WStream},
+	{"the Southern Marsh", 1600, 600, 2600, 20, WMarsh},
+	{"the Western Moor", 3300, 700, 220, 20, WPeat},
+	{"Kingsbridge Downs", 4200, 600, 300, 500, WRiver},
+	{"the Greywood", 900, 6400, 200, 0, WStream},
+	{"the Pine Hills", 2200, 4200, 150, 0, WTarn},
+	{"the High Fells", 3400, 900, 250, 0, WTarn},
+	{"the Fenlands", 1500, 400, 2200, 30, WMarsh},
 }
 
 // ecoValleyCols/Rows: the valley in nine parts.
@@ -267,6 +268,7 @@ func newEcoBurn(m *Map, trees []*Object, seed uint64, startDay, burn int) *Eco {
 	startDay += ec.Epoch
 	day0 := startDay - burn*DaysPerYear
 	ec.Day = day0
+	ec.stockWaters(seed)
 	r := &ec.Rng
 	for _, rg := range ec.Regions {
 		for si, s := range Species {
@@ -439,7 +441,9 @@ func (ec *Eco) Step() {
 	ec.moveAbout(c, day, s)
 	ec.settle(c, day)
 	ec.outbreaks(c, day)
+	ec.fishDay(day, s)
 	ec.checkGone(c, day)
+	ec.checkFishGone(day)
 	if y := ec.year; y != nil {
 		for _, rg := range ec.Regions {
 			y.Browse += rg.Browse / DaysPerYear
@@ -1684,8 +1688,10 @@ func (ec *Eco) lonerWolf(a *Animal, here []*Animal, rg *EcoRegion, day int) {
 
 func (ec *Eco) newYearRec(year int) *EcoYear {
 	n := len(Species)
+	nf := len(Fishes)
 	return &EcoYear{Year: year, Pop: make([]int, n), Valley: make([]int, n), Births: make([]int, n), Starved: make([]int, n),
-		Killed: make([]int, n), Old: make([]int, n), Ill: make([]int, n), Hunted: make([]int, n), Other: make([]int, n)}
+		Killed: make([]int, n), Old: make([]int, n), Ill: make([]int, n), Hunted: make([]int, n), Other: make([]int, n),
+		FishPop: make([]int, nf), FishValley: make([]int, nf), FishCaught: make([]int, nf)}
 }
 
 // closeYear: the year's tally goes in the record.
@@ -1694,6 +1700,11 @@ func (ec *Eco) closeYear() {
 		for si := range Species {
 			y.Pop[si] = ec.Living(si, false)
 			y.Valley[si] = ec.Living(si, true)
+		}
+		if len(y.FishPop) == len(Fishes) {
+			for fi := range Fishes {
+				y.FishPop[fi], y.FishValley[fi] = ec.fishCount(fi)
+			}
 		}
 		ec.History = append(ec.History, y)
 		if len(ec.History) > 400 {

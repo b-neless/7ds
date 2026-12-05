@@ -533,6 +533,8 @@ type World struct {
 	Eco            *Eco                  // the country's animals (ecoworld.go)
 	Herdbook       []*HerdRec            // every farm animal's line (husbandry.go)
 	Dwellings      []*Dwelling           // homes made out in the country (habitation.go)
+	FishTally      [][2]float64          // the village fishers' casts and catches by reach, lately (fishing.go)
+	FishClosed     map[int]int           // reaches the fishers have closed, till this day
 	NextDwellID    int
 	NextLID        int
 	homeObjs       map[int32]*Object // the valley's dens, warrens and nests on the map

@@ -129,6 +129,57 @@ func init() {
 		}
 		return fmt.Sprintf("%d years pass for the animals: %s.", int(v), strings.Join(ch, ", ")), nil
 	})
+	reg("Ecology", "eco fish", "eco fish [here|all]", "The fish: every kind's numbers and standing, or what lives in the water you're by (here), or every water in the country (all).", false, func(c *sinCtx, a []string) (string, error) {
+		ec := c.w.eco()
+		var b strings.Builder
+		switch {
+		case len(a) > 0 && strings.EqualFold(a[0], "here"):
+			p := c.w.Player
+			ri := c.w.ecoRegionAt(p.Map, p.X, p.Y)
+			if ri < 0 || ec.FishWaterLine(ri) == "" {
+				return "", errors.New("there's no water in this part of the valley")
+			}
+			return ec.FishWaterLine(ri), nil
+		case len(a) > 0 && strings.EqualFold(a[0], "all"):
+			for ri := range ec.Regions {
+				if l := ec.FishWaterLine(ri); l != "" {
+					b.WriteString(l + "\n")
+				}
+			}
+		default:
+			for fi, f := range Fishes {
+				all, valley := ec.fishCount(fi)
+				caught := 0
+				if y := ec.year; y != nil && len(y.FishCaught) == len(Fishes) {
+					caught = y.FishCaught[fi]
+				}
+				fmt.Fprintf(&b, "%-14s %6d (%d in the Wend)  %s; %d taken this year\n", f.Name, all, valley, ec.FishStatus(fi), caught)
+			}
+		}
+		return strings.TrimRight(b.String(), "\n"), nil
+	})
+	reg("Ecology", "eco net", "eco net <fish> <count>", "Net grown fish of a kind out of the water you're by (as a fisher would: they're gone from it).", true, func(c *sinCtx, a []string) (string, error) {
+		if err := need(a, 2); err != nil {
+			return "", err
+		}
+		v, err := parseNum(a[len(a)-1])
+		if err != nil || v < 1 {
+			return "", errors.New("a count of at least 1")
+		}
+		fi := fishIdx(strings.ToLower(strings.Join(a[:len(a)-1], " ")))
+		if fi < 0 {
+			return "", errors.New("no such fish: try trout, perch, pike, eel, salmon, roach, bream...")
+		}
+		p := c.w.Player
+		ri := c.w.ecoRegionAt(p.Map, p.X, p.Y)
+		ec := c.w.eco()
+		if ri < 0 || ec.Regions[ri].Water <= 0 {
+			return "", errors.New("there's no water in this part of the valley")
+		}
+		n := ec.TakeFish(ri, fi, int(v))
+		ec.note(fmt.Sprintf("Day %d: %d %s netted out of %s by order.", ec.dayNo(ec.Day), n, Fishes[fi].Plural, ec.Regions[ri].Name))
+		return fmt.Sprintf("%d %s netted from %s.", n, Fishes[fi].Plural, ec.Regions[ri].Name), nil
+	})
 	reg("Ecology", "eco cull", "eco cull <species> [region|all]", "Kill every animal of a species in the valley region you're in (or everywhere): extinction is permanent.", true, func(c *sinCtx, a []string) (string, error) {
 		if err := need(a, 1); err != nil {
 			return "", err
