@@ -51,21 +51,21 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | 11 playable races with distinct mechanics | Done | Looks, lifespans, coming of age, magic leanings, stats, passive gifts and one active power each (including Sylph flight and the Cinderkin's infernal form); village attitudes per race |
 
 ## Living NPC simulation (see NPC_SIMULATION.md)
-| Feature | Status |
-|---|---|
-| Identity, home, bed, workplace, family/friends/rivals, personality, likes/dislikes, wealth, inventory | Done |
-| Needs (hunger, energy, social, fun, comfort) and emotions | Done |
-| Schedules by occupation, rest days, night shifts | Done |
-| Utility-based activity choice + step plans + reconsideration | Done |
-| Smart objects with reservable spots (beds, chairs, counters, anvils, ovens…) | Done |
-| Visible work loops for 13 occupations with real production | Done |
-| Tavern table service, shop counters with waiting customers | Done |
-| NPC–NPC conversations, greetings, gossip spreading knowledge | Done |
-| Memories with severity and decay; opinions | Done |
-| Perception with line of sight; information travels by witnesses and voice | Done |
-| Reactions: rain shelter, wolves, fire, crime, magic, bells, festivals | Done |
-| Simulation tiers (near/regional/other maps) | Done |
-| Blocked-path recovery | Done |
+| Feature | Status | Notes |
+|---|---|---|
+| Identity, home, bed, workplace, family/friends/rivals, personality, likes/dislikes, wealth, inventory | Done |  |
+| Needs (hunger, energy, social, fun, comfort) and emotions | Done |  |
+| Schedules by occupation, rest days, night shifts | Done |  |
+| Utility-based activity choice + step plans + reconsideration | Done |  |
+| Smart objects with reservable spots (beds, chairs, counters, anvils, ovens…) | Done |  |
+| Visible work loops for 13 occupations with real production | Done |  |
+| Tavern table service, shop counters with waiting customers | Done |  |
+| NPC–NPC conversations, greetings, gossip spreading knowledge | Done |  |
+| Memories with severity and decay; opinions | Done |  |
+| Perception with line of sight; information travels by witnesses and voice | Done |  |
+| Reactions: rain shelter, wolves, fire, crime, magic, bells, festivals | Done |  |
+| Simulation tiers (near/regional/other maps) | Done |  |
+| Blocked-path recovery | Done |  |
 | NPC-initiated approaches to the player | Done | Greetings, quest markers, spouses' news; friends walk over to say hello (with gossip) or bring a gift, people with a favour come to ask, curious children come to stare; one at a time, once a day each, never at bad moments (TestPeopleComeOver, TestFriendsBringGifts) |
 | Romance | Done | Villager courtship and marriage; player romance with adults (see below) |
 | Businesses rise and fail | Done | Weekly ledgers for the inn, forge, bakery, store and herbalist: real sales (player, tavern orders, villagers' everyday shopping, repairs) against deliveries, wages and upkeep; three bad weeks with an empty purse close the doors; a saver can take a shut trade on. Stipends for wardens, priest, scholar, elder and bard (TestVenturesAndGoals) |
