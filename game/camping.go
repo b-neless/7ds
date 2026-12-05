@@ -53,7 +53,7 @@ func (w *World) UnrollBedroll(p *Actor) string {
 		return "Not here."
 	}
 	for _, o := range m.Objects {
-		if !o.Hidden && dist(o.X, o.Y, p.X, p.Y) < 18 && o.Kind != OForage {
+		if !o.Hidden && dist(o.X, o.Y, p.X, p.Y) < 18 && o.Kind != OForage && o.Kind != OLeanTo {
 			return "There's no room to lie down here."
 		}
 	}
@@ -157,8 +157,14 @@ func (w *World) wakeOnBedroll(p *Actor, o *Object, night bool) string {
 	if night {
 		cold += 1.5
 	}
-	if w.Weather.Raining() {
+	under := w.leanToNear(o.Map, o.X, o.Y)
+	if w.Weather.Raining() && !under {
 		cold += 1.5
+	}
+	if under {
+		cold -= 1.5
+		pd.Needs.Energy = math.Min(100, pd.Needs.Energy+4)
+		msg = "You wake under the lean-to, dry, a little stiff."
 	}
 	if w.campfireNear(o) {
 		msg = "You wake by the embers, warm enough. The birds are louder out here."
@@ -167,7 +173,7 @@ func (w *World) wakeOnBedroll(p *Actor, o *Object, night bool) string {
 	if cold >= 2.5 {
 		pd.Needs.Warmth = math.Max(0, pd.Needs.Warmth-12*cold)
 		msg = "You wake stiff and chilled to the bone. A fire would have helped."
-	} else if w.Weather.Raining() && !w.campfireNear(o) {
+	} else if w.Weather.Raining() && !w.campfireNear(o) && !under {
 		msg = "You wake damp through. Rain on a bedroll is no friend."
 	}
 	pd.SleptOut++

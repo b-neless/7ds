@@ -72,8 +72,8 @@ func TestJumping(t *testing.T) {
 		t.Fatalf("on a bad leg: %q", msg)
 	}
 	p.P.Injury.Leg = 0
-	// a ditch a tile wide, then a stream five wide
-	standAt(t, w)
+	// a ditch a tile wide, then a stream five wide, in front of you
+	x, y = standAt(t, w)
 	m.Set(x+2, y+2, TWater)
 	if w.Jump(p, false); p.hopDur <= 0 {
 		t.Fatal("couldn't clear a narrow ditch")
@@ -82,7 +82,8 @@ func TestJumping(t *testing.T) {
 	if tx, _ := p.TileXY(); tx <= x+2 || p.Swimming {
 		t.Fatal("fell in the ditch")
 	}
-	standAt(t, w)
+	m.Set(x+2, y+2, TGrass)
+	x, y = standAt(t, w)
 	for k := 2; k <= 6; k++ {
 		m.Set(x+k, y+2, TWater)
 	}

@@ -98,6 +98,8 @@ type PlayerData struct {
 	Lore                                            map[string]bool
 	Skills                                          map[string]float64
 	Sick                                            *Illness `json:",omitempty"`
+	FluxAt                                          float64  `json:",omitempty"` // bad water you drank tells at this clock
+	CanUsed                                         int      `json:",omitempty"` // waterings gone from the can since it was last filled
 	Spouse                                          int
 	Donated                                         int
 	Marks                                           []MapMark
@@ -406,6 +408,7 @@ type Interactable struct {
 	Bank  bool      // open water to cast into from the bank
 	Tree  bool      // you're up a tree: climb down
 	Mire  bool      // you're stuck in the mud
+	Drink bool      // the water's edge: drink, fill flasks, fill the can
 	X, Y  float64
 }
 
@@ -522,6 +525,12 @@ func (w *World) FindInteract(a *Actor) *Interactable {
 		if tx, ty, ok := w.iceAhead(a); ok {
 			x, y := tileCenter(tx, ty)
 			best = &Interactable{Label: "Cut a fishing hole", Ice: true, X: x, Y: y}
+		}
+	}
+	if best == nil && a.P != nil {
+		if tx, ty, ok := w.waterAhead(a); ok && (a.P.Needs.Thirst < 70 || a.Inv.Count(IEmptyFlask) > 0 || a.P.CanUsed > 0) {
+			x, y := tileCenter(tx, ty)
+			best = &Interactable{Label: w.waterLabel(a), Drink: true, X: x, Y: y}
 		}
 	}
 	if best == nil && a.Map == w.Over && !a.Map.At(a.TileXY()).IsWater() {
@@ -813,6 +822,13 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 	case OWell:
 		a.St = a.MaxSt
 		p.Needs.Thirst = 100
+		if msg := w.FillFlasks(a, true); msg != "" {
+			w.Toast(msg, 0xa0d0ff)
+		}
+		if p.CanUsed > 0 {
+			p.CanUsed = 0
+			w.Toast("You fill the watering can.", 0xa0d0ff)
+		}
 		p.Needs.Hygiene = math.Min(100, p.Needs.Hygiene+45)
 		p.washBlood(0.6)
 		w.Emit(a.Map, PSplash, o.X, o.Y-30, 10, 6, 0xa0d0ff)

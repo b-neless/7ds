@@ -1,6 +1,7 @@
 package game
 
 import (
+	"math"
 	"strings"
 	"testing"
 
@@ -407,8 +408,11 @@ func TestEmberTreatiseAndJournal(t *testing.T) {
 	g.skipTo = 0
 	g.skipDone()
 	pr := w.practiceOf(p)
-	if pr.Level["ember"] < 5 || pr.Level["ember"] > 12 || pr.Ceil["ember"] != 30 {
+	if want := 5 * w.aptitude(p, "ember"); math.Abs(pr.Level["ember"]-want) > 0.5 || pr.Ceil["ember"] != 30 {
 		t.Fatalf("after the treatise: level %.1f, ceiling %.0f", pr.Level["ember"], pr.Ceil["ember"])
+	}
+	for i := 0; i < 5 && pr.Level["ember"] < 5; i++ {
+		w.practise(p, "ember", 2) // a slow reader of forms needs a little more
 	}
 	p.Inv.Add(ISword, 1)
 	p.P.Weapon = ISword

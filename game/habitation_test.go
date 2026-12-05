@@ -86,10 +86,17 @@ func TestHermitBuildsAHome(t *testing.T) {
 		t.Fatal(err)
 	}
 	w2 := g.W
-	if len(w2.Dwellings) != 1 || w2.Dwellings[0].Stage != d.Stage || w2.Dwellings[0].shelter == nil {
+	// (someone else may have gone to live apart in those days too)
+	var d2 *Dwelling
+	for _, x := range w2.Dwellings {
+		if x.ID == d.ID {
+			d2 = x
+		}
+	}
+	if len(w2.Dwellings) != len(w.Dwellings) || d2 == nil || d2.Stage != d.Stage || d2.shelter == nil {
 		t.Fatal("the dwelling didn't survive a save")
 	}
-	if h := w2.actorByID(who.ID); h == nil || h.NPC.Bed != w2.Dwellings[0].bed {
+	if h := w2.actorByID(who.ID); h == nil || h.NPC.Bed != d2.bed {
 		t.Fatal("after loading, the hermit's bed isn't at their home")
 	}
 	if w2.bedrollObj() != nil {

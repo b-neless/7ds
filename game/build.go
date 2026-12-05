@@ -133,7 +133,7 @@ func (w *World) canAfford(a *Actor, id ItemID) (string, []string) {
 		r := recipeFor(id)
 		where := "made"
 		if r != nil {
-			where = "made at the " + strings.ToLower(StationNames[r.Station])
+			where = "made " + strings.ToLower(atStation(r.Station))
 		}
 		return "", []string{"a " + lower(Items[id].Name) + " kit (" + where + ")"}
 	}
@@ -790,7 +790,7 @@ func (m *BuildMenu) needsLine(g *Game, id ItemID) string {
 		for _, in := range sortedItems(r.In) {
 			ins = append(ins, fmt.Sprintf("%d %s (have %d)", r.In[in], lower(Items[in].Name), p.Inv.Count(in)))
 		}
-		made := fmt.Sprintf("Made at the %s from %s, %d at a time.", strings.ToLower(StationNames[r.Station]), strings.Join(ins, ", "), r.N)
+		made := fmt.Sprintf("Made %s from %s, %d at a time.", atStation(r.Station), strings.Join(ins, ", "), r.N)
 		parts = append(parts, made)
 		if siteBuildable(id) {
 			tool := "no tool"

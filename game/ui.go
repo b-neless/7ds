@@ -1575,6 +1575,13 @@ func (m *InventoryMenu) Update(g *Game) bool {
 		m.cat = (m.cat + 1) % (len(CatNames) + 1)
 		m.sel = 0
 	}
+	if in.Pressed(e.ABuild) || (mouseIn(g, 380, 26, 84, 14) && in.MouseClicked(0)) {
+		in.Consume(e.ABuild)
+		in.ConsumeMouse(0)
+		g.UI.close(m)
+		g.UI.open(&CraftMenu{St: StHand})
+		return false
+	}
 	for i := range ids {
 		x, y := 40+(i%cols)*36, 70+(i/cols)*36
 		if mouseIn(g, x, y, 32, 32) {
@@ -1629,6 +1636,8 @@ func (m *InventoryMenu) Draw(g *Game, fb *Img) {
 	panel(fb, 24, 16, 592, 328)
 	header(fb, 40, 24, "Inventory")
 	fb.Text(470, 28, fmt.Sprintf("%c %d coins", e.GlyphCoin, a.Coins), uiInk, 1)
+	fb.BlendRect(380, 26, 84, 13, e.WithAlpha(0x9a3a2a, 40))
+	fb.Text(384, 29, "Make by hand (K)", uiSel, 1)
 	cats := append([]string{"All"}, CatNames...)
 	for i, c := range cats {
 		col := uiInk2
@@ -1702,7 +1711,7 @@ func (m *InventoryMenu) Draw(g *Game, fb *Img) {
 	fb.Text(dx, sy+34, fmt.Sprintf("Arcana %.1f   Vigor %.1f   Resolve %.1f", p.Arcana, p.Vigor, p.Resolve), uiInk, 1)
 	fb.Text(dx, sy+46, fmt.Sprintf("%s mastery %d (%.0f)   Rank: %s", AffNames[p.Aff], masteryLevel(p.Mastery), p.Mastery, RankNames[p.Rank]), uiInk, 1)
 	fb.Text(dx, sy+58, RaceNames[p.Race]+" · "+Backgrounds[p.Background], uiInk2, 1)
-	fb.Text(40, 330, "Enter/click: use or equip · 1-5: assign hotbar · F/Shift: next category · Esc: close", uiInk2, 1)
+	fb.Text(40, 330, "Enter/click: use or equip · 1-5: assign hotbar · F/Shift: next category · K: make by hand · Esc: close", uiInk2, 1)
 }
 
 // ---------------------------------------------------------------------------

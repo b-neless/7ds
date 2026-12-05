@@ -364,11 +364,20 @@ func (w *World) gilsMarket(stock map[PetKind][]*Actor) {
 	caps := map[PetKind]int{PetSheep: 10, PetHen: 6}
 	sold := []string{}
 	for _, k := range []PetKind{PetSheep, PetHen} {
+		// everything of his on the farm counts against what it'll feed,
+		// lambs born this very morning too; but nobody sells a beast
+		// under a week old, so an older one goes in its place
 		var mine []*Actor
-		for _, a := range stock[k] {
-			if !a.Removed && (a.Pet.Owner == 0 || gil != nil && a.Pet.Owner == gil.ID) {
-				mine = append(mine, a)
+		newborn := 0
+		for _, a := range w.pets() {
+			if a.Pet.Kind != k || a.Removed || !(a.Pet.Owner == 0 || gil != nil && a.Pet.Owner == gil.ID) {
+				continue
 			}
+			if a.Pet.Born > w.dayIndex()-7 {
+				newborn++
+				continue
+			}
+			mine = append(mine, a)
 		}
 		males := 0
 		for _, a := range mine {
@@ -376,7 +385,7 @@ func (w *World) gilsMarket(stock map[PetKind][]*Actor) {
 				males++
 			}
 		}
-		for len(mine) > caps[k] {
+		for len(mine)+newborn > caps[k] && len(mine) > 0 {
 			// the spare male, the youngest of them; else the oldest female
 			pick := -1
 			for i, a := range mine {

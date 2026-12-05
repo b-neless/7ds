@@ -1501,6 +1501,92 @@ func RunScript(g *Game, name string, shot func(string)) error {
 			ticks(10)
 			shot("cl3_in_the_mud")
 		}
+	case "wild":
+		// a camp by the water: reeds and finds about, a lean-to, a fire,
+		// the hand-made list, and kneeling to drink
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		w.Clock = float64(int(w.Clock/1440))*1440 + 17*60
+		w.Weather.Kind, w.Weather.Forced, w.Weather.Rain = WClear, true, 0
+		m := w.Over
+		for d := 0; d < 6; d++ {
+			w.wildFindsDay()
+		}
+		var reed *Object
+		for _, o := range m.Objects {
+			if o.Name == "Reeds" && !o.Hidden {
+				reed = o
+				break
+			}
+		}
+		if reed == nil {
+			return fmt.Errorf("no reeds")
+		}
+		// a dry spot a few tiles back from the reeds
+		tx, ty := reed.TX, reed.TY
+		for r := 2; r < 8; r++ {
+			found := false
+			for _, d := range [][2]int{{0, r}, {r, 0}, {-r, 0}, {0, -r}} {
+				x, y := reed.TX+d[0], reed.TY+d[1]
+				if m.At(x, y) == TGrass && m.Walkable(x, y) && m.Walkable(x+3, y) && w.objAtTile(m, x, y) == nil && w.objAtTile(m, x+3, y) == nil && waterNear(m, x, y, 1) == 0 {
+					tx, ty, found = x, y, true
+					break
+				}
+			}
+			if found {
+				break
+			}
+		}
+		w.makePenPiece(m, ILeanTo, tx, ty)
+		w.placeCampfire(m, tx+3, ty, 6*60)
+		x, y := tileCenter(tx+1, ty)
+		w.Teleport(p, m, x+10, y)
+		p.Dir = DirRight
+		g.Cam.init = false
+		ticks(30)
+		shot("wi0_camp")
+		x, y = tileCenter(reed.TX, reed.TY)
+		w.Teleport(p, m, x, y+TS)
+		p.Dir = DirUp
+		g.Cam.init = false
+		ticks(20)
+		shot("wi1_reeds")
+		for _, id := range []ItemID{IFibre, IReed, IFirewood, IFlint} {
+			p.Inv.Add(id, 6)
+		}
+		p.Inv.Add(IEmptyFlask, 2)
+		g.UI.open(&CraftMenu{St: StHand})
+		ticks(5)
+		shot("wi2_by_hand")
+		g.UI.reset()
+		if sx, sy, sd, ok := func() (float64, float64, int, bool) {
+			for dy := -6; dy <= 6; dy++ {
+				for dx := -6; dx <= 6; dx++ {
+					x, y := reed.TX+dx, reed.TY+dy
+					if m.Walkable(x, y) && !m.At(x, y).IsWater() && m.At(x, y-1).IsWater() {
+						cx, cy := tileCenter(x, y)
+						return cx, cy, DirUp, true
+					}
+				}
+			}
+			return 0, 0, 0, false
+		}(); ok {
+			w.Teleport(p, m, sx, sy)
+			p.Dir = sd
+			p.P.Needs.Thirst = 40
+			g.Cam.init = false
+			ticks(10)
+			if it := w.FindInteract(p); it != nil {
+				wx, wy, _ := w.waterAhead(p)
+				fmt.Println("at the water:", it.Label, "->", w.AtTheWater(p), "risk", w.waterRisk(m, wx, wy), "pond", m.pond != nil && m.pond[wy*m.W+wx], waterNear(m, wx, wy, 3))
+			}
+			ticks(10)
+			shot("wi3_at_the_water")
+		}
 	case "build":
 		// build mode: the panel, a fence going up beside another, and a
 		// refusal with its reason

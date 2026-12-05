@@ -138,7 +138,7 @@ func sortedIDs(m map[ItemID]int) []ItemID {
 // stationAccess checks the right to use a station. It returns a fee to pay
 // (and to whom), or an error message.
 func (w *World) stationAccess(a *Actor, o *Object) (int, *Building, string) {
-	if o.Bld < 0 || o.Bld >= len(w.Buildings) {
+	if o == nil || o.Bld < 0 || o.Bld >= len(w.Buildings) {
 		return 0, nil, ""
 	}
 	b := w.Buildings[o.Bld]
@@ -309,7 +309,11 @@ func (m *CraftMenu) Draw(g *Game, fb *Img) {
 	a := w.Player
 	fb.BlendRect(0, 0, ScreenW, ScreenH, 0x60000000)
 	panel(fb, 40, 40, 560, 280)
-	header(fb, 56, 46, strings.Title(StationNames[m.St]))
+	if m.St == StHand {
+		header(fb, 56, 46, "By hand")
+	} else {
+		header(fb, 56, 46, strings.Title(StationNames[m.St]))
+	}
 	sk := a.P.Skill(stationSkill[m.St])
 	fb.Text(200, 50, fmt.Sprintf("%s skill %.0f", strings.Title(stationSkill[m.St]), sk), uiInk2, 1)
 	m.l.draw(fb, uiInk)

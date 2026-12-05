@@ -248,6 +248,20 @@ WORLD	^109\. Riding animations	Partial	The rider sits on the mount's back at its
 WORLD	^110\. Mount autonomy	Partial	Mounts tire (galloping most, more when laden) and recover at rest, rear and throw you at wolves by their nerve and trust, plant their feet when they've a mind to, and need feeding and brushing or they slow and refuse; no injuries or water yet
 WORLD	^111\. Pack animals	Partial	Saddlebags and pack saddles carry real items up to each kind's load; a packed animal is led, not ridden; the Kingsbridge caravan comes with a pack mule; no explorers or families travelling with pack animals yet
 WORLD	^112\. Stables	Partial	Gil's stable takes mounts for two coins a day, fed, watered and brushed, and turns them out unpaid; the caravan master stables his mule there while he trades (TestStablesAndTheCaravanMule)
+WORLD	^138\. Surviving without civilisation	Partial	With nothing bought you can gather firewood, flint, stone, reeds and fibre, make cord, an axe, torches, a trap, a bedroll and a shelter by hand, fish, forage, drink from the river, boil water and camp; NPCs don't yet live off the land
+WORLD	^139\. Primitive resource gathering	Partial	Dead sticks under trees, flints on the shingle, loose stones below crags, reeds at the margins, nettles at wood edges, each placed only where it would be and capped per place (wild.go); food from foraging; no clay or bark yet
+WORLD	^140\. Basic tool progression	Partial	A flint axe made by hand fells trees but blunts three times as fast as the iron axe; tools wear and need mending; no stone pick, spade or hoe yet
+WORLD	^141\. Crafting without a workbench	Done	Make by hand anywhere from the bag (K): cord, flint axe, rush torches, reed trap, rush-mat bedroll, lean-to; bigger work still needs the bench, stove, anvil and the rest
+WORLD	^142\. Crafting benches	Partial	Workbench, anvil, furnace, oven, stove and campfire each with their own recipes and skill; no bench quality tiers
+WORLD	^144\. Campfires	Partial	Built from firewood outdoors, won't light in a downpour, burns faster in rain, warms, lights, cooks, and is a place to sit and sleep beside
+WORLD	^145\. Maintaining fires	Done	Put more wood on your fire to keep it going, up to twice a fresh fire; it burns down (faster in rain) and goes out (TestMakingDoInTheWild)
+WORLD	^147\. Water containers	Partial	Flasks hold one drink each and are kept when empty, made from deer hide or bought; a watering can of twelve; the bird bath must be filled; no buckets, barrels or clay pots carrying water yet
+WORLD	^148\. Water collection	Partial	Fill flasks and the can at wells, the river, streams and ponds; drink at the water's edge; no rain catching yet
+WORLD	^149\. Water quality and purification	Done	Open river, the village reach, pools and foul ponds carry different risks; bad water brings the flux hours later; boiling over a fire or on a stove and Radiance purify (TestWaterAndTheFlux)
+WORLD	^150\. Wilderness shelters	Partial	A lean-to made by hand and put up in build mode keeps rain and wind off you and your bedroll; bedrolls; no tents, cabins or treehouses in the wild yet
+WORLD	^152\. Tool categories	Partial	Axes (iron and flint), pickaxe, hammer, spade, fishing rods, nets, bug net, lockpick, watering can, flasks; materials matter (flint blunts fast); no saws, chisels, shears, tongs, brooms
+WORLD	^158\. Crafting stations	Partial	Anvil, furnace, oven, stove, workbench, campfire and by hand, each with its own skill and recipes; no loom, potter's wheel or leatherworking bench
+WORLD	^160\. Crafting quality	Partial	The timing game and your skill give masterworks (an extra one) or rough work; no material grades yet
 *	bestiar|encyclopa	Partial	Bestiary journal tab for wildlife; no historical encyclopaedia yet
 *	animal|wildlife|ecosystem|extinct	Partial	Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO)
 *	domestic|breeding|livestock	Partial	Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do

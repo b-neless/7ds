@@ -370,6 +370,7 @@ func (w *World) Step(dt float64) {
 		w.wormTick()
 		w.birdsongTick()
 		w.smellTick()
+		w.fluxTick()
 		if int(w.Clock)%60 == 0 {
 			w.birdFoodTick()
 		}
@@ -905,6 +906,10 @@ func (g *Game) doInteract(it *Interactable) {
 		w.Toast(msg, 0xd0e0c0)
 		return
 	}
+	if it.Drink {
+		w.Toast(w.AtTheWater(a), 0xa0d0ff)
+		return
+	}
 	if it.Bank {
 		g.fishT = (4 + w.Rng.Float()*3) * w.mealBite(a)
 		return
@@ -1119,6 +1124,7 @@ func (g *Game) UseItem(id ItemID) {
 		a.Inv.Take(id, 1)
 		a.P.eat(it)
 		a.P.soothe(id)
+		w.drankFrom(a, id)
 		if a.P.Sick != nil && (id == IPotion || id == IHerb) {
 			if id == IPotion {
 				w.Treat(a, 0.45)
@@ -1135,7 +1141,7 @@ func (g *Game) UseItem(id ItemID) {
 		a.St = math.Min(a.MaxSt, a.St+it.Food)
 		a.MP = math.Min(a.MaxMP, a.MP+it.Mana)
 		a.PlayAnim(AnEat, it.Held, 0.8)
-		if id == IAle || id == IMilk || id == IMead || id == ICider {
+		if id == IAle || id == IMilk || id == IMead || id == ICider || id == IWater || id == IRiverWater {
 			a.PlayAnim(AnDrink, HMug, 0.8)
 		}
 		w.Float(a.Map, a.X, a.Y-36, "+"+it.Name, 0xa0ffa0)

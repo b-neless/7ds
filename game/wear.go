@@ -29,7 +29,7 @@ func (w *World) wearHit(a *Actor, heavy bool) {
 		p.Wear = map[ItemID]float64{}
 	}
 	before := p.Wear[p.Weapon]
-	d := wearPerHit
+	d := wearPerHit * toolWear(p.Weapon)
 	if heavy {
 		d *= 2
 	}

@@ -168,7 +168,13 @@ func (w *World) WaterCrop(p *Actor, o *Object) string {
 	if o.Lit || w.Weather.Raining() {
 		return fmt.Sprintf("Already watered. Stage %d of 3; it grows overnight.", o.Stage)
 	}
+	if p.P != nil && p.P.CanUsed >= canHolds {
+		return "The watering can's empty. Fill it at a well, the river or a pond."
+	}
 	o.Lit = true
+	if p.P != nil {
+		p.P.CanUsed++
+	}
 	p.SetAnim(AnFarm, HCan)
 	w.Emit(o.Map, PSplash, o.X, o.Y-4, 0, 4, 0xc0e0ff)
 	w.Sound("splash", p)

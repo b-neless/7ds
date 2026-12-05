@@ -230,6 +230,13 @@ const (
 	IBridle
 	ISaddlebags
 	IPackSaddle
+	IEmptyFlask
+	IRiverWater
+	IReed
+	IFibre
+	IFlint
+	IStoneAxe
+	ILeanTo
 	NumItems
 )
 

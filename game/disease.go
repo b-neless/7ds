@@ -20,7 +20,7 @@ type Illness struct {
 	From    string // where it came from, as people tell it
 }
 
-var IllnessNames = []string{"a cold", "a fever", "the wasting fever"}
+var IllnessNames = []string{"a cold", "a fever", "the wasting fever", "the flux"}
 
 func (s *Illness) Name() string { return IllnessNames[s.Kind] }
 
@@ -30,7 +30,7 @@ func (s *Illness) bedridden() bool { return s != nil && (s.Kind > 0 && s.Sev > 0
 func (w *World) Sicken(a *Actor, kind int, from string) bool {
 	if a.NPC != nil {
 		n := a.NPC
-		if n.Dead || n.Sick != nil || n.ImmuneUntil > w.dayIndex() {
+		if n.Dead || n.Sick != nil || (n.ImmuneUntil > w.dayIndex() && kind != 3) {
 			return false
 		}
 		n.Sick = w.newIllness(kind, from)
@@ -46,7 +46,7 @@ func (w *World) Sicken(a *Actor, kind int, from string) bool {
 	}
 	if a.P != nil {
 		p := a.P
-		if p.Sick != nil || p.ImmuneUntil > w.dayIndex() {
+		if p.Sick != nil || (p.ImmuneUntil > w.dayIndex() && kind != 3) {
 			return false
 		}
 		p.Sick = w.newIllness(kind, from)
@@ -63,6 +63,8 @@ func (w *World) newIllness(kind int, from string) *Illness {
 		s.Days, s.Sev = 3+w.Rng.FRange(0, 3), w.Rng.FRange(0.15, 0.35)
 	case 1:
 		s.Days, s.Sev = 4+w.Rng.FRange(0, 4), w.Rng.FRange(0.35, 0.6)
+	case 3: // the flux: bad water
+		s.Days, s.Sev = 2+w.Rng.FRange(0, 2), w.Rng.FRange(0.3, 0.5)
 	default:
 		s.Days, s.Sev = 8+w.Rng.FRange(0, 7), w.Rng.FRange(0.55, 0.85)
 	}
@@ -162,7 +164,7 @@ func (w *World) diseaseDay() {
 		if s == nil {
 			continue
 		}
-		inf := []float64{0.22, 0.14, 0.2}[s.Kind]
+		inf := []float64{0.22, 0.14, 0.2, 0.04}[s.Kind]
 		for _, b := range people {
 			if b == a || b.NPC.Sick != nil {
 				continue
@@ -269,7 +271,9 @@ func (w *World) diseaseDay() {
 			}
 			if s.Days <= 0 {
 				pd.Sick = nil
-				pd.ImmuneUntil = today + 60
+				if s.Kind != 3 { // the flux leaves no immunity: drink bad water and you'll have it again
+					pd.ImmuneUntil = today + 60
+				}
 				w.Toast("You feel well again.", 0xa0ffa0)
 			}
 		}
@@ -303,7 +307,7 @@ func (w *World) playerExposure(dt float64) {
 		}
 		if dist(a.X, a.Y, p.X, p.Y) < 2.2*TS {
 			p.P.Exposure += dt / 60 // a minute of close contact ~ 1
-			if a.NPC.Sick.Kind > p.P.ExposureKind {
+			if a.NPC.Sick.Kind > p.P.ExposureKind && a.NPC.Sick.Kind != 3 {
 				p.P.ExposureKind = a.NPC.Sick.Kind
 			}
 		}

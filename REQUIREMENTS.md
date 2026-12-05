@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 112, Ongoing 4, Open 2134, Partial 1487.
+Totals: Done 115, Ongoing 4, Open 2120, Partial 1498.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -3028,30 +3028,30 @@ Totals: Done 112, Ongoing 4, Open 2134, Partial 1487.
 | WORLD | 136. Shared rendering quality | Partial | Fences and gates rebuilt; troughs, hutches, signs and stalls are still sprites |
 | WORLD | 137. Asset quality benchmark | Partial | `-script fences` builds two pens sharing a wall, every kind, gates shut and open, a paling crossing, kept animals, by the cottages and trees, in summer and winter; no stable or market stall in that frame yet |
 | | **VOLUME XIV — WILDERNESS SURVIVAL FROM NOTHING** | | |
-| WORLD | 138. Surviving without civilisation | Open |  |
-| WORLD | 139. Primitive resource gathering | Open |  |
-| WORLD | 140. Basic tool progression | Open |  |
-| WORLD | 141. Crafting without a workbench | Open |  |
-| WORLD | 142. Crafting benches | Open |  |
+| WORLD | 138. Surviving without civilisation | Partial | With nothing bought you can gather firewood, flint, stone, reeds and fibre, make cord, an axe, torches, a trap, a bedroll and a shelter by hand, fish, forage, drink from the river, boil water and camp; NPCs don't yet live off the land |
+| WORLD | 139. Primitive resource gathering | Partial | Dead sticks under trees, flints on the shingle, loose stones below crags, reeds at the margins, nettles at wood edges, each placed only where it would be and capped per place (wild.go); food from foraging; no clay or bark yet |
+| WORLD | 140. Basic tool progression | Partial | A flint axe made by hand fells trees but blunts three times as fast as the iron axe; tools wear and need mending; no stone pick, spade or hoe yet |
+| WORLD | 141. Crafting without a workbench | Done | Make by hand anywhere from the bag (K): cord, flint axe, rush torches, reed trap, rush-mat bedroll, lean-to; bigger work still needs the bench, stove, anvil and the rest |
+| WORLD | 142. Crafting benches | Partial | Workbench, anvil, furnace, oven, stove and campfire each with their own recipes and skill; no bench quality tiers |
 | WORLD | 143. Establishing a wilderness workshop | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| WORLD | 144. Campfires | Open |  |
-| WORLD | 145. Maintaining fires | Open |  |
+| WORLD | 144. Campfires | Partial | Built from firewood outdoors, won't light in a downpour, burns faster in rain, warms, lights, cooks, and is a place to sit and sleep beside |
+| WORLD | 145. Maintaining fires | Done | Put more wood on your fire to keep it going, up to twice a fresh fire; it burns down (faster in rain) and goes out (TestMakingDoInTheWild) |
 | WORLD | 146. Cooking over fires | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| WORLD | 147. Water containers | Open |  |
-| WORLD | 148. Water collection | Open |  |
-| WORLD | 149. Water quality and purification | Open |  |
-| WORLD | 150. Wilderness shelters | Open |  |
+| WORLD | 147. Water containers | Partial | Flasks hold one drink each and are kept when empty, made from deer hide or bought; a watering can of twelve; the bird bath must be filled; no buckets, barrels or clay pots carrying water yet |
+| WORLD | 148. Water collection | Partial | Fill flasks and the can at wells, the river, streams and ponds; drink at the water's edge; no rain catching yet |
+| WORLD | 149. Water quality and purification | Done | Open river, the village reach, pools and foul ponds carry different risks; bad water brings the flux hours later; boiling over a fire or on a stove and Radiance purify (TestWaterAndTheFlux) |
+| WORLD | 150. Wilderness shelters | Partial | A lean-to made by hand and put up in build mode keeps rain and wind off you and your bedroll; bedrolls; no tents, cabins or treehouses in the wild yet |
 | | **VOLUME XV — EXTENSIVE CRAFTING AND USEFUL ITEMS** | | |
 | WORLD | 151. Crafting must support the entire simulation | Open |  |
-| WORLD | 152. Tool categories | Open |  |
+| WORLD | 152. Tool categories | Partial | Axes (iron and flint), pickaxe, hammer, spade, fishing rods, nets, bug net, lockpick, watering can, flasks; materials matter (flint blunts fast); no saws, chisels, shears, tongs, brooms |
 | WORLD | 153. Construction components | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | WORLD | 154. Household furniture | Open |  |
 | WORLD | 155. Household utensils | Open |  |
 | WORLD | 156. Animal equipment | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
 | WORLD | 157. Clothing and textiles | Open |  |
-| WORLD | 158. Crafting stations | Open |  |
+| WORLD | 158. Crafting stations | Partial | Anvil, furnace, oven, stove, workbench, campfire and by hand, each with its own skill and recipes; no loom, potter's wheel or leatherworking bench |
 | WORLD | 159. Recipe discovery | Open |  |
-| WORLD | 160. Crafting quality | Open |  |
+| WORLD | 160. Crafting quality | Partial | The timing game and your skill give masterworks (an extra one) or rough work; no material grades yet |
 | WORLD | 161. Crafting catalogue usability | Open |  |
 | WORLD | 162. NPC crafting | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | | **VOLUME XVI — BEVERAGES, BREWING AND TAVERNS** | | |

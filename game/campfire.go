@@ -182,7 +182,7 @@ func (m *CampfireMenu) Update(g *Game) bool {
 	mine := o.Owner == p
 	m.l.items = []string{"Sit by the fire", "Cook over the fire"}
 	if mine {
-		m.l.items = append(m.l.items, "Put the fire out")
+		m.l.items = append(m.l.items, "Put the fire out", "Put more wood on")
 	}
 	m.l.items = append(m.l.items, "Never mind")
 	m.l.x, m.l.y, m.l.w, m.l.rowH = ScreenW/2-80, 160, 180, 16
@@ -201,6 +201,9 @@ func (m *CampfireMenu) Update(g *Game) bool {
 	case c == 2 && mine:
 		w.Toast(w.PutOut(p, o), 0xd0c0b0)
 		return true
+	case c == 3 && mine:
+		w.Toast(w.FeedFire(p, o), 0xf0c080)
+		return false
 	case c == -2 || c == len(m.l.items)-1:
 		return true
 	}
@@ -215,4 +218,23 @@ func (m *CampfireMenu) Draw(g *Game, fb *Img) {
 	}
 	fb.Text(ScreenW/2-84, 140, title, uiInk, 1)
 	m.l.draw(fb, uiInk)
+}
+
+// FeedFire: another stick or two on your fire keeps it going longer, up
+// to what the hearth of stones can hold.
+func (w *World) FeedFire(p *Actor, o *Object) string {
+	if o.Owner != p {
+		return "That's not your fire."
+	}
+	most := float64(campfireHours * 60 * 2)
+	if o.Life > most-60 {
+		return "It's banked as high as it'll go."
+	}
+	if !p.Inv.Take(IFirewood, 1) {
+		return "You've no firewood. Dead sticks lie under the trees."
+	}
+	o.Life = math.Min(most, o.Life+campfireHours*60)
+	w.EmitAmb(o.Map, PSpark, o.X, o.Y-10, 8, 6, 0xffb060)
+	w.Sound("fire", p)
+	return fmt.Sprintf("You put more wood on. About %d hours left in it.", int(o.Life/60)+1)
 }

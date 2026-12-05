@@ -44,7 +44,7 @@ func init() {
 
 // paintExtraIcon draws the icons for items defined outside items.go.
 func paintExtraIcon(m *Img, id ItemID) {
-	if paintPostIcon(m, id) || paintWildIcon(m, id) || paintGroomIcon(m, id) || paintLockIcon(m, id) || paintBugIcon(m, id) || paintTrapIcon(m, id) || paintCropIcon(m, id) || paintTreasureIcon(m, id) || paintArtisanIcon(m, id) || paintLostRingIcon(m, id) || paintLegendIcon(m, id) || paintBedrollIcon(m, id) || paintGoatIcon(m, id) || paintScarecrowIcon(m, id) || paintCampfireIcon(m, id) || paintFishTrapIcon(m, id) || paintWashIcon(m, id) || paintIceFishIcon(m, id) || paintSpoiledIcon(m, id) || paintFleeceIcon(m, id) || paintWormIcon(m, id) || paintFishKindIcon(m, id) || paintBaitIcon(m, id) || paintTackleIcon(m, id) || paintPondIcon(m, id) || paintTubIcon(m, id) || paintRiverFindIcon(m, id) || paintPenIcon(m, id) || paintCaptiveIcon(m, id) || paintParkSignIcon(m, id) || paintKeeperIcon(m, id) || paintPostIconMartial(m, id) || paintTreatiseIcon(m, id) || paintFenceIcon(m, id) || paintNestBoxIcon(m, id) || paintBirdFeedIcon(m, id) || paintTackIcon(m, id) {
+	if paintPostIcon(m, id) || paintWildIcon(m, id) || paintGroomIcon(m, id) || paintLockIcon(m, id) || paintBugIcon(m, id) || paintTrapIcon(m, id) || paintCropIcon(m, id) || paintTreasureIcon(m, id) || paintArtisanIcon(m, id) || paintLostRingIcon(m, id) || paintLegendIcon(m, id) || paintBedrollIcon(m, id) || paintGoatIcon(m, id) || paintScarecrowIcon(m, id) || paintCampfireIcon(m, id) || paintFishTrapIcon(m, id) || paintWashIcon(m, id) || paintIceFishIcon(m, id) || paintSpoiledIcon(m, id) || paintFleeceIcon(m, id) || paintWormIcon(m, id) || paintFishKindIcon(m, id) || paintBaitIcon(m, id) || paintTackleIcon(m, id) || paintPondIcon(m, id) || paintTubIcon(m, id) || paintRiverFindIcon(m, id) || paintPenIcon(m, id) || paintCaptiveIcon(m, id) || paintParkSignIcon(m, id) || paintKeeperIcon(m, id) || paintPostIconMartial(m, id) || paintTreatiseIcon(m, id) || paintFenceIcon(m, id) || paintNestBoxIcon(m, id) || paintBirdFeedIcon(m, id) || paintTackIcon(m, id) || paintFlaskIcon(m, id) || paintWildIcon2(m, id) {
 		return
 	}
 	fish := func(body, belly, fin uint32, long float64) {
@@ -179,6 +179,12 @@ func forageSprite(id ItemID) *Art {
 	}
 	// painted at the props' double scale: a clump on the ground
 	m := e.NewImage(28, 22)
+	if paintWildFind(m, id) {
+		m.Outline(cOutline)
+		a := single(m, 14, 20)
+		forageArt[id] = a
+		return a
+	}
 	switch id {
 	case IEgg:
 		m.FillEllipse(6, 12, 16, 8, e.Hex(0xc8a85a)) // a scrape of straw
@@ -238,7 +244,7 @@ func (w *World) spawnForage() {
 	}
 	keep := m.Objects[:0]
 	for _, o := range m.Objects {
-		if o.Kind != OForage || ItemID(o.Var) == IEgg || w.keepWindfall(o) {
+		if o.Kind != OForage || ItemID(o.Var) == IEgg || w.keepWindfall(o) || isWildFind(o) {
 			keep = append(keep, o) // eggs stay where they were laid; branches lie a few days
 		}
 	}
@@ -281,9 +287,10 @@ func (w *World) PickForage(a *Actor, o *Object) string {
 	n := 1 + w.amb().Intn(2)
 	a.Inv.Add(id, n)
 	logCatch(a, id, n)
+	sting := w.pickedWild(a, o)
 	w.RemoveObject(o)
 	w.Sound("pickup", a)
-	return fmt.Sprintf("You gather %s.", itemCount(id, n))
+	return fmt.Sprintf("You gather %s.", itemCount(id, n)) + sting
 }
 
 // logRows: the Codex's fishing and foraging log.

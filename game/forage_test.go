@@ -9,7 +9,7 @@ func TestForagingAndFish(t *testing.T) {
 	count := func() (n int, kinds map[ItemID]int) {
 		kinds = map[ItemID]int{}
 		for _, o := range w.Over.Objects {
-			if o.Kind == OForage {
+			if o.Kind == OForage && !isWildFind(o) {
 				n++
 				kinds[ItemID(o.Var)]++
 				if w.Over.At(o.TX, o.TY) != TGrass {
@@ -26,7 +26,7 @@ func TestForagingAndFish(t *testing.T) {
 	// pick one through the interaction
 	var o *Object
 	for _, x := range w.Over.Objects {
-		if x.Kind == OForage {
+		if x.Kind == OForage && !isWildFind(x) {
 			o = x
 			break
 		}
