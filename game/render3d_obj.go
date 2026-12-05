@@ -395,6 +395,16 @@ func (g *Game) drawParticles3D(s *scene3, m *Map) {
 		switch pt.Kind {
 		case PBreath:
 			drawBreath(view, x, y, pt)
+		case PBolt:
+			c := e.Hex(pt.Col)
+			if pt.Life/pt.Max < 0.4 {
+				c = e.WithAlpha(pt.Col, 140)
+			}
+			view.Blend(x, y, c)
+			view.Blend(x+1, y, c)
+			view.Blend(x, y+1, c)
+			view.Blend(x-1, y, e.WithAlpha(0xb8b0ff, 120))
+			view.Blend(x+2, y, e.WithAlpha(0xb8b0ff, 120))
 		case PSmoke, PSteam:
 			al := uint8(e.Clamp(a*120, 0, 255))
 			col := e.WithAlpha(0x8a8a92, al)

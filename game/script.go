@@ -1007,6 +1007,34 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		}
 		ticks(30)
 		shot("b1_ballad")
+	case "storm":
+		// a thunderstorm: lightning takes a tree and fires the grass
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Hour() < 17 {
+			w.Step(1.0 / 60)
+		}
+		w.SetWeather(WStorm)
+		w.Weather.Forced = true
+		for i := 0; i < 30*60; i++ {
+			w.Step(1.0 / 60)
+		}
+		x, y := tileCenter(40, 40)
+		w.Teleport(p, w.Over, x, y)
+		g.Cam.init = false
+		ticks(70)
+		if t := w.lightningStrike(); t != nil {
+			w.Teleport(p, w.Over, (p.X+t.X)/2, (p.Y+t.Y)/2+60)
+			g.Cam.init = false
+			ticks(9)
+			shot("st1_lightning")
+			ticks(120)
+			shot("st2_struck_tree_burning")
+		}
 	case "moon":
 		// the square at night under a full moon and a new one; the calendar
 		pd := NewPlayerData()

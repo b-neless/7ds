@@ -84,6 +84,9 @@ func (w *World) updateWeather(dm float64) {
 		wt.boltT -= dm
 		if wt.boltT <= 0 {
 			wt.boltT = 4 + w.Rng.Float()*14
+			if w.Rng.Chance(0.2) && w.lightningStrike() != nil {
+				return // struck close by
+			}
 			w.Flash = 1
 			w.Shake = math.Max(w.Shake, 2)
 			if w.Sfx != nil {
@@ -126,6 +129,7 @@ const (
 	PDebris
 	PRing
 	PBreath
+	PBolt
 )
 
 type Particle struct {
