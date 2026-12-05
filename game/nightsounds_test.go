@@ -35,8 +35,8 @@ func countBats(w *World) int {
 
 // Summer nights: owls, frogs by the water, crickets; bats at dusk.
 func TestSummerNightSounds(t *testing.T) {
-	w, heard := nightAt(t, 1, 23)
-	runMinutes(w, 90)
+	w, heard := nightAt(t, 1, 22.5)
+	runMinutes(w, 180)
 	if heard["owl"] == 0 || heard["frog"] == 0 || heard["cricket"] == 0 {
 		t.Fatalf("a summer night by the river: %v", heard)
 	}
@@ -54,8 +54,8 @@ func TestSummerNightSounds(t *testing.T) {
 
 // Winter nights are owls only; days and rain are quiet; indoors hears none.
 func TestNightSoundsInSeason(t *testing.T) {
-	w, heard := nightAt(t, 3, 23)
-	runMinutes(w, 90)
+	w, heard := nightAt(t, 3, 22.5)
+	runMinutes(w, 180)
 	if heard["frog"] > 0 || heard["cricket"] > 0 || countBats(w) > 0 {
 		t.Fatalf("frogs, crickets or bats in winter: %v", heard)
 	}

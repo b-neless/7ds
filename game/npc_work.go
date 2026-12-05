@@ -591,6 +591,9 @@ func (w *World) wardenLoop(_ *World, a *Actor) []*Step {
 }
 
 func (w *World) farmerLoop(_ *World, a *Actor) []*Step {
+	if st := w.shearSteps(a); st != nil {
+		return st // shearing mornings
+	}
 	var crops []*Object
 	for _, o := range w.Over.Objects {
 		if o.Kind == OCrop && !o.Hidden && !o.Planted {

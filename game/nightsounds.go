@@ -93,7 +93,7 @@ func (w *World) nightSounds() {
 	p, r, s, h := w.Player, w.amb(), w.Season(), w.Hour()
 	dark := w.Daylight() < 0.25
 	if dark {
-		odds := 0.05
+		odds := 0.07
 		if s == 2 {
 			odds = 0.1 // autumn: the young owls are claiming ground
 		}

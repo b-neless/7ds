@@ -71,6 +71,9 @@ func (w *World) crierNews() []string {
 	case (w.WeekDay()+1)%7 == marketWeekDay:
 		out = append(out, "Market tomorrow! Bring your goods to the square!")
 	}
+	if w.shearingTime() && w.flockToShear() > 0 {
+		out = append(out, "Shearing at the Barrow farm! Gil wants hands of a morning!")
+	}
 	var bdays []string
 	for _, a := range w.Actors {
 		if a.NPC != nil && !a.Removed && a.Kind == KNPC && !a.NPC.Dead && w.isBirthday(a) {
@@ -182,17 +185,18 @@ func (w *World) planCrier(a *Actor, news []string) *Activity {
 			return true
 		}}
 	}
+	// a few moments between cries, so each can be heard (and read)
 	st := []*Step{goTo(m, x, y), {Kind: SFace, X: x, Y: y + 40},
 		use(AnWave, HNone, 0.15, func(w *World, a *Actor) bool {
 			w.Sound("handbell", a)
 			return true
-		}), hear("Oyez! Oyez! Oyez!"), waitS(0.08)}
+		}), hear("Oyez! Oyez! Oyez!"), waitS(3)}
 	for _, t := range news {
-		st = append(st, hear(t), waitS(0.12))
+		st = append(st, hear(t), waitS(4.5))
 	}
-	st = append(st, hear("May the Dawn keep the valley!"), waitS(0.05))
+	st = append(st, hear("May the Dawn keep the valley!"), waitS(2))
 	act := newAct(ActPatrol, "crying the news", st...)
-	act.Until = w.Clock + 60
+	act.Until = w.Clock + 75
 	return act
 }
 

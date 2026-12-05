@@ -35,6 +35,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Weather: clear, cloudy, rain, storm with lightning, fog, snow and blizzards | Done | Rare happenings too: tremors, falling stars (with starmetal to find), a spirit among the graves, a dragon overhead |
 | Sun-angle tree shadows, blob shadows | Done | |
 | Particles: smoke, embers, leaves, fireflies, birds, bats, splashes, sparks | Done | |
+| Sheep and shearing | Done | Gil's flock of six (new fleece and shorn sprites), grazing near the farm, bleats; spring shearing by Gil or as your odd job, fleece to the store, cloak recipe; saved, old saves get the flock (TestSheepFlock, TestShearing, TestShearingShiftAndSave) |
 | Town crier | Done | 09:30 except Restday by the well; up to five prioritised items from festivals, ceremonies, market, birthdays, realm news, works and the forecast; heard within earshot (TestTownCrier, TestCrierNews) |
 | Lamplighter rounds | Done | Dusk and dawn rounds lamp by lamp (Warden first, else a free adult), catch-up if broken off, fog still lights, set by the hour on load (TestLamplighter, TestLampsOnLoad) |
 | Washday (washing lines) | Done | A line per house; Moonday hanging on dry mornings, taken in after 15:00, a run for it in the rain (TestWashday, TestRainOnTheWashing) |

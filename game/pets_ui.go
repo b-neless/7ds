@@ -23,6 +23,11 @@ func (g *Game) petInteract(a *Actor) {
 		}
 		return
 	}
+	if p.Kind == PetSheep {
+		w.Sound("baa", a)
+		w.Toast(w.sheepRemark(a), 0xe0e0e0)
+		return
+	}
 	if p.species().Livestock {
 		switch {
 		case p.Owner != pl.ID:

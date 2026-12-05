@@ -172,6 +172,7 @@ const (
 	IBathtubKit
 	IBurbot
 	ISpoiled
+	IFleece
 	NumItems
 )
 

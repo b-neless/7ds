@@ -157,6 +157,23 @@ func ExportArtKit(dir string) error {
 		return err
 	}
 	cells = nil
+	// the farm animals are bigger: a sheet of their own
+	for r, k := range []string{"goat", "sheep", "sheepshorn"} {
+		col := 0
+		for _, d := range []struct {
+			dir string
+			n   int
+		}{{"left", 4}, {"down", 3}, {"up", 3}} {
+			for f := 0; f < d.n; f++ {
+				cells = append(cells, cell{Name: "pet_" + k + "_" + d.dir + "_" + itoa(f), X: col * 30, Y: r * 22, W: 28, H: 20, bottom: true, centre: true})
+				col++
+			}
+		}
+	}
+	if err := writeSheet("livestock", cells); err != nil {
+		return err
+	}
+	cells = nil
 	for r, k := range []string{"rabbit", "deer", "boar"} {
 		col := 0
 		for _, d := range []struct {

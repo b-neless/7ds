@@ -861,6 +861,46 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(2)
 		shot("l1_write_letter")
 		g.UI.reset()
+	case "sheep":
+		// Gil's flock on the meadow, then shearing morning
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Hour() < 10 {
+			w.Step(1.0 / 60)
+		}
+		fl := w.flock()
+		if len(fl) == 0 {
+			break
+		}
+		hx, hy := fl[0].Pet.HomeX, fl[0].Pet.HomeY
+		w.Teleport(p, w.Over, hx+3*TS, hy+2*TS)
+		p.Dir = DirLeft
+		g.Cam.init = false
+		ticks(120)
+		shot("sh1_flock")
+		for w.Season() != 0 || w.SeasonDay() != shearFrom || w.IsRestDay() {
+			w.Clock += 1440
+		}
+		w.Clock = float64(int(w.Clock/1440))*1440 + 8*60
+		w.SetWeather(WClear)
+		gil := w.ByName["Gil Barrow"]
+		for i := 0; i < 3*60*60 && w.flockToShear() > flockSize-3; i++ {
+			w.Step(1.0 / 60)
+		}
+		for i := 0; i < 40*60; i++ {
+			w.Step(1.0 / 60)
+			if gil.NPC.Act != nil && gil.NPC.Act.I%2 == 1 && gil.Anim == AnFarm {
+				break
+			}
+		}
+		w.Teleport(p, w.Over, gil.X+3*TS, gil.Y+TS)
+		g.Cam.init = false
+		ticks(20)
+		shot("sh2_shearing")
 	case "crier":
 		// half past nine: the news cried by the well
 		pd := NewPlayerData()

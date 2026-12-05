@@ -22,15 +22,32 @@ type oddJob struct {
 	Start    string // what they say
 	Done     string // and at the end
 	Season   int    // -1 any; otherwise a season it's not offered in
+	Gift     ItemID // something thrown in with the pay
+	Shear    bool   // the shift is the shearing
+}
+
+// shearingJob: in shearing time Gil wants hands for the flock instead.
+var shearingJob = oddJob{"Help with the shearing", 8, 13, 10, "farming", "Grab her by the scruff, sit her on her rump and she'll go quiet. Mostly.",
+	"Every fleece rolled and bagged. Take one for yourself, you've earned it.", -1, IFleece, true}
+
+// flockToShear: Gil's sheep still in their fleece.
+func (w *World) flockToShear() int {
+	n := 0
+	for _, s := range w.flock() {
+		if !s.Pet.Shorn && s.Pet.Owner == 0 {
+			n++
+		}
+	}
+	return n
 }
 
 var oddJobs = map[Role]oddJob{
-	RoleInnkeeper:  {"Wait tables at the Kettle", 11, 20, 10, "", "Apron's on the hook. Mind the step by the hearth.", "You've carried more mugs than you can count.", -1},
-	RoleBaker:      {"Knead dough for the morning bake", 5, 11, 9, "cooking", "Wash your hands, sleeves up, and put your back into it.", "Your arms ache and you smell gloriously of bread.", -1},
-	RoleFarmer:     {"Help in the fields", 7, 16, 8, "farming", "There's a row wants hoeing with your name on it.", "Muddy to the knees, sun on your neck, a field turned.", 3},
-	RoleWoodcutter: {"Split logs", 8, 15, 9, "woodcraft", "Feet apart, let the axe do the work.", "The woodpile's a good deal taller than it was.", -1},
-	RoleSmith:      {"Work the forge bellows", 8, 16, 11, "smithing", "Steady strokes. When I say harder, harder.", "Soot to the elbows and your ears ringing.", -1},
-	RoleFisher:     {"Mend nets", 9, 16, 7, "", "Over, under, pull it tight. No, tighter.", "Your fingers are sore, but the nets are whole.", -1},
+	RoleInnkeeper:  {"Wait tables at the Kettle", 11, 20, 10, "", "Apron's on the hook. Mind the step by the hearth.", "You've carried more mugs than you can count.", -1, INone, false},
+	RoleBaker:      {"Knead dough for the morning bake", 5, 11, 9, "cooking", "Wash your hands, sleeves up, and put your back into it.", "Your arms ache and you smell gloriously of bread.", -1, INone, false},
+	RoleFarmer:     {"Help in the fields", 7, 16, 8, "farming", "There's a row wants hoeing with your name on it.", "Muddy to the knees, sun on your neck, a field turned.", 3, INone, false},
+	RoleWoodcutter: {"Split logs", 8, 15, 9, "woodcraft", "Feet apart, let the axe do the work.", "The woodpile's a good deal taller than it was.", -1, INone, false},
+	RoleSmith:      {"Work the forge bellows", 8, 16, 11, "smithing", "Steady strokes. When I say harder, harder.", "Soot to the elbows and your ears ringing.", -1, INone, false},
+	RoleFisher:     {"Mend nets", 9, 16, 7, "", "Over, under, pull it tight. No, tighter.", "Your fingers are sore, but the nets are whole.", -1, INone, false},
 }
 
 // jobFor: the shift this villager could offer you now, if any, and why not.
@@ -40,7 +57,9 @@ func (w *World) jobFor(npc *Actor) (*oddJob, string) {
 	if !ok || n.Act == nil || n.Act.Kind != ActWork {
 		return nil, ""
 	}
-	if j.Season == w.Season() {
+	if n.Role == RoleFarmer && w.shearingTime() && w.flockToShear() > 0 {
+		j = shearingJob
+	} else if j.Season == w.Season() {
 		return nil, ""
 	}
 	h := int(w.Hour())
@@ -105,6 +124,12 @@ func (g *Game) WorkShift(npc *Actor) string {
 			pd.Needs.Hygiene = math.Max(0, pd.Needs.Hygiene-15)
 		}
 		pd.ShiftsDone++
+		if j.Shear {
+			w.shearAll(npc)
+		}
+		if j.Gift != INone {
+			p.Inv.Add(j.Gift, 1)
+		}
 		w.Sound("coin", nil)
 		g.UI.Say(npc, npc.Name, fmt.Sprintf("%s Here's your %d gold. Good work.", j.Done, got))
 	})

@@ -24,6 +24,7 @@ const (
 	PetFox
 	PetHen
 	PetGoat
+	PetSheep
 	NumPetKinds
 )
 
@@ -95,6 +96,13 @@ var petSpeciesList = [NumPetKinds]petSpecies{
 			{0x5a3418, 0x7a4a24, 0xa86a38, 0xd09858, 0xf0e8d8, 0xc8bca8, 0x2a1e14}, // brown
 			{0x1a161c, 0x2a2430, 0x3e3644, 0x5a5262, 0xd8d0c4, 0xa8a094, 0x100c10}, // black
 		}},
+	PetSheep: {Noun: "sheep", Stray: "Sheep", Likes: []ItemID{IWheat, ICabbage, ICarrot, IApple}, Days: 1, Speed: 30, HP: 26, Sound: "baa", Livestock: true,
+		Names: []string{"Dolly", "Bramble", "Wisp", "Clover", "Nell", "Sooty", "Maud", "Fern"},
+		Coats: [][7]uint32{
+			{0x9a9488, 0xc4beb0, 0xe6e2d8, 0xfaf8f2, 0xece6d8, 0xc0b8a8, 0x2a2422}, // white, black-faced
+			{0xa08a60, 0xc8b088, 0xe4d2ac, 0xf6ead0, 0xece0c8, 0xc8b898, 0x3a2e24}, // cream
+			{0x18141a, 0x2a2428, 0x3e363a, 0x564c50, 0xc8c0b8, 0x9a9088, 0x100c0e}, // the black sheep
+		}},
 }
 
 // Pet is an animal's state; Owner 0 means it is still a stray.
@@ -120,6 +128,7 @@ type Pet struct {
 	Loose     bool    // goats: got out and gone looking for food
 	YardX     float64 // goats: where her yard is
 	YardY     float64
+	Shorn     bool // sheep: fleece off (shearing to the autumn regrowth)
 
 	thinkT, biteT, fleeT, idleT, lagT, growlT float64
 	target                                    *Actor
@@ -301,6 +310,12 @@ func (w *World) petInteractLabel(a *Actor) string {
 			return "Feed " + p.PetName
 		}
 		return p.PetName + " the goat"
+	}
+	if p.Kind == PetSheep {
+		if p.Owner != pl.ID {
+			return w.keeperName(p) + "'s sheep"
+		}
+		return p.PetName + " the sheep"
 	}
 	if p.species().Livestock {
 		switch {
@@ -753,6 +768,10 @@ func (w *World) petsDay() {
 			w.goatDay(a, since)
 			continue
 		}
+		if p.Kind == PetSheep {
+			w.sheepDay(a)
+			continue
+		}
 		if sp.Livestock {
 			w.layEgg(a, since)
 			continue
@@ -866,15 +885,19 @@ func petFrame(a *Actor) *Img {
 		flip = true
 	}
 	collar := p.Owner != 0 && !sp.Livestock
-	key := fmt.Sprintf("%s/%d/%s/%d/%v/%v", sp.Noun, p.Coat, dn, f, flip, collar)
+	noun := sp.Noun
+	if p.Kind == PetSheep && p.Shorn {
+		noun = "sheepshorn" // thin and leggy without her fleece
+	}
+	key := fmt.Sprintf("%s/%d/%s/%d/%v/%v", noun, p.Coat, dn, f, flip, collar)
 	if img, ok := petFrameCache[key]; ok {
 		return img
 	}
-	base := "pet_" + sp.Noun + "_" + dn + "_"
+	base := "pet_" + noun + "_" + dn + "_"
 	var spr *pxlSprite
 	if dir == DirRight {
 		// a sheet may give right-facing frames of its own
-		if spr = pxl("pet_" + sp.Noun + "_right_" + itoa(f)); spr != nil {
+		if spr = pxl("pet_" + noun + "_right_" + itoa(f)); spr != nil {
 			flip = false
 		}
 	}
@@ -936,6 +959,7 @@ type PetSave struct {
 	HurtDay   int    `json:",omitempty"`
 	Gift      ItemID `json:",omitempty"`
 	Mode      PetMode
+	Shorn     bool `json:",omitempty"`
 	Map       string
 	X, Y      float64
 	StayMap   string `json:",omitempty"`
@@ -957,7 +981,7 @@ func (w *World) savePets() []PetSave {
 		s := PetSave{Kind: p.Kind, Coat: p.Coat, Name: p.PetName, Owner: p.Owner, Trust: p.Trust, Affection: p.Affection,
 			FedDay: p.FedDay, PetDay: p.PetDay, HurtDay: p.HurtDay, Gift: p.Gift, Mode: p.Mode,
 			Map: a.Map.ID, X: a.X, Y: a.Y, StayX: p.StayX, StayY: p.StayY, HomeX: p.HomeX, HomeY: p.HomeY,
-			MilkDay: p.MilkDay, Loose: p.Loose, YardX: p.YardX, YardY: p.YardY}
+			MilkDay: p.MilkDay, Loose: p.Loose, YardX: p.YardX, YardY: p.YardY, Shorn: p.Shorn}
 		if p.StayMap != nil {
 			s.StayMap = p.StayMap.ID
 		}
@@ -995,7 +1019,7 @@ func (w *World) loadPets(ps []PetSave) {
 		p.FedDay, p.PetDay, p.HurtDay, p.Gift, p.Mode = s.FedDay, s.PetDay, s.HurtDay, s.Gift, s.Mode
 		p.StayMap, p.StayX, p.StayY = w.Maps[s.StayMap], s.StayX, s.StayY
 		p.HomeX, p.HomeY = s.HomeX, s.HomeY
-		p.MilkDay, p.Loose, p.YardX, p.YardY = s.MilkDay, s.Loose, s.YardX, s.YardY
+		p.MilkDay, p.Loose, p.YardX, p.YardY, p.Shorn = s.MilkDay, s.Loose, s.YardX, s.YardY, s.Shorn
 		if hm := w.Maps[s.HomeMap]; hm != nil {
 			p.HomeMap = hm
 		}

@@ -170,6 +170,9 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | On a market morning a crier rings the handbell and cries the news (market first) where you can hear it; none on Restday | `TestTownCrier` | **Passed** |
 | The news names tomorrow's wedding and the works' wants, and stays short | `TestCrierNews` | **Passed** |
 | Item names pluralise properly ("4 iron ingots", "6 firewood", "2 bread loaves") | `TestPluralNames` | **Passed** |
+| Six sheep (one black) graze near the farm and keep together; fleece and shorn sprites differ; labelled as Gil's | `TestSheepFlock` | **Passed** |
+| Gil shears the flock from spring day 7 (the crier says so), the wool goes to the store, summer finds them shorn and autumn woolly; fleece makes a cloak | `TestShearing` | **Passed** |
+| The shearing shift shears the rest and gives you a fleece; shorn state survives a save; an old save gets its flock | `TestShearingShiftAndSave` | **Passed** |
 | A thrown stick flies, the dog fetches it back and is fonder of you; cats won't; not indoors | `TestFetch` | **Passed** |
 | Sitting on a bench and waiting until evening runs the world for nine hours; you stay seated and get hungrier | `TestWaitOnABench` | **Passed** |
 | No waiting with a wolf beside you | `TestNoWaitingInDanger` | **Passed** |
