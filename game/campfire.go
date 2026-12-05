@@ -46,6 +46,9 @@ func paintCampfireIcon(m *Img, id ItemID) bool {
 
 // BuildCampfire: a bundle of firewood, here.
 func (w *World) BuildCampfire(p *Actor) string {
+	if msg := w.StokeHomeFire(p); msg != "" {
+		return msg // at home: it goes in the stove
+	}
 	m := p.Map
 	if m == nil || m.Indoor || m.Under || w.BuildingAt(m, p.X, p.Y) != nil {
 		return "Not indoors! Build it outside."

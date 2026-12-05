@@ -143,6 +143,7 @@ func (g *Game) attach(w *World) {
 	w.applyIce()
 	w.ducksDay()
 	w.applySeason(true)
+	w.syncHomeFire()
 	w.Sfx = g.playSfx
 	g.Cam = Camera{Zoom: 1, TZoom: 1}
 	g.R = &Renderer{}
@@ -351,6 +352,7 @@ func (w *World) Step(dt float64) {
 		w.approachTick()
 		w.nightSounds()
 		w.spoilTick()
+		w.homeFireTick()
 	}
 	w.ceremoniesTick()
 	w.updateRare(dt)

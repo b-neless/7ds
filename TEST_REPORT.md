@@ -160,6 +160,8 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Raw fish and milk go off over days into spoiled food while cooked food, apples and cheese keep; you're told once; spoiled food isn't food | `TestFoodSpoils` | **Passed** |
 | Nothing spoils with needs off; winter and Gentle slow it, summer quickens it; a home pantry halves it | `TestSpoilageRates` | **Passed** |
 | Spoiled food composts a crop (faster growth, once), hens take it after grain, and both survive a save | `TestCompostAndScraps` | **Passed** |
+| A bought house's stove starts cold; firewood lays a fire (warmer, lit art), four logs fill it, it burns out with a note; villagers' stoves stay warm | `TestHomeFire` | **Passed** |
+| A cold house in winter says so once; a lit fire survives a save and the stove comes back lit | `TestHomeFireWinterAndSave` | **Passed** |
 | A thrown stick flies, the dog fetches it back and is fonder of you; cats won't; not indoors | `TestFetch` | **Passed** |
 | Sitting on a bench and waiting until evening runs the world for nine hours; you stay seated and get hungrier | `TestWaitOnABench` | **Passed** |
 | No waiting with a wolf beside you | `TestNoWaitingInDanger` | **Passed** |

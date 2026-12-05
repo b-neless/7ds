@@ -413,6 +413,36 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.Cam.init = false
 		ticks(30)
 		shot("h1_home")
+		// a winter evening: the stove cold, then a fire laid in it
+		for w.Season() != 3 {
+			w.Clock += 1440
+		}
+		w.Clock = float64(int(w.Clock/1440))*1440 + 20*60
+		w.applySeason(true)
+		if st := w.objIn(c, OStove); st != nil {
+			sx, sy := st.SpotPos(0)
+			w.Teleport(p, c.Map, sx+TS, sy+TS)
+			p.Dir = DirLeft
+		}
+		w.Messages = nil
+		g.Cam.init = false
+		ticks(70)
+		shot("h2_cold_stove")
+		if st := w.objIn(c, OStove); st != nil {
+			sx, sy := st.SpotPos(0)
+			w.Teleport(p, c.Map, sx, sy)
+		}
+		p.Inv.Add(IFirewood, 2)
+		p.Dir = DirUp
+		g.UseItem(IFirewood)
+		ticks(40)
+		if st := w.objIn(c, OStove); st != nil {
+			sx, sy := st.SpotPos(0)
+			w.Teleport(p, c.Map, sx+TS, sy+TS)
+			p.Dir = DirLeft
+		}
+		ticks(10)
+		shot("h3_fire_in")
 	case "horse":
 		pd := NewPlayerData()
 		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220, Cape: true, CapeC: 0x8a2a2a}

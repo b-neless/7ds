@@ -46,6 +46,9 @@ func (w *World) shelterWarmth(a *Actor) float64 {
 		if o.Hidden || !(o.Kind == OCampfire || o.Kind == OHearth || o.Kind == OStove || o.Kind == OFurnace || o.Kind == OFire) {
 			continue
 		}
+		if !w.heatOn(o) {
+			continue // your own stove, gone cold
+		}
 		if dist(o.X, o.Y, a.X, a.Y) < 3.5*TS {
 			warm += 6
 			break

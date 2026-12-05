@@ -370,6 +370,9 @@ func (w *World) ambientParticles() {
 			continue
 		}
 		active := (h > 5 && h < 9) || (h > 17 && h < 22) || b.Kind == BBakery && h > 4 && h < 15 || b.Kind == BForge && h > 7 && h < 18 || b.Kind == BTavern
+		if w.firesYouKeep(b) {
+			active = w.homeFireLit() // your chimney smokes when your fire's in
+		}
 		if active && r.Chance(0.5) {
 			w.EmitAmb(w.Over, PSmoke, cx, cy+40, 40, 1, 0x8a8a92)
 		}
