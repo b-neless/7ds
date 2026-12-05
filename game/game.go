@@ -15,6 +15,7 @@ const (
 
 // Game is the whole application: menus, the running world and the UI.
 type Game struct {
+	accusing             *Actor // a villager the player is about to accuse
 	W                    *World
 	In                   *e.Input
 	Mix                  *e.Mixer

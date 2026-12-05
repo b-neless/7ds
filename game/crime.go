@@ -78,6 +78,17 @@ func (w *World) CrimeEvent(p *Actor, kind CrimeKind, obj *Object, victim *Actor)
 	}
 	st := &Stimulus{Kind: StCrime, Map: p.Map, X: p.X, Y: p.Y, Radius: radius, NeedLOS: true, Actor: p, Victim: victim, Severity: crimeSeverity[kind], Event: ev, Crime: kind}
 	w.Broadcast(st)
+	seen := false
+	for _, a := range w.Actors {
+		if a.NPC != nil && a.NPC.Knows[ev.ID] {
+			seen = true
+			break
+		}
+	}
+	if !seen {
+		// nobody saw: the victim will find out, and the Wardens will look into it
+		w.unseenCrime(p, kind, victim)
+	}
 }
 
 // witnessCrime is an NPC's reaction to seeing a crime.

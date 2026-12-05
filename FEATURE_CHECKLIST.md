@@ -70,6 +70,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Romance | Done | Villager courtship and marriage; player romance with adults (see below) |
 | Businesses rise and fail | Done | Weekly ledgers for the inn, forge, bakery, store and herbalist: real sales (player, tavern orders, villagers' everyday shopping, repairs) against deliveries, wages and upkeep; three bad weeks with an empty purse close the doors; a saver can take a shut trade on. Stipends for wardens, priest, scholar, elder and bard (TestVenturesAndGoals) |
 | Personal goals from ambitions | Done | Saving, a business of one's own, mastering a trade or rising in the Wardens, finding a partner, travelling for days and coming home; progress shows in conversation and successes on the notice board |
+| Investigations and evidence | Done | Night thefts by desperate villagers and the player's unseen thefts open cases; clues (traces, sightings, motive, goods) derived from the real culprit, each fitting a set of people; Wardens gather a clue a day; the player takes a case, asks around, reads the Cases tab and accuses (confirmed); outcomes for right and wrong accusations; saved (TestNPCTheftInvestigation, TestUnseenPlayerTheftIsInvestigated) |
 | Strays and pets | Done | A stray dog, the tavern cat and a wild fox; trust grows with one meal a day over 3–5 days; a pet is named, follows through doors, stays or goes home on command, guards you (dog, fox), brings finds, and leaves if neglected; saved; villagers remark on it (TestPetsTameFollowGuardAndSave) |
 
 ## Player systems

@@ -39,6 +39,7 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			return t
 		})
 	}
+	o = append(o, g.caseOptions(npc)...)
 	if n.Quest != nil && (n.Quest.State == QOffered || n.Quest.State == QActive) {
 		lbl := "Need any help?"
 		if n.Quest.State == QActive {

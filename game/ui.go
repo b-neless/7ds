@@ -809,6 +809,7 @@ type Wheel struct {
 func (m *Wheel) Name() string { return "wheel" }
 
 func (m *Wheel) OnClose(g *Game) {
+	g.accusing = nil
 	if m.NPC.Talking == g.W.Player {
 		m.NPC.Talking = nil
 	}
@@ -1849,7 +1850,20 @@ type JournalMenu struct {
 	checked bool
 }
 
-var journalTabs = []string{"Quests", "People", "Codex", "Chronicle", "Family", "Deeds"}
+var journalTabs = []string{"Quests", "People", "Cases", "Codex", "Chronicle", "Family", "Deeds"}
+
+// journal tab indices
+const (
+	jtQuests = iota
+	jtPeople
+	jtCases
+	jtCodex
+	jtChronicle
+	jtFamily
+	jtDeeds
+)
+
+const jtabW = 78
 
 func (m *JournalMenu) Name() string { return "journal" }
 func (m *JournalMenu) Update(g *Game) bool {
@@ -1871,7 +1885,7 @@ func (m *JournalMenu) Update(g *Game) bool {
 		m.l.sel = 0
 	}
 	for i := range journalTabs {
-		if mouseIn(g, 50+i*90, 46, 86, 14) && in.MouseClicked(0) {
+		if mouseIn(g, 50+i*jtabW, 46, jtabW-4, 14) && in.MouseClicked(0) {
 			in.ConsumeMouse(0)
 			m.tab = i
 			m.l.sel = 0
@@ -1900,7 +1914,23 @@ func (m *JournalMenu) rows(g *Game) []string {
 	w := g.W
 	var r []string
 	switch m.tab {
-	case 0:
+	case jtCases:
+		for _, cs := range w.PlayerCases() {
+			st := ""
+			switch {
+			case cs.State == CaseSolved:
+				st = " (solved)"
+			case cs.State == CaseCold:
+				st = " (cold)"
+			case cs.Dropped:
+				st = " (off the case)"
+			}
+			r = append(r, "Theft at "+cs.Place+st)
+		}
+		if len(r) == 0 {
+			r = append(r, "(ask a Warden for a case)")
+		}
+	case jtQuests:
 		for _, q := range w.Quests {
 			if q.State == QActive || q.State == QDone && q.Main {
 				st := ""
@@ -1915,16 +1945,16 @@ func (m *JournalMenu) rows(g *Game) []string {
 				r = append(r, map[QState]string{QDone: "[done] ", QFailed: "[failed] "}[q.State]+q.Title)
 			}
 		}
-	case 1:
+	case jtPeople:
 		for _, a := range m.people(g) {
 			r = append(r, a.Name)
 		}
-	case 2:
+	case jtCodex:
 		for k := range w.Player.P.Codex {
 			r = append(r, strings.TrimPrefix(strings.TrimPrefix(k, "place:"), "npc:"))
 		}
 		sort.Strings(r)
-	case 3:
+	case jtChronicle:
 		// the world chronicle as you know it: history you have learned,
 		// news that has reached you, and your own deeds
 		m.chron = m.chron[:0]
@@ -1954,11 +1984,11 @@ func (m *JournalMenu) rows(g *Game) []string {
 		if len(r) == 0 {
 			r = append(r, "(read books or ask around)")
 		}
-	case 4:
+	case jtFamily:
 		for _, f := range w.familyRows() {
 			r = append(r, f.label)
 		}
-	case 5:
+	case jtDeeds:
 		r = m.deedRows(w)
 	}
 	return r
@@ -1973,14 +2003,16 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 		c := uiInk2
 		if i == m.tab {
 			c = uiSel
-			fb.BlendRect(48+i*90, 46, 86, 13, e.WithAlpha(0x9a3a2a, 40))
+			fb.BlendRect(48+i*jtabW, 46, jtabW-4, 13, e.WithAlpha(0x9a3a2a, 40))
 		}
-		fb.Text(54+i*90, 49, t, c, 1)
+		fb.Text(54+i*jtabW, 49, t, c, 1)
 	}
 	m.l.draw(fb, uiInk)
 	dx := 300
 	switch m.tab {
-	case 0:
+	case jtCases:
+		m.drawCases(g, fb, dx)
+	case jtQuests:
 		var qs []*Quest
 		for _, q := range w.Quests {
 			if q.State == QActive || q.State == QDone && q.Main {
@@ -2008,7 +2040,7 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 				fb.Text(dx, 212, fmt.Sprintf("Reward: %d coins · expires day %d", q.Reward, int(q.Expire/1440)+1), uiInk2, 1)
 			}
 		}
-	case 1:
+	case jtPeople:
 		ps := m.people(g)
 		if m.l.sel < len(ps) {
 			a := ps[m.l.sel]
@@ -2065,12 +2097,12 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 				fb.Text(dx+6, y+12+i*10, fmt.Sprintf("%s (%s, %+.0f)", w.nameOf(k.id), tag, k.aff), uiInk, 1)
 			}
 		}
-	case 2:
+	case jtCodex:
 		fb.Text(dx, 72, "Places, people and lore you have discovered.", uiInk2, 1)
 		for i, l := range e.Wrap("The Hollowing: a violet blight older than the kingdom of Hearthmoor. It twists beasts and stone alike. The Wardens of Kingsbridge keep watch over the valley villages.", 290) {
 			fb.Text(dx, 96+i*10, l, uiInk, 1)
 		}
-	case 3:
+	case jtChronicle:
 		fb.Text(dx, 72, "The chronicle as you know it.", uiInk2, 1)
 		if m.l.sel < len(m.chron) {
 			h := m.chron[m.l.sel]
@@ -2084,9 +2116,9 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 				fb.Text(dx, y+4, "(Accounts of this disagree.)", uiInk2, 1)
 			}
 		}
-	case 4:
+	case jtFamily:
 		m.drawFamily(g, fb, dx)
-	case 5:
+	case jtDeeds:
 		if m.l.sel < len(deeds) {
 			d := deeds[m.l.sel]
 			fb.Text(dx, 72, d.title, uiSel, 1)

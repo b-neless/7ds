@@ -518,7 +518,7 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		kid.NPC.Born -= 30 * DaysPerYear
 		w.comeOfAge(kid)
 		w.checkDeeds()
-		jm := &JournalMenu{tab: 4}
+		jm := &JournalMenu{tab: jtFamily}
 		g.UI.open(jm)
 		ticks(2)
 		jm.l.sel = 1
@@ -640,6 +640,60 @@ func RunScript(g *Game, name string, shot func(string)) error {
 			ticks(40)
 			shot(fmt.Sprintf("r%02d_%s", i, artSlug(b.Name)))
 		}
+	case "cases":
+		// a theft in the night, the case, the notes and an accusation
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Hour() < 10 {
+			w.Step(1.0 / 60)
+		}
+		bakery := w.BuildingByKind(BBakery)
+		bakery.Stock[IBread] += 6
+		var thief, warden *Actor
+		for _, a := range w.Actors {
+			n := a.NPC
+			if n == nil || n.Role == RoleChild {
+				continue
+			}
+			if n.Role == RoleWarden && warden == nil {
+				warden = a
+			}
+			if thief == nil && n.Role == RoleFisher {
+				thief = a
+			}
+		}
+		if thief == nil || warden == nil {
+			return fmt.Errorf("no thief or warden")
+		}
+		cs := w.PettyTheft(thief, bakery)
+		w.TakeCase(cs)
+		for _, cl := range cs.Clues {
+			if h := w.actorByID(cl.Holder); h != nil && h.NPC != nil {
+				h.NPC.R(p.ID).Aff = 30
+				w.AskAboutCase(cs, h)
+			}
+		}
+		g.UI.open(&JournalMenu{tab: jtCases})
+		ticks(3)
+		shot("c1_case_notes")
+		g.UI.reset()
+		w.Teleport(p, thief.Map, thief.X, thief.Y+30)
+		p.FaceToward(thief.X, thief.Y)
+		g.Cam.init = false
+		ticks(20)
+		g.UI.open(&Wheel{NPC: thief})
+		ticks(3)
+		shot("c2_accuse_option")
+		g.accusing = thief
+		g.UI.reset()
+		g.UI.open(&Wheel{NPC: thief})
+		ticks(3)
+		shot("c3_confirm")
+		fmt.Println("case:", cs.Place, "thief", thief.Name, "suspects", len(w.caseSuspects(cs, false)))
 	case "pets":
 		// the strays, taming the dog, a pet at heel and its menu
 		pd := NewPlayerData()
@@ -728,7 +782,7 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(3)
 		shot("13_inventory")
 		g.UI.reset()
-		g.UI.open(&JournalMenu{tab: 1})
+		g.UI.open(&JournalMenu{tab: jtPeople})
 		ticks(3)
 		shot("14_journal")
 		g.UI.reset()

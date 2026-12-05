@@ -457,6 +457,7 @@ type World struct {
 	Rng            *e.Rand
 	nextID         int
 	Events         []*Event
+	Cases          []*Case
 	Crime          *CrimeState
 	Quests         []*Quest
 	Parts          []*Particle

@@ -1806,7 +1806,7 @@ func TestDeedsAndFamilyTree(t *testing.T) {
 	if len(rows) < 3 || !strings.HasPrefix(rows[1].label, "Spouse") || !strings.HasPrefix(rows[2].label, "Child") {
 		t.Fatalf("family tree wrong: %+v", rows)
 	}
-	jm := &JournalMenu{tab: 5}
+	jm := &JournalMenu{tab: jtDeeds}
 	if len(jm.rows(g)) != len(deeds) {
 		t.Fatal("deeds tab doesn't list every deed")
 	}
