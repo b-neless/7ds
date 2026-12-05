@@ -969,6 +969,10 @@ func (g *Game) doInteract(it *Interactable) {
 		g.UI.open(&TroughMenu{Trough: o})
 	case "park":
 		g.UI.open(&ParkMenu{Sign: o})
+	case "site":
+		if pj := w.projectByID(o.site); pj != nil {
+			g.UI.open(&SiteMenu{pj: pj})
+		}
 	case "practise":
 		w.Toast(g.PractiseForms(), 0xffe0a0)
 	case "pond":

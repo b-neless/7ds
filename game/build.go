@@ -26,7 +26,35 @@ const (
 )
 
 // buildCats: the kinds, in the panel's order.
-var buildCats = []string{"Recent", "Favourites", "Fences", "Gates", "Animals", "Yard", "Furniture", "Storage", "Lighting", "All"}
+var buildCats = []string{"Recent", "Favourites", "Fences", "Gates", "Animals", "Yard", "Furniture", "Storage", "Lighting", "Buildings", "All"}
+
+// entryName / entryIcon: build mode's names and pictures, for pieces and
+// for building plans alike.
+func entryName(id ItemID) string {
+	if isPrefabEntry(id) {
+		return prefabOf(id).Name
+	}
+	return Items[id].Name
+}
+
+var planIcon *Img
+
+func entryIcon(id ItemID) *Img {
+	if isPrefabEntry(id) {
+		if planIcon == nil {
+			m := e.NewImage(16, 16)
+			m.FillRect(3, 7, 10, 7, e.Hex(0xc8a868))
+			for i := 0; i < 6; i++ {
+				m.HLine(2+i, 13-i, 7-i, e.Hex(0x8a5a32))
+			}
+			m.FillRect(7, 10, 2, 4, e.Hex(0x4a3020))
+			m.Outline(cOutline)
+			planIcon = m
+		}
+		return planIcon
+	}
+	return Items[id].Icon
+}
 
 // buildCatOf: which kind a buildable thing is.
 func buildCatOf(id ItemID) string {
@@ -94,6 +122,9 @@ func siteTool(id ItemID) ItemID {
 
 // canAfford: whether you can put one up now, and how ("kit" or "site").
 func (w *World) canAfford(a *Actor, id ItemID) (string, []string) {
+	if isPrefabEntry(id) {
+		return "plan", nil
+	}
 	if a.Inv.Count(id) > 0 {
 		return "kit", nil
 	}
@@ -156,6 +187,10 @@ func (w *World) othersLand(a *Actor, m *Map, tx, ty int) *Building {
 // buildCheck: whether a piece can go on a tile, and if not, why. how says
 // whether it would come from a kit or be built on the spot.
 func (w *World) buildCheck(a *Actor, id ItemID, m *Map, tx, ty int) (ok bool, why, how string) {
+	if isPrefabEntry(id) {
+		ok, why := w.planCheck(a, prefabOf(id), m, tx, ty)
+		return ok, why, "plan"
+	}
 	how, missing := w.canAfford(a, id)
 	ptx, pty := a.TileXY()
 	switch {
@@ -237,6 +272,9 @@ func (g *Game) BuildAt(id ItemID, tx, ty, dir int) string {
 	ok, why, how := w.buildCheck(a, id, m, tx, ty)
 	if !ok {
 		return why
+	}
+	if isPrefabEntry(id) {
+		return w.MarkOut(a, prefabOf(id), tx, ty)
 	}
 	if how == "site" {
 		r := recipeFor(id)
@@ -408,6 +446,13 @@ func (m *BuildMenu) entries(g *Game) []ItemID {
 		}
 	case "All":
 		src = buildables()
+		for i := range prefabs {
+			src = append(src, prefabEntry(i))
+		}
+	case "Buildings":
+		for i := range prefabs {
+			src = append(src, prefabEntry(i))
+		}
 	default:
 		for _, id := range buildables() {
 			if buildCatOf(id) == buildCats[m.cat] {
@@ -418,7 +463,7 @@ func (m *BuildMenu) entries(g *Game) []ItemID {
 	var out []ItemID
 	q := strings.ToLower(strings.TrimSpace(m.search))
 	for _, id := range src {
-		if q != "" && !strings.Contains(strings.ToLower(Items[id].Name), q) {
+		if q != "" && !strings.Contains(strings.ToLower(entryName(id)), q) {
 			continue
 		}
 		if m.onlyCan {
@@ -429,7 +474,7 @@ func (m *BuildMenu) entries(g *Game) []ItemID {
 		out = append(out, id)
 	}
 	if buildCats[m.cat] == "All" || q != "" {
-		sort.SliceStable(out, func(i, j int) bool { return Items[out[i]].Name < Items[out[j]].Name })
+		sort.SliceStable(out, func(i, j int) bool { return entryName(out[i]) < entryName(out[j]) })
 	}
 	return out
 }
@@ -579,7 +624,7 @@ func (m *BuildMenu) Update(g *Game) bool {
 	}
 	if in.Pressed(e.AInsight) {
 		in.Consume(e.AInsight)
-		if id := m.selected(g); id != INone {
+		if id := m.selected(g); id != INone && !isPrefabEntry(id) {
 			if p.P.BuildFav == nil {
 				p.P.BuildFav = map[ItemID]bool{}
 			}
@@ -668,8 +713,8 @@ func (m *BuildMenu) Draw(g *Game, fb *Img) {
 		if m.top+i == m.sel && !m.demolish {
 			fb.FillRect(8, y-1, buildPanelW-12, buildRowH-1, uiGold)
 		}
-		fb.Draw(Items[id].Icon, 12, y)
-		name := Items[id].Name
+		fb.Draw(entryIcon(id), 12, y)
+		name := entryName(id)
 		if len(name) > 17 {
 			name = name[:16] + "."
 		}
@@ -685,6 +730,8 @@ func (m *BuildMenu) Draw(g *Game, fb *Img) {
 			tag = "x" + itoa(p.Inv.Count(id))
 		case "site":
 			tag = "site"
+		case "plan":
+			tag = "plan"
 		}
 		if p.P.BuildFav[id] {
 			fb.Text(buildPanelW-44, y+4, "*", uiSel, 1)
@@ -729,6 +776,10 @@ func (m *BuildMenu) Draw(g *Game, fb *Img) {
 // and time on the spot.
 func (m *BuildMenu) needsLine(g *Game, id ItemID) string {
 	p := g.W.Player
+	if isPrefabEntry(id) {
+		d := prefabOf(id)
+		return fmt.Sprintf("%s %d by %d. Mark it out free; then bring %s and put in %.0f hours' work, yourself or with a hired builder.", d.Desc, d.W, d.H, itemList(d.Needs), d.Hours)
+	}
 	r := recipeFor(id)
 	var parts []string
 	if n := p.Inv.Count(id); n > 0 {
@@ -774,8 +825,12 @@ func (g *Game) drawBuildFootprint(fb *Img, m *BuildMenu) {
 		col = e.Hex(0xff6a5a)
 	}
 	x0, z0 := float64(m.cx*TS), float64(m.cy*TS)
+	fw, fh := float64(TS), float64(TS)
+	if id := m.selected(g); isPrefabEntry(id) && !m.demolish {
+		fw, fh = float64(prefabOf(id).W*TS), float64(prefabOf(id).H*TS)
+	}
 	pts := [4][2]int{}
-	for i, c := range [4][2]float64{{x0, z0}, {x0 + TS, z0}, {x0 + TS, z0 + TS}, {x0, z0 + TS}} {
+	for i, c := range [4][2]float64{{x0, z0}, {x0 + fw, z0}, {x0 + fw, z0 + fh}, {x0, z0 + fh}} {
 		pts[i][0], pts[i][1] = g.worldToScreen(c[0], c[1])
 	}
 	for i := 0; i < 4; i++ {
@@ -836,6 +891,15 @@ func (g *Game) drawBuildGhost3D(s *scene3, m *Map) {
 		return
 	}
 	w := g.W
+	if isPrefabEntry(id) {
+		ms := ghostBuildingMesh(m, prefabOf(id), bm.cx, bm.cy)
+		s.r.Cull = false
+		for _, t := range ms.tris {
+			s.r.Tri(&s.cam, t.a, t.b, t.c, ghostTex(t.tex, ok), e.ModeBlend)
+		}
+		s.r.Cull = true
+		return
+	}
 	// a stand-in object, never added to the world
 	o := &Object{Map: m, TX: bm.cx, TY: bm.cy, TW: 1, TH: 1, Bld: -1, PlacedDir: bm.dir}
 	o.X = float64(bm.cx*TS) + TS/2

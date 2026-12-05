@@ -108,6 +108,7 @@ func (g *Game) drawObjects3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 			s.r.Sprite(ov, int(math.Floor(sx))-art.OX, int(math.Floor(sy))-art.OY, d*0.999, e.SpriteOpt{})
 		}
 	}
+	g.drawSites3D(s, m)
 	g.drawBuildGhost3D(s, m)
 	// fires on the ground
 	for _, f := range w.Fires {

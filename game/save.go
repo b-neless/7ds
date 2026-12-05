@@ -155,6 +155,9 @@ type SaveData struct {
 	MastersSeed bool                   `json:",omitempty"`
 	StyleLost   map[string]float64     `json:",omitempty"`
 	LostTech    map[string]bool        `json:",omitempty"`
+	Projects    []*Project             `json:",omitempty"`
+	NextProject int                    `json:",omitempty"`
+	Raised      []*Raised              `json:",omitempty"`
 	NextDwellID int                    `json:",omitempty"`
 	NextLID     int                    `json:",omitempty"`
 	eco         *EcoSave
@@ -262,6 +265,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Captives = w.Captives
 	sd.Park = w.Park
 	sd.Martial, sd.MastersSeed, sd.StyleLost, sd.LostTech = w.Martial, w.MastersSeeded, w.StyleLost, w.LostTech
+	sd.Projects, sd.NextProject, sd.Raised = w.Projects, w.NextProject, w.Raised
 	if w.Eco != nil {
 		z, err := packEco(w.Eco.save())
 		if err != nil {
@@ -366,6 +370,10 @@ func (g *Game) loadSave(sd *SaveData) error {
 		}
 		m.ver++
 	}
+	// the buildings put up during the story stand again, in the order they
+	// went up, before anyone's ownership is restored
+	w.Raised = sd.Raised
+	w.restoreRaised()
 	w.Clock = sd.Clock
 	w.DayOffset = sd.DayOffset
 	if sd.StartPop > 0 {
@@ -627,6 +635,8 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.Captives = sd.Captives
 	w.Park = sd.Park
 	w.Martial, w.MastersSeeded, w.StyleLost, w.LostTech = sd.Martial, sd.MastersSeed, sd.StyleLost, sd.LostTech
+	w.Projects, w.NextProject = sd.Projects, sd.NextProject
+	w.restoreProjects()
 	w.seedMasters() // a save from before the fighting styles
 	w.restorePonds()
 	for _, m := range w.MapList {

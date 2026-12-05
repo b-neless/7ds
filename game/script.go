@@ -1340,6 +1340,61 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		shot("bm1_missing")
 		ok, why, _ := w.buildCheck(p, IRailFence, m, bm.cx, bm.cy)
 		fmt.Println(ok, why)
+	case "plans":
+		// a cottage from plan to finished, and build mode's preview of one
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		w.Clock = float64(int(w.Clock/1440))*1440 + 11*60
+		w.Weather.Kind, w.Weather.Forced, w.Weather.Rain = WClear, true, 0
+		m := w.Over
+		d := prefabByKey("cottage")
+		x, y, found := 0, 0, false
+		for yy := 40; yy < m.H-d.H-3 && !found; yy++ {
+			for xx := 30; xx < m.W-d.W-3 && !found; xx++ {
+				if m.At(xx, yy) != TGrass {
+					continue
+				}
+				p.X, p.Y = float64((xx+d.W/2)*TS+TS/2), float64((yy+d.H+2)*TS+TS/2)
+				if ok, _ := w.planCheck(p, d, m, xx, yy); ok {
+					x, y, found = xx, yy, true
+				}
+			}
+		}
+		if !found {
+			return fmt.Errorf("nowhere to build")
+		}
+		w.Teleport(p, m, p.X, p.Y)
+		p.Dir = DirUp
+		bm := &BuildMenu{}
+		g.UI.open(bm)
+		ticks(2)
+		bm.cat = 9
+		bm.sel = 0
+		bm.cx, bm.cy = x, y
+		g.Cam.init = false
+		ticks(30)
+		w.Messages = nil
+		shot("pl0_preview")
+		fmt.Println(g.BuildAt(prefabEntry(0), x, y, DirDown))
+		g.UI.reset()
+		pj := w.Projects[0]
+		pj.Have[IWood], pj.Have[IStone], pj.Have[IWheat] = 30, 16, 12
+		ticks(2)
+		shot("pl1_marked")
+		for i, h := range []float64{6, 14, 12, 7.5} {
+			w.work(pj, h, "Rowan")
+			ticks(2)
+			w.Messages = nil
+			shot(fmt.Sprintf("pl%d_stage", i+2))
+		}
+		w.work(pj, 1, "Rowan")
+		ticks(30)
+		w.Messages = nil
+		shot("pl6_done")
 	case "arts":
 		// a training post, and the journal's Arts page after some lessons
 		pd := NewPlayerData()

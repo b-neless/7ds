@@ -374,6 +374,9 @@ func (w *World) chooseActivity(a *Actor) {
 	if act == nil && blk != ActSleep && w.picnicWeather() {
 		act = w.planPicnic(a)
 	}
+	if act == nil && len(w.Projects) > 0 && blk != ActSleep {
+		act = w.planBuilderShift(a) // a hired builder's morning at the site
+	}
 	if act == nil && w.Park != nil && w.Park.Keeper != nil && w.Park.Keeper.Who == a.ID && blk != ActSleep {
 		act = w.planKeeperRound(a) // the morning round of the troughs
 	}

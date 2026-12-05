@@ -169,7 +169,7 @@ WORLD	^136\. Shared rendering quality	Partial	Fences and gates rebuilt; troughs,
 WORLD	^137\. Asset quality benchmark	Partial	`-script fences` builds two pens sharing a wall, every kind, gates shut and open, a paling crossing, kept animals, by the cottages and trees, in summer and winter; no stable or market stall in that frame yet
 WORLD	^113\. Dedicated construction control	Done	Build mode on K (rebindable) and a hammer button by the hotbar; the world keeps running and stays in view
 WORLD	^114\. Left-side construction panel	Done	The panel runs down the left with icons, names, counts and kinds; the cursor, the character and the ground stay visible
-WORLD	^115\. Building categories	Partial	Recent, favourites, fences, gates, animal pieces, yard, furniture, storage, lighting, all; no walls, floors, roofs, doors, windows, stairs, bridges or prefabs yet
+WORLD	^115\. Building categories	Partial	Recent, favourites, fences, gates, animal pieces, yard, furniture, storage, lighting, small building plans, all; no separate walls, floors, roofs, doors, windows, stairs or bridges yet
 WORLD	^116\. Transparent placement previews	Partial	A see-through preview at the cursor tile, joined to the fences around it, with a footprint and a facing arrow; no height readout
 WORLD	^117\. Valid and invalid placement	Done	Green or red with the reason: missing materials or tools, something or someone in the way, someone else's land, water, the road, tilled field, a doorway, too far, indoors or outdoors
 WORLD	^118\. Rotation	Partial	R turns a piece: furniture faces that way, a lone fence panel or gate runs north-south when turned side-on; fences joined to others follow their neighbours
@@ -177,6 +177,12 @@ WORLD	^119\. Construction snapping	Partial	Everything snaps to the tile grid and
 WORLD	^120\. Resource requirements	Done	Kits in the bag, where it's made and from what (with what you have), the tool and time to build it on the spot; building uses up real materials
 WORLD	^126\. Demolition and modification	Partial	Pieces of yours come down to their kit (never more than went in); full chests and bins refuse; a pen's panel asks twice; no building demolition yet
 WORLD	^128\. Building interface usability	Partial	Search, a can-build filter, recent pieces, favourites, icons, number keys, the wheel and the mouse; no material variants or progress bars yet
+WORLD	^121\. Construction planning	Done	Plans marked out in build mode become sites with stakes, string and a board, visibly different from a finished building; materials are delivered over time and the work is done hour by hour by you or hired builders
+WORLD	^122\. Small building prefabs	Done	One-room cottage, small wooden cabin, storage shed, simple workshop, basic stable, small animal shelter, small watch hut and basic market stall, each previewed whole before the plan goes down
+WORLD	^123\. Prefabs are plans, not free buildings	Done	A plan is free to mark out and nothing more: every timber, stone and sheaf and every hour of work must go into it, through footing, walls and roof
+WORLD	^124\. Editable prefabs	Partial	Finished buildings are homes of yours to furnish and rearrange in build mode, with storage; rooms, walls, windows, doors and roofs can't be changed yet
+WORLD	^125\. No instant castle prefabs	Partial	Nothing bigger than a workshop is on offer and nothing goes up without materials and hours; no modular construction of large buildings yet
+WORLD	^127\. Hiring builders	Partial	Builders are taken on at the site, come in the mornings, walk there, work a shift with a hammer while there's material, are paid daily from the site or your purse, rest and keep their own lives, and quit after three unpaid days; they don't fetch materials themselves yet
 *	bestiar|encyclopa	Partial	Bestiary journal tab for wildlife; no historical encyclopaedia yet
 *	animal|wildlife|ecosystem|extinct	Partial	Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO)
 *	domestic|breeding|livestock	Partial	Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do

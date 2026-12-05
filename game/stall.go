@@ -91,10 +91,16 @@ func (s *PlayerStall) count() int {
 	return n
 }
 
-// commonStallObj is the stall that's let by the day.
+// commonStallObj is the stall you sell from: a market stall you built
+// yourself if you have one, otherwise the one that's let by the day.
 func (w *World) commonStallObj() *Object {
 	if w.Over == nil {
 		return nil
+	}
+	for _, o := range w.Over.Objects {
+		if w.ownStall(o) {
+			return o
+		}
 	}
 	for _, o := range w.Over.Objects {
 		if o.Kind == OStall && o.Name == commonStall {
@@ -195,7 +201,15 @@ func (w *World) commonStallLabel() string {
 
 func (w *World) stallLet() bool {
 	p := w.Player
+	if o := w.commonStallObj(); o != nil && w.ownStall(o) {
+		return true // your own stall: no rent to pay
+	}
 	return p != nil && p.P != nil && p.P.Stall != nil && p.P.Stall.Day == w.today1()
+}
+
+// ownStall: a market stall the player built.
+func (w *World) ownStall(o *Object) bool {
+	return o != nil && o.Kind == OStall && o.raised && !o.Hidden && w.Player != nil && o.Owner == w.Player
 }
 
 // stallPriceOf: what you ask for one at the stall today.

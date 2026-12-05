@@ -584,6 +584,8 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		}
 	case OFeedBin:
 		return "Open the feed bin"
+	case OSite:
+		return "The building site"
 	case OTrainingPost:
 		if s := w.activeStyle(a); s != nil {
 			return "Practise your " + s.Name + " forms"
@@ -734,7 +736,7 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 	case OBars:
 		return ""
 	case OStall:
-		if o.Name == commonStall {
+		if o.Name == commonStall || w.ownStall(o) {
 			return w.commonStallLabel()
 		}
 		return w.stallAction(a, o)
@@ -756,7 +758,7 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 	if w.seatedOn(a, o) {
 		return "wait"
 	}
-	if o.Kind == OStall && o.Name == commonStall {
+	if o.Kind == OStall && (o.Name == commonStall || w.ownStall(o)) {
 		return "stall"
 	}
 	if o.Kind == OStall {
@@ -928,6 +930,8 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		return w.ToggleGate(a, o)
 	case OTrainingPost:
 		return "practise"
+	case OSite:
+		return "site"
 	case OParkSign:
 		if o.Owner == a && w.Park != nil {
 			return "park"
