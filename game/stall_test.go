@@ -289,3 +289,61 @@ func TestMindTheStall(t *testing.T) {
 		t.Fatal("the report wasn't given")
 	}
 }
+
+// Leave a child minding the stall and go about your day: they sell for
+// you, keep a fifth, and hand over the rest when you come back.
+func TestStallMinder(t *testing.T) {
+	g, w, p, o := stallGame(t)
+	for w.IsRestDay() || w.Weather.Raining() {
+		w.Clock += 1440
+		w.Weather = NewWeather()
+	}
+	w.Clock = float64(w.Day()-1)*1440 + 12*60
+	runMinutes(w, 60) // lessons are over and the children are out
+	p.Coins = 50
+	for _, id := range []ItemID{IApple, IPie, IFish, IHoney, IFlowers, ICarrot} {
+		p.Inv.Add(id, 4)
+	}
+	w.RentStall(p)
+	for _, id := range []ItemID{IApple, IPie, IFish, IHoney, IFlowers, ICarrot} {
+		w.SetOut(p, id, 4)
+	}
+	msg := w.LeaveMinder(p)
+	s := p.P.Stall
+	kid := w.actorByID(s.Minder)
+	if kid == nil {
+		t.Fatalf("no minder: %q", msg)
+	}
+	kidCoins := kid.Coins
+	// you go off somewhere
+	far, fy := tileCenter(20, 20)
+	w.Teleport(p, w.Over, far, fy)
+	coins := p.Coins
+	arrived := false
+	for i := 0; i < 4*60*60; i++ {
+		w.Step(tick)
+		if w.minderAtStall() == kid {
+			arrived = true
+		}
+	}
+	if !arrived {
+		t.Fatal("the minder never got behind the counter")
+	}
+	if s.Sold == 0 {
+		t.Fatal("nothing sold with the minder there")
+	}
+	if p.Coins != coins {
+		t.Fatal("takings reached your purse while you were away")
+	}
+	if s.Held <= 0 || kid.Coins <= kidCoins {
+		t.Fatalf("held %d, minder's cut %d", s.Held, kid.Coins-kidCoins)
+	}
+	held := s.Held
+	w.Teleport(p, o.Map, o.X, o.Y+30)
+	m := &StallMenu{}
+	g.UI.open(m)
+	m.Update(g)
+	if p.Coins != coins+held || s.Held != 0 {
+		t.Fatal("the takings weren't handed over")
+	}
+}

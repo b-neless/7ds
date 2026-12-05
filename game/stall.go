@@ -35,6 +35,8 @@ type PlayerStall struct {
 	Takings int            `json:",omitempty"` // all time, in gold
 	Regular map[int]int    `json:",omitempty"` // villager ID -> purchases
 	Last    map[int]int    `json:",omitempty"` // villager ID -> day they last bought (+1)
+	Held    int            `json:",omitempty"` // takings your minder is holding for you
+	Minder  int            `json:",omitempty"` // who's minding it for you today (ID)
 
 	hawk    float64  // calling your wares until this clock time
 	quiet   bool     // minding through a skip: report at the end
@@ -179,8 +181,10 @@ func PaintPlayerStall(goods []ItemID, frame int) *Img {
 // commonStallLabel: what the stall offers you.
 func (w *World) commonStallLabel() string {
 	switch {
-	case w.mindingStall():
+	case w.youMind():
 		return "Your stall"
+	case w.minderAtStall() != nil:
+		return "Your stall (" + firstName(w.minderAtStall().Name) + " minding)"
 	case w.stallLet():
 		return "Your stall (step behind)"
 	case w.Player.P.Stall != nil && w.Player.P.Stall.count() > 0:
@@ -295,6 +299,11 @@ func plural(n int, one, many string) string {
 
 // mindingStall: you're behind the counter of the stall you've let today.
 func (w *World) mindingStall() bool {
+	return w.youMind() || w.minderAtStall() != nil
+}
+
+// youMind: you're behind the counter yourself.
+func (w *World) youMind() bool {
 	p := w.Player
 	if !w.stallLet() || p.Sleeping || p.KO || p.Riding != nil {
 		return false
@@ -321,7 +330,7 @@ func (w *World) StepBehind(p *Actor) {
 // CallWares: cry your goods for a while; people look over.
 func (w *World) CallWares(p *Actor) string {
 	s := p.P.stall()
-	if !w.mindingStall() {
+	if !w.youMind() {
 		return "Get behind the counter first."
 	}
 	ids := s.goods()
@@ -632,7 +641,14 @@ func (w *World) stallSale(a *Actor) {
 		delete(s.Goods, id)
 	}
 	price *= k
-	p.Coins += price
+	if m := w.minderAtStall(); m != nil && !w.youMind() {
+		// your minder takes the money, keeps their fifth, and holds the rest
+		cut := price / 5
+		m.Coins += cut
+		s.Held += price - cut
+	} else {
+		p.Coins += price
+	}
 	s.Sold += k
 	s.Takings += price
 	s.Last[a.ID] = w.today1()
@@ -738,6 +754,9 @@ func (m *StallMenu) Update(g *Game) bool {
 	if m.laying {
 		return m.updateLaying(g, s)
 	}
+	if msg := w.collectTakings(p); msg != "" {
+		m.msg = msg
+	}
 	let := w.stallLet()
 	var items []string
 	var acts []func() bool
@@ -780,11 +799,15 @@ func (m *StallMenu) Update(g *Game) bool {
 				return true
 			})
 		}
-		add("Stand behind the counter", w.mindingStall(), func() bool {
+		add("Stand behind the counter", w.youMind(), func() bool {
 			w.StepBehind(p)
 			return true
 		})
-		add("Call out your wares", !w.mindingStall() || len(s.goods()) == 0, func() bool {
+		add("Leave a child to mind it (they keep a fifth)", w.minderAtStall() != nil || len(s.goods()) == 0 || w.Hour() >= 17, func() bool {
+			m.msg = w.LeaveMinder(p)
+			return false
+		})
+		add("Call out your wares", !w.youMind() || len(s.goods()) == 0, func() bool {
 			if msg := w.CallWares(p); msg != "" {
 				m.msg = msg
 				return false
@@ -880,8 +903,10 @@ func (m *StallMenu) Draw(g *Game, fb *Img) {
 	status := fmt.Sprintf("%d gold a day, paid to the Wardens.", stallFee)
 	if w.stallLet() {
 		status = "Yours for today."
-		if w.mindingStall() {
+		if w.youMind() {
 			status = "Yours for today. You're behind the counter."
+		} else if mi := w.minderAtStall(); mi != nil {
+			status = "Yours for today. " + firstName(mi.Name) + " is minding it."
 		}
 	}
 	fb.Text(x0+12, y0+24, status, uiInk2, 1)
@@ -938,4 +963,104 @@ func (m *StallMenu) Draw(g *Game, fb *Img) {
 	if m.msg != "" {
 		fb.Text(x0+12, y0+H-16, m.msg, uiSel, 1)
 	}
+}
+
+// ---------------------------------------------------------------------------
+// A minder. A village child will mind your stall while you're off about
+// your day (they keep a fifth of what they take), crying your wares in
+// their own fashion, and hand over the rest when you come back to the
+// stall. They pack up at six.
+
+const minderLabel = "minding your stall"
+
+// minderAtStall: your minder, behind the counter right now.
+func (w *World) minderAtStall() *Actor {
+	p := w.Player
+	if p == nil || p.P == nil || p.P.Stall == nil || p.P.Stall.Minder == 0 || !w.stallLet() {
+		return nil
+	}
+	m := w.actorByID(p.P.Stall.Minder)
+	o := w.commonStallObj()
+	if m == nil || o == nil || m.NPC == nil || m.NPC.Act == nil || m.NPC.Act.Label != minderLabel || m.Map != o.Map {
+		return nil
+	}
+	sx, sy := o.SpotPos(0)
+	if dist(m.X, m.Y, sx, sy) > 22 {
+		return nil
+	}
+	return m
+}
+
+// minderFor: a child with time on their hands who'd do it.
+func (w *World) minderFor(p *Actor) *Actor {
+	o := w.commonStallObj()
+	var best *Actor
+	bd := 40.0 * TS
+	for _, a := range w.Actors {
+		n := a.NPC
+		if n == nil || !isChild(a) || !a.Alive() || a.Sleeping || n.Dead || a.Map != w.Over || n.R(p.ID).Aff < 0 {
+			continue
+		}
+		if n.Act != nil && (n.Act.Kind != ActPlay && n.Act.Kind != ActLeisure && n.Act.Kind != ActWander && n.Act.Kind != ActIdle || !n.Act.Interruptible) {
+			continue
+		}
+		if d := dist(a.X, a.Y, o.X, o.Y); d < bd {
+			best, bd = a, d
+		}
+	}
+	return best
+}
+
+// LeaveMinder: ask a child to mind it till six.
+func (w *World) LeaveMinder(p *Actor) string {
+	s := p.P.stall()
+	if !w.stallLet() {
+		return "Rent the stall first."
+	}
+	if len(s.goods()) == 0 {
+		return "Lay something out first, or there's nothing to mind."
+	}
+	if h := w.Hour(); h >= 17 {
+		return "It's nearly six. Nobody'll start minding it now."
+	}
+	if m := w.minderAtStall(); m != nil {
+		return firstName(m.Name) + " is already minding it."
+	}
+	kid := w.minderFor(p)
+	if kid == nil {
+		return "None of the children are free to mind it just now."
+	}
+	o := w.commonStallObj()
+	day := math.Floor(w.Clock / 1440)
+	act := newAct(ActShop, minderLabel, goObjSpot(o, 0), useTick(AnIdle, HNone, day*1440+18*60-w.Clock, func(w *World, a *Actor, dm float64) {
+		a.Dir = DirDown
+		if a.BubbleT <= 0 && w.amb().Chance(dm*0.04) {
+			a.Say(pickAmb(w, "Lovely goods! Buy something! Please?", "Mum says these are the best in the valley!", "Get your things here! I'm minding it!", "Everything's for sale! Probably!"), 3)
+		}
+	}, func(w *World, a *Actor) bool {
+		a.Say("Six o'clock! I'm packing up.", 3)
+		return true
+	}))
+	act.Interruptible = false
+	act.Until = day*1440 + 18*60 + 10
+	s.Minder = kid.ID
+	w.SetActivity(kid, act)
+	return firstName(kid.Name) + " will mind it till six, for a fifth of what's sold. Come back for the takings."
+}
+
+// collectTakings: your minder hands over what they're holding.
+func (w *World) collectTakings(p *Actor) string {
+	s := p.P.stall()
+	if s.Held <= 0 {
+		return ""
+	}
+	who := "your minder"
+	if m := w.actorByID(s.Minder); m != nil {
+		who = firstName(m.Name)
+	}
+	n := s.Held
+	p.Coins += n
+	s.Held = 0
+	w.Sound("coin", nil)
+	return fmt.Sprintf("%s hands over the takings: %d gold.", capFirst(who), n)
 }

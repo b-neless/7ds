@@ -24,6 +24,7 @@ Visuals
 The world lives
 - Businesses keep books: the inn, forge, bakery, store and herbalist record every real sale (the player, tavern orders, villagers buying bread and goods from their own purses, repairs at the forge) against deliveries, wages and upkeep. Three losing weeks with an empty purse shut a trade; a villager who has saved enough can reopen it. Ask a keeper about work to hear how business is.
 - Villagers chase goals drawn from their ambitions: saving (they spend less), a shop of their own, mastering their trade or rising in the Wardens, finding a partner, travelling (they leave for days and come home with coins and stories). Successes go on the notice board.
+- A minder for your stall: leave a village child to mind it till six while you go about your day. They sell for you, keep a fifth, and hand over the rest when you come back.
 - Washing at home: a washstand kit (bench) to wash up without going to the well, and a copper bathtub kit (anvil) for a hot bath in your own home.
 - Fish traps: make a willow trap at the bench and sink it in the shallows; check it in the morning for an eel, a trout or a perch. Frozen in over winter.
 - Fixed: a villager whose plan failed at once (a place they couldn't reach, a shop with no one to serve) retried every moment and stood frozen; after half an hour of that they now stop and think again.

@@ -173,6 +173,7 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Buyers' tastes: loves, hates, their own trade, children, an empty purse | `TestStallTastes` | **Passed** |
 | Goods, prices, takings and regulars survive a save; the counter shows the goods | `TestStallSaved` | **Passed** |
 | Minding the stall through the afternoon runs the world and reports the sales | `TestMindTheStall` | **Passed** |
+| A child minds the stall while you're away, keeps a fifth, and hands over the rest | `TestStallMinder` | **Passed** |
 | Talk choices scroll and stay on screen | `TestWheelScrolls` | **Passed** |
 | End-of-day summary after sleeping to morning | `TestDayBehindYou` | **Passed** |
 | Snares and beehives, saved | `TestSnaresAndBeehives` | **Passed** |
