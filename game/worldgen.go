@@ -293,6 +293,7 @@ func GenerateWorld(seed uint64) *World {
 	w.ecoDay()
 	w.sinkFinds() // the country's animals, and the valley's share of them on the map
 	w.wildFindsDay()
+	w.placePrivies()
 	return w
 }
 

@@ -187,6 +187,7 @@ func (w *World) GenerateHistory() {
 	}
 	w.Ruler = ruler
 	w.Realm = h.generateRealm(ruler)
+	w.Realm.initWorks()
 	// Thistledown
 	td := StartYear - 280 - r.Intn(200)
 	tf := h.person()

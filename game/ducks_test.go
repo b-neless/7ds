@@ -50,7 +50,10 @@ func TestDucks(t *testing.T) {
 		t.Fatal("no duck picture")
 	}
 	moved := false
-	start := [2]float64{ds[0].X, ds[0].Y}
+	start := map[*Actor][2]float64{}
+	for _, d := range ds {
+		start[d] = [2]float64{d.X, d.Y}
+	}
 	for i := 0; i < 90*60; i++ {
 		w.Step(tick)
 		for _, d := range ducks(w) {
@@ -58,8 +61,10 @@ func TestDucks(t *testing.T) {
 				t.Fatalf("a duck at %.0f,%.0f is out of the water", d.X/TS, d.Y/TS)
 			}
 		}
-		if !ds[0].Removed && dist(ds[0].X, ds[0].Y, start[0], start[1]) > 8 {
-			moved = true
+		for _, d := range ds {
+			if !d.Removed && dist(d.X, d.Y, start[d][0], start[d][1]) > 8 {
+				moved = true
+			}
 		}
 	}
 	if !moved {

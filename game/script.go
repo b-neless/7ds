@@ -1587,6 +1587,17 @@ func RunScript(g *Game, name string, shot func(string)) error {
 			ticks(10)
 			shot("wi3_at_the_water")
 		}
+		// a privy beside a house
+		if pv := w.ObjectsOf(m, OPrivy); len(pv) > 0 {
+			o := pv[0]
+			w.Teleport(p, m, o.X+TS, o.Y+TS)
+			p.Dir = DirLeft
+			p.P.Relief = 80
+			g.Cam.init = false
+			ticks(400)
+			shot("wi4_privy")
+			p.P.Relief = 0
+		}
 	case "build":
 		// build mode: the panel, a fence going up beside another, and a
 		// refusal with its reason

@@ -2636,6 +2636,7 @@ func (m *SleepMenu) Update(g *Game) bool {
 			if roll {
 				w.Toast(w.wakeOnBedroll(a, m.Bed, c == 0)+" "+WeekDays[w.WeekDay()]+", "+w.DateString()+".", 0xffe0a0)
 			} else {
+				a.P.relieved() // the chamber pot under the bed
 				w.Toast("You wake up rested. "+WeekDays[w.WeekDay()]+", "+w.DateString()+".", 0xffe0a0)
 			}
 			if a.P.RentDays > 0 && c == 0 {

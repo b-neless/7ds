@@ -53,6 +53,7 @@ type Settlement struct {
 	Sacked    int // day it was last sacked
 	Abandoned bool
 	Known     bool // heard of in Thistledown
+	Works     int  `json:",omitempty"` // sanitation: 0 pits, 1 privies, 2 drains and a bathhouse, 3 conduits and garderobes
 }
 
 type War struct {
@@ -104,6 +105,7 @@ type News struct {
 }
 
 type Realm struct {
+	WorksSet    bool `json:",omitempty"` // settlements' sanitation set (older saves: not yet)
 	W, H        int
 	Biome       []uint8
 	Kingdoms    []*Kingdom
@@ -728,7 +730,7 @@ func (w *World) realmDay() {
 	}
 	// towns: prosperity, growth, plague, abandonment
 	home := r.Home()
-	for _, s := range r.Settlements {
+	for si, s := range r.Settlements {
 		if s.Abandoned || s.Home {
 			continue
 		}
@@ -738,6 +740,7 @@ func (w *World) realmDay() {
 			target = k.Wealth
 		}
 		s.Prosper = e_clamp(s.Prosper+(target-s.Prosper)*0.02+rng.FRange(-0.8, 0.8), 0, 100)
+		s.worksDay(day, si)
 		growth := (s.Prosper - 40) / 40 * 0.0006
 		if s.Plague > 0 {
 			s.Plague--
@@ -747,7 +750,7 @@ func (w *World) realmDay() {
 			}
 			// it spreads along the roads
 			for _, o := range r.Settlements {
-				if o != s && !o.Abandoned && o.Plague == 0 && !o.Home && math.Hypot(float64(o.X-s.X), float64(o.Y-s.Y)) < 9 && rng.Chance(0.012) {
+				if o != s && !o.Abandoned && o.Plague == 0 && !o.Home && math.Hypot(float64(o.X-s.X), float64(o.Y-s.Y)) < 9 && rng.Chance(0.012*worksRisk(o)) {
 					o.Plague = 8 + rng.Intn(14)
 					w.realmNews(day, o, 0.7, HDisaster, fmt.Sprintf("The sickness spread from %s to %s.", s.Name, o.Name))
 				}
@@ -760,7 +763,7 @@ func (w *World) realmDay() {
 			if w.Season() == 1 {
 				risk *= 1.5
 			}
-			if rng.Chance(risk) {
+			if rng.Chance(risk * worksRisk(s)) {
 				s.Plague = 10 + rng.Intn(20)
 				w.realmNews(day, s, 0.75, HDisaster, fmt.Sprintf("A wasting fever broke out in %s.", s.Name))
 			}
@@ -1372,7 +1375,7 @@ func (w *World) drawRealmMap(g *Game, fb *Img) {
 	}
 	if hover != nil {
 		k := r.K(hover.Kingdom)
-		lines := []string{hover.Name, fmt.Sprintf("a %s of %s", hover.Kind, hover.Kingdom), RBiomeNames[hover.Biome]}
+		lines := []string{hover.Name, fmt.Sprintf("a %s of %s", hover.Kind, hover.Kingdom), RBiomeNames[hover.Biome], worksLine(hover)}
 		if k != nil && hover.Name == k.Capital {
 			lines[1] = "capital of " + k.Name
 		}

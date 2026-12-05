@@ -62,6 +62,7 @@ func (w *World) updatePlayerNeeds(a *Actor, dm float64) {
 		k *= 1 + 0.6*p.heatLoad // the sun wears you down
 		n.Energy = math.Max(0, n.Energy-energyPerHour*h*k)
 	}
+	w.reliefTick(a, h)
 	hyg := hygienePerHour
 	if a.Running || a.Cb.AtkT > 0 {
 		hyg *= 2

@@ -100,6 +100,8 @@ type PlayerData struct {
 	Sick                                            *Illness `json:",omitempty"`
 	FluxAt                                          float64  `json:",omitempty"` // bad water you drank tells at this clock
 	CanUsed                                         int      `json:",omitempty"` // waterings gone from the can since it was last filled
+	Relief                                          float64  `json:",omitempty"` // how much you need a privy (0..100)
+	warnRelief, warnRelief2                         bool
 	Spouse                                          int
 	Donated                                         int
 	Marks                                           []MapMark
@@ -409,6 +411,7 @@ type Interactable struct {
 	Tree  bool      // you're up a tree: climb down
 	Mire  bool      // you're stuck in the mud
 	Drink bool      // the water's edge: drink, fill flasks, fill the can
+	Aside bool      // out in the wilds: step behind the trees
 	X, Y  float64
 }
 
@@ -531,6 +534,11 @@ func (w *World) FindInteract(a *Actor) *Interactable {
 		if tx, ty, ok := w.waterAhead(a); ok && (a.P.Needs.Thirst < 70 || a.Inv.Count(IEmptyFlask) > 0 || a.P.CanUsed > 0) {
 			x, y := tileCenter(tx, ty)
 			best = &Interactable{Label: w.waterLabel(a), Drink: true, X: x, Y: y}
+		}
+	}
+	if best == nil && a.P != nil && a.P.Relief >= reliefSoon && a.Map == w.Over && w.Survival > 0 {
+		if tx, ty := a.TileXY(); treesNear(w, a.Map, tx, ty, 2) > 0 {
+			best = &Interactable{Label: "Step behind the trees", Aside: true, X: a.X, Y: a.Y}
 		}
 	}
 	if best == nil && a.Map == w.Over && !a.Map.At(a.TileXY()).IsWater() {
@@ -762,6 +770,8 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 			return "Leap the fire"
 		}
 		return "By the fire"
+	case OPrivy:
+		return "Use the privy"
 	case OKeg:
 		return "Pour a drink"
 	case OGarden:
@@ -1044,6 +1054,8 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 			return msg
 		}
 		return "campfire"
+	case OPrivy:
+		return w.UsePrivy(a, o)
 	case OKeg:
 		b := w.BuildingAt(o.Map, o.X, o.Y-8)
 		if b != nil && w.brewsOwnAle(b) {

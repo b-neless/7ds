@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 117, Ongoing 4, Open 2116, Partial 1500.
+Totals: Done 119, Ongoing 4, Open 2112, Partial 1502.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -3064,10 +3064,10 @@ Totals: Done 117, Ongoing 4, Open 2116, Partial 1500.
 | WORLD | 169. Tavern reputation | Partial | Tavern table service, rooms, dice, brawls, performing, overheard gossip |
 | WORLD | 170. Market stalls | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
 | | **VOLUME XVII — MEDIEVAL SANITATION AND REGIONAL INFRASTRUCTURE** | | |
-| WORLD | 171. Different levels of sanitation | Open |  |
-| WORLD | 172. Appropriate medieval facilities | Open |  |
-| WORLD | 173. Wilderness sanitation | Open |  |
-| WORLD | 174. Unequal infrastructure | Open |  |
+| WORLD | 171. Different levels of sanitation | Done | Realm places have works by size and wealth (pits and the woods, privies, drains and a bathhouse, conduits and castle garderobes) that change with prosperity; Thistledown has privies; the wilds have none (TestRealmSanitation) |
+| WORLD | 172. Appropriate medieval facilities | Partial | Privies by the houses and the Kettle, chamber pots by beds, washstands and bathtubs, and in the realm drains, bathhouses and garderobes as each place's works; no bathhouse you can visit yet |
+| WORLD | 173. Wilderness sanitation | Done | A discreet need; out in the wilds you step behind the trees only with cover, nobody in sight and no water close, never among the houses; a little hygiene lost; nothing graphic (TestPriviesAndTheWilds) |
+| WORLD | 174. Unequal infrastructure | Partial | Sanitation varies with size and wealth and rises and falls with prosperity, and the poorly kept places take the fevers worse; roads, water supply and other works don't vary yet |
 | | **VOLUME XVIII — AN ENORMOUS GROUNDED FANTASY WORLD** | | |
 | WORLD | 175. Preserve continental scale | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
 | WORLD | 176. Actual world size | Open |  |

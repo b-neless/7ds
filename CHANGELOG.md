@@ -44,6 +44,12 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Privies and sanitation (new)
+- You'll need to step aside now and then, sooner after a few drinks (kept discreet: a word on the status line, and a reminder when it's time). Left too long it slows you a little; it never goes further than that, and with survival needs off it doesn't come up at all.
+- Thistledown's houses and the Kettle each have a privy out at the side, set well back from the well and the river and off the paths. A bed of your own or a rented one has a chamber pot under it, so you wake with nothing pressing; a night on a bedroll, you don't.
+- Out in the wilds there's no privy: step behind the trees, if there's cover, nobody in sight and no water within a few steps (it would foul it for everyone downstream). Among the houses that's not done.
+- Across the realm, sanitation follows wealth and size: hamlets have pits and the woods, villages privies, prosperous towns drains and a public bathhouse, the great capitals conduits, bathhouses and castle garderobes. Towns build their works up in good years and let them go in bad, and the fevers break out and spread more in the poorly kept places. The realm map shows each place's works.
+
 Brewing and the Kettle's casks (new)
 - Brew ale at home: three of wheat in the barrel, four days. Add a herb from the garden and it's Thistledown gruit, the valley's own herb ale. Brambles and a honey make bramble wine in six days. Mead and cider as before.
 - A barrel has to be scrubbed out with a flask of water between brews: the lees left in it will sour the next one, so it won't take another until it's clean.

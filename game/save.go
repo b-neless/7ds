@@ -406,6 +406,9 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.WrittenBooks = sd.Books
 	if sd.Realm != nil {
 		w.Realm = sd.Realm
+		if w.Realm != nil {
+			w.Realm.initWorks()
+		}
 		if k := w.Realm.K("Hearthmoor"); k != nil && k.KnownRuler != "" {
 			w.Ruler = k.KnownRuler
 		}
@@ -652,6 +655,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 	}
 	w.restoreDwellings()
 	w.seedKegs(w.BuildingByKind(BTavern), false) // an older save: the back room's ale goes into a cask
+	w.placePrivies()                             // (made with the world; an older one had none)
 	es, err := sd.ecoData()
 	if err != nil {
 		return err

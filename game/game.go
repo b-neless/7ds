@@ -600,7 +600,7 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		if a.Cb.Slow > 0 {
 			speed *= 0.6
 		}
-		speed *= a.P.NeedSpeed() * a.P.SickSpeed() * a.P.DrinkSpeed()
+		speed *= a.P.NeedSpeed() * a.P.SickSpeed() * a.P.DrinkSpeed() * a.P.ReliefSpeed()
 		if a.P.Sneaking {
 			speed *= 0.5
 		}
@@ -910,6 +910,10 @@ func (g *Game) doInteract(it *Interactable) {
 		w.Toast(w.AtTheWater(a), 0xa0d0ff)
 		return
 	}
+	if it.Aside {
+		w.Toast(w.StepAside(a), 0xd0e0c0)
+		return
+	}
 	if it.Bank {
 		g.fishT = (4 + w.Rng.Float()*3) * w.mealBite(a)
 		return
@@ -1123,6 +1127,7 @@ func (g *Game) UseItem(id ItemID) {
 	case it.Food > 0 || it.Heal > 0 || it.Mana > 0 || it.Drink > 0:
 		a.Inv.Take(id, 1)
 		a.P.eat(it)
+		a.P.drankFor(it)
 		a.P.soothe(id)
 		w.drankFrom(a, id)
 		if a.P.Sick != nil && (id == IPotion || id == IHerb) {
