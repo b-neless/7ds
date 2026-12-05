@@ -362,6 +362,9 @@ func (w *World) chooseActivity(a *Actor) {
 	if act == nil && w.serviceTime() {
 		act = w.planService(a)
 	}
+	if act == nil && blk != ActSleep && w.picnicWeather() {
+		act = w.planPicnic(a)
+	}
 	if act == nil {
 		act = w.washChores(a, blk)
 	}

@@ -201,6 +201,7 @@ type Building struct {
 	HearthLit   bool
 	Waiting     []*Actor
 	lastBell    int
+	picnicked   int // the Restday the household decided on a picnic (day+1)
 	swept       int // the morning its step was cleared of snow (day+1)
 	Orders      []*Order
 }
@@ -510,13 +511,14 @@ type World struct {
 	approachCool   int         // game minutes before anyone else comes over
 	thunderIn      float64     // seconds until the thunder of a distant flash
 	trees          map[*Map][]*Object
-	lampEve        int  // the evening the lamplighter last went out (day+1)
-	lampMorn       int  // the morning they last went round to douse
-	crierDay       int  // the morning the news was last cried (day+1)
-	taleDay        int  // the evening a tale was last told by the Kettle fire (day+1)
-	serviceBellDay int  // the Restday the bell was rung for service (day+1)
-	LegendCaught   bool // the Old King of the Wend has been landed
-	LegendHung     bool // and hangs over the Kettle's bar
+	lampEve        int                   // the evening the lamplighter last went out (day+1)
+	lampMorn       int                   // the morning they last went round to douse
+	crierDay       int                   // the morning the news was last cried (day+1)
+	taleDay        int                   // the evening a tale was last told by the Kettle fire (day+1)
+	serviceBellDay int                   // the Restday the bell was rung for service (day+1)
+	picnics        map[*Building]*Object // blankets out on the meadow
+	LegendCaught   bool                  // the Old King of the Wend has been landed
+	LegendHung     bool                  // and hangs over the Kettle's bar
 	Crime          *CrimeState
 	Quests         []*Quest
 	Parts          []*Particle
