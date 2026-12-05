@@ -191,6 +191,8 @@ type NPC struct {
 	GestureT    float64 `json:",omitempty"` // when the player's gestures last moved them
 	AttireNoted int     `json:",omitempty"` // the day they last remarked on your clothes (+1)
 	SawBlood    int     `json:",omitempty"` // the day they last remarked on blood on you (+1)
+	Approached  int     `json:",omitempty"` // the day they last came over to you (+1)
+	Greeted1    int     `json:",omitempty"` // the day they last came to say hello (+1)
 
 	// dressed for the weather (see dress.go); never saved
 	dressed               bool
@@ -215,6 +217,7 @@ type NPC struct {
 
 // NPCLife is the persistent life and legal record of a person.
 type NPCLife struct {
+	GiftedDay   int `json:",omitempty"` // the day they last pressed a gift on you (+1)
 	Born        int // calendar day index of birth (negative: before the game)
 	Dead        bool
 	DeathCause  string

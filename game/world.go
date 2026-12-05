@@ -494,6 +494,7 @@ type World struct {
 	shallows       []int32     // where the Wend runs shallow, as the world was made (winterice.go)
 	deeps          []int32     // and where it runs deep
 	appleTrees     []*Object   // for the spring blossom
+	approachCool   int         // game minutes before anyone else comes over
 	LegendCaught   bool        // the Old King of the Wend has been landed
 	LegendHung     bool        // and hangs over the Kettle's bar
 	Crime          *CrimeState

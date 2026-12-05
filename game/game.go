@@ -338,6 +338,7 @@ func (w *World) Step(dt float64) {
 		w.moonHowls()
 		w.updateCrows()
 		w.updateCampfires(1)
+		w.approachTick()
 	}
 	w.ceremoniesTick()
 	w.updateRare(dt)

@@ -129,6 +129,9 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Writing letters: notes, apologies, love letters, replies | `TestWritingLetters` | **Passed** |
 | The Old King of the Wend: only at autumn dawn over deep water, only once; trophy at the Kettle survives saves | `TestTheOldKing` | **Passed** |
 | Arrangements: firewood, bread and watering, weekly payment, lapse when unpaid | `TestArrangements` | **Passed** |
+| A friend at leisure walks over and says hello, once a day; nobody comes with a wolf about | `TestPeopleComeOver` | **Passed** |
+| A close friend brings a gift, at most once a week | `TestFriendsBringGifts` | **Passed** |
+| A friend's hello carries the latest news they know | `TestFriendBringsNews` | **Passed** |
 | A villager at work offers a shift; drunk or bloody you're refused; the shift lasts three hours and is paid from their purse; once a day | `TestOddJobs` | **Passed** |
 | Starday is market day: longer stall hours, brisker trade at your stall, villagers go browsing; not on other days | `TestMarketDay` | **Passed** |
 | The shallows freeze on winter's third day (not the deep channel), boats are frozen in, children slide, a loaded winter keeps its ice, spring thaws it | `TestWinterIce` | **Passed** |
