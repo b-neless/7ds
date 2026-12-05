@@ -323,6 +323,13 @@ func (m *CharacterMenu) Draw(g *Game, fb *Img) {
 		y += 11
 	}
 	y += 6
+	fb.Text(x, y, "Tongues", uiSel, 1)
+	y += 12
+	for _, l := range g.W.tonguesRows(g.W.Player) {
+		fb.Text(x, y, l, uiInk, 1)
+		y += 11
+	}
+	y += 6
 	fb.Text(x, y, "Renown", uiSel, 1)
 	y += 12
 	if len(p.Fame) == 0 {

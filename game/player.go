@@ -97,10 +97,11 @@ type PlayerData struct {
 	Fame                                            map[string]float64
 	Lore                                            map[string]bool
 	Skills                                          map[string]float64
-	Sick                                            *Illness `json:",omitempty"`
-	FluxAt                                          float64  `json:",omitempty"` // bad water you drank tells at this clock
-	CanUsed                                         int      `json:",omitempty"` // waterings gone from the can since it was last filled
-	Relief                                          float64  `json:",omitempty"` // how much you need a privy (0..100)
+	Sick                                            *Illness           `json:",omitempty"`
+	FluxAt                                          float64            `json:",omitempty"` // bad water you drank tells at this clock
+	CanUsed                                         int                `json:",omitempty"` // waterings gone from the can since it was last filled
+	Relief                                          float64            `json:",omitempty"` // how much you need a privy (0..100)
+	Langs                                           map[string]float64 `json:",omitempty"` // other tongues, how well (0..1)
 	warnRelief, warnRelief2                         bool
 	Spouse                                          int
 	Donated                                         int

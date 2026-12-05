@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 124, Ongoing 4, Open 2101, Partial 1508.
+Totals: Done 125, Ongoing 4, Open 2095, Partial 1513.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -1662,7 +1662,7 @@ Totals: Done 124, Ongoing 4, Open 2101, Partial 1508.
 | WWL | 150. Apprenticeships | Open |  |
 | | **VOLUME XIV — LANGUAGES, CULTURES AND BELIEFS** | | |
 | WWL | 151. Cultural development | Open |  |
-| WWL | 152. Language knowledge | Open |  |
+| WWL | 152. Language knowledge | Partial | People know tongues to different degrees and it governs what's understood in conversation; reading, research and diplomacy aren't affected yet |
 | WWL | 153. Dialects and language change | Open |  |
 | WWL | 154. Endangered languages | Open |  |
 | WWL | 155. Sign languages | Open |  |
@@ -2106,10 +2106,10 @@ Totals: Done 124, Ongoing 4, Open 2101, Partial 1508.
 | FREE | 278. Sound propagation | Partial | Synthesised sound effects and captions, songs |
 | FREE | 279. Unknown people and recognition | Open |  |
 | | **VOLUME XXVIII — LANGUAGES, ISOLATED CULTURES AND DISCOVERY** | | |
-| FREE | 280. Genuine language differences | Open |  |
-| FREE | 281. Gradual language learning | Open |  |
-| FREE | 282. Contextual translation | Open |  |
-| FREE | 283. Interpreters | Open |  |
+| FREE | 280. Genuine language differences | Partial | Each kingdom has its own tongue; individuals have their own proficiency (the player, pilgrims, the scholar, the caravan master); a pilgrim arrives understanding little Common (TestTonguesAndThePilgrim) |
+| FREE | 281. Gradual language learning | Partial | Proficiency grows through conversation and lessons, a little at a time; at low levels only some words come through; no reading or study from books yet |
+| FREE | 282. Contextual translation | Done | Lines reveal the words you know, little words first and names always, with the same foreign word for the same word every time; unknown, a few words, some, conversational and fluent are distinct, and no single lesson makes you fluent (TestTonguesAndThePilgrim) |
+| FREE | 283. Interpreters | Partial | The scholar and the caravan master, knowing other tongues to different degrees, translate when close by, with gaps where their knowledge runs out; they don't yet help in trade, diplomacy or documents |
 | FREE | 284. Isolated communities discovering outsiders | Open |  |
 | | **VOLUME XXIX — RELIGION, CULTS, MONKS AND FORBIDDEN MAGIC** | | |
 | FREE | 285. Beliefs develop through history | Partial | Generated history and chronicle of events |
@@ -2899,7 +2899,7 @@ Totals: Done 124, Ongoing 4, Open 2101, Partial 1508.
 | WORLD | 18. Conversations may fail | Done | Requests are refused for strangers, missing where or when, unreasonable hours, working hours, far dates and double bookings; agreed meetings fall through when people fall ill, storms blow up or they're caught up, and they say why; half-heard lines are asked again (TestArrangingToMeet, TestSpeakingAloud) |
 | WORLD | 19. Natural conversation interface | Partial | A bottom-screen speech bar with recent lines and speakers named, speech bubbles in the world, the talk window for long conversations, text size settings; no separate unread marker or scrolling history yet |
 | WORLD | 20. Nearby conversations between NPCs | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| WORLD | 21. Language comprehension | Open |  |
+| WORLD | 21. Language comprehension | Partial | Typed and spoken lines are understood by how much tongue you share: with little, only greetings and simple questions get across, and replies come in their tongue as far as you know it (TestTonguesAndThePilgrim); every villager speaks Common, so only visitors are affected |
 | WORLD | 22. Smart offline dialogue architecture | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | WORLD | 23. Dialogue cannot override simulation rules | Partial | DS-style windows, HUD, dialogue, menus |
 | WORLD | 24. NPC dialogue quality testing | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |

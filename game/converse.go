@@ -315,6 +315,42 @@ func (w *World) Understand(u *utter, npc *Actor) (Intent, *Actor) {
 // when the villager ends the conversation and "#shop" when they open their
 // wares.
 func (w *World) Converse(npc *Actor, said string) (string, string) {
+	p := w.Player
+	theirs := w.mainTongue(npc)
+	if theirs == common || w.profOf(npc, common) >= 0.6 || npc.Sleeping {
+		return w.converseCore(npc, said)
+	}
+	// they've little Common: what gets across, and in their tongue back
+	_, prof := w.shared(p, npc)
+	interp := w.interpreterFor(npc, theirs)
+	if interp != nil {
+		prof = math.Max(prof, w.profOf(interp, theirs))
+	}
+	u := newUtter(said)
+	in, _ := w.Understand(u, npc)
+	var reply, act string
+	switch {
+	case in == ISilent:
+		return "", ""
+	case u.any("teach me", "your language", "your tongue", "learn your", "how do you say", "teach you"):
+		reply = w.languageLesson(npc)
+		w.learnTongue(p, theirs, 0.006)
+		return reply, ""
+	case !limitedIntent(in, prof):
+		reply = pickStr(w, "I am sorry, I do not understand.", "Slower? I not understand.", "*shakes head, smiling* No. I do not know these words.")
+	default:
+		reply, act = w.converseCore(npc, said)
+	}
+	spoken := heardIn(reply, theirs, w.profOf(p, theirs))
+	w.learnTongue(p, theirs, 0.006)
+	if interp != nil && spoken != reply {
+		spoken += " (" + firstName(interp.Name) + ": \"" + translated(reply, theirs, w.profOf(interp, theirs)) + "\")"
+	}
+	return spoken, act
+}
+
+// converseCore: the answer in Common, whatever tongue it's then said in.
+func (w *World) converseCore(npc *Actor, said string) (string, string) {
 	n := npc.NPC
 	p := w.Player
 	r := n.R(p.ID)

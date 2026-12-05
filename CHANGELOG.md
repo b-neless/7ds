@@ -44,6 +44,12 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Tongues, pilgrims and interpreters (new)
+- Hearthmoor speaks Common, and so does everyone in Thistledown; every other kingdom of the realm has its own tongue. Every ninth day a pilgrim from one of them comes up the east road and spends the day in the village, knowing only a little Common. They leave in the evening.
+- Talk with them and you understand what you can: the words you know come through and the rest is their own speech. The same word is always the same foreign word, so you can learn it by ear, and names always come through. With little shared tongue they follow a greeting, thanks, a goodbye or a simple question, and not much else.
+- Every exchange teaches you a little; a friendly one will teach you more if you ask ("teach me your language"), once a day. As you learn they understand you better, since you speak it to them. Your tongues and how well you know them (unknown, a few words, some, conversational, fluent) are on the character sheet.
+- Some villagers know other tongues: Mira the scholar reads several, the caravan master trades in the neighbours'. If one is close by while you talk, they put in a translation, with the gaps and slips their own knowledge leaves.
+
 Arranging to meet, and asking in words (new)
 - Ask someone, in your own words, to meet you somewhere at a time: "Meet me at the well at noon tomorrow", "See you at the Kettle this evening", "Come to my house on Fireday at six". They need to know where and when (they'll ask), and they say no if they hardly know you, if they're working then, at an unreasonable hour, too far ahead, or if you've already a meeting with them.
 - If they agree, they really come: they set off in good time, wait an hour, and greet you when you turn up. Stand them up and they'll remember it, and tell you. If they're taken ill, a storm blows up, or something they can't leave comes up, they don't come, and say why the next time you speak.
