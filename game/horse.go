@@ -24,6 +24,15 @@ type Horse struct {
 	BrushDay int
 	TreatDay int // the day you last fed her by hand
 	calledT  float64
+	// (mounts.go)
+	Kind                       int
+	Trained, TrainDay          int
+	Saddle, Bridle, Bags, Pack bool
+	Load                       map[ItemID]int
+	Tire                       float64 // 0 fresh .. 1 blown
+	Led, Stabled               bool
+	balkT                      float64
+	blownTold                  bool
 }
 
 var horseCoats = []struct {
@@ -161,26 +170,8 @@ func (w *World) SpawnHorse(m *Map, x, y float64, coat int, name string, owner in
 	return a
 }
 
-// BuyHorse: Gil sells one of his.
-func (w *World) BuyHorse(seller *Actor) string {
-	p := w.Player
-	if p.Coins < horsePrice && !w.Admin.On(CheatInfGold) {
-		return "A good horse is a hundred and fifty gold. I'll not sell you a bad one for less."
-	}
-	if !w.Admin.On(CheatInfGold) {
-		p.Coins -= horsePrice
-	}
-	seller.Coins += horsePrice
-	coat := w.Rng.Intn(len(horseCoats))
-	name := horseNames[w.Rng.Intn(len(horseNames))]
-	h := w.SpawnHorse(w.Over, seller.X+30, seller.Y+10, coat, name, p.ID)
-	h.Horse.Bond, h.Horse.FedDay = 10, w.today1()
-	if seller.Map != w.Over {
-		h.X, h.Y = tileCenter(40, 62)
-	}
-	w.ChronicleKind(HPlayer, 1, p.Name+" bought a "+horseCoats[coat].name+" horse called "+name+" from "+seller.Name+".", p.ID)
-	return "This is " + name + ". Gentle, sure-footed, eats like a bishop. Whistle (H) and she'll come."
-}
+// BuyHorse: Gil sells one of his horses (mounts.go has the rest).
+func (w *World) BuyHorse(seller *Actor) string { return w.BuyMount(seller, mHorse) }
 
 func (w *World) myHorse() *Actor {
 	p := w.Player
@@ -206,7 +197,11 @@ func (w *World) Mount(p, h *Actor) string {
 	if why := w.refusesRider(h); why != "" {
 		return why
 	}
+	if why := w.canRide(h); why != "" {
+		return why
+	}
 	p.Riding = h
+	h.Horse.Led = false
 	h.X, h.Y, h.Dir = p.X, p.Y, p.Dir
 	w.Sound("pickup", p)
 	return ""
@@ -259,7 +254,20 @@ func (w *World) updateHorses(dt float64) {
 		hs := h.Horse
 		tx, ty := hs.HomeX, hs.HomeY
 		speed := 30.0
-		if hs.calledT > 0 && p != nil && p.Map == h.Map {
+		owner := w.actorByID(hs.Owner)
+		if owner != nil && owner.NPC != nil && owner.Removed || owner == nil && (p == nil || hs.Owner != p.ID) {
+			h.Removed = true // off down the road with its master
+			continue
+		}
+		if hs.Led && !hs.Stabled && owner != nil && owner.Map == h.Map && !owner.Removed {
+			// on the lead: a pace behind
+			bx, by := dirVec(owner.Dir)
+			tx, ty = owner.X-bx*22, owner.Y-by*14+4
+			speed = 30 + owner.Speed*1.2
+			if owner.Map != w.Over {
+				speed = 0
+			}
+		} else if hs.calledT > 0 && p != nil && p.Map == h.Map {
 			hs.calledT -= dt
 			tx, ty = p.X+18, p.Y+4
 			speed = 80 + hs.Bond*0.6 // a trusting horse comes at a gallop
@@ -293,7 +301,7 @@ func (w *World) updateHorses(dt float64) {
 
 func (w *World) horseCanStand(m *Map, x, y float64) bool {
 	tx, ty := int(x)/TS, int(y)/TS
-	return m.Walkable(tx, ty) && m.BldAt(tx, ty) < 0 && !m.At(tx, ty).IsWater()
+	return m.Walkable(tx, ty) && m.BldAt(tx, ty) < 0 && !m.At(tx, ty).IsWater() && !m.mireAt(tx, ty) // (she won't step on soft ground)
 }
 
 // horseRules keeps riders out of doors, caves and rivers.
@@ -325,6 +333,14 @@ type HorseSave struct {
 	FedDay   int     `json:",omitempty"`
 	BrushDay int     `json:",omitempty"`
 	TreatDay int     `json:",omitempty"`
+	// (mounts: V is 2 from when they came in; older horses were broken and tacked)
+	V                          int            `json:",omitempty"`
+	Kind, Trained, TrainDay    int            `json:",omitempty"`
+	Saddle, Bridle, Bags, Pack bool           `json:",omitempty"`
+	Load                       map[ItemID]int `json:",omitempty"`
+	Tire                       float64        `json:",omitempty"`
+	Led, Stabled               bool           `json:",omitempty"`
+	HomeX, HomeY               float64        `json:",omitempty"`
 }
 
 func (w *World) saveHorses() []HorseSave {
@@ -332,7 +348,9 @@ func (w *World) saveHorses() []HorseSave {
 	for _, a := range w.Actors {
 		if a.Horse != nil && !a.Removed {
 			out = append(out, HorseSave{Name: a.Name, Coat: a.Horse.Coat, Owner: a.Horse.Owner, Map: a.Map.ID, X: a.X, Y: a.Y, Riding: w.Player != nil && w.Player.Riding == a,
-				Bond: a.Horse.Bond, FedDay: a.Horse.FedDay, BrushDay: a.Horse.BrushDay, TreatDay: a.Horse.TreatDay})
+				Bond: a.Horse.Bond, FedDay: a.Horse.FedDay, BrushDay: a.Horse.BrushDay, TreatDay: a.Horse.TreatDay,
+				V: 2, Kind: a.Horse.Kind, Trained: a.Horse.Trained, TrainDay: a.Horse.TrainDay, Saddle: a.Horse.Saddle, Bridle: a.Horse.Bridle, Bags: a.Horse.Bags, Pack: a.Horse.Pack,
+				Load: a.Horse.Load, Tire: a.Horse.Tire, Led: a.Horse.Led, Stabled: a.Horse.Stabled, HomeX: a.Horse.HomeX, HomeY: a.Horse.HomeY})
 		}
 	}
 	return out
@@ -346,6 +364,17 @@ func (w *World) loadHorses(hs []HorseSave) {
 		}
 		h := w.SpawnHorse(m, s.X, s.Y, s.Coat, s.Name, s.Owner)
 		h.Horse.Bond, h.Horse.FedDay, h.Horse.BrushDay, h.Horse.TreatDay = s.Bond, s.FedDay, s.BrushDay, s.TreatDay
+		hs := h.Horse
+		if s.V < 2 {
+			hs.Trained, hs.Saddle, hs.Bridle = 3, true, true // a horse from before: broken and in her tack
+		} else {
+			hs.Kind, hs.Trained, hs.TrainDay = s.Kind, s.Trained, s.TrainDay
+			hs.Saddle, hs.Bridle, hs.Bags, hs.Pack = s.Saddle, s.Bridle, s.Bags, s.Pack
+			hs.Load, hs.Tire, hs.Led, hs.Stabled = s.Load, s.Tire, s.Led, s.Stabled
+			if s.HomeX != 0 || s.HomeY != 0 {
+				hs.HomeX, hs.HomeY = s.HomeX, s.HomeY
+			}
+		}
 		if s.Riding && w.Player != nil {
 			w.Player.Riding = h
 		}

@@ -877,7 +877,7 @@ func (g *Game) actorFrame(a *Actor) *Img {
 		if a.Moving {
 			f = int(a.AnimT*8) % 4
 		}
-		return horseSheet(a.Horse.Coat).frame(a.Dir, f)
+		return mountSheet(a.Horse.Kind, a.Horse.Coat).frame(a.Dir, f)
 	}
 	if a.Riding != nil && a.Sheet != nil {
 		return a.Sheet.Frame(AnSit, a.Dir, 0, HNone)

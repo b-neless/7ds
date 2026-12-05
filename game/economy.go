@@ -515,6 +515,11 @@ func (w *World) spawnCaravan() {
 	w.Actors = append(w.Actors, a)
 	w.Caravan = a
 	w.CaravanDay = w.dayIndex()
+	// the pack mule, led behind him with the goods
+	mule := w.SpawnHorse(w.Over, a.X+24, a.Y+6, 7, "Patience", a.ID)
+	mule.Horse.Kind, mule.Horse.Pack, mule.Horse.Led, mule.Horse.Trained = mMule, true, true, 3
+	mule.Horse.FedDay = w.today1()
+	mule.Horse.Load = map[ItemID]int{IIronOre: 6, IIronIngot: 2, IFlour: 5, ICabbage: 3}
 	w.ByName[a.Name] = a
 	ev := w.NewEvent(EvCaravan, a, nil, "east road", 0.5, false)
 	n.Knows[ev.ID] = true
@@ -543,6 +548,13 @@ func (w *World) spawnCaravan() {
 		if p := w.pantryOf(w.BuildingByKind(BTavern)); p != nil {
 			p.Items[ICabbage] += 3
 		}
+		// the packs unloaded, the mule goes into Gil's stable for the day
+		for _, h := range w.Actors {
+			if h.Horse != nil && h.Horse.Owner == a.ID && !h.Removed {
+				h.Horse.Load = nil
+				w.StableMount(a, h)
+			}
+		}
 		a.Say("Fresh from Kingsbridge! Iron, flour, and gossip!", 3.5)
 		w.Say("The caravan delivered goods")
 		return true
@@ -552,6 +564,11 @@ func (w *World) spawnCaravan() {
 		h := w.Hour()
 		if h >= 22 || h < 9 {
 			x, y := tileCenter(OverW-1, 46)
+			for _, m := range w.Actors {
+				if m.Horse != nil && m.Horse.Owner == a.ID && m.Horse.Stabled {
+					m.Horse.Stabled, m.Horse.Led = false, true // out of the stable and away
+				}
+			}
 			return []*Step{goTo(w.Over, x, y), fxS(func(w *World, a *Actor) bool {
 				a.Removed = true
 				return true

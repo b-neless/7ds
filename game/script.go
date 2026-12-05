@@ -1459,6 +1459,33 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(20)
 		shot("cl1_up_the_tree")
 		w.ClimbDown(p)
+		// the mounts: a horse, a pony, a donkey (packed) and a mule
+		{
+			x, y := w.openMeadow(60, 40, 12, 5)
+			cx, cy := tileCenter(x+5, y+3)
+			w.Teleport(p, m, cx, cy)
+			gil := w.ByName["Gil Barrow"]
+			for k := mHorse; k <= mMule; k++ {
+				p.Coins += mountKinds[k].Price
+				w.BuyMount(gil, k)
+			}
+			i := 0
+			for _, a := range w.Actors {
+				if a.Horse != nil && a.Horse.Owner == p.ID {
+					a.Map = m
+					a.X, a.Y = cx-3*TS+float64(i)*2*TS, cy-TS
+					a.Horse.HomeX, a.Horse.HomeY = a.X, a.Y
+					a.Dir = DirLeft
+					if a.Horse.Kind == mDonkey {
+						a.Horse.Pack = true
+					}
+					i++
+				}
+			}
+			g.Cam.init = false
+			ticks(20)
+			shot("cl4_mounts")
+		}
 		// the sinking mud by the river, and someone in it
 		if ms := m.mireSpots(); len(ms) > 0 {
 			c := ms[0][0]

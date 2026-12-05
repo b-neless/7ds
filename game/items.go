@@ -226,6 +226,10 @@ const (
 	IBirdTable
 	IHangingFeeder
 	IBirdBath
+	ISaddle
+	IBridle
+	ISaddlebags
+	IPackSaddle
 	NumItems
 )
 

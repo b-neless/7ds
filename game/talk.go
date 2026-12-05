@@ -262,6 +262,14 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	}
 	if n.Role == RoleFarmer && npc.Name == "Gil Barrow" {
 		add(fmt.Sprintf("Buy a horse (%d)", horsePrice), func() string { return w.BuyHorse(npc) })
+		for k := mPony; k <= mMule; k++ {
+			k := k
+			add(fmt.Sprintf("Buy a %s (%d)", mountKinds[k].Name, mountKinds[k].Price), func() string { return w.BuyMount(npc, k) })
+		}
+		for _, id := range []ItemID{ISaddle, IBridle, ISaddlebags, IPackSaddle} {
+			id := id
+			add(fmt.Sprintf("Buy %s (%d)", aOrAn(lower(Items[id].Name)), Items[id].Price), func() string { return w.BuyTack(npc, id) })
+		}
 	}
 	if n.Role == RoleMerchant && npc != w.Caravan {
 		add("Banking", func() string {

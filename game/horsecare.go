@@ -116,6 +116,7 @@ func (w *World) refusesRider(h *Actor) string {
 
 // horsesDay: grazing, and what neglect does.
 func (w *World) horsesDay() {
+	w.mountsDay()
 	for _, h := range w.Actors {
 		hs := h.Horse
 		if hs == nil || h.Removed {
@@ -202,39 +203,117 @@ func (m *HorseMenu) Update(g *Game) bool {
 	} else {
 		feed = "Feed her " + aOrAn(strings.ToLower(Items[food].Name))
 	}
-	m.l.items = []string{"Ride", feed, "Brush her down", "Rename", "Done"}
-	m.l.off = []bool{false, food == INone, false, false, false}
-	m.l.x, m.l.y, m.l.w, m.l.rowH = ScreenW/2-112, 200, 224, 13
-	switch m.l.update(g) {
-	case 0:
-		if msg := w.Mount(p, h); msg != "" {
-			m.msg = msg
-			return false
+	type act struct {
+		label string
+		off   bool
+		do    func() (string, bool)
+	}
+	var acts []act
+	add := func(l string, off bool, do func() (string, bool)) { acts = append(acts, act{l, off, do}) }
+	if why := w.canRide(h); why == "" {
+		add("Ride", false, func() (string, bool) {
+			if msg := w.Mount(p, h); msg != "" {
+				return msg, false
+			}
+			return "", true
+		})
+	} else {
+		add("Ride ("+shortWhy(why)+")", true, nil)
+	}
+	if hs.Trained < 3 {
+		add("Work her on the lead rein", hs.TrainDay == w.today1(), func() (string, bool) { return w.TrainOnRein(p, h), false })
+	}
+	if !hs.Stabled {
+		if hs.Led {
+			add("Let her graze here", false, func() (string, bool) {
+				hs.Led = false
+				hs.HomeX, hs.HomeY = h.X, h.Y
+				return h.Name + " puts her head down to the grass.", false
+			})
+		} else {
+			add("Lead her", false, func() (string, bool) {
+				hs.Led = true
+				return "You take " + h.Name + "'s halter rope. She follows at your shoulder.", false
+			})
 		}
-		return true
-	case 1:
-		m.msg = w.FeedHorse(p, h)
-	case 2:
-		m.msg = w.BrushHorse(p, h)
-	case 3:
+	}
+	add(feed, food == INone, func() (string, bool) { return w.FeedHorse(p, h), false })
+	add("Brush her down", false, func() (string, bool) { return w.BrushHorse(p, h), false })
+	for _, id := range []ItemID{IBridle, ISaddle, ISaddlebags, IPackSaddle} {
+		id := id
+		on := map[ItemID]bool{IBridle: hs.Bridle, ISaddle: hs.Saddle, ISaddlebags: hs.Bags, IPackSaddle: hs.Pack}[id]
+		if on {
+			add("Take off the "+strings.ToLower(Items[id].Name), false, func() (string, bool) { return w.Tack(p, h, id, false), false })
+		} else if p.Inv.Count(id) > 0 {
+			add("Put on the "+strings.ToLower(Items[id].Name), false, func() (string, bool) { return w.Tack(p, h, id, true), false })
+		}
+	}
+	if hs.Bags || hs.Pack {
+		what := "saddlebags"
+		if hs.Pack {
+			what = "packs"
+		}
+		add(fmt.Sprintf("Her %s (%d of %d)", what, mountLoad(hs), mountCapacity(hs)), false, func() (string, bool) {
+			g.UI.open(&MountBagsMenu{Horse: h})
+			return "", true
+		})
+	}
+	if hs.Stabled {
+		add("Take her out of Gil's stable", false, func() (string, bool) { return w.StableMount(p, h), false })
+	} else {
+		add(fmt.Sprintf("Stable her with Gil (%d a day)", stableFee), false, func() (string, bool) { return w.StableMount(p, h), false })
+	}
+	add("Rename", false, func() (string, bool) {
 		m.naming, m.armed = true, false
 		m.name = []rune(hs.Name)
-	case 4, -2:
+		return "", false
+	})
+	add("Done", false, func() (string, bool) { return "", true })
+	m.l.items, m.l.off = nil, nil
+	for _, a := range acts {
+		m.l.items = append(m.l.items, a.label)
+		m.l.off = append(m.l.off, a.off)
+	}
+	m.l.x, m.l.y, m.l.w, m.l.rowH = ScreenW/2-112, 128, 224, 12
+	c := m.l.update(g)
+	if c == -2 {
 		return true
 	}
+	if c >= 0 && c < len(acts) && !acts[c].off && acts[c].do != nil {
+		msg, done := acts[c].do()
+		if msg != "" {
+			m.msg = msg
+		}
+		return done
+	}
 	return false
+}
+
+// shortWhy: a reason, cut down for a menu line.
+func shortWhy(s string) string {
+	switch {
+	case strings.Contains(s, "lead rein"):
+		return "not broken to the saddle yet"
+	case strings.Contains(s, "bridle"):
+		return "no bridle"
+	case strings.Contains(s, "packed"):
+		return "she's packed"
+	case strings.Contains(s, "stable"):
+		return "she's in the stable"
+	}
+	return "she won't"
 }
 
 func (m *HorseMenu) Draw(g *Game, fb *Img) {
 	w := g.W
 	h := m.Horse
 	hs := h.Horse
-	x0, y0, W, H := ScreenW/2-128, 92, 256, 216
+	x0, y0, W, H := ScreenW/2-128, 56, 256, 282
 	if m.naming {
 		H = 96
 	}
 	panel(fb, x0, y0, W, H)
-	sheet := horseSheet(hs.Coat)
+	sheet := mountSheet(hs.Kind, hs.Coat)
 	img := sheet.frame(DirLeft, 0)
 	fb.DrawScaled(img, x0+10, y0+12, 2)
 	tx := x0 + 14 + img.W*2
@@ -249,14 +328,23 @@ func (m *HorseMenu) Draw(g *Game, fb *Img) {
 		fb.Text(tx, y0+54, "Type a name, Enter to confirm.", uiInk2, 1)
 		return
 	}
-	fb.Text(tx, y0+14, hs.Name+", your "+horseCoats[hs.Coat%len(horseCoats)].name+" horse", uiSel, 1)
+	fb.Text(tx, y0+14, hs.Name+", your "+horseCoats[hs.Coat%len(horseCoats)].name+" "+mkOf(hs).Name, uiSel, 1)
 	fb.Text(tx, y0+28, "She's "+horseBondWord(hs.Bond)+".", uiInk, 1)
 	brushed := "needs brushing"
 	if hs.BrushDay == w.today1() {
 		brushed = "brushed today"
 	}
 	fb.Text(tx, y0+40, w.horseFedText(hs)+", "+brushed+".", uiInk2, 1)
-	fb.Text(tx, y0+52, fmt.Sprintf("Pace: %d%%", int(math.Round(w.horseSpeed(hs)*100))), uiInk2, 1)
+	tired := "fresh"
+	switch {
+	case hs.Tire > 0.85:
+		tired = "blown"
+	case hs.Tire > 0.5:
+		tired = "tired"
+	case hs.Tire > 0.2:
+		tired = "warm"
+	}
+	fb.Text(tx, y0+52, fmt.Sprintf("Pace: %d%%, %s", int(math.Round(w.horseSpeed(hs)*100)), tired), uiInk2, 1)
 	m.l.draw(fb, uiInk)
 	if m.msg != "" {
 		for i, l := range e.Wrap(m.msg, W-24) {

@@ -88,7 +88,13 @@ func TestHorseCare(t *testing.T) {
 	// the menu offers what she needs
 	hm := &HorseMenu{Horse: h}
 	hm.Update(g)
-	if len(hm.l.items) != 5 || hm.l.items[0] != "Ride" || !strings.HasPrefix(hm.l.items[1], "Feed her") {
+	feedAt := -1
+	for i, it := range hm.l.items {
+		if strings.HasPrefix(it, "Feed her") {
+			feedAt = i
+		}
+	}
+	if hm.l.items[0] != "Ride" || feedAt < 0 || hm.l.items[len(hm.l.items)-1] != "Done" {
 		t.Fatalf("horse menu: %v", hm.l.items)
 	}
 

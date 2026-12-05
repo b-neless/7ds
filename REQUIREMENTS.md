@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 110, Ongoing 4, Open 2135, Partial 1488.
+Totals: Done 112, Ongoing 4, Open 2134, Partial 1487.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -2992,14 +2992,14 @@ Totals: Done 110, Ongoing 4, Open 2135, Partial 1488.
 | WORLD | 103. NPC risk awareness | Done | Villagers' paths go round the mud, a villager who sees you about to step in shouts a warning, and each patch has a post: SINKING MUD. KEEP OFF. |
 | WORLD | 104. Additional terrain variation | Partial | Paths and fields turn to slow mud after heavy rain, the river meadows flood in spring, rivers freeze; no scree, slippery rocks, thin ice, steep slopes or dense undergrowth yet |
 | | **VOLUME XI — RIDING AND MOUNTABLE ANIMALS** | | |
-| WORLD | 105. Expanded mount system | Partial | Horse care, trust and riding |
-| WORLD | 106. Species-specific riding | Partial | Horse care, trust and riding |
-| WORLD | 107. Riding equipment | Partial | Horse care, trust and riding |
-| WORLD | 108. Mount training | Partial | Horse care, trust and riding |
-| WORLD | 109. Riding animations | Partial | Horse care, trust and riding |
-| WORLD | 110. Mount autonomy | Partial | Horse care, trust and riding |
-| WORLD | 111. Pack animals | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| WORLD | 112. Stables | Open |  |
+| WORLD | 105. Expanded mount system | Partial | Horses, ponies, donkeys and mules from Gil (mounts.go); deer and boar are not rideable; no camels, elephants or fantasy mounts in this country |
+| WORLD | 106. Species-specific riding | Done | Each kind has its own walking and galloping pace, load, stamina, fright at wolves, stubbornness, footing in mud, keep in winter and training needs (TestMountKinds, TestMountFrightAndMud) |
+| WORLD | 107. Riding equipment | Partial | Saddle, bridle, saddlebags and pack saddle, made at the bench or bought from Gil, put on and taken off, each changing what the mount can do; no cart harness yet |
+| WORLD | 108. Mount training | Done | Gil's donkeys and mules come halter-broken only and need three days' work on the lead rein before they take a rider, whatever their trust (TestMountKinds) |
+| WORLD | 109. Riding animations | Partial | The rider sits on the mount's back at its height, on the same spot; mounting and dismounting are immediate, without animation |
+| WORLD | 110. Mount autonomy | Partial | Mounts tire (galloping most, more when laden) and recover at rest, rear and throw you at wolves by their nerve and trust, plant their feet when they've a mind to, and need feeding and brushing or they slow and refuse; no injuries or water yet |
+| WORLD | 111. Pack animals | Partial | Saddlebags and pack saddles carry real items up to each kind's load; a packed animal is led, not ridden; the Kingsbridge caravan comes with a pack mule; no explorers or families travelling with pack animals yet |
+| WORLD | 112. Stables | Partial | Gil's stable takes mounts for two coins a day, fed, watered and brushed, and turns them out unpaid; the caravan master stables his mule there while he trades (TestStablesAndTheCaravanMule) |
 | | **VOLUME XII — COMPLETE BUILDING MODE** | | |
 | WORLD | 113. Dedicated construction control | Done | Build mode on K (rebindable) and a hammer button by the hotbar; the world keeps running and stays in view |
 | WORLD | 114. Left-side construction panel | Done | The panel runs down the left with icons, names, counts and kinds; the cursor, the character and the ground stay visible |

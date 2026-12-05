@@ -607,11 +607,11 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 			speed *= 1.3
 		}
 		if a.Riding != nil {
-			speed = a.Speed * 1.85 * w.horseSpeed(a.Riding.Horse) // the horse does the work
+			speed = a.Speed * w.mountPace(a, running) // the mount does the work
 			if running {
-				speed = a.Speed * 2.3 * w.horseSpeed(a.Riding.Horse)
 				a.St = math.Min(a.MaxSt, a.St+dt*14) // and the running
 			}
+			w.mountTick(a, dt, running)
 		}
 		if a.P.Injury.Leg > 0 {
 			speed *= 0.7
