@@ -152,6 +152,8 @@ func (w *World) updateNPC(a *Actor, dt float64) {
 						if w.IsNight() && a.Map == w.Over {
 							held = HTorch
 						}
+					} else if w.carriesLight(a) {
+						held = HTorch // lighting their way home
 					}
 					a.SetAnim(AnWalk, held)
 				}

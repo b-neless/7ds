@@ -107,3 +107,18 @@ func drawMoon(fb *Img, cx, cy, r int, phase int) {
 		}
 	}
 }
+
+// carriesLight: out after dark, most grown-ups carry a light; on a bright
+// moonlit night a few don't bother; on a moonless one everyone does.
+func (w *World) carriesLight(a *Actor) bool {
+	if a.Map != w.Over || !w.IsNight() || isChild(a) || w.BuildingAt(a.Map, a.X, a.Y) != nil {
+		return false
+	}
+	if w.moonLight() > 0.6 {
+		return a.ID%3 == 0
+	}
+	if w.moonLight() > 0.25 {
+		return a.ID%3 != 2
+	}
+	return true
+}

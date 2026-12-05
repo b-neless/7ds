@@ -1062,6 +1062,35 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.UI.open(&JournalMenu{tab: 2})
 		ticks(3)
 		shot("mo3_calendar")
+		g.UI.reset()
+		// folk going home at dusk with their lights
+		day := float64(int(w.Clock/1440)) + 1
+		for moonPhaseOf(int(day)+w.DayOffset) != 0 {
+			day++
+		}
+		w.Clock = day*1440 + 19.5*60
+		for w.Hour() < 21 {
+			w.Step(1.0 / 60)
+		}
+		best, bn := p, -1
+		for _, a := range w.Actors {
+			if a.NPC == nil || a.Map != w.Over || !a.Moving || a.Held != HTorch {
+				continue
+			}
+			n := 0
+			for _, b := range w.Actors {
+				if b.NPC != nil && b.Map == w.Over && b.Held == HTorch && dist(a.X, a.Y, b.X, b.Y) < 8*TS {
+					n++
+				}
+			}
+			if n > bn {
+				best, bn = a, n
+			}
+		}
+		w.Teleport(p, w.Over, best.X, best.Y+40)
+		g.Cam.init = false
+		ticks(40)
+		shot("mo4_lights_home")
 	case "goats":
 		// your yard with a nanny goat or two and the hens
 		pd := NewPlayerData()
