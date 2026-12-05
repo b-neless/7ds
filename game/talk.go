@@ -394,6 +394,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			add("Donate finds to the Archive", func() string { return w.DonateFinds(npc) })
 		}
 		add("Magic lesson (20)", func() string {
+			if p.P.Gift == giftNone {
+				return "I'm sorry. There's nothing there to wake. Some are born without it, and they're none the worse for it."
+			}
 			if p.Coins < 20 {
 				return "Lessons are twenty coins. Books don't buy themselves."
 			}
@@ -403,6 +406,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			p.Coins -= 20
 			npc.Coins += 20
 			p.P.Codex[fmt.Sprintf("lesson:%d", w.Day())] = true
+			if !p.P.awake() {
+				return w.wakeLesson(p)
+			}
 			w.Grow(p, "arcana", 2, 0)
 			w.Grow(p, "mastery", 5, 0)
 			r.Aff += 3

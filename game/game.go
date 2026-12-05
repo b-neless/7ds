@@ -499,6 +499,7 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		return
 	}
 	w.applyKnockback(a, dt)
+	w.spentTick(a, dt)
 	if modal {
 		if a.Seat == nil {
 			a.SetAnim(AnIdle, HNone)

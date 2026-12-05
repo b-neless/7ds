@@ -298,6 +298,10 @@ WORLD	^29\. Partial truth and ambiguity	Partial	Holding back and refusal are dis
 WORLD	^30\. Truthsense presentation	Done	A violet shimmer at the speaker and a note in the talk log; no list of secrets
 WORLD	^31\. Truthsense rarity	Done	One in fifty born with it; a hidden practitioner in about two valleys in five who teaches only a very close friend; never given automatically (TestTruthAndTruthsense)
 WORLD	^32\. NPC Truthsense practitioners	Partial	A villager may have it and keep it quiet, deny it to acquaintances and own to it to friends; no rulers' advisers or researchers, and nobody reacts to learning of it yet
+WORLD	^34\. Magical potential versus magical proficiency	Partial	Potential (the gift's strength), awakening, reserve (mana), control and mastery are separate for the player; villagers carry potential, capacity, control and affinity; a gifted person may never wake it (TestMagicalGift)
+WORLD	^35\. Magical awakening	Done	Modest and faint gifts sleep until woken by days of instruction (three or five of Mira's lessons); a strong gift is the rare one awake from childhood (TestMagicalGift)
+WORLD	^45\. Magical exhaustion	Done	Spells cost mana, weaker gifts more; spending it to nothing leaves you spent for a minute: no casting, short breath, and running hurts (TestMagicalGift)
+WORLD	^47\. No guaranteed player potential	Done	Character creation offers strong, modest, faint or no gift, and no gift gives other strengths; SIN can still set stats (TestMagicalGift)
 *	bestiar|encyclopa	Partial	Bestiary journal tab for wildlife; no historical encyclopaedia yet
 *	animal|wildlife|ecosystem|extinct	Partial	Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO)
 *	domestic|breeding|livestock	Partial	Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do

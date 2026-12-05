@@ -44,6 +44,12 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Your magical gift, waking it, and being spent (new)
+- Character creation has a new choice, the strength of your gift: Strong (awake from childhood, as before), Modest, Faint, or None. Older saves keep a strong gift.
+- A modest or faint gift is asleep: reaching for it gives only a flicker. Mira at the Archive wakes it with her lessons, one a day: three for a modest gift, five for a faint one. Weaker gifts cast weaker spells, cost more to cast and grow in mastery more slowly.
+- With no gift you can't cast at all, and Mira will tell you so kindly and won't charge you; instead you have more wind (more stamina) and grow hardier faster.
+- Magic tires you: spend your mana to the last drop and you're spent for a minute. Nothing answers when you reach for it, your breath comes slowly, and running hurts.
+
 Honesty, mistakes and Truthsense (new)
 - What villagers tell you is what they believe. Asked where someone is when they haven't seen them, a villager who doesn't live or work with them (or know them well) says where they ought to be at that hour, which can be wrong without being a lie.
 - Lies come only with a reason: a thief asked about the theft, or what they were doing last night; someone who dislikes you but fears you, or is the kind to smooth things over, asked what they think of you. A blunt one with no reason to lie says it straight.

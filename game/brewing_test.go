@@ -171,12 +171,12 @@ func TestKettleBrewsItsAle(t *testing.T) {
 	}
 	// no grain anywhere: the ale runs out
 	crate := w.objNamedKind(w.Over, OCrate, 32, 59)
-	for d := 0; d < 10; d++ {
-		pantry.Items[IWheat] = 0
+	for i := 0; i < 10*48; i++ {
+		pantry.Items[IWheat] = 0 // nor from Gil, nor the caravan's malt
 		if crate != nil {
 			crate.Items[IWheat] = 0
 		}
-		runMinutes(w, 1440)
+		runMinutes(w, 30)
 	}
 	left := b.Stock[IAle]
 	for _, k := range kegs {

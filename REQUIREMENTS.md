@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 129, Ongoing 4, Open 2091, Partial 1513.
+Totals: Done 132, Ongoing 4, Open 2090, Partial 1511.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -2914,8 +2914,8 @@ Totals: Done 129, Ongoing 4, Open 2091, Partial 1513.
 | WORLD | 32. NPC Truthsense practitioners | Partial | A villager may have it and keep it quiet, deny it to acquaintances and own to it to friends; no rulers' advisers or researchers, and nobody reacts to learning of it yet |
 | | **VOLUME IV — RARE MAGIC AND INDIVIDUAL SUPERNATURAL ABILITIES** | | |
 | WORLD | 33. Magic must remain uncommon | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| WORLD | 34. Magical potential versus magical proficiency | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| WORLD | 35. Magical awakening | Partial | Innate magic: 6 affinities with environmental effects and mastery |
+| WORLD | 34. Magical potential versus magical proficiency | Partial | Potential (the gift's strength), awakening, reserve (mana), control and mastery are separate for the player; villagers carry potential, capacity, control and affinity; a gifted person may never wake it (TestMagicalGift) |
+| WORLD | 35. Magical awakening | Done | Modest and faint gifts sleep until woken by days of instruction (three or five of Mira's lessons); a strong gift is the rare one awake from childhood (TestMagicalGift) |
 | WORLD | 36. Magic among knights | Partial | Innate magic: 6 affinities with environmental effects and mastery |
 | WORLD | 37. Different regional magical cultures | Partial | Innate magic: 6 affinities with environmental effects and mastery |
 | WORLD | 38. Preserve the Seven Threads | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
@@ -2925,9 +2925,9 @@ Totals: Done 129, Ongoing 4, Open 2091, Partial 1513.
 | WORLD | 42. Magical Appraisal | Partial | Innate magic: 6 affinities with environmental effects and mastery |
 | WORLD | 43. Magical sensory enhancement | Partial | Innate magic: 6 affinities with environmental effects and mastery |
 | WORLD | 44. Magic does not guarantee supremacy | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| WORLD | 45. Magical exhaustion | Partial | Innate magic: 6 affinities with environmental effects and mastery |
+| WORLD | 45. Magical exhaustion | Done | Spells cost mana, weaker gifts more; spending it to nothing leaves you spent for a minute: no casting, short breath, and running hurts (TestMagicalGift) |
 | WORLD | 46. Rare individual powers | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| WORLD | 47. No guaranteed player potential | Open |  |
+| WORLD | 47. No guaranteed player potential | Done | Character creation offers strong, modest, faint or no gift, and no gift gives other strengths; SIN can still set stats (TestMagicalGift) |
 | | **VOLUME V — PHYSICAL PICKING UP, CARRYING AND TRANSPORTATION** | | |
 | WORLD | 48. Universal carrying interactions | Open |  |
 | WORLD | 49. Visible carrying | Open |  |

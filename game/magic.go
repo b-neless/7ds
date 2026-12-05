@@ -34,7 +34,7 @@ func spellCost(a Affinity, secondary bool) float64 {
 
 func (w *World) spellPower(a *Actor) float64 {
 	p := a.P
-	pw := 1 + p.Arcana/35
+	pw := (1 + p.Arcana/35) * giftPower(p.Gift)
 	if p.Injury.Head > 0 {
 		pw *= 0.8 // hard to hold a weave with your head ringing
 	}
@@ -59,11 +59,15 @@ func (w *World) spellPower(a *Actor) float64 {
 // Cast tries to cast the primary or secondary spell toward aim (ax, ay).
 func (w *World) Cast(a *Actor, secondary bool, ax, ay float64) string {
 	p := a.P
+	if msg := w.castBlocked(a); msg != "" {
+		w.Float(a.Map, a.X, a.Y-40, "No answer", 0x9080c0)
+		return msg
+	}
 	lvl := masteryLevel(p.Mastery)
 	if secondary && lvl < 2 {
 		return "Your " + AffNames[p.Aff] + " magic isn't strong enough yet (mastery 2)."
 	}
-	cost := spellCost(p.Aff, secondary)
+	cost := spellCost(p.Aff, secondary) * []float64{1, 1.15, 1.3, 1}[min(max(p.Gift, 0), 3)]
 	if p.Weapon == IStaff && a.Inv.Count(IStaff) > 0 {
 		cost *= 0.8
 	}
@@ -82,6 +86,7 @@ func (w *World) Cast(a *Actor, secondary bool, ax, ay float64) string {
 		w.StandUp(a)
 	}
 	a.MP -= cost
+	w.spendMana(a)
 	l := math.Hypot(ax, ay)
 	if l < 0.01 {
 		ax, ay = dirVec(a.Dir)

@@ -38,6 +38,14 @@ func RunScript(g *Game, name string, shot func(string)) error {
 				ticks(3)
 				shot(fmt.Sprintf("create_race%d", i))
 			}
+			for i, f := range createFields {
+				if f == "Magical gift" {
+					cm.sel = i
+				}
+			}
+			cm.idx["Magical gift"] = giftModest
+			ticks(3)
+			shot("create_gift")
 		}
 	case "tour", "day", "smoke":
 		ticks(30)

@@ -363,7 +363,7 @@ type CreateMenu struct {
 	editing bool
 }
 
-var createFields = []string{"Name", "Race", "Beginning", "Background", "Innate magic", "Body", "Height", "Skin", "Hair", "Hair colour", "Eyes", "Beard", "Outfit", "Outfit colour", "Accent colour", "Headwear", "Marking", "Cloak", "World seed", "Randomise", "Begin adventure"}
+var createFields = []string{"Name", "Race", "Beginning", "Background", "Innate magic", "Magical gift", "Body", "Height", "Skin", "Hair", "Hair colour", "Eyes", "Beard", "Outfit", "Outfit colour", "Accent colour", "Headwear", "Marking", "Cloak", "World seed", "Randomise", "Begin adventure"}
 
 func NewCreateMenu(g *Game) *CreateMenu {
 	m := &CreateMenu{name: []rune("Ash"), pd: NewPlayerData(), idx: map[string]int{}, seed: uint64(g.Time*1000) + 7}
@@ -389,6 +389,8 @@ func (m *CreateMenu) count(f string) int {
 		return len(Backgrounds)
 	case "Innate magic":
 		return int(NumAff)
+	case "Magical gift":
+		return len(giftNames)
 	case "Body":
 		return len(BuildNames)
 	case "Height":
@@ -434,6 +436,8 @@ func (m *CreateMenu) valueName(f string) string {
 		return Backgrounds[i]
 	case "Innate magic":
 		return AffNames[i]
+	case "Magical gift":
+		return giftNames[i]
 	case "Body":
 		return BuildNames[i]
 	case "Height":
@@ -514,7 +518,7 @@ func (m *CreateMenu) Update(g *Game) bool {
 		m.sel = (m.sel - 1 + len(createFields)) % len(createFields)
 	}
 	for i := range createFields {
-		if mouseIn(g, 20, 52+i*14-2, 250, 13) {
+		if mouseIn(g, 20, 50+i*13-2, 250, 12) {
 			if in.MouseMoved {
 				m.sel = i
 			}
@@ -593,6 +597,7 @@ func (m *CreateMenu) activate(g *Game) {
 		pd.Background = m.idx["Background"]
 		pd.Start = m.idx["Beginning"]
 		pd.Aff = Affinity(m.idx["Innate magic"])
+		pd.Gift = m.idx["Magical gift"]
 		pd.Look = m.look()
 		if m.newLife && g.W != nil {
 			g.State = StPlay
@@ -613,10 +618,10 @@ func (m *CreateMenu) Draw(g *Game, fb *Img) {
 	panel(fb, 10, 10, 290, 340)
 	header(fb, 22, 20, "Create your hero")
 	for i, f := range createFields {
-		y := 52 + i*14
+		y := 50 + i*13
 		c := uiInk
 		if i == m.sel {
-			fb.BlendRect(16, y-2, 278, 13, e.WithAlpha(0x9a3a2a, 50))
+			fb.BlendRect(16, y-2, 278, 12, e.WithAlpha(0x9a3a2a, 50))
 			c = uiSel
 		}
 		fb.Text(22, y, f, c, 1)
@@ -660,8 +665,13 @@ func (m *CreateMenu) Draw(g *Game, fb *Img) {
 		return
 	}
 	aff := Affinity(m.idx["Innate magic"])
-	fb.Text(322, y, "Innate magic: "+AffNames[aff], e.Shade(e.Hex(AffColor[aff]), 0.6), 1)
-	for i, l := range e.Wrap(AffBlurb[aff], 296) {
+	gift := m.idx["Magical gift"]
+	fb.Text(322, y, "Innate magic: "+AffNames[aff]+" ("+giftNames[gift]+" gift)", e.Shade(e.Hex(AffColor[aff]), 0.6), 1)
+	blurb := AffBlurb[aff]
+	if m.sel < len(createFields) && createFields[m.sel] == "Magical gift" {
+		blurb = giftBlurb[gift]
+	}
+	for i, l := range e.Wrap(blurb, 296) {
 		fb.Text(322, y+12+i*10, l, uiInk, 1)
 	}
 	bg := m.idx["Background"]

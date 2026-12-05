@@ -103,6 +103,9 @@ type PlayerData struct {
 	Relief                                          float64            `json:",omitempty"` // how much you need a privy (0..100)
 	Langs                                           map[string]float64 `json:",omitempty"` // other tongues, how well (0..1)
 	Truthsense                                      float64            `json:",omitempty"` // the gift, and how practised (0: none)
+	Gift                                            int                `json:",omitempty"` // magical gift: 0 strong, 1 modest, 2 faint, 3 none
+	WakeLessons                                     int                `json:",omitempty"` // lessons towards waking a sleeping gift
+	SpentT                                          float64            `json:",omitempty"` // seconds left of being spent
 	TSKnown                                         bool               `json:",omitempty"` // you know who in the valley has it
 	TSLessons, TSLessonDay                          int                `json:",omitempty"`
 	warnRelief, warnRelief2                         bool
@@ -276,10 +279,14 @@ func (w *World) Grow(a *Actor, stat string, amt float64, targetValor float64) {
 	case "arcana":
 		p.Arcana += amt
 	case "vigor":
+		if p.Gift == giftNone {
+			amt *= 1.25 // hardier without it
+		}
 		p.Vigor += amt
 	case "resolve":
 		p.Resolve += amt
 	case "mastery":
+		amt *= giftGrowth(p.Gift)
 		before := masteryLevel(p.Mastery)
 		p.Mastery += amt
 		if after := masteryLevel(p.Mastery); after > before {
@@ -379,6 +386,11 @@ func (w *World) NewPlayer(name string, pd *PlayerData) *Actor {
 	a.Inv.Add(IPotion, 1)
 	pd.Hotbar = [10]ItemID{IBread, IPotion, IApple}
 	pd.RentDays = 3
+	if pd.Gift == giftNone {
+		a.MaxSt += 15 // more wind, without the gift
+		a.MaxMP = 10
+		pd.Vigor += 3
+	}
 	a.HP, a.St, a.MP = a.MaxHP, a.MaxSt, a.MaxMP
 	w.RefreshLook(a)
 	// wake up in the guest room upstairs at the Gilded Kettle
