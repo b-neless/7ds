@@ -44,6 +44,14 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Brewing and the Kettle's casks (new)
+- Brew ale at home: three of wheat in the barrel, four days. Add a herb from the garden and it's Thistledown gruit, the valley's own herb ale. Brambles and a honey make bramble wine in six days. Mead and cider as before.
+- A barrel has to be scrubbed out with a flask of water between brews: the lees left in it will sour the next one, so it won't take another until it's clean.
+- Ale, gruit and cider are best drunk fresh; left in the barrel more than four days past ready they turn to vinegar (compost). Mead and bramble wine are the opposite: leave them eight and ten days past ready and they come out aged, smooth and worth far more. The barrel's label tells you which way it's going. A practised brewer (cooking 40) gets an extra mug a batch.
+- No barrel needed for juice (press three apples by hand; it won't keep) or herb tea (a herb and a flask of water over a fire or on a stove: it warms you and settles a sore head). Any recipe that uses water now gives the flask back.
+- The Kettle brews its own ale. Marta keeps two casks behind the bar: she taps one when it's ready, and when one's empty and there's grain in the pantry she spends a morning at the copper and fills it again; three days later it's fit to drink. Ale no longer appears on the shelves from nowhere: Gil brings wheat over when the Kettle runs low, the caravan brings a sack of malt, and if the grain runs out, so in time does the ale. Pouring yourself one at the tap takes it from what's on tap.
+- The caravan brings what doesn't grow here: Southern red wine and Kingsbridge hopped beer, sold at the Kettle.
+
 Water and living off the land (new)
 - A water flask is a vessel now: drink it and you keep the empty flask, to fill again at any well (clean) or at the water's edge (river water). Face the river or a pond and you can drink straight from it, fill your empty flasks and fill the watering can, all at once.
 - Water isn't all safe. The open river far from anyone is nearly always fine; the river along the village less so; little pools, ditches and a fouled stew pond are worst. Bad water brings on the flux some hours later: a few days of weakness in which you dry out twice as fast, and no immunity after (drink bad water and you'll have it again). Boil river water over a campfire or on a stove and it's clean; a Radiance-born clears water with a word, for a little mana.

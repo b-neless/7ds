@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 115, Ongoing 4, Open 2120, Partial 1498.
+Totals: Done 117, Ongoing 4, Open 2116, Partial 1500.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -3055,10 +3055,10 @@ Totals: Done 115, Ongoing 4, Open 2120, Partial 1498.
 | WORLD | 161. Crafting catalogue usability | Open |  |
 | WORLD | 162. NPC crafting | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | | **VOLUME XVI — BEVERAGES, BREWING AND TAVERNS** | | |
-| WORLD | 163. Beverage categories | Open |  |
-| WORLD | 164. Brewing and fermentation | Open |  |
-| WORLD | 165. Beverage quality | Open |  |
-| WORLD | 166. Brewing professions | Open |  |
+| WORLD | 163. Beverage categories | Done | Water (clean and river), milk, apple juice, herb tea, cider, ale, Kingsbridge hopped beer, mead, bramble wine, Southern red, and the valley's own gruit (herb ale), each its own item with its own strength |
+| WORLD | 164. Brewing and fermentation | Done | Everything alcoholic is brewed over days in a barrel or cask from real ingredients; barrels must be scrubbed with water between brews; nothing alcoholic comes from a crafting button (TestHomeBrewing) |
+| WORLD | 165. Beverage quality | Partial | Strength per drink; freshness (ale, gruit and cider turn to vinegar if left; juice spoils); aging (mead and bramble wine become fine, worth over twice as much); a regional gruit; prices by kind; no per-batch flavour notes |
+| WORLD | 166. Brewing professions | Partial | Marta brews the Kettle's ale in her casks from grain Gil delivers and the caravan brings, and it runs out without grain (TestKettleBrewsItsAle); the caravan trades wine and beer; you can brew and sell; no separate brewer, winemaker or cider-maker NPCs yet |
 | WORLD | 167. Build your own tavern | Partial | Tavern table service, rooms, dice, brawls, performing, overheard gossip |
 | WORLD | 168. Tavern operation | Partial | Tavern table service, rooms, dice, brawls, performing, overheard gossip |
 | WORLD | 169. Tavern reputation | Partial | Tavern table service, rooms, dice, brawls, performing, overheard gossip |

@@ -462,6 +462,7 @@ func (w *World) furnishTavern(m *Map, b *Building, up *Map, upb *Building) {
 	m.Portals = append(m.Portals, &Portal{From: m, TX: 49, TY: 28, To: up, ToX: 6, ToY: 7, Dir: DirUp, Name: "Upstairs"})
 	b.Stock[IAle], b.StockTarget[IAle] = 30, 30
 	b.Stock[IStew], b.StockTarget[IStew] = 6, 12
+	w.seedKegs(b, true)
 	b.Stock[IBread], b.StockTarget[IBread] = 2, 4
 
 	// upstairs rooms: Marta, Pip, Lark, guest (player)

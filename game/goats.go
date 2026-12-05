@@ -20,7 +20,7 @@ const goatPrice = 60
 func init() {
 	Items[ICheese] = &ItemDef{Name: "Goat's cheese", Cat: CatFood, Price: 20, Food: 30, Desc: "A small round of soft cheese, made from your goat's milk."}
 	finishItems(ICheese)
-	artisanRules = append(artisanRules, artisanRule{IMilk, 3, ICheese, 1, 2, false, "cheese"})
+	artisanRules = append(artisanRules, artisanRule{In: IMilk, N: 3, Out: ICheese, OutN: 1, Days: 2, Words: "cheese"})
 }
 
 func paintGoatIcon(m *Img, id ItemID) bool {

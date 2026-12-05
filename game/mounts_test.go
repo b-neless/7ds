@@ -175,6 +175,8 @@ func TestStablesAndTheCaravanMule(t *testing.T) {
 		t.Fatal("kept on with no money")
 	}
 	// the caravan
+	kettle := w.BuildingByKind(BTavern)
+	wheat0, wine0 := w.pantryOf(kettle).Items[IWheat], kettle.Stock[IWine]
 	w.spawnCaravan()
 	cv := w.Caravan
 	var mule *Actor
@@ -191,6 +193,9 @@ func TestStablesAndTheCaravanMule(t *testing.T) {
 	}
 	if !mule.Horse.Stabled || mountLoad(mule.Horse) != 0 {
 		t.Fatal("the caravan's mule was never unloaded and stabled")
+	}
+	if w.pantryOf(kettle).Items[IWheat] <= wheat0 || kettle.Stock[IWine] <= wine0 || kettle.Stock[IBeer] == 0 {
+		t.Fatal("the caravan brought the Kettle no malt, wine or beer")
 	}
 	cv.Removed = true
 	w.Step(tick)

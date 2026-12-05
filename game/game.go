@@ -1141,8 +1141,11 @@ func (g *Game) UseItem(id ItemID) {
 		a.St = math.Min(a.MaxSt, a.St+it.Food)
 		a.MP = math.Min(a.MaxMP, a.MP+it.Mana)
 		a.PlayAnim(AnEat, it.Held, 0.8)
-		if id == IAle || id == IMilk || id == IMead || id == ICider || id == IWater || id == IRiverWater {
+		if it.Drink > 0 && it.Held == HMug {
 			a.PlayAnim(AnDrink, HMug, 0.8)
+		}
+		if msg := w.drinkEffects(a, id); msg != "" {
+			w.Toast(msg, 0xf0d8a0)
 		}
 		w.Float(a.Map, a.X, a.Y-36, "+"+it.Name, 0xa0ffa0)
 		w.Sound("pickup", a)

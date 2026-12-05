@@ -17,21 +17,26 @@ import (
 type artisanRule struct {
 	In    ItemID
 	N     int
+	In2   ItemID // a second ingredient, if any
+	N2    int
 	Out   ItemID
 	OutN  int
 	Days  int
 	Brew  bool // barrel (true) or crock (false)
 	Words string
+	Sours int    // days past ready before it turns (0: never)
+	Ages  int    // days past ready before it's fine (0: never)
+	Fine  ItemID // what it becomes then
 }
 
 var artisanRules = []artisanRule{
-	{IStrawberry, 3, IStrawberryJam, 2, 2, false, "strawberry jam"},
-	{IBerries, 3, IBrambleJam, 2, 2, false, "bramble jam"},
-	{IApple, 3, IAppleButter, 2, 2, false, "apple butter"},
-	{IBeans, 3, IPickledBeans, 2, 2, false, "pickled beans"},
-	{IPumpkin, 1, IPumpkinChutney, 2, 2, false, "pumpkin chutney"},
-	{IHoney, 2, IMead, 3, 3, true, "mead"},
-	{IApple, 4, ICider, 3, 3, true, "cider"},
+	{In: IStrawberry, N: 3, Out: IStrawberryJam, OutN: 2, Days: 2, Brew: false, Words: "strawberry jam"},
+	{In: IBerries, N: 3, Out: IBrambleJam, OutN: 2, Days: 2, Brew: false, Words: "bramble jam"},
+	{In: IApple, N: 3, Out: IAppleButter, OutN: 2, Days: 2, Brew: false, Words: "apple butter"},
+	{In: IBeans, N: 3, Out: IPickledBeans, OutN: 2, Days: 2, Brew: false, Words: "pickled beans"},
+	{In: IPumpkin, N: 1, Out: IPumpkinChutney, OutN: 2, Days: 2, Brew: false, Words: "pumpkin chutney"},
+	{In: IHoney, N: 2, Out: IMead, OutN: 3, Days: 3, Brew: true, Words: "mead"},
+	{In: IApple, N: 4, Out: ICider, OutN: 3, Days: 3, Brew: true, Words: "cider"},
 }
 
 // strength: how strong a drink is, in mugs of ale.
@@ -139,7 +144,7 @@ func artisanRuleFor(o *Object, inv *Inventory) *artisanRule {
 	brew := o.Kind == OBrewBarrel
 	for i := range artisanRules {
 		r := &artisanRules[i]
-		if r.Brew == brew && inv.Count(r.In) >= r.N {
+		if r.Brew == brew && inv.Count(r.In) >= r.N && (r.In2 == INone || inv.Count(r.In2) >= r.N2) {
 			return r
 		}
 	}
@@ -163,13 +168,17 @@ func (w *World) vesselAction(a *Actor, o *Object) string {
 	}
 	id, _ := vesselOut(o)
 	switch {
+	case id == ISpoiled:
+		return "Empty out the soured brew"
 	case id != INone && o.Stage <= 0:
-		return "Take the " + strings.ToLower(Items[id].Name)
+		return "Take the " + strings.ToLower(Items[id].Name) + barrelShort(o)
 	case id != INone:
 		return "Look at the " + map[bool]string{true: "barrel", false: "crock"}[o.Kind == OBrewBarrel]
+	case o.Foul:
+		return "Scrub out the barrel"
 	case artisanRuleFor(o, a.Inv) != nil:
 		r := artisanRuleFor(o, a.Inv)
-		return fmt.Sprintf("Make %s (%d %s)", r.Words, r.N, strings.ToLower(Items[r.In].Name))
+		return fmt.Sprintf("Make %s (%s)", r.Words, r.inputs())
 	}
 	return "Fill the " + map[bool]string{true: "barrel", false: "crock"}[o.Kind == OBrewBarrel]
 }
@@ -190,19 +199,35 @@ func (w *World) UseVessel(a *Actor, o *Object) string {
 		delete(o.Items, id)
 		a.Inv.Add(id, n)
 		o.Art = vesselArt(o.Kind, false)
-		a.P.GrowSkill("cooking", 0.5)
+		o.Stage = 0
+		if o.Kind == OBrewBarrel {
+			o.Foul = true // the lees, to scrub out
+		}
 		w.Sound("pickup", a)
+		if id == ISpoiled {
+			return "You tip out the soured brew. Vinegar, near enough: the compost heap will have it."
+		}
+		a.P.GrowSkill("cooking", 0.5)
 		return fmt.Sprintf("You take out %s.", itemCount(id, n))
+	}
+	if o.Foul {
+		return w.ScrubBarrel(a, o)
 	}
 	r := artisanRuleFor(o, a.Inv)
 	if r == nil {
 		if o.Kind == OBrewBarrel {
-			return "The barrel wants two jars of honey (for mead) or four apples (for cider)."
+			return "The barrel wants three of wheat (ale; with a herb, gruit), three brambles and a honey (bramble wine), two honey (mead) or four apples (cider)."
 		}
 		return "The crock wants three strawberries, berries, apples or beans, or a pumpkin."
 	}
 	a.Inv.Take(r.In, r.N)
+	if r.In2 != INone {
+		a.Inv.Take(r.In2, r.N2)
+	}
 	o.Items[r.Out] = r.OutN
+	if r.Brew && a.P != nil && a.P.Skill("cooking") >= 40 {
+		o.Items[r.Out]++ // a practised brewer gets more from the same
+	}
 	o.Stage = r.Days
 	o.Art = vesselArt(o.Kind, true)
 	a.PlayAnim(AnFarm, HNone, 1)
@@ -218,10 +243,19 @@ func vesselArt(k ObjKind, full bool) *Art {
 
 // vesselsDay: everything working gets a day closer.
 func (w *World) vesselsDay() {
+	w.kegsDay()
 	for _, m := range w.MapList {
 		for _, o := range m.Objects {
-			if (o.Kind == OCrock || o.Kind == OBrewBarrel) && o.Stage > 0 {
+			switch {
+			case o.Kind == OCrock && o.Stage > 0:
 				o.Stage--
+			case o.Kind == OBrewBarrel:
+				if id, _ := vesselOut(o); id != INone {
+					o.Stage-- // counting on past ready: it ages or turns
+					if o.Stage <= 0 {
+						w.barrelAging(o)
+					}
+				}
 			}
 		}
 	}

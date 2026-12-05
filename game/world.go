@@ -421,6 +421,7 @@ type Object struct {
 	raised    bool   // part of a building put up during the story (rebuilt on load)
 	Planted   bool   // a crop someone sowed (not part of Gil's field)
 	Fed       bool   // a crop with compost dug in round it
+	Foul      bool   // a brewing barrel with the lees still in it
 	Kit       ItemID // what it packs back into
 	PlacedDir int
 	Owner     *Actor

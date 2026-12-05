@@ -488,7 +488,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 			continue
 		}
 		o.HP, o.Respawn, o.Lit, o.Items = os.HP, os.Respawn, os.Lit, os.Items
-		if o.Kind == OGrave || o.Kind == ODig {
+		if o.Kind == OGrave || o.Kind == ODig || o.Kind == OKeg {
 			o.Stage = os.Stage
 		}
 		if o.Kind == OCrop {
@@ -651,6 +651,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 		}
 	}
 	w.restoreDwellings()
+	w.seedKegs(w.BuildingByKind(BTavern), false) // an older save: the back room's ale goes into a cask
 	es, err := sd.ecoData()
 	if err != nil {
 		return err

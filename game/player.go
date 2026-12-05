@@ -1046,6 +1046,12 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		return "campfire"
 	case OKeg:
 		b := w.BuildingAt(o.Map, o.X, o.Y-8)
+		if b != nil && w.brewsOwnAle(b) {
+			if b.Stock[IAle] <= 0 {
+				return "Nothing's running from the tap. " + kegLine(o)
+			}
+			b.Stock[IAle]--
+		}
 		a.Inv.Add(IAle, 1)
 		if b != nil && b.Owner != nil {
 			w.CrimeEvent(a, CrimeTheft, o, b.Owner)

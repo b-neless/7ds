@@ -283,6 +283,7 @@ func (w *World) FinishCraft(a *Actor, r Recipe, hits int) string {
 		extra = " Rough work, but it holds."
 	}
 	a.Inv.Add(r.Out, n)
+	waterLeavesFlask(a, r)
 	if a.P != nil {
 		a.P.GrowSkill(stationSkill[r.Station], 1+quality*2)
 	}

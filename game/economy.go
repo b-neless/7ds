@@ -140,8 +140,12 @@ func (w *World) payOwner(b *Building, amt int) {
 // (In item order: the world's dice must fall the same way every time a
 // seed is played.)
 func (w *World) restock(b *Building) {
+	own := w.brewsOwnAle(b)
 	for _, id := range sortedItems(b.StockTarget) {
 		if b.Stock[id] < b.StockTarget[id] && w.Rng.Chance(0.25) {
+			if id == IAle && own {
+				continue // it comes from the casks, brewed (brewing.go)
+			}
 			b.Stock[id]++
 		}
 	}
@@ -520,7 +524,7 @@ func (w *World) spawnCaravan() {
 	mule := w.SpawnHorse(w.Over, a.X+24, a.Y+6, 7, "Patience", a.ID)
 	mule.Horse.Kind, mule.Horse.Pack, mule.Horse.Led, mule.Horse.Trained = mMule, true, true, 3
 	mule.Horse.FedDay = w.today1()
-	mule.Horse.Load = map[ItemID]int{IIronOre: 6, IIronIngot: 2, IFlour: 5, ICabbage: 3}
+	mule.Horse.Load = map[ItemID]int{IIronOre: 6, IIronIngot: 2, IFlour: 5, ICabbage: 3, IWheat: 4, IWine: 4, IBeer: 6}
 	w.ByName[a.Name] = a
 	ev := w.NewEvent(EvCaravan, a, nil, "east road", 0.5, false)
 	n.Knows[ev.ID] = true
@@ -546,8 +550,13 @@ func (w *World) spawnCaravan() {
 		if p := w.pantryOf(bakery); p != nil {
 			p.Items[IFlour] += 5
 		}
-		if p := w.pantryOf(w.BuildingByKind(BTavern)); p != nil {
-			p.Items[ICabbage] += 3
+		if t := w.BuildingByKind(BTavern); t != nil {
+			if p := w.pantryOf(t); p != nil {
+				p.Items[ICabbage] += 3
+				p.Items[IWheat] += 4 // a sack of malt for the brewing
+			}
+			t.Stock[IWine] = min(t.Stock[IWine]+4, 8) // what doesn't grow here
+			t.Stock[IBeer] = min(t.Stock[IBeer]+6, 12)
 		}
 		// the packs unloaded, the mule goes into Gil's stable for the day
 		for _, h := range w.Actors {

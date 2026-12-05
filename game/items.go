@@ -237,6 +237,14 @@ const (
 	IFlint
 	IStoneAxe
 	ILeanTo
+	IAppleJuice
+	IHerbTea
+	IGruit
+	IBrambleWine
+	IFineMead
+	IFineWine
+	IWine
+	IBeer
 	NumItems
 )
 

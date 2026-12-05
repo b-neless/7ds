@@ -58,6 +58,8 @@ func perishRate(id ItemID) float64 {
 		return 0.2
 	case IMilk:
 		return 0.3
+	case IAppleJuice:
+		return 0.45
 	case IBerries, IStrawberry:
 		return 0.15
 	case IMushroom, IRamsons:

@@ -262,6 +262,10 @@ WORLD	^150\. Wilderness shelters	Partial	A lean-to made by hand and put up in bu
 WORLD	^152\. Tool categories	Partial	Axes (iron and flint), pickaxe, hammer, spade, fishing rods, nets, bug net, lockpick, watering can, flasks; materials matter (flint blunts fast); no saws, chisels, shears, tongs, brooms
 WORLD	^158\. Crafting stations	Partial	Anvil, furnace, oven, stove, workbench, campfire and by hand, each with its own skill and recipes; no loom, potter's wheel or leatherworking bench
 WORLD	^160\. Crafting quality	Partial	The timing game and your skill give masterworks (an extra one) or rough work; no material grades yet
+WORLD	^163\. Beverage categories	Done	Water (clean and river), milk, apple juice, herb tea, cider, ale, Kingsbridge hopped beer, mead, bramble wine, Southern red, and the valley's own gruit (herb ale), each its own item with its own strength
+WORLD	^164\. Brewing and fermentation	Done	Everything alcoholic is brewed over days in a barrel or cask from real ingredients; barrels must be scrubbed with water between brews; nothing alcoholic comes from a crafting button (TestHomeBrewing)
+WORLD	^165\. Beverage quality	Partial	Strength per drink; freshness (ale, gruit and cider turn to vinegar if left; juice spoils); aging (mead and bramble wine become fine, worth over twice as much); a regional gruit; prices by kind; no per-batch flavour notes
+WORLD	^166\. Brewing professions	Partial	Marta brews the Kettle's ale in her casks from grain Gil delivers and the caravan brings, and it runs out without grain (TestKettleBrewsItsAle); the caravan trades wine and beer; you can brew and sell; no separate brewer, winemaker or cider-maker NPCs yet
 *	bestiar|encyclopa	Partial	Bestiary journal tab for wildlife; no historical encyclopaedia yet
 *	animal|wildlife|ecosystem|extinct	Partial	Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO)
 *	domestic|breeding|livestock	Partial	Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do

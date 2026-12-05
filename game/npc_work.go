@@ -345,6 +345,9 @@ func (w *World) innLoop(_ *World, a *Actor) []*Step {
 	if len(b.Waiting) > 0 {
 		return w.keeperSteps(b)
 	}
+	if st := w.kegSteps(a, b); st != nil {
+		return st
+	}
 	switch r := w.Rng.Intn(5); {
 	case r == 0:
 		// visit a seated patron for a chat
@@ -626,6 +629,9 @@ func (w *World) farmerLoop(_ *World, a *Actor) []*Step {
 		if st := w.hawkSteps(a, "Produce stall", 1); st != nil && w.Rng.Chance(0.6) {
 			return st
 		}
+	}
+	if p := w.pantryOf(w.BuildingByKind(BTavern)); p != nil && crate != nil && w.Hour() > 13 && p.Items[IWheat] < 6 && crate.Items[IWheat] >= 4 {
+		return w.deliverSteps(a, crate, []ItemID{IWheat}, w.BuildingByKind(BTavern), 4) // grain for the Kettle's brewing
 	}
 	if produce >= 8 && w.Hour() > 13 {
 		return w.deliverSteps(a, crate, []ItemID{ICarrot, ICabbage}, w.BuildingByKind(BTavern), 4)

@@ -180,6 +180,7 @@ type FurnitureSave struct {
 	Items  map[ItemID]int `json:",omitempty"`
 	Stage  int            `json:",omitempty"` // days left in a crock or barrel; a gate open; a trough's water; a trap's catch
 	HP     float64        `json:",omitempty"` // a fence's soundness
+	Foul   bool           `json:",omitempty"` // a barrel not yet scrubbed out
 }
 
 func (w *World) saveFurniture() []FurnitureSave {
@@ -189,7 +190,7 @@ func (w *World) saveFurniture() []FurnitureSave {
 			// only what's made again from its kit: fish traps, snares and
 			// hives are saved with the traps, ponds with their ponds
 			if o.Placed && !o.Hidden && (isKit(o.Kit) || isOutdoorKit(o.Kit) || o.Kit == ILiveTrap) {
-				out = append(out, FurnitureSave{Kit: o.Kit, Map: m.ID, TX: o.TX, TY: o.TY, Dir: o.PlacedDir, Items: o.Items, Stage: o.Stage, HP: o.HP})
+				out = append(out, FurnitureSave{Kit: o.Kit, Map: m.ID, TX: o.TX, TY: o.TY, Dir: o.PlacedDir, Items: o.Items, Stage: o.Stage, HP: o.HP, Foul: o.Foul})
 			}
 		}
 	}
@@ -220,6 +221,7 @@ func (w *World) loadFurniture(fs []FurnitureSave, owner *Actor) {
 			o.Items = f.Items
 		}
 		o.Stage = f.Stage
+		o.Foul = f.Foul
 		if f.HP > 0 {
 			o.HP = f.HP
 		}
