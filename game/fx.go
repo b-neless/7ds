@@ -247,8 +247,8 @@ func (w *World) updateParticles(dt float64) {
 				p.VX, p.VY, p.VZ = 0, 0, 0
 			}
 		case PFirefly:
-			p.VX += (w.Rng.Float() - 0.5) * 40 * dt
-			p.VY += (w.Rng.Float() - 0.5) * 40 * dt
+			p.VX += (w.amb().Float() - 0.5) * 40 * dt
+			p.VY += (w.amb().Float() - 0.5) * 40 * dt
 			p.Z = 10 + math.Sin(p.Life*2)*4
 		case PBreath:
 			p.Size += dt * 3
@@ -278,7 +278,7 @@ type Floater struct {
 }
 
 func (w *World) Float(m *Map, x, y float64, s string, col uint32) {
-	w.Floaters = append(w.Floaters, &Floater{Map: m, X: x + w.Rng.FRange(-4, 4), Y: y, Text: s, Col: col, Life: 1.1})
+	w.Floaters = append(w.Floaters, &Floater{Map: m, X: x + w.amb().FRange(-4, 4), Y: y, Text: s, Col: col, Life: 1.1})
 }
 
 // FireCell is burning vegetation spreading across grass.
@@ -316,11 +316,11 @@ func (w *World) updateFires(dt float64) {
 	for _, f := range w.Fires {
 		f.Life -= dt * (1 + w.Weather.Rain*4)
 		x, y := tileCenter(f.TX, f.TY)
-		if w.Rng.Chance(dt * 10) {
-			w.Emit(f.Map, PEmber, x+w.Rng.FRange(-12, 12), y, 4, 1, 0xffa030)
+		if w.amb().Chance(dt * 10) { // embers are scenery
+			w.EmitAmb(f.Map, PEmber, x+w.amb().FRange(-12, 12), y, 4, 1, 0xffa030)
 		}
-		if w.Rng.Chance(dt * 3) {
-			w.Emit(f.Map, PSmoke, x, y-6, 18, 1, 0x505058)
+		if w.amb().Chance(dt * 3) {
+			w.EmitAmb(f.Map, PSmoke, x, y-6, 18, 1, 0x505058)
 		}
 		f.spread -= dt
 		if f.spread <= 0 && f.Life > 2 {

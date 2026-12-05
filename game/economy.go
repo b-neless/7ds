@@ -350,7 +350,7 @@ func (w *World) updateWorldRhythm(dm float64) {
 func (w *World) ambientParticles() {
 	p := w.Player
 	h := w.Hour()
-	r := w.Rng
+	r := w.amb() // pure scenery: never the world's own dice
 	for _, b := range w.Buildings {
 		if b.Map != w.Over || b.Ext == nil || b.Ext.ChimneyX < 0 {
 			continue
@@ -362,21 +362,21 @@ func (w *World) ambientParticles() {
 		}
 		active := (h > 5 && h < 9) || (h > 17 && h < 22) || b.Kind == BBakery && h > 4 && h < 15 || b.Kind == BForge && h > 7 && h < 18 || b.Kind == BTavern
 		if active && r.Chance(0.5) {
-			w.Emit(w.Over, PSmoke, cx, cy+40, 40, 1, 0x8a8a92)
+			w.EmitAmb(w.Over, PSmoke, cx, cy+40, 40, 1, 0x8a8a92)
 		}
 	}
 	if w.IsNight() && !w.Weather.Raining() && r.Chance(0.6) {
 		x, y := p.X+r.FRange(-300, 300), p.Y+r.FRange(-180, 180)
 		tx, ty := int(x)/TS, int(y)/TS
 		if w.Over.At(tx, ty) == TGrass {
-			w.Emit(w.Over, PFirefly, x, y, 10, 1, 0xd0ff80)
+			w.EmitAmb(w.Over, PFirefly, x, y, 10, 1, 0xd0ff80)
 		}
 	}
 	if !w.IsNight() && w.Weather.Wind > 0.45 && r.Chance(0.3) {
-		w.Emit(w.Over, PLeaf, p.X+r.FRange(-340, 200), p.Y+r.FRange(-200, 160), 60, 1, []uint32{0x52a04c, 0x76c060, 0xd88a3a}[r.Intn(3)])
+		w.EmitAmb(w.Over, PLeaf, p.X+r.FRange(-340, 200), p.Y+r.FRange(-200, 160), 60, 1, []uint32{0x52a04c, 0x76c060, 0xd88a3a}[r.Intn(3)])
 	}
 	if !w.IsNight() && r.Chance(0.02) {
-		w.Emit(w.Over, PBird, p.X+r.FRange(-200, 200), p.Y+r.FRange(-100, 100), 0, 3, 0)
+		w.EmitAmb(w.Over, PBird, p.X+r.FRange(-200, 200), p.Y+r.FRange(-100, 100), 0, 3, 0)
 		w.Sound("bird", nil)
 	}
 }
