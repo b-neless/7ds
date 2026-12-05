@@ -769,6 +769,9 @@ func (g *Game) actorFrame(a *Actor) *Img {
 	if a.Cart != nil {
 		return cartFrame(a)
 	}
+	if a.Wild != nil {
+		return wildFrame(a)
+	}
 	if a.InBoat != nil && a.Sheet != nil && a.Anim != AnFish {
 		return a.Sheet.Frame(AnSit, a.Dir, 0, HNone)
 	}

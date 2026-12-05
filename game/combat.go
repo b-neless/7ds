@@ -437,6 +437,10 @@ func (w *World) Damage(src, t *Actor, dmg, dx, dy, knock float64, magic bool) {
 }
 
 func (w *World) knockOut(src, t *Actor) {
+	if t.Wild != nil {
+		w.killWild(src, t)
+		return
+	}
 	if t.Pet != nil {
 		// animals aren't killed: they yelp, limp off and are well by morning
 		t.HP = 1
@@ -750,7 +754,7 @@ func (w *World) updateMonster(a *Actor, dt float64) {
 		var best *Actor
 		bd := sense
 		for _, t := range w.Actors {
-			if t.Map != a.Map || t.Mon != nil || t.Removed || t.KO || t.Sleeping || t.Horse != nil || t.Cart != nil || t.Boat != nil || (t.Pet != nil && t.Pet.Owner == 0) {
+			if t.Map != a.Map || t.Mon != nil || t.Removed || t.KO || t.Sleeping || t.Horse != nil || t.Cart != nil || t.Boat != nil || t.Wild != nil || (t.Pet != nil && t.Pet.Owner == 0) {
 				continue
 			}
 			if t.P != nil && t.P.Suppress && !m.Corrupt {

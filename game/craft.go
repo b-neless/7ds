@@ -58,6 +58,8 @@ var Recipes = []Recipe{
 	{IStew, 2, StStove, map[ItemID]int{IFish: 1, ICarrot: 1, ICabbage: 1}, 2},
 	{IForagerStew, 2, StStove, map[ItemID]int{IMushroom: 2, IRamsons: 1}, 2},
 	{IOmelette, 1, StStove, map[ItemID]int{IEgg: 2, IRamsons: 1}, 1},
+	{IRabbitStew, 2, StStove, map[ItemID]int{IRabbitMeat: 1, ICarrot: 1}, 1},
+	{IRoastVenison, 2, StStove, map[ItemID]int{IVenison: 1, IFirewood: 1}, 1},
 	{ISalmonPie, 1, StOven, map[ItemID]int{ISalmon: 1, IFlour: 1}, 2},
 	{IHazelCake, 1, StOven, map[ItemID]int{IHazelnuts: 2, IFlour: 1, IHoney: 1}, 2},
 	{IPotion, 1, StStove, map[ItemID]int{IHerb: 2, IWater: 1}, 2},

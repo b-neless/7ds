@@ -2423,6 +2423,7 @@ func TestGuildsAndParties(t *testing.T) {
 	// a party: apply, join, ride out
 	pt := &Party{Name: "the Test Lanterns", Home: r.Settlements[0].Name, Power: 30, Members: []string{"Ada", "Bo", "Cy"}}
 	w.giveJob(pt, w.Rng)
+	pt.Diff = 1 // whatever job they drew, they survive it while your letter travels
 	r.Parties = append(r.Parties, pt)
 	w.realmNews(w.dayIndex()-20, r.Settlements[0], 0.9, HGeneral, "A new adventuring party, the Test Lanterns, set out.")
 	w.deliverNews(w.dayIndex(), true)
@@ -2438,7 +2439,7 @@ func TestGuildsAndParties(t *testing.T) {
 	pd.Fame = map[string]float64{"Thistledown": 40}
 	advance(pd.Letters[0].Arrive - w.dayIndex())
 	if pd.Party != pt.Name {
-		t.Fatal("not taken into the party")
+		t.Fatalf("not taken into the party (gone %v, letters %d, power %.0f vs %.0f)", pt.Gone, len(pd.Letters), w.partyPower(), pt.Power)
 	}
 	inParty := false
 	for _, m := range pt.Members {
@@ -2448,7 +2449,7 @@ func TestGuildsAndParties(t *testing.T) {
 		t.Fatal("the party's roll doesn't list you")
 	}
 	coins := p.Coins
-	pt.Power = 500 // a sure thing
+	pt.Power, pt.Diff = 500, 1 // a sure thing, whatever job the dice gave them
 	out, days := w.RideOut(pt)
 	if days < 2 || p.Coins <= coins || !strings.Contains(out, "share") {
 		t.Fatalf("the ride: %q (%d days, %d -> %d gold)", out, days, coins, p.Coins)

@@ -71,8 +71,8 @@ func (w *World) scapegoat(teller *Actor, ev *Event) int {
 		if a := w.actorByID(id); a == nil || a.NPC == nil || a.NPC.Dead || a.NPC.Role == RoleChild {
 			continue
 		}
-		if r.Aff < worst {
-			worst, pick = r.Aff, id
+		if r.Aff < worst || r.Aff == worst && pick != 0 && id < pick {
+			worst, pick = r.Aff, id // ties go to the lower id, so it's the same every time
 		}
 	}
 	if pick == 0 {

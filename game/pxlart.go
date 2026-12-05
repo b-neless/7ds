@@ -922,6 +922,7 @@ func resetArt() {
 	petFrameCache = map[string]*Img{}
 	boatCache = map[string]*Img{}
 	cartCache = map[string]*Img{}
+	wildCache = map[string]*Img{}
 	propArtCache = map[string]*Art{}
 	modelCache = map[string]*mesh3{}
 }

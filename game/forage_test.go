@@ -93,7 +93,7 @@ func TestForagingAndFish(t *testing.T) {
 	}
 	p.InBoat = nil
 	rows := logRows(p)
-	if len(rows) != len(fishKinds)+len(forageKinds)+2 {
+	if len(rows) != len(fishKinds)+len(forageKinds)+len(huntKinds)+3 {
 		t.Fatalf("log rows %v", rows)
 	}
 }

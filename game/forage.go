@@ -44,6 +44,9 @@ func init() {
 
 // paintExtraIcon draws the icons for items defined outside items.go.
 func paintExtraIcon(m *Img, id ItemID) {
+	if paintWildIcon(m, id) {
+		return
+	}
 	fish := func(body, belly, fin uint32, long float64) {
 		w := int(11 * long)
 		x0 := (16 - w - 3) / 2
@@ -183,6 +186,7 @@ func logCatch(a *Actor, id ItemID, n int) {
 
 var fishKinds = []ItemID{IFish, IPerch, IEel, ISalmon, IPike}
 var forageKinds = []ItemID{IRamsons, IFlowers, IBerries, IMushroom, IHazelnuts}
+var huntKinds = []ItemID{IRabbitMeat, IVenison, IDeerHide}
 
 // ---- foraging
 
@@ -337,5 +341,6 @@ func logRows(a *Actor) []string {
 	}
 	add("Fish of the Wend", fishKinds)
 	add("Foraging", forageKinds)
+	add("Hunting", huntKinds)
 	return out
 }

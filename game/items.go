@@ -112,6 +112,11 @@ const (
 	IHazelCake
 	IEgg
 	IOmelette
+	IRabbitMeat
+	IVenison
+	IDeerHide
+	IRabbitStew
+	IRoastVenison
 	NumItems
 )
 

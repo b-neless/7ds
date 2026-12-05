@@ -298,6 +298,7 @@ func (w *World) Step(dt float64) {
 	w.updateHorses(dt)
 	w.updatePets(dt)
 	w.cartTrade(dm)
+	w.updateWildlife(dt)
 	w.updateRare(dt)
 	w.updateRace(dt)
 	for i := 0; i < len(w.Captions); i++ {

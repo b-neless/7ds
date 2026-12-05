@@ -17,6 +17,7 @@ const (
 	KPet
 	KBoat
 	KCart
+	KWild
 )
 
 type pt struct{ X, Y int }
@@ -86,16 +87,17 @@ type Actor struct {
 	Downed        bool // at 0 HP in a non-lethal fight: crawling, can be gripped
 	DownT         float64
 	Restrained    bool
-	Invisible     float64 // >0: unseen (admin power or magic)
-	Swimming      bool    // in the water up to the shoulders
-	Horse         *Horse  // this actor is a horse
-	Pet           *Pet    // this actor is a stray or someone's pet
-	Boat          *Boat   // this actor is a rowboat
-	InBoat        *Actor  // the boat this actor is sitting in
-	Cart          *Cart   // this actor is a handcart
-	Pushing       *Actor  // the cart this actor is pushing
-	Riding        *Actor  // the horse the player sits on
-	outX, outY    float64 // last outdoor spot (where a horse is left)
+	Invisible     float64   // >0: unseen (admin power or magic)
+	Swimming      bool      // in the water up to the shoulders
+	Horse         *Horse    // this actor is a horse
+	Pet           *Pet      // this actor is a stray or someone's pet
+	Boat          *Boat     // this actor is a rowboat
+	InBoat        *Actor    // the boat this actor is sitting in
+	Cart          *Cart     // this actor is a handcart
+	Pushing       *Actor    // the cart this actor is pushing
+	Wild          *Wildlife // a wild creature (game for hunting)
+	Riding        *Actor    // the horse the player sits on
+	outX, outY    float64   // last outdoor spot (where a horse is left)
 	drownWarned   bool
 	Valor         float64
 	Removed       bool
