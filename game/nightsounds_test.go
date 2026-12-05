@@ -41,7 +41,9 @@ func TestSummerNightSounds(t *testing.T) {
 		t.Fatalf("a summer night by the river: %v", heard)
 	}
 	// dusk: bats
-	w2, _ := nightAt(t, 1, 20.5)
+	w2, _ := nightAt(t, 1, 12)
+	_, set := w2.sunTimes()
+	w2.Clock = float64(int(w2.Clock/1440))*1440 + (set+0.3)*60
 	bats := 0
 	for i := 0; i < 30; i++ {
 		runMinutes(w2, 1)

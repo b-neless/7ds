@@ -50,15 +50,16 @@ func (w *World) birdsongTick() {
 		return
 	}
 	h, s := w.Hour(), w.Season()
+	rise, set := w.sunTimes()
 	odds, song := 0.0, "blackbird"
 	switch {
-	case s <= 1 && h >= 4.5 && h < 8:
-		odds = 0.4 // the dawn chorus
-	case s <= 1 && h >= 19 && h < 21:
-		odds = 0.15
-	case s <= 1 && h >= 8 && h < 19:
+	case s <= 1 && h >= rise-1 && h < rise+2:
+		odds = 0.4 // the dawn chorus, from first light
+	case s <= 1 && h >= set-1.5 && h < set+0.5:
+		odds = 0.15 // the evening song
+	case s <= 1 && h >= rise+2 && h < set-1.5:
 		odds = 0.06
-	case s >= 2 && h >= 7 && h < 17:
+	case s >= 2 && h >= rise && h < set-0.5:
 		odds, song = 0.05, "robin"
 	}
 	if odds == 0 || !w.amb().Chance(odds) {

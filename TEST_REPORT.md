@@ -184,6 +184,7 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Rain brings worms up near you, you can pick them, they go down after the rain; a worm baits the next cast; hens take worms before scraps | `TestWormsAfterRain` | **Passed** |
 | Mira takes one of each missing specimen and pays; finished shelves pay more; sold insects count; the full cabinet is a deed and survives a save | `TestArchiveCabinet` | **Passed** |
 | Longnight hangs lanterns round the square, lit at dusk; sky lanterns go up from the bonfire; you light one (naming a dead friend) once | `TestLongnightLanterns` | **Passed** |
+| The first spring morning is as light as before; midsummer evenings stay light past nine; midwinter is dark by half six and at seven in the morning; lamps go on later in summer | `TestSeasonalDaylight` | **Passed** |
 | No worms in winter | `TestNoWormsDry` | **Passed** |
 | A thrown stick flies, the dog fetches it back and is fonder of you; cats won't; not indoors | `TestFetch` | **Passed** |
 | Sitting on a bench and waiting until evening runs the world for nine hours; you stay seated and get hungrier | `TestWaitOnABench` | **Passed** |

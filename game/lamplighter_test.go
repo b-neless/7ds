@@ -24,7 +24,8 @@ func TestLamplighter(t *testing.T) {
 	}
 	w.Clock = float64(int(w.Clock/1440))*1440 + 18*60
 	lighter, partial := "", false
-	for w.Hour() < 21.4 {
+	_, _, lateNight, _ := w.lampHours()
+	for w.Hour() < lateNight-0.1 {
 		runMinutes(w, 1)
 		for _, a := range w.Actors {
 			if a.NPC != nil && a.NPC.Act != nil && a.NPC.Act.Label == "lighting the lamps" {
@@ -40,18 +41,19 @@ func TestLamplighter(t *testing.T) {
 		t.Fatalf("no round: lighter %q, partial %v", lighter, partial)
 	}
 	if n < of*3/4 {
-		t.Fatalf("only %d of %d lamps lit by the round at 21:24", n, of)
+		t.Fatalf("only %d of %d lamps lit by the round at %.1f", n, of, w.Hour())
 	}
-	runMinutes(w, 10)
+	runMinutes(w, 15)
 	if n, of := litLamps(w); n != of {
 		t.Fatalf("%d of %d lit after the catch-up", n, of)
 	}
 	// the morning round
-	for w.Hour() >= 21 || w.Hour() < 6 {
+	for w.Hour() >= lateNight-0.5 || w.Hour() < 6 {
 		runMinutes(w, 10)
 	}
 	douser := ""
-	for w.Hour() < 9.2 {
+	_, _, _, lateDay := w.lampHours()
+	for w.Hour() < lateDay+0.2 {
 		runMinutes(w, 1)
 		for _, a := range w.Actors {
 			if a.NPC != nil && a.NPC.Act != nil && a.NPC.Act.Label == "putting out the lamps" {

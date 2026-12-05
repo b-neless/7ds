@@ -571,18 +571,33 @@ var WeekDays = []string{"Moonday", "Tideday", "Wyndsday", "Thornsday", "Fireday"
 func (w *World) WeekDay() int    { return (w.Day() - 1) % 7 }
 func (w *World) IsRestDay() bool { return w.WeekDay() == 6 }
 
-// Daylight returns 0 (night) .. 1 (full day).
+// sunTimes: sunrise and sunset for the time of year. The seasons start at
+// the solstices and equinoxes: the days lengthen through spring to the
+// longest at the start of summer (sun up at a quarter past four, down at
+// a quarter past nine), shorten through summer and autumn to the shortest
+// at the start of winter (up at a quarter to eight, down at a quarter to
+// six), and at the start of spring and autumn the day runs six till half
+// past seven.
+func (w *World) sunTimes() (rise, set float64) {
+	yd := float64(w.dayIndex()%DaysPerYear) + w.Hour()/24
+	l := 13.5 + 3.5*math.Cos(2*math.Pi*(yd-DaysPerSeason)/DaysPerYear)
+	return 12.75 - l/2, 12.75 + l/2
+}
+
+// Daylight returns 0 (night) .. 1 (full day): two hours of dawn round
+// sunrise, two of dusk round sunset.
 func (w *World) Daylight() float64 {
 	h := w.Hour()
+	rise, set := w.sunTimes()
 	switch {
-	case h < 5:
+	case h < rise-1:
 		return 0
-	case h < 7:
-		return (h - 5) / 2
-	case h < 18.5:
+	case h < rise+1:
+		return (h - (rise - 1)) / 2
+	case h < set-1:
 		return 1
-	case h < 20.5:
-		return 1 - (h-18.5)/2
+	case h < set+1:
+		return 1 - (h-(set-1))/2
 	}
 	return 0
 }

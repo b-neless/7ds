@@ -103,7 +103,8 @@ func (w *World) nightSounds() {
 			}
 		}
 	}
-	evening := h >= 19 || h < 3
+	_, set := w.sunTimes()
+	evening := h >= set-0.5 || h < 3
 	if evening && (s == 0 || s == 1) && r.Chance(0.25) {
 		if x, y, ok := w.waterAround(p, 12*TS); ok {
 			w.soundAt("frog", p.Map, x, y)
@@ -114,7 +115,7 @@ func (w *World) nightSounds() {
 		w.soundAt("cricket", p.Map, x, y)
 	}
 	// bats at dusk, spring to autumn
-	if s < 3 && h >= 19 && h < 22.5 && w.Daylight() < 0.55 && r.Chance(0.5) {
+	if s < 3 && h >= set-0.25 && h < set+2.5 && w.Daylight() < 0.55 && r.Chance(0.5) {
 		for i, n := 0, 1+r.Intn(3); i < n; i++ {
 			x, y := p.X+r.FRange(-9, 9)*TS, p.Y+r.FRange(-6, 5)*TS
 			if t := w.treeAround(p, 2*TS, 10*TS); t != nil && r.Chance(0.6) {

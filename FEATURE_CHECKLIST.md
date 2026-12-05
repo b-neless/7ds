@@ -36,6 +36,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Sun-angle tree shadows, blob shadows | Done | |
 | Particles: smoke, embers, leaves, fireflies, birds, bats, splashes, sparks | Done | |
 | Worms and bait | Done | Rain brings up to eight worms around you (spring-autumn), gone two hours after; one baits each cast for better odds; hens eat them (TestWormsAfterRain, TestNoWormsDry) |
+| Seasonal day length | Done | Sunrise/sunset by time of year (solstices at the start of summer and winter); lights, wildlife, birdsong and lamp rounds follow; calendar shows the times (TestSeasonalDaylight) |
 | Longnight lanterns | Done | Square lanterns lit at dusk, villagers' sky lanterns, your own once a Longnight naming lost friends and forebears (TestLongnightLanterns) |
 | Archive specimen cabinet | Done | 19 specimens on three shelves, paid per specimen and per shelf, naturalist deed, Codex marks, saved (TestArchiveCabinet) |
 | Apple picking | Done | Fruit from summer day 6 to the end of autumn shown on the trees; 2-4 a pick, once a tree a day; children scrump (TestApplePicking) |

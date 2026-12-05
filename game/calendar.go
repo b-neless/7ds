@@ -68,3 +68,9 @@ func (w *World) applySeason(force bool) {
 		w.ChronicleKind(HSeason, 1, fmt.Sprintf("%s of %d AE began.", SeasonNames[s], w.Year()))
 	}
 }
+
+// clockText: an hour of the day as "6:45".
+func clockText(h float64) string {
+	m := int(h*60+0.5) % 1440
+	return fmt.Sprintf("%d:%02d", m/60, m%60)
+}

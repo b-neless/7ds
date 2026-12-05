@@ -1456,7 +1456,9 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		for w.Season() != 1 {
 			w.Clock += 1440
 		}
-		w.Clock = float64(int(w.Clock/1440))*1440 + 20.6*60
+		w.Clock = float64(int(w.Clock/1440))*1440 + 12*60
+		_, set := w.sunTimes()
+		w.Clock = float64(int(w.Clock/1440))*1440 + (set+0.3)*60
 		w.applySeason(true)
 		w.SetWeather(WClear)
 		w.Weather.Cloud, w.Weather.Rain, w.Weather.Wind = 0, 0, 0.1
@@ -1474,7 +1476,9 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(20)
 		shot("mo5_bats_at_dusk")
 		// the next evening: the lamplighter on the round
-		w.Clock = float64(int(w.Clock/1440)+1)*1440 + 18.6*60
+		w.Clock = float64(int(w.Clock/1440)+1)*1440 + 12*60
+		_, set = w.sunTimes()
+		w.Clock = float64(int(w.Clock/1440))*1440 + (set-0.9)*60
 		w.SetWeather(WClear)
 		w.Weather.Cloud, w.Weather.Rain, w.Weather.Fog = 0, 0, 0
 		var lighter *Actor

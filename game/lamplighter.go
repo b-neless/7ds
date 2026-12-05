@@ -2,21 +2,23 @@ package game
 
 import "math"
 
-// The lamplighter. The village's street lamps don't light themselves: at
-// dusk one of the Wardens (or, if none is free, some other grown-up) takes
-// a torch and walks the round, lamp by lamp from the nearest, and at
-// first light someone goes round again putting them out. So the lamps come
-// on one at a time across the village as the light goes. If the round is
-// broken off (a wolf, a fire, supper), whatever's still dark is lit by
-// half past nine all the same, and anything still burning goes out by
-// nine in the morning. Fog lights them regardless, as before.
+// The lamplighter. The village's street lamps don't light themselves: as
+// the sun goes down (earlier in winter, later in summer) one of the
+// Wardens (or, if none is free, some other grown-up) takes a torch and
+// walks the round, lamp by lamp from the nearest, and at first light
+// someone goes round again putting them out. So the lamps come on one at
+// a time across the village as the light goes. If the round is broken off
+// (a wolf, a fire, supper), whatever's still dark is lit a couple of hours
+// after sunset all the same, and anything still burning goes out a few
+// hours after sunrise. Fog lights them regardless, as before.
 
-const (
-	lampDusk      = 18.75 // the evening round sets out
-	lampDawn      = 6.1   // the morning round
-	lampLateNight = 21.5  // anything still dark is lit by now
-	lampLateDay   = 9.0   // anything still burning is out by now
-)
+// lampHours: when the evening round sets out (as the sun goes), when the
+// morning round goes (first light), and the catch-up times after each.
+func (w *World) lampHours() (dusk, dawn, lateNight, lateDay float64) {
+	rise, set := w.sunTimes()
+	dusk, dawn = set-0.75, rise+0.1
+	return dusk, dawn, dusk + 2.75, dawn + 3
+}
 
 // lamps: the street lamps of the valley.
 func (w *World) lamps() []*Object {
@@ -26,12 +28,14 @@ func (w *World) lamps() []*Object {
 // lampsWant: should the lamps be burning at this hour?
 func (w *World) lampsWant() bool {
 	h := w.Hour()
-	return h >= lampDusk || h < lampDawn
+	dusk, dawn, _, _ := w.lampHours()
+	return h >= dusk || h < dawn
 }
 
 // syncLamps sets every lamp by the clock (a loaded game).
 func (w *World) syncLamps() {
-	on := w.Hour() >= lampLateNight || w.Hour() < lampDawn
+	_, dawn, late, _ := w.lampHours()
+	on := w.Hour() >= late || w.Hour() < dawn
 	for _, o := range w.lamps() {
 		o.Lit = on
 	}
@@ -43,6 +47,7 @@ func (w *World) lampTick() {
 	h := w.Hour()
 	today := w.today1()
 	want := w.lampsWant()
+	lampDusk, lampDawn, lampLateNight, lampLateDay := w.lampHours()
 	var todo []*Object
 	for _, o := range w.lamps() {
 		if !o.Hidden && o.Lit != want {
