@@ -575,6 +575,10 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 			return "Open the gate"
 		}
 		return "Shut the gate"
+	case OParkSign:
+		if o.Owner == a {
+			return "See to your park"
+		}
 	case OTrough:
 		return "Tend the trough"
 	case OHutch:
@@ -912,6 +916,10 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		}
 	case OGate:
 		return w.ToggleGate(a, o)
+	case OParkSign:
+		if o.Owner == a && w.Park != nil {
+			return "park"
+		}
 	case OTrough:
 		return "trough"
 	case OHutch:

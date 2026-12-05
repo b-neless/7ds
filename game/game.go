@@ -954,6 +954,8 @@ func (g *Game) doInteract(it *Interactable) {
 		g.UI.open(&TubMenu{Tub: o})
 	case "trough":
 		g.UI.open(&TroughMenu{Trough: o})
+	case "park":
+		g.UI.open(&ParkMenu{Sign: o})
 	case "pond":
 		if p := w.pondOf(o); p != nil {
 			g.UI.open(&PondMenu{Pond: p})

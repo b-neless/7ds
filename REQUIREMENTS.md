@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 53, Ongoing 4, Open 1247, Partial 975.
+Totals: Done 56, Ongoing 4, Open 1241, Partial 978.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -2782,7 +2782,7 @@ Totals: Done 53, Ongoing 4, Open 1247, Partial 975.
 | | **PART III — FOUNDING A MEDIEVAL ZOO** | | |
 | ZOO | 15. Establish wildlife parks | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
 | ZOO | 16. Genuine zoo construction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| ZOO | 17. Zoo ownership | Open |  |
+| ZOO | 17. Zoo ownership | Partial | The player's park: its sign, fee, box and takings; no deeds, sale or inheritance yet |
 | ZOO | 18. Starting small | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | ZOO | 19. NPC-created zoos | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | ZOO | 20. Different reasons for establishing zoos | Open |  |
@@ -2809,15 +2809,15 @@ Totals: Done 53, Ongoing 4, Open 1247, Partial 975.
 | ZOO | 39. Extraordinary zoo disasters | Open |  |
 | ZOO | 40. Prevent unnecessary catastrophes | Open |  |
 | | **PART VI — VISITORS, STAFF AND ECONOMICS** | | |
-| ZOO | 41. Genuine zoo visitors | Open |  |
-| ZOO | 42. Admission fees | Open |  |
+| ZOO | 41. Genuine zoo visitors | Done | Villagers choose a park visit for their leisure by its appeal, their curiosity and the fee; they walk there, pay, watch at a fence and leave |
+| ZOO | 42. Admission fees | Done | Free, 1, 2 or 5 coins, set at the sign; paid into its box; a stiff fee puts people off and colours what they say |
 | ZOO | 43. Free wildlife parks | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
 | ZOO | 44. Zoo workers | Open |  |
 | ZOO | 45. Animal keepers | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
 | ZOO | 46. Keeper relationships | Open |  |
-| ZOO | 47. Visitor experiences | Open |  |
+| ZOO | 47. Visitor experiences | Partial | Visitors watch from the fence and talk about young animals, rare kinds and neglect; no guided paths or attractions yet |
 | ZOO | 48. Rare animal attractions | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 49. Visitor reviews and reputation | Open |  |
+| ZOO | 49. Visitor reviews and reputation | Done | Each visit leaves a remark and moves the park's standing; a bad name keeps people away |
 | ZOO | 50. Zoo businesses | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
 | ZOO | 51. Financial failure | Open |  |
 | | **PART VII — BREEDING, CONSERVATION AND EXTINCTION** | | |
@@ -2844,7 +2844,7 @@ Totals: Done 53, Ongoing 4, Open 1247, Partial 975.
 | ZOO | 70. School visits | Open |  |
 | ZOO | 71. Famous animals | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
 | ZOO | 72. Animal memorials | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 73. Generational zoo ownership | Open |  |
+| ZOO | 73. Generational zoo ownership | Partial | The player's park: its sign, fee, box and takings; no deeds, sale or inheritance yet |
 | ZOO | 74. Abandoned zoos | Open |  |
 | | **PART X — SIN ADMINISTRATION AND ANIMAL MANAGEMENT** | | |
 | ZOO | 75. Animal location inspection | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |

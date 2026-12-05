@@ -210,6 +210,7 @@ const (
 	IHutch
 	ILiveTrap
 	IFullTrap
+	IParkSign
 	NumItems
 )
 

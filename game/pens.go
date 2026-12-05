@@ -177,6 +177,8 @@ func (w *World) makePenPiece(m *Map, id ItemID, tx, ty int) *Object {
 		o.Items = map[ItemID]int{}
 	case IHutch:
 		o = w.put(m, OHutch, tx, ty, 1, 1, single(PaintHutch(), 11, 21))
+	case IParkSign:
+		o = w.put(m, OParkSign, tx, ty, 1, 1, single(PaintParkSign(), 10, 29))
 	default:
 		return nil
 	}
@@ -202,6 +204,18 @@ func (w *World) PlacePenPiece(a *Actor, id ItemID) string {
 	}
 	o := w.makePenPiece(m, id, nx, ny)
 	w.refreshPenPiece(o)
+	if id == IParkSign {
+		// one park: a second sign moves it
+		for _, x := range m.Objects {
+			if x.Kind == OParkSign && x != o && !x.Hidden && w.Park != nil && x.TX == w.Park.SignX && x.TY == w.Park.SignY {
+				w.RemoveObject(x)
+				a.Inv.Add(IParkSign, 1)
+				break
+			}
+		}
+		w.setParkSign(o)
+		return "You plant the sign. The animals in your pens near it are on show; set the admission at the sign."
+	}
 	w.Sound("hammer", a)
 	return map[ItemID]string{IHurdle: "You drive the hurdle's stakes in.", IPalisade: "You sink the stakes and lash them.",
 		IGateKit: "You hang the gate. It's shut.", ITrough: "You set the trough down.", IHutch: "You set the hutch down."}[id]

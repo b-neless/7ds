@@ -38,6 +38,11 @@ func (w *World) planLeisure(a *Actor) *Activity {
 	}
 	add(tr.Curious*28+boolf(n.Role == RoleScholar)*30, func() *Activity { return w.planRead(a) })
 	add(16+tr.Curious*16+boolf(!w.IsNight())*8, func() *Activity { return w.planStroll(a) })
+	if w.Park != nil {
+		if s := w.parkScore(a); s >= 0 {
+			add(s, func() *Activity { return w.planParkVisit(a) })
+		}
+	}
 	if f := w.bestFriendNearby(a); f != nil {
 		add(tr.Social*40+(100-n.Needs[NSocial])*0.3, func() *Activity { return w.planVisit(a, f) })
 	}

@@ -155,3 +155,12 @@ ZOO	Extinct animals remain extinct	Done	Extinction only when none live wild or k
 ZOO	Animal location inspection	Partial	SIN eco inspect and zoo census list where each kept animal is
 ZOO	Enclosure inspection	Done	Looking over a fence or hutch, the trough, or SIN zoo inspect: size, grass, water, shelter, failing panels, each animal's state
 ZOO	Zoo census	Done	SIN zoo census: every kept animal and the kinds alive only in captivity
+ZOO	Establish wildlife parks	Partial	A park sign puts the pens near it on show; the player's own park only so far
+ZOO	Starting small	Done	A park can be one pen of rabbits by a sign; it grows with what you keep
+ZOO	Zoo ownership	Partial	The player's park: its sign, fee, box and takings; no deeds, sale or inheritance yet
+ZOO	Genuine zoo visitors	Done	Villagers choose a park visit for their leisure by its appeal, their curiosity and the fee; they walk there, pay, watch at a fence and leave
+ZOO	Admission fees	Done	Free, 1, 2 or 5 coins, set at the sign; paid into its box; a stiff fee puts people off and colours what they say
+ZOO	Free wildlife parks	Done	Admission can be free
+ZOO	Visitor experiences	Partial	Visitors watch from the fence and talk about young animals, rare kinds and neglect; no guided paths or attractions yet
+ZOO	Rare animal attractions	Done	Scarce and endangered kinds, and kinds gone from the wild, draw visitors most
+ZOO	Visitor reviews and reputation	Done	Each visit leaves a remark and moves the park's standing; a bad name keeps people away

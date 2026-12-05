@@ -150,6 +150,7 @@ type SaveData struct {
 	SunkLaid    bool                   `json:",omitempty"`
 	AnglerLog   map[int]map[string]int `json:",omitempty"`
 	Captives    []*Captive             `json:",omitempty"`
+	Park        *Park                  `json:",omitempty"`
 	NextDwellID int                    `json:",omitempty"`
 	NextLID     int                    `json:",omitempty"`
 	eco         *EcoSave
@@ -255,6 +256,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.TubFish = w.TubFish
 	sd.Sunk, sd.SunkLaid, sd.AnglerLog = w.Sunk, w.SunkLaid, w.AnglerLog
 	sd.Captives = w.Captives
+	sd.Park = w.Park
 	if w.Eco != nil {
 		z, err := packEco(w.Eco.save())
 		if err != nil {
@@ -618,6 +620,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.Sunk, w.SunkLaid, w.AnglerLog = sd.Sunk, sd.SunkLaid, sd.AnglerLog
 	w.sinkFinds() // a save from before the riverbed was counted
 	w.Captives = sd.Captives
+	w.Park = sd.Park
 	w.restorePonds()
 	for _, m := range w.MapList {
 		for _, o := range m.Objects {

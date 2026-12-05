@@ -224,3 +224,72 @@ func TestKeepingWildAnimals(t *testing.T) {
 		t.Fatal("their loss from the wild wasn't noted")
 	}
 }
+
+// A park sign by well-kept pens draws villagers with an idle hour: they
+// pay at the sign, watch at the fence and say what they think; neglected,
+// frightened animals give the park a bad name.
+func TestParkVisitors(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	ec := w.eco()
+	atSeason(w, 1)
+	w.SetWeather(WClear)
+	w.Weather.Forced = true
+	px, py, _ := buildPen(t, w, IPalisade, 5, 4)
+	m := w.Over
+	tr := w.makePenPiece(m, ITrough, px+2, py+1)
+	tr.Stage = 999
+	tr.Items[ICarrot] = 999
+	w.makePenPiece(m, IHutch, px+3, py+2)
+	n := 0
+	for _, a := range append([]*Animal(nil), ec.Animals...) {
+		if n < 4 && a.alive() && Species[a.Sp].Key == "rabbit" {
+			w.retireActorOf(a.ID)
+			ec.Capture(a.ID)
+			c := &Captive{Rec: a.ID, PenX: px + 1, PenY: py + 1, Since: w.Day(), Owner: p.ID}
+			w.Captives = append(w.Captives, c)
+			w.showCaptive(c)
+			n++
+		}
+	}
+	sign := w.makePenPiece(m, IParkSign, px+6, py+6)
+	if sign == nil {
+		t.Fatal("no sign")
+	}
+	w.setParkSign(sign)
+	w.Park.Fee = 1
+	if w.parkAppeal() <= 0 {
+		t.Fatal("a park of rabbits has no appeal")
+	}
+	for d := 0; d < 4 && w.Park.Visits < 3; d++ {
+		runMinutes(w, 24*60)
+		tr.Stage, tr.Items[ICarrot] = 999, 999
+	}
+	pk := w.Park
+	if pk.Visits == 0 || pk.Till == 0 || len(pk.Remarks) == 0 {
+		t.Fatalf("visits %d, takings %d, remarks %v", pk.Visits, pk.Till, pk.Remarks)
+	}
+	good := pk.Rating
+	// neglect: no water, no food, frantic
+	tr.Stage = 0
+	tr.Items = map[ItemID]int{}
+	for _, c := range w.Captives {
+		c.Thirst, c.Hungry, c.Stress = 2, 2, 0.9
+	}
+	for i := 0; i < 6; i++ {
+		w.parkVerdict(p, false)
+	}
+	if pk.Rating >= good || !strings.Contains(pk.Remarks[len(pk.Remarks)-1], "shame") {
+		t.Fatalf("neglect: rating %.2f→%.2f, %q", good, pk.Rating, pk.Remarks[len(pk.Remarks)-1])
+	}
+	coins := p.Coins
+	till := pk.Till
+	g.UI.open(&ParkMenu{Sign: sign})
+	pk.Till = till
+	p.Coins += pk.Till
+	pk.Till = 0
+	if p.Coins != coins+till {
+		t.Fatal("the takings didn't reach your purse")
+	}
+}
