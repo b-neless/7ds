@@ -330,6 +330,11 @@ func (w *World) chooseActivity(a *Actor) {
 			act = w.planCall(a, v)
 		}
 	}
+	if act == nil && blk != ActSleep {
+		if h := w.happeningFor(a); h != nil && h.Kind == "cat" {
+			act = w.planCatWatch(a, h)
+		}
+	}
 	if act == nil {
 		switch blk {
 		case ActSleep:

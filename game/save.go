@@ -134,6 +134,7 @@ type SaveData struct {
 	Works       []*Work         `json:",omitempty"`
 	Visit       *Visit          `json:",omitempty"`
 	Traps       []TrapSave      `json:",omitempty"`
+	Happening   *Happening      `json:",omitempty"`
 	CartsSaved  bool            `json:",omitempty"`
 	BoatsSaved  bool            `json:",omitempty"`
 	PetsSaved   bool            `json:",omitempty"`
@@ -223,6 +224,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Works = w.Works
 	sd.Visit = w.Visit
 	sd.Traps = w.saveTraps()
+	sd.Happening = w.Happening
 	sd.Furniture = w.saveFurniture()
 	sd.RelicState = w.Relics
 	for _, rl := range w.Relics {
@@ -560,6 +562,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 	if t := p.P.Treasure; t != nil {
 		w.placeTreasure(t.TX, t.TY)
 	}
+	w.restoreHappening(sd.Happening)
 	w.rebuildWorks()
 	w.Ancestors = sd.Ancestors
 	w.restoreAncestorGraves()

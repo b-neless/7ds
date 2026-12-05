@@ -495,6 +495,10 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		}
 	case OCrock, OBrewBarrel:
 		return w.vesselAction(a, o)
+	case OLostRing:
+		return "Pick up the glinting thing"
+	case OCatTree:
+		return "Coax the cat down"
 	case OSnare:
 		if o.Owner == a {
 			if o.Stage > 0 {
@@ -628,6 +632,10 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		return w.DigTreasure(a, o)
 	case OCrock, OBrewBarrel:
 		return w.UseVessel(a, o)
+	case OLostRing:
+		return w.PickUpRing(a, o)
+	case OCatTree:
+		return w.RescueCat(a, o)
 	case OSnare, OHive:
 		if o.Owner == a {
 			return w.UseTrap(a, o)

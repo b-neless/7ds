@@ -30,6 +30,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 		add("Goodbye", nil)
 		return o
 	}
+	if h := w.happeningFor(npc); h != nil && h.Kind == "ring" && p.Inv.Count(ILostRing) > 0 {
+		add("I found your ring", func() string { return w.ReturnRing(npc) })
+	}
 	if w.Brawl.in(npc.ID) {
 		add("Break it up!", func() string { return w.BreakUpBrawl(npc) })
 	}
@@ -139,6 +142,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 		r.Fam = math.Min(100, r.Fam+2)
 		if s := w.newLookRemark(npc); s != "" {
 			return s
+		}
+		if h := w.happeningFor(npc); h != nil && h.Kind == "ring" {
+			return "Have you seen a silver ring? I've lost mine somewhere near " + h.Place + ". There's a reward."
 		}
 		if s := w.drunkChat(npc); s != "" && w.amb().Chance(0.6) {
 			return s

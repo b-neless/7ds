@@ -160,6 +160,7 @@ const (
 	ICider
 	ICrockKit
 	IBrewBarrelKit
+	ILostRing
 	NumItems
 )
 

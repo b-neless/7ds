@@ -329,11 +329,13 @@ const (
 	OTreasure
 	OCrock
 	OBrewBarrel
+	OLostRing
+	OCatTree
 	NumObjKinds
 )
 
 var objNames = map[ObjKind]string{
-	OForage: "Forage", OMailbox: "Post box", OShrine: "Wayside shrine", OSnare: "Snare", OHive: "Beehive", OSnowman: "Snowman", OTreasure: "Turned earth", OCrock: "Preserving crock", OBrewBarrel: "Brewing barrel",
+	OForage: "Forage", OMailbox: "Post box", OShrine: "Wayside shrine", OSnare: "Snare", OHive: "Beehive", OSnowman: "Snowman", OTreasure: "Turned earth", OCrock: "Preserving crock", OBrewBarrel: "Brewing barrel", OLostRing: "Something glinting", OCatTree: "A cat up a tree",
 	OTree: "Tree", OBush: "Bush", ORock: "Boulder", OOre: "Ore vein", OStump: "Stump", OWell: "Well", OStall: "Market stall",
 	OCrate: "Crate", OBarrel: "Barrel", OBench: "Bench", OSign: "Signpost", ONotice: "Notice board", ODummy: "Training dummy",
 	OBed: "Bed", OTable: "Table", OChair: "Chair", OStool: "Stool", OCounter: "Counter", OKeg: "Keg", OHearth: "Hearth",
@@ -476,7 +478,8 @@ type World struct {
 	Works          []*Work // the village's projects (see works.go)
 	Visit          *Visit  // a friend's call on the player this evening
 	Snowballs      []*Snowball
-	Brawl          *Brawl // a fight at the Kettle, if one's going
+	Brawl          *Brawl     // a fight at the Kettle, if one's going
+	Happening      *Happening // today's small trouble
 	Crime          *CrimeState
 	Quests         []*Quest
 	Parts          []*Particle
