@@ -22,6 +22,8 @@ type Ceremony struct {
 	Guests []int
 	Names  string
 	Told   bool `json:",omitempty"` // the player's attendance has been noted
+	Player bool `json:",omitempty"` // the player's own wedding
+	Tries  int  `json:",omitempty"` // how many times it's been put off
 }
 
 func (c *Ceremony) live(w *World) bool {
@@ -218,12 +220,18 @@ func (w *World) planCeremony(a *Actor, c *Ceremony) *Activity {
 func (w *World) ceremoniesTick() {
 	p := w.Player
 	today := w.dayIndex()
-	keep := w.Ceremonies[:0]
-	for _, c := range w.Ceremonies {
+	cur := w.Ceremonies
+	w.Ceremonies = nil // any set during this pass (a second try) gather here
+	var keep []*Ceremony
+	for _, c := range cur {
 		if today > c.Day+1 {
 			continue
 		}
 		keep = append(keep, c)
+		if c.Player {
+			w.playerWeddingTick(c)
+			continue
+		}
 		if p == nil || c.Told || !c.live(w) || w.Hour() < c.Hour+0.25 {
 			continue
 		}
@@ -257,7 +265,86 @@ func (w *World) ceremoniesTick() {
 			w.Toast("You stand with the mourners for "+c.Names+".", 0xc0c8d8)
 		}
 	}
-	w.Ceremonies = keep
+	w.Ceremonies = append(keep, w.Ceremonies...)
+}
+
+// schedulePlayerWedding: an engagement sets a day, the next restday at
+// eleven, and the betrothed writes to say so.
+func (w *World) schedulePlayerWedding(npc *Actor, tries int) {
+	p := w.Player
+	day := w.dayIndex() + 1
+	for !w.isRestDayIndex(day) {
+		day++
+	}
+	c := &Ceremony{Kind: "wedding", Day: day, Hour: 11, Who: []int{npc.ID, p.ID}, Guests: w.guestsFor([]*Actor{npc, p}),
+		Names: firstName(npc.Name) + " and " + firstName(p.Name), Player: true, Tries: tries}
+	w.Ceremonies = append(w.Ceremonies, c)
+	w.PostNotice(fmt.Sprintf("Day %d: On restday at eleven bells, %s and %s will be wed at the Chapel of the Dawn. All are welcome.", w.Day(), npc.Name, p.Name))
+	body := "It's settled: restday, eleven bells, at the chapel. Brother Aldo's agreed, half the village is coming, and I've no idea what I'll wear. Don't be late. Please don't be late."
+	if tries > 0 {
+		body = "Brother Aldo says we can try again on restday, eleven bells. I'll be there. Will you?"
+	}
+	m := w.mailFrom(npc, "Our wedding", body)
+	m.Day = w.dayIndex()
+	w.sendLetter(m)
+}
+
+// isRestDayIndex: whether a calendar day is a restday.
+func (w *World) isRestDayIndex(day int) bool {
+	save := w.Clock
+	w.Clock = float64(day-w.DayOffset)*1440 + 12*60
+	r := w.IsRestDay()
+	w.Clock = save
+	return r
+}
+
+// playerWeddingTick: be at the chapel when it starts and you're married;
+// miss it and there's heartbreak (and, the second time, no wedding at all).
+func (w *World) playerWeddingTick(c *Ceremony) {
+	p := w.Player
+	npc := w.actorByID(c.Who[0])
+	if p == nil || npc == nil || npc.NPC == nil || npc.NPC.Dead || c.Told {
+		return
+	}
+	r := npc.NPC.R(p.ID)
+	if r.Romance != RomEngaged {
+		c.Told = true
+		return
+	}
+	h := w.Hour()
+	if w.dayIndex() == c.Day && c.live(w) && h >= c.Hour+0.1 {
+		if ch := w.chapel(); ch != nil && w.BuildingAt(p.Map, p.X, p.Y) == ch {
+			c.Told = true
+			w.MarryPlayer(npc)
+			for _, id := range c.Guests {
+				if a := w.actorByID(id); a != nil && a.NPC != nil && !a.NPC.Dead && w.BuildingAt(a.Map, a.X, a.Y) == ch {
+					a.Say(pickAmb(w, "Hurrah!", "*sniff* So beautiful.", "About time!", "Kiss! Kiss!"), 3)
+					w.Emit(a.Map, PHeart, a.X, a.Y-30, 0, 1, 0)
+					a.NPC.R(p.ID).Aff = math.Min(100, a.NPC.R(p.ID).Aff+3)
+				}
+			}
+			w.Emit(npc.Map, PHeart, npc.X, npc.Y-30, 0, 6, 0)
+			return
+		}
+	}
+	if w.dayIndex() > c.Day || w.dayIndex() == c.Day && h >= c.Hour+1.25 {
+		// left at the altar
+		c.Told = true
+		r.Aff = math.Max(-100, r.Aff-20)
+		npc.NPC.Emo.Sad = 1
+		npc.NPC.Remember(w, MemBrokenPromise, p.ID, 1, "didn't come to our wedding")
+		if c.Tries == 0 {
+			w.Toast(firstName(npc.Name)+" waited at the altar, and you never came.", 0xff9080)
+			w.schedulePlayerWedding(npc, 1)
+			return
+		}
+		w.Toast(firstName(npc.Name)+" waited at the altar a second time. The engagement is over.", 0xff9080)
+		r.Romance = RomFormer
+		r.Resent = math.Min(100, r.Resent+40)
+		npc.NPC.Courting = 0
+		p.P.Courting = 0
+		w.ChronicleKind(HMarriage, 2, npc.Name+" was left at the altar by "+p.Name+".", p.ID, npc.ID)
+	}
 }
 
 func ceremonyLabel(c *Ceremony) string {

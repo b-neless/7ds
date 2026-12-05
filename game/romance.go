@@ -150,13 +150,15 @@ func (w *World) Propose(npc *Actor) string {
 	if days == 1 {
 		when = "tomorrow"
 	}
+	w.schedulePlayerWedding(npc, 0)
 	return fmt.Sprintf("Yes! Oh, yes. Restday at the chapel, then, %s! %s.", when, pickStr(w, "I'll tell everyone", "Brother Aldo will be thrilled", "I can't believe it"))
 }
 
-// playerWeddings runs each day: engaged couples marry on Restday.
+// playerWeddings runs each day: an engaged couple's wedding is set for the
+// next restday (see schedulePlayerWedding); be at the chapel for it.
 func (w *World) playerWeddings() {
 	p := w.Player
-	if p == nil || p.P == nil || p.P.Courting == 0 || !w.IsRestDay() {
+	if p == nil || p.P == nil || p.P.Courting == 0 {
 		return
 	}
 	npc := w.actorByID(p.P.Courting)
@@ -167,7 +169,13 @@ func (w *World) playerWeddings() {
 	if npc.NPC.R(p.ID).Romance != RomEngaged {
 		return
 	}
-	w.MarryPlayer(npc)
+	// the wedding is a ceremony now: set the day if it isn't set yet
+	for _, c := range w.Ceremonies {
+		if c.Player && !c.Told && len(c.Who) > 0 && c.Who[0] == npc.ID {
+			return
+		}
+	}
+	w.schedulePlayerWedding(npc, 0)
 }
 
 // MarryPlayer weds the player and a villager.

@@ -81,3 +81,56 @@ func TestWeddingAndFuneral(t *testing.T) {
 		t.Fatal("old ceremonies should be cleared")
 	}
 }
+
+// Leave your betrothed at the altar once and they'll give you another
+// chance; twice and it's over.
+func TestLeftAtTheAltar(t *testing.T) {
+	w := newTestWorld(t)
+	p := w.Player
+	love := w.ByName["Lark"]
+	love.NPC.Spouse, love.NPC.Courting = 0, p.ID
+	p.P.Courting = love.ID
+	r := love.NPC.R(p.ID)
+	r.Romance, r.Aff, r.Attract = RomEngaged, 90, 80
+	w.schedulePlayerWedding(love, 0)
+	var wed *Ceremony
+	for _, c := range w.Ceremonies {
+		if c.Player {
+			wed = c
+		}
+	}
+	if wed == nil {
+		t.Fatal("no wedding set")
+	}
+	got := false
+	for _, m := range p.P.Post {
+		got = got || m.Subject == "Our wedding"
+	}
+	if !got {
+		t.Fatal("no letter about the wedding")
+	}
+	// you stay away
+	w.Clock = float64(wed.Day-w.DayOffset)*1440 + 12.5*60
+	aff := r.Aff
+	w.ceremoniesTick()
+	if r.Aff >= aff || r.Romance != RomEngaged || p.P.Spouse != 0 {
+		t.Fatal("missing your wedding should hurt but not end it the first time")
+	}
+	var again *Ceremony
+	for _, c := range w.Ceremonies {
+		if c.Player && !c.Told {
+			again = c
+		}
+	}
+	if again == nil || again.Tries != 1 || again.Day <= wed.Day {
+		t.Fatal("no second chance")
+	}
+	w.Clock = float64(again.Day-w.DayOffset)*1440 + 12.5*60
+	w.ceremoniesTick()
+	if r.Romance == RomEngaged || p.P.Courting != 0 {
+		t.Fatal("left at the altar twice and still engaged")
+	}
+	if !strings.Contains(w.History[len(w.History)-1].Text, "left at the altar") {
+		t.Fatal("the chronicle didn't record it")
+	}
+}

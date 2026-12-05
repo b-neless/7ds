@@ -799,10 +799,21 @@ func TestPlayerRomanceAndFamily(t *testing.T) {
 	if reply := w.Propose(love); r.Romance != RomEngaged {
 		t.Fatalf("proposal with a ring refused: %q", reply)
 	}
-	for i := 0; i < 8 && p.P.Spouse == 0; i++ {
-		w.Clock += 1440
-		w.newDay()
+	// the wedding is set for restday at eleven: be at the chapel
+	var wed *Ceremony
+	for _, c := range w.Ceremonies {
+		if c.Player {
+			wed = c
+		}
 	}
+	if wed == nil || !w.isRestDayIndex(wed.Day) {
+		t.Fatal("no wedding set for restday")
+	}
+	w.Clock = float64(wed.Day-w.DayOffset)*1440 + 11.2*60
+	ch := w.chapel()
+	cx, cy := ch.Center()
+	w.Teleport(p, ch.Map, cx, cy)
+	w.ceremoniesTick()
 	if p.P.Spouse != love.ID || love.NPC.Spouse != p.ID {
 		t.Fatal("no wedding on Restday")
 	}
