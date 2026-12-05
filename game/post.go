@@ -462,12 +462,8 @@ func (w *World) postMorning() {
 		if r == nil {
 			continue
 		}
-		if r.Aff >= 50 && r.Fam >= 30 {
-			for id, role := range familyRecipes {
-				if role == n.Role && w.postOnce("recipe:"+Items[id].Name) == 0 {
-					recipe = append(recipe, a)
-				}
-			}
+		if r.Aff >= 50 && r.Fam >= 30 && w.recipeFor(n.Role) != INone {
+			recipe = append(recipe, a)
 		}
 		if last := n.Greeted[-p.ID]; r.Aff >= 45 && last > 0 && w.Clock-last > 7*1440 && w.postOnce("miss:"+a.Name) < today-20 && n.Role != RoleChild {
 			miss = append(miss, a)
@@ -524,14 +520,20 @@ func (w *World) villageVoice() *Actor {
 	return priest
 }
 
-// recipeLetter: a friend writes down a family recipe.
-func (w *World) recipeLetter(a *Actor) {
-	var id ItemID
-	for d, role := range familyRecipes {
-		if role == a.NPC.Role && w.postOnce("recipe:"+Items[d].Name) == 0 {
-			id = d
+// recipeFor: the family recipe someone in this trade could still send
+// (checked in item order, so the same world always writes the same letters).
+func (w *World) recipeFor(r Role) ItemID {
+	for id := ItemID(1); id < NumItems; id++ {
+		if role, ok := familyRecipes[id]; ok && role == r && w.postOnce("recipe:"+Items[id].Name) == 0 {
+			return id
 		}
 	}
+	return INone
+}
+
+// recipeLetter: a friend writes down a family recipe.
+func (w *World) recipeLetter(a *Actor) {
+	id := w.recipeFor(a.NPC.Role)
 	if id == INone {
 		return
 	}
