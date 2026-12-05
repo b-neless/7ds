@@ -671,12 +671,10 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 	case OCrop:
 		if o.Owner == a && o.Stage >= 3 {
 			// your own crop: lift it, and the square is free to sow again
-			id := []ItemID{ICarrot, ICabbage}[w.amb().Intn(2)]
-			n := 2 + w.amb().Intn(2)
-			a.Inv.Add(id, n)
+			msg := w.harvestCrop(a, o.Var)
 			w.RemoveObject(o)
 			w.Sound("pickup", a)
-			return fmt.Sprintf("You harvest %d %s.", n, Items[id].Name)
+			return msg
 		}
 		if o.Owner == a {
 			return w.WaterCrop(a, o)

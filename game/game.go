@@ -878,8 +878,8 @@ func (g *Game) UseItem(id ItemID) {
 	}
 	it := Items[id]
 	switch {
-	case id == ISeeds:
-		w.Toast(w.Sow(a), 0xd0e8a0)
+	case isSeed(id):
+		w.Toast(w.Sow(a, id), 0xd0e8a0)
 		return
 	case id == ISnare || id == IBeehiveKit:
 		w.Toast(w.SetTrap(a, id), 0xd0e0c0)

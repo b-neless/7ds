@@ -648,6 +648,10 @@ func PaintBanner(col uint32, frame int) *Img {
 
 func PaintCrop(kind, stage int) *Img {
 	m := e.NewImage(32, 34)
+	if paintNewCrop(m, kind, stage) {
+		m.Outline(e.Hex(0x1a3a1a))
+		return m
+	}
 	switch kind {
 	case 0: // wheat
 		c := []uint32{0x6ab04a, 0x8ac050, 0xc8b048, 0xe8c858}[stage]

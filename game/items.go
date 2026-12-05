@@ -140,6 +140,15 @@ const (
 	IBugGlowWorm
 	ISnare
 	IBeehiveKit
+	ISeedPumpkin
+	ISeedStrawberry
+	ISeedBean
+	IPumpkin
+	IStrawberry
+	IBeans
+	IPumpkinPie
+	IStrawberryTart
+	IBeanBroth
 	NumItems
 )
 

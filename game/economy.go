@@ -211,6 +211,9 @@ func (w *World) newDay() {
 				if o.Lit || w.Weather.Raining() {
 					grow = 1
 				}
+				if o.Planted {
+					grow *= cropSpeed(o.Var)
+				}
 				o.Growth = math.Min(3, o.Growth+grow)
 				if int(o.Growth) != o.Stage {
 					o.Stage = int(o.Growth)

@@ -33,7 +33,7 @@ func TestSowWaterHarvest(t *testing.T) {
 		if o.Kind == OCrop && !o.Planted {
 			w.Teleport(p, w.Over, o.X+float64(TS), o.Y+8)
 			p.Dir = DirLeft
-			if msg := w.Sow(p); p.Inv.Count(ISeeds) != 2 {
+			if msg := w.Sow(p, ISeeds); p.Inv.Count(ISeeds) != 2 {
 				t.Fatalf("sowing in Gil's field should be refused: %q", msg)
 			}
 			break

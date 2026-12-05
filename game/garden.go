@@ -101,14 +101,18 @@ func facingSquare(a *Actor) (int, int) {
 }
 
 // Sow plants a seed packet in the square ahead.
-func (w *World) Sow(p *Actor) string {
-	if p.Inv.Count(ISeeds) == 0 {
+func (w *World) Sow(p *Actor, seed ItemID) string {
+	kind := cropKindForSeed(seed)
+	if kind == 0 || p.Inv.Count(seed) == 0 {
 		return "You've no seeds."
 	}
 	m := p.Map
 	tx, ty := facingSquare(p)
 	if w.Season() == 3 {
 		return "The ground's frozen hard. Sow in spring."
+	}
+	if why := w.sowWhen(kind); why != "" {
+		return why
 	}
 	if w.cropAt(m, tx, ty) != nil {
 		return "Something's already growing there."
@@ -127,15 +131,18 @@ func (w *World) Sow(p *Actor) string {
 	default:
 		return "You can sow on the village allotment by the farm, or in the garden of a house you own."
 	}
-	p.Inv.Take(ISeeds, 1)
+	p.Inv.Take(seed, 1)
 	c := w.put(m, OCrop, tx, ty, 0, 0, nil)
-	c.Var = 1
+	c.Var = kind
 	c.Owner = p
 	c.Planted = true
 	c.Art = cropArt(c.Var, 0)
 	c.addSpot(0, -4, DirDown, SpUse)
 	p.SetAnim(AnFarm, HNone)
 	w.Sound("chop", p)
+	if kind != 1 {
+		return "You sow the " + cropDefs[kind].Name + ". Water them and they'll grow three times as fast."
+	}
 	return "You sow a row of seeds. Water it and it'll grow three times as fast."
 }
 

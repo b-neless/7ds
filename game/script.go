@@ -812,6 +812,42 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.Cam.init = false
 		ticks(30)
 		shot("w2_funeral")
+	case "crops":
+		// the allotment in late summer: pumpkins, strawberries, beans
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		w.Clock += float64(DaysPerSeason) * 1440
+		w.applySeason(true)
+		for w.Hour() < 10 {
+			w.Step(1.0 / 60)
+		}
+		a := w.Allotment
+		kinds := []int{2, 3, 4, 1}
+		i := 0
+		for ty := a[1]; ty < a[1]+a[3]; ty++ {
+			for tx := a[0]; tx < a[0]+a[2]; tx++ {
+				if w.cropAt(w.Over, tx, ty) != nil {
+					continue
+				}
+				k := kinds[i%len(kinds)]
+				i++
+				c := w.put(w.Over, OCrop, tx, ty, 0, 0, nil)
+				c.Var, c.Owner, c.Planted = k, p, true
+				c.Stage = 1 + (tx+ty)%3
+				c.Growth = float64(c.Stage)
+				c.Art = cropArt(k, c.Stage)
+			}
+		}
+		x, y := tileCenter(a[0]+a[2]/2, a[1]+a[3]+1)
+		w.Teleport(p, w.Over, x, y)
+		p.Dir = DirUp
+		g.Cam.init = false
+		ticks(30)
+		shot("c1_garden_crops")
 	case "ballad":
 		// Lark sings about you at the Kettle
 		pd := NewPlayerData()
