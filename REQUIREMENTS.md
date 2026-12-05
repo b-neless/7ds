@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 31, Ongoing 4, Open 1224, Partial 1020.
+Totals: Done 32, Ongoing 4, Open 1224, Partial 1019.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -2877,7 +2877,7 @@ Totals: Done 31, Ongoing 4, Open 1224, Partial 1020.
 | CHAT-1 | Run for hours perfecting all prompts to the detail; add extra things the world needs; research similar games for missing mechanics | Ongoing | Continuous; this register is the checklist |
 | CHAT-2 | Never stop until everything is done | Ongoing |  |
 | CHAT-3 | Add a bestiary: see whether species are extinct; unlock entries when you discover them | Done | Bestiary journal tab: locked until seen, hunted, heard or a home found; standing from the real census including extinct (TestBestiary) |
-| CHAT-4 | Ecosystem naturally sustainable and balanced; extinction possible but healthy ecosystems don't routinely collapse; common species very hard to eliminate, rare and isolated ones vulnerable; run 100/500/1,000/10,000-year simulations over several seeds recording fluctuations, births, deaths, extinctions, food and recovery; fix unintended mass extinctions; no respawning, minimum populations, immortal pairs or secret regeneration | Partial | Balanced model with no artificial safeguards; 300-year checks in the test suite; long runs and ECOSYSTEM_REPORT.md in progress |
+| CHAT-4 | Ecosystem naturally sustainable and balanced; extinction possible but healthy ecosystems don't routinely collapse; common species very hard to eliminate, rare and isolated ones vulnerable; run 100/500/1,000/10,000-year simulations over several seeds recording fluctuations, births, deaths, extinctions, food and recovery; fix unintended mass extinctions; no respawning, minimum populations, immortal pairs or secret regeneration | Done | ECOSYSTEM_REPORT.md: 6 seeds × 1,000 years and 2 seeds × 10,000 years, no extinctions, every crash recovered, no safeguards; six real flaws found and fixed in the biology; century check in the test suite |
 | CHAT-5 | Do everything in all the prompts; nothing ever sent may go unimplemented | Ongoing | This register |
 | CHAT-6 | Unrestricted emergent world habitation: NPCs settle anywhere (hermits, wanderers, refugees, nomads, settlers), build, dig shelters, treehouses, occupy caves, reclaim ruins; survivors of destroyed villages found new and underground communities; isolated families over generations, orphans, adoption, consanguinity with its consequences (non-graphic); every dwelling has a real history; nothing spawned on entry; persistent and simulated off-screen; possible without SIN; no two worlds alike | Partial | Hermits and the homeless leave to live apart (rare, from personality and circumstance), choose a woodland site near water, fell real trees, build camp, lean-to, hut and cabin, sleep there; every dwelling keeps its history; empty ones fall to ruin and can be taken on again; persistent, nothing spawned on approach. Still to do: treehouses, caves, underground homes, refugees and new villages, families living apart over generations |
 | CHAT-7 | Do literally everything said before; never skip anything; all prompts complete | Ongoing | This register |

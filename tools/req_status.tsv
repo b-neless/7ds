@@ -97,7 +97,7 @@ CHAT	CHAT-8$	Done	Permanent constraint, enforced by TestStaysMedieval; recorded 
 CHAT	CHAT-1$	Ongoing	Continuous; this register is the checklist
 CHAT	CHAT-2$	Ongoing
 CHAT	CHAT-3$	Done	Bestiary journal tab: locked until seen, hunted, heard or a home found; standing from the real census including extinct (TestBestiary)
-CHAT	CHAT-4$	Partial	Balanced model with no artificial safeguards; 300-year checks in the test suite; long runs and ECOSYSTEM_REPORT.md in progress
+CHAT	CHAT-4$	Done	ECOSYSTEM_REPORT.md: 6 seeds × 1,000 years and 2 seeds × 10,000 years, no extinctions, every crash recovered, no safeguards; six real flaws found and fixed in the biology; century check in the test suite
 CHAT	CHAT-5$	Ongoing	This register
 CHAT	CHAT-6$	Partial	Hermits and the homeless leave to live apart (rare, from personality and circumstance), choose a woodland site near water, fell real trees, build camp, lean-to, hut and cabin, sleep there; every dwelling keeps its history; empty ones fall to ruin and can be taken on again; persistent, nothing spawned on approach. Still to do: treehouses, caves, underground homes, refugees and new villages, families living apart over generations
 *	hermit|settle anywhere|habitation|dwelling	Partial	Hermits build and live in their own homes out in the country with full histories (habitation.go); see CHAT-6

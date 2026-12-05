@@ -1,0 +1,24 @@
+seed 3: start: rabbit 2287(658) deer 640(30) boar 574(62) wolf 69(0) fox 333(37) hedgehog 701(138) duck 621(9) vole 1102(667) 
+year   100: rabbit 1963(588) deer 120(14) boar 267(47) wolf 39(0) fox 266(54) hedgehog 719(139) duck 332(4) vole 869(564) 
+year   200: rabbit 1710(479) deer 138(6) boar 692(65) wolf 35(4) fox 235(42) hedgehog 719(108) duck 473(7) vole 903(653) 
+year   300: rabbit 2111(591) deer 129(22) boar 510(48) wolf 101(5) fox 256(62) hedgehog 705(134) duck 541(6) vole 679(439) 
+year   400: rabbit 1584(436) deer 114(10) boar 580(47) wolf 79(10) fox 288(52) hedgehog 785(142) duck 411(3) vole 596(398) 
+year   500: rabbit 1896(548) deer 160(17) boar 621(54) wolf 58(4) fox 300(54) hedgehog 761(137) duck 445(2) vole 619(426) 
+year   600: rabbit 2139(557) deer 140(19) boar 412(43) wolf 76(3) fox 273(67) hedgehog 790(145) duck 467(6) vole 694(476) 
+year   700: rabbit 1524(485) deer 153(13) boar 489(53) wolf 79(2) fox 268(44) hedgehog 807(146) duck 408(2) vole 608(434) 
+year   800: rabbit 1977(545) deer 108(15) boar 613(59) wolf 78(4) fox 261(56) hedgehog 774(152) duck 440(8) vole 627(433) 
+year   900: rabbit 1482(460) deer 153(4) boar 596(71) wolf 104(8) fox 273(43) hedgehog 834(149) duck 401(14) vole 804(535) 
+year  1000: rabbit 1586(421) deer 171(12) boar 560(64) wolf 113(10) fox 322(50) hedgehog 759(154) duck 418(2) vole 607(429) 
+
+summary, seed 3, 1000 years (populations from year 10):
+species      min   mean    max     cv crash recover    births    deaths  vLost  vBack extinct
+rabbit       789   1928   2535   0.19    14      14   2699143   2699878      0      0 -
+deer          72    178    603   0.42     7       7     65049     65524      0      0 -
+boar         258    567    914   0.17     1       1    305240    305251      0      0 -
+wolf           8     83    134   0.26     6       6     24824     24781     18     18 -
+fox          173    270    361   0.11     0       0    107949    107949      0      0 -
+hedgehog     666    766    877   0.04     0       0    316721    316661      0      0 -
+duck         272    441    588   0.11     0       0    293539    293745     36     37 -
+vole         393    656   1016   0.15     0       0   1411360    669275      0      0 -
+food (grass+browse, yearly mean): min 1303 mean 5775 max 9143
+extinct: map[]  (101.8s)

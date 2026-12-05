@@ -20,6 +20,9 @@ Farm animal lines (new)
 - Traits show and breed true: fertility means more eggs, milk and twins; a heavy coat gives two fleeces at shearing. Relatives bred together have fewer, weaker young.
 - Gil keeps his flock and hens to what his meadow and corn will feed (ten sheep, six birds) and takes the surplus to the Kingsbridge market in autumn: spare young males first, then the oldest females. You can buy a cockerel or a billy from him to breed your own, and sell him the young you've bred. Looking at a farm animal tells you what it is, how old, whose offspring and what it's good for.
 
+Ecosystem report (new)
+- ECOSYSTEM_REPORT.md: the ecology left alone for 100, 500, 1,000 and 10,000 years across eight runs and six seeds, with no respawning, minimum populations or immortal pairs. No species was lost in any run and every crash recovered through births. The report covers populations, births and deaths by cause, food, climate, losses from the valley and recoveries, and the six flaws the long runs exposed and how each was fixed in the biology.
+
 Living apart (new)
 - Now and then a villager leaves to make a home of their own out in the country: someone who never took to company, or someone with no roof of their own. It is rare and comes from who they are, not a timer. They choose a spot in the woods near water, well away from the village and the animals' dens, and sleep rough by a fire while they fell real trees for timber in their free hours. Then they build: a lean-to, a turf-roofed hut, a log cabin. They sleep there and walk in to work.
 - Every dwelling keeps its whole history: who began it, when and why, who has lived there and what was built. Look at one to read it. A home left empty falls to ruin after three seasons, and someone else may find it and make it a home again. Homes are saved with the game and rebuilt from their records, so none is ever made because the player came near.
