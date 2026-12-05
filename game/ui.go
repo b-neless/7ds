@@ -1690,6 +1690,9 @@ func (m *InventoryMenu) Draw(g *Game, fb *Img) {
 			fb.Text(dx, 124+i*10, l, uiInk, 1)
 		}
 		y := 160
+		if ap := g.W.appraise(a.P, ids[m.sel]); ap != "" {
+			fb.Text(dx, 104, ap, e.Hex(0x9a70d0), 1)
+		}
 		if wp := it.Weapon; wp != nil {
 			cur := g.W.weaponOf(a)
 			fb.Text(dx, y, fmt.Sprintf("Damage %.0f (equipped %.0f)", wp.Dmg, cur.Dmg), uiInk, 1)

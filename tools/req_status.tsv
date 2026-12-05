@@ -302,6 +302,11 @@ WORLD	^34\. Magical potential versus magical proficiency	Partial	Potential (the 
 WORLD	^35\. Magical awakening	Done	Modest and faint gifts sleep until woken by days of instruction (three or five of Mira's lessons); a strong gift is the rare one awake from childhood (TestMagicalGift)
 WORLD	^45\. Magical exhaustion	Done	Spells cost mana, weaker gifts more; spending it to nothing leaves you spent for a minute: no casting, short breath, and running hurts (TestMagicalGift)
 WORLD	^47\. No guaranteed player potential	Done	Character creation offers strong, modest, faint or no gift, and no gift gives other strengths; SIN can still set stats (TestMagicalGift)
+WORLD	^40\. Special supernatural abilities	Partial	Truthsense, Night Sight, Earthsense, Presence, Appraisal, Beastspeech and Second Breath (regeneration) work, rare and not guaranteed (TestRareGifts, TestTruthAndTruthsense); Far Hearing, Concealment, Binding, enhanced movement and advanced healing don't yet
+WORLD	^41\. Creature communication	Done	Beastspeech reads fear, hunger, wariness, fondness and weariness from an animal's actual state, through Insight, and never controls it (TestRareGifts)
+WORLD	^42\. Magical Appraisal	Done	Appraisal shows an item's thread, strength and enchantment in your bag, and says when there's no magic; it never gives history (TestRareGifts)
+WORLD	^43\. Magical sensory enhancement	Partial	Night Sight lifts the dark; Earthsense and Presence work within short distances while Insight is held, Presence at a mana cost (TestRareGifts); no time limits or weather effects on them yet
+WORLD	^46\. Rare individual powers	Partial	Rare gifts are born to one in forty and held by the odd villager, who can hand them on to a close friend; no famous practitioners or lost knowledge yet
 *	bestiar|encyclopa	Partial	Bestiary journal tab for wildlife; no historical encyclopaedia yet
 *	animal|wildlife|ecosystem|extinct	Partial	Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO)
 *	domestic|breeding|livestock	Partial	Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do

@@ -188,6 +188,14 @@ func (g *Game) ambient(m *Map) (float64, float64, float64) {
 	if m.Indoor {
 		r, gg, b = r*0.7+0.1, gg*0.7+0.08, b*0.7+0.05
 	}
+	if g.W.nightSight() {
+		// Night Sight: the dark lifts to a grey dusk
+		lum := (r + gg + b) / 3
+		if lum < 0.62 {
+			k := 0.75 * (0.62 - lum) / 0.62
+			r, gg, b = r+(0.6-r)*k, gg+(0.62-gg)*k, b+(0.66-b)*k
+		}
+	}
 	return r, gg, b
 }
 

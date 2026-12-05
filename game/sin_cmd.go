@@ -579,6 +579,29 @@ func init() {
 		c.w.Player.Name = strings.Join(a, " ")
 		return "You are now known as " + c.w.Player.Name + ".", nil
 	})
+	reg("Player", "player gift", "player gift <beastspeech|appraisal|earthsense|presence|nightsight|secondbreath|truthsense|strong|modest|faint|none>", "Grant a rare gift, or set how strong your magical gift is.", true, func(c *sinCtx, a []string) (string, error) {
+		if err := need(a, 1); err != nil {
+			return "", err
+		}
+		p := c.w.Player
+		k := norm(a[0])
+		for i, gn := range giftNames {
+			if strings.ToLower(gn) == k {
+				p.P.Gift = i
+				p.P.WakeLessons = lessonsToWake(i)
+				return "Your magical gift is now " + strings.ToLower(gn) + ".", nil
+			}
+		}
+		if k == "truthsense" {
+			p.P.Truthsense = math.Max(p.P.Truthsense, 0.3)
+			return "You have Truthsense.", nil
+		}
+		if giftByKey(k) == nil {
+			return "", errors.New("no such gift")
+		}
+		c.w.grantGift(p, k)
+		return "Granted: " + giftByKey(k).Name + ".", nil
+	})
 	reg("Player", "player stat", "player stat <arcana|vigor|resolve|mastery|maxhp|maxmana|maxstamina> <value>", "Set a statistic.", true, func(c *sinCtx, a []string) (string, error) {
 		if err := need(a, 2); err != nil {
 			return "", err

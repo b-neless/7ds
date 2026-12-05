@@ -44,6 +44,15 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Rare gifts (new)
+- Beyond the Seven Threads a few people have something else. About one in forty is born with a rare gift; a villager with one may teach it to a very close friend over three sittings on different days ("teach me your gift"); SIN can grant them. Your gifts are on the character sheet.
+- Beastspeech: hold Insight near an animal to feel what it feels (frightened, hungry, wary of people, fond of you, weary...), read from the creature's actual state. It never makes an animal do anything.
+- Appraisal: the magic in a thing, shown in your bag: its thread, how strong, whether it's enchanted. Never its history.
+- Earthsense: hold Insight to feel what's under the ground close by: turned earth, old digs, sinking mud.
+- Presence: hold Insight to feel people and beasts behind walls and roofs close by. It drinks your mana while you hold it.
+- Night Sight: the dark lifts to a grey dusk for you.
+- Second Breath: your wounds close three times as fast, and your health comes back faster.
+
 Your magical gift, waking it, and being spent (new)
 - Character creation has a new choice, the strength of your gift: Strong (awake from childhood, as before), Modest, Faint, or None. Older saves keep a strong gift.
 - A modest or faint gift is asleep: reaching for it gives only a flicker. Mira at the Archive wakes it with her lessons, one a day: three for a modest gift, five for a faint one. Weaker gifts cast weaker spells, cost more to cast and grow in mastery more slowly.

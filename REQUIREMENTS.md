@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 132, Ongoing 4, Open 2090, Partial 1511.
+Totals: Done 134, Ongoing 4, Open 2088, Partial 1511.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -2920,13 +2920,13 @@ Totals: Done 132, Ongoing 4, Open 2090, Partial 1511.
 | WORLD | 37. Different regional magical cultures | Partial | Innate magic: 6 affinities with environmental effects and mastery |
 | WORLD | 38. Preserve the Seven Threads | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
 | WORLD | 39. Individual magical expressions | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| WORLD | 40. Special supernatural abilities | Open |  |
-| WORLD | 41. Creature communication | Open |  |
-| WORLD | 42. Magical Appraisal | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| WORLD | 43. Magical sensory enhancement | Partial | Innate magic: 6 affinities with environmental effects and mastery |
+| WORLD | 40. Special supernatural abilities | Partial | Truthsense, Night Sight, Earthsense, Presence, Appraisal, Beastspeech and Second Breath (regeneration) work, rare and not guaranteed (TestRareGifts, TestTruthAndTruthsense); Far Hearing, Concealment, Binding, enhanced movement and advanced healing don't yet |
+| WORLD | 41. Creature communication | Done | Beastspeech reads fear, hunger, wariness, fondness and weariness from an animal's actual state, through Insight, and never controls it (TestRareGifts) |
+| WORLD | 42. Magical Appraisal | Done | Appraisal shows an item's thread, strength and enchantment in your bag, and says when there's no magic; it never gives history (TestRareGifts) |
+| WORLD | 43. Magical sensory enhancement | Partial | Night Sight lifts the dark; Earthsense and Presence work within short distances while Insight is held, Presence at a mana cost (TestRareGifts); no time limits or weather effects on them yet |
 | WORLD | 44. Magic does not guarantee supremacy | Partial | Innate magic: 6 affinities with environmental effects and mastery |
 | WORLD | 45. Magical exhaustion | Done | Spells cost mana, weaker gifts more; spending it to nothing leaves you spent for a minute: no casting, short breath, and running hurts (TestMagicalGift) |
-| WORLD | 46. Rare individual powers | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| WORLD | 46. Rare individual powers | Partial | Rare gifts are born to one in forty and held by the odd villager, who can hand them on to a close friend; no famous practitioners or lost knowledge yet |
 | WORLD | 47. No guaranteed player potential | Done | Character creation offers strong, modest, faint or no gift, and no gift gives other strengths; SIN can still set stats (TestMagicalGift) |
 | | **VOLUME V — PHYSICAL PICKING UP, CARRYING AND TRANSPORTATION** | | |
 | WORLD | 48. Universal carrying interactions | Open |  |

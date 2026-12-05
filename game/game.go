@@ -17,6 +17,7 @@ const (
 // Game is the whole application: menus, the running world and the UI.
 type Game struct {
 	quietFrame           bool    // no window was open as this frame began (Enter may open the speech bar)
+	presence             bool    // the Presence gift is open this frame
 	accusing             *Actor  // a villager the player is about to accuse
 	photo                bool    // photo mode: no HUD
 	photoT               float64 // how long the photo-mode hint still shows
@@ -500,6 +501,7 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 	}
 	w.applyKnockback(a, dt)
 	w.spentTick(a, dt)
+	g.presence = w.presenceDrain(a, dt)
 	if modal {
 		if a.Seat == nil {
 			a.SetAnim(AnIdle, HNone)

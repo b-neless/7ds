@@ -121,6 +121,9 @@ func (w *World) updateInjuries(a *Actor, dt, dm float64) {
 	if a.Sleeping {
 		hrs *= 2 // rest heals
 	}
+	if a.P != nil && a.P.hasGift("secondbreath") {
+		hrs *= 3 // and some heal unnaturally fast
+	}
 	for _, v := range []*float64{&inj.Head, &inj.Arm, &inj.Leg, &inj.Burn} {
 		if *v > 0 {
 			*v -= hrs

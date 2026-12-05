@@ -323,6 +323,10 @@ func (m *CharacterMenu) Draw(g *Game, fb *Img) {
 		y += 11
 	}
 	y += 6
+	if gr := giftsRows(p); len(gr) > 0 {
+		fb.Text(x, y, "Gifts: "+strings.Join(gr, ", "), e.Hex(0x9a70d0), 1)
+		y += 14
+	}
 	if p.Truthsense > 0 {
 		fb.Text(x, y, fmt.Sprintf("Truthsense  %s", langLevel(p.Truthsense+0.2)), e.Hex(0x9a70d0), 1)
 		y += 14

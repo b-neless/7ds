@@ -462,7 +462,20 @@ func (g *Game) drawOverlays(fb *Img, m *Map, vx, vy, zoom float64) {
 	toS := func(x, y float64) (int, int) { return g.worldToScreen(x, y) }
 	toUp := func(x, y, up float64) (int, int) { return g.worldToScreenUp(x, y, up) }
 	for _, a := range w.Actors {
-		if a.Map != m || a.Removed || (a.Sheet == nil && a.Wolf == nil) || g.hiddenInside(m, a.X, a.Y) {
+		if a.Map != m || a.Removed || (a.Sheet == nil && a.Wolf == nil) {
+			continue
+		}
+		if g.hiddenInside(m, a.X, a.Y) {
+			// Presence: felt through the roof, not seen
+			if g.presence && a != p && dist(a.X, a.Y, p.X, p.Y) < 15*TS {
+				sx, sy := toUp(a.X, a.Y, 30)
+				what := "someone"
+				if a.NPC == nil {
+					what = "a beast"
+				}
+				fb.TextOutline(sx-2, sy, "o", e.Hex(0xc8a0ff), e.Hex(0x2a1a3a), 1)
+				fb.TextOutline(sx-e.TextWidth(what)/2, sy-10, what, e.Hex(0xc8a0ff), e.Hex(0x2a1a3a), 1)
+			}
 			continue
 		}
 		h := 46.0
@@ -482,6 +495,11 @@ func (g *Game) drawOverlays(fb *Img, m *Map, vx, vy, zoom float64) {
 		}
 		if a.BubbleT > 0 && a.Bubble != "" && !talking && dist(a.X, a.Y, p.X, p.Y) < 16*TS {
 			g.drawBubble(fb, sx, sy-4, a.Bubble, math.Min(1, a.BubbleT*3))
+		}
+		if p.P != nil && p.P.Insight && p.P.hasGift("beastspeech") && a != p {
+			if f := w.beastFeeling(a); f != "" {
+				fb.TextOutline(sx-e.TextWidth(f)/2, sy-22, f, e.Hex(0xb8e0a0), e.Hex(0x142014), 1)
+			}
 		}
 		if p.P != nil && p.P.Insight && a != p && a.Name != "" {
 			real := w.realValor(a)
@@ -519,6 +537,18 @@ func (g *Game) drawOverlays(fb *Img, m *Map, vx, vy, zoom float64) {
 		}
 		if a.Sleeping && int(g.Time*1.5+float64(a.ID))%3 == 0 {
 			fb.TextOutline(sx+6, sy+4-int(math.Mod(g.Time*8, 8)), "z", e.Hex(0xe0e8ff), e.Hex(0x303048), 1)
+		}
+	}
+	// Earthsense: what's under the ground near you
+	for _, mk := range w.earthsenseMarks(p) {
+		sx, sy := toS(mk[0], mk[1])
+		lbl := "something buried"
+		if mk[2] == 1 {
+			lbl = "soft ground"
+		}
+		fb.TextOutline(sx-2, sy-4, "*", e.Hex(0xd0b070), e.Hex(0x2a1a0a), 1)
+		if mk[2] == 0 {
+			fb.TextOutline(sx-e.TextWidth(lbl)/2, sy-14, lbl, e.Hex(0xd0b070), e.Hex(0x2a1a0a), 1)
 		}
 	}
 	for _, f := range w.Floaters {

@@ -104,6 +104,8 @@ type PlayerData struct {
 	Langs                                           map[string]float64 `json:",omitempty"` // other tongues, how well (0..1)
 	Truthsense                                      float64            `json:",omitempty"` // the gift, and how practised (0: none)
 	Gift                                            int                `json:",omitempty"` // magical gift: 0 strong, 1 modest, 2 faint, 3 none
+	Gifts                                           map[string]float64 `json:",omitempty"` // rare gifts (gifts.go)
+	GiftLessons                                     map[string]int     `json:",omitempty"`
 	WakeLessons                                     int                `json:",omitempty"` // lessons towards waking a sleeping gift
 	SpentT                                          float64            `json:",omitempty"` // seconds left of being spent
 	TSKnown                                         bool               `json:",omitempty"` // you know who in the valley has it
@@ -323,6 +325,12 @@ func masteryUnlock(a Affinity, lvl int) string {
 func (w *World) NewPlayer(name string, pd *PlayerData) *Actor {
 	if pd.Truthsense == 0 && truthsenseInnate(w.Seed, name) {
 		pd.Truthsense = 0.15 // born with it: one in fifty
+	}
+	if k := birthGift(w.Seed, name); k != "" && pd.Gifts[k] == 0 {
+		if pd.Gifts == nil {
+			pd.Gifts = map[string]float64{}
+		}
+		pd.Gifts[k] = 0.2 // born with a rare gift: one in forty
 	}
 	a := &Actor{ID: w.NewID(), Name: name, Kind: KPlayer, Map: w.Over, Speed: 72, Inv: NewInv(), Size: 5, P: pd}
 	l := pd.Look
@@ -1196,6 +1204,9 @@ func (w *World) updatePlayerStats(a *Actor, dt float64) {
 	}
 	if p.Race == Duskborn && w.IsNight() {
 		hpRegen = 2
+	}
+	if p.hasGift("secondbreath") {
+		hpRegen *= 3
 	}
 	if a.Cb.SinceHit > 6 {
 		a.HP = math.Min(a.MaxHP, a.HP+dt*hpRegen)
