@@ -287,6 +287,9 @@ func (w *World) Step(dt float64) {
 	if int(w.Hour()) != hour && int(w.Hour()) == 8 {
 		w.postMorning()
 	}
+	if int(w.Hour()) != hour {
+		w.dressForWeather()
+	}
 	if int(w.Hour()) != hour && w.Player != nil && w.Player.Name != "" {
 		w.scanForRequests()
 	}

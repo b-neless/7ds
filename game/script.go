@@ -812,6 +812,37 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.Cam.init = false
 		ticks(30)
 		shot("w2_funeral")
+	case "dress":
+		// a wet morning: cloaks and hoods in the square
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		w.SetWeather(WRain)
+		for w.Hour() < 10.2 {
+			w.Step(1.0 / 60)
+		}
+		w.dressForWeather()
+		// wherever the most people have gathered out of the rain
+		best, bn := (*Building)(nil), 0
+		for _, b := range w.Buildings {
+			n := 0
+			for _, a := range w.Actors {
+				if a.NPC != nil && w.BuildingAt(a.Map, a.X, a.Y) == b {
+					n++
+				}
+			}
+			if n > bn {
+				best, bn = b, n
+			}
+		}
+		x, y := best.Center()
+		w.Teleport(p, best.Map, x, y+16)
+		g.Cam.init = false
+		ticks(40)
+		shot("r1_rain_cloaks")
 	case "horsecare":
 		// your horse's menu after a brushing
 		pd := NewPlayerData()

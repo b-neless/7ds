@@ -170,7 +170,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 		life := n.NPCLife
 		as.Life = &life
 		if a.Sheet != nil {
-			l := a.Sheet.Look
+			l := plainLook(a)
 			as.Look = &l
 		}
 		as.Role, as.Title, as.Dead, as.Restrained, as.Speed, as.MaxHP = n.Role, n.Title, n.Dead, a.Restrained, a.Speed, a.MaxHP
