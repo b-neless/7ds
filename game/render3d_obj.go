@@ -294,6 +294,9 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 		if a.Invisible > 0 {
 			opt.Alpha = 70
 		}
+		if a.P != nil && a.P.Sneaking && opt.Alpha == 0 {
+			opt.Alpha = 175 // hugging the shadows
+		}
 		if a.P != nil && a.P.flying() {
 			up += (7 + math.Sin(g.Time*6)*1.5) * 2 / math.Cos(camPitch)
 		}

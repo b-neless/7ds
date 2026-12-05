@@ -812,6 +812,19 @@ func RunScript(g *Game, name string, shot func(string)) error {
 				break
 			}
 		}
+		for _, k := range []WildKind{WildDeer, WildRabbit} {
+			for _, a := range w.Actors {
+				if a.Wild != nil && a.Wild.Kind == k {
+					// stand well back so it doesn't bolt
+					w.Teleport(p, a.Map, a.X-wildSpeciesList[k].Flee-30, a.Y)
+					p.FaceToward(a.X, a.Y)
+					g.Cam.init = false
+					ticks(30)
+					shot("p9_" + wildSpeciesList[k].Noun)
+					break
+				}
+			}
+		}
 		view(dog, 26, 8, "p3_stray_dog")
 		for _, o := range w.Over.Objects {
 			if o.Kind == OForage {

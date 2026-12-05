@@ -235,6 +235,7 @@ type NPCLife struct {
 	BdayGift    int      `json:",omitempty"` // day the player last gave a birthday present
 	Bond        int      `json:",omitempty"` // shared moments with the player so far
 	BondDay     int      `json:",omitempty"` // day of the last one
+	PickedDay   int      `json:",omitempty"` // day the player last tried their purse
 	Master      int      `json:",omitempty"` // an apprentice's master
 	Trade       Role     `json:",omitempty"` // the trade they're learning
 	Craft       float64  `json:",omitempty"` // how far the apprenticeship has got (0..1)

@@ -406,6 +406,9 @@ func (w *World) perceives(a *Actor, st *Stimulus) bool {
 	if st.NeedLOS && w.IsNight() && st.Map == w.Over {
 		r *= 0.65
 	}
+	if st.Actor != nil && st.Actor == w.Player {
+		r *= w.sneakFactor(a, st.Actor)
+	}
 	if dist(a.X, a.Y, st.X, st.Y) > r {
 		return false
 	}

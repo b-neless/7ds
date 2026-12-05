@@ -3,6 +3,7 @@ package game
 import (
 	"math"
 	"path/filepath"
+	"strings"
 
 	e "github.com/b-neless/7ds/engine"
 )
@@ -471,7 +472,7 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 			mx, my = mx/l, my/l
 		}
 		speed := a.Speed
-		running := in.Held(e.ARun) && a.St > 1
+		running := in.Held(e.ARun) && a.St > 1 && !a.P.Sneaking
 		if running {
 			speed *= 1.6
 			a.St = math.Max(0, a.St-dt*14)
@@ -480,6 +481,9 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 			speed *= 0.6
 		}
 		speed *= a.P.NeedSpeed() * a.P.SickSpeed()
+		if a.P.Sneaking {
+			speed *= 0.5
+		}
 		if a.P.powerActive(Human) {
 			speed *= 1.3
 		}
@@ -572,6 +576,10 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 	if a.Riding != nil && in.Pressed(e.AInteract) {
 		in.Consume(e.AInteract)
 		w.Dismount(a)
+	}
+	if in.Pressed(e.ASneak) {
+		in.Consume(e.ASneak)
+		w.ToggleSneak(a)
 	}
 	if in.Pressed(e.AWhistle) {
 		in.Consume(e.AWhistle)
@@ -770,6 +778,10 @@ func (g *Game) doInteract(it *Interactable) {
 		} else {
 			w.Toast("You stroke the horse's neck. It snorts politely.", 0xe0e0e0)
 		}
+		return
+	}
+	if it.Act != nil && strings.HasPrefix(it.Label, "Pickpocket") {
+		w.Toast(w.Pickpocket(a, it.Act), 0xe0c0a0)
 		return
 	}
 	if it.Act != nil {

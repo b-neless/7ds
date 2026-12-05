@@ -70,6 +70,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Romance | Done | Villager courtship and marriage; player romance with adults (see below) |
 | Businesses rise and fail | Done | Weekly ledgers for the inn, forge, bakery, store and herbalist: real sales (player, tavern orders, villagers' everyday shopping, repairs) against deliveries, wages and upkeep; three bad weeks with an empty purse close the doors; a saver can take a shut trade on. Stipends for wardens, priest, scholar, elder and bard (TestVenturesAndGoals) |
 | Personal goals from ambitions | Done | Saving, a business of one's own, mastering a trade or rising in the Wardens, finding a partner, travelling for days and coming home; progress shows in conversation and successes on the notice board |
+| Sneaking and pickpocketing | Done | Sneak toggle lowers how far crimes carry (more from behind); pickpocket from behind or asleep with shown odds; caught = witnessed theft (TestSneakAndPickpocket) |
 | Wildlife and hunting | Done | Rabbits and deer that flee, hunted by bow or blade for meat and hides, daily recovery, two recipes, hunting log (TestWildlifeAndHunting) |
 | Performing at the inn | Done | Lute on the inn's stage, timing minigame, tips from the real audience, once an evening (TestPlayTheLute) |
 | Friendship moments | Done | Two authored moments per villager (one per child) unlocked by affection, one a day, with keepsakes; progress in the journal (TestSharedMoments) |

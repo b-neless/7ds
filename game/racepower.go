@@ -207,6 +207,12 @@ func (g *Game) drawPowerHUD(fb *Img) {
 	x, y := ScreenW-tw-14, ScreenH-28
 	fb.BlendRect(x, y-2, tw+8, 11, 0x90000000)
 	fb.Text(x+4, y, label, col, 1)
+	if p.P.Sneaking {
+		s := "Sneaking"
+		sw := e.TextWidth(s)
+		fb.BlendRect(ScreenW-sw-14, y-15, sw+8, 11, 0x90000000)
+		fb.Text(ScreenW-sw-10, y-13, s, e.Hex(0xb0b8d0), 1)
+	}
 }
 
 // drawSenses: a Wildkin's keen senses mark everyone nearby, walls or not.

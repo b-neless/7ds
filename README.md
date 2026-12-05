@@ -36,6 +36,7 @@ Saves, settings, screenshots and crash logs go to `%APPDATA%\Everwoven\`. Saves 
 | Inventory · Journal · Map (Left/Right: the realm) · Character | I · U · M · C | Back · R-stick · L-stick · — |
 | Whistle for your horse (E to ride, E again to get down) | H | — |
 | Your people's power | X | — |
+| Sneak (half pace, hard to notice; behind someone: pickpocket with E) | Ctrl / T | — |
 | Zoom | Z / Shift + wheel | — |
 | Pause | Esc | Start |
 | Fullscreen · Screenshot | F11 or Alt+Enter · F12 | — |

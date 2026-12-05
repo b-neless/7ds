@@ -46,6 +46,7 @@ type PlayerData struct {
 	Caught                                          map[ItemID]int     `json:",omitempty"` // fishing and foraging log
 	Wear                                            map[ItemID]float64 `json:",omitempty"` // how worn each tool and weapon is (0 new, 1 worn out)
 	PlayedDay                                       int                `json:",omitempty"` // last evening you played the inn's stage
+	Sneaking                                        bool               `json:",omitempty"`
 	Race                                            Race
 	Look                                            Look
 	Background                                      int
@@ -399,6 +400,11 @@ func (w *World) FindInteract(a *Actor) *Interactable {
 			continue
 		}
 		d := dist(px, py, b.X, b.Y-6)
+		if w.pickpocketTarget(a, b) && dist(a.X, a.Y, b.X, b.Y) < bd {
+			bd = dist(a.X, a.Y, b.X, b.Y)
+			best = &Interactable{Label: fmt.Sprintf("Pickpocket %s (%d%%)", firstName(b.Name), int(w.pickChance(a, b)*100)), Act: b, X: b.X, Y: b.Y}
+			continue
+		}
 		if d < bd {
 			bd = d
 			lbl := "Talk to " + firstName(b.Name)
