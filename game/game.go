@@ -762,6 +762,14 @@ func (w *World) movePlayer(a *Actor, dx, dy float64) {
 func (g *Game) doInteract(it *Interactable) {
 	w := g.W
 	a := w.Player
+	if it.Door != nil {
+		if a.Inv.Count(ILockpick) > 0 {
+			g.UI.open(&LockMenu{Bld: it.Door})
+		} else {
+			w.Toast("Locked for the night. (A lockpick might open it.)", 0xc8c0b0)
+		}
+		return
+	}
 	if it.Act != nil && it.Act.Cart != nil {
 		if a.Pushing == it.Act {
 			w.LetGo(a)

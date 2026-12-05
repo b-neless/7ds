@@ -44,7 +44,7 @@ func init() {
 
 // paintExtraIcon draws the icons for items defined outside items.go.
 func paintExtraIcon(m *Img, id ItemID) {
-	if paintPostIcon(m, id) || paintWildIcon(m, id) || paintGroomIcon(m, id) {
+	if paintPostIcon(m, id) || paintWildIcon(m, id) || paintGroomIcon(m, id) || paintLockIcon(m, id) {
 		return
 	}
 	fish := func(body, belly, fin uint32, long float64) {

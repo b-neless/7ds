@@ -83,6 +83,8 @@ type PlayerData struct {
 	LookWhat                                        string         `json:",omitempty"` // "hair" or "clothes"
 	TaxDue, TaxArrears, TaxSeason                   int            `json:",omitempty"` // the hearth tax
 	TaxLate, TaxBarred                              bool           `json:",omitempty"`
+	PickedBld                                       int            `json:",omitempty"` // a door you picked tonight (building ID+1)
+	PickedUntil                                     float64        `json:",omitempty"`
 	FestEntered                                     int            `json:",omitempty"`
 	FestWins                                        int            `json:",omitempty"`
 	PowerCD, PowerT, Ward                           float64
@@ -354,6 +356,7 @@ type Interactable struct {
 	Label string
 	Obj   *Object
 	Act   *Actor
+	Door  *Building // a locked door
 	X, Y  float64
 }
 
@@ -445,6 +448,13 @@ func (w *World) FindInteract(a *Actor) *Interactable {
 			bd = d
 			best = &Interactable{Label: lbl, Obj: o, X: o.X, Y: o.Y}
 		}
+	}
+	if b := w.lockedDoorAhead(a); b != nil && (best == nil || bd > 12) {
+		lbl := "The door is locked"
+		if n := a.Inv.Count(ILockpick); n > 0 {
+			lbl = fmt.Sprintf("Pick the lock (%d)", n)
+		}
+		best = &Interactable{Label: lbl, Door: b, X: a.X, Y: a.Y}
 	}
 	return best
 }

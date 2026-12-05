@@ -240,6 +240,9 @@ func (w *World) HasKey(a *Actor, b *Building) bool {
 	if w.taxBarred(a, b) {
 		return false
 	}
+	if w.pickedOpen(a, b) {
+		return true
+	}
 	if a.P != nil && (b.Owner == a || w.homeOfSpouse(a) == b) {
 		return true
 	}

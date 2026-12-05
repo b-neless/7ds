@@ -812,6 +812,44 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.Cam.init = false
 		ticks(30)
 		shot("w2_funeral")
+	case "lock":
+		// a locked door at night, and the pick at work
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Hour() < 23.5 {
+			w.Step(1.0 / 60)
+		}
+		var house *Building
+		for _, b := range w.Buildings {
+			if b.Kind == BHouse && len(b.Residents) > 0 && b.Map == w.Over && b.Locked {
+				house = b
+				break
+			}
+		}
+		if house == nil {
+			return fmt.Errorf("no locked house at night")
+		}
+		dx, dy := house.DoorTile(0)
+		x, y := tileCenter(dx, dy+1)
+		w.Teleport(p, w.Over, x, y)
+		p.Dir = DirUp
+		p.Inv.Add(ILockpick, 4)
+		p.P.Sneaking = true
+		g.Cam.init = false
+		ticks(30)
+		shot("l1_locked_door")
+		lm := &LockMenu{Bld: house}
+		g.UI.open(lm)
+		ticks(2)
+		lm.pos = lm.spot
+		lm.strike(g)
+		ticks(20)
+		shot("l2_lockpick")
+		g.UI.reset()
 	case "dress":
 		// a wet morning: cloaks and hoods in the square
 		pd := NewPlayerData()

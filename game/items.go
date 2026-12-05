@@ -128,6 +128,7 @@ const (
 	IBoarMeat
 	ITusk
 	IRoastBoar
+	ILockpick
 	NumItems
 )
 
