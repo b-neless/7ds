@@ -372,6 +372,11 @@ func (w *World) planBuy(a *Actor, b *Building, item ItemID, n int) *Activity {
 	if counter == nil {
 		return nil
 	}
+	if b.Stock[item] <= 0 || a.Coins < w.Price(b, item, true) {
+		// sold out, or more than they've got: no use going (and asking
+		// again the moment they've been turned away)
+		return nil
+	}
 	buy := &Step{Kind: SWaitKeeper, B: b, Dur: 40, Fx: func(w *World, a *Actor) bool {
 		got := 0
 		for i := 0; i < n; i++ {

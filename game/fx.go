@@ -129,6 +129,7 @@ const (
 	PBreath
 	PBolt
 	PBat
+	PGoose
 )
 
 type Particle struct {
@@ -214,6 +215,8 @@ func (w *World) emitWith(r *e.Rand, m *Map, k PKind, x, y, z float64, n int, col
 		case PBird:
 			p.VX, p.VY, p.VZ = r.FRange(-60, 60), r.FRange(-30, -10), r.FRange(30, 50)
 			p.Max = 3
+		case PGoose:
+			p.Max = 40 // set by the skein; long enough to cross the sky
 		case PBat:
 			p.VX, p.VY, p.VZ = r.FRange(-80, 80), r.FRange(-40, 40), 0
 			p.Z = r.FRange(34, 60)

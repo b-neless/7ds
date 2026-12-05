@@ -1106,6 +1106,13 @@ func RunScript(g *Game, name string, shot func(string)) error {
 			ticks(120)
 			shot("b2_ducks")
 		}
+		// a skein of geese going over, north-west for the summer
+		x, y := tileCenter(60, 47)
+		w.Teleport(p, w.Over, x, y)
+		g.Cam.init = false
+		w.flySkein(p)
+		ticks(400)
+		shot("b3_geese")
 	case "market":
 		// the plaza on a market morning, and your own stall
 		pd := NewPlayerData()

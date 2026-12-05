@@ -438,6 +438,27 @@ func (g *Game) drawParticles3D(s *scene3, m *Map) {
 			view.Set(x, y, col)
 			view.Set(x-1, y-f, col)
 			view.Set(x+1, y-f, col)
+		case PGoose:
+			// a grey goose seen from below: long neck forward, slow wingbeats
+			col, dark := e.Hex(0x2e2e36), e.Hex(0x141418)
+			f := int(pt.Life*3+pt.Size) % 2
+			nx := 1
+			if pt.VX < 0 {
+				nx = -1
+			}
+			view.Set(x, y, col)
+			view.Set(x+nx, y, col)
+			view.Set(x+nx*2, y, col)
+			view.Set(x+nx*3, y, dark) // the black head
+			view.Set(x-nx, y, col)    // tail
+			// seen from below: wings out either side of the shoulder,
+			// sweeping back on the downstroke
+			span := 2 + f
+			for k := 1; k <= span; k++ {
+				wx := x + nx - nx*(k-1) // swept back, an arrowhead from below
+				view.Set(wx, y-k, col)
+				view.Set(wx, y+k, col)
+			}
 		case PBat:
 			col := e.Hex(0x1c1820)
 			f := int(pt.Life*16) % 2 // quick, fluttering wingbeats
