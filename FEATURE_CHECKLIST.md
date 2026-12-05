@@ -70,6 +70,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Romance | Done | Villager courtship and marriage; player romance with adults (see below) |
 | Businesses rise and fail | Done | Weekly ledgers for the inn, forge, bakery, store and herbalist: real sales (player, tavern orders, villagers' everyday shopping, repairs) against deliveries, wages and upkeep; three bad weeks with an empty purse close the doors; a saver can take a shut trade on. Stipends for wardens, priest, scholar, elder and bard (TestVenturesAndGoals) |
 | Personal goals from ambitions | Done | Saving, a business of one's own, mastering a trade or rising in the Wardens, finding a partner, travelling for days and coming home; progress shows in conversation and successes on the notice board |
+| Foraging and fish species | Done | Daily seasonal forage near trees and in meadows; five fish by season, hour and water; log in the Codex; three recipes (TestForagingAndFish) |
 | Birthdays and calendar | Done | Birthday notices, wishes between villagers, double birthday gifts, ask to learn a birthday, journal Calendar page (TestBirthdays) |
 | Player gardening | Done | Sow seeds on the village allotment or your own garden, water daily, harvest; saved (TestSowWaterHarvest) |
 | Lessons and apprenticeships | Done | Children's lessons at the Archive on working mornings; apprentices matched by nature and family to a master, working at the master's side in the master's hours; come of age in the trade (journeyman if diligent); saved (TestLessonsAndApprenticeships) |

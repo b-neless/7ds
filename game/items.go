@@ -99,6 +99,17 @@ const (
 	IWatchBadge
 	ISealRing
 	IDominionMask
+	IPerch
+	IPike
+	IEel
+	ISalmon
+	IMushroom
+	IBerries
+	IRamsons
+	IHazelnuts
+	IForagerStew
+	ISalmonPie
+	IHazelCake
 	NumItems
 )
 
@@ -360,6 +371,8 @@ func paintIcon(id ItemID) *Img {
 		m.FillCircle(8, 9, 5, e.Hex(0xd07a3a))
 		m.FillCircle(8, 9, 3, 0)
 		m.FillCircle(8, 4, 2, e.Hex(0x4ab0d0))
+	default:
+		paintExtraIcon(m, id)
 	}
 	m.Outline(cOutline)
 	return m

@@ -43,6 +43,7 @@ var RankNames = []string{"Unranked", "Iron Warden", "Bronze Warden", "Silver War
 var RankValor = []float64{0, 60, 150, 400, 1000, 2500, 6000}
 
 type PlayerData struct {
+	Caught                                          map[ItemID]int `json:",omitempty"` // fishing and foraging log
 	Race                                            Race
 	Look                                            Look
 	Background                                      int
@@ -494,6 +495,8 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		}
 	case OFishSpot:
 		return "Fish"
+	case OForage:
+		return "Gather " + lower(o.Name)
 	case OBellRope:
 		return "Ring the bell"
 	case OCampfire:
@@ -626,6 +629,8 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		}
 	case OFishSpot:
 		return "fish"
+	case OForage:
+		return w.PickForage(a, o)
 	case OBellRope:
 		w.Sound("bell", nil)
 		w.Broadcast(&Stimulus{Kind: StBell, Global: true})

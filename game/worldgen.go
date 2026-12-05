@@ -270,6 +270,7 @@ func GenerateWorld(seed uint64) *World {
 	w.placeBoats(m)
 	w.placeCart(m)
 	w.placeAllotment(m)
+	w.spawnForage()
 	return w
 }
 

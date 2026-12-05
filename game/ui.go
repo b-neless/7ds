@@ -2113,6 +2113,13 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 		}
 	case jtCodex:
 		fb.Text(dx, 72, "Places, people and lore you have discovered.", uiInk2, 1)
+		for i, l := range logRows(w.Player) {
+			c := uiInk
+			if l[0] != ' ' {
+				c = uiSel
+			}
+			fb.Text(dx, 150+i*10, l, c, 1)
+		}
 		for i, l := range e.Wrap("The Hollowing: a violet blight older than the kingdom of Hearthmoor. It twists beasts and stone alike. The Wardens of Kingsbridge keep watch over the valley villages.", 290) {
 			fb.Text(dx, 96+i*10, l, uiInk, 1)
 		}

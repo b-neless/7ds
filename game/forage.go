@@ -1,0 +1,327 @@
+package game
+
+import (
+	"fmt"
+	"math"
+
+	e "github.com/b-neless/7ds/engine"
+)
+
+// Foraging and the river's fish. Each morning the woods and meadows offer
+// something for the season: wild garlic and flowers in spring, berries in
+// summer, mushrooms and hazelnuts in autumn. What isn't picked by the next
+// morning is gone. The Wend holds more than trout: perch on summer and
+// autumn days, eels after dark, salmon running in autumn and pike in the
+// deep water you can only reach by boat. The journal's Codex keeps your
+// fishing and foraging log.
+
+func init() {
+	def := func(id ItemID, name string, cat ItemCat, price int, desc string) *ItemDef {
+		d := &ItemDef{Name: name, Cat: cat, Price: price, Desc: desc}
+		Items[id] = d
+		return d
+	}
+	def(IPerch, "Striped perch", CatFood, 7, "A bold summer fish from the Wend. Better cooked.").Food = 16
+	def(IPike, "Wend pike", CatFood, 18, "A long, toothy hunter of the deep water.").Food = 30
+	def(IEel, "River eel", CatFood, 10, "Slippery, and only about after dark.").Food = 20
+	def(ISalmon, "Autumn salmon", CatFood, 16, "Running upriver in Emberfall. Rich and filling.").Food = 32
+	def(IMushroom, "Wood mushrooms", CatFood, 4, "Brown caps from the autumn woods.").Food = 9
+	def(IBerries, "Wild berries", CatFood, 3, "A handful from the summer hedges.").Food = 10
+	def(IRamsons, "Wild garlic", CatFood, 3, "Spring leaves from the shady woods. Pungent.").Food = 6
+	def(IHazelnuts, "Hazelnuts", CatFood, 4, "Autumn nuts, if you beat the squirrels to them.").Food = 8
+	def(IForagerStew, "Forager's stew", CatFood, 14, "Mushrooms and wild garlic, simmered. Warms you through.").Food = 55
+	def(ISalmonPie, "Salmon pie", CatFood, 30, "Autumn salmon under a flaky crust. A feast.").Food = 75
+	def(IHazelCake, "Hazel honey cake", CatFood, 20, "Toasted hazelnuts in a honeyed crumb. A favourite gift.").Food = 40
+	for _, id := range []ItemID{IPerch, IPike, IEel, ISalmon, IMushroom, IBerries, IRamsons, IHazelnuts} {
+		Items[id].Held = HFish
+		if id >= IMushroom {
+			Items[id].Held = HNone
+		}
+	}
+}
+
+// paintExtraIcon draws the icons for items defined outside items.go.
+func paintExtraIcon(m *Img, id ItemID) {
+	fish := func(body, belly, fin uint32, long float64) {
+		w := int(11 * long)
+		x0 := (16 - w - 3) / 2
+		m.FillEllipse(x0, 5, w, 6, e.Hex(body))
+		m.FillEllipse(x0+1, 8, w-2, 3, e.Hex(belly))
+		m.FillRect(x0+w-1, 5, 4, 6, e.Hex(fin))
+		m.Set(x0+2, 7, cOutline)
+	}
+	switch id {
+	case IPerch:
+		fish(0x8aa04a, 0xe0d890, 0xd8703a, 1)
+		for x := 5; x < 11; x += 2 {
+			m.VLine(x, 5, 8, e.Hex(0x4a5a2a))
+		}
+	case IPike:
+		fish(0x5a7a4a, 0xc8d0a0, 0x4a6a3a, 1.2)
+		for x := 3; x < 13; x += 3 {
+			m.Set(x, 6, e.Hex(0xd0d890))
+		}
+	case IEel:
+		for x := 1; x < 15; x++ {
+			y := 8 + int(math.Round(math.Sin(float64(x)*0.7)*2))
+			m.FillRect(x, y, 1, 3, e.Hex(0x4a4a3a))
+			m.Set(x, y+2, e.Hex(0x8a8a6a))
+		}
+		m.Set(2, 8, e.Hex(0xe0e0c0))
+	case ISalmon:
+		fish(0xb0b8c0, 0xf0a0a0, 0x8a909a, 1.1)
+		m.Set(7, 6, e.Hex(0x3a3a44))
+		m.Set(10, 7, e.Hex(0x3a3a44))
+	case IMushroom:
+		for i, p := range [][2]int{{3, 6}, {9, 4}} {
+			cap := e.Hex(0x9a5a2a)
+			if i == 1 {
+				cap = e.Hex(0xb06a32)
+			}
+			m.FillRect(p[0]+2, p[1]+3, 2, 6, e.Hex(0xf0e8d0))
+			m.FillEllipse(p[0], p[1], 6, 4, cap)
+			m.Set(p[0]+1, p[1]+1, e.Lighten(cap, 0.3))
+		}
+	case IBerries:
+		for _, p := range [][2]int{{5, 8}, {8, 6}, {10, 9}, {7, 10}, {4, 11}} {
+			m.FillCircle(p[0], p[1], 2, e.Hex(0x6a2a8a))
+			m.Set(p[0]-1, p[1]-1, e.Hex(0xb070d0))
+		}
+		m.Line(8, 2, 8, 5, e.Hex(0x3a7a3a))
+		m.FillEllipse(9, 1, 4, 3, e.Hex(0x5aa04a))
+	case IRamsons:
+		for i := 0; i < 3; i++ {
+			m.FillEllipse(2+i*4, 3+i, 4, 11, e.Hex(0x4aa04a))
+			m.VLine(4+i*4, 4+i, 12, e.Hex(0x7ac86a))
+		}
+		m.FillCircle(12, 3, 2, e.Hex(0xf8f8f0))
+	case IHazelnuts:
+		for _, p := range [][2]int{{5, 8}, {10, 7}, {7, 11}} {
+			m.FillCircle(p[0], p[1], 3, e.Hex(0xa8743a))
+			m.FillRect(p[0]-2, p[1]-3, 4, 2, e.Hex(0x7a9a4a))
+			m.Set(p[0]-1, p[1], e.Hex(0xd0a060))
+		}
+	case IForagerStew:
+		m.FillEllipse(1, 7, 14, 8, e.Hex(0x6a5a4a))
+		m.FillEllipse(2, 5, 12, 5, e.Hex(0x8a6a3a))
+		m.Set(5, 6, e.Hex(0xb07a40))
+		m.Set(8, 7, e.Hex(0x5ab04a))
+		m.Set(10, 6, e.Hex(0xb07a40))
+	case ISalmonPie:
+		m.FillEllipse(1, 6, 14, 8, e.Hex(0xd09048))
+		m.FillEllipse(3, 6, 10, 4, e.Hex(0xe8b068))
+		m.Line(4, 8, 11, 8, e.Hex(0xf0a0a0))
+	case IHazelCake:
+		m.FillRect(2, 6, 12, 8, e.Hex(0xc8904a))
+		m.FillRect(2, 5, 12, 2, e.Hex(0xe8c060))
+		for _, x := range []int{4, 8, 11} {
+			m.FillCircle(x, 5, 1, e.Hex(0x8a5a2a))
+		}
+	}
+}
+
+// ---- fishing
+
+// FishCatch decides what bites, from the season, the hour and the water.
+func (w *World) FishCatch(a *Actor) ItemID {
+	h := w.Hour()
+	s := w.Season()
+	deep := a.InBoat != nil && a.Map.At(int(a.X)/TS, int(a.Y)/TS) == TDeep
+	type bite struct {
+		id ItemID
+		wt float64
+	}
+	bites := []bite{{IFish, 5}}
+	if (s == 1 || s == 2) && h > 6 && h < 19 {
+		bites = append(bites, bite{IPerch, 3})
+	}
+	if h >= 21 || h < 4 {
+		bites = append(bites, bite{IEel, 4})
+	}
+	if s == 2 {
+		bites = append(bites, bite{ISalmon, 2.5})
+	}
+	if deep {
+		bites = append(bites, bite{IPike, 3})
+	} else if a.InBoat != nil {
+		bites = append(bites, bite{IPike, 0.6})
+	}
+	total := 0.0
+	for _, b := range bites {
+		total += b.wt
+	}
+	r := w.amb().Float() * total
+	for _, b := range bites {
+		if r < b.wt {
+			return b.id
+		}
+		r -= b.wt
+	}
+	return IFish
+}
+
+// logCatch notes a catch or a find in the player's log.
+func logCatch(a *Actor, id ItemID, n int) {
+	if a.P == nil {
+		return
+	}
+	if a.P.Caught == nil {
+		a.P.Caught = map[ItemID]int{}
+	}
+	a.P.Caught[id] += n
+}
+
+var fishKinds = []ItemID{IFish, IPerch, IEel, ISalmon, IPike}
+var forageKinds = []ItemID{IRamsons, IFlowers, IBerries, IMushroom, IHazelnuts}
+
+// ---- foraging
+
+// forageFor is what the season offers.
+func forageFor(season int) []ItemID {
+	switch season {
+	case 0:
+		return []ItemID{IRamsons, IRamsons, IFlowers}
+	case 1:
+		return []ItemID{IBerries, IBerries, IFlowers}
+	case 2:
+		return []ItemID{IMushroom, IMushroom, IHazelnuts}
+	}
+	return nil
+}
+
+var forageArt = map[ItemID]*Art{}
+
+func forageSprite(id ItemID) *Art {
+	if a, ok := forageArt[id]; ok {
+		return a
+	}
+	if ov := propOverride("prop_forage_" + artSlug(Items[id].Name)); ov != nil {
+		forageArt[id] = ov
+		return ov
+	}
+	// painted at the props' double scale: a clump on the ground
+	m := e.NewImage(28, 22)
+	switch id {
+	case IRamsons:
+		for i := 0; i < 5; i++ {
+			x := 3 + i*5
+			m.FillEllipse(x, 4+(i%2)*3, 5, 14, e.Hex(0x3a9a3a))
+			m.VLine(x+2, 6+(i%2)*3, 16, e.Hex(0x6ac85a))
+		}
+		for _, p := range [][2]int{{6, 3}, {16, 2}, {22, 5}} {
+			m.FillCircle(p[0], p[1], 2, e.Hex(0xf8f8f0))
+		}
+	case IFlowers:
+		for i, c := range []uint32{0xe86a9a, 0xf0d040, 0xa070e0, 0xf8f8f0} {
+			x := 4 + i*6
+			m.VLine(x+1, 8, 20, e.Hex(0x3a8a3a))
+			m.FillCircle(x+1, 7, 3, e.Hex(c))
+			m.Set(x+1, 7, e.Hex(0xf8e070))
+		}
+	case IBerries:
+		m.FillEllipse(1, 4, 26, 17, e.Hex(0x3a7a32))
+		m.FillEllipse(4, 4, 18, 9, e.Hex(0x5aa048))
+		for _, p := range [][2]int{{6, 10}, {12, 8}, {18, 11}, {9, 14}, {16, 15}, {21, 7}} {
+			m.FillCircle(p[0], p[1], 2, e.Hex(0x6a2a8a))
+			m.Set(p[0]-1, p[1]-1, e.Hex(0xc080e0))
+		}
+	case IMushroom:
+		for i, p := range [][3]int{{4, 8, 8}, {13, 5, 10}, {21, 10, 6}} {
+			cap := e.Hex(0x9a5a2a)
+			if i == 1 {
+				cap = e.Hex(0xb46c34)
+			}
+			m.FillRect(p[0]+p[2]/2-1, p[1]+4, 3, 20-p[1]-4, e.Hex(0xf0e8d0))
+			m.FillEllipse(p[0], p[1], p[2], 6, cap)
+			m.FillRect(p[0]+2, p[1]+1, 2, 1, e.Lighten(cap, 0.35))
+		}
+	case IHazelnuts:
+		m.FillEllipse(2, 12, 24, 8, e.Hex(0x7a9a4a))
+		for _, p := range [][2]int{{8, 12}, {14, 10}, {19, 13}} {
+			m.FillCircle(p[0], p[1], 3, e.Hex(0xa8743a))
+			m.Set(p[0]-1, p[1]-1, e.Hex(0xd8a868))
+		}
+	}
+	m.Outline(cOutline)
+	a := single(m, 14, 20)
+	forageArt[id] = a
+	return a
+}
+
+// spawnForage clears yesterday's finds and scatters today's.
+func (w *World) spawnForage() {
+	m := w.Over
+	if m == nil {
+		return
+	}
+	keep := m.Objects[:0]
+	for _, o := range m.Objects {
+		if o.Kind != OForage {
+			keep = append(keep, o)
+		}
+	}
+	m.Objects = keep
+	kinds := forageFor(w.Season())
+	if len(kinds) == 0 {
+		return
+	}
+	r := w.amb()
+	want := 10
+	for tries := 0; tries < 4000 && want > 0; tries++ {
+		tx, ty := 3+r.Intn(m.W-6), 3+r.Intn(m.H-6)
+		if m.At(tx, ty) != TGrass || !m.Walkable(tx, ty) || m.BldAt(tx, ty) >= 0 || w.objAt(m, tx, ty) {
+			continue
+		}
+		// out in the wilds: not the square, not anyone's garden path
+		if math.Hypot(float64(tx)-60, float64(ty)-45.5) < 14 {
+			continue
+		}
+		trees := 0
+		for _, o := range m.Objects {
+			if o.Kind == OTree && math.Abs(float64(o.TX-tx)) <= 3 && math.Abs(float64(o.TY-ty)) <= 3 {
+				trees++
+			}
+		}
+		id := kinds[r.Intn(len(kinds))]
+		if id != IFlowers && trees < 2 {
+			continue // woodland finds grow by trees
+		}
+		o := w.put(m, OForage, tx, ty, 0, 0, forageSprite(id))
+		o.Var = int(id)
+		o.Name = Items[id].Name
+		want--
+	}
+}
+
+// PickForage gathers a find.
+func (w *World) PickForage(a *Actor, o *Object) string {
+	id := ItemID(o.Var)
+	n := 1 + w.amb().Intn(2)
+	a.Inv.Add(id, n)
+	logCatch(a, id, n)
+	w.RemoveObject(o)
+	w.Sound("pickup", a)
+	return fmt.Sprintf("You gather %s.", itemCount(id, n))
+}
+
+// logRows: the Codex's fishing and foraging log.
+func logRows(a *Actor) []string {
+	var out []string
+	add := func(title string, kinds []ItemID) {
+		out = append(out, title)
+		for _, id := range kinds {
+			n := 0
+			if a.P != nil {
+				n = a.P.Caught[id]
+			}
+			if n > 0 {
+				out = append(out, fmt.Sprintf("  %s: %d", Items[id].Name, n))
+			} else {
+				out = append(out, "  ? (not yet)")
+			}
+		}
+	}
+	add("Fish of the Wend", fishKinds)
+	add("Foraging", forageKinds)
+	return out
+}

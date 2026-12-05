@@ -320,11 +320,13 @@ const (
 	OGlint
 	ORubble
 	ODig
+	OForage
 	NumObjKinds
 )
 
 var objNames = map[ObjKind]string{
-	OTree: "Tree", OBush: "Bush", ORock: "Boulder", OOre: "Ore vein", OStump: "Stump", OWell: "Well", OStall: "Market stall",
+	OForage: "Forage",
+	OTree:   "Tree", OBush: "Bush", ORock: "Boulder", OOre: "Ore vein", OStump: "Stump", OWell: "Well", OStall: "Market stall",
 	OCrate: "Crate", OBarrel: "Barrel", OBench: "Bench", OSign: "Signpost", ONotice: "Notice board", ODummy: "Training dummy",
 	OBed: "Bed", OTable: "Table", OChair: "Chair", OStool: "Stool", OCounter: "Counter", OKeg: "Keg", OHearth: "Hearth",
 	OStove: "Stove", OOven: "Oven", OFurnace: "Furnace", OAnvil: "Anvil", OQuench: "Quench barrel", OBookshelf: "Bookshelf",

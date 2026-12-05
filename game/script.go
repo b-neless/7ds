@@ -807,6 +807,17 @@ func RunScript(g *Game, name string, shot func(string)) error {
 			return fmt.Errorf("no stray dog")
 		}
 		view(dog, 26, 8, "p3_stray_dog")
+		for _, o := range w.Over.Objects {
+			if o.Kind == OForage {
+				x, y := tileCenter(o.TX, o.TY+1)
+				w.Teleport(p, w.Over, x, y)
+				p.Dir = DirUp
+				g.Cam.init = false
+				ticks(30)
+				shot("p0_forage")
+				break
+			}
+		}
 		dog.Pet.Trust = 0.8
 		g.petInteract(dog)
 		ticks(3)

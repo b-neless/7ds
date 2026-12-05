@@ -443,10 +443,12 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 				}
 			}
 			if w.Rng.Chance(odds) {
-				a.Inv.Add(IFish, n)
-				lbl := "+River trout"
+				id := w.FishCatch(a)
+				a.Inv.Add(id, n)
+				logCatch(a, id, n)
+				lbl := "+" + Items[id].Name
 				if n > 1 {
-					lbl = "+2 River trout"
+					lbl = "+2 " + Items[id].Name
 				}
 				w.Float(a.Map, a.X, a.Y-36, lbl, 0xa0d0ff)
 				w.Sound("splash", a)

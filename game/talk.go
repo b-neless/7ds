@@ -480,6 +480,9 @@ func (w *World) GiveGift(npc *Actor, id ItemID) string {
 		}
 	}
 	name := Items[id].Name
+	if (id == IHazelCake || id == ISalmonPie) && !disliked {
+		liked = true // nobody turns down a good bake
+	}
 	if w.isBirthday(npc) && n.BdayGift != w.Day() && !disliked {
 		// the first present on a birthday counts double; a favourite, far more
 		n.BdayGift = w.Day()
