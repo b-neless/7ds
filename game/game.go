@@ -313,6 +313,10 @@ func (w *World) Step(dt float64) {
 	w.updateWildlife(dt)
 	w.updateBugs(dt)
 	w.updateSnowballs(dt)
+	w.brawlTick()
+	if int(w.Clock/10) != int((w.Clock-dm)/10) {
+		w.brawlCheck()
+	}
 	if int(w.Clock/15) != int((w.Clock-dm)/15) {
 		w.bugsAbout()
 	}

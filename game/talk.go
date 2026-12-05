@@ -30,6 +30,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 		add("Goodbye", nil)
 		return o
 	}
+	if w.Brawl.in(npc.ID) {
+		add("Break it up!", func() string { return w.BreakUpBrawl(npc) })
+	}
 	if txt := w.MainQuestTalk(npc); txt != "" {
 		add("About the Wardens...", func() string {
 			t := w.MainQuestTalk(npc)

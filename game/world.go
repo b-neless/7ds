@@ -476,6 +476,7 @@ type World struct {
 	Works          []*Work // the village's projects (see works.go)
 	Visit          *Visit  // a friend's call on the player this evening
 	Snowballs      []*Snowball
+	Brawl          *Brawl // a fight at the Kettle, if one's going
 	Crime          *CrimeState
 	Quests         []*Quest
 	Parts          []*Particle
