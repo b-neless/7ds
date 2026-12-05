@@ -546,6 +546,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 		w.loadCarts(sd.Carts)
 	}
 	w.loadPlots(sd.Plots, p)
+	w.ensureMailbox()
 	w.Ceremonies = sd.Ceremonies
 	w.Ancestors = sd.Ancestors
 	w.restoreAncestorGraves()

@@ -323,6 +323,7 @@ func (w *World) QuestTalk(npc *Actor) (string, bool) {
 				if q.ID == "Nanette Fairweather|grave" {
 					p.Inv.Add(IPie, 1)
 				}
+				w.thankYouLetter(npc, questHelp(q))
 				return pickStr(w, "You did it! Thank you, truly.", "Wonderful. Here's what I promised.", "I won't forget this."), true
 			}
 			return "Still waiting on that: " + q.Desc, true

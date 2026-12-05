@@ -241,7 +241,7 @@ func (w *World) guildsDay() {
 	if m := pd.Guild; m != nil {
 		g := w.guildNamed(m.Name)
 		if g == nil || g.Gone {
-			w.Toast("A letter: "+m.Name+" has dissolved. Your membership ends with it.", 0xffc080)
+			w.letterNote(m.Name, "The guild has dissolved. Your membership ends with it.", 0xffc080)
 			pd.Guild = nil
 		} else if season := w.Year()*4 + w.Season(); season != m.Season {
 			dues := guildDues[m.Kind]
@@ -251,7 +251,7 @@ func (w *World) guildsDay() {
 			case pd.Bank >= dues:
 				pd.Bank -= dues
 			default:
-				w.Toast("A letter: you couldn't pay your dues, and "+m.Name+" has struck your name from its rolls.", 0xff9080)
+				w.letterNote(m.Name, "You couldn't pay your dues, and your name is struck from the rolls.", 0xff9080)
 				pd.Guild = nil
 				return
 			}
@@ -271,13 +271,20 @@ func (w *World) guildsDay() {
 		pt := w.partyNamed(pd.Party)
 		if pt == nil || pt.Gone {
 			why := "is no more"
-			if pt != nil && pt.Fate != "" {
-				why = pt.Fate
+			if pt != nil {
+				switch pt.Fate {
+				case "disbanded":
+					why = "has disbanded"
+				case "lost with all hands":
+					why = "was lost with all hands"
+				case "retired famous":
+					why = "has retired, famous"
+				}
 			}
-			w.Toast("A letter: "+pd.Party+" "+why+". You ride with them no longer.", 0xffc080)
+			w.letterNote(pd.Party, "The company "+why+". You ride with them no longer.", 0xffc080)
 			pd.Party = ""
 		} else if pd.PartyMissed >= 3 {
-			w.Toast("A letter from "+pd.Party+": they've found someone who turns up. Your place is given away.", 0xffc080)
+			w.letterNote(pd.Party, "We've found someone who turns up. Your place is given away.", 0xffc080)
 			w.leaveParty()
 		}
 	}
@@ -293,11 +300,11 @@ func (w *World) answerLetter(l Letter) {
 			w.Toast("Your letter to "+l.To+" comes back unopened.", 0xc8c0b0)
 		case pd.Party != "":
 		case w.partyPower() < pt.Power*0.6:
-			w.Toast("A letter from "+pt.Name+": \"We've no room for someone we've never heard of. Come back with a name.\"", 0xffc080)
+			w.letterNote(pt.Name, "We've no room for someone we've never heard of. Come back with a name.", 0xffc080)
 		default:
 			pt.Members = append(pt.Members, p.Name)
 			pd.Party, pd.PartyMissed = pt.Name, 0
-			w.Toast("A letter from "+pt.Name+": \"Welcome. We'll send word before we ride.\"", 0xa0ffa0)
+			w.letterNote(pt.Name, "Welcome. We'll send word before we ride.", 0xa0ffa0)
 			w.ChronicleKind(HPlayer, 1, p.Name+" joined "+pt.Name+", an adventuring party of "+pt.Home+".", p.ID)
 		}
 		return
@@ -311,7 +318,7 @@ func (w *World) answerLetter(l Letter) {
 		return
 	}
 	if ok, why := w.guildBar(g.Kind); !ok {
-		w.Toast("A letter from "+g.Name+": "+why, 0xffc080)
+		w.letterNote(g.Name, why, 0xffc080)
 		return
 	}
 	dues := guildDues[g.Kind]
@@ -321,12 +328,12 @@ func (w *World) answerLetter(l Letter) {
 	case pd.Bank >= dues:
 		pd.Bank -= dues
 	default:
-		w.Toast(fmt.Sprintf("A letter from %s: they'd have you, but the first season's dues are %d gold and you can't pay.", g.Name, dues), 0xffc080)
+		w.letterNote(g.Name, fmt.Sprintf("We'd have you, but the first season's dues are %d gold and you can't pay them.", dues), 0xffc080)
 		return
 	}
 	pd.Guild = &Membership{Name: g.Name, Kind: g.Kind, Seat: g.Seat, Since: w.dayIndex(), Paid: 1, Season: w.Year()*4 + w.Season()}
 	g.Members++
-	w.Toast(fmt.Sprintf("A letter from %s: you are admitted as an Initiate. (%s; dues %d a season.)", g.Name, guildBenefit[g.Kind], dues), 0xa0ffa0)
+	w.letterNote(g.Name, fmt.Sprintf("You are admitted as an Initiate. (%s; dues %d a season.)", guildBenefit[g.Kind], dues), 0xa0ffa0)
 	w.ChronicleKind(HPlayer, 1, p.Name+" was admitted to "+g.Name+" of "+g.Seat+".", p.ID)
 }
 

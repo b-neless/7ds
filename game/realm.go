@@ -1045,7 +1045,7 @@ func (w *World) partyDay(day int, rng *e.Rand) {
 		w.giveJob(p, rng)
 		p.Days += 2 + rng.Intn(5)
 		if mine {
-			w.Toast(fmt.Sprintf("A letter from %s: they ride to %s within the week. Ride with them from the notice board.", p.Name, p.Job), 0xa0e0ff)
+			w.letterNote(p.Name, fmt.Sprintf("We ride to %s within the week. Ride with us from the notice board.", p.Job), 0xa0e0ff)
 		}
 	}
 	if active < 6 && rng.Chance(0.02) {

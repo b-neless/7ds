@@ -53,6 +53,7 @@ func (w *World) BuyCottage(seller *Actor) string {
 	b.Locked = false
 	b.Title = firstName(p.Name) + "'s Cottage"
 	w.ChronicleKind(HPlayer, 2, p.Name+" bought the Vacant Cottage and made it a home.", p.ID)
+	w.ensureMailbox()
 	w.AddFame(2)
 	return "Sold! Here's the key. It's bare, mind: you'll want a bed. The workbench by the smithy will see you right."
 }

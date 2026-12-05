@@ -1853,10 +1853,11 @@ type JournalMenu struct {
 	tab     int
 	l       list
 	chron   []*HistEntry
+	letters []int
 	checked bool
 }
 
-var journalTabs = []string{"Quests", "People", "Calendar", "Cases", "Codex", "Chronicle", "Family", "Deeds"}
+var journalTabs = []string{"Quests", "People", "Calendar", "Cases", "Codex", "Chronicle", "Family", "Deeds", "Letters"}
 
 // journal tab indices
 const (
@@ -1868,9 +1869,10 @@ const (
 	jtChronicle
 	jtFamily
 	jtDeeds
+	jtLetters
 )
 
-const jtabW = 68
+const jtabW = 61
 
 func (m *JournalMenu) Name() string { return "journal" }
 func (m *JournalMenu) Update(g *Game) bool {
@@ -1892,7 +1894,7 @@ func (m *JournalMenu) Update(g *Game) bool {
 		m.l.sel = 0
 	}
 	for i := range journalTabs {
-		if mouseIn(g, 50+i*jtabW, 46, jtabW-4, 14) && in.MouseClicked(0) {
+		if mouseIn(g, 48+i*jtabW, 46, jtabW-4, 14) && in.MouseClicked(0) {
 			in.ConsumeMouse(0)
 			m.tab = i
 			m.l.sel = 0
@@ -1969,6 +1971,9 @@ func (m *JournalMenu) rows(g *Game) []string {
 		}
 	case jtCodex:
 		for k := range w.Player.P.Codex {
+			if strings.HasPrefix(k, "bday:") {
+				continue // birthdays live on the Calendar page
+			}
 			r = append(r, strings.TrimPrefix(strings.TrimPrefix(k, "place:"), "npc:"))
 		}
 		sort.Strings(r)
@@ -2008,6 +2013,25 @@ func (m *JournalMenu) rows(g *Game) []string {
 		}
 	case jtDeeds:
 		r = m.deedRows(w)
+	case jtLetters:
+		m.letters = m.letters[:0]
+		pd := w.Player.P
+		for i := len(pd.Post) - 1; i >= 0; i-- {
+			if pd.Post[i].Opened {
+				m.letters = append(m.letters, i)
+				lbl := pd.Post[i].Sign + ": " + pd.Post[i].Subject
+				if pd.Post[i].Sign == "" {
+					lbl = pd.Post[i].From + ": " + pd.Post[i].Subject
+				}
+				if len(lbl) > 34 {
+					lbl = lbl[:32] + ".."
+				}
+				r = append(r, lbl)
+			}
+		}
+		if len(r) == 0 {
+			r = append(r, "(no letters yet)")
+		}
 	}
 	return r
 }
@@ -2023,7 +2047,7 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 			c = uiSel
 			fb.BlendRect(48+i*jtabW, 46, jtabW-4, 13, e.WithAlpha(0x9a3a2a, 40))
 		}
-		fb.Text(54+i*jtabW, 49, t, c, 1)
+		fb.Text(48+i*jtabW+(jtabW-4-e.TextWidth(t))/2, 49, t, c, 1)
 	}
 	m.l.draw(fb, uiInk)
 	dx := 300
@@ -2148,6 +2172,15 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 		}
 	case jtFamily:
 		m.drawFamily(g, fb, dx)
+	case jtLetters:
+		if n := len(w.postWaiting()); n > 0 {
+			fb.Text(dx, 72, fmt.Sprintf("%d unopened, waiting %s.", n, w.postWhere()), uiSel, 1)
+		} else {
+			fb.Text(dx, 72, "Letters you have opened.", uiInk2, 1)
+		}
+		if m.l.sel < len(m.letters) {
+			drawLetterPage(fb, dx-6, 86, w, w.Player.P.Post[m.letters[m.l.sel]], firstName(w.Player.Name))
+		}
 	case jtDeeds:
 		if m.l.sel < len(deeds) {
 			d := deeds[m.l.sel]

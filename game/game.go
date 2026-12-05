@@ -284,6 +284,9 @@ func (w *World) Step(dt float64) {
 	if int(w.Hour()) != hour && int(w.Hour()) == 18 {
 		w.forecastNotice()
 	}
+	if int(w.Hour()) != hour && int(w.Hour()) == 8 {
+		w.postMorning()
+	}
 	if int(w.Hour()) != hour && w.Player != nil && w.Player.Name != "" {
 		w.scanForRequests()
 	}
@@ -805,6 +808,8 @@ func (g *Game) doInteract(it *Interactable) {
 		g.UI.open(&ContainerMenu{Obj: o})
 	case "notices":
 		g.UI.open(&NoticeMenu{})
+	case "post":
+		g.UI.open(&LetterMenu{})
 	case "perform":
 		g.UI.open(&PerformMenu{Stage: o})
 	case "library":

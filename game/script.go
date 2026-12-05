@@ -812,6 +812,51 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.Cam.init = false
 		ticks(30)
 		shot("w2_funeral")
+	case "post":
+		// the post box by your door, a recipe letter, the journal's letters
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Hour() < 9 {
+			w.Step(1.0 / 60)
+		}
+		p.Coins = cottagePrice
+		w.BuyCottage(w.ByName["Oswin Pell"])
+		hettie := w.ByName["Hettie Crumb"]
+		w.thankYouLetter(w.ByName["Gil Barrow"], "those wolves")
+		w.Clock += 1440
+		w.recipeLetter(hettie)
+		w.announcePost()
+		box := w.mailbox()
+		w.Teleport(p, box.Map, box.X-30, box.Y+26)
+		p.FaceToward(box.X, box.Y)
+		g.Cam.init = false
+		ticks(40)
+		shot("p1_post_box")
+		lm := &LetterMenu{}
+		g.UI.open(lm)
+		ticks(2)
+		lm.rows(w)
+		for j, i := range lm.idx {
+			if p.P.Post[i].Recipe != INone {
+				lm.l.sel = j
+				lm.note = w.openLetter(i)
+				lm.open = i
+			}
+		}
+		ticks(2)
+		shot("p2_letter")
+		g.UI.reset()
+		for _, i := range w.postWaiting() {
+			w.openLetter(i)
+		}
+		g.UI.open(&JournalMenu{tab: jtLetters})
+		ticks(2)
+		shot("p3_journal_letters")
+		g.UI.reset()
 	case "pets":
 		// the strays, taming the dog, a pet at heel and its menu
 		pd := NewPlayerData()

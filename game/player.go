@@ -71,12 +71,14 @@ type PlayerData struct {
 	Spouse                                          int
 	Donated                                         int
 	Marks                                           []MapMark
-	Guild                                           *Membership `json:",omitempty"`
-	Party                                           string      `json:",omitempty"`
-	PartyMissed                                     int         `json:",omitempty"`
-	Letters                                         []Letter    `json:",omitempty"`
-	FestEntered                                     int         `json:",omitempty"`
-	FestWins                                        int         `json:",omitempty"`
+	Guild                                           *Membership    `json:",omitempty"`
+	Party                                           string         `json:",omitempty"`
+	PartyMissed                                     int            `json:",omitempty"`
+	Letters                                         []Letter       `json:",omitempty"`
+	Post                                            []Mail         `json:",omitempty"` // letters that have come for you
+	PostOnce                                        map[string]int `json:",omitempty"` // what's been sent, and when
+	FestEntered                                     int            `json:",omitempty"`
+	FestWins                                        int            `json:",omitempty"`
 	PowerCD, PowerT, Ward                           float64
 	Start                                           int // how this life began (StartNames)
 	Deeds                                           map[string]int
@@ -461,6 +463,11 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		return "Drink and wash at the well"
 	case ONotice:
 		return "Read the notice board"
+	case OMailbox:
+		if n := len(w.postWaiting()); n > 0 {
+			return fmt.Sprintf("Check the post (%d)", n)
+		}
+		return "Check the post"
 	case ORuin:
 		return "Examine the ruins"
 	case OAnvil, OFurnace, OOven, OStove, OWorkbench:
@@ -567,6 +574,8 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		return "You drink deep and splash your face. Thirst quenched, stamina restored."
 	case ONotice:
 		return "notices"
+	case OMailbox:
+		return "post"
 	case ORuin:
 		p.Codex["place:Ruined watchtower"] = true
 		return w.ruinLore(a)

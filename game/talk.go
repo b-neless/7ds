@@ -43,6 +43,13 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	if (n.Role == RoleFarmer || n.Role == RoleFisher) && !npc.Sleeping {
 		add("What'll the weather do tomorrow?", func() string { return w.forecastLine() })
 	}
+	if n.Role == RoleInnkeeper && w.playerHouse() == nil && len(w.postWaiting()) > 0 {
+		add(fmt.Sprintf("Any post for me? (%d)", len(w.postWaiting())), func() string {
+			g.UI.close(g.UI.top())
+			g.UI.open(&LetterMenu{})
+			return "#close"
+		})
+	}
 	if npc.Name == "Gil Barrow" && !npc.Sleeping {
 		add("Buy a laying hen (25 coins)", func() string { return w.BuyHen(p) })
 	}

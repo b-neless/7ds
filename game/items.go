@@ -117,6 +117,13 @@ const (
 	IDeerHide
 	IRabbitStew
 	IRoastVenison
+	ISweetPlait
+	IHerbBread
+	ISmokedEel
+	IPottage
+	IHarvestBake
+	IBramblePudding
+	IChowder
 	NumItems
 )
 

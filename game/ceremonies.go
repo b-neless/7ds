@@ -83,6 +83,7 @@ func (w *World) scheduleWedding(a, b *Actor) {
 		Names: firstName(a.Name) + " and " + firstName(b.Name)}
 	w.Ceremonies = append(w.Ceremonies, c)
 	w.PostNotice(fmt.Sprintf("Day %d: Tomorrow at eleven bells, %s and %s will be wed at the Chapel of the Dawn. All are welcome.", w.Day(), a.Name, b.Name))
+	w.weddingInvite(a, b)
 }
 
 // scheduleFuneral: the next afternoon at three.
@@ -93,6 +94,7 @@ func (w *World) scheduleFuneral(t *Actor) {
 	c := &Ceremony{Kind: "funeral", Day: w.dayIndex() + 1, Hour: 15, Who: []int{t.ID}, Guests: w.guestsFor([]*Actor{t}), Names: t.Name}
 	w.Ceremonies = append(w.Ceremonies, c)
 	w.PostNotice(fmt.Sprintf("Day %d: %s will be laid to rest tomorrow at three, in the chapel yard. Come and remember them.", w.Day(), t.Name))
+	w.funeralWord(t)
 }
 
 // activeCeremonyFor: a ceremony this villager should be at (or setting off

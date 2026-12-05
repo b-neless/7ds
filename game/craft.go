@@ -208,7 +208,7 @@ func (m *CraftMenu) Update(g *Game) bool {
 	var items []string
 	var off []bool
 	for _, r := range Recipes {
-		if r.Station != m.St {
+		if r.Station != m.St || !w.knowsRecipe(r.Out) {
 			continue
 		}
 		m.recs = append(m.recs, r)
