@@ -12,6 +12,24 @@ func (g *Game) petInteract(a *Actor) {
 	pl := w.Player
 	pl.FaceToward(a.X, a.Y)
 	p := a.Pet
+	if p.species().Livestock {
+		switch {
+		case p.Owner != pl.ID:
+			w.Toast("Bwaaak. (She's "+w.keeperName(p)+"'s.)", 0xe0e0e0)
+		case p.FedDay == w.Day():
+			w.Toast(p.PetName+" has had her grain today.", 0xe0e0e0)
+		default:
+			if f := petFood(pl.Inv, p); f != INone {
+				pl.Inv.Take(f, 1)
+				p.FedDay = w.Day()
+				w.Sound("cluck", a)
+				w.Toast("You scatter some grain. "+p.PetName+" pecks it up. Expect an egg tomorrow.", 0xffe0c0)
+			} else {
+				w.Toast(p.PetName+" looks at you expectantly. Hens eat wheat or seeds.", 0xe0e0e0)
+			}
+		}
+		return
+	}
 	if p.Owner == pl.ID {
 		g.UI.open(&PetMenu{Pet: a})
 		return

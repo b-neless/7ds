@@ -110,6 +110,8 @@ const (
 	IForagerStew
 	ISalmonPie
 	IHazelCake
+	IEgg
+	IOmelette
 	NumItems
 )
 

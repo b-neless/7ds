@@ -32,6 +32,8 @@ func init() {
 	def(IForagerStew, "Forager's stew", CatFood, 14, "Mushrooms and wild garlic, simmered. Warms you through.").Food = 55
 	def(ISalmonPie, "Salmon pie", CatFood, 30, "Autumn salmon under a flaky crust. A feast.").Food = 75
 	def(IHazelCake, "Hazel honey cake", CatFood, 20, "Toasted hazelnuts in a honeyed crumb. A favourite gift.").Food = 40
+	def(IEgg, "Egg", CatFood, 3, "Brown and still warm. Better cooked.").Food = 8
+	def(IOmelette, "Garlic omelette", CatFood, 12, "Two eggs and a fistful of wild garlic.").Food = 38
 	for _, id := range []ItemID{IPerch, IPike, IEel, ISalmon, IMushroom, IBerries, IRamsons, IHazelnuts} {
 		Items[id].Held = HFish
 		if id >= IMushroom {
@@ -101,6 +103,14 @@ func paintExtraIcon(m *Img, id ItemID) {
 			m.FillRect(p[0]-2, p[1]-3, 4, 2, e.Hex(0x7a9a4a))
 			m.Set(p[0]-1, p[1], e.Hex(0xd0a060))
 		}
+	case IEgg:
+		m.FillEllipse(4, 3, 8, 11, e.Hex(0xd8b088))
+		m.FillEllipse(5, 4, 3, 4, e.Hex(0xf0d8b8))
+	case IOmelette:
+		m.FillEllipse(1, 7, 14, 7, e.Hex(0xd8d8d0))
+		m.FillEllipse(3, 6, 10, 6, e.Hex(0xf0d050))
+		m.Set(6, 8, e.Hex(0x5ab04a))
+		m.Set(9, 7, e.Hex(0x5ab04a))
 	case IForagerStew:
 		m.FillEllipse(1, 7, 14, 8, e.Hex(0x6a5a4a))
 		m.FillEllipse(2, 5, 12, 5, e.Hex(0x8a6a3a))
@@ -202,6 +212,10 @@ func forageSprite(id ItemID) *Art {
 	// painted at the props' double scale: a clump on the ground
 	m := e.NewImage(28, 22)
 	switch id {
+	case IEgg:
+		m.FillEllipse(6, 12, 16, 8, e.Hex(0xc8a85a)) // a scrape of straw
+		m.FillEllipse(9, 6, 9, 12, e.Hex(0xd8b088))
+		m.FillEllipse(10, 7, 4, 5, e.Hex(0xf4e0c4))
 	case IRamsons:
 		for i := 0; i < 5; i++ {
 			x := 3 + i*5
@@ -256,8 +270,8 @@ func (w *World) spawnForage() {
 	}
 	keep := m.Objects[:0]
 	for _, o := range m.Objects {
-		if o.Kind != OForage {
-			keep = append(keep, o)
+		if o.Kind != OForage || ItemID(o.Var) == IEgg {
+			keep = append(keep, o) // eggs stay where they were laid
 		}
 	}
 	m.Objects = keep

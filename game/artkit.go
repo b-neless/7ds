@@ -141,7 +141,7 @@ func ExportArtKit(dir string) error {
 		return err
 	}
 	cells = nil
-	for r, k := range []string{"dog", "cat", "fox"} {
+	for r, k := range []string{"dog", "cat", "fox", "hen"} {
 		col := 0
 		for _, d := range []struct {
 			dir string

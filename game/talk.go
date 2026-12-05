@@ -43,6 +43,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	if (n.Role == RoleFarmer || n.Role == RoleFisher) && !npc.Sleeping {
 		add("What'll the weather do tomorrow?", func() string { return w.forecastLine() })
 	}
+	if npc.Name == "Gil Barrow" && !npc.Sleeping {
+		add("Buy a laying hen (25 coins)", func() string { return w.BuyHen(p) })
+	}
 	if w.willDice(npc) {
 		add("Fancy a game of dice?", func() string {
 			g.UI.close(g.UI.top())

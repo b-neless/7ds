@@ -158,8 +158,14 @@ func TestPetsTameFollowGuardAndSave(t *testing.T) {
 		t.Fatal(err)
 	}
 	w2 := g.W
-	if n := len(w2.pets()); n != 3 {
-		t.Fatalf("%d animals after loading, want 3", n)
+	strays := 0
+	for _, a := range w2.pets() {
+		if !a.Pet.species().Livestock {
+			strays++
+		}
+	}
+	if strays != 3 {
+		t.Fatalf("%d strays and pets after loading, want 3", strays)
 	}
 	d2 := findPet(w2, PetDog)
 	if d2.Pet.Owner != w2.Player.ID || d2.Pet.PetName != "Biscuit" || d2.Name != "Biscuit" {

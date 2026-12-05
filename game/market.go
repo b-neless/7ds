@@ -15,7 +15,7 @@ type stallDef struct {
 }
 
 var stallDefs = map[string]stallDef{
-	"Produce stall":  {[]ItemID{ICarrot, ICabbage}, 8, 12, []string{"Carrots! Cabbages! Pulled this morning!", "Fresh from the field, fresh to your pot!", "Best greens in the valley."}},
+	"Produce stall":  {[]ItemID{ICarrot, ICabbage, IEgg}, 8, 12, []string{"Carrots! Cabbages! Pulled this morning!", "Fresh from the field, fresh to your pot!", "Best greens in the valley."}},
 	"Fish stall":     {[]ItemID{IFish}, 9, 13, []string{"Trout from the Wend, still cold!", "Fish! Fresh fish!", "Caught at dawn, gone by noon!"}},
 	"Herb stall":     {[]ItemID{IHerb}, 10, 16, []string{"Silverleaf! Good for cuts and colds!", "Remedies, fresh this morning!", "Feeling poorly? I can help."}},
 	"Woodware stall": {[]ItemID{IFirewood}, 10, 13, []string{"Dry kindling, split this week!", "Firewood! Keep the chill out!", "Seasoned logs, cheap as you like."}},

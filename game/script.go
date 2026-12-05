@@ -806,6 +806,12 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		if dog == nil {
 			return fmt.Errorf("no stray dog")
 		}
+		for _, a := range w.pets() {
+			if a.Pet.Kind == PetHen {
+				view(a, -30, 16, "p2b_farm_hens")
+				break
+			}
+		}
 		view(dog, 26, 8, "p3_stray_dog")
 		for _, o := range w.Over.Objects {
 			if o.Kind == OForage {

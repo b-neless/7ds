@@ -22,6 +22,7 @@ const (
 	PetDog PetKind = iota
 	PetCat
 	PetFox
+	PetHen
 	NumPetKinds
 )
 
@@ -49,6 +50,9 @@ type petSpecies struct {
 	Gifts  []ItemID
 	Sound  string
 	Coats  [][7]uint32 // classes 1 2 3 4 c C b
+	// Livestock are kept, not tamed: they belong to someone from the start,
+	// stay about their home, and lay.
+	Livestock bool
 }
 
 var petSpeciesList = [NumPetKinds]petSpecies{
@@ -76,6 +80,12 @@ var petSpeciesList = [NumPetKinds]petSpecies{
 		Gifts: []ItemID{IApple, IHoney, IHerb, IShard},
 		Coats: [][7]uint32{
 			{0x8a3010, 0xb84c14, 0xe0701c, 0xf8a040, 0xfaf4ea, 0xd8d0c4, 0x2a1e1e},
+		}},
+	PetHen: {Noun: "hen", Stray: "Hen", Likes: []ItemID{IWheat, ISeeds}, Days: 1, Speed: 34, HP: 10, Sound: "cluck", Livestock: true,
+		Names: []string{"Henrietta", "Pecks", "Dot", "Clover", "Duchess", "Pip", "Speckle", "Mabel"},
+		Coats: [][7]uint32{
+			{0x9a9488, 0xc8c2b4, 0xf0ece2, 0xffffff, 0xe0d8c8, 0xb8b0a0, 0x6a5a3a},
+			{0x6a3a18, 0x9a5a28, 0xc07a3a, 0xe0a060, 0xe8c8a0, 0xc0a078, 0x5a3a1a},
 		}},
 }
 
@@ -265,6 +275,15 @@ func petLabel(a *Actor) string {
 func (w *World) petInteractLabel(a *Actor) string {
 	p := a.Pet
 	pl := w.Player
+	if p.species().Livestock {
+		switch {
+		case p.Owner != pl.ID:
+			return w.keeperName(p) + "'s hen"
+		case p.FedDay != w.Day() && petFood(pl.Inv, p) != INone:
+			return "Scatter grain for " + p.PetName
+		}
+		return p.PetName + " the hen"
+	}
 	if p.Owner == pl.ID {
 		return p.PetName
 	}
@@ -453,7 +472,9 @@ func (w *World) updatePets(dt float64) {
 		p.biteT -= dt
 		p.fleeT -= dt
 		p.growlT -= dt
-		if p.Owner == pl.ID {
+		if p.species().Livestock {
+			w.petWander(a, dt)
+		} else if p.Owner == pl.ID {
 			w.updateOwnedPet(a, pl, dt)
 		} else {
 			w.updateStray(a, pl, dt)
@@ -698,6 +719,10 @@ func (w *World) petsDay() {
 		sp := p.species()
 		a.HP = a.MaxHP
 		since := day - p.FedDay
+		if sp.Livestock {
+			w.layEgg(a, since)
+			continue
+		}
 		if p.Owner == 0 {
 			if p.Trust > 0 && since >= 3 {
 				p.Trust = math.Max(0, p.Trust-0.1)
@@ -728,7 +753,7 @@ func (w *World) petsDay() {
 // petNear is an animal of b's close at heel, if any.
 func (w *World) petNear(b *Actor) *Actor {
 	for _, a := range w.pets() {
-		if a.Pet.Owner == b.ID && a.Map == b.Map && dist(a.X, a.Y, b.X, b.Y) < 3*TS {
+		if a.Pet.Owner == b.ID && !a.Pet.species().Livestock && a.Map == b.Map && dist(a.X, a.Y, b.X, b.Y) < 3*TS {
 			return a
 		}
 	}
@@ -768,7 +793,7 @@ func petPalette(p *Pet, collar bool) pxlPalette {
 	pal := pxlPalette{'1': e.Hex(c[0]), '2': e.Hex(c[1]), '3': e.Hex(c[2]), '4': e.Hex(c[3]),
 		'c': e.Hex(c[4]), 'C': e.Hex(c[5]), 'b': e.Hex(c[6]),
 		'e': e.Hex(0x1c1626), 'g': e.Hex(0xffffff), 'n': e.Hex(0x2a2228), 'p': e.Hex(0xe08a8a), 't': e.Hex(0xe05a64),
-		'r': e.Hex(0xc83838), 'R': e.Hex(0x8a2424), 'm': e.Hex(0xe8c048)}
+		'r': e.Hex(0xc83838), 'R': e.Hex(0x8a2424), 'm': e.Hex(0xe8c048), 'y': e.Hex(0xe8b830)}
 	if !collar {
 		pal['r'], pal['R'], pal['m'] = pal['2'], pal['1'], pal['2']
 	}
@@ -779,6 +804,12 @@ func petPalette(p *Pet, collar bool) pxlPalette {
 func petFrameIndex(a *Actor) int {
 	if a.Moving {
 		return [4]int{0, 1, 0, 2}[int(a.AnimT*8)%4]
+	}
+	if a.Pet.species().Livestock {
+		if int(a.AnimT*1.6)%3 == 0 {
+			return 3 // peck, peck
+		}
+		return 0
 	}
 	if a.Pet.idleT > 2.5 || a.Pet.Mode == PetStay && a.Pet.Owner != 0 {
 		return 3
@@ -800,7 +831,7 @@ func petFrame(a *Actor) *Img {
 	case DirRight:
 		flip = true
 	}
-	collar := p.Owner != 0
+	collar := p.Owner != 0 && !sp.Livestock
 	key := fmt.Sprintf("%s/%d/%s/%d/%v/%v", sp.Noun, p.Coat, dn, f, flip, collar)
 	if img, ok := petFrameCache[key]; ok {
 		return img
@@ -932,4 +963,116 @@ func (w *World) loadPets(ps []PetSave) {
 			a.Name = p.PetName
 		}
 	}
+}
+
+// ---- hens
+
+// layEgg: a hen fed yesterday nearly always lays; in spring and summer one
+// scratching about for herself sometimes does. The player's hens leave the
+// egg where they roost; other folk's go into their keeper's crate.
+func (w *World) layEgg(a *Actor, since int) {
+	p := a.Pet
+	chance := 0.0
+	switch {
+	case since <= 1 && p.FedDay > 0:
+		chance = 0.9
+	case w.Season() <= 1:
+		chance = 0.4
+	}
+	if !w.amb().Chance(chance) {
+		return
+	}
+	if w.Player != nil && p.Owner == w.Player.ID {
+		m := a.Map
+		tx, ty := int(a.X)/TS, int(a.Y)/TS
+		for r := 0; r < 3; r++ {
+			for dy := -r; dy <= r; dy++ {
+				for dx := -r; dx <= r; dx++ {
+					x, y := tx+dx, ty+dy
+					if m.Walkable(x, y) && m.BldAt(x, y) < 0 && !w.objAt(m, x, y) {
+						o := w.put(m, OForage, x, y, 0, 0, forageSprite(IEgg))
+						o.Var, o.Name = int(IEgg), Items[IEgg].Name
+						return
+					}
+				}
+			}
+		}
+		return
+	}
+	if crate := w.objNamedKind(w.Over, OCrate, 32, 59); crate != nil && crate.Items != nil {
+		crate.Items[IEgg]++
+	}
+}
+
+// keeperName: who a hen belongs to (the farm's, if nobody in particular).
+func (w *World) keeperName(p *Pet) string {
+	if p.Owner != 0 {
+		if a := w.actorByID(p.Owner); a != nil {
+			return firstName(a.Name)
+		}
+	}
+	return "Gil"
+}
+
+// placeFarmHens lets Gil's hens out at the farmhouse.
+func (w *World) placeFarmHens(m *Map) {
+	gil := w.ByName["Gil Barrow"]
+	var farm *Building
+	for _, b := range w.Buildings {
+		if b.Kind == BFarmhouse && b.Map == m {
+			farm = b
+		}
+	}
+	if farm == nil {
+		return
+	}
+	ox, oy := farm.Outside()
+	n := 0
+	for r := 1; r < 5 && n < 3; r++ {
+		for _, d := range [][2]int{{r, 1}, {-r, 1}, {r, 2}, {-r, 2}} {
+			x, y := ox+d[0], oy+d[1]
+			if n < 3 && m.Walkable(x, y) && m.BldAt(x, y) < 0 {
+				cx, cy := tileCenter(x, y)
+				h := w.SpawnPet(m, cx, cy, PetHen, n%2)
+				h.Pet.PetName = petSpeciesList[PetHen].Names[n]
+				if gil != nil {
+					h.Pet.Owner = gil.ID
+				}
+				n++
+			}
+		}
+	}
+}
+
+// BuyHen: Gil sells a laying hen to anyone with a home and a garden.
+func (w *World) BuyHen(p *Actor) string {
+	b := w.petHome()
+	if b == nil || b.Kind == BTavern {
+		return "A hen needs a yard to scratch about in. Get yourself a house first."
+	}
+	hens := 0
+	for _, a := range w.PlayerPets() {
+		if a.Pet.Kind == PetHen {
+			hens++
+		}
+	}
+	if hens >= 6 {
+		return "Six is plenty for one yard. Any more and they'll be roosting on your roof."
+	}
+	const price = 25
+	if p.Coins < price {
+		return "Twenty-five coins for a good layer. Come back when you have it."
+	}
+	ox, oy := b.Outside()
+	x, y := tileCenter(ox+1+hens%3, oy+1+hens/3)
+	p.Coins -= price
+	if gil := w.ByName["Gil Barrow"]; gil != nil {
+		gil.Coins += price
+	}
+	h := w.SpawnPet(b.Map, x, y, PetHen, w.amb().Intn(2))
+	h.Pet.Owner = p.ID
+	h.Pet.PetName = petSpeciesList[PetHen].Names[w.amb().Intn(len(petSpeciesList[PetHen].Names))]
+	h.Name = h.Pet.PetName
+	w.Sound("cluck", h)
+	return "There you are: " + h.Pet.PetName + ", a fine layer. Scatter her some grain each day and she'll keep you in eggs. She'll scratch about your yard."
 }

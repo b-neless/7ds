@@ -267,6 +267,7 @@ func GenerateWorld(seed uint64) *World {
 	w.applySeason(true)
 	w.openLedgers()
 	w.spawnStrays(m)
+	w.placeFarmHens(m)
 	w.placeBoats(m)
 	w.placeCart(m)
 	w.placeAllotment(m)
