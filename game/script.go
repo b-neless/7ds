@@ -1113,6 +1113,24 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		w.flySkein(p)
 		ticks(400)
 		shot("b3_geese")
+		// autumn: apples on the same trees
+		for w.Season() != 2 {
+			w.Clock += 1440
+		}
+		w.applySeason(true)
+		w.syncApples()
+		if tree != nil {
+			w.Teleport(p, w.Over, tree.X+40, tree.Y+24)
+			p.Dir = DirLeft
+			g.Cam.init = false
+			ticks(60)
+			shot("b4_apples")
+			w.Teleport(p, w.Over, tree.X+6, tree.Y+20)
+			p.Dir = DirUp
+			w.Toast(w.PickApples(p, tree), 0xd0e8a0)
+			ticks(20)
+			shot("b5_picked")
+		}
 	case "market":
 		// the plaza on a market morning, and your own stall
 		pd := NewPlayerData()

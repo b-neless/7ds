@@ -144,6 +144,7 @@ func (g *Game) attach(w *World) {
 	w.ducksDay()
 	w.applySeason(true)
 	w.syncHomeFire()
+	w.syncApples()
 	w.clearShopFloors()
 	w.syncLamps()
 	w.Sfx = g.playSfx

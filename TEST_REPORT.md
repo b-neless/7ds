@@ -177,6 +177,7 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | On a windy day a child goes out with a kite, launches it and flies it high on its line, and puts it away after | `TestKiteFlying` | **Passed** |
 | A child at the riverbank skims stones: splashes land out on the water | `TestSkimmingStones` | **Passed** |
 | Hoops roll with their child; daisy chains in the spring meadow; no games in the rain | `TestHoopsAndDaisies` | **Passed** |
+| No apples in spring; in autumn the trees show red fruit, a pick gives 3-4 once a day, the tree is bare till morning; children go scrumping | `TestApplePicking` | **Passed** |
 | A thrown stick flies, the dog fetches it back and is fonder of you; cats won't; not indoors | `TestFetch` | **Passed** |
 | Sitting on a bench and waiting until evening runs the world for nine hours; you stay seated and get hungrier | `TestWaitOnABench` | **Passed** |
 | No waiting with a wolf beside you | `TestNoWaitingInDanger` | **Passed** |

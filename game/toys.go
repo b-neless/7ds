@@ -34,6 +34,10 @@ func (w *World) childGame(a *Actor) *Activity {
 	}
 	r := w.Rng
 	switch {
+	case w.applesOn() && r.Chance(0.3):
+		if act := w.planScrumping(a); act != nil {
+			return act
+		}
 	case wt.Wind >= 0.4 && r.Chance(0.55):
 		return w.planKite(a)
 	case s <= 1 && r.Chance(0.25):

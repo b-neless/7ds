@@ -617,6 +617,10 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 			return "The river's frozen"
 		}
 		return "Fish"
+	case OTree:
+		if isAppleTree(o) && w.applesOn() && !w.picked(o) {
+			return "Pick apples"
+		}
 	case OIceHole:
 		return "Fish through the ice"
 	case OForage:
@@ -812,6 +816,8 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		return "fish"
 	case OIceHole:
 		return "icefish"
+	case OTree:
+		return w.PickApples(a, o)
 	case OForage:
 		return w.PickForage(a, o)
 	case OStage:

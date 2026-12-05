@@ -499,7 +499,8 @@ type World struct {
 	groundWet      float64     // 0..1: how muddy the paths are after rain
 	shallows       []int32     // where the Wend runs shallow, as the world was made (winterice.go)
 	deeps          []int32     // and where it runs deep
-	appleTrees     []*Object   // for the spring blossom
+	appleTrees     []*Object   // for the spring blossom and the autumn apples
+	applePicked    map[int]int // tree ID: the day it was picked (day+1)
 	approachCool   int         // game minutes before anyone else comes over
 	thunderIn      float64     // seconds until the thunder of a distant flash
 	trees          map[*Map][]*Object

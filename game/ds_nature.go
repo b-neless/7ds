@@ -29,7 +29,9 @@ func treePlant(kind int) int {
 }
 
 var birchAutumn = [4]uint32{e.Hex(0x8a6a1a), e.Hex(0xc09a2a), e.Hex(0xe0c040), e.Hex(0xf8e070)}
-var appleAutumn = [4]uint32{e.Hex(0x7a4a1a), e.Hex(0xa8702a), e.Hex(0xc8963a), e.Hex(0xe8c060)}
+
+// apple leaves hang on green-gold into the autumn, so the fruit shows red
+var appleAutumn = [4]uint32{e.Hex(0x4a5a1c), e.Hex(0x6e7e28), e.Hex(0x96a03a), e.Hex(0xc4c45a)}
 var snowRamp = [4]uint32{e.Hex(0x5a6a72), e.Hex(0x9aaab4), e.Hex(0xdce6f0), e.Hex(0xffffff)}
 
 // seasonal returns the art to draw this season, in art pixels.
