@@ -3,6 +3,7 @@ package game
 import (
 	"fmt"
 	"math"
+	"sort"
 	"strings"
 )
 
@@ -158,6 +159,7 @@ func (w *World) cartTrade(dm float64) {
 				goods = append(goods, id)
 			}
 		}
+		sort.Slice(goods, func(i, j int) bool { return goods[i] < goods[j] })
 		if len(goods) == 0 || !w.amb().Chance(dm*0.06) {
 			continue
 		}

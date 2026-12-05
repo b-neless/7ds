@@ -351,6 +351,7 @@ type Step struct {
 	B     *Building
 	Item  ItemID
 	Who   *Actor
+	Lost  func(w *World, a *Actor) // a follow whose quarry left B: what's done instead
 	begun bool
 }
 

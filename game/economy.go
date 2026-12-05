@@ -2,6 +2,7 @@ package game
 
 import (
 	"math"
+	"sort"
 	"strings"
 
 	e "github.com/b-neless/7ds/engine"
@@ -136,12 +137,24 @@ func (w *World) payOwner(b *Building, amt int) {
 }
 
 // restock trickles goods back onto a shop's shelves from its back room.
+// (In item order: the world's dice must fall the same way every time a
+// seed is played.)
 func (w *World) restock(b *Building) {
-	for id, t := range b.StockTarget {
-		if b.Stock[id] < t && w.Rng.Chance(0.25) {
+	for _, id := range sortedItems(b.StockTarget) {
+		if b.Stock[id] < b.StockTarget[id] && w.Rng.Chance(0.25) {
 			b.Stock[id]++
 		}
 	}
+}
+
+// sortedItems: a map's item keys in order.
+func sortedItems[V any](m map[ItemID]V) []ItemID {
+	out := make([]ItemID, 0, len(m))
+	for id := range m {
+		out = append(out, id)
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i] < out[j] })
+	return out
 }
 
 // ShopKeeper returns whoever is minding a shop right now (for player trade).
@@ -234,7 +247,6 @@ func (w *World) newDay() {
 		w.windfall() // branches down all through the woods
 	}
 	w.forecastDay()
-	w.wildlifeDay(false)
 	w.ducksDay()
 	w.goalsDay()
 	if w.WeekDay() == 0 {

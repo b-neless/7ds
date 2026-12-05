@@ -690,6 +690,17 @@ func (w *World) runActivity(a *Actor, dt, dm float64) {
 			act.Failed = true
 			return
 		}
+		if st.B != nil && w.BuildingAt(t.Map, t.X, t.Y) != st.B {
+			// they've gone: no chasing them home
+			if st.Lost != nil {
+				st.Lost(w, a)
+				a.HasGoal = false
+				next()
+				return
+			}
+			act.Failed = true
+			return
+		}
 		act.T += dm
 		if !a.HasGoal || act.T > 1.5 || st.Map != t.Map {
 			act.T = 0

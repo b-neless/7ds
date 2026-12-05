@@ -1893,11 +1893,12 @@ type JournalMenu struct {
 	l         list
 	chron     []*HistEntry
 	codexKeys []string
+	beasts    []int
 	letters   []int
 	checked   bool
 }
 
-var journalTabs = []string{"Quests", "People", "Calendar", "Cases", "Codex", "Chronicle", "Rumours", "Family", "Deeds", "Letters"}
+var journalTabs = []string{"Quests", "People", "Calendar", "Cases", "Codex", "Bestiary", "Chronicle", "Rumours", "Family", "Deeds", "Letters"}
 
 // journal tab indices
 const (
@@ -1906,6 +1907,7 @@ const (
 	jtCalendar
 	jtCases
 	jtCodex
+	jtBestiary
 	jtChronicle
 	jtRumours
 	jtFamily
@@ -1913,7 +1915,7 @@ const (
 	jtLetters
 )
 
-const jtabW = 55
+const jtabW = 50
 
 func (m *JournalMenu) Name() string { return "journal" }
 func (m *JournalMenu) Update(g *Game) bool {
@@ -2012,6 +2014,8 @@ func (m *JournalMenu) rows(g *Game) []string {
 		}
 	case jtCodex:
 		r, m.codexKeys = codexEntries(w.Player.P.Codex)
+	case jtBestiary:
+		r, m.beasts = w.bestiaryRows()
 	case jtRumours:
 		rs := w.Player.P.Rumours
 		for i := len(rs) - 1; i >= 0; i-- {
@@ -2214,6 +2218,23 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 		}
 		for i, l := range e.Wrap(about, 290) {
 			fb.Text(dx, 96+i*10, l, uiInk, 1)
+		}
+	case jtBestiary:
+		fb.Text(dx, 72, "The creatures of the country, as you've met them.", uiInk2, 1)
+		if m.l.sel < len(m.beasts) {
+			title, lines := w.bestiaryPage(m.beasts[m.l.sel])
+			fb.Text(dx, 88, title, uiSel, 1)
+			y := 100
+			for _, para := range lines {
+				for _, l := range e.Wrap(para, 290) {
+					if y > 330 {
+						break
+					}
+					fb.Text(dx, y, l, uiInk, 1)
+					y += 10
+				}
+				y += 3
+			}
 		}
 	case jtRumours:
 		fb.Text(dx, 72, "What you've heard, and how.", uiInk2, 1)

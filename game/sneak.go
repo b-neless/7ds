@@ -89,8 +89,8 @@ func (w *World) Pickpocket(p, b *Actor) string {
 		take := min(b.Coins, 3+w.amb().Intn(10))
 		if take <= 0 {
 			// nothing in the purse: a little something from the pocket
-			for id, c := range b.Inv.Items {
-				if c > 0 && Items[id] != nil && Items[id].Cat != CatQuest {
+			for _, id := range sortedItems(b.Inv.Items) {
+				if c := b.Inv.Items[id]; c > 0 && Items[id] != nil && Items[id].Cat != CatQuest {
 					b.Inv.Take(id, 1)
 					p.Inv.Add(id, 1)
 					w.markStolen(id, 1)

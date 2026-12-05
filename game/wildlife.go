@@ -67,6 +67,9 @@ type Wildlife struct {
 	chargeT, cool float64 // a boar's charge, and its breather after one
 	runT          float64 // seconds it's been running (it tires)
 	from          *Actor  // what it's running from
+	Rec           int32   // the animal it is (ecolive.go)
+	recRegion     int
+	Wary          float64 // its learned fear of people
 }
 
 func init() {
@@ -240,8 +243,12 @@ func (w *World) updateWildlife(dt float64) {
 		if sp.Charge > 0 && w.boarTurn(a, p, sp, dt) {
 			continue
 		}
-		// bolt from anyone close (riding horses spook them too), or a wolf
-		if th := w.threatTo(a, sp.Flee); th != nil {
+		// bolt from anyone close (riding horses spook them too), or a wolf;
+		// an animal that has learned to fear people bolts sooner
+		if th := w.threatTo(a, sp.Flee*(1+0.8*wl.Wary)); th != nil {
+			if wl.fleeT <= 0 && th == p {
+				w.ecoStartled(a)
+			}
 			wl.fleeT = 2.5
 			wl.from = th
 		}
@@ -339,6 +346,7 @@ func (w *World) boarTurn(a, p *Actor, sp *wildSpecies, dt float64) bool {
 // killWild: a hunted creature falls; the hunter takes what it gives.
 func (w *World) killWild(src, t *Actor) {
 	t.Removed = true
+	w.ecoDied(t, src)
 	w.Emit(t.Map, PDust, t.X, t.Y, 4, 10, 0x9a8a7a)
 	if src == nil || src != w.Player {
 		return

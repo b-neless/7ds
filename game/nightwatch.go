@@ -33,10 +33,11 @@ func (w *World) watchCall(h int) string {
 	return when + ", and all's well!"
 }
 
-// wolvesAbout: wolves near the village tonight.
+// wolvesAbout: wolves near the village tonight (a raid, or wolves come in
+// close; the packs out in the far woods are no news).
 func (w *World) wolvesAbout() bool {
 	for _, a := range w.Actors {
-		if a.Wolf != nil && !a.Removed && a.HP > 0 && a.Map == w.Over && dist(a.X, a.Y, 60*TS, 45*TS) < 40*TS {
+		if a.Wolf != nil && !a.Removed && a.HP > 0 && a.Map == w.Over && (a.Mon != nil && a.Mon.Raid || dist(a.X, a.Y, 60*TS, 45*TS) < 24*TS) {
 			return true
 		}
 	}

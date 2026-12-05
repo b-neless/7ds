@@ -966,6 +966,58 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.UI.open(&JournalMenu{tab: jtRumours})
 		ticks(4)
 		shot("ru2_rumours_page")
+	case "bestiary":
+		// a warren and its rabbits, then the bestiary
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		w.Clock = float64(int(w.Clock/1440))*1440 + 10*60
+		var home *Object
+		for _, o := range w.Over.Objects {
+			if o.Kind == OAnimalHome && o.Var == int(HomeWarren) && w.treesNear(o.TX, o.TY-1, 1) == 0 {
+				home = o
+				break
+			}
+		}
+		if home == nil {
+			return fmt.Errorf("no warren in the valley")
+		}
+		w.Teleport(p, w.Over, home.X-TS, home.Y+2*TS)
+		g.Cam.init = false
+		ticks(90)
+		shot("be0_warren_alone")
+		// the warren's own rabbits come out (its real ones)
+		out := 0
+		for _, an := range w.Eco.Animals {
+			if out < 3 && an.alive() && an.Home != 0 && w.homeObjs[an.Home] == home && !w.Eco.youngAtHome(an) {
+				a := w.SpawnWild(w.Over, home.X+float64(out*2-1)*TS, home.Y+float64(out%2)*TS*0.7, WildRabbit)
+				a.Wild.Rec = an.ID
+				w.recLook(a, an)
+				out++
+			}
+		}
+		ticks(30)
+		w.homeLook(home)
+		shot("be1_warren")
+		w.beastDiscover("deer", "seen")
+		w.beastDiscover("wolf", "heard")
+		w.beastWitness("deer", "Saw two does with fawns at the edge of the North Woods.")
+		w.Messages = nil
+		jm := &JournalMenu{tab: jtBestiary}
+		g.UI.open(jm)
+		ticks(2)
+		jm.l.sel = 4 // rabbit, alphabetically
+		ticks(2)
+		shot("be2_bestiary")
+		jm.l.sel = 1
+		ticks(2)
+		shot("be3_bestiary_heard")
+		jm.l.sel = 6
+		ticks(2)
+		shot("be4_bestiary_deer")
 	case "grinder":
 		// the knife-grinder's day in the square
 		pd := NewPlayerData()

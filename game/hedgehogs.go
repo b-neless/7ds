@@ -69,7 +69,12 @@ func (w *World) hedgehogTick() {
 		return
 	}
 	if x, y, ok := w.hedgehogSpot(); ok {
-		w.SpawnWild(w.Over, x, y, WildHedgehog)
+		// one of the hedgehogs that really lives in this part of the valley
+		if an := w.unshownRec("hedgehog", w.ecoRegionAt(w.Over, x, y)); an != nil {
+			a := w.SpawnWild(w.Over, x, y, WildHedgehog)
+			a.Wild.Rec, a.Wild.recRegion = an.ID, int(an.Region)
+			w.recLook(a, an)
+		}
 	}
 }
 

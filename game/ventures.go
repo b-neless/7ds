@@ -107,8 +107,8 @@ func (w *World) everydayShopping() {
 			if !w.Rng.Chance(chance) {
 				continue
 			}
-			for id, n := range b.Stock {
-				if n <= 0 {
+			for _, id := range sortedItems(b.Stock) {
+				if n := b.Stock[id]; n <= 0 {
 					continue
 				}
 				price := w.Price(b, id, true)

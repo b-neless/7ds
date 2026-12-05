@@ -53,7 +53,7 @@ func TestBoarsCharge(t *testing.T) {
 	}
 	// boars live in the deep woods, away from the village
 	n := 0
-	w.wildlifeDay(true)
+	w.ecoSync()
 	for _, a := range w.Actors {
 		if a.Wild != nil && !a.Removed && a.Wild.Kind == WildBoar {
 			n++

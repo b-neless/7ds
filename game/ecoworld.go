@@ -55,24 +55,32 @@ func (w *World) attachEco() {
 	ec.index()
 	ec.place = w.placeAnimalHome
 	ec.unplace = w.unplaceAnimalHome
+	w.placeHomes()
 }
 
-// ecoDay brings the animals up to today.
+// ecoDay brings the animals up to today: the valley's land is measured
+// afresh (felled woods feed fewer deer), the days are lived, and the map
+// catches up.
 func (w *World) ecoDay() {
 	ec := w.eco()
+	if ec.Day < w.dayIndex()+ec.Epoch {
+		trees := treesOfMap(w.Over)
+		for _, r := range ec.Regions {
+			if r.Valley {
+				r.measure(w.Over, trees)
+			}
+		}
+	}
 	for ec.Day < w.dayIndex()+ec.Epoch {
 		ec.Step()
 	}
+	w.placeHomes()
+	w.ecoSync()
 }
-
-// placeAnimalHome / unplaceAnimalHome: a home's place on the map (filled in
-// by the live layer).
-func (w *World) placeAnimalHome(h *AnimalHome)   {}
-func (w *World) unplaceAnimalHome(h *AnimalHome) {}
 
 // clone: a deep copy, so one grown country can seed many worlds.
 func (ec *Eco) clone() *Eco {
-	c := &Eco{Day: ec.Day, Epoch: ec.Epoch, Rng: ec.Rng, NextID: ec.NextID, Extinct: map[string]int{}, Gone: map[string]int{}}
+	c := &Eco{Day: ec.Day, Epoch: ec.Epoch, Clim: ec.Clim, Rng: ec.Rng, NextID: ec.NextID, Extinct: map[string]int{}, Gone: map[string]int{}}
 	for k, v := range ec.Extinct {
 		c.Extinct[k] = v
 	}
@@ -97,12 +105,10 @@ func (ec *Eco) clone() *Eco {
 		c.Homes = append(c.Homes, &nh)
 	}
 	for _, y := range ec.History {
-		ny := *y
-		c.History = append(c.History, &ny)
+		c.History = append(c.History, y.clone())
 	}
 	if ec.year != nil {
-		ny := *ec.year
-		c.year = &ny
+		c.year = ec.year.clone()
 	}
 	c.index()
 	return c
@@ -112,6 +118,7 @@ func (ec *Eco) clone() *Eco {
 type EcoSave struct {
 	Day     int
 	Epoch   int
+	Clim    EcoClimate
 	Rng     uint64
 	NextID  int32
 	Regions []EcoRegionSave
@@ -134,7 +141,7 @@ type EcoRegionSave struct {
 }
 
 func (ec *Eco) save() *EcoSave {
-	s := &EcoSave{Day: ec.Day, Epoch: ec.Epoch, Rng: ec.Rng.S, NextID: ec.NextID, Animals: ec.Animals, Homes: ec.Homes, History: ec.History,
+	s := &EcoSave{Day: ec.Day, Epoch: ec.Epoch, Clim: ec.Clim, Rng: ec.Rng.S, NextID: ec.NextID, Animals: ec.Animals, Homes: ec.Homes, History: ec.History,
 		Year: ec.year, Extinct: ec.Extinct, Gone: ec.Gone, Log: ec.Log}
 	for _, r := range ec.Regions {
 		s.Regions = append(s.Regions, EcoRegionSave{Grass: r.Grass, Browse: r.Browse, Bugs: r.Bugs, Pond: r.Pond, Carrion: r.Carrion,
@@ -145,11 +152,13 @@ func (ec *Eco) save() *EcoSave {
 
 // loadEco: the animals as they were saved, on this world's land.
 func (w *World) loadEco(s *EcoSave) {
+	w.clearEcoMap()
 	if s == nil {
 		w.Eco = nil // an older save: the country grows anew
+		w.eco()
 		return
 	}
-	ec := &Eco{Day: s.Day, Epoch: s.Epoch, NextID: s.NextID, Animals: s.Animals, Homes: s.Homes, History: s.History, year: s.Year,
+	ec := &Eco{Day: s.Day, Epoch: s.Epoch, Clim: s.Clim, NextID: s.NextID, Animals: s.Animals, Homes: s.Homes, History: s.History, year: s.Year,
 		Extinct: s.Extinct, Gone: s.Gone, Log: s.Log}
 	ec.Rng.S = s.Rng
 	ec.Regions = buildRegions(w.Over, treesOfMap(w.Over))
@@ -211,4 +220,12 @@ func (sd *SaveData) ecoData() (*EcoSave, error) {
 	}
 	sd.eco = es
 	return es, nil
+}
+
+func (y *EcoYear) clone() *EcoYear {
+	n := *y
+	cp := func(s []int) []int { return append([]int(nil), s...) }
+	n.Pop, n.Valley, n.Births, n.Starved, n.Killed = cp(y.Pop), cp(y.Valley), cp(y.Births), cp(y.Starved), cp(y.Killed)
+	n.Old, n.Ill, n.Hunted, n.Other = cp(y.Old), cp(y.Ill), cp(y.Hunted), cp(y.Other)
+	return &n
 }

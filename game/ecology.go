@@ -71,9 +71,10 @@ type SpeciesDef struct {
 	Conceive                 float64 // daily chance a ready female conceives
 	AdultMort, JuvMort       float64 // background deaths a year
 	Hibernates               bool
-	Migrates                 bool // leaves frozen water in winter
-	OnlyAlphas               bool // only the pack's leading pair breeds
-	Range                    int  // how many regions out it hunts
+	Migrates                 bool    // leaves frozen water in winter
+	OnlyAlphas               bool    // only the pack's leading pair breeds
+	Range                    int     // how many regions out it hunts
+	Forage                   float64 // a hunter's fallback: the share of its need it can find in worms, beetles and berries
 	Disperse                 float64
 	Speed                    float64 // how well it escapes (prey)
 	Crowd                    float64 // per habitat unit before crowding brings disease
@@ -110,8 +111,8 @@ var Species = []*SpeciesDef{
 		Prey:   map[string]float64{"vole": 1.6, "rabbit": 1, "duck": 0.15},
 		Meadow: 1, Forest: 0.7, Gardens: 0.3, Home: HomeEarth, Social: "pair", GroupMax: 9, Need: 0.32, Lifespan: 8, Maturity: 0.9,
 		Breed: [4]bool{false, false, false, true}, Gestation: 6, Litter: [2]int{3, 6}, Wean: 8, Gap: 40, Conceive: 0.4,
-		AdultMort: 0.15, JuvMort: 0.35, Disperse: 0.6, Crowd: 0.004, Live: -1,
-		Desc: "Hunts voles and rabbits on the meadows and raids the ducks' nests in spring. A pair holds a stretch of country and raises its cubs in an earth dug into a bank."},
+		AdultMort: 0.15, JuvMort: 0.35, Disperse: 0.6, Crowd: 0.004, Forage: 0.7, Live: -1,
+		Desc: "Hunts voles and rabbits on the meadows and raids the ducks' nests in spring; when they're scarce it gets by on earthworms, beetles and berries. A pair holds a stretch of country and raises its cubs in an earth dug into a bank."},
 	{Key: "hedgehog", Name: "Hedgehog", Plural: "hedgehogs", Class: "Mammal", Diet: DietInsects, Meadow: 0.7, Forest: 0.5, Gardens: 1,
 		Home: HomeNest, Social: "solitary", GroupMax: 6, Need: 0.06, Meat: 0.3, Lifespan: 7, Maturity: 0.9,
 		Breed: [4]bool{true, true, false, false}, Gestation: 4, Litter: [2]int{3, 5}, Wean: 5, Gap: 40, Conceive: 0.25,
@@ -218,19 +219,30 @@ type EcoRegion struct {
 	Carrion                       float64 // meat lying dead out here
 }
 
+// EcoClimate: what kind of year it is. Some summers are droughts, some
+// winters are hard; some autumns the oaks and beeches drop a mast of nuts.
+type EcoClimate struct {
+	Summer float64 // growth in spring and summer, 1 a fair year (0.55 a drought)
+	Winter float64 // the winter's bite, 1 an ordinary one (1.5+ a hard winter)
+	Mast   bool    // a mast autumn
+}
+
 // EcoYear: how a year went, species by species.
 type EcoYear struct {
 	Year                         int
 	Pop, Valley                  []int
 	Births, Starved, Killed, Old []int
 	Ill, Hunted, Other           []int
-	Grass                        float64
+	Grass                        float64 // the year's mean standing food, all regions
+	Browse, Bugs, Pond, Carrion  float64 `json:",omitempty"`
+	Clim                         EcoClimate
 }
 
 // Eco: the whole living country.
 type Eco struct {
 	Day      int
-	Epoch    int // the country day on the world\'s day 0
+	Epoch    int        // the country day on the world's day 0
+	Clim     EcoClimate // this year's weather, as the animals feel it
 	Rng      e.Rand
 	Regions  []*EcoRegion
 	Animals  []*Animal
@@ -247,6 +259,7 @@ type Eco struct {
 	unplace  func(*AnimalHome)
 	packs    map[int32][]*Animal // today's packs
 	cen      census
+	scratch  []*Animal
 }
 
 func (ec *Eco) index() {

@@ -284,13 +284,13 @@ func GenerateWorld(seed uint64) *World {
 	w.placeCart(m)
 	w.placeAllotment(m)
 	w.spawnForage()
-	w.wildlifeDay(true)
 	w.placeWashingLines(w.Over) // last, so nothing generated before it changes
 	w.placeFarmSheep(w.Over)
 	w.placeHayMeadow(w.Over)
 	w.applyHay()
 	w.noteWaters()
 	w.notePlain()
+	w.ecoDay() // the country's animals, and the valley's share of them on the map
 	return w
 }
 

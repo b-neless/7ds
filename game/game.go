@@ -147,6 +147,7 @@ func (g *Game) attach(w *World) {
 	w.syncHomeFire()
 	w.syncApples()
 	w.applyHay()
+	w.ecoDay()
 	w.clearShopFloors()
 	w.syncLamps()
 	w.Sfx = g.playSfx
@@ -381,6 +382,7 @@ func (w *World) Step(dt float64) {
 		w.grinderTick()
 		w.hedgehogTick()
 		w.swallowsTick()
+		w.ecoTick()
 	}
 	w.ceremoniesTick()
 	w.updateRare(dt)

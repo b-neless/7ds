@@ -36,9 +36,10 @@ func (w *World) ducksDay() {
 	if len(ducks) >= duckCap || len(w.shallows)+len(w.deeps) == 0 {
 		return
 	}
+	// the valley's own mallards, each on the water of its part of the valley
 	r := w.amb()
-	for tries := 0; tries < 20 && len(ducks) < duckCap; tries++ {
-		all := append(append([]int32{}, w.shallows...), w.deeps...)
+	all := append(append([]int32{}, w.shallows...), w.deeps...)
+	for tries := 0; tries < 40 && len(ducks) < duckCap; tries++ {
 		i := all[r.Intn(len(all))]
 		cx, cy := tileCenter(int(i)%m.W, int(i)/m.W)
 		if !duckWater(m, cx, cy) {
@@ -47,13 +48,20 @@ func (w *World) ducksDay() {
 		if p := w.Player; p != nil && p.Map == m && dist(p.X, p.Y, cx, cy) < 8*TS {
 			continue // not right in front of you
 		}
+		rg := w.ecoRegionAt(m, cx, cy)
 		n := 2 + r.Intn(2)
 		for k := 0; k < n && len(ducks) < duckCap; k++ {
 			x, y := cx+r.FRange(-20, 20), cy+r.FRange(-12, 12)
-			if duckWater(m, x, y) {
-				d := w.SpawnWild(m, x, y, WildDuck)
-				ducks = append(ducks, d)
+			if !duckWater(m, x, y) {
+				continue
 			}
+			an := w.unshownRec("duck", rg)
+			if an == nil {
+				break // no more ducks on this stretch
+			}
+			d := w.SpawnWild(m, x, y, WildDuck)
+			d.Wild.Rec, d.Wild.recRegion = an.ID, rg
+			ducks = append(ducks, d)
 		}
 	}
 }

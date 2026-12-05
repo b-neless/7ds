@@ -299,7 +299,12 @@ func (w *World) serveSteps(a *Actor, b *Building) []*Step {
 			a.Carry = ord.Item
 			return true
 		}),
-		{Kind: SFollow, Who: p, Dur: 30, Fx: func(w *World, a *Actor) bool {
+		{Kind: SFollow, Who: p, Dur: 30, B: b, Lost: func(w *World, a *Actor) {
+			// they went before it came: back on the shelf
+			a.Carry = INone
+			b.Stock[ord.Item]++
+			ord.Gone = true
+		}, Fx: func(w *World, a *Actor) bool {
 			a.Carry = INone
 			if ord.Gone || p.Removed {
 				b.Stock[ord.Item]++
@@ -345,7 +350,7 @@ func (w *World) innLoop(_ *World, a *Actor) []*Step {
 		// visit a seated patron for a chat
 		for _, p := range w.Actors {
 			if p.Seat != nil && p.Seat.Bld == b.ID && p != a && p.NPC != nil {
-				return []*Step{{Kind: SFollow, Who: p, Dur: 20}, useTick(AnTalk, HNone, 6, func(w *World, a *Actor, dm float64) {
+				return []*Step{{Kind: SFollow, Who: p, Dur: 20, B: b}, useTick(AnTalk, HNone, 6, func(w *World, a *Actor, dm float64) {
 					if a.BubbleT <= 0 && w.Rng.Chance(dm*0.4) {
 						a.Say(w.smallTalk(a, p), 3)
 					}

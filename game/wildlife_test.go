@@ -49,21 +49,20 @@ func TestWildlifeAndHunting(t *testing.T) {
 	if p.Inv.Count(IVenison) != 2 || p.Inv.Count(IDeerHide) != 1 {
 		t.Fatal("a deer gives venison and a hide")
 	}
-	// the valley recovers a little each day
-	before := 0
-	for _, a := range w.Actors {
-		if a.Wild != nil && !a.Removed {
-			before++
+	// each was a real animal, and it's dead: nothing puts it back
+	for _, a := range []*Actor{rabbit, deer} {
+		an := w.Eco.Animal(a.Wild.Rec)
+		if an == nil || an.alive() || an.Cause != "hunted" {
+			t.Fatalf("the %s's record wasn't killed: %+v", a.Name, an)
 		}
 	}
-	w.wildlifeDay(false)
-	after := 0
+	w.ecoSync()
 	for _, a := range w.Actors {
-		if a.Wild != nil && !a.Removed {
-			after++
+		if a.Wild != nil && !a.Removed && (a.Wild.Rec == rabbit.Wild.Rec || a.Wild.Rec == deer.Wild.Rec) {
+			t.Fatal("a dead animal is back on the map")
 		}
 	}
-	if after <= before {
-		t.Fatal("no new wildlife after a day")
+	if n := w.beastNote("rabbit"); n == nil || n.Hunted != 1 {
+		t.Fatalf("the bestiary didn't note the rabbit: %+v", n)
 	}
 }

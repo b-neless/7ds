@@ -464,6 +464,7 @@ func (w *World) knockOut(src, t *Actor) {
 	switch {
 	case t.Mon != nil:
 		t.Removed = true
+		w.ecoDied(t, src)
 		w.Emit(t.Map, PDust, t.X, t.Y, 4, 18, 0x9a9a9a)
 		if t.Mon.Corrupt {
 			w.Emit(t.Map, PMagic, t.X, t.Y-10, 8, 20, 0xa060ff)
@@ -653,6 +654,8 @@ type Monster struct {
 	Prey                           *Actor
 	kill                           *Object
 	hungerT, feedT, sprintT, lookT float64
+	Rec                            int32 // the animal it is, for a real wolf (ecolive.go)
+	recRegion, raidHome            int
 }
 
 var wolfSheets map[int]*WolfSheet
@@ -909,6 +912,7 @@ func (w *World) updateMonster(a *Actor, dt float64) {
 		if m.T <= 0 {
 			if a.Map == w.Over && m.Raid {
 				a.Removed = true
+				w.raiderHome(a) // it runs for home
 			}
 			m.State = MWander
 			a.HP = math.Min(a.MaxHP, a.HP+10)
@@ -941,37 +945,44 @@ func (w *World) steer(a *Actor, x, y, speed, dt float64) {
 	a.Dir = dirFromVec(dx, dy)
 }
 
-// maintainWildlife keeps wolf packs roaming the woods and stages night raids.
+// maintainWildlife: the Hollowing's wolves, and the real packs' raids.
+// Grey wolves are the country's own animals (ecolive.go puts them on the
+// map); nothing here makes one. The hollow wolves are the blight's
+// creatures, not animals: they gather at the north-west den while the
+// Wardens are hunting them, and now and then walk the woods at night.
 func (w *World) maintainWildlife() {
-	count, raiders := 0, 0
+	hollow, raiders := 0, 0
 	for _, a := range w.Actors {
 		if a.Mon != nil && !a.Removed && a.Map == w.Over {
-			count++
+			if a.Mon.Corrupt {
+				hollow++
+			}
 			if a.Mon.Raid {
 				raiders++
 			}
 		}
 	}
 	dens := []pt{{8, 10}, {104, 12}, {100, 76}, {6, 72}}
-	if count-raiders < 7 {
-		d := dens[w.Rng.Intn(len(dens))]
-		x, y := tileCenter(d.X, d.Y)
-		if w.Over.Walkable(d.X, d.Y) && dist(x, y, w.Player.X, w.Player.Y) > 14*TS {
-			corrupt := w.Rng.Chance(0.25) || (w.questStage("main") == 4 && d == dens[0])
-			for i := 0; i < 2+w.Rng.Intn(2); i++ {
-				w.SpawnWolf(w.Over, x+w.Rng.FRange(-30, 30), y+w.Rng.FRange(-30, 30), corrupt, false, false)
+	h := w.Hour()
+	night := h > 21 || h < 4
+	st := w.questStage("main")
+	want, at := 0, dens[0]
+	switch {
+	case st == 3 || st == 4:
+		want = 3 // the hunt for the hollow-eyed wolves
+	case night && w.Rng.Chance(0.06):
+		want, at = 2, dens[w.Rng.Intn(len(dens))]
+	}
+	if hollow < want {
+		x, y := tileCenter(at.X, at.Y)
+		if w.Over.Walkable(at.X, at.Y) && dist(x, y, w.Player.X, w.Player.Y) > 14*TS {
+			for i := hollow; i < want; i++ {
+				w.SpawnWolf(w.Over, x+w.Rng.FRange(-30, 30), y+w.Rng.FRange(-30, 30), true, false, false)
 			}
 		}
 	}
-	// a raid on the farm, roughly every few nights
-	h := w.Hour()
-	if raiders == 0 && (h > 21 || h < 4) && w.Rng.Chance(0.12) && w.Day() > 1 {
-		x, y := tileCenter(38, 80)
-		for i := 0; i < 3; i++ {
-			wf := w.SpawnWolf(w.Over, x+w.Rng.FRange(-40, 40), y+w.Rng.FRange(-20, 20), w.Rng.Chance(0.3), false, true)
-			cx, cy := tileCenter(39, 64)
-			wf.Mon.HomeX, wf.Mon.HomeY = cx, cy
-		}
+	// a hungry pack comes down on the farm by night
+	if raiders == 0 && night && w.Day() > 1 && w.Rng.Chance(0.12) && w.packRaid() {
 		ev := w.NewEvent(EvWolves, nil, nil, "farm", 0.6, false)
 		if gil := w.ByName["Gil Barrow"]; gil != nil {
 			gil.NPC.Knows[ev.ID] = true
@@ -984,6 +995,7 @@ func (w *World) maintainWildlife() {
 		for _, a := range w.Actors {
 			if a.Mon != nil && a.Mon.Raid && dist(a.X, a.Y, w.Player.X, w.Player.Y) > 12*TS {
 				a.Removed = true
+				w.raiderHome(a)
 			}
 		}
 	}

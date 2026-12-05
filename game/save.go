@@ -204,7 +204,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 		}
 		sd.Tiles[m.ID] = base64.StdEncoding.EncodeToString(b)
 		for _, o := range m.Objects {
-			if o.Kind == ORockWall || o.Placed || o.hay {
+			if o.Kind == ORockWall || o.Placed || o.hay || o.Kind == OAnimalHome {
 				continue // rock walls are temporary; your furniture is saved apart
 			}
 			if o.Hidden || o.Kind == OCrop || o.Items != nil || o.HP != o.MaxHP || o.Owner == p {

@@ -348,11 +348,12 @@ const (
 	OIceHole
 	OWashLine
 	OWorm
+	OAnimalHome
 	NumObjKinds
 )
 
 var objNames = map[ObjKind]string{
-	OForage: "Forage", OMailbox: "Post box", OShrine: "Wayside shrine", OSnare: "Snare", OHive: "Beehive", OSnowman: "Snowman", OTreasure: "Turned earth", OCrock: "Preserving crock", OBrewBarrel: "Brewing barrel", OLostRing: "Something glinting", OCatTree: "A cat up a tree", OTrophy: "Trophy", OCarcass: "Carcass", OBedroll: "Bedroll", OScarecrow: "Scarecrow", OCrow: "Crow", OStick: "Stick", OFishTrap: "Fish trap", OWashstand: "Washstand", OBathtub: "Bathtub", OIceHole: "Ice hole", OWashLine: "Washing line", OWorm: "Earthworm",
+	OForage: "Forage", OMailbox: "Post box", OShrine: "Wayside shrine", OSnare: "Snare", OHive: "Beehive", OSnowman: "Snowman", OTreasure: "Turned earth", OCrock: "Preserving crock", OBrewBarrel: "Brewing barrel", OLostRing: "Something glinting", OCatTree: "A cat up a tree", OTrophy: "Trophy", OCarcass: "Carcass", OBedroll: "Bedroll", OScarecrow: "Scarecrow", OCrow: "Crow", OStick: "Stick", OFishTrap: "Fish trap", OWashstand: "Washstand", OBathtub: "Bathtub", OIceHole: "Ice hole", OWashLine: "Washing line", OWorm: "Earthworm", OAnimalHome: "Burrow",
 	OTree: "Tree", OBush: "Bush", ORock: "Boulder", OOre: "Ore vein", OStump: "Stump", OWell: "Well", OStall: "Market stall",
 	OCrate: "Crate", OBarrel: "Barrel", OBench: "Bench", OSign: "Signpost", ONotice: "Notice board", ODummy: "Training dummy",
 	OBed: "Bed", OTable: "Table", OChair: "Chair", OStool: "Stool", OCounter: "Counter", OKeg: "Keg", OHearth: "Hearth",
@@ -528,9 +529,11 @@ type World struct {
 	banks          []paddleBank          // the banks of the shallows, for paddling
 	derby          *derbyState           // the Wend Derby, on its day
 	Eco            *Eco                  // the country's animals (ecoworld.go)
-	galeDay        int                   // the last day (day+1) a gale blew
-	lastWatch      float64               // the clock when the watch last called the hour
-	Grinder        *Actor                // the knife-grinder, on his day
+	homeObjs       map[int32]*Object     // the valley's dens, warrens and nests on the map
+	ecoG           *ecoGrid
+	galeDay        int     // the last day (day+1) a gale blew
+	lastWatch      float64 // the clock when the watch last called the hour
+	Grinder        *Actor  // the knife-grinder, on his day
 	grindstone     *Object
 	grindServed    map[*Actor]bool
 	LegendCaught   bool // the Old King of the Wend has been landed

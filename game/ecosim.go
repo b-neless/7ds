@@ -3,6 +3,7 @@ package game
 import (
 	"fmt"
 	"math"
+	"sort"
 
 	e "github.com/b-neless/7ds/engine"
 )
@@ -159,20 +160,89 @@ var (
 	bugCap   = [4]float64{1, 1, 0.6, 0.05}
 )
 
-// grow: one day's growth of each food in a region.
-func (r *EcoRegion) grow(s int) {
+// grow: one day's growth of each food in a region, as the year allows.
+func (r *EcoRegion) grow(s int, cl EcoClimate) {
 	step := func(v, k, rate float64) float64 {
 		if v < k {
 			return v + rate*(k-v)
 		}
 		return v - 0.08*(v-k) // dying back as the season turns
 	}
-	r.Grass = step(r.Grass, r.Meadow*grassPerTile*growCap[s], growRate[s])
-	r.Browse = step(r.Browse, r.Forest*browsePerTile*growCap[s], growRate[s]*0.8)
-	r.Bugs = step(r.Bugs, r.bugsK()*bugCap[s], bugRate[s])
-	if !r.Frozen {
-		r.Pond = step(r.Pond, r.Water*pondPerTile*growCap[s], growRate[s])
+	cap, rate := growCap[s], growRate[s]
+	browse := 1.0
+	switch s {
+	case 0:
+		f := 0.5 + 0.5*cl.Summer // a dry spring is a poor one too
+		cap, rate = cap*f, rate*f
+	case 1:
+		cap, rate = cap*cl.Summer, rate*cl.Summer
+	case 2:
+		if cl.Mast {
+			browse = 1.35 // acorns and beech nuts on the woodland floor
+		}
+	case 3:
+		cap /= math.Max(0.6, cl.Winter*cl.Winter) // snow lies over the grass
 	}
+	r.Grass = step(r.Grass, r.Meadow*grassPerTile*cap, rate)
+	r.Browse = step(r.Browse, r.Forest*browsePerTile*cap*browse, rate*0.8)
+	bc := bugCap[s]
+	if s == 1 {
+		bc *= 0.6 + 0.4*cl.Summer
+	}
+	r.Bugs = step(r.Bugs, r.bugsK()*bc, bugRate[s])
+	if !r.Frozen {
+		r.Pond = step(r.Pond, r.Water*pondPerTile*cap, rate)
+	}
+}
+
+// freezes: whether a region's water is iced over on this day of winter.
+// The valley and the northern woods freeze every winter; in a hard one the
+// whole country does, and earlier.
+func (ec *Eco) freezes(rg *EcoRegion, sd int) bool {
+	w := ec.Clim.Winter
+	switch {
+	case w >= 1.4:
+		return sd >= iceFromDay-3
+	case rg.Valley || rg.Name == "the North Woods" || rg.Name == "the Deep Forest":
+		return sd >= iceFromDay-1 && (w >= 0.8 || sd >= iceFromDay+2)
+	}
+	return false
+}
+
+// newClimate: the year to come. Mostly fair; now and then a drought, a
+// hard winter or a mast.
+func (ec *Eco) newClimate() EcoClimate {
+	r := &ec.Rng
+	c := EcoClimate{Summer: 1 + (r.Float()+r.Float()+r.Float()-1.5)*0.18, Winter: 1 + (r.Float()+r.Float()+r.Float()-1.5)*0.3}
+	if r.Chance(0.08) {
+		c.Summer = r.FRange(0.55, 0.72) // a drought
+	}
+	if r.Chance(0.08) {
+		c.Winter = r.FRange(1.45, 1.85) // a hard winter
+	}
+	c.Summer = math.Max(0.5, math.Min(1.2, c.Summer))
+	c.Winter = math.Max(0.6, math.Min(1.9, c.Winter))
+	c.Mast = r.Chance(0.3) && !ec.Clim.Mast
+	return c
+}
+
+// Words: the year in a phrase ("a drought summer", "a hard winter").
+func (c EcoClimate) Words() []string {
+	var out []string
+	if c.Summer < 0.75 {
+		out = append(out, "a drought summer")
+	} else if c.Summer > 1.12 {
+		out = append(out, "a lush summer")
+	}
+	if c.Winter > 1.4 {
+		out = append(out, "a hard winter")
+	} else if c.Winter < 0.75 {
+		out = append(out, "a mild winter")
+	}
+	if c.Mast {
+		out = append(out, "a mast autumn")
+	}
+	return out
 }
 
 // --------------------------------------------------------------------------
@@ -348,10 +418,13 @@ func (ec *Eco) Step() {
 	if ec.year == nil || emod(day, DaysPerYear) == 0 {
 		ec.closeYear()
 	}
+	if ec.Clim.Summer == 0 {
+		ec.Clim = EcoClimate{Summer: 1, Winter: 1}
+	}
 	for _, rg := range ec.Regions {
 		rg.Carrion *= 0.9 // crows, foxes, rot
-		rg.Frozen = rg.Water > 0 && s == 3 && (rg.Valley || rg.Name == "the North Woods" || rg.Name == "the Deep Forest") && emod(day, DaysPerSeason) >= iceFromDay-1
-		rg.grow(s)
+		rg.Frozen = rg.Water > 0 && s == 3 && ec.freezes(rg, emod(day, DaysPerSeason))
+		rg.grow(s, ec.Clim)
 	}
 	c := &ec.cen
 	ec.takeCensus(c)
@@ -367,6 +440,15 @@ func (ec *Eco) Step() {
 	ec.settle(c, day)
 	ec.outbreaks(c, day)
 	ec.checkGone(c, day)
+	if y := ec.year; y != nil {
+		for _, rg := range ec.Regions {
+			y.Browse += rg.Browse / DaysPerYear
+			y.Bugs += rg.Bugs / DaysPerYear
+			y.Pond += rg.Pond / DaysPerYear
+			y.Carrion += rg.Carrion / DaysPerYear
+			y.Grass += rg.Grass / DaysPerYear
+		}
+	}
 	if emod(day, DaysPerSeason) == 5 {
 		ec.prune(day)
 	}
@@ -389,6 +471,10 @@ func eatShares(d Diet) [4]float64 {
 	return [4]float64{}
 }
 
+// huntMiss: the weight of finding nothing on a hunt (against each prey's
+// preference times how common it is)
+const huntMiss = 0.3
+
 const biteFrac = 0.3 // the most of the standing food the animals can get at in a day
 
 // needOf: what an animal eats today.
@@ -398,12 +484,19 @@ func (ec *Eco) needOf(a *Animal, day int) float64 {
 	if age < s.Wean {
 		return 0 // milk, or fed by the parents
 	}
-	n := s.Need * (0.75 + 0.5*float64(a.Genes.Size))
+	// big bodies and fast legs cost food; a thick coat is a burden in
+	// summer and a saving in winter
+	n := s.Need * (0.75 + 0.5*float64(a.Genes.Size)) * (0.9 + 0.2*float64(a.Genes.Speed))
 	if float64(age) < s.Maturity*DaysPerYear {
 		n *= 0.6
 	}
 	if a.Sex == 0 && a.LastBred > 0 && day-int(a.LastBred) < s.Wean {
 		n *= 1.5 // nursing
+	}
+	if ec.season(day) == 3 {
+		n *= (0.85 + 0.15*ec.Clim.Winter) * (1.15 - 0.3*float64(a.Genes.Coat)) // keeping warm
+	} else {
+		n *= 0.95 + 0.1*float64(a.Genes.Coat)
 	}
 	return n
 }
@@ -506,23 +599,72 @@ func (ec *Eco) feed(c *census, day, s int) {
 			if sp.Diet == DietHunter || sp.Aggregate {
 				continue
 			}
+			eaters := ec.scratch[:0]
 			for _, a := range c.in[ri][si] {
 				switch {
 				case sp.Hibernates && s == 3:
-					a.Fed = clamp32(a.Fed-0.012, 0, 1) // living on its fat
+					a.Fed = clamp32(a.Fed-float32(0.012*ec.Clim.Winter), 0, 1) // living on its fat
 				case day-int(a.Born) < sp.Wean:
 					if m := ec.Animal(a.Mother); m != nil && m.alive() {
 						a.Fed = clamp32(a.Fed+0.12*(m.Fed-0.4), 0, 1)
 					}
 				default:
-					gain := 0.1 * (sat[si] - 0.85)
-					if sp.Hibernates && s == 2 {
-						gain += 0.01 // fattening for winter
-					}
-					a.Fed = clamp32(a.Fed+float32(gain), 0, 1)
+					eaters = append(eaters, a)
 				}
 			}
+			ec.share(eaters, sat[si], day, s)
+			ec.scratch = eaters[:0]
 		}
+	}
+}
+
+// share: food that falls short isn't shared out evenly. The strongest
+// (grown, big, in good condition) eat their fill and the weakest go short,
+// so a lean year thins a population, starving the young and the poor and
+// driving them off to look elsewhere, rather than starving every animal at
+// once.
+func (ec *Eco) share(eaters []*Animal, sat float64, day, s int) {
+	if len(eaters) == 0 {
+		return
+	}
+	sp := Species[eaters[0].Sp]
+	feed := func(a *Animal, own float64) {
+		gain := 0.1 * (own - 0.85)
+		if sp.Hibernates && s == 2 {
+			gain += 0.01 // fattening for winter
+		}
+		a.Fed = clamp32(a.Fed+float32(gain), 0, 1)
+	}
+	if sat >= 0.999 {
+		for _, a := range eaters {
+			feed(a, sat)
+		}
+		return
+	}
+	rank := func(a *Animal) float64 {
+		d := (0.6 + 0.4*float64(a.Genes.Size)) * (0.7 + 0.3*float64(a.Fed)) * (0.9 + 0.2*float64(a.Genes.Bold))
+		if a.ageYears(day) < sp.Maturity {
+			d *= 0.55
+		}
+		// who wins at the feeding ground shifts from week to week
+		h := uint32(a.ID)*2654435761 ^ uint32(day/7)*40503
+		return d + float64(h%1000)/1000*0.15
+	}
+	sort.Slice(eaters, func(i, j int) bool { return rank(eaters[i]) > rank(eaters[j]) })
+	total := 0.0
+	for _, a := range eaters {
+		total += ec.needOf(a, day)
+	}
+	left := total * sat
+	for _, a := range eaters {
+		n := ec.needOf(a, day)
+		got := math.Min(n, left)
+		left -= got
+		own := 0.25 // scraps
+		if n > 0 {
+			own = math.Max(own, got/n)
+		}
+		feed(a, own)
 	}
 }
 
@@ -636,10 +778,12 @@ func (ec *Eco) huntWhere(region, rng int) int {
 // vulnerability: how easy a prey animal is to catch.
 func vulnerability(a *Animal, day int) float64 {
 	s := Species[a.Sp]
-	v := 1.25 - 0.5*s.Speed - 0.4*float64(a.Genes.Speed-0.5)
+	v := (1.25 - 0.5*s.Speed - 0.4*float64(a.Genes.Speed-0.5)) * (1.1 - 0.2*float64(a.Genes.Size)) * (0.9 + 0.2*float64(a.Genes.Bold))
 	age := a.ageYears(day)
 	if age < s.Maturity {
 		v *= 1.8
+	} else if s.Class == "Bird" && a.Due == 0 {
+		v *= 0.3 // a grown bird not sitting on eggs just flies off
 	}
 	if age > s.Lifespan*0.75 {
 		v *= 1.6
@@ -700,7 +844,7 @@ func (ec *Eco) hunt(c *census, day, s int) {
 				}
 				if Species[pi].Aggregate {
 					n := ec.Regions[where].Agg[pi]
-					wt := pref.w * n / (n + 150)
+					wt := pref.w * n * n / (n*n + 150*150)
 					opts = append(opts, opt{pref.key, nil, wt})
 					tot += wt
 					continue
@@ -721,6 +865,12 @@ func (ec *Eco) hunt(c *census, day, s int) {
 			}
 			if tot <= 0 {
 				break
+			}
+			// a hunter can come home with nothing: when its prey is scarce it
+			// mostly finds none, and turns to whatever else it can eat
+			// (prey grown rare gets a refuge instead of being hunted out)
+			if r.Chance(huntMiss / (tot + huntMiss)) {
+				continue
 			}
 			x := r.Float() * tot
 			var o opt
@@ -762,6 +912,7 @@ func (ec *Eco) hunt(c *census, day, s int) {
 			if h.sp.OnlyAlphas && len(h.members) >= 3 {
 				chance *= 1.6 // a pack hunts far better than a pair
 			}
+			chance *= 0.8 + 0.4*float64(h.members[0].Genes.Size) // a big hunter brings down more
 			if r.Chance(chance) {
 				ec.kill(p, day, "killed by a "+lower(lastWord(h.sp.Name)))
 				meat := Species[p.Sp].Meat
@@ -780,6 +931,19 @@ func (ec *Eco) hunt(c *census, day, s int) {
 					break
 				}
 			}
+		}
+		// short of meat: worms and beetles, and berries in late summer and autumn
+		if h.sp.Forage > 0 && store < need {
+			rg := ec.Regions[h.region]
+			want := math.Min(need-store, need*h.sp.Forage)
+			got := math.Min(want, rg.Bugs*biteFrac*0.3)
+			rg.Bugs -= got
+			if s == 1 || s == 2 {
+				b := math.Min(want-got, rg.Browse*biteFrac*0.02)
+				rg.Browse -= b
+				got += b
+			}
+			store += got
 		}
 		// eat
 		ate := math.Min(store, need)
@@ -888,20 +1052,43 @@ func kin(a, b *Animal) bool {
 	return a.Mother != 0 && (a.Mother == b.Mother || a.Father == b.Father && a.Father != 0)
 }
 
-// alphas: a pack's breeding pair.
+// alphas: a pack's breeding pair: the eldest she-wolf, and the eldest male
+// not her own kin (her son only if there's no one else).
 func (ec *Eco) alphas(members []*Animal, day int) (f, m *Animal) {
 	for _, a := range members {
-		if a.ageYears(day) < Species[a.Sp].Maturity {
-			continue
-		}
-		if a.Sex == 0 && (f == nil || a.Born < f.Born) {
+		if a.ageYears(day) >= Species[a.Sp].Maturity && a.Sex == 0 && (f == nil || a.Born < f.Born) {
 			f = a
 		}
-		if a.Sex == 1 && (m == nil || a.Born < m.Born) {
+	}
+	var kinM *Animal
+	for _, a := range members {
+		if a.ageYears(day) < Species[a.Sp].Maturity || a.Sex != 1 {
+			continue
+		}
+		if f != nil && kin(f, a) {
+			if kinM == nil || a.Born < kinM.Born {
+				kinM = a
+			}
+			continue
+		}
+		if m == nil || a.Born < m.Born {
 			m = a
 		}
 	}
+	if m == nil {
+		m = kinM
+	}
 	return
+}
+
+// wantsBreeder: a pack with no breeder of this sex (or only a kinsman for
+// its she-wolf) takes in a newcomer.
+func (ec *Eco) wantsBreeder(pack []*Animal, sex uint8, day int) bool {
+	f, m := ec.alphas(pack, day)
+	if sex == 0 {
+		return f == nil
+	}
+	return m == nil || f != nil && kin(f, m)
 }
 
 func (ec *Eco) breed(c *census, day, s int) {
@@ -916,6 +1103,11 @@ func (ec *Eco) breed(c *census, day, s int) {
 			// (stress, fights over burrows and territory, poorer milk)
 			crowd := float64(len(list)) / math.Max(1, ec.Regions[ri].habitat(sp)*sp.Crowd)
 			brake := math.Max(0, math.Min(1, 1.4-crowd))
+			if sp.OnlyAlphas {
+				// a pack's pair breeds whatever the crowd: the number of packs
+				// is held by territory (settle), not by stress
+				brake = 1
+			}
 			if sp.Breed[s] && brake > 0 {
 				var males []*Animal
 				for _, a := range list {
@@ -973,7 +1165,8 @@ func (ec *Eco) breed(c *census, day, s int) {
 							}
 						}
 					}
-					p := sp.Conceive * (0.6 + 0.8*float64(f.Genes.Fertility)) * float64(f.Fed) * brake
+					// (a strong immune system is paid for in fewer young)
+					p := sp.Conceive * (0.6 + 0.8*float64(f.Genes.Fertility)) * (1.1 - 0.2*float64(f.Genes.Resist)) * float64(f.Fed) * brake
 					if !r.Chance(p) {
 						continue
 					}
@@ -1037,7 +1230,7 @@ func (ec *Eco) giveBirth(f, m *Animal, day int) {
 func (ec *Eco) litter(f, m *Animal, n, day int) {
 	for i := 0; i < n; i++ {
 		y := &Animal{ID: ec.newID(), Sp: f.Sp, Sex: uint8(ec.Rng.Intn(2)), Born: int32(day), Mother: f.ID,
-			Region: f.Region, Home: f.Home, Pack: f.Pack, Fed: 0.6}
+			Region: f.Region, Home: f.Home, Pack: f.Pack, Fed: 0.6, Caution: f.Caution * 0.5} // the young learn their mother's fear
 		y.Genes = ec.inherit(f, m)
 		if m != nil {
 			y.Father = m.ID
@@ -1108,6 +1301,9 @@ func (ec *Eco) mortality(day, s int) {
 		if age < sp.Maturity {
 			yr = sp.JuvMort
 		}
+		// what every trait costs: breeding hard wears a body out sooner, and
+		// the bold take more risks
+		yr *= (0.92 + 0.16*float64(a.Genes.Fertility)) * (0.92 + 0.16*float64(a.Genes.Bold))
 		if age > sp.Lifespan*0.7 {
 			yr += 0.8 * (age - sp.Lifespan*0.7) / (sp.Lifespan * 0.3)
 		}
@@ -1432,8 +1628,7 @@ func (ec *Eco) lonerWolf(a *Animal, here []*Animal, rg *EcoRegion, day int) {
 	for _, h := range ec.Homes {
 		if h.Kind == HomeDen && int(h.Region) == int(rg.ID) && h.Empty == 0 {
 			pack := ec.packs[h.ID]
-			f, m := ec.alphas(pack, day)
-			need := a.Sex == 0 && f == nil || a.Sex == 1 && m == nil
+			need := ec.wantsBreeder(pack, a.Sex, day)
 			if need && ec.Rng.Chance(0.5) || len(pack) < 3 && ec.Rng.Chance(0.1) {
 				a.Home, a.Pack = h.ID, h.ID
 				return
@@ -1453,7 +1648,18 @@ func (ec *Eco) lonerWolf(a *Animal, here []*Animal, rg *EcoRegion, day int) {
 			return
 		}
 	}
-	// no one here: follow the howling of a lone wolf of the other sex
+	// no one here: a pack next door short of a breeder calls it, or it
+	// follows the howling of a lone wolf of the other sex
+	if ec.Rng.Chance(0.3) {
+		for _, n := range rg.Near {
+			for _, h := range ec.Homes {
+				if h.Kind == HomeDen && int(h.Region) == n && h.Empty == 0 && ec.wantsBreeder(ec.packs[h.ID], a.Sex, day) {
+					ec.leave(a, n)
+					return
+				}
+			}
+		}
+	}
 	if ec.Rng.Chance(0.3) {
 		for _, n := range rg.Near {
 			for _, b := range ec.cen.in[n][a.Sp] {
@@ -1482,15 +1688,14 @@ func (ec *Eco) closeYear() {
 			y.Pop[si] = ec.Living(si, false)
 			y.Valley[si] = ec.Living(si, true)
 		}
-		for _, rg := range ec.Regions {
-			y.Grass += rg.Grass
-		}
 		ec.History = append(ec.History, y)
 		if len(ec.History) > 400 {
 			ec.History = ec.History[len(ec.History)-400:]
 		}
 	}
+	ec.Clim = ec.newClimate()
 	ec.year = ec.newYearRec(int(math.Floor(float64(ec.Day) / DaysPerYear)))
+	ec.year.Clim = ec.Clim
 }
 
 // checkGone notes a species gone from the valley, or from the world.
@@ -1539,7 +1744,16 @@ func (ec *Eco) checkGone(c *census, day int) {
 }
 
 // prune forgets the long dead, unless they're a living animal's parent.
+// (Fear of people fades too, if nothing renews it.)
 func (ec *Eco) prune(day int) {
+	for _, a := range ec.Animals {
+		if a.Caution > 0 {
+			a.Caution *= 0.85
+			if a.Caution < 0.01 {
+				a.Caution = 0
+			}
+		}
+	}
 	parent := map[int32]bool{}
 	for _, a := range ec.Animals {
 		if a.alive() {

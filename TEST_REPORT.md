@@ -218,6 +218,10 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | No grinder in the rain | `TestNoGrinderInRain` | **Passed** |
 | Gossip is overheard from 3 tiles but not 9, from 5.5 while sneaking, flagged when about you, resented at their elbow, and both overheard and told rumours appear on the Rumours page | `TestOverhearingGossip` | **Passed** |
 | A birth schedules a naming with a letter and the crier; on the day the family and priest are at the altar, and the player's attendance is noted | `TestNamingDay` | **Passed** |
+| Every creature in the valley is a living record of the part of the valley it stands in; a part emptied of rabbits shows none; dens, warrens and nests are on the map and describe themselves | `TestEcoLiveCreaturesAreRecords` | **Passed** |
+| Killing a deer kills its record and makes the other deer of that part of the valley warier | `TestEcoCaution` | **Passed** |
+| The bestiary starts locked, unlocks by sighting, tells less of a creature only heard, and marks an undiscovered extinct species | `TestBestiary` | **Passed** |
+| Well-fed wolves don't raid; a starving pack next to the valley does, with at most three of its own real wolves | `TestRaidsFromHungryPacks` | **Passed** |
 | Every animal born after the founding has a real mother of its own species, born before it, and a father that is male | `TestEcoEveryAnimalHasParents` | **Passed** |
 | Rabbits killed in one region never come back alive; nothing is recreated to fill the gap | `TestEcoNoRespawn` | **Passed** |
 | Kill every wolf: none ever return and the wolf is recorded extinct | `TestEcoExtinctionIsFinal` | **Passed** |

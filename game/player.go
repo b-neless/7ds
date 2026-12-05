@@ -79,6 +79,8 @@ type PlayerData struct {
 	LeapDay                                         int  // the Midsummer you last leapt the fire (day+1)
 	LeptFire                                        bool // ever
 	Rumours                                         []RumourNote
+	Bestiary                                        map[string]*BeastNote `json:",omitempty"` // bestiary.go
+	beastSeen                                       map[int32]bool
 	Injury                                          Injuries
 	Age                                             float64 // years
 	Fame                                            map[string]float64
@@ -539,6 +541,8 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		return "Admire the trophy"
 	case OCarcass:
 		return "Pick over the carcass"
+	case OAnimalHome:
+		return "Look at the " + lower(o.Name)
 	case OBedroll:
 		if o.Owner == a {
 			return "Your bedroll"
@@ -735,6 +739,8 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		return w.PickUpRing(a, o)
 	case OCarcass:
 		return w.PickCarcass(a, o)
+	case OAnimalHome:
+		return w.homeLook(o)
 	case OBedroll:
 		if o.Owner == a {
 			return "sleep"
