@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 105, Ongoing 4, Open 2141, Partial 1487.
+Totals: Done 107, Ongoing 4, Open 2138, Partial 1488.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -2980,12 +2980,12 @@ Totals: Done 105, Ongoing 4, Open 2141, Partial 1487.
 | WORLD | 93. Magical movement | Partial | A Gale-born's gust lengthens a jump for mana; no controlled descent yet |
 | WORLD | 94. NPC movement capabilities | Partial | Villagers leap the Midsummer fire and jump in the hay; they don't yet jump fences or climb on their own routes |
 | | **VOLUME IX — SMELL AND ENVIRONMENTAL PERCEPTION** | | |
-| WORLD | 95. Sense of smell | Open |  |
-| WORLD | 96. NPC reactions to smells | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| WORLD | 97. Smell is not omniscience | Open |  |
-| WORLD | 98. Decomposition odour | Open |  |
-| WORLD | 99. Animal scent capabilities | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| WORLD | 100. Food and atmosphere | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| WORLD | 95. Sense of smell | Partial | Smells from real states: the bakery baking, the Kettle's cooking and ale, lit fires, burning fields, flowers in bloom, animals, damp, spoiled food in stores or bags, the unwashed, drink on the breath, carcasses; carried by a wind that shifts, kept in by walls (smell.go); no magical materials yet |
+| WORLD | 96. NPC reactions to smells | Partial | Hungry villagers notice the bread and cooking, wrinkle their noses at the unwashed and at drink, remark on something dead, and anyone who smells a fire too far off to see raises the alarm and the village comes; they don't yet go to investigate a smell themselves |
+| WORLD | 97. Smell is not omniscience | Done | A smell tells you what and roughly which way (on the wind, a quarter of the compass, close by), never where; wood smoke might be a chimney or a fire; wind and walls change what reaches you (TestSmellOfBread, TestNoticingSmells) |
+| WORLD | 98. Decomposition odour | Partial | A carcass smells, worse with the days, villagers remark on it, and the carrion birds that live there gather at it and pick it over; wolves and foxes don't follow the smell yet |
+| WORLD | 99. Animal scent capabilities | Partial | Deer, boar, rabbits, hedgehogs and ducks smell you from downwind, each by its own nose, from further off than they'd see you (TestDeerSmellYou); dogs don't track by scent yet |
+| WORLD | 100. Food and atmosphere | Done | Bread from the bakery of a morning, cooking and ale at the Kettle, flowers, smoke and damp, told as a line now and then, each kind at most once an hour and one line every twenty minutes |
 | | **VOLUME X — QUICKSAND AND NATURAL ENVIRONMENTAL HAZARDS** | | |
 | WORLD | 101. Quicksand | Open |  |
 | WORLD | 102. Physical interaction with unstable ground | Open |  |

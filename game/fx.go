@@ -27,6 +27,7 @@ type Weather struct {
 	Fog       float64
 	Cloud     float64
 	Wind      float64
+	WindDir   float64 // radians: the way it blows towards (smell.go)
 	Snow      float64 // 0..1 snowfall intensity
 	ForceSnow bool    // snow regardless of season (admin weather)
 	next      float64 // game minutes until next change

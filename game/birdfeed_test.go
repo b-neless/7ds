@@ -68,8 +68,8 @@ func TestBirdFeeding(t *testing.T) {
 		t.Fatal("seed eaten where no seed-eaters live")
 	}
 	for _, b := range w.LiveBirds {
-		if b.Food != nil {
-			t.Fatalf("a %s at food where none should come", Birds[b.Sp].Name)
+		if b.Food != nil && b.Food.Pile == fp {
+			t.Fatalf("a %s at seed where none should come", Birds[b.Sp].Name)
 		}
 	}
 }

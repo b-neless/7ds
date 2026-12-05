@@ -44,6 +44,13 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Smell (new)
+- The air carries what's really there: bread from the bakery while it's baking, cooking and ale from the Kettle at mealtimes and in the evening, wood smoke from lit fires, thick smoke from a burning field, flowers in bloom, animals, damp in the rain and fog, spoiled food in a store or your bag, someone unwashed, drink on someone's breath, and a carcass, worse as the days go. Smells carry further downwind and hardly upwind (the wind now has a direction, and shifts through the day), and a wall keeps most of a smell in or out.
+- You notice a smell when you come into it, as a line now and then (each kind at most once an hour): what it is and roughly which way, never exactly where, and smoke might be a chimney or something burning. You don't smell yourself; others do.
+- Villagers notice too: the hungry at the bakery door, noses wrinkled at the unwashed or at drink on your breath (and they think a little less of you), someone who smells something dead, and anyone who smells smoke from a fire too far off to see shouts the alarm, and the village comes with buckets.
+- Wild animals smell you: a deer or a boar downwind of you bolts from much further off than it would see you, so stalk with the wind in your face.
+- Crows, ravens, magpies and buzzards that live nearby gather at a carcass and pick it over (it goes sooner), instead of a puff of crow from nowhere.
+
 Trees that differ and grow (new)
 - Every tree has its own build: its size, girth, crown spread and lean, with limbs out of the trunk into the crown; a few are ancient giants with huge trunks and crowns, a few are ailing, thin in the crown with a dead limb.
 - A felled tree leaves its stump. A season later a sapling stands there, and it grows into a tree over a year and a half. Felling gives timber by the tree's size and firewood from its branches (a sapling, a bundle of sticks); young trees hold no nests and bear no apples, can't be climbed, and the woodcutters leave them alone. The birds' woodland is counted by the size of the trees, so a felled wood holds fewer of them until it grows back. (Before, a felled tree came back whole three days later.)

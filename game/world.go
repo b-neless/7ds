@@ -495,6 +495,10 @@ type World struct {
 	feederPecks    map[int]float64
 	nanCrumbs      int
 	newBirdNotes   []string
+	scents         []scentSrc
+	scentAt        int
+	smelt          map[scentKind]float64
+	smeltAny       float64
 	lbT            float64
 	lbFlock        int
 	lbFilled       bool

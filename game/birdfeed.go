@@ -307,6 +307,7 @@ type lbFoodSpot struct {
 	Obj       *Object
 	SmallOnly bool
 	Bath      bool
+	Carrion   bool // a carcass: for the crows, ravens and buzzards
 }
 
 // lbFoods: the food and water put out about you that the birds know of.
@@ -348,6 +349,9 @@ func (w *World) lbFoods() []lbFoodSpot {
 			if o.Stage > 0 {
 				out = append(out, lbFoodSpot{X: o.X, Y: o.Y, H: m.GroundY(o.X, o.Y) + 9*kV, Obj: o, SmallOnly: true, Bath: true})
 			}
+		case OCarcass:
+			// the smell of it and the sight of the first crow down bring the rest
+			out = append(out, lbFoodSpot{X: o.X, Y: o.Y, H: m.GroundY(o.X, o.Y), Obj: o, Carrion: true})
 		}
 	}
 	return out
@@ -379,6 +383,12 @@ func (w *World) lbEat(b *LiveBird, f *lbFoodSpot) bool {
 			return false
 		}
 		return true // a drink and a splash: the water goes by the day
+	case f.Carrion:
+		if f.Obj.Hidden || f.Obj.Map == nil {
+			return false
+		}
+		f.Obj.Life -= bite * 20 // picked over, it goes sooner
+		return true
 	case f.Pile != nil:
 		if f.Pile.Left <= 0.01 {
 			return false

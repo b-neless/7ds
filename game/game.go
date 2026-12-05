@@ -369,6 +369,7 @@ func (w *World) Step(dt float64) {
 		w.keepWormsUp()
 		w.wormTick()
 		w.birdsongTick()
+		w.smellTick()
 		if int(w.Clock)%60 == 0 {
 			w.birdFoodTick()
 		}

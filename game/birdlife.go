@@ -257,7 +257,7 @@ func (w *World) liveBirdsWant() []float64 {
 		v := n * share * 0.5 * h.Seen * wet
 		// food put out draws the birds of the neighbourhood to it
 		for _, f := range foods {
-			if f.Bath && b.Size <= 1 || !f.Bath && seedEater(b) && (!f.SmallOnly || b.Size <= 1) {
+			if f.Bath && b.Size <= 1 || !f.Bath && !f.Carrion && seedEater(b) && (!f.SmallOnly || b.Size <= 1) || f.Carrion && b.Food[BFCarrion] >= 0.1 {
 				v += math.Min(n*0.03, 3)
 			}
 		}
@@ -581,12 +581,12 @@ func (w *World) lbPlace(bi int, s *lbSites, nearX, nearY, avoidX, avoidY, avoidR
 		b.Wait = r.FRange(8, 25)
 		return true
 	}
-	if hb.Mode == bmPercher || hb.Mode == bmWalker || hb.Mode == bmSwimmer && bd.Key == "goose" {
+	if hb.Mode == bmPercher || hb.Mode == bmWalker || hb.Mode == bmSoarer || hb.Mode == bmSwimmer && bd.Key == "goose" {
 		if f := w.lbPickFood(bi, nearX, nearY); f != nil && r.Chance(0.7) {
 			b.Food = f
 			b.X, b.Y, b.H = f.X+r.FRange(-7, 7), f.Y+r.FRange(-4, 4), f.H
 			b.State = lbPerch
-			if f.Pile != nil || hb.Mode != bmPercher {
+			if f.Pile != nil || f.Carrion || hb.Mode != bmPercher {
 				// (a pheasant takes what's dropped under the table)
 				b.State = lbGround
 				b.H = m.GroundY(b.X, b.Y)
@@ -936,10 +936,10 @@ func (w *World) liveBirdUpdate(b *LiveBird, dt float64) {
 	}
 	b.Food = nil
 	// food put out nearby that it knows of: down to it
-	if hb.Mode == bmPercher || hb.Mode == bmWalker || bd.Key == "goose" {
+	if hb.Mode == bmPercher || hb.Mode == bmWalker || hb.Mode == bmSoarer || bd.Key == "goose" {
 		if f := w.lbPickFood(b.Sp, b.X, b.Y); f != nil && dist(f.X, f.Y, b.X, b.Y) < 14*TS && r.Chance(0.6) {
 			x, y, h, st := f.X+r.FRange(-7, 7), f.Y+r.FRange(-4, 4), f.H, lbPerch
-			if f.Pile != nil || hb.Mode != bmPercher {
+			if f.Pile != nil || f.Carrion || hb.Mode != bmPercher {
 				h, st = m.GroundY(x, y), lbGround
 			} else {
 				x, y = f.X+r.FRange(-4, 4), f.Y+2
@@ -1152,7 +1152,7 @@ func (w *World) lbPickFood(bi int, x, y float64) *lbFoodSpot {
 	var best *lbFoodSpot
 	bd := math.MaxFloat64
 	for _, f := range w.lbFoods() {
-		ok := f.Bath && b.Size <= 1 || !f.Bath && seedEater(b) && (!f.SmallOnly || b.Size <= 1)
+		ok := f.Bath && b.Size <= 1 || !f.Bath && !f.Carrion && seedEater(b) && (!f.SmallOnly || b.Size <= 1) || f.Carrion && b.Food[BFCarrion] >= 0.1
 		if !ok {
 			continue
 		}

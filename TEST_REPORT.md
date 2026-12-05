@@ -243,6 +243,10 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | A Gale-born jumps further on a gust, and it costs mana | `TestGaleJump` | **Passed** |
 | Climbing: a grown tree offers "Climb the tree"; refused with one arm; once up, the nest in the tree is seen and noted and climbing is learnt; "Climb down" is offered and brings you back where you went up; jumping from the branches costs health; a tree felled under you brings you down | `TestClimbingTrees` | **Passed** |
 | Trees differ (many sizes, ancient, ailing and leaning trees); a felled tree takes from its land's woodland at once, stands as a stump, comes back as a sapling that gives less timber, can't be climbed and holds no nest, and grows back to its full size and timber | `TestTreesDifferAndRegrow` | **Passed** |
+| The bakery smells of bread at its door of a morning while there's bread, not at midnight; with a wind, the smell reaches fourteen paces downwind and not fourteen upwind | `TestSmellOfBread` | **Passed** |
+| Walking up to the bakery you're told of the bread once, not again in the next ten minutes; unwashed, you don't smell yourself but someone beside you does | `TestNoticingSmells` | **Passed** |
+| A deer seven paces off, outside the distance it would see you at, bolts if the wind blows from you to it, and not with the wind in your face | `TestDeerSmellYou` | **Passed** |
+| A carcass smells of death to anyone near; with crows living there, crows come down to it | `TestCarcassSmellAndCrows` | **Passed** |
 | A century of the waters left alone: no kind of fish dies out, every Wend kind is still in the valley, the salmon still run up it in autumn, and the moor's peat pools stay fishless | `TestFishStocksPersist` | **Passed** |
 | Eight years of hard angling in the valley cut its trout and perch and the yearly catch; fifteen years' rest brings them back from spawning and fish moving in, with no restocking | `TestOverfishingAndRecovery` | **Passed** |
 | Netting every sturgeon that runs up the rivers wipes them out within decades, the loss is noted, and none come back in thirty years more | `TestSturgeonCanBeLost` | **Passed** |

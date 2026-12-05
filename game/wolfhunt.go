@@ -165,9 +165,6 @@ func (w *World) updateCarcasses(dm float64) {
 				gone = append(gone, o)
 				continue
 			}
-			if p := w.Player; p != nil && p.Map == m && dist(p.X, p.Y, o.X, o.Y) < 12*TS && dist(p.X, p.Y, o.X, o.Y) > 3*TS && w.amb().Chance(dm*0.02) {
-				w.EmitAmb(m, PBird, o.X, o.Y-6, 2, 1, 0) // a crow takes off
-			}
 		}
 	}
 	for _, o := range gone {
@@ -237,6 +234,10 @@ func (w *World) threatTo(a *Actor, flee float64) *Actor {
 	if p != nil && p.Map == a.Map && !p.Removed && dist(a.X, a.Y, p.X, p.Y) < flee {
 		return p
 	}
+	// downwind of you, it smells you before it would see you
+	if p != nil && !p.Removed && a.Wild != nil && w.smeltBy(a, flee, wildNose[a.Wild.Kind]) {
+		return p
+	}
 	if flee <= 0 {
 		return nil
 	}
@@ -288,3 +289,6 @@ func (w *World) openMeadow(cx, cy, wide, high int) (int, int) {
 	}
 	return bx, by
 }
+
+// wildNose: how good a nose each wild kind has.
+var wildNose = map[WildKind]float64{WildDeer: 1, WildBoar: 0.9, WildRabbit: 0.5, WildHedgehog: 0.4, WildDuck: 0.15}
