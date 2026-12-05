@@ -6,6 +6,8 @@
 
 The valley of Thistledown and its villagers living their lives, inside a generated realm whose kingdoms, towns, wars and plagues are simulated every day. Families grow over generations; illness, news and history travel; you can craft, carry, fight, court and marry, talk to anyone by typing, and read the world's history in its library. The prologue questline takes roughly 1–2 hours and is optional.
 
+Day to day there's a life to live: work a shift for the baker or the smith, run your own stall on market day (or leave a child to mind it), keep hens and a goat, grow and preserve, fish and set traps, cook over a campfire and sleep out on a bedroll, and watch the seasons turn: blossom in spring, ducks on the river, mud and puddles after rain, footprints in the snow, the shallows freezing over, and the moon waxing and waning. Villagers come over to greet you, bring you news and gifts, and ask for help.
+
 ## Known limitations
 
 - **Unsigned executable:** your browser may ask whether to keep the file, and Windows SmartScreen may say "Windows protected your PC". Click *Keep*, then *More info → Run anyway*.
