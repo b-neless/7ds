@@ -181,6 +181,7 @@ func (w *World) updateHops(dt float64) {
 		if t >= 1 {
 			a.hopDur, a.hopT = 0, 0
 			a.HasGoal = false
+			w.landJump(a)
 		}
 	}
 }

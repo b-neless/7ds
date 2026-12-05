@@ -327,6 +327,7 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 			up += (7 + math.Sin(g.Time*6)*1.5) * 2 / math.Cos(camPitch)
 		}
 		up += a.hopLift() / math.Cos(camPitch)
+		up += a.climbLift()
 		if a.Riding != nil {
 			oy += 9
 		}

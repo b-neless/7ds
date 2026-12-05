@@ -404,10 +404,14 @@ type Interactable struct {
 	Door  *Building // a locked door
 	Ice   bool      // a sheet of ice to cut a fishing hole in
 	Bank  bool      // open water to cast into from the bank
+	Tree  bool      // you're up a tree: climb down
 	X, Y  float64
 }
 
 func (w *World) FindInteract(a *Actor) *Interactable {
+	if a.InTree != 0 {
+		return &Interactable{Label: "Climb down", Tree: true, X: a.X, Y: a.Y}
+	}
 	if a.Pushing != nil {
 		return &Interactable{Label: "Let go of the cart", Act: a.Pushing, X: a.Pushing.X, Y: a.Pushing.Y}
 	}
@@ -491,7 +495,7 @@ func (w *World) FindInteract(a *Actor) *Interactable {
 		if o.TW > 1 {
 			d -= float64(o.TW-1) * 12
 		}
-		if o.Kind == OTree && lbl == "Look up into the tree" {
+		if o.Kind == OTree && (lbl == "Look up into the tree" || lbl == "Climb the tree") {
 			d += 16 // a nest overhead gives way to whatever's at your feet
 		}
 		if d < bd {
@@ -708,6 +712,9 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 	case OTree:
 		if isAppleTree(o) && w.applesOn() && !w.picked(o) {
 			return "Pick apples"
+		}
+		if _, ok := climbable(o); ok && a.Riding == nil {
+			return "Climb the tree"
 		}
 		if w.Eco != nil && len(w.Eco.NestsIn(o.ID)) > 0 {
 			return "Look up into the tree"
@@ -972,6 +979,9 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 	case OTree:
 		if isAppleTree(o) && w.applesOn() && !w.picked(o) {
 			return w.PickApples(a, o)
+		}
+		if _, ok := climbable(o); ok && a.Riding == nil {
+			return w.ClimbTree(a, o)
 		}
 		if l := w.nestLook(o.ID, o.TX, o.TY); len(l) > 0 {
 			return strings.Join(l, " ")

@@ -199,7 +199,7 @@ WORLD	^70\. Attracting birds	Done	Food draws only kinds that eat it and live the
 WORLD	^71\. Bird feeders	Done	Bird tables, hanging seed feeders and bird baths from the workbench, filled with real seed or carried water, used up by the birds and drying out (TestFeedersAndBath)
 WORLD	^72\. Bird nesting boxes	Partial	Nest boxes from the workbench, put up in build mode; blue tits, starlings and sparrows that live there take them in spring only when short of holes; look in to see who is there or why not (TestNestBox); villagers don't put boxes up yet
 WORLD	^73\. Cutting down occupied trees	Done	Felling a tree with a nest destroys the nest and its eggs or chicks, told plainly; woodcutters who know a tree is in use often spare it for now (TestTreeNests)
-WORLD	^74\. Finding nests	Partial	Look up into a tree with a nest, or into a nest box; found nests go in the bird book; no climbing, abandoned-building or fallen-branch finds yet
+WORLD	^74\. Finding nests	Partial	Look up into a tree with a nest, climb the tree to see it close, or look in a nest box; found nests go in the bird book; no abandoned-building or fallen-branch finds yet
 WORLD	^75\. Bird cages and aviaries	Open	
 WORLD	^76\. Falconry	Open	
 WORLD	^77\. Messenger birds	Open	The post carries letters; there are no messenger birds yet
@@ -217,6 +217,14 @@ INTERACT	^74\. Dropping food	Partial	Seed and crumbs on the ground are real pile
 INTERACT	^75\. Scattering seeds	Done	Bird seed scattered from the bag lies where it fell, shown as so much seed, and the birds that live there come to it by kind (TestBirdFeeding)
 INTERACT	^76\. Habitual feeding	Partial	Birds come to expect food at a spot where it's put out day after day (TestFeedingHabit); no animal recognises the person who feeds it yet
 INTERACT	^79\. Feeding animations	Partial	You scatter seed with a sweep of the arm; birds approach, peck, and fly off when you come near; no holding out food to an animal yet
+WORLD	^85\. Tree climbing	Partial	Grown trees are climbable (not saplings or slight birches), by climbing skill, arm and leg wounds, wet bark and tiredness; slips fall from height into the injury system; nests and birds seen from the branches; no treehouses yet (TestClimbingTrees)
+WORLD	^88\. Functional jumping	Done	A jump key with standing and running jumps over low fences, gates, troughs, ditches and narrow streams, off ledges, against the real tiles, objects and heights (TestJumping, TestJumpOffACrag)
+WORLD	^89\. Physical limitations	Partial	Reach depends on breath, armour, leg wounds, people, size, athletics practice and Gale magic; age and strength don't count yet
+WORLD	^90\. Climbing	Partial	Trees; no ladders, ropes, rock faces, walls or rigging yet
+WORLD	^91\. Climbing skill	Partial	Climbing grows with practice and makes you surer; rain, tiredness and wounds count against you; no climbing gear yet
+WORLD	^92\. Height and falling	Partial	Drops from crags and trees hurt by height and can hurt a leg; small drops don't; ice can take your feet; the valley has no great heights to fall from yet
+WORLD	^93\. Magical movement	Partial	A Gale-born's gust lengthens a jump for mana; no controlled descent yet
+WORLD	^94\. NPC movement capabilities	Partial	Villagers leap the Midsummer fire and jump in the hay; they don't yet jump fences or climb on their own routes
 *	bestiar|encyclopa	Partial	Bestiary journal tab for wildlife; no historical encyclopaedia yet
 *	animal|wildlife|ecosystem|extinct	Partial	Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO)
 *	domestic|breeding|livestock	Partial	Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do

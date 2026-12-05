@@ -408,6 +408,7 @@ func (w *World) Step(dt float64) {
 	w.updateFires(dt)
 	w.updateParticles(dt)
 	w.liveBirdsStep(dt)
+	w.flushBirdNotes()
 	if w.Player != nil && w.Player.Name != "" {
 		w.updateCrime(dt)
 		w.checkBoss()
@@ -511,7 +512,19 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 	}
 	// combat and casting first
 	g.updatePlayerCombat(a, dt)
-	busy := a.Cb.AtkT > 0 || a.Cb.Dodge > 0 || a.Cb.Charging || a.Cb.Stun > 0 || a.hopDur > 0
+	busy := a.Cb.AtkT > 0 || a.Cb.Dodge > 0 || a.Cb.Charging || a.Cb.Stun > 0 || a.hopDur > 0 || a.InTree != 0
+	if in.Pressed(e.AJump) {
+		in.Consume(e.AJump)
+		msg := ""
+		if a.InTree != 0 {
+			msg = w.JumpFromTree(a)
+		} else if !busy {
+			msg = w.Jump(a, in.Held(e.ARun))
+		}
+		if msg != "" {
+			w.Toast(msg, 0xd0e0c0)
+		}
+	}
 	if in.Pressed(e.ACast) || in.Pressed(e.ACast2) {
 		sec := in.Pressed(e.ACast2)
 		ax, ay := a.AimX, a.AimY
@@ -875,6 +888,10 @@ func (g *Game) doInteract(it *Interactable) {
 	a := w.Player
 	if it.Ice {
 		w.Toast(w.CutIceHole(a), 0xc8e4f8)
+		return
+	}
+	if it.Tree {
+		w.Toast(w.ClimbDown(a), 0xd0e0c0)
 		return
 	}
 	if it.Bank {

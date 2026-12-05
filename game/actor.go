@@ -83,43 +83,47 @@ type Actor struct {
 	Carry                    ItemID
 	Toy                      Toy // a child's kite or hoop, while the game lasts
 	// carrying and gripping
-	Hauling       *Object // a prop held in both arms
-	CarryingActor *Actor  // a person over the shoulder
-	CarriedBy     *Actor
-	Downed        bool // at 0 HP in a non-lethal fight: crawling, can be gripped
-	DownT         float64
-	Restrained    bool
-	Invisible     float64   // >0: unseen (admin power or magic)
-	Swimming      bool      // in the water up to the shoulders
-	hopFX, hopFY  float64   // a leap (over the Midsummer fire): from
-	hopTX, hopTY  float64   // to
-	hopT, hopDur  float64   // how far through it, in real seconds
-	Horse         *Horse    // this actor is a horse
-	Pet           *Pet      // this actor is a stray or someone's pet
-	Boat          *Boat     // this actor is a rowboat
-	InBoat        *Actor    // the boat this actor is sitting in
-	Cart          *Cart     // this actor is a handcart
-	Pushing       *Actor    // the cart this actor is pushing
-	Wild          *Wildlife // a wild creature (game for hunting)
-	Bug           *Bug      // an insect
-	Riding        *Actor    // the horse the player sits on
-	outX, outY    float64   // last outdoor spot (where a horse is left)
-	printX        float64   // where the last footprint was left
-	printY        float64
-	printSide     int     // which foot
-	wetFeet       int     // wet prints still to leave after wading
-	breathT       float64 // seconds to the next visible breath
-	drownWarned   bool
-	Valor         float64
-	Removed       bool
-	Ghost         bool
-	lastX         float64
-	lastY         float64
-	PathFail      bool
-	Talking       *Actor
-	Big           bool
-	res           []*Spot
-	ghostEnd      bool
+	Hauling        *Object // a prop held in both arms
+	CarryingActor  *Actor  // a person over the shoulder
+	CarriedBy      *Actor
+	Downed         bool // at 0 HP in a non-lethal fight: crawling, can be gripped
+	DownT          float64
+	Restrained     bool
+	Invisible      float64 // >0: unseen (admin power or magic)
+	Swimming       bool    // in the water up to the shoulders
+	hopFX, hopFY   float64 // a leap (over the Midsummer fire): from
+	hopTX, hopTY   float64 // to
+	hopT, hopDur   float64 // how far through it, in real seconds
+	jumpDrop       float64 // how far below the take-off the landing is (jump.go)
+	InTree         int     // the tree they're up (climb.go)
+	treeH          float64
+	treeFX, treeFY float64
+	Horse          *Horse    // this actor is a horse
+	Pet            *Pet      // this actor is a stray or someone's pet
+	Boat           *Boat     // this actor is a rowboat
+	InBoat         *Actor    // the boat this actor is sitting in
+	Cart           *Cart     // this actor is a handcart
+	Pushing        *Actor    // the cart this actor is pushing
+	Wild           *Wildlife // a wild creature (game for hunting)
+	Bug            *Bug      // an insect
+	Riding         *Actor    // the horse the player sits on
+	outX, outY     float64   // last outdoor spot (where a horse is left)
+	printX         float64   // where the last footprint was left
+	printY         float64
+	printSide      int     // which foot
+	wetFeet        int     // wet prints still to leave after wading
+	breathT        float64 // seconds to the next visible breath
+	drownWarned    bool
+	Valor          float64
+	Removed        bool
+	Ghost          bool
+	lastX          float64
+	lastY          float64
+	PathFail       bool
+	Talking        *Actor
+	Big            bool
+	res            []*Spot
+	ghostEnd       bool
 }
 
 func (a *Actor) Pos() (float64, float64) { return a.X, a.Y }

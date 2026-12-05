@@ -1401,6 +1401,63 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(200)
 		fmt.Println("dusk", w.liveBirdCensusLine())
 		shot("bd5_dusk")
+	case "climb":
+		// jumping a hurdle (in the air), up a tree, and the drop
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		w.Clock = float64(int(w.Clock/1440))*1440 + 10*60
+		w.Weather.Kind, w.Weather.Forced, w.Weather.Rain = WClear, true, 0
+		m := w.Over
+		// a lone tree with open grass round it
+		var tree *Object
+		for _, o := range m.Objects {
+			if _, ok := climbable(o); !ok || o.Art.Plant == plantPine {
+				continue
+			}
+			ok := true
+			for _, q := range m.Objects {
+				if q != o && q.Kind == OTree && abs(q.TX-o.TX) <= 6 && abs(q.TY-o.TY) <= 4 {
+					ok = false
+					break
+				}
+			}
+			for dx := -5; dx <= 1 && ok; dx++ {
+				ok = m.At(o.TX+dx, o.TY+1) == TGrass && m.Walkable(o.TX+dx, o.TY+1)
+			}
+			if ok {
+				tree = o
+				break
+			}
+		}
+		if tree == nil {
+			return fmt.Errorf("no tree")
+		}
+		w.makePenPiece(m, IHurdle, tree.TX-2, tree.TY+1)
+		x, y := tileCenter(tree.TX-4, tree.TY+1)
+		w.Teleport(p, m, x, y)
+		p.Dir = DirRight
+		g.Cam.init = false
+		ticks(30)
+		fmt.Println("jump:", w.Jump(p, true))
+		ticks(9)
+		shot("cl0_jump")
+		ticks(60)
+		p.Dir = DirUp
+		x, y = tileCenter(tree.TX, tree.TY+1)
+		w.Teleport(p, m, x, y)
+		p.St = p.MaxSt
+		msg := ""
+		for k := 0; k < 10 && p.InTree == 0; k++ {
+			msg = w.ClimbTree(p, tree)
+			p.St = p.MaxSt
+		}
+		fmt.Println("climb:", msg)
+		ticks(20)
+		shot("cl1_up_the_tree")
 	case "build":
 		// build mode: the panel, a fence going up beside another, and a
 		// refusal with its reason

@@ -64,10 +64,24 @@ func (w *World) birdNoted(key, how string) *BirdNote {
 	}
 	if isNew {
 		b := Birds[bi]
-		what := map[string]string{"seen": "first sighting of the " + lower(b.Name), "nest": "found a " + lower(b.Name) + "'s nest", "heard": "heard a " + lower(b.Name)}[how]
-		w.Toast("New in your bird book: "+what+".", 0xd8c898)
+		what := map[string]string{"seen": lower(b.Name), "nest": "a " + lower(b.Name) + "'s nest", "heard": "a " + lower(b.Name) + ", heard"}[how]
+		w.newBirdNotes = append(w.newBirdNotes, what)
 	}
 	return n
+}
+
+// flushBirdNotes: the kinds new to your bird book this moment, told once
+// together rather than one toast each.
+func (w *World) flushBirdNotes() {
+	if len(w.newBirdNotes) == 0 {
+		return
+	}
+	l := w.newBirdNotes
+	w.newBirdNotes = nil
+	if len(l) > 6 {
+		l = append(l[:5:5], fmt.Sprintf("%d more", len(l)-5))
+	}
+	w.Toast("New in your bird book: "+joinAnd(l)+".", 0xd8c898)
 }
 
 // birdRows: the birds, after the fish; unseen kinds are locked.

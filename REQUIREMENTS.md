@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 103, Ongoing 4, Open 2148, Partial 1482.
+Totals: Done 104, Ongoing 4, Open 2145, Partial 1484.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -2956,7 +2956,7 @@ Totals: Done 103, Ongoing 4, Open 2148, Partial 1482.
 | WORLD | 71. Bird feeders | Done | Bird tables, hanging seed feeders and bird baths from the workbench, filled with real seed or carried water, used up by the birds and drying out (TestFeedersAndBath) |
 | WORLD | 72. Bird nesting boxes | Partial | Nest boxes from the workbench, put up in build mode; blue tits, starlings and sparrows that live there take them in spring only when short of holes; look in to see who is there or why not (TestNestBox); villagers don't put boxes up yet |
 | WORLD | 73. Cutting down occupied trees | Done | Felling a tree with a nest destroys the nest and its eggs or chicks, told plainly; woodcutters who know a tree is in use often spare it for now (TestTreeNests) |
-| WORLD | 74. Finding nests | Partial | Look up into a tree with a nest, or into a nest box; found nests go in the bird book; no climbing, abandoned-building or fallen-branch finds yet |
+| WORLD | 74. Finding nests | Partial | Look up into a tree with a nest, climb the tree to see it close, or look in a nest box; found nests go in the bird book; no abandoned-building or fallen-branch finds yet |
 | WORLD | 75. Bird cages and aviaries | Open |  |
 | WORLD | 76. Falconry | Open |  |
 | WORLD | 77. Messenger birds | Open | The post carries letters; there are no messenger birds yet |
@@ -2968,17 +2968,17 @@ Totals: Done 103, Ongoing 4, Open 2148, Partial 1482.
 | WORLD | 82. Small, medium and enormous trees | Open |  |
 | WORLD | 83. Genuine tree geometry | Open |  |
 | WORLD | 84. Forest density | Open |  |
-| WORLD | 85. Tree climbing | Partial | Wounds by body part, bleeding, scars, lost limbs, prosthetics |
+| WORLD | 85. Tree climbing | Partial | Grown trees are climbable (not saplings or slight birches), by climbing skill, arm and leg wounds, wet bark and tiredness; slips fall from height into the injury system; nests and birds seen from the branches; no treehouses yet (TestClimbingTrees) |
 | WORLD | 86. Tree resources | Open |  |
 | WORLD | 87. Trees as wildlife habitats | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
 | | **VOLUME VIII — JUMPING, CLIMBING AND PHYSICAL MOVEMENT** | | |
-| WORLD | 88. Functional jumping | Open |  |
-| WORLD | 89. Physical limitations | Open |  |
-| WORLD | 90. Climbing | Partial | Wounds by body part, bleeding, scars, lost limbs, prosthetics |
-| WORLD | 91. Climbing skill | Partial | Wounds by body part, bleeding, scars, lost limbs, prosthetics |
-| WORLD | 92. Height and falling | Open |  |
-| WORLD | 93. Magical movement | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| WORLD | 94. NPC movement capabilities | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| WORLD | 88. Functional jumping | Done | A jump key with standing and running jumps over low fences, gates, troughs, ditches and narrow streams, off ledges, against the real tiles, objects and heights (TestJumping, TestJumpOffACrag) |
+| WORLD | 89. Physical limitations | Partial | Reach depends on breath, armour, leg wounds, people, size, athletics practice and Gale magic; age and strength don't count yet |
+| WORLD | 90. Climbing | Partial | Trees; no ladders, ropes, rock faces, walls or rigging yet |
+| WORLD | 91. Climbing skill | Partial | Climbing grows with practice and makes you surer; rain, tiredness and wounds count against you; no climbing gear yet |
+| WORLD | 92. Height and falling | Partial | Drops from crags and trees hurt by height and can hurt a leg; small drops don't; ice can take your feet; the valley has no great heights to fall from yet |
+| WORLD | 93. Magical movement | Partial | A Gale-born's gust lengthens a jump for mana; no controlled descent yet |
+| WORLD | 94. NPC movement capabilities | Partial | Villagers leap the Midsummer fire and jump in the hay; they don't yet jump fences or climb on their own routes |
 | | **VOLUME IX — SMELL AND ENVIRONMENTAL PERCEPTION** | | |
 | WORLD | 95. Sense of smell | Open |  |
 | WORLD | 96. NPC reactions to smells | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |

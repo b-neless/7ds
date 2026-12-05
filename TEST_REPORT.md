@@ -238,6 +238,10 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Seed left where you aren't is found and eaten by the birds of that part of the valley; none where no seed-eaters live | `TestFoodEatenUnseen` | **Passed** |
 | Food put out at the same spot four days running is expected there (found at once); a new spot isn't | `TestFeedingHabit` | **Passed** |
 | Nanette scatters crumbs on the ground from her bench (when she sits out in the days run) | `TestNanetteFeedsTheBirds` | **Passed** |
+| Jumping: over a wattle hurdle (costing breath, landing beyond it, athletics learnt), refused at a palisade by name; a running jump goes further than a standing one; refused on a bad leg and when winded; a ditch a tile wide is cleared and a stream five wide isn't | `TestJumping` | **Passed** |
+| Off a crag: the jump down lands below and costs health; jumping back up is refused as too high | `TestJumpOffACrag` | **Passed** |
+| A Gale-born jumps further on a gust, and it costs mana | `TestGaleJump` | **Passed** |
+| Climbing: a grown tree offers "Climb the tree"; refused with one arm; once up, the nest in the tree is seen and noted and climbing is learnt; "Climb down" is offered and brings you back where you went up; jumping from the branches costs health; a tree felled under you brings you down | `TestClimbingTrees` | **Passed** |
 | A century of the waters left alone: no kind of fish dies out, every Wend kind is still in the valley, the salmon still run up it in autumn, and the moor's peat pools stay fishless | `TestFishStocksPersist` | **Passed** |
 | Eight years of hard angling in the valley cut its trout and perch and the yearly catch; fifteen years' rest brings them back from spawning and fish moving in, with no restocking | `TestOverfishingAndRecovery` | **Passed** |
 | Netting every sturgeon that runs up the rivers wipes them out within decades, the loss is noted, and none come back in thirty years more | `TestSturgeonCanBeLost` | **Passed** |

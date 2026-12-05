@@ -937,6 +937,7 @@ func (w *World) woodLoop(_ *World, a *Actor) []*Step {
 // FellTree removes a tree, leaves a stump and schedules regrowth.
 func (w *World) FellTree(t *Object) {
 	w.treeFelled(t)
+	w.treeFelledUnder(t)
 	w.HideObject(t)
 	t.Respawn = 60 * 24 * 3
 	w.Emit(t.Map, PLeaf, t.X, t.Y-40, 30, 16, 0x52a04c)

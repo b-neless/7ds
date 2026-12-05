@@ -166,8 +166,8 @@ func TestTreeNests(t *testing.T) {
 	if l := w.nestLook(tree.ID, tree.TX, tree.TY); len(l) == 0 || !strings.Contains(l[0], "egg") {
 		t.Fatalf("looking up: %v", l)
 	}
-	if w.objectAction(w.Player, tree) != "Look up into the tree" {
-		t.Fatalf("tree offers %q", w.objectAction(w.Player, tree))
+	if a := w.objectAction(w.Player, tree); a != "Look up into the tree" && a != "Climb the tree" {
+		t.Fatalf("tree offers %q", a)
 	}
 	spared := 0
 	cutter := w.ByName["Tobin Reed"]

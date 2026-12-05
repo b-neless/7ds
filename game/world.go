@@ -494,6 +494,7 @@ type World struct {
 	feederFound    map[int]float64
 	feederPecks    map[int]float64
 	nanCrumbs      int
+	newBirdNotes   []string
 	lbT            float64
 	lbFlock        int
 	lbFilled       bool
