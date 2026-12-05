@@ -100,6 +100,10 @@ type Actor struct {
 	Bug           *Bug      // an insect
 	Riding        *Actor    // the horse the player sits on
 	outX, outY    float64   // last outdoor spot (where a horse is left)
+	printX        float64   // where the last footprint was left
+	printY        float64
+	printSide     int // which foot
+	wetFeet       int // wet prints still to leave after wading
 	drownWarned   bool
 	Valor         float64
 	Removed       bool

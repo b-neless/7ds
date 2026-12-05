@@ -354,6 +354,7 @@ func (g *Game) DrawWorld(fb *Img) {
 
 	t := g.Time
 	g.drawWater(view, m, vx0, vy0)
+	g.drawPrints2D(view, m, vx0, vy0)
 
 	// fires on the ground
 	for _, f := range w.Fires {

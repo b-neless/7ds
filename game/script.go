@@ -981,6 +981,76 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		}
 		ticks(30)
 		shot("b1_ballad")
+	case "prints":
+		// trails in the snow across the square, and mud after rain
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		w.Clock += float64(3*DaysPerSeason) * 1440
+		w.applySeason(true)
+		w.SetWeather(WClear)
+		for w.Hour() < 10 {
+			w.Step(1.0 / 60)
+		}
+		walk := func(a *Actor, tx0, ty0, tx1, ty1 int, step float64) {
+			x0, y0 := tileCenter(tx0, ty0)
+			x1, y1 := tileCenter(tx1, ty1)
+			w.Teleport(a, w.Over, x0, y0)
+			d := dist(x0, y0, x1, y1)
+			for t := 0.0; t < d; t += step {
+				a.X, a.Y = x0+(x1-x0)*t/d, y0+(y1-y0)*t/d
+				w.Step(1.0 / 60)
+			}
+		}
+		walk(p, 52, 47, 62, 41, 1.5)
+		walk(p, 62, 41, 66, 48, 1.5)
+		if d := w.SpawnWild(w.Over, 0, 0, WildDeer); d != nil {
+			walk(d, 50, 40, 58, 49, 2)
+		}
+		x, y := tileCenter(58, 45)
+		w.Teleport(p, w.Over, x, y)
+		p.Dir = DirDown
+		g.Cam.init = false
+		ticks(70)
+		shot("f1_snow_trails")
+		walk(p, 38, 40, 46, 46, 1.5)
+		if d := w.SpawnWild(w.Over, 0, 0, WildRabbit); d != nil {
+			walk(d, 36, 47, 46, 41, 2)
+		}
+		g.Cam.init = false
+		ticks(70)
+		shot("f1b_snow_grass")
+		// spring rain on the field paths
+		w.Clock += float64(DaysPerSeason) * 1440
+		w.applySeason(true)
+		w.Prints = nil
+		w.SetWeather(WRain)
+		for i := 0; i < 60*60; i++ {
+			w.Step(1.0 / 60)
+		}
+		w.SetWeather(WClear)
+		var path [2]int
+		for ty := 20; ty < w.Over.H-20 && path[0] == 0; ty++ {
+			for tx := 20; tx < w.Over.W-30; tx++ {
+				run := 0
+				for k := 0; k < 8 && w.Over.At(tx+k, ty) == TDirt && w.Over.BldAt(tx+k, ty-3) < 0 && w.Over.BldAt(tx+k, ty+4) < 0 && w.Over.BldAt(tx+k, ty) < 0; k++ {
+					run++
+				}
+				if run == 8 {
+					path = [2]int{tx, ty}
+					break
+				}
+			}
+		}
+		walk(p, path[0], path[1], path[0]+7, path[1], 1.5)
+		w.Teleport(p, w.Over, float64(path[0]*TS+TS*4), float64(path[1]*TS+TS*3))
+		p.Dir = DirUp
+		g.Cam.init = false
+		ticks(70)
+		shot("f2_mud")
 	case "snow":
 		// a winter afternoon: snowmen, and a snowball fight
 		pd := NewPlayerData()

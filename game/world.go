@@ -479,10 +479,12 @@ type World struct {
 	Works          []*Work // the village's projects (see works.go)
 	Visit          *Visit  // a friend's call on the player this evening
 	Snowballs      []*Snowball
-	Brawl          *Brawl     // a fight at the Kettle, if one's going
-	Happening      *Happening // today's small trouble
-	LegendCaught   bool       // the Old King of the Wend has been landed
-	LegendHung     bool       // and hangs over the Kettle's bar
+	Brawl          *Brawl      // a fight at the Kettle, if one's going
+	Happening      *Happening  // today's small trouble
+	Prints         []Footprint // trails in the snow and mud (see footprints.go)
+	groundWet      float64     // 0..1: how muddy the paths are after rain
+	LegendCaught   bool        // the Old King of the Wend has been landed
+	LegendHung     bool        // and hangs over the Kettle's bar
 	Crime          *CrimeState
 	Quests         []*Quest
 	Parts          []*Particle
