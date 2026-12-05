@@ -1023,15 +1023,27 @@ func RunScript(g *Game, name string, shot func(string)) error {
 				break
 			}
 		}
-		for _, k := range []WildKind{WildDeer, WildRabbit} {
+		for _, k := range []WildKind{WildDeer, WildRabbit, WildBoar} {
 			for _, a := range w.Actors {
 				if a.Wild != nil && a.Wild.Kind == k {
-					// stand well back so it doesn't bolt
-					w.Teleport(p, a.Map, a.X-wildSpeciesList[k].Flee-30, a.Y)
+					// stand well back so it doesn't bolt (or charge)
+					sp := &wildSpeciesList[k]
+					if k == WildBoar {
+						// out into a clearing where the trees don't hide it
+						a.X, a.Y = tileCenter(44, 64)
+						a.Wild.HomeX, a.Wild.HomeY = a.X, a.Y
+					}
+					w.Teleport(p, a.Map, a.X-max(sp.Flee, sp.Charge)-30, a.Y)
 					p.FaceToward(a.X, a.Y)
 					g.Cam.init = false
 					ticks(30)
-					shot("p9_" + wildSpeciesList[k].Noun)
+					shot("p9_" + sp.Noun)
+					if k == WildBoar {
+						// step closer and it comes for you
+						w.Teleport(p, a.Map, a.X-sp.Charge+10, a.Y)
+						ticks(14)
+						shot("p9b_boar_charge")
+					}
 					break
 				}
 			}

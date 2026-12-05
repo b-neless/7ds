@@ -252,6 +252,9 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 			if a.Wild.Kind == WildDeer {
 				sw = 15
 			}
+			if a.Wild.Kind == WildBoar {
+				sw = 14
+			}
 		}
 		sx, sy, d := g.project3(m, a.X, a.Y, 0)
 		s.r.ShadowEllipse(sx, sy, sw/2+1, 2.2, d*0.97, 0.36)

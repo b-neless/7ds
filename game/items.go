@@ -125,6 +125,9 @@ const (
 	IBramblePudding
 	IChowder
 	IWardrobeKit
+	IBoarMeat
+	ITusk
+	IRoastBoar
 	NumItems
 )
 

@@ -9,15 +9,19 @@ import (
 
 // Wildlife. Rabbits graze the meadows and deer the forest edges, away from
 // the village. They bolt when you come close (deer from much further off)
-// and run until they feel safe. They can be hunted, with a bow from range
-// or by getting close enough to strike: a rabbit gives meat, a deer
-// venison and a hide. The valley's numbers recover a little each day.
+// and run until they feel safe. Boars root in the deep woods and don't
+// run: get too close and one lowers its head and charges, gores you, backs
+// off and comes again, until it's badly hurt and breaks away. All can be
+// hunted, with a bow from range or by getting close enough to strike: a
+// rabbit gives meat, a deer venison and a hide, a boar meat and a tusk.
+// The valley's numbers recover a little each day.
 
 type WildKind int
 
 const (
 	WildRabbit WildKind = iota
 	WildDeer
+	WildBoar
 	NumWildKinds
 )
 
@@ -31,6 +35,9 @@ type wildSpecies struct {
 	Coat        [7]uint32
 	NeedsTrees  bool
 	MinFromHome float64 // tiles from the square
+	Charge      float64 // how close you can get before it charges (0: it never does)
+	Gore        float64 // the damage of a charge
+	Valor       float64
 }
 
 var wildSpeciesList = [NumWildKinds]wildSpecies{
@@ -38,14 +45,18 @@ var wildSpeciesList = [NumWildKinds]wildSpecies{
 		Coat: [7]uint32{0x6a5440, 0x8a7258, 0xb09878, 0xd0bc9c, 0xf0e8dc, 0xc8beb0, 0x4a3a2a}, MinFromHome: 14},
 	WildDeer: {Noun: "deer", HP: 36, Walk: 26, Run: 132, Flee: 130, Cap: 4, Loot: []ItemID{IVenison, IVenison, IDeerHide},
 		Coat: [7]uint32{0x5a3418, 0x8a5a2e, 0xb07a42, 0xd8a868, 0xf2e6d0, 0xc8b898, 0x4a3424}, NeedsTrees: true, MinFromHome: 20},
+	WildBoar: {Noun: "boar", HP: 55, Walk: 20, Run: 126, Flee: 0, Cap: 3, Loot: []ItemID{IBoarMeat, IBoarMeat, ITusk},
+		Coat: [7]uint32{0x3a2c24, 0x5e4a3a, 0x8a735c, 0xa89078, 0xf4ecd6, 0xc8b8a0, 0x221a18}, NeedsTrees: true, MinFromHome: 24,
+		Charge: 84, Gore: 12, Valor: 70},
 }
 
 type Wildlife struct {
-	Kind         WildKind
-	HomeX, HomeY float64
-	fleeT, think float64
-	tx, ty       float64
-	graze        bool
+	Kind          WildKind
+	HomeX, HomeY  float64
+	fleeT, think  float64
+	tx, ty        float64
+	graze         bool
+	chargeT, cool float64 // a boar's charge, and its breather after one
 }
 
 func init() {
@@ -59,7 +70,11 @@ func init() {
 	def(IDeerHide, "Deer hide", CatMaterial, 14, "A supple hide, worth good coin to a leatherworker.")
 	def(IRabbitStew, "Rabbit stew", CatFood, 15, "Rabbit and carrots, slow cooked.").Food = 55
 	def(IRoastVenison, "Roast venison", CatFood, 18, "Seared over the fire. A hunter's supper.").Food = 50
-	finishItems(IRabbitMeat, IVenison, IDeerHide, IRabbitStew, IRoastVenison)
+	def(IBoarMeat, "Boar meat", CatFood, 8, "Dark, rich meat. Roast it on the spit.").Food = 7
+	def(ITusk, "Boar tusk", CatMaterial, 16, "A curved ivory tusk. Proof you faced one down.")
+	def(IRoastBoar, "Spit-roast boar", CatFood, 22, "Crackling skin and wild garlic. A feast for the brave.").Food = 64
+	Recipes = append(Recipes, Recipe{IRoastBoar, 2, StStove, map[ItemID]int{IBoarMeat: 1, IFirewood: 1, IRamsons: 1}, 2})
+	finishItems(IRabbitMeat, IVenison, IDeerHide, IRabbitStew, IRoastVenison, IBoarMeat, ITusk, IRoastBoar)
 }
 
 func paintWildIcon(m *Img, id ItemID) bool {
@@ -86,6 +101,21 @@ func paintWildIcon(m *Img, id ItemID) bool {
 		m.FillEllipse(2, 5, 12, 8, e.Hex(0x7a3a1a))
 		m.FillEllipse(4, 6, 7, 4, e.Hex(0xa85a30))
 		m.Line(12, 3, 14, 1, e.Hex(0xf0e8dc))
+	case IBoarMeat:
+		m.FillEllipse(2, 4, 12, 9, e.Hex(0x7a2a24))
+		m.FillEllipse(4, 5, 7, 4, e.Hex(0xa8443a))
+		m.FillEllipse(9, 9, 4, 3, e.Hex(0xf0e0d0))
+	case ITusk:
+		m.Line(3, 12, 6, 6, e.Hex(0xf0e6cc))
+		m.Line(4, 12, 7, 6, e.Hex(0xf0e6cc))
+		m.Line(6, 6, 10, 3, e.Hex(0xe0d4b8))
+		m.Line(7, 6, 11, 3, e.Hex(0xe0d4b8))
+		m.Set(12, 3, e.Hex(0xc8b8a0))
+	case IRoastBoar:
+		m.FillEllipse(1, 5, 14, 9, e.Hex(0x6a3014))
+		m.FillEllipse(3, 6, 9, 4, e.Hex(0xb06a34))
+		m.Set(5, 7, e.Hex(0x6aa040))
+		m.Set(10, 8, e.Hex(0x6aa040))
 	default:
 		return false
 	}
@@ -100,6 +130,10 @@ func (w *World) SpawnWild(m *Map, x, y float64, k WildKind) *Actor {
 		a.Size = 8
 	}
 	a.Wild = &Wildlife{Kind: k, HomeX: x, HomeY: y, tx: x, ty: y}
+	a.Valor = sp.Valor
+	if k == WildBoar {
+		a.Size = 8
+	}
 	w.Actors = append(w.Actors, a)
 	return a
 }
@@ -185,6 +219,9 @@ func (w *World) updateWildlife(dt float64) {
 		wl.fleeT -= dt
 		wl.think -= dt
 		a.Moving = false
+		if sp.Charge > 0 && w.boarTurn(a, p, sp, dt) {
+			continue
+		}
 		// bolt from anyone close (riding horses spook them too)
 		if p != nil && p.Map == a.Map && !p.Removed && dist(a.X, a.Y, p.X, p.Y) < sp.Flee {
 			wl.fleeT = 2.5
@@ -224,6 +261,52 @@ func (w *World) updateWildlife(dt float64) {
 			}
 		}
 	}
+}
+
+// boarTurn: a boar's temper. Returns true if it's charging this tick.
+func (w *World) boarTurn(a, p *Actor, sp *wildSpecies, dt float64) bool {
+	wl := a.Wild
+	wl.cool -= dt
+	if p == nil || p.Map != a.Map || p.Removed || p.KO || p.Riding != nil && wl.chargeT <= 0 {
+		wl.chargeT = 0
+		return false
+	}
+	d := dist(a.X, a.Y, p.X, p.Y)
+	if a.HP < a.MaxHP*0.35 {
+		// badly hurt: it breaks away
+		wl.chargeT = 0
+		if d < 180 {
+			wl.fleeT = 2.5
+		}
+		return false
+	}
+	if wl.chargeT <= 0 && wl.cool <= 0 && wl.fleeT <= 0 && d < sp.Charge {
+		wl.chargeT = 2.2
+		wl.graze = false
+		w.Float(a.Map, a.X, a.Y-22, "!", 0xff6040)
+		w.Sound("growl", a)
+		w.Emit(a.Map, PDust, a.X, a.Y, 6, 6, 0x9a8a7a)
+	}
+	if wl.chargeT <= 0 {
+		return false
+	}
+	wl.chargeT -= dt
+	dx, dy := p.X-a.X, p.Y-a.Y
+	dd := math.Max(1, math.Hypot(dx, dy))
+	step := sp.Run * dt
+	w.moveBy(a, dx/dd*step, dy/dd*step)
+	a.Moving = true
+	a.Dir = dirFromVec(dx, dy)
+	if dd < 18 {
+		if p.Iframe <= 0 && !(p.Cb.Dodge > 0) {
+			w.Damage(a, p, sp.Gore, dx/dd, dy/dd, 220, false)
+		}
+		wl.chargeT, wl.cool, wl.fleeT = 0, 3.5, 1.1 // back off, then come again
+	}
+	if wl.chargeT <= 0 && wl.cool <= 0 {
+		wl.cool = 2.5 // missed: catch its breath
+	}
+	return true
 }
 
 // killWild: a hunted creature falls; the hunter takes what it gives.
@@ -271,7 +354,7 @@ func wildFrame(a *Actor) *Img {
 	f := 0
 	if a.Moving {
 		speed := 8.0
-		if wl.fleeT > 0 {
+		if wl.fleeT > 0 || wl.chargeT > 0 {
 			speed = 14
 		}
 		f = [4]int{0, 1, 0, 2}[int(a.AnimT*speed)%4]

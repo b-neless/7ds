@@ -186,7 +186,7 @@ func logCatch(a *Actor, id ItemID, n int) {
 
 var fishKinds = []ItemID{IFish, IPerch, IEel, ISalmon, IPike}
 var forageKinds = []ItemID{IRamsons, IFlowers, IBerries, IMushroom, IHazelnuts}
-var huntKinds = []ItemID{IRabbitMeat, IVenison, IDeerHide}
+var huntKinds = []ItemID{IRabbitMeat, IVenison, IDeerHide, IBoarMeat, ITusk}
 
 // ---- foraging
 

@@ -70,6 +70,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Romance | Done | Villager courtship and marriage; player romance with adults (see below) |
 | Businesses rise and fail | Done | Weekly ledgers for the inn, forge, bakery, store and herbalist: real sales (player, tavern orders, villagers' everyday shopping, repairs) against deliveries, wages and upkeep; three bad weeks with an empty purse close the doors; a saver can take a shut trade on. Stipends for wardens, priest, scholar, elder and bard (TestVenturesAndGoals) |
 | Personal goals from ambitions | Done | Saving, a business of one's own, mastering a trade or rising in the Wardens, finding a partner, travelling for days and coming home; progress shows in conversation and successes on the notice board |
+| Wild boars | Done | Charge within range, gore with knockback, back off and recharge, flee when badly hurt; meat, tusk, spit-roast recipe; hand-made pxl frames (TestBoarsCharge) |
 | Horse care and trust | Done | Horse menu (ride, feed, brush, rename), grazing, hunger, bond from care and riding, pace and whistle speed by bond, refusal when neglected; saved (TestHorseCare) |
 | Gestures | Done | Seven gestures with context-aware reactions (funerals, weddings, festive evenings), once-an-hour feelings, adult-only winks, remembered insults; rebindable key (TestGestures) |
 | Hearth tax | Done | Seasonal letter from the Captain, pay any Warden, late fee, arrears, barred door until paid, calendar note, respect for paying on time (TestHearthTax) |

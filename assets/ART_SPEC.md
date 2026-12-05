@@ -251,6 +251,18 @@ villager's height. Coats are palette swaps (dogs: tan, black-and-tan, grey;
 cats: ginger, grey, black; the fox: red), so paint coat pixels with the key
 colours.
 
+### 6.2c Wildlife — `sheets/wildlife.png`
+
+| Slot | Cell | Placement |
+|---|---|---|
+| `wild_<rabbit\|deer\|boar>_left_<0-3>` | 24 × 24 | bottom row = feet on the ground; 0 stand, 1 and 2 run (cycle 0,1,0,2); deer 3 grazing |
+| `wild_<kind>_down_<0-2>`, `wild_<kind>_up_<0-2>` | 24 × 24 | 0 stand, 1 and 2 run |
+
+Same classes as the animal family (`1`–`4` coat, `c C` cream, `b` hooves,
+`e` eye, `n` nose or snout, `p` pink, `k` outline); `c` is a boar's tusk
+ivory. The built-in art is in `assets/wildlife.pxl`: the rabbit is 13 × 10,
+the deer about 20 × 18 and the boar 18 × 11, each with its own coat.
+
 ### 6.3 Ground — `sheets/ground.png`
 
 16 × 16, seamless on all four sides.
