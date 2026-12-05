@@ -86,6 +86,24 @@ func ExportArtKit(dir string) error {
 		return err
 	}
 	cells = nil
+	for r, h := range []string{"cap", "hood", "straw", "chef", "helm", "scarf", "circlet", "feather", "bandana"} {
+		for c, d := range dirs {
+			cells = append(cells, cell{Name: "hat_" + h + "_" + d, X: c * 22, Y: r * 20, W: 20, H: 18})
+		}
+	}
+	if err := writeSheet("characters_hats", cells); err != nil {
+		return err
+	}
+	cells = nil
+	for r, b := range []string{"stubble", "full", "moustache", "goatee", "long"} {
+		for c, d := range []string{"down", "left", "right"} {
+			cells = append(cells, cell{Name: "beard_" + b + "_" + d, X: c * 18, Y: r * 10, W: 16, H: 8})
+		}
+	}
+	if err := writeSheet("characters_beards", cells); err != nil {
+		return err
+	}
+	cells = nil
 	for i, n := range []string{"tree_round_0", "tree_round_1", "tree_pine_0", "tree_pine_1", "tree_birch_0", "tree_birch_1"} {
 		c := cell{Name: n, X: i * 34, Y: 0, W: 32, H: 42, bottom: true}
 		if sp := pxl(n); sp != nil {

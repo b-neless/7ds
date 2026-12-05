@@ -2,15 +2,15 @@
  "_about": "Key palettes. In a PNG, a pixel whose RGB exactly equals one of its family's key colours is recoloured at runtime (per character, season, wall or roof colour). Any other opaque colour is drawn exactly as painted. Alpha below 128 is transparent.",
  "prefixes": [
   [
+   "hat_",
+   "hat"
+  ],
+  [
    "head_",
    "character"
   ],
   [
    "body_",
-   "character"
-  ],
-  [
-   "hat_",
    "character"
   ],
   [
@@ -553,6 +553,88 @@
     158,
     70,
     53
+   ]
+  },
+  "hat": {
+   "k": [
+    40,
+    28,
+    36
+   ],
+   "1": [
+    74,
+    46,
+    30
+   ],
+   "2": [
+    108,
+    66,
+    44
+   ],
+   "3": [
+    140,
+    86,
+    58
+   ],
+   "4": [
+    176,
+    120,
+    86
+   ],
+   "a": [
+    200,
+    60,
+    50
+   ],
+   "A": [
+    150,
+    40,
+    34
+   ],
+   "u": [
+    196,
+    204,
+    216
+   ],
+   "U": [
+    140,
+    150,
+    166
+   ],
+   "w": [
+    248,
+    248,
+    244
+   ],
+   "W": [
+    212,
+    216,
+    220
+   ],
+   "m": [
+    232,
+    192,
+    72
+   ],
+   "M": [
+    168,
+    138,
+    48
+   ],
+   "r": [
+    216,
+    48,
+    64
+   ],
+   "f": [
+    240,
+    240,
+    232
+   ],
+   "F": [
+    192,
+    192,
+    184
    ]
   }
  }

@@ -184,9 +184,9 @@ Which family a slot belongs to is decided by its name prefix:
 
 Poses that are not walking or standing (working, sitting, eating, fighting,
 fishing, sleeping, carrying) still use code-drawn bodies wearing your heads.
-Children and giant-kin (Giant, Wyrmblood…) are still fully code-drawn. Hats,
-beards and race features (ears, horns, wings, tails) are code-drawn layers
-over your heads; `hat_` and `beard_` slots are reserved for them.
+Children and giant-kin (Giant, Wyrmblood…) are still fully code-drawn. Hats and
+beards are hand-drawn slots (6.1b); race features (ears, horns, wings,
+tails) are still code-drawn layers over your heads.
 
 ---
 
@@ -216,6 +216,13 @@ so you can draw a taller head or a longer coat inside the same cells.
 Proportions: about 27 px tall from crown to sole, the head 16 of those, a
 short body of 11 rows, 2 × 3 eyes. Dark outlines tinted toward the colour
 they border; light from the upper left.
+
+### 6.1b Hats and beards — `sheets/characters_hats.png`, `characters_beards.png`
+
+| Slot | Size | Placement |
+|---|---|---|
+| `hat_<kind>_<facing>` | 20 × 18 | top-left at (6, chin−17): hat column 2 is the head's column 0 and hat row 2 its crown; kinds `cap`, `hood`, `straw`, `chef`, `helm`, `scarf`, `circlet`, `feather`, `bandana`. Hoods, helmets, chef's hats and headscarves are worn over the bald head. Right = left mirrored unless drawn. Classes (hat family): `1`–`4` the hat's colour dark→light, `a A` band (the outfit's second colour; red on straw hats), `u U` steel, `w W` white cloth, `m M` gold, `r` gem, `f F` feather, `k` outline |
+| `beard_<kind>_<facing>` | 16 × 8 | top-left at (8, chin−4): row 0 is the head's lowest eye row; kinds `stubble`, `full`, `moustache`, `goatee`, `long`; facings down, left (right = mirrored); character classes (`h H j` hair colour, `S` skin shade, `k`) |
 
 ### 6.2 Trees and shrubs — `sheets/foliage.png`
 

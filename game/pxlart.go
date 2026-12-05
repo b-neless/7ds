@@ -402,6 +402,27 @@ func drawPxl(img *Img, sp *pxlSprite, ox, oy int, pal pxlPalette, blink, flip bo
 	}
 }
 
+// hat and beard slots for the Look enums
+func hatSlot(h int) string {
+	return [...]string{"none", "cap", "hood", "straw", "chef", "helm", "scarf", "circlet", "feather", "bandana", "none", "none"}[h%12]
+}
+
+func beardSlot(b int) string {
+	return [...]string{"none", "stubble", "full", "moustache", "goatee", "long", "none", "none"}[b%8]
+}
+
+func hatPalette(l *Look) pxlPalette {
+	hc := e.Hex(l.HatC)
+	band := e.Hex(l.C2)
+	if l.Hat == HatStraw {
+		band = e.Hex(0xc83c32)
+	}
+	return pxlPalette{'1': e.Shade(hc, 0.55), '2': e.Shade(hc, 0.75), '3': hc, '4': e.Lighten(hc, 0.2),
+		'a': band, 'A': e.Shade(band, 0.75), 'u': e.Hex(0xc4ccd8), 'U': e.Hex(0x8c96a6),
+		'w': e.Hex(0xf8f8f4), 'W': e.Hex(0xd4d8dc), 'm': e.Hex(0xe8c048), 'M': e.Hex(0xa88a30),
+		'r': e.Hex(0xd83040), 'f': e.Hex(0xf0f0e8), 'F': e.Hex(0xc0c0b8)}
+}
+
 // Authored heads and bodies, and which Look styles map onto them.
 
 func headStyle(l *Look) string {
@@ -505,8 +526,18 @@ func drawAuthoredHead(img *Img, l *Look, dir int, chinY int, blink bool) {
 	// code-drawn details on their own outlined layer
 	over := e.NewImage(img.W, img.H)
 	x0, x1, top, y1, eyeY, cx := authoredHeadBox(dir, chinY)
-	if dir != DirUp {
-		chibiBeard(over, l, dir, x0, x1, top, y1, eyeY, cx)
+	sd := dirName(dir)
+	if dir == DirRight {
+		sd = "left"
+	}
+	beard := pxl("beard_" + beardSlot(l.Beard) + "_" + sd)
+	hat := pxl("hat_" + hatSlot(l.Hat) + "_" + sd)
+	if dir != DirUp && l.Beard > 0 {
+		if beard != nil {
+			drawPxl(img, beard, 8, chinY-4, pal, false, dir == DirRight && pxl("beard_"+beardSlot(l.Beard)+"_right") == nil)
+		} else {
+			chibiBeard(over, l, dir, x0, x1, top, y1, eyeY, cx)
+		}
 	}
 	if l.Race == Duskborn && l.Hat != HatHelm && l.Hat != HatHood {
 		hc := e.Hex(0x3a2a3a)
@@ -534,9 +565,14 @@ func drawAuthoredHead(img *Img, l *Look, dir int, chinY int, blink bool) {
 		}
 	}
 	paintRaceFeatures(over, l, dir, x0, x1, top, y1, eyeY, cx)
-	chibiHat(over, l, dir, x0, x1, top-1, y1, eyeY, cx)
+	if hat == nil || l.Hat == HatNone {
+		chibiHat(over, l, dir, x0, x1, top-1, y1, eyeY, cx)
+	}
 	chibiOutline(over)
 	img.Draw(over, 0, 0)
+	if hat != nil && l.Hat != HatNone {
+		drawPxl(img, hat, 6, chinY-17, hatPalette(l), false, dir == DirRight)
+	}
 }
 
 // paintAuthored builds an overworld frame from the hand-drawn set.
