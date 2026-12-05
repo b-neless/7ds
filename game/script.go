@@ -831,6 +831,40 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(2)
 		shot("l1_write_letter")
 		g.UI.reset()
+	case "blossom":
+		// spring: petals drifting from the apple trees
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Hour() < 10 {
+			w.Step(1.0 / 60)
+		}
+		var tree *Object
+		for _, o := range w.Over.Objects {
+			if o.Kind == OTree && o.Var%5 == 3 && !o.Hidden {
+				clear := true
+				for dy := -4; dy <= 4; dy++ {
+					for dx := -4; dx <= 4; dx++ {
+						if w.Over.BldAt(o.TX+dx, o.TY+dy) >= 0 {
+							clear = false
+						}
+					}
+				}
+				if clear {
+					tree = o
+					break
+				}
+			}
+		}
+		if tree != nil {
+			w.Teleport(p, w.Over, tree.X+50, tree.Y+30)
+			g.Cam.init = false
+			ticks(240)
+			shot("b1_blossom")
+		}
 	case "market":
 		// the plaza on a market morning, and your own stall
 		pd := NewPlayerData()

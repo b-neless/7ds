@@ -3,6 +3,8 @@ package game
 import (
 	"math"
 	"strings"
+
+	e "github.com/b-neless/7ds/engine"
 )
 
 // Prices respond to stock levels and relationships, within limits.
@@ -373,6 +375,13 @@ func (w *World) ambientParticles() {
 			w.EmitAmb(w.Over, PFirefly, x, y, 10, 1, 0xd0ff80)
 		}
 	}
+	// spring: blossom drifting down from the apple trees
+	if w.Season() == 0 && !w.IsNight() && r.Chance(0.6) {
+		if t := w.nearAppleTree(p, r); t != nil {
+			col := []uint32{0xf8c8d8, 0xffffff, 0xf0a8c0}[r.Intn(3)]
+			w.EmitAmb(w.Over, PLeaf, t.X+r.FRange(-20, 20), t.Y-30+r.FRange(-10, 6), 50, 1, col)
+		}
+	}
 	if !w.IsNight() && w.Weather.Wind > 0.45 && r.Chance(0.3) {
 		w.EmitAmb(w.Over, PLeaf, p.X+r.FRange(-340, 200), p.Y+r.FRange(-200, 160), 60, 1, []uint32{0x52a04c, 0x76c060, 0xd88a3a}[r.Intn(3)])
 	}
@@ -380,6 +389,28 @@ func (w *World) ambientParticles() {
 		w.EmitAmb(w.Over, PBird, p.X+r.FRange(-200, 200), p.Y+r.FRange(-100, 100), 0, 3, 0)
 		w.Sound("bird", nil)
 	}
+}
+
+// nearAppleTree: one of the apple trees within sight, if any.
+func (w *World) nearAppleTree(p *Actor, r *e.Rand) *Object {
+	if w.appleTrees == nil {
+		w.appleTrees = []*Object{}
+		for _, o := range w.Over.Objects {
+			if o.Kind == OTree && o.Var%5 == 3 {
+				w.appleTrees = append(w.appleTrees, o)
+			}
+		}
+	}
+	var near []*Object
+	for _, o := range w.appleTrees {
+		if !o.Hidden && dist(o.X, o.Y, p.X, p.Y) < 12*TS {
+			near = append(near, o)
+		}
+	}
+	if len(near) == 0 {
+		return nil
+	}
+	return near[r.Intn(len(near))]
 }
 
 func (w *World) spawnCaravan() {

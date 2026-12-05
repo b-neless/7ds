@@ -493,6 +493,7 @@ type World struct {
 	groundWet      float64     // 0..1: how muddy the paths are after rain
 	shallows       []int32     // where the Wend runs shallow, as the world was made (winterice.go)
 	deeps          []int32     // and where it runs deep
+	appleTrees     []*Object   // for the spring blossom
 	LegendCaught   bool        // the Old King of the Wend has been landed
 	LegendHung     bool        // and hangs over the Kettle's bar
 	Crime          *CrimeState
