@@ -623,6 +623,8 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		}
 	case OIceHole:
 		return "Fish through the ice"
+	case OWorm:
+		return "Pick up the worm"
 	case OForage:
 		return "Gather " + lower(o.Name)
 	case OStage:
@@ -816,6 +818,8 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		return "fish"
 	case OIceHole:
 		return "icefish"
+	case OWorm:
+		return w.PickWorm(a, o)
 	case OTree:
 		return w.PickApples(a, o)
 	case OForage:

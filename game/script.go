@@ -1054,6 +1054,19 @@ func RunScript(g *Game, name string, shot func(string)) error {
 			g.Cam.init = false
 			ticks(30)
 			shot("wd2_rain_on_the_washing")
+			// the worms come up in the wet grass
+			x, y := tileCenter(62, 60)
+			w.Teleport(p, w.Over, x, y)
+			for i := 0; i < 90*60; i++ {
+				w.Step(1.0 / 60)
+			}
+			if ws := w.ObjectsOf(w.Over, OWorm); len(ws) > 0 {
+				w.Teleport(p, w.Over, ws[0].X+TS, ws[0].Y)
+				p.Dir = DirLeft
+			}
+			g.Cam.init = false
+			ticks(30)
+			shot("wd3_worms")
 		}
 	case "blossom":
 		// spring: petals drifting from the apple trees

@@ -360,6 +360,8 @@ func (w *World) Step(dt float64) {
 		w.crierTick()
 		w.sheepTick()
 		w.geeseTick()
+		w.keepWormsUp()
+		w.wormTick()
 	}
 	w.ceremoniesTick()
 	w.updateRare(dt)
@@ -522,6 +524,8 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 				w.Sound("splash", a)
 				return
 			}
+			baited := a.Inv.Take(IWorm, 1) // a worm on the hook, if you've one
+			odds = baitOdds(odds, baited)
 			if w.Rng.Chance(odds) {
 				id := w.FishCatch(a)
 				a.Inv.Add(id, n)

@@ -173,6 +173,7 @@ const (
 	IBurbot
 	ISpoiled
 	IFleece
+	IWorm
 	NumItems
 )
 
