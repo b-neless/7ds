@@ -812,6 +812,25 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.Cam.init = false
 		ticks(30)
 		shot("w2_funeral")
+	case "write":
+		// the writing desk
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for _, n := range []string{"Hettie Crumb", "Gil Barrow", "Lark", "Marta Hollis", "Mira Venn"} {
+			w.ByName[n].NPC.R(p.ID).Fam = 30
+		}
+		wm := &WriteMenu{}
+		g.UI.open(wm)
+		ticks(2)
+		wm.to = w.ByName["Lark"]
+		wm.msg = w.SendLetter(w.ByName["Hettie Crumb"], LNote)
+		ticks(2)
+		shot("l1_write_letter")
+		g.UI.reset()
 	case "happenings":
 		// a cat stuck up a tree, and a lost ring glinting in the grass
 		pd := NewPlayerData()
