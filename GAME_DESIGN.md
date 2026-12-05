@@ -30,6 +30,10 @@ You live in a medieval fantasy village that keeps going without you, and over ma
 
 See [LORE_REFERENCE.md](LORE_REFERENCE.md). The current slice is the valley village of **Thistledown**: tavern, bakery, smithy, store, chapel on the hill, archive, Warden Post, farm, river, woods and the old mine.
 
+## Permanent setting rule: strict medieval fantasy
+
+EVERWOVEN stays medieval fantasy however many years pass, in every world. Civilisations may grow ever more refined in architecture, metallurgy, agriculture, sailing, mechanical craft (mills, clocks, aqueducts), medicine, alchemy and magic, but none ever reaches an industrial, steampunk, modern or futuristic age: no electricity or electrical devices, engines, vehicles, firearms, factories, electronics or modern machinery, and no technology disguised as magic. Lightning is a magical affinity and never becomes a technology. The world is grounded: no floating islands, aliens, meteorites, other dimensions or time distortions (SIN's time controls are administrative powers, not phenomena of the world). There is no technology tree. `TestStaysMedieval` scans every piece of in-game text for anachronisms, so the rule is checked on every build.
+
 ## Player
 
 - **Races** (distinct mechanics, not just stats):

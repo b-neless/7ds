@@ -31,6 +31,25 @@ ENV3D	Pixel-textured models	Partial	OBJ + PNG models with nearest sampling suppo
 ENV3D	asset pipeline	Partial	OBJ importer and replaceable models exist (art kit)
 ENV3D	Connect geometry to gameplay	Open
 ENV3D	visual validation	Open
+LEGACY	Strictly medieval fantasy forever|Prohibited technological|Keep the physical world grounded|Medieval development without an industrial|Medieval restriction test	Done	Permanent constraint, enforced by TestStaysMedieval (scans every piece of in-game text for anachronisms); no technology tree exists
+LEGACY	Administrative time controls	Done	SIN keeps time acceleration, rewind and snapshots as admin powers only
+LEGACY	Fishing competitions	Done	The Wend Derby (autumn), fair weigh-in against real entrants
+LEGACY	Footprints	Done	Footprints in snow and mud
+LEGACY	Family recipes	Done	Family recipes arrive by post
+LEGACY	Children playing	Done	Children's games
+LEGACY	Morning fog	Done	River mist at dawn
+LEGACY	Fireflies	Partial	Firefly particles on summer nights; not yet tied to habitat
+LEGACY	Migrating birds	Partial	Geese go over in spring and autumn; swallows; not yet part of the ecology
+LEGACY	Frozen lakes and rivers	Partial	The river freezes in winter; ice fishing; no ice crossing judgement yet
+FISH	Legendary fish	Done	The Old King of the Wend: one persistent fish, gone once caught
+FISH	Fishing competitions	Done	The Wend Derby
+FISH	Petting animals|Animals can refuse affection	Partial	Pets and strays can be petted; trust gates it; no defensive reactions yet
+FISH	Stray animals	Done	Strays (dog, cat, fox) earn trust with feeding and can be adopted
+FISH	Naming animals	Done	Tamed pets are named; farm animals have names on the herdbook
+FISH	Playing with animals	Partial	Fetch with dogs
+FISH	Animal breeders|Mixed-breed	Partial	Farm animal lines with inherited traits; no breeds or crossbreeds yet
+ZOO	Purchasing animals	Partial	Hens, cockerels, nanny and billy goats bought from Gil with lines on the herdbook
+CHAT	CHAT-8$	Done	Permanent constraint, enforced by TestStaysMedieval; recorded in GAME_DESIGN.md
 # --- across all documents
 *	bestiar|encyclopa	Partial	Bestiary journal tab for wildlife; no historical encyclopaedia yet
 *	animal|wildlife|ecosystem|extinct	Partial	Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO)

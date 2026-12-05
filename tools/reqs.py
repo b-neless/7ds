@@ -31,6 +31,9 @@ ORDER = [  # (file id, short key, when it was sent) in the order received
     ("e9c0cfd3", "WWL", "The World Without Limits (master expansion)"),
     ("30e2fac6", "FREE", "The Complete Freedom of Existence (supreme master expansion)"),
     ("4dbcda84", "BAL", "Natural world balance, intelligent inhabitants and civilisation expansion"),
+    ("0b2f545a", "LEGACY", "The Art of Living, Learning and Leaving a Legacy (martial arts, schools, hobbies, beauty, legacy)"),
+    ("a1ef81eb", "FISH", "Complete fishing, aquatic ecosystems, animal interaction and companionship"),
+    ("540b60b3", "ZOO", "Animal enclosures, zoos, wildlife parks, capture and animal management"),
 ]
 
 CHAT = [  # requests sent as chat messages rather than files
@@ -41,6 +44,7 @@ CHAT = [  # requests sent as chat messages rather than files
     ("CHAT-5", "Do everything in all the prompts; nothing ever sent may go unimplemented"),
     ("CHAT-6", "Unrestricted emergent world habitation: NPCs settle anywhere (hermits, wanderers, refugees, nomads, settlers), build, dig shelters, treehouses, occupy caves, reclaim ruins; survivors of destroyed villages found new and underground communities; isolated families over generations, orphans, adoption, consanguinity with its consequences (non-graphic); every dwelling has a real history; nothing spawned on entry; persistent and simulated off-screen; possible without SIN; no two worlds alike"),
     ("CHAT-7", "Do literally everything said before; never skip anything; all prompts complete"),
+    ("CHAT-8", "Permanent world setting restriction, strict medieval fantasy: no industrial, modern, steampunk or futuristic age however many years pass; no electrical technology, firearms, engines, vehicles, electronics; lightning stays magic; magic never disguises modern technology; applies to generation, NPC research, history and all future content"),
 ]
 
 def headings(path):

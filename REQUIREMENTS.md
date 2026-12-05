@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 15, Ongoing 4, Open 1039, Partial 786.
+Totals: Done 31, Ongoing 4, Open 1228, Partial 1016.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -2372,6 +2372,504 @@ Totals: Done 15, Ongoing 4, Open 1039, Partial 786.
 | BAL | 87. SIN simulation analytics | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
 | BAL | 88. Genuine quality assurance | Open |  |
 
+## LEGACY: The Art of Living, Learning and Leaving a Legacy (martial arts, schools, hobbies, beauty, legacy)
+
+| § | Requirement | Status | Notes |
+|---|---|---|---|
+| | **THE ART OF LIVING, LEARNING AND LEAVING A LEGACY** | | |
+| LEGACY | MASTER EXPANSION — MARTIAL ARTS, FIGHTING STYLES, APPRENTICESHIPS, PERSONAL IDENTITY, NATURAL BEAUTY, CULTURAL DEVELOPMENT, DISCOVERY AND GENERATIONAL LEGACIES | Partial | Rowboats on the river; no ships or sea |
+| | **SUPREME DEVELOPMENT DIRECTIVE** | | |
+| | **VOLUME I — PERMANENT WORLD SETTING RESTRICTIONS** | | |
+| LEGACY | 1. Strictly medieval fantasy forever | Done | Permanent constraint, enforced by TestStaysMedieval (scans every piece of in-game text for anachronisms); no technology tree exists |
+| LEGACY | 2. Prohibited technological development | Done | Permanent constraint, enforced by TestStaysMedieval (scans every piece of in-game text for anachronisms); no technology tree exists |
+| LEGACY | 3. Keep the physical world grounded | Done | Permanent constraint, enforced by TestStaysMedieval (scans every piece of in-game text for anachronisms); no technology tree exists |
+| LEGACY | 4. Administrative time controls remain separate | Done | SIN keeps time acceleration, rewind and snapshots as admin powers only |
+| LEGACY | 5. Medieval development without an industrial endpoint | Done | Permanent constraint, enforced by TestStaysMedieval (scans every piece of in-game text for anachronisms); no technology tree exists |
+| | **VOLUME II — COMPLETE FIGHTING STYLE SYSTEM** | | |
+| LEGACY | 6. Fighting styles must be genuine learnable disciplines | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LEGACY | 7. Multiple martial disciplines | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LEGACY | 8. Every style has its own identity | Open |  |
+| LEGACY | 9. Example fighting style — Stone Root | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LEGACY | 10. Example fighting style — Willow Step | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LEGACY | 11. Example fighting style — Lantern Guard | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| LEGACY | 12. Example fighting style — Ember Veil | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LEGACY | 13. Individual techniques | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LEGACY | 14. Active and passive techniques | Open |  |
+| LEGACY | 15. Fighting style mastery | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LEGACY | 16. Skills versus physical capability | Open |  |
+| LEGACY | 17. Fighting style compatibility | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LEGACY | 18. No universally superior fighting style | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LEGACY | 19. Fighting styles influence NPC behaviour | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LEGACY | 20. Distinctive fighting animations | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
+| | **VOLUME III — MASTERS, TEACHERS AND APPRENTICESHIPS** | | |
+| LEGACY | 21. Actual masters exist in the world | Open |  |
+| LEGACY | 22. Masters possess genuine histories | Open |  |
+| LEGACY | 23. Finding a teacher | Open |  |
+| LEGACY | 24. Teachers can refuse students | Open |  |
+| LEGACY | 25. Different teaching philosophies | Open |  |
+| LEGACY | 26. Establishing trust | Open |  |
+| LEGACY | 27. Structured training | Open |  |
+| LEGACY | 28. Sparring | Open |  |
+| LEGACY | 29. Teachers observe progress | Open |  |
+| LEGACY | 30. Individual student aptitude | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LEGACY | 31. Apprentices may surpass their masters | Open |  |
+| LEGACY | 32. Multiple teachers | Open |  |
+| LEGACY | 33. Teacher-student relationships | Partial | Rowboats on the river; no ships or sea |
+| LEGACY | 34. Interrupted apprenticeships | Partial | Rowboats on the river; no ships or sea |
+| LEGACY | 35. A master's death | Open |  |
+| | **VOLUME IV — CREATING ORIGINAL FIGHTING STYLES** | | |
+| LEGACY | 36. Players can invent disciplines | Open |  |
+| LEGACY | 37. NPCs can invent disciplines | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LEGACY | 38. Functional technique creation | Open |  |
+| LEGACY | 39. Research and refinement | Open |  |
+| LEGACY | 40. Naming techniques | Open |  |
+| LEGACY | 41. Derived fighting styles | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LEGACY | 42. Competing interpretations | Open |  |
+| LEGACY | 43. Personal signature techniques | Open |  |
+| LEGACY | 44. Secret techniques | Open |  |
+| LEGACY | 45. Rediscovering forgotten techniques | Open |  |
+| | **VOLUME V — FIGHTING SCHOOLS, MONASTERIES AND MARTIAL LINEAGES** | | |
+| LEGACY | 46. Found martial schools | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LEGACY | 47. School facilities | Open |  |
+| LEGACY | 48. Mountain monasteries | Partial | Horse care, trust and riding |
+| LEGACY | 49. Different school traditions | Open |  |
+| LEGACY | 50. School reputation | Open |  |
+| LEGACY | 51. Students travel to schools | Open |  |
+| LEGACY | 52. Graduates develop independent lives | Open |  |
+| LEGACY | 53. Founding a personal legacy | Open |  |
+| LEGACY | 54. Martial lineage records | Partial | Family tree page, succession, inheritance, ancestors |
+| LEGACY | 55. School decline | Open |  |
+| LEGACY | 56. Martial competitions | Partial | Festivals, derby, midsummer fire, longnight |
+| LEGACY | 57. Martial titles | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| | **VOLUME VI — KNOWLEDGE, LEARNING AND NATURAL TALENT** | | |
+| LEGACY | 58. Knowledge is individually possessed | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LEGACY | 59. Books provide knowledge, not instant mastery | Partial | Books and libraries |
+| LEGACY | 60. Practical intelligence | Open |  |
+| LEGACY | 61. Exceptional natural aptitude | Open |  |
+| LEGACY | 62. Potential does not guarantee achievement | Open |  |
+| LEGACY | 63. Discovering talent | Open |  |
+| LEGACY | 64. Teaching opportunities | Open |  |
+| LEGACY | 65. Forgetting and skill deterioration | Open |  |
+| LEGACY | 66. Libraries and knowledge preservation | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| | **VOLUME VII — HOBBIES, PREFERENCES AND PERSONAL HAPPINESS** | | |
+| LEGACY | 67. NPCs should seek happiness | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LEGACY | 68. Personal hobbies | Open |  |
+| LEGACY | 69. Favourite foods | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| LEGACY | 70. Favourite colours and clothing | Open |  |
+| LEGACY | 71. Favourite animals | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| LEGACY | 72. Favourite seasons | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| LEGACY | 73. Favourite locations | Open |  |
+| LEGACY | 74. Personal collections | Open |  |
+| LEGACY | 75. Hobbies change throughout life | Open |  |
+| LEGACY | 76. Shared hobbies | Open |  |
+| LEGACY | 77. Leisure should not always produce rewards | Open |  |
+| | **VOLUME VIII — CHILDHOOD FRIENDSHIPS AND HUMAN CONNECTION** | | |
+| LEGACY | 78. Persistent childhood friendships | Partial | Villager births, naming days, children's games; no playable childhood yet |
+| LEGACY | 79. Growing apart | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LEGACY | 80. Unexpected reunions | Open |  |
+| LEGACY | 81. Inside jokes | Open |  |
+| LEGACY | 82. Personal nicknames | Open |  |
+| LEGACY | 83. Visiting friends | Open |  |
+| LEGACY | 84. Hospitality | Open |  |
+| LEGACY | 85. House guests | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| | **VOLUME IX — COMPLETE CONVERSATION EXPANSION** | | |
+| LEGACY | 86. Conversations based on actual lives | Open |  |
+| LEGACY | 87. Ask about fighting styles | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LEGACY | 88. Ask for instruction | Open |  |
+| LEGACY | 89. Ask about memories | Open |  |
+| LEGACY | 90. Share personal experiences | Open |  |
+| LEGACY | 91. Conversation memory | Open |  |
+| LEGACY | 92. Knowing when not to talk | Open |  |
+| LEGACY | 93. Small talk | Open |  |
+| LEGACY | 94. Personal opinions | Open |  |
+| LEGACY | 95. Offline dialogue architecture | Partial | DS-style windows, HUD, dialogue, menus |
+| | **VOLUME X — HONESTY, DECEPTION AND IMPERFECT KNOWLEDGE** | | |
+| LEGACY | 96. NPCs can lie | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LEGACY | 97. NPCs can genuinely be mistaken | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LEGACY | 98. Outdated directions | Open |  |
+| LEGACY | 99. False claims of achievement | Open |  |
+| LEGACY | 100. Rumours and uncertainty | Partial | Gossip spreads knowledge; overheard rumours page |
+| LEGACY | 101. Investigating information | Open |  |
+| | **VOLUME XI — PERSONAL FEARS, DREAMS AND AMBITIONS** | | |
+| LEGACY | 102. Individual fears | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LEGACY | 103. Overcoming fears | Open |  |
+| LEGACY | 104. Dream destinations | Open |  |
+| LEGACY | 105. Personal achievements | Open |  |
+| LEGACY | 106. Homesickness | Partial | Illness for people; outbreaks among animals; no contagion model between people yet |
+| LEGACY | 107. Personal satisfaction | Open |  |
+| | **VOLUME XII — NATURAL BEAUTY AND ATMOSPHERE** | | |
+| LEGACY | 108. The world must be beautiful during ordinary life | Open |  |
+| LEGACY | 109. Fireflies | Partial | Firefly particles on summer nights; not yet tied to habitat |
+| LEGACY | 110. Northern lights | Partial | Day/night lighting, lamps, fires, moon |
+| LEGACY | 111. Eclipses | Open |  |
+| LEGACY | 112. Night skies | Partial | Day/night lighting, lamps, fires, moon |
+| LEGACY | 113. Stargazing | Open |  |
+| LEGACY | 114. Autumn | Open |  |
+| LEGACY | 115. Spring | Open |  |
+| LEGACY | 116. Winter | Open |  |
+| LEGACY | 117. Frozen lakes and rivers | Partial | The river freezes in winter; ice fishing; no ice crossing judgement yet |
+| LEGACY | 118. Morning fog | Done | River mist at dawn |
+| LEGACY | 119. Rainbows | Open |  |
+| LEGACY | 120. Distant thunderstorms | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| LEGACY | 121. Migrating birds | Partial | Geese go over in spring and autumn; swallows; not yet part of the ecology |
+| LEGACY | 122. Dynamic flowers | Open |  |
+| LEGACY | 123. Cave acoustics | Open |  |
+| LEGACY | 124. Regional ambience | Open |  |
+| LEGACY | 125. Quiet environments | Open |  |
+| | **VOLUME XIII — BEAUTIFUL AND GROUNDED NATURAL LANDMARKS** | | |
+| LEGACY | 126. Ancient trees | Open |  |
+| LEGACY | 127. Tree growth | Open |  |
+| LEGACY | 128. Trees become cultural landmarks | Open |  |
+| LEGACY | 129. Waterfalls | Open |  |
+| LEGACY | 130. Enormous mountain views | Partial | Horse care, trust and riding |
+| LEGACY | 131. Natural bridges and arches | Open |  |
+| LEGACY | 132. Beautiful ordinary locations | Open |  |
+| | **VOLUME XIV — EXPLORATION AND THE UNDERGROUND WORLD** | | |
+| LEGACY | 133. Genuine natural cave networks | Open |  |
+| LEGACY | 134. Large underground systems | Open |  |
+| LEGACY | 135. Accidental discoveries through digging | Partial | Treasure maps and digging strongboxes; no persistent underground layers yet |
+| LEGACY | 136. Underground rivers | Open |  |
+| LEGACY | 137. Underground forests and vegetation | Open |  |
+| LEGACY | 138. Natural crystal formations | Open |  |
+| LEGACY | 139. Ancient sealed entrances | Open |  |
+| LEGACY | 140. Forgotten mines | Open |  |
+| LEGACY | 141. Uncertain underground discoveries | Open |  |
+| | **VOLUME XV — GROUNDED MAGICAL MYSTERIES** | | |
+| LEGACY | 142. Mystery without science fiction | Open |  |
+| LEGACY | 143. Magic-resistant regions | Partial | Innate magic: 6 affinities with environmental effects and mastery |
+| LEGACY | 144. Ancient enchantments | Open |  |
+| LEGACY | 145. Unknown magical mechanisms | Partial | Innate magic: 6 affinities with environmental effects and mastery |
+| LEGACY | 146. Gradual magical research | Partial | Innate magic: 6 affinities with environmental effects and mastery |
+| LEGACY | 147. Magical rarity | Partial | Innate magic: 6 affinities with environmental effects and mastery |
+| | **VOLUME XVI — GENERATIONAL AMBITIONS AND UNFINISHED PROJECTS** | | |
+| LEGACY | 148. Ambitions can survive individuals | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LEGACY | 149. Family research projects | Partial | Family tree page, succession, inheritance, ancestors |
+| LEGACY | 150. Multi-generational expeditions | Open |  |
+| LEGACY | 151. Long construction projects | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| LEGACY | 152. Project abandonment | Open |  |
+| LEGACY | 153. Family obligations and freedom | Partial | Family tree page, succession, inheritance, ancestors |
+| | **VOLUME XVII — TRADITIONS, FESTIVALS AND CULTURAL MEMORY** | | |
+| LEGACY | 154. Traditions originate from actual history | Partial | Generated history and chronicle of events |
+| LEGACY | 155. Annual celebrations | Partial | Festivals, derby, midsummer fire, longnight |
+| LEGACY | 156. Harvest festivals | Partial | Gil's farm, player garden, seasonal crops, compost, haymaking; no plant breeding yet |
+| LEGACY | 157. Fishing competitions | Done | The Wend Derby (autumn), fair weigh-in against real entrants |
+| LEGACY | 158. Martial festivals | Partial | Festivals, derby, midsummer fire, longnight |
+| LEGACY | 159. Traditional dances | Open |  |
+| LEGACY | 160. Traditional clothing | Open |  |
+| LEGACY | 161. Traditions change | Open |  |
+| LEGACY | 162. Historical misunderstandings | Open |  |
+| | **VOLUME XVIII — PERSONAL POSSESSIONS, FAMILY HEIRLOOMS AND CRAFTSMANSHIP** | | |
+| LEGACY | 163. Sentimental value | Open |  |
+| LEGACY | 164. Preserving ordinary possessions | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| LEGACY | 165. Writing wills | Open |  |
+| LEGACY | 166. Borrowing possessions | Open |  |
+| LEGACY | 167. Recognisable craftsmanship | Partial | Rowboats on the river; no ships or sea |
+| LEGACY | 168. Artisan marks | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LEGACY | 169. Personal diaries | Open |  |
+| LEGACY | 170. Commissioning portraits | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LEGACY | 171. Souvenirs | Open |  |
+| LEGACY | 172. Family recipes | Done | Family recipes arrive by post |
+| | **VOLUME XIX — ANIMAL COMPANIONSHIP AND MAGICAL FAMILIARS** | | |
+| LEGACY | 173. Animals possess individual relationships | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| LEGACY | 174. Remembering familiar routes | Open |  |
+| LEGACY | 175. Returning owners | Open |  |
+| LEGACY | 176. Animal preferences | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| LEGACY | 177. Animal play | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| LEGACY | 178. Magical familiars | Partial | Innate magic: 6 affinities with environmental effects and mastery |
+| LEGACY | 179. Familiar bonding | Open |  |
+| LEGACY | 180. Familiar inheritance | Partial | Family tree page, succession, inheritance, ancestors |
+| | **VOLUME XX — SMALL DETAILS THAT MAKE LIFE FEEL REAL** | | |
+| LEGACY | 181. Footprints | Done | Footprints in snow and mud |
+| LEGACY | 182. Overgrown pathways | Open |  |
+| LEGACY | 183. Door knocking | Open |  |
+| LEGACY | 184. Children playing | Done | Children's games |
+| LEGACY | 185. Seasonal homes | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| LEGACY | 186. Family reunions | Partial | Family tree page, succession, inheritance, ancestors |
+| LEGACY | 187. Time capsules | Open |  |
+| LEGACY | 188. Maintaining gardens | Open |  |
+| LEGACY | 189. Sitting and observing | Open |  |
+| LEGACY | 190. Small acts of kindness | Open |  |
+| | **VOLUME XXI — REPUTATION AND DIFFERENT HISTORICAL INTERPRETATIONS** | | |
+| LEGACY | 191. Reputation is personal and cultural | Open |  |
+| LEGACY | 192. Personal versus public legacy | Open |  |
+| LEGACY | 193. Conflicting biographies | Open |  |
+| LEGACY | 194. Correcting historical records | Open |  |
+| LEGACY | 195. Legends gradually develop | Open |  |
+| | **VOLUME XXII — HISTORICAL ERAS WITHOUT MODERNISATION** | | |
+| LEGACY | 196. Historical eras | Open |  |
+| LEGACY | 197. No predetermined civilisation timeline | Open |  |
+| LEGACY | 198. Knowledge development | Open |  |
+| LEGACY | 199. Cultural golden ages | Open |  |
+| LEGACY | 200. Recovering forgotten traditions | Open |  |
+| LEGACY | 201. Ordinary continuity | Open |  |
+| | **VOLUME XXIII — RARITY AND NATURAL WORLD BALANCING** | | |
+| LEGACY | 202. Ordinary inhabitants remain the majority | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LEGACY | 203. Fighting expertise distribution | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LEGACY | 204. Rare martial schools | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LEGACY | 205. Extraordinary births remain rare | Partial | Villager births, naming days, children's games; no playable childhood yet |
+| LEGACY | 206. Ordinary exploration remains ordinary | Open |  |
+| LEGACY | 207. Natural self-preservation | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| LEGACY | 208. Peaceful masters | Open |  |
+| LEGACY | 209. Ordinary happiness testing | Partial | Acceptance tests in TEST_REPORT.md |
+| LEGACY | 210. No guaranteed extraordinary encounters | Open |  |
+| | **VOLUME XXIV — INTERFACE, JOURNALS AND SIN ADMINISTRATION** | | |
+| LEGACY | 211. Fighting style interface | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LEGACY | 212. Technique hotbar icons | Open |  |
+| LEGACY | 213. Training journal | Partial | Journal: quests, people, calendar, cases, codex, bestiary, chronicle, rumours, family, deeds, letters |
+| LEGACY | 214. Martial lineage viewer | Partial | Family tree page, succession, inheritance, ancestors |
+| LEGACY | 215. Personal journal expansion | Partial | Journal: quests, people, calendar, cases, codex, bestiary, chronicle, rumours, family, deeds, letters |
+| LEGACY | 216. SIN fighting style census | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| LEGACY | 217. SIN master finder | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| LEGACY | 218. SIN technique administration | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| LEGACY | 219. SIN personal preference inspection | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| LEGACY | 220. SIN rarity analytics | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| | **VOLUME XXV — TECHNICAL IMPLEMENTATION** | | |
+| LEGACY | 221. Shared persistent fighting style architecture | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LEGACY | 222. Separate capability from knowledge | Open |  |
+| LEGACY | 223. Consistent combat resolution | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LEGACY | 224. Goal-based training | Open |  |
+| LEGACY | 225. Persistent personal preferences | Open |  |
+| LEGACY | 226. Location attachment records | Open |  |
+| LEGACY | 227. Cultural transmission | Open |  |
+| LEGACY | 228. Historical object links | Open |  |
+| LEGACY | 229. Efficient environmental presentation | Open |  |
+| LEGACY | 230. Graphical integration | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LEGACY | 231. Save persistence | Partial | Three slots, versioned JSON, atomic writes, backup recovery |
+| | **VOLUME XXVI — MANDATORY FUNCTIONAL TESTS** | | |
+| LEGACY | 232. Master and student test | Partial | Acceptance tests in TEST_REPORT.md |
+| LEGACY | 233. Student surpasses teacher test | Partial | Acceptance tests in TEST_REPORT.md |
+| LEGACY | 234. Original fighting style creation test | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LEGACY | 235. Martial lineage test | Partial | Family tree page, succession, inheritance, ancestors |
+| LEGACY | 236. Lost technique test | Partial | Acceptance tests in TEST_REPORT.md |
+| LEGACY | 237. Martial school persistence test | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LEGACY | 238. Unbiased combat test | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LEGACY | 239. Ordinary hobby test | Partial | Acceptance tests in TEST_REPORT.md |
+| LEGACY | 240. Childhood friendship test | Partial | Villager births, naming days, children's games; no playable childhood yet |
+| LEGACY | 241. Favourite location test | Partial | Acceptance tests in TEST_REPORT.md |
+| LEGACY | 242. Generational project test | Partial | Acceptance tests in TEST_REPORT.md |
+| LEGACY | 243. Historical tradition test | Partial | Acceptance tests in TEST_REPORT.md |
+| LEGACY | 244. Ancient tree test | Partial | Acceptance tests in TEST_REPORT.md |
+| LEGACY | 245. Conversation consistency test | Partial | Acceptance tests in TEST_REPORT.md |
+| LEGACY | 246. Underground discovery test | Partial | Acceptance tests in TEST_REPORT.md |
+| LEGACY | 247. Seasonal beauty test | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| LEGACY | 248. Medieval restriction test | Done | Permanent constraint, enforced by TestStaysMedieval (scans every piece of in-game text for anachronisms); no technology tree exists |
+| LEGACY | 249. Rarity test | Partial | Acceptance tests in TEST_REPORT.md |
+| LEGACY | 250. Peaceful lifetime test | Partial | Acceptance tests in TEST_REPORT.md |
+| LEGACY | 251. Long-term balance test | Partial | Acceptance tests in TEST_REPORT.md |
+| | **VOLUME XXVII — DEVELOPMENT QUALITY AND INTEGRATION** | | |
+| LEGACY | 252. Continue every previous system | Open |  |
+| LEGACY | 253. Avoid superficial implementations | Open |  |
+| LEGACY | 254. Demonstrate real functionality | Open |  |
+| LEGACY | 255. Preserve performance | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| LEGACY | 256. Maintain a truthful development register | Open |  |
+| LEGACY | 257. Preserve accessibility and enjoyment | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| LEGACY | 258. Permanent development philosophy | Open |  |
+
+## FISH: Complete fishing, aquatic ecosystems, animal interaction and companionship
+
+| § | Requirement | Status | Notes |
+|---|---|---|---|
+| | **COMPLETE FISHING, AQUATIC ECOSYSTEMS, ANIMAL INTERACTION AND COMPANIONSHIP EXPANSION** | | |
+| | **PART I — COMPLETE FISHING SYSTEM** | | |
+| FISH | 1. Fishing anywhere suitable | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 2. Actual fish populations | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 3. Extensive fish species | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 4. Species-specific characteristics | Open |  |
+| FISH | 5. Fishing equipment | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 6. Crafting fishing equipment | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 7. Fishing bait | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 8. Gathering bait naturally | Open |  |
+| FISH | 9. Bait condition | Open |  |
+| FISH | 10. Actual casting | Open |  |
+| FISH | 11. Waiting for fish | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 12. Fish behaviour | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 13. Bites and reeling | Open |  |
+| FISH | 14. Fish sizes | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 15. Legendary fish | Done | The Old King of the Wend: one persistent fish, gone once caught |
+| FISH | 16. Fishing skill | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 17. Fishing teachers | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 18. Weather and seasonal effects | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| FISH | 19. Visible aquatic activity | Open |  |
+| FISH | 20. Fishing from boats | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 21. Commercial fishing | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 22. Overfishing | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 23. Fish reproduction | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 24. Fish farming | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 25. Keeping fish at home | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 26. Live capture and release | Open |  |
+| FISH | 27. Preparing caught fish | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 28. Fishing competitions | Done | The Wend Derby |
+| FISH | 29. Fishing journals | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 30. Unusual catches | Open |  |
+| | **PART II — COMPLETE ANIMAL INTERACTION** | | |
+| FISH | 31. Animals are individuals | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 32. Petting animals | Partial | Pets and strays can be petted; trust gates it; no defensive reactions yet |
+| FISH | 33. Animals can refuse affection | Partial | Pets and strays can be petted; trust gates it; no defensive reactions yet |
+| FISH | 34. Animal body language | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 35. Friendly animals | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 36. Hostile and fearful animals | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 37. Individual relationships | Partial | Rowboats on the river; no ships or sea |
+| FISH | 38. Building trust | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| FISH | 39. Animal memory | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 40. Feeding animals | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 41. Playing with animals | Partial | Fetch with dogs |
+| FISH | 42. Grooming animals | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 43. Animals seeking attention | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 44. Animal sleeping behaviour | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 45. Stray animals | Done | Strays (dog, cat, fox) earn trust with feeding and can be adopted |
+| FISH | 46. Lost pets | Partial | Strays and pets (dog, cat, fox), fetch, care |
+| FISH | 47. Animal adoption | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 48. Animal training | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 49. Naming animals | Done | Tamed pets are named; farm animals have names on the herdbook |
+| FISH | 50. Animal independence | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| | **PART III — WILD ANIMALS AND HUMAN RELATIONSHIPS** | | |
+| FISH | 51. Wild animals remain wild | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 52. Habituation versus domestication | Partial | Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do |
+| FISH | 53. Respecting animal territory | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 54. Animal parents | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 55. Injured animals | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 56. Wildlife rehabilitation | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 57. Rare animal friendships | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 58. Dragons and legendary creatures | Open |  |
+| | **PART IV — ANIMAL OWNERSHIP, BREEDING AND PROFESSIONS** | | |
+| FISH | 59. Animal breeders | Partial | Farm animal lines with inherited traits; no breeds or crossbreeds yet |
+| FISH | 60. Mixed-breed animals | Partial | Farm animal lines with inherited traits; no breeds or crossbreeds yet |
+| FISH | 61. Animal shops and markets | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 62. Veterinary professions | Open |  |
+| FISH | 63. Animal handlers | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 64. Animals and families | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 65. Animal inheritance | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 66. Animal grief and separation | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| | **PART V — GRAPHICS, SOUND AND ATMOSPHERE** | | |
+| FISH | 67. Original animal artwork | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 68. Fishing animations | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 69. Petting animations | Open |  |
+| FISH | 70. Natural sounds | Partial | Synthesised sound effects and captions, songs |
+| FISH | 71. Peaceful fishing atmosphere | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| | **PART VI — BALANCING AND SIMULATION TESTING** | | |
+| FISH | 72. Normal animal behaviour | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 73. Sustainable fish populations | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 74. Meaningful fishing difficulty | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 75. Animal relationship test | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 76. Hostile animal interaction test | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 77. Fishing persistence test | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 78. Animal lifetime test | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 79. NPC fishing test | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 80. SIN administration | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| FISH | 81. Full integration | Open |  |
+
+## ZOO: Animal enclosures, zoos, wildlife parks, capture and animal management
+
+| § | Requirement | Status | Notes |
+|---|---|---|---|
+| | **ANIMAL ENCLOSURES, ZOOS, WILDLIFE PARKS, CAPTURE AND ANIMAL MANAGEMENT MASTER EXPANSION** | | |
+| | **PART I — COMPLETE ANIMAL ENCLOSURE CONSTRUCTION** | | |
+| ZOO | 1. Freely placeable fences | Open |  |
+| ZOO | 2. Different fence heights | Open |  |
+| ZOO | 3. Enclosure gates | Open |  |
+| ZOO | 4. Enclosure damage and deterioration | Open |  |
+| ZOO | 5. Roofed enclosures | Open |  |
+| ZOO | 6. Underground enclosures | Open |  |
+| ZOO | 7. Custom enclosure shapes | Open |  |
+| ZOO | 8. Enclosure recognition | Open |  |
+| | **PART II — ANIMAL CAPTURE AND TRANSPORTATION** | | |
+| ZOO | 9. Bringing animals into enclosures | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 10. Captured animals retain their identities | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 11. Animal families | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 12. Animal transport | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 13. Transportation risks | Open |  |
+| ZOO | 14. Purchasing animals | Partial | Hens, cockerels, nanny and billy goats bought from Gil with lines on the herdbook |
+| | **PART III — FOUNDING A MEDIEVAL ZOO** | | |
+| ZOO | 15. Establish wildlife parks | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 16. Genuine zoo construction | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| ZOO | 17. Zoo ownership | Partial | Rowboats on the river; no ships or sea |
+| ZOO | 18. Starting small | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| ZOO | 19. NPC-created zoos | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| ZOO | 20. Different reasons for establishing zoos | Open |  |
+| | **PART IV — ACTUAL ANIMAL HABITATS AND WELFARE** | | |
+| ZOO | 21. Species-specific habitats | Open |  |
+| ZOO | 22. Natural habitat construction | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| ZOO | 23. Animal happiness and stress | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 24. Feeding schedules | Open |  |
+| ZOO | 25. Drinking water | Open |  |
+| ZOO | 26. Animal shelters | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 27. Animal privacy | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 28. Animal enrichment | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 29. Cleaning enclosures | Open |  |
+| ZOO | 30. Animal healthcare | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| | **PART V — ANIMAL ESCAPES AND EMERGENCY SITUATIONS** | | |
+| ZOO | 31. Animals may attempt to escape | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 32. Different animal capabilities | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 33. Individual escape behaviour | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| ZOO | 34. Accidental escapes | Open |  |
+| ZOO | 35. Escaped animals remain persistent | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 36. Dangerous escaped animals | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 37. Community response | Open |  |
+| ZOO | 38. Recovering escaped animals | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 39. Extraordinary zoo disasters | Open |  |
+| ZOO | 40. Prevent unnecessary catastrophes | Open |  |
+| | **PART VI — VISITORS, STAFF AND ECONOMICS** | | |
+| ZOO | 41. Genuine zoo visitors | Open |  |
+| ZOO | 42. Admission fees | Open |  |
+| ZOO | 43. Free wildlife parks | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 44. Zoo workers | Open |  |
+| ZOO | 45. Animal keepers | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 46. Keeper relationships | Partial | Rowboats on the river; no ships or sea |
+| ZOO | 47. Visitor experiences | Open |  |
+| ZOO | 48. Rare animal attractions | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 49. Visitor reviews and reputation | Open |  |
+| ZOO | 50. Zoo businesses | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| ZOO | 51. Financial failure | Open |  |
+| | **PART VII — BREEDING, CONSERVATION AND EXTINCTION** | | |
+| ZOO | 52. Natural breeding in captivity | Partial | Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do |
+| ZOO | 53. Raising young animals | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 54. Animal genetics | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 55. Protecting endangered species | Open |  |
+| ZOO | 56. Reintroducing wildlife | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 57. Last surviving individuals | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| ZOO | 58. Legendary species conservation | Open |  |
+| ZOO | 59. Extinct animals remain extinct | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 60. Wild population consequences | Open |  |
+| | **PART VIII — AQUARIUMS, AVIARIES AND SPECIALISED EXHIBITS** | | |
+| ZOO | 61. Medieval aquatic exhibits | Open |  |
+| ZOO | 62. Aviaries | Open |  |
+| ZOO | 63. Butterfly gardens | Open |  |
+| ZOO | 64. Reptile habitats | Open |  |
+| ZOO | 65. nocturnal animal habitats | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 66. Large wildlife reserves | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 67. Magical creature sanctuaries | Partial | Innate magic: 6 affinities with environmental effects and mastery |
+| | **PART IX — EDUCATION, RESEARCH AND HISTORICAL LEGACIES** | | |
+| ZOO | 68. Animal research | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 69. Animal encyclopaedias | Partial | Bestiary journal tab for wildlife; no historical encyclopaedia yet |
+| ZOO | 70. School visits | Open |  |
+| ZOO | 71. Famous animals | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 72. Animal memorials | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 73. Generational zoo ownership | Partial | Rowboats on the river; no ships or sea |
+| ZOO | 74. Abandoned zoos | Open |  |
+| | **PART X — SIN ADMINISTRATION AND ANIMAL MANAGEMENT** | | |
+| ZOO | 75. Animal location inspection | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 76. Enclosure inspection | Open |  |
+| ZOO | 77. Zoo census | Open |  |
+| ZOO | 78. Extinction monitoring | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 79. Administrative emergency testing | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| | **PART XI — GRAPHICS AND PRESENTATION** | | |
+| ZOO | 80. Genuine three-dimensional enclosure geometry | Open |  |
+| ZOO | 81. Animal animations | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 82. Visitors and workers | Open |  |
+| ZOO | 83. Natural zoo ambience | Open |  |
+| | **PART XII — BALANCING AND FUNCTIONAL VALIDATION** | | |
+| ZOO | 84. Zoos should generally function normally | Open |  |
+| ZOO | 85. Animal autonomy | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 86. Construction test | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
+| ZOO | 87. Animal escape test | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 88. Zoo economy test | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| ZOO | 89. Breeding test | Partial | Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do |
+| ZOO | 90. Conservation test | Partial | Acceptance tests in TEST_REPORT.md |
+| ZOO | 91. NPC zoo creation test | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| ZOO | 92. Long-term historical test | Partial | Acceptance tests in TEST_REPORT.md |
+| ZOO | 93. Save and reload test | Partial | Three slots, versioned JSON, atomic writes, backup recovery |
+| ZOO | 94. Complete integration | Open |  |
+
 ## Requests sent in chat
 
 | § | Requirement | Status | Notes |
@@ -2383,3 +2881,4 @@ Totals: Done 15, Ongoing 4, Open 1039, Partial 786.
 | CHAT-5 | Do everything in all the prompts; nothing ever sent may go unimplemented | Ongoing | This register |
 | CHAT-6 | Unrestricted emergent world habitation: NPCs settle anywhere (hermits, wanderers, refugees, nomads, settlers), build, dig shelters, treehouses, occupy caves, reclaim ruins; survivors of destroyed villages found new and underground communities; isolated families over generations, orphans, adoption, consanguinity with its consequences (non-graphic); every dwelling has a real history; nothing spawned on entry; persistent and simulated off-screen; possible without SIN; no two worlds alike | Open | Next major system after the ecology |
 | CHAT-7 | Do literally everything said before; never skip anything; all prompts complete | Ongoing | This register |
+| CHAT-8 | Permanent world setting restriction, strict medieval fantasy: no industrial, modern, steampunk or futuristic age however many years pass; no electrical technology, firearms, engines, vehicles, electronics; lightning stays magic; magic never disguises modern technology; applies to generation, NPC research, history and all future content | Done | Permanent constraint, enforced by TestStaysMedieval; recorded in GAME_DESIGN.md |
