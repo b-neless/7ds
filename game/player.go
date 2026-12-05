@@ -471,6 +471,9 @@ func (w *World) FindInteract(a *Actor) *Interactable {
 }
 
 func (w *World) objectAction(a *Actor, o *Object) string {
+	if w.seatedOn(a, o) {
+		return "Wait a while"
+	}
 	switch o.Kind {
 	case OChair, OStool, OBench, OPew:
 		if o.FreeSpot(SpSit, a) >= 0 {
@@ -618,6 +621,9 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 	}
 	if o.Kind == ODig {
 		return w.dig(a, o)
+	}
+	if w.seatedOn(a, o) {
+		return "wait"
 	}
 	if o.Kind == OStall && o.Name == commonStall {
 		return "stall"

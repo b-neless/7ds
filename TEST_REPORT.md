@@ -129,6 +129,8 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Writing letters: notes, apologies, love letters, replies | `TestWritingLetters` | **Passed** |
 | The Old King of the Wend: only at autumn dawn over deep water, only once; trophy at the Kettle survives saves | `TestTheOldKing` | **Passed** |
 | Arrangements: firewood, bread and watering, weekly payment, lapse when unpaid | `TestArrangements` | **Passed** |
+| Sitting on a bench and waiting until evening runs the world for nine hours; you stay seated and get hungrier | `TestWaitOnABench` | **Passed** |
+| No waiting with a wolf beside you | `TestNoWaitingInDanger` | **Passed** |
 | Crows set back unguarded crops (never below a seedling), wait in the rows and fly off when you come; a scarecrow keeps them off | `TestCrowsAndScarecrows` | **Passed** |
 | A scarecrow stays up through a save and comes down into your pack | `TestScarecrowSaved` | **Passed** |
 | Eight moon phases of two days each, repeating; full moon brightens and new moon darkens the night, not the day; the small hours keep the night's moon; cloud hides it | `TestMoonPhases` | **Passed** |
