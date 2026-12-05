@@ -40,6 +40,11 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 		})
 	}
 	o = append(o, g.caseOptions(npc)...)
+	if n.Role == RoleSmith && !npc.Sleeping {
+		if price, ids := w.mendPrice(p); len(ids) > 0 {
+			add(fmt.Sprintf("Mend my gear (%d coins)", price), func() string { return w.Mend(p, npc) })
+		}
+	}
 	if n.Quest != nil && (n.Quest.State == QOffered || n.Quest.State == QActive) {
 		lbl := "Need any help?"
 		if n.Quest.State == QActive {

@@ -1623,7 +1623,13 @@ func (m *InventoryMenu) Draw(g *Game, fb *Img) {
 			cur := g.W.weaponOf(a)
 			fb.Text(dx, y, fmt.Sprintf("Damage %.0f (equipped %.0f)", wp.Dmg, cur.Dmg), uiInk, 1)
 			fb.Text(dx, y+10, fmt.Sprintf("Reach %.0f · Speed %.2f", wp.Reach, wp.Speed), uiInk, 1)
-			y += 24
+			wr := a.P.wearOf(ids[m.sel])
+			cc := uiInk
+			if wr >= 0.5 {
+				cc = e.Hex(0xe0a080)
+			}
+			fb.Text(dx, y+20, fmt.Sprintf("Condition: %s (%.0f%% worn)", conditionWord(wr), wr*100), cc, 1)
+			y += 34
 		}
 		if it.Food > 0 {
 			fb.Text(dx, y, fmt.Sprintf("Restores %.0f stamina, %.0f health", it.Food, it.Heal+it.Food*0.3), uiInk, 1)

@@ -43,7 +43,8 @@ var RankNames = []string{"Unranked", "Iron Warden", "Bronze Warden", "Silver War
 var RankValor = []float64{0, 60, 150, 400, 1000, 2500, 6000}
 
 type PlayerData struct {
-	Caught                                          map[ItemID]int `json:",omitempty"` // fishing and foraging log
+	Caught                                          map[ItemID]int     `json:",omitempty"` // fishing and foraging log
+	Wear                                            map[ItemID]float64 `json:",omitempty"` // how worn each tool and weapon is (0 new, 1 worn out)
 	Race                                            Race
 	Look                                            Look
 	Background                                      int

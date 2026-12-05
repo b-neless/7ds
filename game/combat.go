@@ -209,7 +209,8 @@ func (w *World) meleeSweep(a *Actor, wp *Weapon, heavy bool) {
 			continue
 		}
 		cb.Hit[t] = true
-		dmg := wp.Dmg * (1 + a.P.Vigor/45) * a.P.ArmFactor() * a.P.racePowerDamageDealt()
+		dmg := wp.Dmg * (1 + a.P.Vigor/45) * a.P.ArmFactor() * a.P.racePowerDamageDealt() * wearFactor(a)
+		w.wearHit(a, heavy)
 		if a.Big {
 			dmg *= 1.2
 		}
@@ -240,6 +241,9 @@ func (w *World) meleeSweep(a *Actor, wp *Weapon, heavy bool) {
 		}
 		cb.HitObj[o] = true
 		w.hitObject(a, o, wp, heavy)
+		if a.P != nil && o.Kind != OBush && o.Kind != OCrop {
+			w.wearHit(a, heavy)
+		}
 	}
 }
 
@@ -250,6 +254,7 @@ func (w *World) hitObject(a *Actor, o *Object, wp *Weapon, heavy bool) {
 	if heavy {
 		mult = 2
 	}
+	mult *= wearFactor(a) // a blunt axe takes more strokes
 	switch o.Kind {
 	case ODummy:
 		w.Sound("thwack", a)
