@@ -135,6 +135,9 @@ type SaveData struct {
 	Works       []*Work                `json:",omitempty"`
 	Visit       *Visit                 `json:",omitempty"`
 	Meetings    []*Meeting             `json:",omitempty"`
+	Pigeons     []*Pigeon              `json:",omitempty"`
+	PigeonMail  []*PigeonMsg           `json:",omitempty"`
+	LoftGrain   int                    `json:",omitempty"`
 	Traps       []TrapSave             `json:",omitempty"`
 	Campfires   []CampfireSave         `json:",omitempty"`
 	Flock       bool                   `json:",omitempty"` // saved since Gil kept sheep
@@ -256,6 +259,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Works = w.Works
 	sd.Visit = w.Visit
 	sd.Meetings = w.Meetings
+	sd.Pigeons, sd.PigeonMail, sd.LoftGrain = w.Pigeons, w.PigeonMail, w.LoftGrain
 	sd.Traps = w.saveTraps()
 	sd.Campfires = w.saveCampfires()
 	sd.Flock = true
@@ -674,6 +678,9 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.Works = sd.Works
 	w.Visit = sd.Visit
 	w.Meetings = sd.Meetings
+	w.Pigeons, w.PigeonMail, w.LoftGrain = sd.Pigeons, sd.PigeonMail, sd.LoftGrain
+	w.initPigeons() // an older save: the loft's first birds
+	w.placeLoft()
 	w.loadTraps(sd.Traps, p)
 	w.loadCampfires(sd.Campfires)
 	if t := p.P.Treasure; t != nil {

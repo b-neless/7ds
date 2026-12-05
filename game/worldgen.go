@@ -294,6 +294,8 @@ func GenerateWorld(seed uint64) *World {
 	w.sinkFinds() // the country's animals, and the valley's share of them on the map
 	w.wildFindsDay()
 	w.placePrivies()
+	w.placeLoft()
+	w.initPigeons()
 	return w
 }
 

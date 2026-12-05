@@ -257,6 +257,7 @@ func (w *World) newDay() {
 	w.snowDay()
 	w.vesselsDay()
 	w.lettersDay()
+	w.pigeonsDay()
 	w.casesDay()
 	w.apprenticeshipsDay()
 	w.birthdaysDay()
@@ -534,6 +535,7 @@ func (w *World) spawnCaravan() {
 	w.Actors = append(w.Actors, a)
 	w.Caravan = a
 	w.CaravanDay = w.dayIndex()
+	w.caravanSwapsBirds() // up with the Kingsbridge birds, down with ours
 	// the pack mule, led behind him with the goods
 	mule := w.SpawnHorse(w.Over, a.X+24, a.Y+6, 7, "Patience", a.ID)
 	mule.Horse.Kind, mule.Horse.Pack, mule.Horse.Led, mule.Horse.Trained = mMule, true, true, 3

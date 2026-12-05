@@ -158,6 +158,7 @@ type WriteMenu struct {
 	people []*Actor
 	to     *Actor
 	msg    string
+	pigeon bool // the pigeon post: to people who've moved away
 }
 
 func (m *WriteMenu) Name() string { return "write" }
@@ -165,6 +166,15 @@ func (m *WriteMenu) Name() string { return "write" }
 func (m *WriteMenu) Update(g *Game) bool {
 	w := g.W
 	p := w.Player
+	if m.people == nil && m.pigeon {
+		m.people = w.awayFriends()
+		if m.people == nil {
+			m.people = []*Actor{}
+		}
+		if msg := w.FeedLoft(p); msg != "" {
+			m.msg = msg
+		}
+	}
 	if m.people == nil {
 		for _, a := range w.Actors {
 			if a.NPC != nil && a.Kind == KNPC && !a.Removed && !a.NPC.Dead && a.NPC.R(p.ID).Fam >= 10 {
@@ -203,6 +213,11 @@ func (m *WriteMenu) Update(g *Game) bool {
 		m.to = nil
 		m.l.sel = 0
 		m.l.off = nil
+	case c >= 0 && m.pigeon:
+		m.msg = w.SendByPigeon(m.to, LetterKind(c))
+		m.to = nil
+		m.l.sel = 0
+		m.l.off = nil
 	case c >= 0:
 		m.msg = w.SendLetter(m.to, LetterKind(c))
 		m.to = nil
@@ -216,15 +231,29 @@ func (m *WriteMenu) Draw(g *Game, fb *Img) {
 	fb.BlendRect(0, 0, ScreenW, ScreenH, 0x70000000)
 	panel(fb, 120, 40, 400, 290)
 	title := "Write a letter"
+	if m.pigeon {
+		title = "The pigeon post"
+	}
 	if m.to != nil {
 		title = "To " + m.to.Name
 	}
 	header(fb, 136, 48, title)
 	if len(m.people) == 0 && m.to == nil {
-		fb.Text(140, 86, "You don't know anyone well enough to write to yet.", uiInk2, 1)
+		if m.pigeon {
+			fb.Text(140, 86, "Nobody you know has moved away from the valley.", uiInk2, 1)
+		} else {
+			fb.Text(140, 86, "You don't know anyone well enough to write to yet.", uiInk2, 1)
+		}
 	}
 	m.l.draw(fb, uiInk)
-	fb.Text(380, 86, fmt.Sprintf("Postage: %d gold", postage), uiInk2, 1)
+	if m.pigeon {
+		fb.Text(380, 86, fmt.Sprintf("Bird and courier: %d gold", pigeonPostage), uiInk2, 1)
+		for i, l := range e.Wrap(g.W.loftLine(), 130) {
+			fb.Text(380, 100+i*10, l, uiInk2, 1)
+		}
+	} else {
+		fb.Text(380, 86, fmt.Sprintf("Postage: %d gold", postage), uiInk2, 1)
+	}
 	if m.msg != "" {
 		for i, l := range e.Wrap(m.msg, 360) {
 			fb.Text(140, 296+i*10, l, uiSel, 1)

@@ -799,6 +799,8 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		return "By the fire"
 	case OPrivy:
 		return "Use the privy"
+	case OLoft:
+		return "The pigeon post"
 	case ODesk:
 		if o.Placed && o.Owner == a {
 			return "Write a letter"
@@ -1087,6 +1089,8 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		return "campfire"
 	case OPrivy:
 		return w.UsePrivy(a, o)
+	case OLoft:
+		return "pigeon"
 	case ODesk:
 		if o.Placed && o.Owner == a {
 			return "write"

@@ -1004,6 +1004,8 @@ func (g *Game) doInteract(it *Interactable) {
 		g.UI.open(&LetterMenu{})
 	case "write":
 		g.UI.open(&WriteMenu{})
+	case "pigeon":
+		g.UI.open(&WriteMenu{pigeon: true})
 	case "stall":
 		g.UI.open(&StallMenu{})
 	case "wait":

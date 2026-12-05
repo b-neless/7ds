@@ -44,6 +44,11 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+The pigeon post (new)
+- The Wardens keep a pigeon loft by their post. Write to a friend who has moved away from the valley: a Kingsbridge bird carries your letter home to Kingsbridge overnight, a courier takes it on along the roads to their town (as many days as the road is long), and their answer comes back by road to Kingsbridge and then on a Thistledown bird, home to the loft and into your post.
+- Homing birds only fly home, so each time the caravan comes it brings the Kingsbridge birds back up and takes the Thistledown birds down. With no Kingsbridge bird in the loft, your letter waits for the caravan.
+- Each bird has a name and a home. They're fed from the loft's grain bin, which the caravan tops up (and you can too, with bird seed or wheat); hungry birds weaken, and a weak bird, or any bird let go into a storm, may be lost on the way, letter and all.
+
 Picking up the little ones (new)
 - Grip (G) now lifts a small animal or a small child into your arms, if they'll let you. Your own cat or dog settles in your arms once it trusts you; a stray cat claws and bolts, a stray dog backs off growling, a hen flaps out of your hands, a wild rabbit kicks free, a duck won't be caught, and a hedgehog curls up into a prickly ball you can carry. Lift a lamb or a kid and its mother bleats after you; lift someone else's and they'll tell you to mind it.
 - Children under six: your own come to you gladly; another family's only if they know you well, or with a parent close by who trusts you and says so. A familiar carrier comforts a child, and a tired one dozes off in your arms; a stranger's arms make them fret. Carry a child out of their parents' sight and the parents come after you; take them off further and it's a child taken: the family raise the alarm and the Wardens hear of it. (All kept abstract.)
