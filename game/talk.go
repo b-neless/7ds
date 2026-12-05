@@ -74,6 +74,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			return "#close"
 		})
 	}
+	if j, _ := w.jobFor(npc); j != nil {
+		add(j.Label+fmt.Sprintf(" (%dg, 3 hours)", j.Pay), func() string { return g.WorkShift(npc) })
+	}
 	if npc.Name == "Gil Barrow" && !npc.Sleeping {
 		add("Buy a laying hen (25 coins)", func() string { return w.BuyHen(p) })
 		add(fmt.Sprintf("Buy a nanny goat (%d coins)", goatPrice), func() string { return w.BuyGoat(p) })

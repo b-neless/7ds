@@ -97,6 +97,8 @@ type PlayerData struct {
 	Scarecrows                                      []ScarecrowSpot `json:",omitempty"` // scarecrows you've put up
 	Meal                                            *MealBuff       `json:",omitempty"` // your last proper meal
 	Blood                                           float64         `json:",omitempty"` // 0..1: how much of a fight you're wearing
+	Shifts                                          map[int]int     `json:",omitempty"` // employer ID -> day you last worked for them (+1)
+	ShiftsDone                                      int             `json:",omitempty"`
 	CrowDay                                         int             `json:",omitempty"` // crows were at your crops this day (+1; negative once you've seen)
 	FestEntered                                     int             `json:",omitempty"`
 	FestWins                                        int             `json:",omitempty"`

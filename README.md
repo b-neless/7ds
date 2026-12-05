@@ -72,6 +72,7 @@ Saves, settings, screenshots and crash logs go to `%APPDATA%\Everwoven\`. Saves 
 - The Kettle: ale (merry, drunk, reeling, the morning after), a hot bath, a barber's chair, dice, and a bard who sings old songs and, once you're known, ballads about you.
 - How you keep matters: hygiene (and blood from a fight) changes prices, charm and remarks; change clothes at a wardrobe; gestures (B) to wave, bow, laugh, cheer, dance, wink or be rude; villagers put on cloaks and hoods when it's cold or wet.
 - Outdoors: trails of footprints in the snow and mud, puddles after rain, breath on cold mornings; rabbits, deer and charging boars, and wolves that hunt them; eight insects to net for the Archive; snares and beehives; pumpkins, strawberries and beans in your garden (mind the crows: put up a scarecrow); hens and milking goats in your yard; treasure maps to buried strongboxes; snowmen, snowball fights and a frozen river in winter; horse care and trust.
+- Odd jobs for coin: wait tables, knead dough, work the fields, split logs, pump the forge bellows or mend nets for a shift.
 - A stall of your own on the market square: lay out what you've made, set your prices and mind the counter while villagers come to buy. Starday is market day.
 - Village works: give materials to light the Wend road, build benches, a well, a wayside shrine and flower beds, and see them built.
 - Sit on any bench, chair or by a fire and interact again to wait an hour, until noon, evening or morning.
