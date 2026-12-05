@@ -493,6 +493,8 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		if t := a.P.Treasure; t != nil && t.TX == o.TX && t.TY == o.TY {
 			return "Dig here"
 		}
+	case OCrock, OBrewBarrel:
+		return w.vesselAction(a, o)
 	case OSnare:
 		if o.Owner == a {
 			if o.Stage > 0 {
@@ -624,6 +626,8 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		return w.PrayAtShrine(a)
 	case OTreasure:
 		return w.DigTreasure(a, o)
+	case OCrock, OBrewBarrel:
+		return w.UseVessel(a, o)
 	case OSnare, OHive:
 		if o.Owner == a {
 			return w.UseTrap(a, o)

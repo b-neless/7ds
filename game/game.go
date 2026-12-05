@@ -938,12 +938,12 @@ func (g *Game) UseItem(id ItemID) {
 		a.St = math.Min(a.MaxSt, a.St+it.Food)
 		a.MP = math.Min(a.MaxMP, a.MP+it.Mana)
 		a.PlayAnim(AnEat, it.Held, 0.8)
-		if id == IAle || id == IMilk {
+		if id == IAle || id == IMilk || id == IMead || id == ICider {
 			a.PlayAnim(AnDrink, HMug, 0.8)
 		}
 		w.Float(a.Map, a.X, a.Y-36, "+"+it.Name, 0xa0ffa0)
 		w.Sound("pickup", a)
-		if id == IAle && w.drinkAle(a) {
+		if s, ok := drinkStrength[id]; ok && w.drinkAle(a, s) {
 			g.passOut()
 		}
 	case id == IBook:

@@ -41,10 +41,10 @@ var drunkWords = [4]string{"", "merry", "drunk", "reeling"}
 
 // drinkAle: the player downs a mug. Returns true if they've had too much
 // and pass out.
-func (w *World) drinkAle(a *Actor) bool {
+func (w *World) drinkAle(a *Actor, strength float64) bool {
 	pd := a.P
 	before := drunkLevel(pd.Drink)
-	pd.Drink += 1
+	pd.Drink += strength
 	pd.DrinkPeak = math.Max(pd.DrinkPeak, pd.Drink)
 	pd.Needs.Warmth = math.Min(100, pd.Needs.Warmth+8)
 	if pd.Drink >= drinkOut {
@@ -92,10 +92,11 @@ func (pd *PlayerData) soothe(id ItemID) {
 	if pd.Hangover <= 0 {
 		return
 	}
+	_, alcoholic := drinkStrength[id]
 	switch {
 	case id == IWater:
 		pd.Hangover = math.Max(0, pd.Hangover-120)
-	case id != IAle && Items[id] != nil && Items[id].Food > 0:
+	case !alcoholic && Items[id] != nil && Items[id].Food > 0:
 		pd.Hangover = math.Max(0, pd.Hangover-40)
 	}
 }

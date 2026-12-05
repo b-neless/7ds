@@ -123,6 +123,12 @@ func (w *World) makeFurniture(m *Map, id ItemID, tx, ty, dir int) *Object {
 	case IWardrobeKit:
 		o = w.put(m, OWardrobe, tx, ty, 1, 1, single(PaintWardrobe(), 17, 59))
 		o.useBelow()
+	case ICrockKit:
+		o = w.put(m, OCrock, tx, ty, 1, 1, vesselArt(OCrock, false))
+		o.useBelow()
+	case IBrewBarrelKit:
+		o = w.put(m, OBrewBarrel, tx, ty, 1, 1, vesselArt(OBrewBarrel, false))
+		o.useBelow()
 	case IStoveKit:
 		o = w.put(m, OStove, tx, ty, 1, 1, single(PaintStove(0), 18, 46))
 		o.Light, o.LightC, o.Steam = 45, 0xff8a30, true
@@ -145,6 +151,9 @@ func (w *World) PackUp(a *Actor, o *Object) string {
 			return "Someone's using it."
 		}
 	}
+	if (o.Kind == OCrock || o.Kind == OBrewBarrel) && o.Stage > 0 {
+		return "Let it finish first."
+	}
 	for id, n := range o.Items {
 		a.Inv.Add(id, n)
 	}
@@ -160,6 +169,7 @@ type FurnitureSave struct {
 	TX, TY int
 	Dir    int
 	Items  map[ItemID]int `json:",omitempty"`
+	Stage  int            `json:",omitempty"` // days left in a crock or barrel
 }
 
 func (w *World) saveFurniture() []FurnitureSave {
@@ -167,7 +177,7 @@ func (w *World) saveFurniture() []FurnitureSave {
 	for _, m := range w.MapList {
 		for _, o := range m.Objects {
 			if o.Placed && !o.Hidden && o.Kind != OSnare && o.Kind != OHive {
-				out = append(out, FurnitureSave{Kit: o.Kit, Map: m.ID, TX: o.TX, TY: o.TY, Dir: o.PlacedDir, Items: o.Items})
+				out = append(out, FurnitureSave{Kit: o.Kit, Map: m.ID, TX: o.TX, TY: o.TY, Dir: o.PlacedDir, Items: o.Items, Stage: o.Stage})
 			}
 		}
 	}
@@ -185,6 +195,10 @@ func (w *World) loadFurniture(fs []FurnitureSave, owner *Actor) {
 		o.PlacedDir = f.Dir
 		if f.Items != nil {
 			o.Items = f.Items
+		}
+		o.Stage = f.Stage
+		if (o.Kind == OCrock || o.Kind == OBrewBarrel) && len(o.Items) > 0 {
+			o.Art = vesselArt(o.Kind, true)
 		}
 	}
 }

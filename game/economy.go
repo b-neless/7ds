@@ -186,6 +186,7 @@ func (w *World) newDay() {
 	w.visitsDay()
 	w.trapsDay()
 	w.snowDay()
+	w.vesselsDay()
 	w.casesDay()
 	w.apprenticeshipsDay()
 	w.birthdaysDay()

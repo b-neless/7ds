@@ -151,6 +151,15 @@ const (
 	IBeanBroth
 	IStoveKit
 	ITreasureMap
+	IStrawberryJam
+	IBrambleJam
+	IAppleButter
+	IPickledBeans
+	IPumpkinChutney
+	IMead
+	ICider
+	ICrockKit
+	IBrewBarrelKit
 	NumItems
 )
 
