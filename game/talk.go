@@ -46,6 +46,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	if npc.Name == "Gil Barrow" && !npc.Sleeping {
 		add("Buy a laying hen (25 coins)", func() string { return w.BuyHen(p) })
 	}
+	if w.nextBond(npc) != nil && !npc.Sleeping {
+		add("Spend a while with "+firstName(npc.Name), func() string { return w.ShareMoment(npc) })
+	}
 	if w.willDice(npc) {
 		add("Fancy a game of dice?", func() string {
 			g.UI.close(g.UI.top())

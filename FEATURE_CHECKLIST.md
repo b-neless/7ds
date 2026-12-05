@@ -70,6 +70,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Romance | Done | Villager courtship and marriage; player romance with adults (see below) |
 | Businesses rise and fail | Done | Weekly ledgers for the inn, forge, bakery, store and herbalist: real sales (player, tavern orders, villagers' everyday shopping, repairs) against deliveries, wages and upkeep; three bad weeks with an empty purse close the doors; a saver can take a shut trade on. Stipends for wardens, priest, scholar, elder and bard (TestVenturesAndGoals) |
 | Personal goals from ambitions | Done | Saving, a business of one's own, mastering a trade or rising in the Wardens, finding a partner, travelling for days and coming home; progress shows in conversation and successes on the notice board |
+| Friendship moments | Done | Two authored moments per villager (one per child) unlocked by affection, one a day, with keepsakes; progress in the journal (TestSharedMoments) |
 | Hens and eggs | Done | Gil's flock lays into his crate; buy hens for your own yard, feed grain, collect eggs; saved with the animals (TestHensAndEggs) |
 | Weather forecast | Done | Daily outlooks drive the weather; tomorrow's is known a day ahead (talk, evening notice) (TestForecastComesTrue) |
 | Tavern dice game | Done | Three Crowns with villagers at the inn: stakes, best of three, coins and relationships change (TestThreeCrowns) |

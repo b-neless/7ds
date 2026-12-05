@@ -2075,6 +2075,9 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 			mood, _ := n.Mood()
 			fb.Text(dx+90, 94, "Mood: "+mood, uiInk, 1)
 			fb.Text(dx+90, 106, fmt.Sprintf("Opinion of you: %+.0f  Trust %.0f  Respect %.0f", r.Aff, r.Trust, r.Respect), uiInk, 1)
+			if got, of := bondProgress(a); of > 0 {
+				fb.Text(dx+90, 118, fmt.Sprintf("Shared moments: %d of %d", got, of), uiInk2, 1)
+			}
 			bioY := 66 + pt.H + 8
 			bio := e.Wrap(n.Bio, 290)
 			for i, l := range bio {
