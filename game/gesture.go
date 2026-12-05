@@ -251,10 +251,18 @@ func (m *GestureMenu) Update(g *Game) bool {
 		g.In.Consume(e.AGesture)
 		return true
 	}
-	m.l.items = gestureNames[:]
+	m.l.items = append(m.l.items[:0], gestureNames[:]...)
+	snow := g.W.snowy(g.W.Player)
+	if snow {
+		m.l.items = append(m.l.items, "Throw a snowball")
+	}
 	m.l.x, m.l.y, m.l.w, m.l.rowH = ScreenW/2+52, 150, 120, 14
 	c := m.l.update(g)
 	if c == -2 {
+		return true
+	}
+	if c == int(NumGestures) && snow {
+		g.W.ThrowSnowball(g.W.Player, nil)
 		return true
 	}
 	if c >= 0 {
@@ -264,7 +272,7 @@ func (m *GestureMenu) Update(g *Game) bool {
 	return false
 }
 func (m *GestureMenu) Draw(g *Game, fb *Img) {
-	panel(fb, ScreenW/2+40, 128, 144, 18+len(gestureNames)*14+6)
+	panel(fb, ScreenW/2+40, 128, 144, 18+len(m.l.items)*14+6)
 	fb.Text(ScreenW/2+52, 134, "Gesture", uiSel, 1)
 	m.l.draw(fb, uiInk)
 }

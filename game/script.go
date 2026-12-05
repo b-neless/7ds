@@ -812,6 +812,46 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.Cam.init = false
 		ticks(30)
 		shot("w2_funeral")
+	case "snow":
+		// a winter afternoon: snowmen, and a snowball fight
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		w.Clock += float64(3*DaysPerSeason) * 1440
+		w.applySeason(true)
+		w.SetWeather(WClear)
+		for w.Hour() < 13 {
+			w.Step(1.0 / 60)
+		}
+		kids := []*Actor{}
+		for _, a := range w.Actors {
+			if a.NPC != nil && isChild(a) && !a.Removed {
+				kids = append(kids, a)
+			}
+		}
+		for i, k := range kids {
+			x, y := tileCenter(56+i*4, 46)
+			w.Teleport(k, w.Over, x, y)
+			k.NPC.Act = nil
+			w.buildSnowman(k)
+			k.Y += 20
+		}
+		x, y := tileCenter(60, 49)
+		w.Teleport(p, w.Over, x, y)
+		p.Dir = DirUp
+		g.Cam.init = false
+		ticks(10)
+		if len(kids) > 0 {
+			w.ThrowSnowball(p, kids[0])
+			if len(kids) > 1 {
+				w.ThrowSnowball(kids[1], p)
+			}
+		}
+		ticks(8)
+		shot("w1_snow_day")
 	case "traps":
 		// a snare with a catch and a full hive beside the cottage
 		pd := NewPlayerData()
@@ -951,6 +991,7 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		w := g.W
 		p := w.Player
 		w.Clock += float64(DaysPerSeason) * 1440
+		w.applySeason(true)
 		for w.Hour() < 11 {
 			w.Step(1.0 / 60)
 		}

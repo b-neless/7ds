@@ -325,11 +325,12 @@ const (
 	OShrine
 	OSnare
 	OHive
+	OSnowman
 	NumObjKinds
 )
 
 var objNames = map[ObjKind]string{
-	OForage: "Forage", OMailbox: "Post box", OShrine: "Wayside shrine", OSnare: "Snare", OHive: "Beehive",
+	OForage: "Forage", OMailbox: "Post box", OShrine: "Wayside shrine", OSnare: "Snare", OHive: "Beehive", OSnowman: "Snowman",
 	OTree: "Tree", OBush: "Bush", ORock: "Boulder", OOre: "Ore vein", OStump: "Stump", OWell: "Well", OStall: "Market stall",
 	OCrate: "Crate", OBarrel: "Barrel", OBench: "Bench", OSign: "Signpost", ONotice: "Notice board", ODummy: "Training dummy",
 	OBed: "Bed", OTable: "Table", OChair: "Chair", OStool: "Stool", OCounter: "Counter", OKeg: "Keg", OHearth: "Hearth",
@@ -471,6 +472,7 @@ type World struct {
 	Ceremonies     []*Ceremony
 	Works          []*Work // the village's projects (see works.go)
 	Visit          *Visit  // a friend's call on the player this evening
+	Snowballs      []*Snowball
 	Crime          *CrimeState
 	Quests         []*Quest
 	Parts          []*Particle

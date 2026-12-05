@@ -239,7 +239,8 @@ type TrapSave struct {
 	Map    string
 	Kind   ObjKind
 	TX, TY int
-	Stage  int `json:",omitempty"`
+	Stage  int    `json:",omitempty"`
+	Name   string `json:",omitempty"`
 }
 
 func (w *World) saveTraps() []TrapSave {
@@ -248,6 +249,9 @@ func (w *World) saveTraps() []TrapSave {
 		for _, o := range m.Objects {
 			if (o.Kind == OSnare || o.Kind == OHive) && !o.Hidden {
 				out = append(out, TrapSave{Map: m.ID, Kind: o.Kind, TX: o.TX, TY: o.TY, Stage: o.Stage})
+			}
+			if o.Kind == OSnowman && !o.Hidden {
+				out = append(out, TrapSave{Map: m.ID, Kind: o.Kind, TX: o.TX, TY: o.TY, Stage: o.Var, Name: o.Name})
 			}
 		}
 	}
@@ -258,6 +262,11 @@ func (w *World) loadTraps(ts []TrapSave, p *Actor) {
 	for _, s := range ts {
 		m := w.Maps[s.Map]
 		if m == nil {
+			continue
+		}
+		if s.Kind == OSnowman {
+			o := w.put(m, OSnowman, s.TX, s.TY, 1, 1, snowmanImg(s.Stage))
+			o.Var, o.Name = s.Stage, s.Name
 			continue
 		}
 		var o *Object

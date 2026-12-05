@@ -307,6 +307,7 @@ func (w *World) Step(dt float64) {
 	w.cartTrade(dm)
 	w.updateWildlife(dt)
 	w.updateBugs(dt)
+	w.updateSnowballs(dt)
 	if int(w.Clock/15) != int((w.Clock-dm)/15) {
 		w.bugsAbout()
 	}
