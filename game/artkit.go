@@ -156,6 +156,25 @@ func ExportArtKit(dir string) error {
 	if err := writeSheet("animals", cells); err != nil {
 		return err
 	}
+	cells = nil
+	for r, k := range []string{"rabbit", "deer", "boar"} {
+		col := 0
+		for _, d := range []struct {
+			dir string
+			n   int
+		}{{"left", 4}, {"down", 3}, {"up", 3}} {
+			for f := 0; f < d.n; f++ {
+				name := "wild_" + k + "_" + d.dir + "_" + itoa(f)
+				if pxl(name) != nil {
+					cells = append(cells, cell{Name: name, X: col * 28, Y: r * 26, W: 26, H: 24, bottom: true, centre: true})
+				}
+				col++
+			}
+		}
+	}
+	if err := writeSheet("wildlife", cells); err != nil {
+		return err
+	}
 	// ---- props, icons and portraits as single files (copy only what you change)
 	single := func(sub, name string, img *Img, ax, ay int) error {
 		if img == nil {

@@ -339,6 +339,29 @@ func (w *World) killWild(src, t *Actor) {
 
 var wildCache = map[string]*Img{}
 
+// pxlTrimmed draws a sprite cropped to its painted pixels, so a padded
+// sheet cell stands on its feet exactly like the built-in drawing.
+func pxlTrimmed(spr *pxlSprite, pal pxlPalette, flip bool) *Img {
+	x0, y0, x1, y1 := spr.w, spr.h, -1, -1
+	for y := 0; y < spr.h; y++ {
+		for x := 0; x < spr.w; x++ {
+			if spr.px[y*spr.w+x] != '.' {
+				x0, y0, x1, y1 = min(x0, x), min(y0, y), max(x1, x), max(y1, y)
+			}
+		}
+	}
+	if x1 < 0 {
+		x0, y0, x1, y1 = 0, 0, spr.w-1, spr.h-1
+	}
+	img := e.NewImage(x1-x0+1, y1-y0+1)
+	ox := -x0
+	if flip {
+		ox = -(spr.w - 1 - x1)
+	}
+	drawPxl(img, spr, ox, -y0, pal, false, flip)
+	return img
+}
+
 func wildFrame(a *Actor) *Img {
 	wl := a.Wild
 	sp := &wildSpeciesList[wl.Kind]
@@ -374,8 +397,7 @@ func wildFrame(a *Actor) *Img {
 		c := sp.Coat
 		pal := pxlPalette{'1': e.Hex(c[0]), '2': e.Hex(c[1]), '3': e.Hex(c[2]), '4': e.Hex(c[3]), 'c': e.Hex(c[4]), 'C': e.Hex(c[5]), 'b': e.Hex(c[6]),
 			'e': e.Hex(0x1c1626), 'n': e.Hex(0x2a2228), 'p': e.Hex(0xe08a8a)}
-		img = e.NewImage(spr.w, spr.h)
-		drawPxl(img, spr, 0, 0, pal, false, flip)
+		img = pxlTrimmed(spr, pal, flip)
 	} else {
 		img = e.NewImage(10, 8)
 		img.FillEllipse(0, 0, 10, 8, e.Hex(sp.Coat[2]))

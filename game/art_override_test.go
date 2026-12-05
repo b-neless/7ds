@@ -193,3 +193,47 @@ func TestPetArtRoundTrip(t *testing.T) {
 		t.Fatal("the repainted eye did not reach the game")
 	}
 }
+
+// The exported wildlife sheet loads back unchanged.
+func TestWildArtRoundTrip(t *testing.T) {
+	kit := t.TempDir()
+	if err := ExportArtKit(kit); err != nil {
+		t.Fatal(err)
+	}
+	w := newTestWorld(t)
+	resetArt()
+	var before []*Img
+	var who []*Actor
+	for _, k := range []WildKind{WildRabbit, WildDeer, WildBoar} {
+		a := w.SpawnWild(w.Over, 100, 100, k)
+		for _, d := range []int{DirLeft, DirDown, DirUp} {
+			a.Dir = d
+			before = append(before, wildFrame(a))
+			who = append(who, a)
+		}
+	}
+	t.Setenv("EVERWOVEN_ART", filepath.Join(kit, "sheets"))
+	resetArt()
+	defer resetArt()
+	if sp := pxl("wild_boar_left_0"); sp == nil || !strings.Contains(sp.src, "wildlife.png") {
+		t.Fatal("the wildlife sheet was not loaded")
+	}
+	i := 0
+	for k := 0; k < 3; k++ {
+		for _, d := range []int{DirLeft, DirDown, DirUp} {
+			a := who[i]
+			a.Dir = d
+			after := wildFrame(a)
+			b := before[i]
+			if b.W != after.W || b.H != after.H {
+				t.Fatalf("%s %d: size %dx%d -> %dx%d", a.Name, d, b.W, b.H, after.W, after.H)
+			}
+			for j := range b.Pix {
+				if b.Pix[j] != after.Pix[j] {
+					t.Fatalf("%s %d: pixel %d changed", a.Name, d, j)
+				}
+			}
+			i++
+		}
+	}
+}
