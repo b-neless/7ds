@@ -57,6 +57,13 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			return "#close"
 		})
 	}
+	if n.Role == RoleInnkeeper && w.playerHouse() == nil {
+		add("Send a letter", func() string {
+			g.UI.close(g.UI.top())
+			g.UI.open(&WriteMenu{})
+			return "#close"
+		})
+	}
 	if n.Role == RoleInnkeeper && w.playerHouse() == nil && len(w.postWaiting()) > 0 {
 		add(fmt.Sprintf("Any post for me? (%d)", len(w.postWaiting())), func() string {
 			g.UI.close(g.UI.top())

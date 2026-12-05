@@ -89,6 +89,7 @@ type PlayerData struct {
 	Snap                                            *DaySnap       `json:",omitempty"` // how things stood this morning
 	BalladDay                                       int            `json:",omitempty"` // last day you heard your own ballad (+1)
 	Treasure                                        *TreasureHunt  `json:",omitempty"` // the treasure map you're following
+	Outbox                                          []Outgoing     `json:",omitempty"` // letters you've sent, read tomorrow
 	FestEntered                                     int            `json:",omitempty"`
 	FestWins                                        int            `json:",omitempty"`
 	PowerCD, PowerT, Ward                           float64

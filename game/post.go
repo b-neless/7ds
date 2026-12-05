@@ -141,6 +141,12 @@ func (w *World) postOnce(k string) int {
 	return pd.PostOnce[k]
 }
 
+// postLongAgo: never sent, or not for at least this many days.
+func (w *World) postLongAgo(k string, days int) bool {
+	last := w.postOnce(k)
+	return last == 0 || last-1 < w.dayIndex()-days // stored as day+1
+}
+
 func (w *World) markPost(k string, v int) {
 	w.postOnce(k)
 	w.Player.P.PostOnce[k] = v
@@ -465,7 +471,7 @@ func (w *World) postMorning() {
 		if r.Aff >= 50 && r.Fam >= 30 && w.recipeFor(n.Role) != INone {
 			recipe = append(recipe, a)
 		}
-		if last := n.Greeted[-p.ID]; r.Aff >= 45 && last > 0 && w.Clock-last > 7*1440 && w.postOnce("miss:"+a.Name) < today-20 && n.Role != RoleChild {
+		if last := n.Greeted[-p.ID]; r.Aff >= 45 && last > 0 && w.Clock-last > 7*1440 && w.postLongAgo("miss:"+a.Name, 20) && n.Role != RoleChild {
 			miss = append(miss, a)
 		}
 		if p.P.Courting == a.ID && r.Romance == RomCourting {
@@ -480,7 +486,7 @@ func (w *World) postMorning() {
 		w.recipeLetter(a)
 	case len(miss) > 0 && rng.Chance(0.25):
 		a := miss[rng.Intn(len(miss))]
-		w.markPost("miss:"+a.Name, today)
+		w.markPost("miss:"+a.Name, w.today1())
 		place := "about the village"
 		if b := a.NPC.Work; b != nil {
 			place = "at " + b.Display()
@@ -491,8 +497,8 @@ func (w *World) postMorning() {
 			"Someone said they'd seen you on the road and I realised I hadn't in over a week. Come and tell me everything."))
 		m.Day = today
 		w.sendLetter(m)
-	case court != nil && w.postOnce("court") < today-6 && rng.Chance(0.35):
-		w.markPost("court", today)
+	case court != nil && w.postLongAgo("court", 6) && rng.Chance(0.35):
+		w.markPost("court", w.today1())
 		m := w.mailFrom(court, "A few lines", pickAmb(w,
 			"I keep meaning to say this to your face and losing my nerve, so here it is in ink: I think of you more than is sensible.",
 			"I walked past where we talked last and found I was smiling at nothing. People must think I've gone soft.",
@@ -695,6 +701,13 @@ func (m *LetterMenu) rows(w *World) {
 
 func (m *LetterMenu) Update(g *Game) bool {
 	w := g.W
+	if g.In.Pressed(e.ARight) || g.In.MouseClicked(0) && mouseIn(g, 440, 308, 128, 16) {
+		g.In.Consume(e.ARight)
+		g.In.ConsumeMouse(0)
+		g.UI.close(m)
+		g.UI.open(&WriteMenu{})
+		return false
+	}
 	m.rows(w)
 	m.l.x, m.l.y, m.l.w, m.l.rowH, m.l.max = 80, 82, 160, 13, 17
 	c := m.l.update(g)
@@ -724,6 +737,9 @@ func (m *LetterMenu) Draw(g *Game, fb *Img) {
 	fb.BlendRect(0, 0, ScreenW, ScreenH, 0x70000000)
 	panel(fb, 60, 30, 520, 300)
 	header(fb, 76, 38, "Letters")
+	fb.FillRect(440, 308, 128, 16, uiGold)
+	fb.RectLine(440, 308, 128, 16, uiDark)
+	fb.TextCentered(504, 312, "Write a letter >", uiInk, 1)
 	if len(m.idx) == 0 {
 		fb.Text(80, 82, "No letters yet.", uiInk2, 1)
 		return
@@ -747,7 +763,9 @@ func (m *LetterMenu) Draw(g *Game, fb *Img) {
 	}
 	drawLetterPage(fb, x, y, w, lm, firstName(w.Player.Name))
 	if m.note != "" && m.open == m.idx[m.l.sel] {
-		fb.Text(x, 300, m.note, uiSel, 1)
+		for i, l := range e.Wrap(m.note, 350) {
+			fb.Text(80, 300+i*10, l, uiSel, 1)
+		}
 	}
 }
 

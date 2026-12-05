@@ -190,6 +190,7 @@ func (w *World) newDay() {
 	w.trapsDay()
 	w.snowDay()
 	w.vesselsDay()
+	w.lettersDay()
 	w.casesDay()
 	w.apprenticeshipsDay()
 	w.birthdaysDay()
