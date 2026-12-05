@@ -379,6 +379,7 @@ func (w *World) Step(dt float64) {
 		w.galeTick()
 		w.watchTick()
 		w.grinderTick()
+		w.hedgehogTick()
 	}
 	w.ceremoniesTick()
 	w.updateRare(dt)

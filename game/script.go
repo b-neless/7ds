@@ -861,6 +861,46 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(2)
 		shot("l1_write_letter")
 		g.UI.reset()
+	case "hedgehog":
+		// a summer dusk: a hedgehog snuffling in a garden, then rolled up
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Season() != 1 {
+			w.Clock += 1440
+		}
+		_, set := w.sunTimes()
+		w.Clock = float64(int(w.Clock/1440))*1440 + (set+0.1)*60
+		w.applySeason(true)
+		w.SetWeather(WClear)
+		w.Weather.Forced = true
+		w.Weather.Cloud = 0
+		w.Teleport(p, w.Over, 60*TS, 47*TS)
+		var hog *Actor
+		for i := 0; i < 120*60 && hog == nil; i++ {
+			w.Step(1.0 / 60)
+			for _, a := range w.Actors {
+				if a.Wild != nil && a.Wild.Kind == WildHedgehog && !a.Removed {
+					hog = a
+				}
+			}
+		}
+		if hog == nil {
+			fmt.Println("no hedgehog")
+			break
+		}
+		w.Teleport(p, w.Over, hog.X+3*TS, hog.Y+TS)
+		p.Dir = DirLeft
+		g.Cam.init = false
+		hog.Wild.fleeT = 0
+		ticks(40)
+		shot("hh1_hedgehog")
+		w.Teleport(p, w.Over, hog.X+TS, hog.Y)
+		ticks(10)
+		shot("hh2_rolled_up")
 	case "naming":
 		// a new baby named before the village at the chapel
 		pd := NewPlayerData()

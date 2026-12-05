@@ -23,6 +23,7 @@ const (
 	WildDeer
 	WildBoar
 	WildDuck
+	WildHedgehog
 	NumWildKinds
 )
 
@@ -52,6 +53,9 @@ var wildSpeciesList = [NumWildKinds]wildSpecies{
 	// ducks keep to the water and aren't hunted; ducks.go places them
 	WildDuck: {Noun: "duck", HP: 4, Walk: 12, Run: 0, Flee: 58, Cap: 0,
 		Coat: [7]uint32{0x5a4a3a, 0x7a6a5a, 0x9a8a78, 0xb8aa98, 0xc88a6a, 0x9a6a50, 0x2a2a2a}},
+	// hedgehogs come out in the gardens at dusk; hedgehogs.go places them
+	WildHedgehog: {Noun: "hedgehog", HP: 4, Walk: 9, Run: 0, Flee: hedgehogFlee, Cap: 0,
+		Coat: [7]uint32{0x2e241c, 0x5a4634, 0x8a7456, 0xd8c8a6, 0xdcc49c, 0xb09474, 0x2a2020}},
 }
 
 type Wildlife struct {
@@ -229,6 +233,10 @@ func (w *World) updateWildlife(dt float64) {
 			w.updateDuck(a, dt)
 			continue
 		}
+		if wl.Kind == WildHedgehog {
+			w.updateHedgehog(a, dt)
+			continue
+		}
 		if sp.Charge > 0 && w.boarTurn(a, p, sp, dt) {
 			continue
 		}
@@ -336,6 +344,10 @@ func (w *World) killWild(src, t *Actor) {
 		return
 	}
 	sp := &wildSpeciesList[t.Wild.Kind]
+	if len(sp.Loot) == 0 {
+		w.Toast(fmt.Sprintf("You kill the %s. Nobody will thank you for it.", sp.Noun), 0xc0a090)
+		return
+	}
 	got := map[ItemID]int{}
 	for _, id := range sp.Loot {
 		got[id]++
@@ -408,6 +420,9 @@ func wildFrame(a *Actor) *Img {
 		if wl.graze && dn == "left" {
 			f = 1 // dabbling, tail up
 		}
+	}
+	if wl.Kind == WildHedgehog && wl.fleeT > 0 {
+		dn, f, flip = "left", 3, false // rolled up
 	}
 	key := fmt.Sprintf("%s/%s/%d/%v", sp.Noun, dn, f, flip)
 	if img, ok := wildCache[key]; ok {
