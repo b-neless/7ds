@@ -794,6 +794,9 @@ func vulnerability(a *Animal, day int) float64 {
 	if a.Sick > 0 {
 		v *= 1.5
 	}
+	if a.Home != 0 && (s.Home == HomeWarren || s.Home == HomeEarth) {
+		v *= 0.6 // a bolt-hole at hand
+	}
 	return v * (1 + float64(a.Hurt))
 }
 
@@ -1141,7 +1144,7 @@ func (ec *Eco) breed(c *census, day, s int) {
 					} else {
 						if len(males) == 0 {
 							// none here: one from the country next door
-							if sp.Social == "colony" || !r.Chance(0.3) {
+							if !r.Chance(0.3) {
 								continue
 							}
 							rg := ec.Regions[ri]
@@ -1546,8 +1549,8 @@ func (ec *Eco) settle(c *census, day int) {
 				continue
 			}
 			for _, a := range c.in[ri][si] {
-				if a.Home != 0 || day-int(a.Born) < sp.Wean {
-					continue
+				if a.Home != 0 || day-int(a.Born) < sp.Wean || int(a.Region) != ri || !a.alive() {
+					continue // (or it moved on today: it settles where it's going tomorrow)
 				}
 				if sp.Key == "wolf" {
 					ec.lonerWolf(a, c.in[ri][si], rg, day)

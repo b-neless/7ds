@@ -1618,7 +1618,14 @@ func init() {
 			x, y := p.X+float64(c.w.Rng.Intn(200)-100), p.Y+float64(c.w.Rng.Intn(140)-70)
 			switch norm(a[0]) {
 			case "wolf", "wolves":
-				c.w.SpawnWolf(p.Map, x, y, false, false, false)
+				wf := c.w.SpawnWolf(p.Map, x, y, false, false, false)
+				// a real wolf: the ecology gets it too (brought in from outside)
+				if rg := c.w.ecoRegionAt(p.Map, x, y); rg >= 0 {
+					ec := c.w.eco()
+					an := ec.found(spIdx("wolf"), rg, ec.Day)
+					ec.index()
+					wf.Mon.Rec, wf.Mon.recRegion = an.ID, rg
+				}
 			case "corrupt", "hollow":
 				c.w.SpawnWolf(p.Map, x, y, true, false, false)
 			case "alpha", "boss":

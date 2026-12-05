@@ -220,6 +220,7 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | A birth schedules a naming with a letter and the crier; on the day the family and priest are at the altar, and the player's attendance is noted | `TestNamingDay` | **Passed** |
 | Every creature in the valley is a living record of the part of the valley it stands in; a part emptied of rabbits shows none; dens, warrens and nests are on the map and describe themselves | `TestEcoLiveCreaturesAreRecords` | **Passed** |
 | Killing a deer kills its record and makes the other deer of that part of the valley warier | `TestEcoCaution` | **Passed** |
+| SIN's ecology tools: census, species, inspect and ancestry read the real records; a cull everywhere makes a species extinct for good; accelerating keeps the country in step with the world; introductions are explicit and logged; a spawned wolf is a real record | `TestSinEcology` | **Passed** |
 | The bestiary starts locked, unlocks by sighting, tells less of a creature only heard, and marks an undiscovered extinct species | `TestBestiary` | **Passed** |
 | Well-fed wolves don't raid; a starving pack next to the valley does, with at most three of its own real wolves | `TestRaidsFromHungryPacks` | **Passed** |
 | Every animal born after the founding has a real mother of its own species, born before it, and a father that is male | `TestEcoEveryAnimalHasParents` | **Passed** |
