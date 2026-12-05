@@ -95,6 +95,7 @@ type PlayerData struct {
 	Bedroll                                         *BedrollSpot    `json:",omitempty"` // where your bedroll's unrolled
 	SleptOut                                        int             `json:",omitempty"` // nights under the stars
 	Scarecrows                                      []ScarecrowSpot `json:",omitempty"` // scarecrows you've put up
+	Meal                                            *MealBuff       `json:",omitempty"` // your last proper meal
 	CrowDay                                         int             `json:",omitempty"` // crows were at your crops this day (+1; negative once you've seen)
 	FestEntered                                     int             `json:",omitempty"`
 	FestWins                                        int             `json:",omitempty"`
@@ -871,7 +872,7 @@ func (w *World) updatePlayerStats(a *Actor, dt float64) {
 		if p.Hangover > 0 {
 			wind = 0.6
 		}
-		a.St = math.Min(a.MaxSt, a.St+dt*22*wind)
+		a.St = math.Min(a.MaxSt, a.St+dt*22*wind*w.mealStamina(a))
 	}
 	regen := 1.4
 	if p.Race == Sylph {

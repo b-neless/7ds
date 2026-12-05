@@ -267,6 +267,12 @@ func (m *CharacterMenu) Draw(g *Game, fb *Img) {
 			y += 11
 		}
 	}
+	if ml := w.mealLine(g.W.Player); ml != "" {
+		for _, l := range e.Wrap(ml, 180) {
+			fb.Text(x, y+1, l, e.Hex(0xf0d8a0), 1)
+			y += 10
+		}
+	}
 	var hurts []string
 	inj := p.Injury
 	if inj.Bleed > 0 {

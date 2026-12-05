@@ -171,6 +171,9 @@ func (g *Game) drawHUD(fb *Img) {
 	if p.Hauling != nil || p.CarryingActor != nil {
 		st = append(st, "carrying")
 	}
+	if k := w.meal(p); k != mealNone {
+		st = append(st, "well fed: "+mealNames[k])
+	}
 	if w.Admin != nil && w.Admin.Unlocked {
 		for c := Cheat(0); c < NumCheats; c++ {
 			if w.Admin.Cheats[c] {

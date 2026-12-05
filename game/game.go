@@ -885,7 +885,7 @@ func (g *Game) doInteract(it *Interactable) {
 		st, _ := stationOf(o.Kind)
 		g.UI.open(&CraftMenu{Obj: o, St: st})
 	case "fish":
-		g.fishT = 4 + w.Rng.Float()*3
+		g.fishT = (4 + w.Rng.Float()*3) * w.mealBite(a)
 		a.FaceToward(o.X+float64(dirOfSpot(o))*20, o.Y)
 	default:
 		g.UI.Say(nil, "", msg)
@@ -979,6 +979,9 @@ func (g *Game) UseItem(id ItemID) {
 		}
 		w.Float(a.Map, a.X, a.Y-36, "+"+it.Name, 0xa0ffa0)
 		w.Sound("pickup", a)
+		if msg := w.ateMeal(a, id); msg != "" {
+			w.Toast(msg, 0xf0d8a0)
+		}
 		if s, ok := drinkStrength[id]; ok && w.drinkAle(a, s) {
 			g.passOut()
 		}
