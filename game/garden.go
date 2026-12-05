@@ -184,6 +184,7 @@ type PlotSave struct {
 	Stage  int
 	Growth float64
 	Lit    bool `json:",omitempty"`
+	Fed    bool `json:",omitempty"`
 }
 
 func (w *World) savePlots() []PlotSave {
@@ -191,7 +192,7 @@ func (w *World) savePlots() []PlotSave {
 	for _, m := range w.MapList {
 		for _, o := range m.Objects {
 			if o.Kind == OCrop && o.Planted && !o.Hidden {
-				out = append(out, PlotSave{Map: m.ID, TX: o.TX, TY: o.TY, Var: o.Var, Stage: o.Stage, Growth: o.Growth, Lit: o.Lit})
+				out = append(out, PlotSave{Map: m.ID, TX: o.TX, TY: o.TY, Var: o.Var, Stage: o.Stage, Growth: o.Growth, Lit: o.Lit, Fed: o.Fed})
 			}
 		}
 	}
@@ -208,7 +209,7 @@ func (w *World) loadPlots(ps []PlotSave, p *Actor) {
 			m.Set(s.TX, s.TY, TFarm)
 		}
 		c := w.put(m, OCrop, s.TX, s.TY, 0, 0, nil)
-		c.Var, c.Stage, c.Growth, c.Lit = s.Var, s.Stage, s.Growth, s.Lit
+		c.Var, c.Stage, c.Growth, c.Lit, c.Fed = s.Var, s.Stage, s.Growth, s.Lit, s.Fed
 		c.Owner, c.Planted = p, true
 		c.Art = cropArt(c.Var, c.Stage)
 		c.addSpot(0, -4, DirDown, SpUse)

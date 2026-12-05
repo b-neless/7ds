@@ -171,6 +171,7 @@ const (
 	IWashstandKit
 	IBathtubKit
 	IBurbot
+	ISpoiled
 	NumItems
 )
 

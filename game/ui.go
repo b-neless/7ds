@@ -1668,6 +1668,10 @@ func (m *InventoryMenu) Draw(g *Game, fb *Img) {
 		}
 		if it.Food > 0 {
 			fb.Text(dx, y, fmt.Sprintf("Restores %.0f stamina, %.0f health", it.Food, it.Heal+it.Food*0.3), uiInk, 1)
+			y += 10
+		}
+		if l := keepsLine(ids[m.sel], g.W.Survival); l != "" {
+			fb.Text(dx, y, l, e.Hex(0xc8b890), 1)
 		}
 	}
 	// stats
@@ -2522,6 +2526,9 @@ func (m *SleepMenu) Update(g *Game) bool {
 		}
 		g.SkipTime(target, "You sleep...", func() {
 			if c == 0 {
+				if l := w.spoiledNote(); l != "" {
+					summary = append(summary, l)
+				}
 				if len(summary) > 0 {
 					g.UI.open(&DaySummaryMenu{Date: ended, Lines: summary})
 				}

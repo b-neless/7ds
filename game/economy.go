@@ -176,6 +176,7 @@ func (w *World) newDay() {
 	w.applySeason(false)
 	w.applyIce()
 	w.iceHolesDay()
+	w.spoilDay()
 	w.lifeDay()
 	w.realmDay()
 	w.diseaseDay()
@@ -223,6 +224,9 @@ func (w *World) newDay() {
 				}
 				if o.Planted {
 					grow *= cropSpeed(o.Var)
+				}
+				if o.Fed {
+					grow *= 1.3 // compost dug in
 				}
 				o.Growth = math.Min(3, o.Growth+grow)
 				if int(o.Growth) != o.Stage {

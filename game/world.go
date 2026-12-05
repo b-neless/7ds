@@ -391,6 +391,7 @@ type Object struct {
 	Bld       int
 	Placed    bool   // the player's furniture
 	Planted   bool   // a crop someone sowed (not part of Gil's field)
+	Fed       bool   // a crop with compost dug in round it
 	Kit       ItemID // what it packs back into
 	PlacedDir int
 	Owner     *Actor

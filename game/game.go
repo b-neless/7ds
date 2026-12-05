@@ -350,6 +350,7 @@ func (w *World) Step(dt float64) {
 		w.updateCampfires(1)
 		w.approachTick()
 		w.nightSounds()
+		w.spoilTick()
 	}
 	w.ceremoniesTick()
 	w.updateRare(dt)
@@ -940,6 +941,9 @@ func (g *Game) UseItem(id ItemID) {
 	switch {
 	case id == ITreasureMap:
 		w.Toast(w.ReadTreasureMap(a), 0xf0e0b0)
+		return
+	case id == ISpoiled:
+		w.Toast(w.Compost(a), 0xc8b890)
 		return
 	case isSeed(id):
 		w.Toast(w.Sow(a, id), 0xd0e8a0)

@@ -35,6 +35,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Weather: clear, cloudy, rain, storm with lightning, fog, snow and blizzards | Done | Rare happenings too: tremors, falling stars (with starmetal to find), a spirit among the graves, a dragon overhead |
 | Sun-angle tree shadows, blob shadows | Done | |
 | Particles: smoke, embers, leaves, fireflies, birds, bats, splashes, sparks | Done | |
+| Food spoilage, compost and scraps | Done | Perishables turn overnight by kind, place (bag, home pantry, stall), season and survival setting; spoiled food feeds hens or composts a crop (saved); morning summary line and keeping notes (TestFoodSpoils, TestSpoilageRates, TestCompostAndScraps) |
 | Night sounds (owls, frogs, crickets) and bats at dusk | Done | By season, hour and weather; outdoors only; captions (TestSummerNightSounds, TestNightSoundsInSeason) |
 | Seasons, snow | Done | Four seasons with palettes, falling and lying snow, dormant crops in winter |
 | Environmental destruction | Partial | Trees felled, rocks mined, grass burnt, water frozen; no building destruction |

@@ -157,6 +157,9 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | A distant flash comes before its thunder | `TestThunderAfterTheFlash` | **Passed** |
 | A summer night by the river has owls, frogs and crickets, and a summer dusk has bats | `TestSummerNightSounds` | **Passed** |
 | Winter nights have owls only; noon, rain and indoors are quiet | `TestNightSoundsInSeason` | **Passed** |
+| Raw fish and milk go off over days into spoiled food while cooked food, apples and cheese keep; you're told once; spoiled food isn't food | `TestFoodSpoils` | **Passed** |
+| Nothing spoils with needs off; winter and Gentle slow it, summer quickens it; a home pantry halves it | `TestSpoilageRates` | **Passed** |
+| Spoiled food composts a crop (faster growth, once), hens take it after grain, and both survive a save | `TestCompostAndScraps` | **Passed** |
 | A thrown stick flies, the dog fetches it back and is fonder of you; cats won't; not indoors | `TestFetch` | **Passed** |
 | Sitting on a bench and waiting until evening runs the world for nine hours; you stay seated and get hungrier | `TestWaitOnABench` | **Passed** |
 | No waiting with a wolf beside you | `TestNoWaitingInDanger` | **Passed** |
