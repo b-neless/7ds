@@ -90,6 +90,7 @@ type PlayerData struct {
 	BalladDay                                       int            `json:",omitempty"` // last day you heard your own ballad (+1)
 	Treasure                                        *TreasureHunt  `json:",omitempty"` // the treasure map you're following
 	Outbox                                          []Outgoing     `json:",omitempty"` // letters you've sent, read tomorrow
+	Services                                        []Service      `json:",omitempty"` // arrangements with villagers
 	FestEntered                                     int            `json:",omitempty"`
 	FestWins                                        int            `json:",omitempty"`
 	PowerCD, PowerT, Ward                           float64

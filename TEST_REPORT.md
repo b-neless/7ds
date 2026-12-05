@@ -128,6 +128,7 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Supper guests: invite, serve a dish, standing them up hurts | `TestSupperGuests` | **Passed** |
 | Writing letters: notes, apologies, love letters, replies | `TestWritingLetters` | **Passed** |
 | The Old King of the Wend: only at autumn dawn over deep water, only once; trophy at the Kettle survives saves | `TestTheOldKing` | **Passed** |
+| Arrangements: firewood, bread and watering, weekly payment, lapse when unpaid | `TestArrangements` | **Passed** |
 | End-of-day summary after sleeping to morning | `TestDayBehindYou` | **Passed** |
 | Snares and beehives, saved | `TestSnaresAndBeehives` | **Passed** |
 | Snow days: snowball fights and snowmen, saved, melt in spring | `TestSnowDays` | **Passed** |

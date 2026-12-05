@@ -104,6 +104,7 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	if n.Role == RoleWarden && p.P.taxOwed() > 0 {
 		add(fmt.Sprintf("Pay the hearth tax (%d gold)", p.P.taxOwed()), func() string { return w.PayTax(npc) })
 	}
+	o = append(o, w.serviceOptions(npc)...)
 	if n.Role == RoleSmith && !npc.Sleeping {
 		if price, ids := w.mendPrice(p); len(ids) > 0 {
 			add(fmt.Sprintf("Mend my gear (%d coins)", price), func() string { return w.Mend(p, npc) })
