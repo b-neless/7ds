@@ -50,6 +50,7 @@ func (w *World) WashUp(a *Actor) string {
 	pd.washBlood(0.6)
 	a.PlayAnim(AnFarm, HNone, 1.2)
 	w.Sound("splash", a)
+	w.coolOff(a)
 	return "You splash your face and scrub your hands. Better."
 }
 

@@ -44,7 +44,7 @@ func (w *World) updatePlayerNeeds(a *Actor, dm float64) {
 	h := dm / 60 * r
 	n := &p.Needs
 	n.Hunger = math.Max(0, n.Hunger-hungerPerHour*h)
-	n.Thirst = math.Max(0, n.Thirst-thirstPerHour*h)
+	n.Thirst = math.Max(0, n.Thirst-thirstPerHour*h*(1+1.6*p.heatLoad))
 	if a.Sleeping {
 		n.Energy = math.Min(100, n.Energy+12*dm/60)
 	} else {
@@ -55,6 +55,7 @@ func (w *World) updatePlayerNeeds(a *Actor, dm float64) {
 		if p.Sick != nil {
 			k *= 1 + p.Sick.Sev // illness wears you out
 		}
+		k *= 1 + 0.6*p.heatLoad // the sun wears you down
 		n.Energy = math.Max(0, n.Energy-energyPerHour*h*k)
 	}
 	hyg := hygienePerHour

@@ -196,6 +196,10 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Restday: the bell rings, the chapel fills, Aldo preaches, and being there for the service steadies you; no service on working days | `TestRestdayService` | **Passed** |
 | Apples cheaper at harvest, firewood dearer in winter, strawberries cheaper in summer, bread unchanged; selling follows the season | `TestSeasonalPrices` | **Passed** |
 | A fine summer Restday afternoon brings picnics on the meadow; the blankets are gone afterwards | `TestSummerPicnics` | **Passed** |
+| Only summer has scorchers; heat builds to mid-afternoon, fades by evening, and never comes in the rain | `TestScorchers` | **Passed** |
+| In plate in the open sun you get thirsty far faster than under a tree; there is a warning and a HUD status, and a splash cools you for a while | `TestHeatTellsOnYou` | **Passed** |
+| On a hot afternoon villagers rest in the shade, children paddle, and nobody gets stuck on these plans | `TestHotAfternoonInTheVillage` | **Passed** |
+| The evening forecast warns of a scorcher | `TestScorcherForecast` | **Passed** |
 | No worms in winter | `TestNoWormsDry` | **Passed** |
 | A thrown stick flies, the dog fetches it back and is fonder of you; cats won't; not indoors | `TestFetch` | **Passed** |
 | Sitting on a bench and waiting until evening runs the world for nine hours; you stay seated and get hungrier | `TestWaitOnABench` | **Passed** |

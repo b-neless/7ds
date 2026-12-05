@@ -82,6 +82,9 @@ func (w *World) spoilFactor() float64 {
 	switch w.Season() {
 	case 1:
 		f *= 1.3 // summer heat
+		if w.scorcher(w.dayIndex()) && w.Weather.Outlook == OutFair {
+			f *= 1.3 // and a scorcher on top
+		}
 	case 3:
 		f *= 0.5 // winter keeps
 	}

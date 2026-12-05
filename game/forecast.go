@@ -62,6 +62,9 @@ func (w *World) forecastDay() {
 func (w *World) forecastLine() string {
 	switch w.Weather.Tomorrow {
 	case OutFair:
+		if w.scorcher(w.dayIndex() + 1) {
+			return "Tomorrow'll be a scorcher. Do your work early and keep to the shade after noon."
+		}
 		return "Red sky last night. Tomorrow'll be fair, you mark my words."
 	case OutWet:
 		return "Smell that? Rain's coming tomorrow. The cows are lying down."

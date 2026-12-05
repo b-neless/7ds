@@ -69,6 +69,9 @@ type PlayerData struct {
 	Equip                                           [NumSlots]ItemID
 	warnHunger, warnThirst, warnEnergy, warnHygiene bool
 	warnCold                                        bool
+	heatLoad                                        float64 // the sun on you this minute (heat.go)
+	coolUntil                                       float64 // a dip or a splash keeps the heat off till then
+	heatWarned                                      int     // the day (+1) you were last warned of the heat
 	Injury                                          Injuries
 	Age                                             float64 // years
 	Fame                                            map[string]float64
@@ -703,6 +706,10 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		p.Needs.Hygiene = math.Min(100, p.Needs.Hygiene+45)
 		p.washBlood(0.6)
 		w.Emit(a.Map, PSplash, o.X, o.Y-30, 10, 6, 0xa0d0ff)
+		if w.hot() {
+			w.coolOff(a)
+			return "You drink deep and duck your head under the bucket. Cool at last."
+		}
 		return "You drink deep and splash your face. Thirst quenched, stamina restored."
 	case ONotice:
 		return "notices"

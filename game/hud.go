@@ -162,6 +162,9 @@ func (g *Game) drawHUD(fb *Img) {
 	if c := pd.coldStatus(); c != "" && w.Survival > 0 {
 		st = append(st, c)
 	}
+	if c := pd.heatStatus(); c != "" && w.Survival > 0 {
+		st = append(st, c)
+	}
 	if pd.Sick != nil {
 		st = append(st, "ill: "+pd.Sick.Name())
 	}

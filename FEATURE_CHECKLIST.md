@@ -36,6 +36,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Sun-angle tree shadows, blob shadows | Done | |
 | Particles: smoke, embers, leaves, fireflies, birds, bats, splashes, sparks | Done | |
 | Worms and bait | Done | Rain brings up to eight worms around you (spring-autumn), gone two hours after; one baits each cast for better odds; hens eat them (TestWormsAfterRain, TestNoWormsDry) |
+| Summer heat | Done | Scorchers from date and seed; sun exposure raises thirst and fatigue by clothing and race; shade, swimming and the well cool you; HUD status and a warning; villagers seek shade or the well, children paddle; faster spoilage, golden light, forecast (TestScorchers, TestHeatTellsOnYou, TestHotAfternoonInTheVillage, TestScorcherForecast) |
 | Summer picnics | Done | Restday afternoons in fine summer weather, households with blanket, adults sit and eat, children play; packed away after (TestSummerPicnics) |
 | Seasonal prices | Done | Ten seasonal goods priced by season for buying and selling (TestSeasonalPrices) |
 | Restday chapel service | Done | Bell at 9:15, villagers attend by piety (pews then standing), sermon by season and events, resolve for attending, hushed greetings (TestRestdayService) |

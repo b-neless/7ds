@@ -861,6 +861,82 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(2)
 		shot("l1_write_letter")
 		g.UI.reset()
+	case "heat":
+		// a scorcher: the children paddle, the grown-ups find shade
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Season() != 1 || !w.scorcher(w.dayIndex()) || w.IsRestDay() || w.SeasonDay() == festivalDay {
+			w.Clock += 1440
+		}
+		w.Clock = float64(int(w.Clock/1440))*1440 + 12.5*60
+		w.applySeason(true)
+		w.SetWeather(WClear)
+		w.Weather.Forced = true
+		w.Weather.Cloud = 0
+		w.Weather.Outlook = OutFair
+		for i := 0; i < 110*60; i++ {
+			w.Step(1.0 / 60)
+		}
+		shotAt := func(label, name string) {
+			for k := 0; k < 120*60; k++ {
+				w.Step(1.0 / 60)
+				if k%60 != 0 {
+					continue
+				}
+				for _, a := range w.Actors {
+					if a.NPC != nil && a.NPC.Act != nil && a.NPC.Act.Label == label && a.NPC.Act.I >= 2 {
+						k = 1 << 30
+						break
+					}
+				}
+			}
+			for _, a := range w.Actors {
+				tx, ty := a.TileXY()
+				roofed := false
+				for dy := 0; dy <= 4; dy++ {
+					roofed = roofed || w.Over.BldAt(tx, ty+dy) >= 0
+				}
+				if a.NPC != nil && a.NPC.Act != nil && a.NPC.Act.Label == label && a.Map == w.Over && a.NPC.Act.I >= 2 {
+					_ = roofed
+					// stand somewhere a roof won't hide you
+					for _, d := range [][2]float64{{2, 1}, {-2, 1}, {-2, 0}, {2, -1}} {
+						px, py := a.X+d[0]*TS, a.Y+d[1]*TS
+						ok := true
+						for dy := 0; dy <= 4; dy++ {
+							ok = ok && w.Over.BldAt(int(px)/TS, int(py)/TS+dy) < 0
+						}
+						if ok {
+							w.Teleport(p, w.Over, px, py)
+							p.Dir = DirLeft
+							if d[0] < 0 {
+								p.Dir = DirRight
+							}
+							break
+						}
+					}
+					g.Cam.init = false
+					ticks(40)
+					shot(name)
+					return
+				}
+			}
+			fmt.Println("nobody", label)
+		}
+		shotAt("paddling in the river", "ht1_paddling")
+		shotAt("resting in the shade", "ht2_shade")
+		// out in the open in plate: the HUD says so
+		p.P.Equip[SlotBody] = IPlateArmour
+		w.Teleport(p, w.Over, 56*TS, 46*TS)
+		if x, y, ok := w.openGround(p, 15); ok {
+			w.Teleport(p, w.Over, x, y)
+		}
+		g.Cam.init = false
+		ticks(4000)
+		shot("ht3_in_the_sun")
 	case "picnic":
 		// a summer Restday afternoon out on the meadow
 		pd := NewPlayerData()

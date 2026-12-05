@@ -58,6 +58,10 @@ func (w *World) planLeisure(a *Actor) *Activity {
 	if n.Role == RoleChild {
 		add(60, func() *Activity { return w.planPlay(a) })
 	}
+	if w.hot() && n.Role != RoleChild {
+		add(45+(100-n.Needs[NComfort])*0.2, func() *Activity { return w.planShade(a) })
+		add(40, func() *Activity { return w.planCoolWell(a) })
+	}
 	if w.marketDay() && h >= 8 && h < 15 && n.Role != RoleChild && a.Coins >= 5 {
 		add(40+tr.Social*25, func() *Activity { return w.planMarket(a) })
 	}
@@ -338,6 +342,11 @@ func (w *World) planPlay(a *Actor) *Activity {
 	}
 	if w.Season() == 3 && w.Weather.Snow < 0.7 && w.amb().Chance(0.7) {
 		return w.planSnowPlay(a)
+	}
+	if w.hot() && w.Rng.Chance(0.6) {
+		if act := w.planPaddle(a); act != nil {
+			return act
+		}
 	}
 	if act := w.childGame(a); act != nil {
 		return act

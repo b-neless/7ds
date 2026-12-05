@@ -370,6 +370,7 @@ func (w *World) Step(dt float64) {
 		w.fishRising()
 		w.serviceTick()
 		w.picnicTick()
+		w.heatTick()
 	}
 	w.ceremoniesTick()
 	w.updateRare(dt)

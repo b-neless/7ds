@@ -517,6 +517,7 @@ type World struct {
 	taleDay        int                   // the evening a tale was last told by the Kettle fire (day+1)
 	serviceBellDay int                   // the Restday the bell was rung for service (day+1)
 	picnics        map[*Building]*Object // blankets out on the meadow
+	banks          []paddleBank          // the banks of the shallows, for paddling
 	LegendCaught   bool                  // the Old King of the Wend has been landed
 	LegendHung     bool                  // and hangs over the Kettle's bar
 	Crime          *CrimeState
