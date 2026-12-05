@@ -96,6 +96,7 @@ func DefaultBindings() [e.NumActions][]int {
 	b[e.ARacePower] = []int{'X'}
 	b[e.ASneak] = []int{VKCtrl, 'T'}
 	b[e.AGesture] = []int{'B'}
+	b[e.APhoto] = []int{'P'}
 	return b
 }
 

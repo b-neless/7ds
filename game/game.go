@@ -16,7 +16,9 @@ const (
 
 // Game is the whole application: menus, the running world and the UI.
 type Game struct {
-	accusing             *Actor // a villager the player is about to accuse
+	accusing             *Actor  // a villager the player is about to accuse
+	photo                bool    // photo mode: no HUD
+	photoT               float64 // how long the photo-mode hint still shows
 	W                    *World
 	In                   *e.Input
 	Mix                  *e.Mixer
@@ -155,6 +157,9 @@ func (g *Game) Update() {
 	defer in.EndTick()
 	if g.fade > 0 {
 		g.fade = math.Max(0, g.fade-dt*1.5)
+	}
+	if g.photoT > 0 {
+		g.photoT -= dt
 	}
 	switch g.State {
 	case StTitle:
@@ -599,6 +604,10 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		in.Consume(e.ASneak)
 		w.ToggleSneak(a)
 	}
+	if in.Pressed(e.APhoto) {
+		in.Consume(e.APhoto)
+		g.togglePhoto()
+	}
 	if in.Pressed(e.AGesture) {
 		in.Consume(e.AGesture)
 		if a.Riding == nil && a.Seat == nil && a.InBoat == nil {
@@ -994,6 +1003,10 @@ func (g *Game) Draw(fb *Img) {
 	if g.fade > 0 {
 		// transitions fade the world only: the HUD and menus stay readable
 		fb.BlendRect(0, 0, ScreenW, ScreenH, e.WithAlpha(0x000000, uint8(e.Clamp(g.fade*255, 0, 255))))
+	}
+	if g.photo && g.UI.top() == nil {
+		g.drawPhotoHint(fb)
+		return
 	}
 	g.drawHUD(fb)
 	g.drawCaptions(fb)
