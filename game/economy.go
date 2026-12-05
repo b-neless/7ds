@@ -177,6 +177,7 @@ func (w *World) newDay() {
 	w.guildsDay()
 	w.everydayShopping()
 	w.repairsDay()
+	w.petsDay()
 	w.goalsDay()
 	if w.WeekDay() == 0 {
 		w.ledgersWeek()

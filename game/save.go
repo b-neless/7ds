@@ -125,6 +125,8 @@ type SaveData struct {
 	RelicState  []*Relic        `json:",omitempty"`
 	Furniture   []FurnitureSave `json:",omitempty"`
 	Horses      []HorseSave     `json:",omitempty"`
+	Pets        []PetSave       `json:",omitempty"`
+	PetsSaved   bool            `json:",omitempty"`
 	Ancestors   []Ancestor      `json:",omitempty"`
 	Stars       [][2]int        `json:",omitempty"`
 	StartPop    int             `json:",omitempty"`
@@ -202,6 +204,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Stars = w.FallenStars
 	sd.Ancestors = w.Ancestors
 	sd.Horses = w.saveHorses()
+	sd.Pets, sd.PetsSaved = w.savePets(), true
 	sd.Furniture = w.saveFurniture()
 	sd.RelicState = w.Relics
 	for _, rl := range w.Relics {
@@ -520,6 +523,9 @@ func (g *Game) loadSave(sd *SaveData) error {
 	}
 	w.loadFurniture(sd.Furniture, p)
 	w.loadHorses(sd.Horses)
+	if sd.PetsSaved {
+		w.loadPets(sd.Pets)
+	}
 	w.Ancestors = sd.Ancestors
 	w.restoreAncestorGraves()
 	w.FallenStars = sd.Stars

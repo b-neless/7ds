@@ -175,6 +175,9 @@ func (w *World) greetLine(a, b *Actor) string {
 			}
 			return w.pick([]string{"Hello there. You're new.", "{time}, stranger.", "Oh! A traveller."}, a, b)
 		}
+		if pet := w.petNear(b); pet != nil && w.Rng.Chance(0.3) {
+			return w.petRemark(a, pet)
+		}
 		switch {
 		case r.Aff < -35:
 			return w.pick([]string{"...", "Hmph.", "Oh. It's you."}, a, b)

@@ -3,9 +3,11 @@ package game
 import (
 	"image"
 	"image/color"
+	"image/draw"
 	"image/png"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -128,5 +130,66 @@ func TestModelOverride(t *testing.T) {
 	}
 	if ms.maxX != 0.4*TS || ms.tris[0].a.V != 8 {
 		t.Fatalf("units or UVs wrong: maxX %v, v %v", ms.maxX, ms.tris[0].a.V)
+	}
+}
+
+// The exported animal sheet loads back unchanged, and a repaint shows up.
+func TestPetArtRoundTrip(t *testing.T) {
+	kit := t.TempDir()
+	if err := ExportArtKit(kit); err != nil {
+		t.Fatal(err)
+	}
+	w := newTestWorld(t)
+	dog := findPetKind(w, PetDog)
+	dog.Dir = DirRight
+	resetArt()
+	before := petFrame(dog)
+	t.Setenv("EVERWOVEN_ART", filepath.Join(kit, "sheets"))
+	resetArt()
+	defer resetArt()
+	if sp := pxl("pet_dog_left_0"); sp == nil || !strings.Contains(sp.src, "animals.png") {
+		t.Fatal("the animals sheet was not loaded")
+	}
+	after := petFrame(dog)
+	if before.W != after.W || before.H != after.H {
+		t.Fatalf("round trip changed the dog's size: %dx%d -> %dx%d", before.W, before.H, after.W, after.H)
+	}
+	for i := range before.Pix {
+		if before.Pix[i] != after.Pix[i] {
+			t.Fatalf("round trip changed pixel %d", i)
+		}
+	}
+	// repaint the eye a literal blue in the sheet: the game uses it
+	f, _ := os.Open(filepath.Join(kit, "sheets", "animals.png"))
+	src, _ := png.Decode(f)
+	f.Close()
+	img := image.NewNRGBA(src.Bounds())
+	draw.Draw(img, img.Bounds(), src, image.Point{}, draw.Src)
+	eye := color.NRGBA{28, 22, 38, 255}
+	blue := color.NRGBA{0, 0, 255, 255}
+	n := 0
+	for y := 0; y < 16; y++ {
+		for x := 0; x < 26*4; x++ {
+			if img.NRGBAAt(x, y) == eye {
+				img.SetNRGBA(x, y, blue)
+				n++
+			}
+		}
+	}
+	if n == 0 {
+		t.Fatal("no eye pixels in the exported dog")
+	}
+	out, _ := os.Create(filepath.Join(kit, "sheets", "animals.png"))
+	png.Encode(out, img)
+	out.Close()
+	resetArt()
+	blueSeen := false
+	for _, c := range petFrame(dog).Pix {
+		if c&0xffffff == 0x0000ff {
+			blueSeen = true
+		}
+	}
+	if !blueSeen {
+		t.Fatal("the repainted eye did not reach the game")
 	}
 }

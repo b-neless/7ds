@@ -394,6 +394,9 @@ func (g *Game) DrawWorld(fb *Img) {
 		if a.Wolf != nil {
 			sw = 12
 		}
+		if a.Pet != nil {
+			sw = 8
+		}
 		cx, cy := ap(a.X)-vx0, ap(a.Y)-vy0
 		hw := sw / 2
 		for yy := -1; yy <= 1; yy++ {
@@ -730,6 +733,9 @@ func (g *Game) drawBuildingOverlay(view *Img, b *Building, x, y int) {
 }
 
 func (g *Game) actorFrame(a *Actor) *Img {
+	if a.Pet != nil {
+		return petFrame(a)
+	}
 	if a.Horse != nil {
 		f := 0
 		if a.Moving {

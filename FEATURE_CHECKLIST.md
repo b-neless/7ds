@@ -6,7 +6,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Feature | Status | Notes |
 |---|---|---|
 | Single standalone Windows `.exe`, no installer/runtime/zip | Done | Pure Go, no cgo; hand-authored sprites embedded, the rest of the art and all audio generated at startup (~4 MB) |
-| Hand-authored art pipeline | Partial | `assets/*.pxl` + `tools/pxl.py`; authored: walking/standing characters (5 heads, 3 bodies + armour recolour), trees, hedge, ground tiles, wall materials, windows, shutters, doors. Hats, beards, other poses, props, furniture, roofs, water and portraits are still code-drawn (see CHANGELOG) |
+| Hand-authored art pipeline | Partial | `assets/*.pxl` + `tools/pxl.py`; authored: walking/standing characters (5 heads, 3 bodies + armour recolour), hats and beards, animals (dog, cat, fox, 10 frames each), trees, hedge, tall grass, ground tiles, wall materials, windows, shutters, doors, roofs. Other poses, props, furniture, water and portraits are still code-drawn (see CHANGELOG) |
 | Offline single-player | Done | No network code at all |
 | Native window, integer pixel scaling, letterboxing | Done | Win32 + GDI `StretchDIBits` |
 | Windowed / borderless fullscreen, F11 / Alt+Enter | Done | |
@@ -68,6 +68,9 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Blocked-path recovery | Done |
 | NPC-initiated approaches to the player | Partial | Greetings, quest markers, spouses' news; they don't walk up to you yet |
 | Romance | Done | Villager courtship and marriage; player romance with adults (see below) |
+| Businesses rise and fail | Done | Weekly ledgers for the inn, forge, bakery, store and herbalist: real sales (player, tavern orders, villagers' everyday shopping, repairs) against deliveries, wages and upkeep; three bad weeks with an empty purse close the doors; a saver can take a shut trade on. Stipends for wardens, priest, scholar, elder and bard (TestVenturesAndGoals) |
+| Personal goals from ambitions | Done | Saving, a business of one's own, mastering a trade or rising in the Wardens, finding a partner, travelling for days and coming home; progress shows in conversation and successes on the notice board |
+| Strays and pets | Done | A stray dog, the tavern cat and a wild fox; trust grows with one meal a day over 3–5 days; a pet is named, follows through doors, stays or goes home on command, guards you (dog, fox), brings finds, and leaves if neglected; saved; villagers remark on it (TestPetsTameFollowGuardAndSave) |
 
 ## Player systems
 | Feature | Status | Notes |

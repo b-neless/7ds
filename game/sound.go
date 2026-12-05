@@ -54,6 +54,19 @@ func initAudio() {
 	}
 	add("howl", howl)
 	add("growl", mix(e.NoiseBurst(0.35, 0.05, 0.4, 0.04, 0.03, 12), e.Tone(e.Saw, 70, 60, 0.35, 0.05, 0.2)))
+	add("bark", e.MixSounds([]*e.Sound{mix(e.Tone(e.Saw, 420, 230, 0.11, 0.004, 0.32), e.NoiseBurst(0.09, 0.002, 0.3, 0.45, 0.2, 17)),
+		mix(e.Tone(e.Saw, 400, 220, 0.11, 0.004, 0.3), e.NoiseBurst(0.09, 0.002, 0.3, 0.45, 0.2, 18))}, []float64{0, 0.17}))
+	add("yip", e.MixSounds([]*e.Sound{e.Tone(e.Triangle, 900, 1450, 0.07, 0.002, 0.3), e.Tone(e.Triangle, 950, 1500, 0.07, 0.002, 0.28)}, []float64{0, 0.12}))
+	meow := &e.Sound{S: make([]float32, int(0.5*e.SampleRate))}
+	mph := 0.0
+	for i := range meow.S {
+		t := float64(i) / float64(len(meow.S))
+		f := 520 + 360*math.Sin(t*math.Pi*0.9) - 120*t
+		mph += f / e.SampleRate
+		env := math.Sin(t*math.Pi) * (0.7 + 0.3*math.Sin(t*math.Pi*2))
+		meow.S[i] = float32((math.Sin(2*math.Pi*mph) + 0.35*math.Sin(4*math.Pi*mph) + 0.15*math.Sin(6*math.Pi*mph)) * env * 0.18)
+	}
+	add("meow", meow)
 	add("hiss", e.NoiseBurst(0.6, 0.02, 0.3, 0.9, 0.6, 13))
 	add("fall", mix(e.Tone(e.Sine, 90, 30, 0.6, 0.005, 0.8), e.NoiseBurst(0.5, 0.01, 0.4, 0.08, 0.02, 14)))
 	chirp := func(seed uint64) *e.Sound {
@@ -237,7 +250,7 @@ type Caption struct {
 }
 
 var captionText = map[string]string{
-	"howl": "a wolf howls", "growl": "growling", "hiss": "hissing", "thunder": "thunder", "bell": "a bell rings",
+	"howl": "a wolf howls", "growl": "growling", "bark": "a dog barks", "meow": "a cat mews", "yip": "a fox yips", "hiss": "hissing", "thunder": "thunder", "bell": "a bell rings",
 	"fire": "fire crackles", "splash": "splash", "door": "a door opens", "sin": "a deep resonance", "zap": "lightning crackles",
 	"rumble": "stone rumbles", "clang": "hammer on anvil", "chop": "chopping wood", "fall": "something falls",
 	"charge": "a charging roar", "levelup": "a bright chime", "parry": "steel rings", "ice": "ice cracks",

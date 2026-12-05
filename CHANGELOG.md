@@ -12,7 +12,8 @@ Art pipeline (new)
 - `Everwoven.exe --artkit DIR` writes the art kit: editable PNG sheets with manifests, every prop/icon/portrait slot, key palettes (.gpl, JSON, swatch), guides and ART_SPEC.md. Exporting and re-importing the sheets reproduces the game pixel for pixel (tested).
 - Hand-authored pixel art now replaces code-drawn art where it exists. Sprites are drawn pixel by pixel in `assets/*.pxl` (grids of palette classes: skin, hair shade, cloth light, outline…), compiled into the exe and recoloured per character, the way handheld games palette-swap sprites. `tools/pxl.py` checks them, exports PNG sheets and imports PNGs painted with its preview palette, so a pixel artist can work in Aseprite, LibreSprite or Piskel.
 - Authored so far: five heads (short, messy, long, bun, bald) in three facings; tunic, apron and dress bodies with a stand and two walk steps per facing (plate armour recolours the tunic); round, pine and birch trees (two variants each) with seasonal recolouring and a wind frame; a hedge; ground tiles (grass, path, paving, wood and stone floors); wall materials (plaster, stone, planks, brick), windows, shutters and doors for the building facades.
-- Still code-drawn, to be replaced: hats, beards and race features (layered over the authored heads), bodies for work/sit/attack poses, children and giant-kin, props, furniture, roofs, timber framing, water, cliffs and portraits.
+- Authored since: hats (nine kinds, four facings) and beards (five kinds) drawn over the heads; the dog, cat and fox (stand, two walk steps and a sitting pose; coats are palette swaps; a collar appears once tamed).
+- Still code-drawn, to be replaced: race features (layered over the authored heads), bodies for work/sit/attack poses, children and giant-kin, props, furniture, roofs, timber framing, water, cliffs and portraits.
 - Talk window, dialogue in white message windows, staffed market stalls, flower meadows, woods in packed masses, tall-grass patches.
 
 Visuals
@@ -20,6 +21,9 @@ Visuals
 - Layered sprites show equipment (helmets, armour, cloaks, shields, sheathed weapons), head bandages and lost or iron arms.
 
 The world lives
+- Businesses keep books: the inn, forge, bakery, store and herbalist record every real sale (the player, tavern orders, villagers buying bread and goods from their own purses, repairs at the forge) against deliveries, wages and upkeep. Three losing weeks with an empty purse shut a trade; a villager who has saved enough can reopen it. Ask a keeper about work to hear how business is.
+- Villagers chase goals drawn from their ambitions: saving (they spend less), a shop of their own, mastering their trade or rising in the Wardens, finding a partner, travelling (they leave for days and come home with coins and stories). Successes go on the notice board.
+- Strays and pets: a dog by the square, the cat at the Gilded Kettle's door and a fox where the fields meet the woods. Offer food it likes once a day; after a few days it decides you're its person and you name it. Pets follow you (through doors too), stay or go home on command, growl and go for wolves (dog and fox), bring small finds when well fed, and drift back to the streets if left hungry for days. Villagers remark on the animal at your heel.
 - Calendar (four 10-day seasons, years since the Age of Embers).
 - Life simulation: courtship, marriage, children who inherit looks and magic, growing up, ageing, death, inheritance, migration. Runs with or without the player.
 - Deep generated history: creation, old realms, the Dominion, seven relics, Hearthmoor, Thistledown, the peoples; ruins on the ridge.

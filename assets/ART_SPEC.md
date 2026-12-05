@@ -145,6 +145,7 @@ Which family a slot belongs to is decided by its name prefix:
 | `shutter` | shutter | `1`–`4` dark→light, becomes the building's shutter colour |
 | `door` | door | `F f` frame, `1`–`4` planks, `i I` iron, `m M` handle, `s S` step |
 | `roof_` | roof | `1` deep shadow, `2` course line, `3` base, `4` top edge, `5` lit side, `6` shaded side — becomes the roof colour |
+| `pet_` | animal | `1`–`4` coat dark→light, `c C` cream/white and its shade, `b` paws and ear backs — all swapped per coat; `e` eye, `n` nose, `p` pink, `t` tongue, `r R` collar, `m` collar tag, `k` outline. A stray wears no collar: `r R m` draw as coat shades until it is tamed |
 | `prop_`, `icon_`, `portrait_`, `model_` | none | drawn exactly as painted |
 
 ### 4.1 Character classes
@@ -235,6 +236,20 @@ they border; light from the upper left.
 
 Trees are two map squares wide. Each variant is also used mirrored. Empty
 rows above a crown are trimmed automatically.
+
+### 6.2b Animals — `sheets/animals.png`
+
+| Slot | Cell | Placement |
+|---|---|---|
+| `pet_<dog\|cat\|fox>_left_<0-3>` | 24 × 16 | bottom row = paws on the ground, centred on the animal; 0 stand, 1 and 2 walk (cycle 0,1,0,2), 3 sitting (idle, or told to stay) |
+| `pet_<kind>_down_<0-2>`, `pet_<kind>_up_<0-2>` | 24 × 16 | 0 stand, 1 and 2 walk (one paw lifted); sitting uses 0 |
+| `pet_<kind>_right_<n>` | 24 × 16 | optional: right-facing frames are the left ones mirrored unless you add these to the manifest |
+
+The built-in art is in `assets/animals.pxl`: the dog is 22 × 15 standing,
+the cat 19 × 13 and the fox 24 × 15, beside 32 × 32 people — about half a
+villager's height. Coats are palette swaps (dogs: tan, black-and-tan, grey;
+cats: ginger, grey, black; the fox: red), so paint coat pixels with the key
+colours.
 
 ### 6.3 Ground — `sheets/ground.png`
 
@@ -337,6 +352,6 @@ inventory, shops and containers. `icon_bread_loaf.png`,
 
 Water, cliffs and ledges, bridges, the timber framing pattern, the HUD,
 menus, fonts and dialogue windows, particles and weather, the
-world and realm maps, children and giant-kin, hats, beards and race
+world and realm maps, children and giant-kin, race
 features, and non-walking poses are still drawn by code. They will get
 slots in the same way; until then they keep their current look.

@@ -617,6 +617,59 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.Cam.init = false
 		ticks(20)
 		shot("v2_vaults")
+	case "pets":
+		// the strays, taming the dog, a pet at heel and its menu
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Hour() < 10 {
+			w.Step(1.0 / 60)
+		}
+		view := func(a *Actor, dx, dy float64, name string) {
+			w.Teleport(p, a.Map, a.X+dx, a.Y+dy)
+			p.FaceToward(a.X, a.Y)
+			g.Cam.init = false
+			ticks(40)
+			shot(name)
+		}
+		dog, cat, fox := findPetKind(w, PetDog), findPetKind(w, PetCat), findPetKind(w, PetFox)
+		p.Inv.Add(IBread, 3)
+		if cat != nil {
+			view(cat, -40, 20, "p1_tavern_cat")
+		}
+		if fox != nil {
+			view(fox, -50, 24, "p2_wild_fox")
+		}
+		if dog == nil {
+			return fmt.Errorf("no stray dog")
+		}
+		view(dog, 26, 8, "p3_stray_dog")
+		dog.Pet.Trust = 0.8
+		g.petInteract(dog)
+		ticks(3)
+		shot("p4_name_prompt")
+		if m, ok := g.UI.top().(*PetMenu); ok {
+			m.name = []rune("Biscuit")
+			g.In.Text = append(g.In.Text[:0], '\n')
+			m.Update(g)
+			g.In.Text = g.In.Text[:0]
+		}
+		g.UI.reset()
+		g.In.SetAction(e.ALeft, true)
+		ticks(70)
+		g.In.SetAction(e.ALeft, false)
+		g.In.SetAction(e.ADown, true)
+		ticks(40)
+		g.In.SetAction(e.ADown, false)
+		ticks(50)
+		shot("p5_dog_at_heel")
+		g.UI.open(&PetMenu{Pet: dog})
+		ticks(3)
+		shot("p6_pet_menu")
+		fmt.Println("pets:", dog.Name, dog.Pet.Owner == p.ID, petModeNames[dog.Pet.Mode])
 	case "ui":
 		pd := NewPlayerData()
 

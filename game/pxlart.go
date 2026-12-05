@@ -919,6 +919,7 @@ func roofOverride(st BStyle) *Img {
 // tests; the game loads art once at startup).
 func resetArt() {
 	pxlSprites = nil
+	petFrameCache = map[string]*Img{}
 	propArtCache = map[string]*Art{}
 	modelCache = map[string]*mesh3{}
 }

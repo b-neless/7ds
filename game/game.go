@@ -292,6 +292,7 @@ func (w *World) Step(dt float64) {
 		w.updatePlayerPassive(dt)
 	}
 	w.updateHorses(dt)
+	w.updatePets(dt)
 	w.updateRare(dt)
 	w.updateRace(dt)
 	for i := 0; i < len(w.Captions); i++ {
@@ -706,6 +707,10 @@ func (w *World) movePlayer(a *Actor, dx, dy float64) {
 func (g *Game) doInteract(it *Interactable) {
 	w := g.W
 	a := w.Player
+	if it.Act != nil && it.Act.Pet != nil {
+		g.petInteract(it.Act)
+		return
+	}
 	if it.Act != nil && it.Act.Horse != nil {
 		h := it.Act
 		if h.Horse.Owner == a.ID {

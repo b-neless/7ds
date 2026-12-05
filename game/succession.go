@@ -135,6 +135,9 @@ func (w *World) ContinueAs(heir *Actor) {
 		if a.Horse != nil && a.Horse.Owner == oldID {
 			a.Horse.Owner = heir.ID
 		}
+		if a.Pet != nil && a.Pet.Owner == oldID {
+			a.Pet.Owner = heir.ID // the family's animals stay with the family
+		}
 	}
 	for _, m := range w.MapList {
 		for _, o := range m.Objects {

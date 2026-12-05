@@ -335,6 +335,9 @@ func (w *World) Damage(src, t *Actor, dmg, dx, dy, knock float64, magic bool) {
 	if t.Iframe > 0 || t.KO || t.Removed || t.Horse != nil {
 		return // horses aren't part of the fighting
 	}
+	if t.Pet != nil && (src == nil || src.Mon == nil) {
+		return // only wild things hurt the animals
+	}
 	// blocking / parry
 	if t.P != nil && t.Cb.Block {
 		if t.Cb.BlockT < 0.2 && !magic {
@@ -426,6 +429,21 @@ func (w *World) Damage(src, t *Actor, dmg, dx, dy, knock float64, magic bool) {
 }
 
 func (w *World) knockOut(src, t *Actor) {
+	if t.Pet != nil {
+		// animals aren't killed: they yelp, limp off and are well by morning
+		t.HP = 1
+		t.Pet.HurtDay = w.Day()
+		t.Pet.target = nil
+		if t.Pet.Owner != 0 && t.Pet.Owner == w.Player.ID {
+			w.Toast(t.Pet.PetName+" yelps and limps back to you.", 0xffa0a0)
+		}
+		for _, m := range w.Actors {
+			if m.Mon != nil && m.Mon.Target == t {
+				m.Mon.Target = nil
+			}
+		}
+		return
+	}
 	t.HP = 0
 	switch {
 	case t.Mon != nil:
@@ -454,6 +472,11 @@ func (w *World) knockOut(src, t *Actor) {
 					}
 				}
 			}
+		} else if src != nil && src.Pet != nil && w.Player != nil && src.Pet.Owner == w.Player.ID {
+			// your animal's kill: the pelt and the quest credit are yours
+			w.Player.P.Kills++
+			w.dropLoot(t)
+			w.questEvent("wolf", t.Name)
 		}
 	case t == w.Player && t.Cb.Spar != nil:
 		t.HP = 1
@@ -719,7 +742,7 @@ func (w *World) updateMonster(a *Actor, dt float64) {
 		var best *Actor
 		bd := sense
 		for _, t := range w.Actors {
-			if t.Map != a.Map || t.Mon != nil || t.Removed || t.KO || t.Sleeping || t.Horse != nil {
+			if t.Map != a.Map || t.Mon != nil || t.Removed || t.KO || t.Sleeping || t.Horse != nil || (t.Pet != nil && t.Pet.Owner == 0) {
 				continue
 			}
 			if t.P != nil && t.P.Suppress && !m.Corrupt {
