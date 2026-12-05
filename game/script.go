@@ -812,6 +812,34 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.Cam.init = false
 		ticks(30)
 		shot("w2_funeral")
+	case "gesture":
+		// the gesture menu, and a dance at the Kettle
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Hour() < 20.5 {
+			w.Step(1.0 / 60)
+		}
+		t := w.BuildingByKind(BTavern)
+		cx, cy := t.Center()
+		w.Teleport(p, t.Map, cx, cy+10)
+		g.Cam.init = false
+		ticks(30)
+		g.UI.open(&GestureMenu{})
+		ticks(2)
+		shot("e1_gesture_menu")
+		g.UI.reset()
+		for _, a := range w.Actors {
+			if a.NPC != nil && a.Map == t.Map {
+				a.NPC.Emo.Happy = 0.6
+			}
+		}
+		w.Gesture(p, GDance)
+		ticks(20)
+		shot("e2_dance")
 	case "groom":
 		// grubby and remarked on, the barber's chair, the wardrobe
 		pd := NewPlayerData()

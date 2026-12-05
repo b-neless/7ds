@@ -588,6 +588,12 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		in.Consume(e.ASneak)
 		w.ToggleSneak(a)
 	}
+	if in.Pressed(e.AGesture) {
+		in.Consume(e.AGesture)
+		if a.Riding == nil && a.Seat == nil && a.InBoat == nil {
+			g.UI.open(&GestureMenu{})
+		}
+	}
 	if in.Pressed(e.AWhistle) {
 		in.Consume(e.AWhistle)
 		w.Toast(w.Whistle(a), 0xe0e0e0)

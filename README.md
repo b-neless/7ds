@@ -37,6 +37,7 @@ Saves, settings, screenshots and crash logs go to `%APPDATA%\Everwoven\`. Saves 
 | Whistle for your horse (E to ride, E again to get down) | H | — |
 | Your people's power | X | — |
 | Sneak (half pace, hard to notice; behind someone: pickpocket with E) | Ctrl / T | — |
+| Gesture (wave, bow, laugh, cheer, dance, wink, rude) | B | — |
 | Zoom | Z / Shift + wheel | — |
 | Pause | Esc | Start |
 | Fullscreen · Screenshot | F11 or Alt+Enter · F12 | — |
