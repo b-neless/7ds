@@ -249,6 +249,9 @@ func (w *World) planTavern(a *Actor, meal bool) *Activity {
 			n.Needs[NFun] = math.Min(100, n.Needs[NFun]+15)
 			n.Emo.Happy += 0.08
 			a.Inv.Take(order.Item, 1)
+			if order.Item == IAle {
+				w.npcDrinks(a)
+			}
 			return true
 		}, Tick: func(w *World, a *Actor, dm float64) {
 			if order != nil && order.Item == IStew {

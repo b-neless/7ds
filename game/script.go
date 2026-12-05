@@ -812,6 +812,43 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.Cam.init = false
 		ticks(30)
 		shot("w2_funeral")
+	case "drink":
+		// an evening at the Kettle, and the morning after
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Hour() < 20.5 {
+			w.Step(1.0 / 60)
+		}
+		for _, a := range w.Actors {
+			if a.NPC != nil && a.Kind == KNPC && w.BuildingAt(a.Map, a.X, a.Y) == w.BuildingByKind(BTavern) {
+				w.npcDrinks(a)
+				w.npcDrinks(a)
+			}
+		}
+		t := w.BuildingByKind(BTavern)
+		cx, cy := t.Center()
+		w.Teleport(p, t.Map, cx, cy+10)
+		p.Inv.Add(IAle, 6)
+		for i := 0; i < 3; i++ {
+			g.UseItem(IAle)
+		}
+		g.Cam.init = false
+		ticks(50)
+		shot("d1_drunk")
+		g.UseItem(IAle)
+		g.UseItem(IAle)
+		g.UseItem(IAle)
+		w.Clock = g.skipTo
+		g.skipTo = 0
+		g.skipDone()
+		g.Cam.init = false
+		ticks(20)
+		shot("d2_morning_after")
+		g.UI.reset()
 	case "post":
 		// the post box by your door, a recipe letter, the journal's letters
 		pd := NewPlayerData()

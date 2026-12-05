@@ -379,6 +379,7 @@ func (w *World) updatePlayerPassive(dt float64) {
 	w.updatePlayerNeeds(a, w.gameMinutes(dt))
 	w.updateRacePower(a, dt)
 	w.updateWarmth(a, w.gameMinutes(dt))
+	w.updateDrink(a, w.gameMinutes(dt))
 	w.updateInjuries(a, dt, w.gameMinutes(dt))
 	if w.Tick%30 == 0 {
 		w.checkRelics()
@@ -475,6 +476,8 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		if l > 1 {
 			mx, my = mx/l, my/l
 		}
+		mx, my = veer(a.P, g.Time, mx, my)
+		w.stumble(a, dt)
 		speed := a.Speed
 		running := in.Held(e.ARun) && a.St > 1 && !a.P.Sneaking
 		if running {
@@ -484,7 +487,7 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		if a.Cb.Slow > 0 {
 			speed *= 0.6
 		}
-		speed *= a.P.NeedSpeed() * a.P.SickSpeed()
+		speed *= a.P.NeedSpeed() * a.P.SickSpeed() * a.P.DrinkSpeed()
 		if a.P.Sneaking {
 			speed *= 0.5
 		}
@@ -873,6 +876,7 @@ func (g *Game) UseItem(id ItemID) {
 	case it.Food > 0 || it.Heal > 0 || it.Mana > 0 || it.Drink > 0:
 		a.Inv.Take(id, 1)
 		a.P.eat(it)
+		a.P.soothe(id)
 		if a.P.Sick != nil && (id == IPotion || id == IHerb) {
 			if id == IPotion {
 				w.Treat(a, 0.45)
@@ -894,6 +898,9 @@ func (g *Game) UseItem(id ItemID) {
 		}
 		w.Float(a.Map, a.X, a.Y-36, "+"+it.Name, 0xa0ffa0)
 		w.Sound("pickup", a)
+		if id == IAle && w.drinkAle(a) {
+			g.passOut()
+		}
 	case id == IBook:
 		a.Inv.Take(id, 1)
 		w.Grow(a, "arcana", 0.8, 0)

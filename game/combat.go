@@ -209,7 +209,7 @@ func (w *World) meleeSweep(a *Actor, wp *Weapon, heavy bool) {
 			continue
 		}
 		cb.Hit[t] = true
-		dmg := wp.Dmg * (1 + a.P.Vigor/45) * a.P.ArmFactor() * a.P.racePowerDamageDealt() * wearFactor(a)
+		dmg := wp.Dmg * (1 + a.P.Vigor/45) * a.P.ArmFactor() * a.P.racePowerDamageDealt() * wearFactor(a) * a.P.DrinkDamage()
 		w.wearHit(a, heavy)
 		if a.Big {
 			dmg *= 1.2

@@ -117,9 +117,15 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			return "Leave me alone."
 		}
 		r.Fam = math.Min(100, r.Fam+2)
+		if s := w.drunkChat(npc); s != "" && w.amb().Chance(0.6) {
+			return s
+		}
 		if w.Clock-n.Greeted[-p.ID] > 60 {
 			n.Greeted[-p.ID] = w.Clock
 			r.Aff = math.Min(100, r.Aff+1.5)
+			if drunkLevel(p.P.Drink) == 1 {
+				r.Aff = math.Min(100, r.Aff+1) // merry company
+			}
 			n.Needs[NSocial] = math.Min(100, n.Needs[NSocial]+10)
 		}
 		return w.smallTalk(npc, p)

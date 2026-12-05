@@ -77,6 +77,8 @@ type PlayerData struct {
 	Letters                                         []Letter       `json:",omitempty"`
 	Post                                            []Mail         `json:",omitempty"` // letters that have come for you
 	PostOnce                                        map[string]int `json:",omitempty"` // what's been sent, and when
+	Drink, DrinkPeak                                float64        `json:",omitempty"` // mugs of ale in you, and the most tonight
+	Hangover                                        float64        `json:",omitempty"` // game minutes of sore head left
 	FestEntered                                     int            `json:",omitempty"`
 	FestWins                                        int            `json:",omitempty"`
 	PowerCD, PowerT, Ward                           float64
@@ -758,7 +760,11 @@ func (w *World) updatePlayerStats(a *Actor, dt float64) {
 		}
 	} else {
 		a.drownWarned = false
-		a.St = math.Min(a.MaxSt, a.St+dt*22)
+		wind := 1.0
+		if p.Hangover > 0 {
+			wind = 0.6
+		}
+		a.St = math.Min(a.MaxSt, a.St+dt*22*wind)
 	}
 	regen := 1.4
 	if p.Race == Sylph {

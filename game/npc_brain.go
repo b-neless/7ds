@@ -167,6 +167,7 @@ func (w *World) updateNPC(a *Actor, dt float64) {
 
 func (w *World) updateNeeds(a *Actor, dm float64) {
 	n := a.NPC
+	w.npcSober(a, dm)
 	asleep := a.Sleeping
 	act := ActIdle
 	if n.Act != nil {

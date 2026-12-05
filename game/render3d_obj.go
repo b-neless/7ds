@@ -317,6 +317,7 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 			d = s.cam.Depth(a.X, m.GroundY(a.X, a.Y), a.Y+4)
 		}
 		px, py := int(math.Floor(sx))-ox, int(math.Floor(sy))-oy
+		px += actorSway(a, g.Time)
 		if a.Boat != nil {
 			// the hull behind whoever sits in it, the near side in front
 			s.r.Sprite(img, px, py, d*1.002, opt)

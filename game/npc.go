@@ -186,6 +186,7 @@ type NPC struct {
 	Patrol       []pt
 	PatrolI      int
 	Greeted      map[int]float64
+	Tipsy        float64 `json:",omitempty"` // ale in them
 	ConvCool     float64
 	Conv         *Conv
 	Injured      bool

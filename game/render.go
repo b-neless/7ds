@@ -20,6 +20,7 @@ type Camera struct {
 	TZoom  float64
 	sx, sy float64
 	init   bool
+	rng    *e.Rand // shake jitter, kept apart from the simulation's dice
 }
 
 type drawable struct {
@@ -105,12 +106,18 @@ func (g *Game) updateCamera(dt float64) {
 		c.Y = mh / 2
 	}
 	shake := w.Shake * g.Set.Shake
+	if c.rng == nil {
+		c.rng = e.NewRand(0x5ca1ab1e)
+	}
 	if shake > 0.1 {
-		c.sx = (w.Rng.Float()*2 - 1) * shake
-		c.sy = (w.Rng.Float()*2 - 1) * shake
+		c.sx = (c.rng.Float()*2 - 1) * shake
+		c.sy = (c.rng.Float()*2 - 1) * shake
 	} else {
 		c.sx, c.sy = 0, 0
 	}
+	dx, dy := g.drunkSway()
+	c.sx += dx
+	c.sy += dy
 	w.Shake = math.Max(0, w.Shake-dt*18)
 }
 
