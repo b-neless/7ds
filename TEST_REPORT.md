@@ -125,6 +125,7 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Insects by season, hour, weather and habitat; netting; selling to Mira | `TestInsects` | **Passed** |
 | Village works: donations, villager contributions, construction, shrine, saved | `TestVillageWorks` | **Passed** |
 | Friends call round; a note if you're out | `TestFriendsCallRound` | **Passed** |
+| Supper guests: invite, serve a dish, standing them up hurts | `TestSupperGuests` | **Passed** |
 | End-of-day summary after sleeping to morning | `TestDayBehindYou` | **Passed** |
 | Snares and beehives, saved | `TestSnaresAndBeehives` | **Passed** |
 | Snow days: snowball fights and snowmen, saved, melt in spring | `TestSnowDays` | **Passed** |

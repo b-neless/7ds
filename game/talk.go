@@ -77,8 +77,16 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			return "#close"
 		})
 	}
-	if v := w.Visit; v != nil && v.Who == npc.ID && !v.Thanked && n.Act != nil && n.Act.Kind == ActVisit {
-		add("Thanks for coming by", func() string { return w.ThankVisitor(npc) })
+	if v := w.Visit; v != nil && v.Who == npc.ID && n.Act != nil && n.Act.Kind == ActVisit {
+		if v.Invited && !v.Fed {
+			add("Serve supper", func() string { return w.ServeSupper(npc) })
+		}
+		if !v.Thanked {
+			add("Thanks for coming by", func() string { return w.ThankVisitor(npc) })
+		}
+	}
+	if w.playerHouse() != nil && !isChild(npc) && w.homeOfSpouse(p) != n.Home && r.Fam >= 15 && (w.Visit == nil || w.Visit.Day < w.dayIndex()) {
+		add("Come round for supper tomorrow?", func() string { return w.InviteToSupper(npc) })
 	}
 	if n.Role == RoleScholar && p.hasInsects() {
 		add("Sell insects to the Archive", func() string { return w.SellInsects(npc) })

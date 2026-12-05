@@ -70,3 +70,71 @@ func TestFriendsCallRound(t *testing.T) {
 		t.Fatal("no note when you were out")
 	}
 }
+
+func TestSupperGuests(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	cottage := w.buildingNamed("Vacant Cottage")
+	p.Coins = cottagePrice
+	w.BuyCottage(w.ByName["Oswin Pell"])
+	hettie := w.ByName["Hettie Crumb"]
+	hettie.Sleeping = false
+	r := hettie.NPC.R(p.ID)
+	r.Aff, r.Fam = 40, 30
+	opt := false
+	for _, o := range g.talkOptions(hettie) {
+		opt = opt || o.label == "Come round for supper tomorrow?"
+	}
+	if !opt {
+		t.Fatal("no way to invite a friend")
+	}
+	w.InviteToSupper(hettie)
+	v := w.Visit
+	if v == nil || !v.Invited || v.Day != w.dayIndex()+1 {
+		t.Fatal("the invitation didn't stick")
+	}
+	w.Clock = float64(v.Day-w.DayOffset)*1440 + 18.4*60
+	cx, cy := cottage.Center()
+	w.Teleport(p, cottage.Map, cx, cy-10)
+	hettie.NPC.Act = nil
+	for i := 0; i < 9 && w.BuildingAt(hettie.Map, hettie.X, hettie.Y) != cottage; i++ {
+		runMinutes(w, 10)
+	}
+	if w.BuildingAt(hettie.Map, hettie.X, hettie.Y) != cottage {
+		t.Fatal("the guest never arrived")
+	}
+	hettie.Sleeping = false
+	serve := false
+	for _, o := range g.talkOptions(hettie) {
+		serve = serve || o.label == "Serve supper"
+	}
+	if !serve {
+		t.Fatal("nothing to offer the guest")
+	}
+	if msg := w.ServeSupper(hettie); !strings.Contains(msg, "nothing") {
+		t.Fatalf("served supper from an empty larder: %q", msg)
+	}
+	p.Inv.Add(IStew, 1)
+	aff := r.Aff
+	if msg := w.ServeSupper(hettie); !strings.Contains(msg, "stew") || r.Aff < aff+6 || p.Inv.Count(IStew) != 0 {
+		t.Fatalf("serving supper: %q", msg)
+	}
+	// ask someone and be out: that stings
+	gil := w.ByName["Gil Barrow"]
+	gr := gil.NPC.R(p.ID)
+	gr.Aff, gr.Fam = 50, 30
+	w.Visit = nil
+	w.InviteToSupper(gil)
+	v = w.Visit
+	w.Clock = float64(v.Day-w.DayOffset)*1440 + 18.4*60
+	tav := w.BuildingByKind(BTavern)
+	tx, ty := tav.Center()
+	w.Teleport(p, tav.Map, tx, ty)
+	gil.NPC.Act = nil
+	aff = gr.Aff
+	runMinutes(w, 110)
+	if gr.Aff >= aff || gil.NPC.RecallAbout(p.ID, MemBrokenPromise) == nil {
+		t.Fatal("standing up a supper guest cost nothing")
+	}
+}

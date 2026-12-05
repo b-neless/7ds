@@ -3,6 +3,7 @@ package game
 import (
 	"fmt"
 	"math"
+	"strings"
 )
 
 // Visitors. Once you have a house of your own, good friends drop by of an
@@ -19,6 +20,8 @@ type Visit struct {
 	Told    bool   `json:",omitempty"` // they've knocked / left a note
 	Thanked bool   `json:",omitempty"`
 	Gift    ItemID `json:",omitempty"`
+	Invited bool   `json:",omitempty"` // you asked them round for supper
+	Fed     bool   `json:",omitempty"`
 }
 
 // visitsDay: perhaps a friend means to call this evening.
@@ -96,10 +99,18 @@ func (w *World) planCall(a *Actor, v *Visit) *Activity {
 		// nobody in: a note through the door, and home again
 		if !v.Told {
 			v.Told = true
-			m := w.mailFrom(a, "I called round", pickAmb(w,
+			body := pickAmb(w,
 				"I came by this evening but you weren't in. Nothing important; I just fancied a chat. Another time!",
 				"Knocked, but you were out. I'll catch you in the square.",
-				"Came to see your house! You'll have to show me round another day."))
+				"Came to see your house! You'll have to show me round another day.")
+			if v.Invited {
+				// asked round, and nobody home: that stings
+				body = "I came for supper, like you said. Nobody home. I waited a while. Well. Another time, maybe."
+				r := a.NPC.R(w.Player.ID)
+				r.Aff = math.Max(-100, r.Aff-6)
+				a.NPC.Remember(w, MemBrokenPromise, w.Player.ID, 0.4, "asked me to supper and wasn't in")
+			}
+			m := w.mailFrom(a, "I called round", body)
 			m.Day = w.dayIndex()
 			if v.Gift != INone {
 				m.Gift, m.GiftN = v.Gift, 1
@@ -123,6 +134,81 @@ func (w *World) planCall(a *Actor, v *Visit) *Activity {
 		}, nil))
 	act.Until = until
 	return act
+}
+
+// InviteToSupper: ask a friend round tomorrow evening.
+func (w *World) InviteToSupper(npc *Actor) string {
+	p := w.Player
+	n := npc.NPC
+	if w.playerHouse() == nil {
+		return ""
+	}
+	if v := w.Visit; v != nil && v.Day >= w.dayIndex() {
+		return "You've already someone coming round."
+	}
+	r := n.R(p.ID)
+	if r.Aff < 25 {
+		r.Aff = math.Max(-100, r.Aff-1)
+		return pickAmb(w, "Supper? With you? I... don't think so. Thank you.", "Maybe another time.")
+	}
+	gift, _ := thanksGift(n.Role)
+	w.Visit = &Visit{Who: npc.ID, Day: w.dayIndex() + 1, Hour: 18.5, Gift: gift, Invited: true}
+	r.Aff = math.Min(100, r.Aff+1)
+	return pickAmb(w, "I'd love to! Half past six, then? I'll bring something.", "Supper at yours? Oh, yes. I'll be there.", "That's kind of you. Tomorrow evening it is.")
+}
+
+// supperDish: the best cooked dish you could set before a guest (their
+// favourite if you have it).
+func (w *World) supperDish(guest *Actor) ItemID {
+	p := w.Player
+	best, bv := INone, 0.0
+	for id, n := range p.Inv.Items {
+		it := Items[id]
+		if n <= 0 || it == nil || it.Cat != CatFood || it.Food < 40 {
+			continue
+		}
+		v := it.Food
+		for _, l := range guest.NPC.Likes {
+			if l == id {
+				v += 100
+			}
+		}
+		if v > bv || v == bv && id < best {
+			best, bv = id, v
+		}
+	}
+	return best
+}
+
+// ServeSupper: set a dish before your guest.
+func (w *World) ServeSupper(guest *Actor) string {
+	p := w.Player
+	v := w.Visit
+	if v == nil || v.Who != guest.ID || !v.Invited || v.Fed {
+		return ""
+	}
+	id := w.supperDish(guest)
+	if id == INone {
+		return "You've nothing to serve. (A cooked dish: stew, pie, a roast...)"
+	}
+	p.Inv.Take(id, 1)
+	v.Fed = true
+	n := guest.NPC
+	r := n.R(p.ID)
+	gain := 6.0
+	line := pickAmb(w, "Mm. You cooked this yourself? It's lovely.", "Now that's a supper. Thank you.")
+	for _, l := range n.Likes {
+		if l == id {
+			gain = 10
+			line = "My favourite! How did you know? Oh, this is perfect."
+		}
+	}
+	r.Aff = math.Min(100, r.Aff+gain)
+	n.Needs[NHunger] = 100
+	n.Emo.Happy = math.Min(1, n.Emo.Happy+0.3)
+	n.Remember(w, MemGift, p.ID, 0.6, "cooked me supper")
+	w.Emit(guest.Map, PHeart, guest.X, guest.Y-30, 0, 3, 0)
+	return line + fmt.Sprintf(" (You serve %s.)", strings.ToLower(Items[id].Name))
 }
 
 // ThankVisitor: the player's thanks for the call, and whatever they
