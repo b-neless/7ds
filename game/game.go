@@ -387,6 +387,9 @@ func (w *World) updatePlayerPassive(dt float64) {
 	w.updateRacePower(a, dt)
 	w.updateWarmth(a, w.gameMinutes(dt))
 	w.updateDrink(a, w.gameMinutes(dt))
+	if a.P.Snap == nil {
+		w.snapDay()
+	}
 	w.updateInjuries(a, dt, w.gameMinutes(dt))
 	if w.Tick%30 == 0 {
 		w.checkRelics()

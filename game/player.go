@@ -86,6 +86,7 @@ type PlayerData struct {
 	PickedBld                                       int            `json:",omitempty"` // a door you picked tonight (building ID+1)
 	PickedUntil                                     float64        `json:",omitempty"`
 	ShrineDay                                       int            `json:",omitempty"` // last prayer at the wayside shrine (+1)
+	Snap                                            *DaySnap       `json:",omitempty"` // how things stood this morning
 	FestEntered                                     int            `json:",omitempty"`
 	FestWins                                        int            `json:",omitempty"`
 	PowerCD, PowerT, Ward                           float64

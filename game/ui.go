@@ -2459,7 +2459,18 @@ func (m *SleepMenu) Update(g *Game) bool {
 		if i := m.Bed.FreeSpot(SpSleep, a); i >= 0 {
 			w.SitOn(a, m.Bed, i)
 		}
+		var summary []string
+		ended := WeekDays[w.WeekDay()] + ", " + w.DateString()
+		if c == 0 {
+			summary = w.daySummary()
+		}
 		g.SkipTime(target, "You sleep...", func() {
+			if c == 0 {
+				if len(summary) > 0 {
+					g.UI.open(&DaySummaryMenu{Date: ended, Lines: summary})
+				}
+				w.snapDay()
+			}
 			w.StandUp(a)
 			a.HP, a.St, a.MP = a.MaxHP, a.MaxSt, a.MaxMP
 			a.P.Needs.Energy = 100

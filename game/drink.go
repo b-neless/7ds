@@ -248,6 +248,7 @@ func (g *Game) passOut() {
 	g.SkipTime(end, "The room tilts, and then there's nothing at all...", func() {
 		pd.Drink, pd.DrinkPeak = 0, 0
 		pd.Hangover = hangoverMin
+		w.snapDay()
 		pd.Needs.Energy = math.Max(pd.Needs.Energy, 55)
 		a.St = a.MaxSt * 0.6
 		where, who := w.wakeAfterDrink(a, here)
