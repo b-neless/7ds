@@ -681,6 +681,18 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(3)
 		shot("c1_case_notes")
 		g.UI.reset()
+		for _, a := range w.Actors {
+			if a.NPC != nil && a.Kind == KNPC {
+				w.learnBirthday(a)
+			}
+		}
+		jm := &JournalMenu{tab: jtCalendar}
+		g.UI.open(jm)
+		ticks(2)
+		jm.l.sel = 4
+		ticks(1)
+		shot("c0_calendar")
+		g.UI.reset()
 		w.Teleport(p, thief.Map, thief.X, thief.Y+30)
 		p.FaceToward(thief.X, thief.Y)
 		g.Cam.init = false

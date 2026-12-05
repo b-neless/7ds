@@ -1850,12 +1850,13 @@ type JournalMenu struct {
 	checked bool
 }
 
-var journalTabs = []string{"Quests", "People", "Cases", "Codex", "Chronicle", "Family", "Deeds"}
+var journalTabs = []string{"Quests", "People", "Calendar", "Cases", "Codex", "Chronicle", "Family", "Deeds"}
 
 // journal tab indices
 const (
 	jtQuests = iota
 	jtPeople
+	jtCalendar
 	jtCases
 	jtCodex
 	jtChronicle
@@ -1863,7 +1864,7 @@ const (
 	jtDeeds
 )
 
-const jtabW = 78
+const jtabW = 68
 
 func (m *JournalMenu) Name() string { return "journal" }
 func (m *JournalMenu) Update(g *Game) bool {
@@ -1914,6 +1915,17 @@ func (m *JournalMenu) rows(g *Game) []string {
 	w := g.W
 	var r []string
 	switch m.tab {
+	case jtCalendar:
+		for _, c := range w.calendarRows() {
+			lbl := fmt.Sprintf("%2d %s", c.day, MonthNames[w.Season()])
+			if c.day == w.SeasonDay() {
+				lbl += "  (today)"
+			}
+			if len(c.notes) > 0 {
+				lbl += "  *"
+			}
+			r = append(r, lbl)
+		}
 	case jtCases:
 		for _, cs := range w.PlayerCases() {
 			st := ""
@@ -2010,6 +2022,8 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 	m.l.draw(fb, uiInk)
 	dx := 300
 	switch m.tab {
+	case jtCalendar:
+		m.drawCalendar(g, fb, dx)
 	case jtCases:
 		m.drawCases(g, fb, dx)
 	case jtQuests:

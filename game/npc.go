@@ -232,6 +232,7 @@ type NPCLife struct {
 	Away        string   `json:",omitempty"` // moved away: where to
 	Goal        *Goal    `json:",omitempty"` // what they're working toward
 	GiftDay     int      `json:",omitempty"`
+	BdayGift    int      `json:",omitempty"` // day the player last gave a birthday present
 	Master      int      `json:",omitempty"` // an apprentice's master
 	Trade       Role     `json:",omitempty"` // the trade they're learning
 	Craft       float64  `json:",omitempty"` // how far the apprenticeship has got (0..1)

@@ -180,6 +180,7 @@ func (w *World) newDay() {
 	w.petsDay()
 	w.casesDay()
 	w.apprenticeshipsDay()
+	w.birthdaysDay()
 	w.goalsDay()
 	if w.WeekDay() == 0 {
 		w.ledgersWeek()

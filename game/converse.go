@@ -447,6 +447,9 @@ func (w *World) Converse(npc *Actor, said string) (string, string) {
 	case IFamily:
 		return say(w.familyTalk(npc))
 	case IAge:
+		if u.any("birthday", "born") {
+			return say(w.birthdayLine(npc))
+		}
 		age := int(w.AgeOf(npc))
 		if child {
 			return say(fmt.Sprintf("I'm %d! Nearly %d.", age, age+1))

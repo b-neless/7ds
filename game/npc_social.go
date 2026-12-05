@@ -191,6 +191,9 @@ func (w *World) greetLine(a, b *Actor) string {
 	if b.NPC == nil {
 		return ""
 	}
+	if w.isBirthday(b) && r.Aff > 5 {
+		return w.pick([]string{"Happy birthday, {b}!", "Many happy returns, {b}!", "Birthday today, {b}? Have a lovely one!"}, a, b)
+	}
 	switch r.Tag {
 	case "spouse":
 		return w.pick([]string{"There you are, love.", "{time}, dear.", "Missed you."}, a, b)

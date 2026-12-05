@@ -480,6 +480,23 @@ func (w *World) GiveGift(npc *Actor, id ItemID) string {
 		}
 	}
 	name := Items[id].Name
+	if w.isBirthday(npc) && n.BdayGift != w.Day() && !disliked {
+		// the first present on a birthday counts double; a favourite, far more
+		n.BdayGift = w.Day()
+		w.learnBirthday(npc)
+		gain := 10.0
+		if liked {
+			gain = 30
+		}
+		r.Aff = math.Min(100, r.Aff+gain)
+		n.Emo.Happy = math.Min(1, n.Emo.Happy+0.3)
+		n.Remember(w, MemGift, p.ID, 0.9, "remembered my birthday")
+		w.Emit(npc.Map, PHeart, npc.X, npc.Y-34, 0, 5, 0)
+		if liked {
+			return pickStr(w, "On my birthday, and my favourite! You've made my whole year.", "You remembered! And "+lower(name)+"! Oh, come here.")
+		}
+		return pickStr(w, "A birthday present? For me? Nobody ever... thank you.", "You remembered my birthday! That's the nicest thing.")
+	}
 	if n.Sick != nil && (id == IPotion || id == IHerb) {
 		strength := 0.45
 		if id == IHerb {
