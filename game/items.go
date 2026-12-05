@@ -149,6 +149,7 @@ const (
 	IPumpkinPie
 	IStrawberryTart
 	IBeanBroth
+	IStoveKit
 	NumItems
 )
 

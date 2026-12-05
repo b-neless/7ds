@@ -26,11 +26,23 @@ func init() {
 	d := &ItemDef{Name: "Wardrobe kit", Cat: CatMisc, Price: 34, Desc: "A tall oak wardrobe. Set it up in your home to change your clothes."}
 	Items[IWardrobeKit] = d
 	finishItems(IWardrobeKit)
-	furnitureKits = append(furnitureKits, IWardrobeKit)
+	furnitureKits = append(furnitureKits, IWardrobeKit, IStoveKit)
 	Recipes = append(Recipes, Recipe{IWardrobeKit, 1, StBench, map[ItemID]int{IWood: 4, IIronIngot: 1}, 3})
+	// a cooking stove for a house of your own
+	Items[IStoveKit] = &ItemDef{Name: "Stove kit", Cat: CatMisc, Price: 45, Desc: "An iron cooking stove. Set it up in your home to cook without paying for someone else's."}
+	finishItems(IStoveKit)
+	Recipes = append(Recipes, Recipe{IStoveKit, 1, StAnvil, map[ItemID]int{IIronIngot: 2, IStone: 3}, 3})
 }
 
 func paintGroomIcon(m *Img, id ItemID) bool {
+	if id == IStoveKit {
+		iron := e.Hex(0x4a4a54)
+		m.FillRect(3, 4, 10, 10, iron)
+		m.FillRect(4, 5, 8, 2, e.Hex(0x6a6a74))
+		m.FillRect(5, 9, 6, 4, e.Hex(0xe8782a))
+		m.FillRect(11, 1, 2, 4, iron)
+		return true
+	}
 	if id != IWardrobeKit {
 		return false
 	}

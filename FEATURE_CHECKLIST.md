@@ -85,6 +85,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Hygiene that matters, baths, barber, wardrobe | Done | Prices, charm, remarks and smell-detection by hygiene; dingy tint; river washing; paid bath; barber and wardrobe menus with preview; wardrobe kit; new-look remarks (TestLookingAfterYourself) |
 | Ale and drunkenness | Done | Merry/drunk/reeling/blackout levels, sway (respects shake setting), veer, stumbles, wild swings, blackout wake-up with lost coins, hangover eased by water and food, tipsy villagers sway and hiccup home (TestAleAndDrunkenness) |
 | The post (letters, gifts, family recipes, post box) | Done | Thank-you notes, invitations, funeral word, recipe letters unlocking 7 dishes, missing-you and courtship notes, seasonal greeting; innkeeper keeps post until you own a house, then a flagged post box; journal Letters page; saved (TestThePost) |
+| Stove kit for home cooking | Done | Anvil recipe, placed like furniture, free to use at home (TestStoveKit) |
 | Seasonal crops (pumpkins, strawberries, beans) | Done | Seeds in the store, sowing seasons, growth speeds, crop art by stage, harvests, three recipes, farming skill (TestSeasonalCrops) |
 | Bard's songs and ballads about the player | Done | Original valley songs; ballad verses from real deeds once renowned; daily notice and listener familiarity (TestBalladsAboutYou) |
 | Photo mode | Done | Rebindable key hides the HUD, brief hint, menus still shown when open (TestPhotoMode) |

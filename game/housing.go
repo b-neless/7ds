@@ -123,6 +123,10 @@ func (w *World) makeFurniture(m *Map, id ItemID, tx, ty, dir int) *Object {
 	case IWardrobeKit:
 		o = w.put(m, OWardrobe, tx, ty, 1, 1, single(PaintWardrobe(), 17, 59))
 		o.useBelow()
+	case IStoveKit:
+		o = w.put(m, OStove, tx, ty, 1, 1, single(PaintStove(0), 18, 46))
+		o.Light, o.LightC, o.Steam = 45, 0xff8a30, true
+		o.useBelow()
 	default:
 		o = w.put(m, OPlant, tx, ty, 0, 0, single(PaintPlant(), 9, 26))
 	}
