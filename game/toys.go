@@ -40,7 +40,7 @@ func (w *World) childGame(a *Actor) *Activity {
 		}
 	case wt.Wind >= 0.4 && r.Chance(0.55):
 		return w.planKite(a)
-	case s <= 1 && r.Chance(0.25):
+	case s <= 1 && !w.flooding() && r.Chance(0.25):
 		if act := w.planSkimStones(a); act != nil {
 			return act
 		}

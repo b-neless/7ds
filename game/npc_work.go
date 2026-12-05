@@ -755,6 +755,15 @@ func (w *World) fisherLoop(_ *World, a *Actor) []*Step {
 		return w.deliverSteps(a, nil, []ItemID{IFish}, w.BuildingByKind(BTavern), 6)
 	}
 	spots := w.ObjectsOf(w.Over, OFishSpot)
+	if w.flooding() && a.NPC.Home != nil {
+		// nobody fishes the Wend in flood: mend nets at home till it's down
+		x, y := w.insidePoint(a.NPC.Home)
+		return []*Step{goTo(a.NPC.Home.Map, x, y), useTick(AnWork, HNone, 40, func(w *World, a *Actor, dm float64) {
+			if a.BubbleT <= 0 && w.amb().Chance(dm*0.01) {
+				a.Say(pickAmb(w, "Not going near it while it's up.", "The river'll keep."), 2.5)
+			}
+		}, nil)}
+	}
 	if len(spots) == 0 {
 		return []*Step{waitS(10)}
 	}

@@ -861,6 +861,37 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(2)
 		shot("l1_write_letter")
 		g.UI.reset()
+	case "flood":
+		// the Wend over its banks after a spring soaking
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		s := w.ObjectsOf(w.Over, OFishSpot)[0]
+		sx, sy := s.SpotPos(0)
+		x, y := sx+3*TS, sy
+		w.Teleport(p, w.Over, x, y)
+		g.Cam.init = false
+		ticks(20)
+		shot("fl1_before")
+		w.SetWeather(WRain)
+		w.Weather.Forced = true
+		for i := 0; i < 6*60 && !w.flooding(); i++ {
+			w.Weather.Rain = 1
+			for k := 0; k < 60; k++ {
+				w.Step(1.0 / 60)
+			}
+		}
+		for i := 0; i < 90*60; i++ {
+			w.Step(1.0 / 60)
+		}
+		w.Weather.Rain = 0.3
+		w.Teleport(p, w.Over, x, y)
+		g.Cam.init = false
+		ticks(30)
+		shot("fl2_flood")
 	case "longnight":
 		// the longest night: lanterns round the square, sky lanterns rising
 		pd := NewPlayerData()

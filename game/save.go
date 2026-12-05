@@ -136,6 +136,7 @@ type SaveData struct {
 	Traps       []TrapSave      `json:",omitempty"`
 	Campfires   []CampfireSave  `json:",omitempty"`
 	Flock       bool            `json:",omitempty"` // saved since Gil kept sheep
+	Flood       int             `json:",omitempty"` // the Wend in flood till this day (day+1)
 	Happening   *Happening      `json:",omitempty"`
 	Legend      int             `json:",omitempty"` // 1 caught, 2 hung at the Kettle
 	CartsSaved  bool            `json:",omitempty"`
@@ -229,6 +230,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Traps = w.saveTraps()
 	sd.Campfires = w.saveCampfires()
 	sd.Flock = true
+	sd.Flood = w.FloodUntil
 	sd.Happening = w.Happening
 	if w.LegendCaught {
 		sd.Legend = 1
@@ -570,6 +572,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.loadPlots(sd.Plots, p)
 	w.restoreScarecrows()
 	w.ensureMailbox()
+	w.FloodUntil = sd.Flood
 	w.Ceremonies = sd.Ceremonies
 	w.Works = sd.Works
 	w.Visit = sd.Visit

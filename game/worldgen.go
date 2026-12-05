@@ -77,7 +77,19 @@ func styleFor(seed uint32, wall int, wallC, roofC uint32, roof int) BStyle {
 
 // GenerateWorld builds Thistledown, its interiors, the tavern's upper floor,
 // and the old mine.
+// resetWorldCaches lets go of everything cached against the last world's
+// maps, buildings and art (a load or a new game makes a fresh world; the
+// old one would otherwise be kept alive by these caches, a few hundred
+// megabytes each time).
+func resetWorldCaches() {
+	scratch = map[*Map]*pathScratch{}
+	halfCache = map[*Img]*Img{}
+	backWallCache = map[*Building]*Img{}
+	appleOverlays = map[*Art]*Img{}
+}
+
 func GenerateWorld(seed uint64) *World {
+	resetWorldCaches()
 	w := &World{Seed: seed, Rng: e.NewRand(seed), ByName: map[string]*Actor{}, DayLen: 24 * 60}
 	w.Weather = NewWeather()
 	w.Crime = &CrimeState{}
@@ -276,6 +288,7 @@ func GenerateWorld(seed uint64) *World {
 	w.placeWashingLines(w.Over) // last, so nothing generated before it changes
 	w.placeFarmSheep(w.Over)
 	w.noteWaters()
+	w.notePlain()
 	return w
 }
 

@@ -38,6 +38,9 @@ func handbell() *e.Sound {
 func (w *World) crierNews() []string {
 	var out []string
 	day := w.dayIndex()
+	if w.flooding() {
+		out = append(out, "The Wend is in flood! Keep the children and the beasts from the banks!")
+	}
 	sd := w.SeasonDay()
 	if f := w.FestivalToday(); f >= 0 {
 		out = append(out, fmt.Sprintf("It's %s! All to the square from nine bells!", FestivalNames[f]))

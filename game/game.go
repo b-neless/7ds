@@ -141,6 +141,7 @@ func (g *Game) attach(w *World) {
 	g.W = w
 	w.ensureCommonStall()
 	w.applyIce()
+	w.applyFlood()
 	w.ducksDay()
 	w.applySeason(true)
 	w.syncHomeFire()
@@ -364,6 +365,7 @@ func (w *World) Step(dt float64) {
 		w.wormTick()
 		w.birdsongTick()
 		w.longnightTick()
+		w.floodTick()
 	}
 	w.ceremoniesTick()
 	w.updateRare(dt)

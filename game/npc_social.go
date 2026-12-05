@@ -629,6 +629,9 @@ func (w *World) smallTalk(a *Actor, b *Actor) string {
 	if s := w.moonRemark(); s != "" {
 		opts = append(opts, s)
 	}
+	if s := w.floodRemark(); s != "" {
+		opts = append(opts, s, s) // it's all anyone talks about
+	}
 	if r.Aff > 50 {
 		opts = append(opts, "Always nice to talk to you, {p}.", "You've become a proper part of Thistledown, you know.")
 	}
