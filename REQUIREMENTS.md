@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 31, Ongoing 4, Open 1228, Partial 1016.
+Totals: Done 31, Ongoing 4, Open 1224, Partial 1020.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -1583,10 +1583,10 @@ Totals: Done 31, Ongoing 4, Open 1228, Partial 1016.
 | WWL | 76. Homes can exist anywhere suitable | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
 | WWL | 77. NPC construction capability | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
 | WWL | 78. Treehouses and elevated settlements | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
-| WWL | 79. Underground habitation | Open |  |
+| WWL | 79. Underground habitation | Partial | Hermits build and live in their own homes out in the country with full histories (habitation.go); see CHAT-6 |
 | WWL | 80. Refugee settlements | Open |  |
 | WWL | 81. Isolated communities | Open |  |
-| WWL | 82. Hermits and solitary lives | Open |  |
+| WWL | 82. Hermits and solitary lives | Partial | Hermits build and live in their own homes out in the country with full histories (habitation.go); see CHAT-6 |
 | WWL | 83. Reclaiming abandoned places | Open |  |
 | WWL | 84. Living aboard moving structures | Open |  |
 | WWL | 85. Settlement transformation | Open |  |
@@ -2022,7 +2022,7 @@ Totals: Done 31, Ongoing 4, Open 1228, Partial 1016.
 | FREE | 202. Deep-sea creatures | Open |  |
 | FREE | 203. Diving | Open |  |
 | FREE | 204. Underwater ruins | Open |  |
-| FREE | 205. Underwater habitation | Open |  |
+| FREE | 205. Underwater habitation | Partial | Hermits build and live in their own homes out in the country with full histories (habitation.go); see CHAT-6 |
 | | **VOLUME XX — BUILDING, HOUSING AND COMPLETE CUSTOMISATION** | | |
 | FREE | 206. Build homes almost anywhere suitable | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
 | FREE | 207. Highly editable building systems | Partial | Player house ownership, furniture placement, village works; NPC construction still to do |
@@ -2879,6 +2879,6 @@ Totals: Done 31, Ongoing 4, Open 1228, Partial 1016.
 | CHAT-3 | Add a bestiary: see whether species are extinct; unlock entries when you discover them | Done | Bestiary journal tab: locked until seen, hunted, heard or a home found; standing from the real census including extinct (TestBestiary) |
 | CHAT-4 | Ecosystem naturally sustainable and balanced; extinction possible but healthy ecosystems don't routinely collapse; common species very hard to eliminate, rare and isolated ones vulnerable; run 100/500/1,000/10,000-year simulations over several seeds recording fluctuations, births, deaths, extinctions, food and recovery; fix unintended mass extinctions; no respawning, minimum populations, immortal pairs or secret regeneration | Partial | Balanced model with no artificial safeguards; 300-year checks in the test suite; long runs and ECOSYSTEM_REPORT.md in progress |
 | CHAT-5 | Do everything in all the prompts; nothing ever sent may go unimplemented | Ongoing | This register |
-| CHAT-6 | Unrestricted emergent world habitation: NPCs settle anywhere (hermits, wanderers, refugees, nomads, settlers), build, dig shelters, treehouses, occupy caves, reclaim ruins; survivors of destroyed villages found new and underground communities; isolated families over generations, orphans, adoption, consanguinity with its consequences (non-graphic); every dwelling has a real history; nothing spawned on entry; persistent and simulated off-screen; possible without SIN; no two worlds alike | Open | Next major system after the ecology |
+| CHAT-6 | Unrestricted emergent world habitation: NPCs settle anywhere (hermits, wanderers, refugees, nomads, settlers), build, dig shelters, treehouses, occupy caves, reclaim ruins; survivors of destroyed villages found new and underground communities; isolated families over generations, orphans, adoption, consanguinity with its consequences (non-graphic); every dwelling has a real history; nothing spawned on entry; persistent and simulated off-screen; possible without SIN; no two worlds alike | Partial | Hermits and the homeless leave to live apart (rare, from personality and circumstance), choose a woodland site near water, fell real trees, build camp, lean-to, hut and cabin, sleep there; every dwelling keeps its history; empty ones fall to ruin and can be taken on again; persistent, nothing spawned on approach. Still to do: treehouses, caves, underground homes, refugees and new villages, families living apart over generations |
 | CHAT-7 | Do literally everything said before; never skip anything; all prompts complete | Ongoing | This register |
 | CHAT-8 | Permanent world setting restriction, strict medieval fantasy: no industrial, modern, steampunk or futuristic age however many years pass; no electrical technology, firearms, engines, vehicles, electronics; lightning stays magic; magic never disguises modern technology; applies to generation, NPC research, history and all future content | Done | Permanent constraint, enforced by TestStaysMedieval; recorded in GAME_DESIGN.md |

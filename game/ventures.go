@@ -276,10 +276,11 @@ const (
 	GoalWarden
 	GoalPartner
 	GoalTravel
+	GoalSettle // a home of their own out in the country (habitation.go)
 )
 
 var GoalNames = map[GoalKind]string{GoalSave: "saving up", GoalOpenShop: "a business of their own", GoalLearnTrade: "learning a trade",
-	GoalWarden: "joining the Wardens", GoalPartner: "finding a partner", GoalTravel: "travelling"}
+	GoalWarden: "joining the Wardens", GoalPartner: "finding a partner", GoalTravel: "travelling", GoalSettle: "a home of their own"}
 
 type Goal struct {
 	Kind     GoalKind
@@ -383,6 +384,13 @@ func (w *World) goalsDay() {
 				default:
 					n.Title = "Master " + strings.ToLower(RoleTitles[n.Role])
 					w.goalDone(a, "has mastered the "+strings.ToLower(RoleTitles[n.Role])+"'s craft")
+				}
+			}
+		case GoalSettle:
+			if d := w.dwellingOf(a); d != nil {
+				g.Progress = float64(d.Stage)
+				if d.Stage >= 2 {
+					w.goalDone(a, "has built a home of their own out in the country")
 				}
 			}
 		case GoalPartner:

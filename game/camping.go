@@ -77,7 +77,7 @@ func (w *World) placeBedroll(m *Map, x, y float64) *Object {
 func (w *World) bedrollObj() *Object {
 	for _, m := range w.MapList {
 		for _, o := range m.Objects {
-			if o.Kind == OBedroll {
+			if o.Kind == OBedroll && o.dwell == 0 {
 				return o
 			}
 		}

@@ -966,6 +966,45 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.UI.open(&JournalMenu{tab: jtRumours})
 		ticks(4)
 		shot("ru2_rumours_page")
+	case "hermit":
+		// a hermit's home at each stage
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		w.Clock = float64(int(w.Clock/1440))*1440 + 10*60
+		w.Weather.Kind, w.Weather.Forced, w.Weather.Rain = WClear, true, 0
+		var who *Actor
+		for _, a := range w.Actors {
+			if n := a.NPC; n != nil && n.Role != RoleChild && n.Spouse == 0 && len(n.Children) == 0 && n.Age >= 30 && n.Role != RoleInnkeeper {
+				who = a
+				break
+			}
+		}
+		if who == nil {
+			return fmt.Errorf("nobody to live apart")
+		}
+		who.NPC.Tr.Social = 0.1
+		w.foundDwelling(who, w.settleMotive(who))
+		d := w.dwellingOf(who)
+		if d == nil {
+			return fmt.Errorf("no site")
+		}
+		x, y := tileCenter(d.TX, d.TY+3)
+		w.Teleport(who, w.Over, x+20, y-6)
+		who.NPC.Frozen = true
+		for st := 0; st < len(dwellStages); st++ {
+			d.Stage, d.Timber = st, dwellStages[st].Timber
+			w.placeDwelling(d)
+			w.Teleport(p, w.Over, x-3*TS, y-TS)
+			g.Cam.init = false
+			ticks(40)
+			w.Messages = nil
+			ticks(1)
+			shot(fmt.Sprintf("he%d_%s", st, dwellStages[st].Kind))
+		}
 	case "bestiary":
 		// a warren and its rabbits, then the bestiary
 		pd := NewPlayerData()

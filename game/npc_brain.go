@@ -374,6 +374,9 @@ func (w *World) chooseActivity(a *Actor) {
 	if act == nil && blk != ActSleep && w.picnicWeather() {
 		act = w.planPicnic(a)
 	}
+	if act == nil && blk != ActSleep && blk != ActMorning && !(blk == ActWork && !rest && n.Work != nil) && len(w.Dwellings) > 0 && w.dwellingOf(a) != nil && w.Rng.Chance(0.75) {
+		act = w.planSettling(a) // free hours go into the home they're building
+	}
 	if act == nil {
 		act = w.washChores(a, blk)
 	}

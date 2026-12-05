@@ -349,11 +349,12 @@ const (
 	OWashLine
 	OWorm
 	OAnimalHome
+	OShelter
 	NumObjKinds
 )
 
 var objNames = map[ObjKind]string{
-	OForage: "Forage", OMailbox: "Post box", OShrine: "Wayside shrine", OSnare: "Snare", OHive: "Beehive", OSnowman: "Snowman", OTreasure: "Turned earth", OCrock: "Preserving crock", OBrewBarrel: "Brewing barrel", OLostRing: "Something glinting", OCatTree: "A cat up a tree", OTrophy: "Trophy", OCarcass: "Carcass", OBedroll: "Bedroll", OScarecrow: "Scarecrow", OCrow: "Crow", OStick: "Stick", OFishTrap: "Fish trap", OWashstand: "Washstand", OBathtub: "Bathtub", OIceHole: "Ice hole", OWashLine: "Washing line", OWorm: "Earthworm", OAnimalHome: "Burrow",
+	OForage: "Forage", OMailbox: "Post box", OShrine: "Wayside shrine", OSnare: "Snare", OHive: "Beehive", OSnowman: "Snowman", OTreasure: "Turned earth", OCrock: "Preserving crock", OBrewBarrel: "Brewing barrel", OLostRing: "Something glinting", OCatTree: "A cat up a tree", OTrophy: "Trophy", OCarcass: "Carcass", OBedroll: "Bedroll", OScarecrow: "Scarecrow", OCrow: "Crow", OStick: "Stick", OFishTrap: "Fish trap", OWashstand: "Washstand", OBathtub: "Bathtub", OIceHole: "Ice hole", OWashLine: "Washing line", OWorm: "Earthworm", OAnimalHome: "Burrow", OShelter: "Shelter",
 	OTree: "Tree", OBush: "Bush", ORock: "Boulder", OOre: "Ore vein", OStump: "Stump", OWell: "Well", OStall: "Market stall",
 	OCrate: "Crate", OBarrel: "Barrel", OBench: "Bench", OSign: "Signpost", ONotice: "Notice board", ODummy: "Training dummy",
 	OBed: "Bed", OTable: "Table", OChair: "Chair", OStool: "Stool", OCounter: "Counter", OKeg: "Keg", OHearth: "Hearth",
@@ -396,6 +397,7 @@ type Object struct {
 	Bld       int
 	Placed    bool   // the player's furniture
 	hay       bool   // a tuft of the hay meadow: its state comes from the date
+	dwell     int    // part of a dwelling out in the country (rebuilt from its record)
 	Planted   bool   // a crop someone sowed (not part of Gil's field)
 	Fed       bool   // a crop with compost dug in round it
 	Kit       ItemID // what it packs back into
@@ -530,6 +532,8 @@ type World struct {
 	derby          *derbyState           // the Wend Derby, on its day
 	Eco            *Eco                  // the country's animals (ecoworld.go)
 	Herdbook       []*HerdRec            // every farm animal's line (husbandry.go)
+	Dwellings      []*Dwelling           // homes made out in the country (habitation.go)
+	NextDwellID    int
 	NextLID        int
 	homeObjs       map[int32]*Object // the valley's dens, warrens and nests on the map
 	ecoG           *ecoGrid

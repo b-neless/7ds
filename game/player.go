@@ -543,6 +543,8 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		return "Pick over the carcass"
 	case OAnimalHome:
 		return "Look at the " + lower(o.Name)
+	case OShelter:
+		return "Look at the " + lower(o.Name)
 	case OBedroll:
 		if o.Owner == a {
 			return "Your bedroll"
@@ -741,6 +743,8 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		return w.PickCarcass(a, o)
 	case OAnimalHome:
 		return w.homeLook(o)
+	case OShelter:
+		return w.dwellLook(o)
 	case OBedroll:
 		if o.Owner == a {
 			return "sleep"

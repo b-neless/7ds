@@ -140,6 +140,8 @@ type SaveData struct {
 	HayDay      int             `json:",omitempty"` // the hay meadow last mown (day+1)
 	EcoZ        []byte          `json:",omitempty"` // the country's animals (gzipped JSON EcoSave)
 	Herdbook    []*HerdRec      `json:",omitempty"`
+	Dwellings   []*Dwelling     `json:",omitempty"`
+	NextDwellID int             `json:",omitempty"`
 	NextLID     int             `json:",omitempty"`
 	eco         *EcoSave
 	Happening   *Happening `json:",omitempty"`
@@ -206,7 +208,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 		}
 		sd.Tiles[m.ID] = base64.StdEncoding.EncodeToString(b)
 		for _, o := range m.Objects {
-			if o.Kind == ORockWall || o.Placed || o.hay || o.Kind == OAnimalHome {
+			if o.Kind == ORockWall || o.Placed || o.hay || o.Kind == OAnimalHome || o.dwell != 0 {
 				continue // rock walls are temporary; your furniture is saved apart
 			}
 			if o.Hidden || o.Kind == OCrop || o.Items != nil || o.HP != o.MaxHP || o.Owner == p {
@@ -238,6 +240,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Flood = w.FloodUntil
 	sd.HayDay = w.HayDay
 	sd.Herdbook, sd.NextLID = w.Herdbook, w.NextLID
+	sd.Dwellings, sd.NextDwellID = w.Dwellings, w.NextDwellID
 	if w.Eco != nil {
 		z, err := packEco(w.Eco.save())
 		if err != nil {
@@ -594,6 +597,8 @@ func (g *Game) loadSave(sd *SaveData) error {
 	if sd.Herdbook != nil {
 		w.Herdbook, w.NextLID = sd.Herdbook, sd.NextLID
 	}
+	w.Dwellings, w.NextDwellID = sd.Dwellings, sd.NextDwellID
+	w.restoreDwellings()
 	es, err := sd.ecoData()
 	if err != nil {
 		return err

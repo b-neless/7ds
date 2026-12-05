@@ -250,6 +250,7 @@ func (w *World) newDay() {
 	w.forecastDay()
 	w.ducksDay()
 	w.goalsDay()
+	w.settlersDay()
 	if w.WeekDay() == 0 {
 		w.ledgersWeek()
 	}
