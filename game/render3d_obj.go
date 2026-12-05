@@ -461,6 +461,9 @@ func (g *Game) light3D(s *scene3, m *Map) {
 	// a floor so night is blue and moody but never murk
 	ar, ag, ab = math.Max(ar, 0.42), math.Max(ag, 0.46), math.Max(ab, 0.62)
 	pb := g.playerBuilding()
+	if pb == nil && !m.Indoor && !m.Under {
+		ar, ag, ab = g.W.moonTint(ar, ag, ab)
+	}
 	if pb != nil && !m.Indoor {
 		ar, ag, ab = ar*0.6+0.36, ag*0.6+0.3, ab*0.6+0.22 // warm inside
 	}

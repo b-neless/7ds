@@ -626,6 +626,9 @@ func (w *World) smallTalk(a *Actor, b *Actor) string {
 	if w.Weather.Raining() {
 		opts = append(opts, "Mind the puddles out there.")
 	}
+	if s := w.moonRemark(); s != "" {
+		opts = append(opts, s)
+	}
 	if r.Aff > 50 {
 		opts = append(opts, "Always nice to talk to you, {p}.", "You've become a proper part of Thistledown, you know.")
 	}

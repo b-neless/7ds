@@ -157,6 +157,7 @@ func (m *JournalMenu) drawCalendar(g *Game, fb *Img, dx int) {
 		fb.FillRect(x, y, 52, 30, col)
 		fb.RectLine(x, y, 52, 30, uiFrame)
 		fb.Text(x+3, y+2, itoa(c.day), uiInk, 1)
+		drawMoon(fb, x+44, y+7, 3, moonPhaseOf(w.dayIndex()-(w.SeasonDay()-c.day)))
 		for j, nt := range c.notes {
 			if j < 2 {
 				dot := e.Hex(0xe8a0b0)
@@ -175,6 +176,7 @@ func (m *JournalMenu) drawCalendar(g *Game, fb *Img, dx int) {
 			day += 7
 		}
 		fb.Text(dx, y, fmt.Sprintf("%s %d %s", WeekDays[day], c.day, MonthNames[w.Season()]), uiSel, 1)
+		fb.Text(dx+170, y, capFirst(moonNames[moonPhaseOf(w.dayIndex()-(w.SeasonDay()-c.day))]), uiInk2, 1)
 		y += 14
 		if len(c.notes) == 0 {
 			fb.Text(dx, y, "Nothing you know of.", uiInk2, 1)

@@ -981,6 +981,33 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		}
 		ticks(30)
 		shot("b1_ballad")
+	case "moon":
+		// the square at night under a full moon and a new one; the calendar
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for i, ph := range []int{4, 0} {
+			for moonPhaseOf(w.dayIndex()) != ph {
+				w.Clock += 1440
+			}
+			day := float64(int(w.Clock / 1440))
+			w.Clock = day*1440 + 22.5*60
+			w.applySeason(true)
+			w.SetWeather(WClear)
+			w.Weather.Cloud, w.Weather.Rain = 0, 0
+			x, y := tileCenter(60, 47)
+			w.Teleport(p, w.Over, x, y)
+			p.Dir = DirDown
+			g.Cam.init = false
+			ticks(70)
+			shot("mo" + itoa(i+1) + "_" + strings.ReplaceAll(moonNames[ph], " ", "_"))
+		}
+		g.UI.open(&JournalMenu{tab: 2})
+		ticks(3)
+		shot("mo3_calendar")
 	case "goats":
 		// your yard with a nanny goat or two and the hens
 		pd := NewPlayerData()

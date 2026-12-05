@@ -847,6 +847,9 @@ func (g *Game) applyLighting(view *Img, m *Map, vx0, vy0 int) {
 	}
 	ar, ag, ab := g.ambient(m)
 	pb := g.playerBuilding()
+	if pb == nil && !m.Indoor && !m.Under {
+		ar, ag, ab = g.W.moonTint(ar, ag, ab)
+	}
 	g.collectLights(m, float64(vx0*RS), float64(vy0*RS), float64(vw*RS), float64(vh*RS))
 	if ar > 0.97 && ag > 0.97 && ab > 0.97 && len(R.lights) == 0 && pb == nil {
 		return
