@@ -133,7 +133,7 @@ func (w *World) catUpTree() {
 	kid := kids[w.amb().Intn(len(kids))]
 	var trees []*Object
 	for _, o := range w.Over.Objects {
-		if o.Kind == OTree && !o.Hidden && math.Hypot(float64(o.TX)-60, float64(o.TY)-45) < 22 && w.Over.Walkable(o.TX, o.TY+1) {
+		if o.Kind == OTree && !o.Hidden && math.Hypot(float64(o.TX)-60, float64(o.TY)-45) < 22 && w.Over.Walkable(o.TX, o.TY+1) && w.Over.BldAt(o.TX, o.TY+1) < 0 {
 			trees = append(trees, o)
 		}
 	}
@@ -173,7 +173,9 @@ func (w *World) happeningFor(a *Actor) *Happening {
 
 // planCatWatch: the child waits under the tree, calling.
 func (w *World) planCatWatch(a *Actor, h *Happening) *Activity {
-	x, y := tileCenter(h.TX, h.TY+1)
+	// stand at the foot of the tree (the cat's tile is clear ground; the
+	// one below it may be someone's wall)
+	x, y := tileCenter(h.TX, h.TY)
 	act := newAct(ActPlay, "calling to a cat in a tree", goTo(w.Over, x+12, y), useTick(AnWave, HNone, 60, func(w *World, a *Actor, dm float64) {
 		a.Dir = DirUp
 		if a.BubbleT <= 0 && w.amb().Chance(dm*0.08) {

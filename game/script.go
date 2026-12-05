@@ -865,6 +865,23 @@ func RunScript(g *Game, name string, shot func(string)) error {
 			ticks(240)
 			shot("b1_blossom")
 		}
+		// ducks on the Wend
+		if ds := func() []*Actor {
+			var out []*Actor
+			for _, a := range w.Actors {
+				if a.Wild != nil && a.Wild.Kind == WildDuck && !a.Removed {
+					out = append(out, a)
+				}
+			}
+			return out
+		}(); len(ds) > 0 {
+			d := ds[0]
+			w.Teleport(p, w.Over, d.X+5*TS, d.Y+2*TS)
+			p.Dir = DirLeft
+			g.Cam.init = false
+			ticks(120)
+			shot("b2_ducks")
+		}
 	case "market":
 		// the plaza on a market morning, and your own stall
 		pd := NewPlayerData()

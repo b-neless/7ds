@@ -257,6 +257,7 @@ colours.
 |---|---|---|
 | `wild_<rabbit\|deer\|boar>_left_<0-3>` | 26 × 24 | bottom row = feet on the ground; 0 stand, 1 and 2 run (cycle 0,1,0,2); deer 3 grazing |
 | `wild_<kind>_down_<0-2>`, `wild_<kind>_up_<0-2>` | 26 × 24 | 0 stand, 1 and 2 run |
+| `wild_duck_left_<0-1>`, `wild_duck_down_0`, `wild_duck_up_0` | 14 × 10 | bottom row = the waterline; 0 swimming, 1 dabbling tail-up. Extra classes: `g` head green, `y` beak, `w` white collar |
 
 Same classes as the animal family (`1`–`4` coat, `c C` cream, `b` hooves,
 `e` eye, `n` nose or snout, `p` pink, `k` outline); `c` is a boar's tusk

@@ -22,6 +22,7 @@ const (
 	WildRabbit WildKind = iota
 	WildDeer
 	WildBoar
+	WildDuck
 	NumWildKinds
 )
 
@@ -48,6 +49,9 @@ var wildSpeciesList = [NumWildKinds]wildSpecies{
 	WildBoar: {Noun: "boar", HP: 55, Walk: 20, Run: 126, Flee: 0, Cap: 3, Loot: []ItemID{IBoarMeat, IBoarMeat, ITusk},
 		Coat: [7]uint32{0x3a2c24, 0x5e4a3a, 0x8a735c, 0xa89078, 0xf4ecd6, 0xc8b8a0, 0x221a18}, NeedsTrees: true, MinFromHome: 24,
 		Charge: 84, Gore: 12, Valor: 70},
+	// ducks keep to the water and aren't hunted; ducks.go places them
+	WildDuck: {Noun: "duck", HP: 4, Walk: 12, Run: 0, Flee: 58, Cap: 0,
+		Coat: [7]uint32{0x5a4a3a, 0x7a6a5a, 0x9a8a78, 0xb8aa98, 0xc88a6a, 0x9a6a50, 0x2a2a2a}},
 }
 
 type Wildlife struct {
@@ -221,6 +225,10 @@ func (w *World) updateWildlife(dt float64) {
 		wl.fleeT -= dt
 		wl.think -= dt
 		a.Moving = false
+		if wl.Kind == WildDuck {
+			w.updateDuck(a, dt)
+			continue
+		}
 		if sp.Charge > 0 && w.boarTurn(a, p, sp, dt) {
 			continue
 		}
@@ -395,6 +403,12 @@ func wildFrame(a *Actor) *Img {
 	} else if wl.graze && dn == "left" && wl.Kind == WildDeer {
 		f = 3
 	}
+	if wl.Kind == WildDuck {
+		f = 0
+		if wl.graze && dn == "left" {
+			f = 1 // dabbling, tail up
+		}
+	}
 	key := fmt.Sprintf("%s/%s/%d/%v", sp.Noun, dn, f, flip)
 	if img, ok := wildCache[key]; ok {
 		return img
@@ -407,7 +421,8 @@ func wildFrame(a *Actor) *Img {
 	if spr != nil {
 		c := sp.Coat
 		pal := pxlPalette{'1': e.Hex(c[0]), '2': e.Hex(c[1]), '3': e.Hex(c[2]), '4': e.Hex(c[3]), 'c': e.Hex(c[4]), 'C': e.Hex(c[5]), 'b': e.Hex(c[6]),
-			'e': e.Hex(0x1c1626), 'n': e.Hex(0x2a2228), 'p': e.Hex(0xe08a8a)}
+			'e': e.Hex(0x1c1626), 'n': e.Hex(0x2a2228), 'p': e.Hex(0xe08a8a),
+			'g': e.Hex(0x2a7a4a), 'y': e.Hex(0xe8c030), 'w': e.Hex(0xf4f4f0)} // a mallard's head, beak and collar
 		img = pxlTrimmed(spr, pal, flip)
 	} else {
 		img = e.NewImage(10, 8)

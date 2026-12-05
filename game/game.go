@@ -141,6 +141,7 @@ func (g *Game) attach(w *World) {
 	g.W = w
 	w.ensureCommonStall()
 	w.applyIce()
+	w.ducksDay()
 	w.applySeason(true)
 	w.Sfx = g.playSfx
 	g.Cam = Camera{Zoom: 1, TZoom: 1}

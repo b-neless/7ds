@@ -1,0 +1,58 @@
+package game
+
+import "testing"
+
+func ducks(w *World) []*Actor {
+	var out []*Actor
+	for _, a := range w.Actors {
+		if a.Wild != nil && a.Wild.Kind == WildDuck && !a.Removed {
+			out = append(out, a)
+		}
+	}
+	return out
+}
+
+// Ducks paddle about the river and never leave the water; they fly off
+// when you come close; they go south for the winter.
+func TestDucks(t *testing.T) {
+	w := newTestWorld(t)
+	w.Clock += float64(DaysPerSeason) * 1440 // summer
+	w.ducksDay()
+	ds := ducks(w)
+	if len(ds) < 2 {
+		t.Fatalf("only %d ducks on the river", len(ds))
+	}
+	if wildFrame(ds[0]) == nil {
+		t.Fatal("no duck picture")
+	}
+	moved := false
+	start := [2]float64{ds[0].X, ds[0].Y}
+	for i := 0; i < 90*60; i++ {
+		w.Step(tick)
+		for _, d := range ducks(w) {
+			if !duckWater(d.Map, d.X, d.Y) {
+				t.Fatalf("a duck at %.0f,%.0f is out of the water", d.X/TS, d.Y/TS)
+			}
+		}
+		if !ds[0].Removed && dist(ds[0].X, ds[0].Y, start[0], start[1]) > 8 {
+			moved = true
+		}
+	}
+	if !moved {
+		t.Fatal("the ducks sat still for a minute and a half")
+	}
+	// walk up to one
+	d := ducks(w)[0]
+	p := w.Player
+	w.Teleport(p, d.Map, d.X, d.Y+30)
+	w.updateWildlife(tick)
+	if !d.Removed {
+		t.Fatal("the duck let you walk right up")
+	}
+	// winter
+	w.Clock += float64(2*DaysPerSeason) * 1440
+	w.ducksDay()
+	if len(ducks(w)) != 0 {
+		t.Fatal("ducks on the river in winter")
+	}
+}
