@@ -812,6 +812,45 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.Cam.init = false
 		ticks(30)
 		shot("w2_funeral")
+	case "happenings":
+		// a cat stuck up a tree, and a lost ring glinting in the grass
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Hour() < 9.2 {
+			w.Step(1.0 / 60)
+		}
+		w.clearHappening()
+		w.catUpTree()
+		if h := w.Happening; h != nil {
+			kid := w.actorByID(h.Who)
+			kid.NPC.Act = nil
+			for i := 0; i < 90*60 && w.happeningFor(kid) != nil; i++ {
+				w.Step(1.0 / 60)
+				if tx, ty := kid.TileXY(); iabs(tx-h.TX) <= 1 && iabs(ty-h.TY) <= 2 {
+					break
+				}
+			}
+			x, y := tileCenter(h.TX, h.TY+3)
+			w.Teleport(p, w.Over, x-30, y)
+			p.Dir = DirUp
+			g.Cam.init = false
+			ticks(40)
+			shot("h1_cat_up_tree")
+		}
+		w.clearHappening()
+		w.loseRing()
+		if h := w.Happening; h != nil {
+			x, y := tileCenter(h.TX, h.TY+2)
+			w.Teleport(p, w.Over, x, y)
+			p.Dir = DirUp
+			g.Cam.init = false
+			ticks(30)
+			shot("h2_lost_ring")
+		}
 	case "crops":
 		// the allotment in late summer: pumpkins, strawberries, beans
 		pd := NewPlayerData()
