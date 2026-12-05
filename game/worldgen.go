@@ -287,6 +287,8 @@ func GenerateWorld(seed uint64) *World {
 	w.wildlifeDay(true)
 	w.placeWashingLines(w.Over) // last, so nothing generated before it changes
 	w.placeFarmSheep(w.Over)
+	w.placeHayMeadow(w.Over)
+	w.applyHay()
 	w.noteWaters()
 	w.notePlain()
 	return w

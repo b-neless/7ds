@@ -64,7 +64,8 @@ func (w *World) planPicnic(a *Actor) *Activity {
 	}
 	blanket := w.picnics[b]
 	if blanket == nil {
-		if b.picnicked == w.today1() || len(w.household(b)) < 2 || !w.Rng.Chance(0.5) {
+		// on a fine Restday somebody always goes; after that, half of them
+		if b.picnicked == w.today1() || len(w.household(b)) < 2 || (len(w.picnics) > 0 && !w.Rng.Chance(0.5)) {
 			b.picnicked = w.today1() // they've decided, one way or the other
 			return nil
 		}

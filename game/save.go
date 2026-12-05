@@ -137,6 +137,7 @@ type SaveData struct {
 	Campfires   []CampfireSave  `json:",omitempty"`
 	Flock       bool            `json:",omitempty"` // saved since Gil kept sheep
 	Flood       int             `json:",omitempty"` // the Wend in flood till this day (day+1)
+	HayDay      int             `json:",omitempty"` // the hay meadow last mown (day+1)
 	Happening   *Happening      `json:",omitempty"`
 	Legend      int             `json:",omitempty"` // 1 caught, 2 hung at the Kettle
 	CartsSaved  bool            `json:",omitempty"`
@@ -201,7 +202,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 		}
 		sd.Tiles[m.ID] = base64.StdEncoding.EncodeToString(b)
 		for _, o := range m.Objects {
-			if o.Kind == ORockWall || o.Placed {
+			if o.Kind == ORockWall || o.Placed || o.hay {
 				continue // rock walls are temporary; your furniture is saved apart
 			}
 			if o.Hidden || o.Kind == OCrop || o.Items != nil || o.HP != o.MaxHP || o.Owner == p {
@@ -231,6 +232,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Campfires = w.saveCampfires()
 	sd.Flock = true
 	sd.Flood = w.FloodUntil
+	sd.HayDay = w.HayDay
 	sd.Happening = w.Happening
 	if w.LegendCaught {
 		sd.Legend = 1
@@ -573,6 +575,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.restoreScarecrows()
 	w.ensureMailbox()
 	w.FloodUntil = sd.Flood
+	w.HayDay = sd.HayDay
 	w.Ceremonies = sd.Ceremonies
 	w.Works = sd.Works
 	w.Visit = sd.Visit

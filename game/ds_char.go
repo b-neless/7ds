@@ -1277,6 +1277,25 @@ func chibiHeld(img *Img, p Pose, hx, hy, dir int) {
 	case HBroom:
 		ex, ey := long(10, woodC)
 		img.FillRect(ex-1, ey-1, 3, 3, e.Hex(0xd8b060))
+	case HScythe:
+		// a long snath; the blade hangs off its end, curving back
+		ex, ey := long(10, woodC)
+		dx, dy := math.Cos(ang), math.Sin(ang)
+		px, py := -dy, dx
+		if py > 0 {
+			px, py = -px, -py // the blade's edge rides up off the ground
+		}
+		gx, gy := hx+int(math.Round(dx*4)), hy+int(math.Round(dy*4))
+		img.Set(gx+int(math.Round(px)), gy+int(math.Round(py)), woodC) // the grip
+		for i := 1; i <= 5; i++ {
+			bx := float64(ex) + px*float64(i)*0.6 - dx*float64(i)*0.8
+			by := float64(ey) + py*float64(i)*0.6 - dy*float64(i)*0.8
+			c := steelC
+			if i == 5 {
+				c = e.Hex(0xffffff)
+			}
+			img.Set(int(math.Round(bx)), int(math.Round(by)), c)
+		}
 	case HTorch:
 		img.FillRect(hx, hy-3, 1, 4, woodC)
 		img.FillRect(hx-1, hy-6, 3, 3, e.Hex(0xff9a30))

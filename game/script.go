@@ -861,6 +861,60 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(2)
 		shot("l1_write_letter")
 		g.UI.reset()
+	case "hay":
+		// haymaking: the long grass in June, the scythes, the haycocks
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Season() != 1 || w.SeasonDay() != hayFromDay {
+			w.Clock += 1440
+		}
+		w.Clock = float64(int(w.Clock/1440))*1440 + 7.5*60
+		w.applySeason(true)
+		w.SetWeather(WClear)
+		w.Weather.Forced = true
+		w.Weather.Cloud = 0.1
+		w.Weather.Outlook = OutFair
+		w.applyHay()
+		f := w.HayField
+		cx, cy := tileCenter(f[0]+f[2]/2, f[1]+f[3])
+		w.Teleport(p, w.Over, cx, cy)
+		p.Dir = DirUp
+		g.Cam.init = false
+		ticks(40)
+		shot("hy1_long_grass")
+		for i := 0; i < 100*60 && !w.hayMownThisYear(); i++ {
+			w.Step(1.0 / 60)
+		}
+		ticks(30)
+		shot("hy2_mowing")
+		for i := 0; i < 400*60 && !w.hayMownThisYear(); i++ {
+			w.Step(1.0 / 60)
+		}
+		for w.Hour() < 14 {
+			w.Step(1.0 / 60)
+		}
+		ticks(30)
+		shot("hy3_raking")
+		w.Clock = float64(int(w.Clock/1440))*1440 + 1440 + 15*60
+		w.applyHay()
+		w.Weather.Outlook = OutFair
+		for _, k := range w.Actors {
+			if k.NPC != nil && isChild(k) {
+				w.Teleport(k, w.Over, cx, cy-TS)
+				w.SetActivity(k, w.planHayPlay(k))
+			}
+		}
+		for i := 0; i < 20*60; i++ {
+			w.Step(1.0 / 60)
+		}
+		w.Teleport(p, w.Over, cx, cy)
+		g.Cam.init = false
+		ticks(30)
+		shot("hy4_haycocks")
 	case "derby":
 		// the Wend Derby: rods along the bank, then the weigh-in
 		pd := NewPlayerData()

@@ -274,6 +274,12 @@ func TestWolvesCausePanicAndResponse(t *testing.T) {
 	runUntil(w, 11, 1)
 	x, y := tileCenter(60, 44)
 	wolf := w.SpawnWolf(w.Over, x, y, false, false, true)
+	// someone's always crossing the square at eleven; make sure of it, so
+	// the test doesn't hang on where the morning happened to take people
+	if by := w.ByName["Nanette Fairweather"]; by != nil {
+		bx, byy := tileCenter(63, 46)
+		w.Teleport(by, w.Over, bx, byy)
+	}
 	fled, fought := 0, 0
 	count := func() {
 		fled, fought = 0, 0

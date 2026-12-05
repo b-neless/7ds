@@ -41,6 +41,10 @@ func (w *World) flockToShear() int {
 	return n
 }
 
+// haymakingJob: on mowing day Gil wants scythes, not hoes.
+var haymakingJob = oddJob{"Help with the haymaking", 8, 15, 10, "farming", "Here's a scythe. Long easy sweeps, keep the blade low, and mind your toes.",
+	"The meadow's down and turned to dry. It'll be in cocks by supper.", -1, INone, false}
+
 var oddJobs = map[Role]oddJob{
 	RoleInnkeeper:  {"Wait tables at the Kettle", 11, 20, 10, "", "Apron's on the hook. Mind the step by the hearth.", "You've carried more mugs than you can count.", -1, INone, false},
 	RoleBaker:      {"Knead dough for the morning bake", 5, 11, 9, "cooking", "Wash your hands, sleeves up, and put your back into it.", "Your arms ache and you smell gloriously of bread.", -1, INone, false},
@@ -59,6 +63,8 @@ func (w *World) jobFor(npc *Actor) (*oddJob, string) {
 	}
 	if n.Role == RoleFarmer && w.shearingTime() && w.flockToShear() > 0 {
 		j = shearingJob
+	} else if n.Role == RoleFarmer && w.mowingOn() && !w.hayMownThisYear() && n.Act.Label == "mowing the hay" {
+		j = haymakingJob
 	} else if j.Season == w.Season() {
 		return nil, ""
 	}
@@ -126,6 +132,9 @@ func (g *Game) WorkShift(npc *Actor) string {
 		pd.ShiftsDone++
 		if j.Shear {
 			w.shearAll(npc)
+		}
+		if j.Label == haymakingJob.Label {
+			w.finishMowing(npc)
 		}
 		if j.Gift != INone {
 			p.Inv.Add(j.Gift, 1)

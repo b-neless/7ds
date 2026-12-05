@@ -394,6 +394,7 @@ type Object struct {
 	Flat      bool
 	Bld       int
 	Placed    bool   // the player's furniture
+	hay       bool   // a tuft of the hay meadow: its state comes from the date
 	Planted   bool   // a crop someone sowed (not part of Gil's field)
 	Fed       bool   // a crop with compost dug in round it
 	Kit       ItemID // what it packs back into
@@ -492,6 +493,13 @@ type World struct {
 	Events         []*Event
 	Cases          []*Case
 	Allotment      [4]int // the village allotment: x, y, w, h
+	HayField       [4]int // the hay meadow by the farm: x, y, w, h
+	HayDay         int    // the day (day+1) the meadow was last mown
+	hayTufts       []*Object
+	haycocks       []*Object
+	mowers         []*Actor // today's mowing crew
+	mowDay         int
+	mowCalled      map[*Actor]bool
 	Ceremonies     []*Ceremony
 	Works          []*Work // the village's projects (see works.go)
 	Visit          *Visit  // a friend's call on the player this evening

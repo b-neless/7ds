@@ -362,6 +362,9 @@ func (w *World) chooseActivity(a *Actor) {
 	if act == nil && blk != ActSleep && w.derbyOn() {
 		act = w.planDerby(a)
 	}
+	if act == nil && blk != ActSleep && w.mowingOn() {
+		act = w.planMowing(a)
+	}
 	if act == nil && w.serviceTime() {
 		act = w.planService(a)
 	}
@@ -434,6 +437,14 @@ func (w *World) reconsider(a *Actor) {
 	if w.serviceTime() && cur.Label != "at the Restday service" && w.goesToService(a) {
 		switch cur.Kind {
 		case ActIdle, ActMorning, ActRelax, ActStroll, ActWander, ActSocial, ActTavern, ActPlay, ActRead, ActShop, ActLeisure:
+			cur.Done = true
+			return
+		}
+	}
+	// the mowing or the derby's starting: down tools and go (once)
+	if w.calledAway(a) {
+		switch cur.Kind {
+		case ActIdle, ActMorning, ActRelax, ActStroll, ActWander, ActSocial, ActPlay, ActRead, ActShop, ActLeisure, ActWork:
 			cur.Done = true
 			return
 		}

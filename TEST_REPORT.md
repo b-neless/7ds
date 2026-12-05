@@ -204,6 +204,10 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Derby day: the crier announces it, the table goes up, villagers fish from pegs, the player enters and wins the weigh-in, and it is all packed away | `TestWendDerby` | **Passed** |
 | A best fish counts only if it is still in your bag at the table | `TestDerbyWeighInRules` | **Passed** |
 | The derby is on the autumn calendar | `TestDerbyOnTheCalendar` | **Passed** |
+| The hay meadow is stubble in early spring and long from day 3, mown on a fine summer day (not in the rain), in haycocks only after supper, cleared by autumn and grown back next spring | `TestHayMeadowYear` | **Passed** |
+| On mowing day the crew mows with scythes, turns and rakes, has the meadow in haycocks by supper and does not get stuck; children play in the hay | `TestMowingDay` | **Passed** |
+| Hay tufts are not saved, the mowing day is, and a reloaded summer has its haycocks | `TestHayIsSaved` | **Passed** |
+| Gil offers a haymaking shift while he mows | `TestHaymakingShift` | **Passed** |
 | No worms in winter | `TestNoWormsDry` | **Passed** |
 | A thrown stick flies, the dog fetches it back and is fonder of you; cats won't; not indoors | `TestFetch` | **Passed** |
 | Sitting on a bench and waiting until evening runs the world for nine hours; you stay seated and get hungrier | `TestWaitOnABench` | **Passed** |

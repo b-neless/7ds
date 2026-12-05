@@ -348,6 +348,11 @@ func (w *World) planPlay(a *Actor) *Activity {
 			return act
 		}
 	}
+	if w.haycocksOut() && w.Rng.Chance(0.3) {
+		if act := w.planHayPlay(a); act != nil {
+			return act
+		}
+	}
 	if act := w.childGame(a); act != nil {
 		return act
 	}

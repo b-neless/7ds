@@ -37,6 +37,7 @@ type derbyState struct {
 	entrants []*Actor
 	best     map[*Actor]int // ounces
 	fish     map[*Actor]ItemID
+	called   map[*Actor]bool // fetched from what they were doing
 	judged   bool
 	warned   bool
 }
@@ -198,7 +199,7 @@ func (w *World) derbyEntrants(host *Actor) []*Actor {
 // derbySetup: Wen's table goes up by the bridge, and the pegs are set
 // along the bank.
 func (w *World) derbySetup() *derbyState {
-	d := &derbyState{day: w.today1(), best: map[*Actor]int{}, fish: map[*Actor]ItemID{}}
+	d := &derbyState{day: w.today1(), best: map[*Actor]int{}, fish: map[*Actor]ItemID{}, called: map[*Actor]bool{}}
 	w.derby = d
 	host := w.derbyHost()
 	if host != nil {

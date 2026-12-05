@@ -200,6 +200,7 @@ func (w *World) newDay() {
 	w.Say("=== Day %d (%s, %s) ===", day, WeekDays[w.WeekDay()], w.DateString())
 	w.applySeason(false)
 	w.syncApples()
+	w.applyHay()
 	w.applyIce()
 	w.iceHolesDay()
 	w.spoilDay()

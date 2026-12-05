@@ -212,6 +212,7 @@ const (
 	HFlower
 	HSpear
 	HFists
+	HScythe
 	NumHeld
 )
 
@@ -1074,7 +1075,7 @@ var steelC = e.Hex(0xc8d0dc)
 
 func longItem(h Held) bool {
 	switch h {
-	case HHammer, HSword, HAxe, HPick, HRod, HBroom, HStaff, HTorch, HSpear:
+	case HHammer, HSword, HAxe, HPick, HRod, HBroom, HStaff, HTorch, HSpear, HScythe:
 		return true
 	}
 	return false
@@ -1181,6 +1182,23 @@ func drawLong(img *Img, h Held, hx, hy int, ang float64) {
 		tx, ty := pt(12)
 		img.Line(hx-int(dx*4), hy-int(dy*4), tx, ty, woodC)
 		img.ThickLine(tx, ty, tx+int(dx*3), ty+int(dy*3), 4, e.Hex(0xd0b060))
+	case HScythe:
+		// a long snath with the blade hung across its end
+		bx, by := pt(-6)
+		tx, ty := pt(16)
+		img.Line(bx, by, tx, ty, woodC)
+		gx, gy := pt(4)
+		px, py := -dy, dx
+		img.Line(gx, gy, gx+int(math.Round(px*2)), gy+int(math.Round(py*2)), woodC) // the grip
+		for i := 0; i <= 9; i++ {
+			// the blade curves back along the snath
+			bxx := float64(tx) + px*float64(i) - dx*float64(i*i)/18
+			byy := float64(ty) + py*float64(i) - dy*float64(i*i)/18
+			img.Set(int(math.Round(bxx)), int(math.Round(byy)), steelC)
+			if i < 7 {
+				img.Set(int(math.Round(bxx-dx)), int(math.Round(byy-dy)), e.Shade(steelC, 0.7))
+			}
+		}
 	case HStaff:
 		bx, by := pt(-8)
 		tx, ty := pt(12)
