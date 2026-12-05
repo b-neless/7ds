@@ -102,6 +102,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	if w.playerHouse() != nil && !isChild(npc) && w.homeOfSpouse(p) != n.Home && r.Fam >= 15 && (w.Visit == nil || w.Visit.Day < w.dayIndex()) {
 		add("Come round for supper tomorrow?", func() string { return w.InviteToSupper(npc) })
 	}
+	if n.Role == RoleScholar && len(w.donatable()) > 0 {
+		add("Give specimens to the Archive's collection", func() string { return w.Donate(npc) })
+	}
 	if n.Role == RoleScholar && p.hasInsects() {
 		add("Sell insects to the Archive", func() string { return w.SellInsects(npc) })
 	}

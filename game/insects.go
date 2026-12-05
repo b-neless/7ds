@@ -409,6 +409,9 @@ func (w *World) SellInsects(mira *Actor) string {
 			first = append(first, strings.ToLower(sp.Name))
 			total += price
 		}
+		if _, r := w.markDonated(sp.Item); r > 0 {
+			total += r // the first of each goes in the cabinet
+		}
 		p.Inv.Take(sp.Item, c)
 		total += price * c
 		n += c

@@ -67,6 +67,7 @@ var deeds = []deed{
 	{"companion", "Not alone", "Travel with a companion.", func(w *World) bool { return len(w.companions()) > 0 }},
 	{"wanted", "Notorious", "Reach three stars of notoriety.", func(w *World) bool { return w.Crime.Stars() >= 3 }},
 	{"year", "A year in the valley", "Live through a whole year.", func(w *World) bool { return w.Player.P.Days >= DaysPerYear }},
+	{"naturalist", "Naturalist of the valley", "Fill the Archive's cabinet: every fish, wild food and insect.", func(w *World) bool { return w.Player.P.collectionDone() }},
 	{"heir", "The family goes on", "Carry on as your own child.", func(w *World) bool { return len(w.Ancestors) > 0 && w.Player.P.Codex["heir"] }},
 }
 

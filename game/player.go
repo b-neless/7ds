@@ -46,6 +46,7 @@ type PlayerData struct {
 	Caught                                          map[ItemID]int     `json:",omitempty"` // fishing and foraging log
 	Spoiled                                         map[ItemID]int     `json:",omitempty"` // went off since you last heard
 	HomeFire                                        float64            `json:",omitempty"` // game minutes the stove at home will burn
+	Cabinet                                         map[ItemID]bool    `json:",omitempty"` // specimens given to the Archive's cabinet
 	ColdHomeDay                                     int                `json:",omitempty"` // told the house was cold (day+1)
 	Wear                                            map[ItemID]float64 `json:",omitempty"` // how worn each tool and weapon is (0 new, 1 worn out)
 	PlayedDay                                       int                `json:",omitempty"` // last evening you played the inn's stage

@@ -338,7 +338,11 @@ func logRows(a *Actor) []string {
 				n = a.P.Caught[id]
 			}
 			if n > 0 {
-				out = append(out, fmt.Sprintf("  %s: %d", Items[id].Name, n))
+				line := fmt.Sprintf("  %s: %d", Items[id].Name, n)
+				if a.P != nil && a.P.inCabinet(id) {
+					line += "  (in the Archive)"
+				}
+				out = append(out, line)
 			} else {
 				out = append(out, "  ? (not yet)")
 			}

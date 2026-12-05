@@ -41,6 +41,7 @@ The world lives
 - Blood on your clothes: a fight leaves its mark. Bloodied, you look it, people like you less, and they say so (Wardens want to know whose it is). Wash at the well, swim, stand in the rain or take a bath.
 - Lights at night: villagers out after dark carry a torch home (fewer on a bright full-moon night, all of them on a dark one), so you see lights moving through the village.
 - Well fed: a proper cooked meal stays with you for half a day. Stews and roasts are hearty (your wind comes back faster), broths and pottage warm you through in the cold, pies, tarts and cakes sweeten your temper (people warm to you), and fish suppers make the fish bite sooner. The latest meal is the one you feel; it shows in the status line and on the character sheet.
+- The Archive's cabinet: Mira wants one of every fish, wild food and insect of the valley. Give her the specimens she lacks for a little gold each, a reward for every finished shelf, and the deed "Naturalist of the valley" for the lot. The Codex shows what's already in the cabinet.
 - Birdsong: a dawn chorus of blackbirds on spring and summer mornings, songs through the day and evening, and the robin in autumn and winter.
 - Winter mornings: villagers sweep the snow from their doorsteps.
 - Footsteps follow the ground: grass, cobbles, boards and bridges, winter snow, ice, and puddles or shallows each sound different underfoot.
