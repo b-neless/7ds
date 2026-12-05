@@ -710,7 +710,7 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		}
 		return "Fish"
 	case OTree:
-		if isAppleTree(o) && w.applesOn() && !w.picked(o) {
+		if isAppleTree(o) && w.applesOn() && !w.picked(o) && treeGrown(o, 0.8) {
 			return "Pick apples"
 		}
 		if _, ok := climbable(o); ok && a.Riding == nil {
@@ -977,7 +977,7 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 			return "pond"
 		}
 	case OTree:
-		if isAppleTree(o) && w.applesOn() && !w.picked(o) {
+		if isAppleTree(o) && w.applesOn() && !w.picked(o) && treeGrown(o, 0.8) {
 			return w.PickApples(a, o)
 		}
 		if _, ok := climbable(o); ok && a.Riding == nil {

@@ -24,17 +24,17 @@ func litBy(nx, ny, nz float64) float32 {
 
 func (g *Game) treeMesh(o *Object) *mesh3 {
 	s := g.scene()
-	if ms := s.trees[o]; ms != nil && int(ms.ox) == CurrentSeason {
+	key := float64(CurrentSeason) + math.Floor(treeGrowth(o)*40)*10 // (rebuilt as it grows)
+	if ms := s.trees[o]; ms != nil && ms.ox == key {
 		return ms
 	}
 	art := o.Art
 	if art == nil || len(art.Frames) == 0 {
 		return nil
 	}
-	base := art.scaled()
-	img := base.Frames[0]
-	ms := buildTree(art.Plant, img.W, base.OY, o.ID)
-	ms.ox = float64(CurrentSeason)
+	plant, width, height, sh := treeDims(o)
+	ms := buildTreeShaped(plant, width, height, o.ID, sh)
+	ms.ox = key
 	s.trees[o] = ms
 	return ms
 }
@@ -120,16 +120,24 @@ func trunk3(ms *mesh3, r0, r1, h float64, tex *Img) {
 // buildTree sizes a model from the painted tree: w pixels wide, oy pixels
 // from its top to its foot.
 func buildTree(plant, w, oy, seed int) *mesh3 {
+	return buildTreeShaped(plant, float64(w)*2*0.92, float64(oy)*kV, seed, treeShape{Size: 1, Trunk: 1, Crown: 1})
+}
+
+// buildTreeShaped: a tree of its own build (treegrow.go): its girth,
+// lean, the limbs out of its trunk, and a dead one if it's ailing.
+func buildTreeShaped(plant int, width, height float64, seed int, sh treeShape) *mesh3 {
 	ms := &mesh3{}
 	season := CurrentSeason
 	rnd := func(k int) float64 { return e.Rnd01(seed, k, 71) }
-	width := float64(w) * 2 * 0.92
-	height := float64(oy) * kV
+	tk := sh.Trunk
+	if tk == 0 {
+		tk = 1
+	}
 	leaves := leafTex(plant, season)
 	switch plant {
 	case plantPine:
 		th := height * 0.16
-		trunk3(ms, 6, 4, th+10, barkTex(false))
+		trunk3(ms, 6*tk, 4*tk, th+10, barkTex(false))
 		r := width * 0.5
 		y := th
 		tiers := 3
@@ -143,23 +151,77 @@ func buildTree(plant, w, oy, seed int) *mesh3 {
 		ms.shadowR, ms.sOffZ = r*0.8, height*0.6
 	case plantBirch:
 		th := height * 0.5
-		trunk3(ms, 4, 3, th+14, barkTex(true))
+		trunk3(ms, 4*tk, 3*tk, th+14, barkTex(true))
 		r := width * 0.36
 		puff(ms, 0, th+r*0.7, 0, r, r*0.95, r*0.85, leaves, 8, 4, true)
 		puff(ms, r*0.25*(rnd(1)-0.5), th+r*1.6, r*0.1, r*0.75, r*0.75, r*0.7, leaves, 8, 4, false)
 		ms.shadowR, ms.sOffZ = r*0.9, height*0.7
 	default: // oak, apple, maple: a broad crown of three puffs
 		th := height * 0.34
-		trunk3(ms, 7, 5, th+16, barkTex(false))
+		trunk3(ms, 7*tk, 5*tk, th+16, barkTex(false))
 		r := width * 0.42
 		cy := th + r*0.62
+		// limbs out of the trunk into the crown
+		for k := 0; k < 2+int(rnd(7)*2); k++ {
+			a := rnd(10+k) * 2 * math.Pi
+			limb(ms, 0, th*0.8, 0, math.Cos(a)*r*0.55, th+r*0.35, math.Sin(a)*r*0.35, 2.2*tk, barkTex(false))
+		}
+		if sh.Ailing {
+			// a dead limb out of the side, bare
+			a := rnd(20) * math.Pi
+			limb(ms, 0, th*0.9, 0, math.Cos(a)*r*1.15, th+r*0.9, 4, 1.6*tk, barkTex(false))
+		}
 		puff(ms, 0, cy, 0, r, r*0.78, r*0.9, leaves, 9, 4, true)
 		puff(ms, -r*0.5, cy+r*0.15, r*0.25, r*0.62, r*0.6, r*0.6, leaves, 8, 3, true)
 		puff(ms, r*0.52, cy+r*0.12, r*0.2, r*0.6, r*0.58, r*0.6, leaves, 8, 3, true)
 		puff(ms, r*0.08*(rnd(2)-0.5), cy+r*0.62, -r*0.08, r*0.62, r*0.55, r*0.6, leaves, 8, 3, false)
 		ms.shadowR, ms.sOffZ = r*1.05, height*0.6
 	}
+	if sh.Lean != 0 {
+		for i := range ms.tris {
+			for _, v := range []*e.Vert{&ms.tris[i].a, &ms.tris[i].b, &ms.tris[i].c} {
+				v.X += v.Y * sh.Lean
+			}
+		}
+	}
 	return ms
+}
+
+// limb: a branch, a four-sided timber from one point to another.
+func limb(ms *mesh3, x0, y0, z0, x1, y1, z1, r float64, tex *Img) {
+	dx, dy, dz := x1-x0, y1-y0, z1-z0
+	l := math.Sqrt(dx*dx + dy*dy + dz*dz)
+	if l < 1 {
+		return
+	}
+	// two directions across the branch
+	ux, uy, uz := -dz, 0.0, dx
+	if ul := math.Hypot(ux, uz); ul > 0 {
+		ux, uz = ux/ul, uz/ul
+	} else {
+		ux = 1
+	}
+	vx, vy, vz := uy*dz-uz*dy, uz*dx-ux*dz, ux*dy-uy*dx
+	vl := math.Sqrt(vx*vx + vy*vy + vz*vz)
+	vx, vy, vz = vx/vl, vy/vl, vz/vl
+	corner := func(i int, x, y, z, rr float64) (float64, float64, float64) {
+		a := float64(i) * math.Pi / 2
+		c, s := math.Cos(a)*rr, math.Sin(a)*rr
+		return x + ux*c + vx*s, y + uy*c + vy*s, z + uz*c + vz*s
+	}
+	for i := 0; i < 4; i++ {
+		ax, ay, az := corner(i, x0, y0, z0, r)
+		bx, by, bz := corner(i+1, x0, y0, z0, r)
+		cx, cy, cz := corner(i+1, x1, y1, z1, r*0.5)
+		qx, qy, qz := corner(i, x1, y1, z1, r*0.5)
+		a := float64(i)*math.Pi/2 + math.Pi/4
+		l := litBy(ux*math.Cos(a)+vx*math.Sin(a), uy*math.Cos(a)+vy*math.Sin(a), uz*math.Cos(a)+vz*math.Sin(a))
+		v0 := e.Vert{X: ax, Y: ay, Z: az, U: 0, V: 0, R: l, G: l, B: l}
+		v1 := e.Vert{X: bx, Y: by, Z: bz, U: 4, V: 0, R: l, G: l, B: l}
+		v2 := e.Vert{X: cx, Y: cy, Z: cz, U: 4, V: 8, R: l, G: l, B: l}
+		v3 := e.Vert{X: qx, Y: qy, Z: qz, U: 0, V: 8, R: l, G: l, B: l}
+		ms.tris = append(ms.tris, tri3{v0, v1, v2, tex, e.ModeOpaque}, tri3{v0, v2, v3, tex, e.ModeOpaque})
+	}
 }
 
 // ---------------------------------------------------------------------------

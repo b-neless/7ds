@@ -226,8 +226,8 @@ func (w *World) valleyNestSites(region, kind int) []nestSite {
 	switch kind {
 	case NestCanopy, NestCavity:
 		for _, o := range m.Objects {
-			if o.Kind == OTree && !o.Hidden && in(o.TX, o.TY) {
-				if kind == NestCavity && (o.ID*2654435761)%5 > 1 {
+			if o.Kind == OTree && !o.Hidden && in(o.TX, o.TY) && treeGrown(o, 0.6) {
+				if kind == NestCavity && ((o.ID*2654435761)%5 > 1 || !treeGrown(o, 1)) {
 					continue // not every tree has a hole
 				}
 				c := 2

@@ -140,7 +140,7 @@ func (r *EcoRegion) measure(m *Map, trees []*Object) {
 	}
 	for _, o := range trees {
 		if !o.Hidden && o.TX >= r.X0 && o.TX < r.X1 && o.TY >= r.Y0 && o.TY < r.Y1 {
-			r.Forest += treeTiles
+			r.Forest += treeTiles * treeGrowth(o) // a sapling is hardly woodland yet
 		}
 	}
 }

@@ -380,11 +380,8 @@ func (w *World) lbFindSites() *lbSites {
 // treeCrown: the crown of a tree, from the same measures its model is
 // built from: the height of its top, the crown's middle and its radius.
 func treeCrown(o *Object) (top, mid, rad, trunk float64) {
-	base := o.Art.scaled()
-	img := base.Frames[0]
-	width := float64(img.W) * 2 * 0.92
-	height := float64(base.OY) * kV
-	switch o.Art.Plant {
+	plant, width, height, _ := treeDims(o)
+	switch plant {
 	case plantPine:
 		th := height * 0.16
 		return height, th + (height-th)*0.35, width * 0.5 * 0.8, th
@@ -405,15 +402,17 @@ func (w *World) lbPerchAt(m *Map, kind int, o *Object, b *Building, r interface{
 	case pkTree:
 		top, mid, rad, _ := treeCrown(o)
 		g := m.GroundY(o.X, o.Y)
+		lean := shapeOf(o).Lean
 		a := r.FRange(0, 1)
 		if a < 0.4 {
-			return o.X + r.FRange(-rad*0.2, rad*0.2), o.Y + rad*0.25, g + top - 2
+			return o.X + r.FRange(-rad*0.2, rad*0.2) + top*lean, o.Y + rad*0.25, g + top - 2
 		}
 		side := 1.0
 		if a < 0.7 {
 			side = -1
 		}
-		return o.X + side*rad*r.FRange(0.75, 0.95), o.Y + rad*0.3, g + mid + rad*r.FRange(0, 0.4)
+		h := mid + rad*r.FRange(0, 0.4)
+		return o.X + side*rad*r.FRange(0.75, 0.95) + h*lean, o.Y + rad*0.3, g + h
 	case pkRoof:
 		zb, zf := float64(b.Y*TS)+6, float64((b.Y+b.H)*TS)
 		half := (zf - zb) / 2

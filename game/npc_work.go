@@ -881,7 +881,7 @@ func (w *World) woodLoop(_ *World, a *Actor) []*Step {
 		var best *Object
 		bd := 1e9
 		for _, o := range w.Over.Objects {
-			if o.Kind == OTree && !o.Hidden && o.Var != 3 {
+			if o.Kind == OTree && !o.Hidden && o.Var != 3 && treeGrown(o, 0.9) {
 				d := dist(o.X, o.Y, a.X, a.Y)
 				if d < bd && d > 3*TS && o.Y < 22*TS && !w.spareTree(a, o) {
 					bd, best = d, o
@@ -901,10 +901,11 @@ func (w *World) woodLoop(_ *World, a *Actor) []*Step {
 				if t.Hidden {
 					return true
 				}
+				wood, fire := timberOf(t)
 				w.FellTree(t)
 				if crate != nil {
-					crate.Items[IWood] += 3
-					crate.Items[IFirewood] += 2
+					crate.Items[IWood] += wood
+					crate.Items[IFirewood] += fire
 				}
 				a.Say("Tim-berrr!", 2.5)
 				return true
@@ -939,7 +940,7 @@ func (w *World) FellTree(t *Object) {
 	w.treeFelled(t)
 	w.treeFelledUnder(t)
 	w.HideObject(t)
-	t.Respawn = 60 * 24 * 3
+	t.Respawn = 60 * 24 * stumpDays // the stump stands till new growth comes
 	w.Emit(t.Map, PLeaf, t.X, t.Y-40, 30, 16, 0x52a04c)
 	w.Shake = math.Max(w.Shake, 2)
 	w.Sound("fall", nil)

@@ -225,6 +225,11 @@ WORLD	^91\. Climbing skill	Partial	Climbing grows with practice and makes you su
 WORLD	^92\. Height and falling	Partial	Drops from crags and trees hurt by height and can hurt a leg; small drops don't; ice can take your feet; the valley has no great heights to fall from yet
 WORLD	^93\. Magical movement	Partial	A Gale-born's gust lengthens a jump for mana; no controlled descent yet
 WORLD	^94\. NPC movement capabilities	Partial	Villagers leap the Midsummer fire and jump in the hay; they don't yet jump fences or climb on their own routes
+WORLD	^81\. Trees must not all look identical	Partial	Each tree has its own size, girth, crown spread, lean, limbs and age, a few ancient giants and a few ailing with a dead limb, on top of its species; growing conditions don't shape them yet (treegrow.go)
+WORLD	^82\. Small, medium and enormous trees	Done	Sizes follow species, each tree's own build and its age: saplings grow up over a year and a half, ancient trees have great trunks and crowns; all are built as models, not scaled pictures (TestTreesDifferAndRegrow)
+WORLD	^83\. Genuine tree geometry	Partial	Low-poly trunks, limbs into the crown and leafy puffed crowns with pixel textures; pines are still stacked cones
+WORLD	^86\. Tree resources	Partial	Felling gives timber by the tree's size and firewood from its branches, saplings only sticks; apples from grown apple trees; a felled tree is gone till it regrows; no bark, resin, nuts, seeds or leaves yet
+WORLD	^87\. Trees as wildlife habitats	Partial	Grown trees hold bird nests in their branches and holes; felled and young trees count for less woodland, so the birds of a felled wood fall; no squirrels or insect colonies in trees yet
 *	bestiar|encyclopa	Partial	Bestiary journal tab for wildlife; no historical encyclopaedia yet
 *	animal|wildlife|ecosystem|extinct	Partial	Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO)
 *	domestic|breeding|livestock	Partial	Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do

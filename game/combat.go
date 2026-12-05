@@ -321,13 +321,18 @@ func (w *World) hitObject(a *Actor, o *Object, wp *Weapon, heavy bool) {
 		w.Sound("chop", a)
 		w.Emit(o.Map, PDebris, o.X, o.Y-10, 8, 4, 0xc89a68)
 		if o.HP <= 0 {
+			n, fire := timberOf(o)
 			w.FellTree(o)
-			n := 3
 			if a.Big {
-				n = 5
+				n += n / 2
 			}
-			a.Inv.Add(IWood, n)
-			w.Float(o.Map, o.X, o.Y-30, "+"+itoa(n)+" Timber", 0xe0c090)
+			if n > 0 {
+				a.Inv.Add(IWood, n)
+				w.Float(o.Map, o.X, o.Y-30, "+"+itoa(n)+" Timber", 0xe0c090)
+			}
+			if fire > 0 {
+				a.Inv.Add(IFirewood, fire)
+			}
 			if o.Var == 3 {
 				a.Inv.Add(IApple, 2)
 				w.CrimeEvent(a, CrimeVandal, o, nil)

@@ -256,6 +256,7 @@ func (w *World) newDay() {
 	w.capturesDay()
 	w.fencesDay()
 	w.birdBathsDay()
+	w.treesDay()
 	w.keepersDay()
 	w.martialDay()
 	w.buildersDay()
@@ -333,8 +334,12 @@ func (w *World) updateWorldRhythm(dm float64) {
 				if o.Hidden && o.Respawn > 0 {
 					o.Respawn -= dm * 60
 					if o.Respawn <= 0 {
-						o.HP = o.MaxHP
-						w.ShowObject(o)
+						if o.Kind == OTree {
+							w.treeRegrows(o) // a sapling where the stump was
+						} else {
+							o.HP = o.MaxHP
+							w.ShowObject(o)
+						}
 					}
 				}
 			}

@@ -26,11 +26,12 @@ const (
 var kV = 2 / math.Cos(camPitch)
 
 type scene3 struct {
-	r     *e.Raster
-	cam   e.Cam3
-	bld   map[*Building]*bmesh
-	trees map[*Object]*mesh3
-	m     *Map
+	r      *e.Raster
+	cam    e.Cam3
+	bld    map[*Building]*bmesh
+	trees  map[*Object]*mesh3
+	stumps map[*Object]*mesh3
+	m      *Map
 	// connected fence geometry, rebuilt when a fence or its neighbours change
 	fences map[*Object]*fenceCached
 }

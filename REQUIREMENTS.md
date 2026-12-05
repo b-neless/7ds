@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 104, Ongoing 4, Open 2145, Partial 1484.
+Totals: Done 105, Ongoing 4, Open 2141, Partial 1487.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -2964,13 +2964,13 @@ Totals: Done 104, Ongoing 4, Open 2145, Partial 1484.
 | WORLD | 79. Bird calls | Partial | Ten new calls besides the blackbird, robin and owl; songs and calls come from the kinds really living where you stand, from the very bird in sight where there is one, by time of day and season (TestBirdsong); mountains and coasts have no birds of their own to hear yet |
 | WORLD | 80. Birdwatching | Partial | Every bird you see in the world, hear or find the nest of goes in the bestiary's bird book: first meeting, sightings and where, nests and their fates, food and this year's numbers; NPC birdwatchers and books still to do |
 | | **VOLUME VII — TREES, FORESTS AND VEGETATION VARIATION** | | |
-| WORLD | 81. Trees must not all look identical | Open |  |
-| WORLD | 82. Small, medium and enormous trees | Open |  |
-| WORLD | 83. Genuine tree geometry | Open |  |
+| WORLD | 81. Trees must not all look identical | Partial | Each tree has its own size, girth, crown spread, lean, limbs and age, a few ancient giants and a few ailing with a dead limb, on top of its species; growing conditions don't shape them yet (treegrow.go) |
+| WORLD | 82. Small, medium and enormous trees | Done | Sizes follow species, each tree's own build and its age: saplings grow up over a year and a half, ancient trees have great trunks and crowns; all are built as models, not scaled pictures (TestTreesDifferAndRegrow) |
+| WORLD | 83. Genuine tree geometry | Partial | Low-poly trunks, limbs into the crown and leafy puffed crowns with pixel textures; pines are still stacked cones |
 | WORLD | 84. Forest density | Open |  |
 | WORLD | 85. Tree climbing | Partial | Grown trees are climbable (not saplings or slight birches), by climbing skill, arm and leg wounds, wet bark and tiredness; slips fall from height into the injury system; nests and birds seen from the branches; no treehouses yet (TestClimbingTrees) |
-| WORLD | 86. Tree resources | Open |  |
-| WORLD | 87. Trees as wildlife habitats | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| WORLD | 86. Tree resources | Partial | Felling gives timber by the tree's size and firewood from its branches, saplings only sticks; apples from grown apple trees; a felled tree is gone till it regrows; no bark, resin, nuts, seeds or leaves yet |
+| WORLD | 87. Trees as wildlife habitats | Partial | Grown trees hold bird nests in their branches and holes; felled and young trees count for less woodland, so the birds of a felled wood fall; no squirrels or insect colonies in trees yet |
 | | **VOLUME VIII — JUMPING, CLIMBING AND PHYSICAL MOVEMENT** | | |
 | WORLD | 88. Functional jumping | Done | A jump key with standing and running jumps over low fences, gates, troughs, ditches and narrow streams, off ledges, against the real tiles, objects and heights (TestJumping, TestJumpOffACrag) |
 | WORLD | 89. Physical limitations | Partial | Reach depends on breath, armour, leg wounds, people, size, athletics practice and Gale magic; age and strength don't count yet |

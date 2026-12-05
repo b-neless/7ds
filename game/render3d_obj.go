@@ -36,6 +36,10 @@ func (g *Game) drawObjects3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 	Z0, Z1 := float64((z0-2)*TS), float64((z1+4)*TS)
 	var fidx map[int]*Object
 	for _, o := range m.Objects {
+		if o.Kind == OTree && o.Hidden && o.Respawn > 0 && o.Art != nil && o.X >= X0 && o.X <= X1 && o.Y >= Z0 && o.Y <= Z1 {
+			s.draw(g.stumpOf(s, o), o.X, m.GroundY(o.X, o.Y), o.Y) // a felled tree's stump
+			continue
+		}
 		if o.X < X0 || o.X > X1 || o.Y < Z0 || o.Y > Z1 || !g.objectVisible3D(m, o) {
 			continue
 		}
