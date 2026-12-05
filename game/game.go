@@ -616,7 +616,7 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 			if running {
 				a.stepT = 0.22
 			}
-			w.Sound("step", a)
+			w.Sound(w.stepSound(a), a)
 		}
 	}
 	if in.UsingMouse && !moving {

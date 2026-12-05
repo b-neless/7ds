@@ -89,6 +89,7 @@ func initAudio() {
 	add("baa", baa(0), baa(1), baa(2))
 	add("honk", honkCall(0), honkCall(1))
 	add("step", e.NoiseBurst(0.04, 0.002, 0.12, 0.3, 0.05, 15), e.NoiseBurst(0.04, 0.002, 0.12, 0.25, 0.05, 16))
+	addStepSounds(add)
 	add("ui", e.Tone(e.Square, 880, 880, 0.04, 0.001, 0.12))
 	add("ui2", e.Tone(e.Triangle, 660, 990, 0.07, 0.002, 0.25))
 	add("door", e.NoiseBurst(0.22, 0.01, 0.2, 0.2, 0.05, 17))

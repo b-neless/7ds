@@ -158,6 +158,7 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | A summer night by the river has owls, frogs and crickets, and a summer dusk has bats | `TestSummerNightSounds` | **Passed** |
 | Winter nights have owls only; noon, rain and indoors are quiet | `TestNightSoundsInSeason` | **Passed** |
 | A spring day sees a V of geese go over north-west, honking, flying on together; none in summer | `TestGeeseMigrate` | **Passed** |
+| Footfalls match the ground (grass, cobbles, bridge boards, water, winter snow) and each has a sound | `TestFootstepsByGround` | **Passed** |
 | Raw fish and milk go off over days into spoiled food while cooked food, apples and cheese keep; you're told once; spoiled food isn't food | `TestFoodSpoils` | **Passed** |
 | Nothing spoils with needs off; winter and Gentle slow it, summer quickens it; a home pantry halves it | `TestSpoilageRates` | **Passed** |
 | Spoiled food composts a crop (faster growth, once), hens take it after grain, and both survive a save | `TestCompostAndScraps` | **Passed** |

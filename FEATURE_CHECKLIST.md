@@ -45,6 +45,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Home fire (stove needs firewood) | Done | Own house only: logs burn 6h (max 24h), heat/glow/light/chimney smoke follow the fire, cold-house note in winter, saved (TestHomeFire, TestHomeFireWinterAndSave) |
 | Food spoilage, compost and scraps | Done | Perishables turn overnight by kind, place (bag, home pantry, stall), season and survival setting; spoiled food feeds hens or composts a crop (saved); morning summary line and keeping notes (TestFoodSpoils, TestSpoilageRates, TestCompostAndScraps) |
 | Migrating geese | Done | Spring and autumn skeins in a V, honking, direction by season (TestGeeseMigrate) |
+| Footsteps by surface | Done | Grass, stone, wood, snow, ice and splash footfalls (TestFootstepsByGround) |
 | Night sounds (owls, frogs, crickets) and bats at dusk | Done | By season, hour and weather; outdoors only; captions (TestSummerNightSounds, TestNightSoundsInSeason) |
 | Seasons, snow | Done | Four seasons with palettes, falling and lying snow, dormant crops in winter |
 | Environmental destruction | Partial | Trees felled, rocks mined, grass burnt, water frozen; no building destruction |
