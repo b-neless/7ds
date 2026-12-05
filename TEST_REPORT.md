@@ -91,6 +91,54 @@ Environment:
 
 Visual checks come from scripted screenshots of the 3D renderer (measured at about 2.5–4 ms per frame on the build machine at 320×180 internal, 2× upscaled): `-script vistas` (street, plaza and fountain, ledges and stairs, chapel, river crossing, farm, forest, cottages, night, winter, ruins), `-script tour` (tavern interior cutaway, night, rain, mine), `-script ui` (dialogue, inventory, journal, map, settings), `-script craft` (workbench, recipes, timing bar), `-script talk` (typed conversation, character sheet, iron arm), `-script realm` (realm map, chronicle, realm talk, bookshelf, an open book), `-script create` (new peoples), `-script sin`, `-script vistas`, `-script vaults` (the steps by the ruin, the vaults and their guardian), `-script guilds` (notice board, guilds and companies).
 
+## Village life systems (`game/*_test.go`)
+
+| Requirement | Test | Result |
+|---|---|---|
+| Strays and pets: tame with food, name, follow/stay/home, guard you, only wild things hurt them, saved | `TestPetsTameFollowGuardAndSave`, `TestPetsOnlyHurtByWildThings` | **Passed** |
+| Investigations: thefts leave clues; ask around; accuse the right person; a wrong accusation costs; unseen player thefts are investigated | `TestNPCTheftInvestigation`, `TestUnseenPlayerTheftIsInvestigated` | **Passed** |
+| Rowboat: board, row only on water, fish from it, go ashore, saved | `TestRowboat` | **Passed** |
+| Handcart: push, carry goods, sell at the square, saved | `TestHandcartPushAndSell` | **Passed** |
+| Lessons and apprenticeships; doorways in furnished houses stay clear | `TestLessonsAndApprenticeships`, `TestDoorwaysClear` | **Passed** |
+| Gardening: sow on the allotment or your garden (not Gil's field), water, harvest, saved mid-growth | `TestSowWaterHarvest` | **Passed** |
+| Seasonal crops: sowing seasons, growth pace, harvests and recipes | `TestSeasonalCrops` | **Passed** |
+| Birthdays on the calendar, gifts count double | `TestBirthdays` | **Passed** |
+| Foraging by season and fish by water and season; the catch log | `TestForagingAndFish` | **Passed** |
+| Tool wear and mending at the smithy | `TestToolWearAndMending` | **Passed** |
+| Three Crowns dice at the Kettle | `TestThreeCrowns` | **Passed** |
+| Weather forecast comes true | `TestForecastComesTrue` | **Passed** |
+| Hens lay eggs; buying a hen | `TestHensAndEggs` | **Passed** |
+| Shared moments (friendship scenes) with every villager | `TestSharedMoments` | **Passed** |
+| Playing the lute at the Kettle for tips | `TestPlayTheLute` | **Passed** |
+| Wildlife: rabbits and deer flee, can be hunted, numbers recover | `TestWildlifeAndHunting` | **Passed** |
+| Wild boars charge, gore, back off, flee when hurt; meat and tusk | `TestBoarsCharge` | **Passed** |
+| Sneaking and pickpocketing | `TestSneakAndPickpocket` | **Passed** |
+| Weddings and funerals are attended; the player's own wedding at the chapel, with a second chance if missed | `TestWeddingAndFuneral`, `TestLeftAtTheAltar`, `TestPlayerRomanceAndFamily` | **Passed** |
+| The post: thanks with gifts, recipe letters teach dishes, innkeeper keeps post until you have a post box, invitations, guild letters filed, journal Letters page, saved | `TestThePost` | **Passed** |
+| Ale and drunkenness: levels, sway (respects shake setting), veer, blackout morning, hangover eased by water; tipsy villagers | `TestAleAndDrunkenness` | **Passed** |
+| Hygiene affects prices, charm, sneaking; swimming washes; bath; barber and wardrobe | `TestLookingAfterYourself` | **Passed** |
+| Hearth tax: letters, late fee, arrears, barred door, paying | `TestHearthTax` | **Passed** |
+| Gestures and reactions, including funerals and adult-only winks | `TestGestures` | **Passed** |
+| Horse care: feeding, brushing, grazing, trust and pace, refusal when neglected, saved | `TestHorseCare` | **Passed** |
+| Villagers dress for the weather; plain look saved | `TestDressingForTheWeather` | **Passed** |
+| Lockpicking: pins, breaking picks, waking sleepers, door open till morning | `TestLockpicking` | **Passed** |
+| Insects by season, hour, weather and habitat; netting; selling to Mira | `TestInsects` | **Passed** |
+| Village works: donations, villager contributions, construction, shrine, saved | `TestVillageWorks` | **Passed** |
+| Friends call round; a note if you're out | `TestFriendsCallRound` | **Passed** |
+| End-of-day summary after sleeping to morning | `TestDayBehindYou` | **Passed** |
+| Snares and beehives, saved | `TestSnaresAndBeehives` | **Passed** |
+| Snow days: snowball fights and snowmen, saved, melt in spring | `TestSnowDays` | **Passed** |
+| Photo mode hides the HUD | `TestPhotoMode` | **Passed** |
+| The bard's ballads about the player | `TestBalladsAboutYou` | **Passed** |
+| Stove kit for home cooking | `TestStoveKit` | **Passed** |
+| Treasure maps: clue, rough cross, dig with a pick, saved | `TestTreasureMaps` | **Passed** |
+| Preserves and brewing: crock and barrel, saved contents, stronger drinks | `TestPreservesAndBrewing` | **Passed** |
+| Tavern brawls and breaking them up | `TestTavernBrawls` | **Passed** |
+| Little happenings: lost ring and cat up a tree, saved | `TestLittleHappenings` | **Passed** |
+| Attire reactions: respect, wariness, charm and prices | `TestDressedTheirPart` | **Passed** |
+| Every item has a definition and an icon | `TestEveryItemHasAnIcon` | **Passed** |
+| Wildlife art round-trips through the art kit | `TestWildArtRoundTrip` | **Passed** |
+
 ## Windows self-test (GitHub Actions, clean `windows-latest`)
 
 ```
@@ -117,6 +165,7 @@ exit code: 0
 - **A physical controller.**
 - Fullscreen toggle, 1440p/4K scaling and multi-monitor setups.
 - Long play sessions (memory growth over many in-game weeks).
+- Hand-played balance of the new village-life systems (prices, chances and timings are tuned by reasoning and tests, not yet by long play).
 - Frame rate on an actual mid-range Windows PC.
 - Hand-played balance of the prologue and the Hollow Alpha fight.
 - The arrest dialog and the 'resist' option in the real UI.
