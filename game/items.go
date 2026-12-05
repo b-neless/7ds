@@ -161,6 +161,7 @@ const (
 	ICrockKit
 	IBrewBarrelKit
 	ILostRing
+	ILegendPike
 	NumItems
 )
 

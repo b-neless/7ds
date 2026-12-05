@@ -85,6 +85,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Hygiene that matters, baths, barber, wardrobe | Done | Prices, charm, remarks and smell-detection by hygiene; dingy tint; river washing; paid bath; barber and wardrobe menus with preview; wardrobe kit; new-look remarks (TestLookingAfterYourself) |
 | Ale and drunkenness | Done | Merry/drunk/reeling/blackout levels, sway (respects shake setting), veer, stumbles, wild swings, blackout wake-up with lost coins, hangover eased by water and food, tipsy villagers sway and hiccup home (TestAleAndDrunkenness) |
 | The post (letters, gifts, family recipes, post box) | Done | Thank-you notes, invitations, funeral word, recipe letters unlocking 7 dishes, missing-you and courtship notes, seasonal greeting; innkeeper keeps post until you own a house, then a flagged post box; journal Letters page; saved (TestThePost) |
+| Legendary fish: the Old King of the Wend | Done | One per world, autumn dawn in deep water from a boat, chronicle and renown, trophy over the Kettle's bar, saved (TestTheOldKing) |
 | Writing letters to villagers | Done | Notes, apologies and love letters with postage; next-morning effects by relationship and grievance; replies (TestWritingLetters) |
 | Supper guests | Done | Invite a friend for tomorrow's supper; serve a cooked dish (favourites count more); standing them up hurts (TestSupperGuests) |
 | Attire reactions | Done | Clothing changes charm, prices and respect, with once-a-day remarks from strangers, children and Wardens (TestDressedTheirPart) |

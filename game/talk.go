@@ -49,6 +49,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	if (n.Role == RoleFarmer || n.Role == RoleFisher) && !npc.Sleeping {
 		add("What'll the weather do tomorrow?", func() string { return w.forecastLine() })
 	}
+	if n.Role == RoleInnkeeper && p.Inv.Count(ILegendPike) > 0 {
+		add("Hang the Old King over the bar", func() string { return w.HangTheKing(npc) })
+	}
 	if n.Role == RoleInnkeeper && n.Work != nil && n.Work.IsOpen(w.Hour()) {
 		add(fmt.Sprintf("A hot bath (%d gold)", bathPrice), func() string { return g.TakeBath(npc) })
 		add(fmt.Sprintf("A trim and a shave (%d gold)", barberPrice), func() string {

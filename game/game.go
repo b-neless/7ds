@@ -475,6 +475,12 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 					n = 2
 				}
 			}
+			if w.legendBites(a) {
+				w.landLegend(a)
+				logCatch(a, ILegendPike, 1)
+				w.Sound("splash", a)
+				return
+			}
 			if w.Rng.Chance(odds) {
 				id := w.FishCatch(a)
 				a.Inv.Add(id, n)

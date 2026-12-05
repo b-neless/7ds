@@ -44,7 +44,7 @@ func init() {
 
 // paintExtraIcon draws the icons for items defined outside items.go.
 func paintExtraIcon(m *Img, id ItemID) {
-	if paintPostIcon(m, id) || paintWildIcon(m, id) || paintGroomIcon(m, id) || paintLockIcon(m, id) || paintBugIcon(m, id) || paintTrapIcon(m, id) || paintCropIcon(m, id) || paintTreasureIcon(m, id) || paintArtisanIcon(m, id) || paintLostRingIcon(m, id) {
+	if paintPostIcon(m, id) || paintWildIcon(m, id) || paintGroomIcon(m, id) || paintLockIcon(m, id) || paintBugIcon(m, id) || paintTrapIcon(m, id) || paintCropIcon(m, id) || paintTreasureIcon(m, id) || paintArtisanIcon(m, id) || paintLostRingIcon(m, id) || paintLegendIcon(m, id) {
 		return
 	}
 	fish := func(body, belly, fin uint32, long float64) {
@@ -184,7 +184,7 @@ func logCatch(a *Actor, id ItemID, n int) {
 	a.P.Caught[id] += n
 }
 
-var fishKinds = []ItemID{IFish, IPerch, IEel, ISalmon, IPike}
+var fishKinds = []ItemID{IFish, IPerch, IEel, ISalmon, IPike, ILegendPike}
 var forageKinds = []ItemID{IRamsons, IFlowers, IBerries, IMushroom, IHazelnuts}
 var huntKinds = []ItemID{IRabbitMeat, IVenison, IDeerHide, IBoarMeat, ITusk}
 

@@ -331,11 +331,12 @@ const (
 	OBrewBarrel
 	OLostRing
 	OCatTree
+	OTrophy
 	NumObjKinds
 )
 
 var objNames = map[ObjKind]string{
-	OForage: "Forage", OMailbox: "Post box", OShrine: "Wayside shrine", OSnare: "Snare", OHive: "Beehive", OSnowman: "Snowman", OTreasure: "Turned earth", OCrock: "Preserving crock", OBrewBarrel: "Brewing barrel", OLostRing: "Something glinting", OCatTree: "A cat up a tree",
+	OForage: "Forage", OMailbox: "Post box", OShrine: "Wayside shrine", OSnare: "Snare", OHive: "Beehive", OSnowman: "Snowman", OTreasure: "Turned earth", OCrock: "Preserving crock", OBrewBarrel: "Brewing barrel", OLostRing: "Something glinting", OCatTree: "A cat up a tree", OTrophy: "Trophy",
 	OTree: "Tree", OBush: "Bush", ORock: "Boulder", OOre: "Ore vein", OStump: "Stump", OWell: "Well", OStall: "Market stall",
 	OCrate: "Crate", OBarrel: "Barrel", OBench: "Bench", OSign: "Signpost", ONotice: "Notice board", ODummy: "Training dummy",
 	OBed: "Bed", OTable: "Table", OChair: "Chair", OStool: "Stool", OCounter: "Counter", OKeg: "Keg", OHearth: "Hearth",
@@ -480,6 +481,8 @@ type World struct {
 	Snowballs      []*Snowball
 	Brawl          *Brawl     // a fight at the Kettle, if one's going
 	Happening      *Happening // today's small trouble
+	LegendCaught   bool       // the Old King of the Wend has been landed
+	LegendHung     bool       // and hangs over the Kettle's bar
 	Crime          *CrimeState
 	Quests         []*Quest
 	Parts          []*Particle
