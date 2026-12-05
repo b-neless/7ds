@@ -81,6 +81,7 @@ type Actor struct {
 	Follow                   *Actor
 	stepT                    float64
 	Carry                    ItemID
+	Toy                      Toy // a child's kite or hoop, while the game lasts
 	// carrying and gripping
 	Hauling       *Object // a prop held in both arms
 	CarryingActor *Actor  // a person over the shoulder

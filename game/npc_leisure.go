@@ -339,6 +339,9 @@ func (w *World) planPlay(a *Actor) *Activity {
 	if w.Season() == 3 && w.Weather.Snow < 0.7 && w.amb().Chance(0.7) {
 		return w.planSnowPlay(a)
 	}
+	if act := w.childGame(a); act != nil {
+		return act
+	}
 	// Bea likes to watch the Wardens train
 	if a.Name == "Bea Ironvale" && w.Rng.Chance(0.3) {
 		x, y := tileCenter(87+w.Rng.Intn(3), 51)

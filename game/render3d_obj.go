@@ -360,6 +360,9 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 }
 
 func (g *Game) drawCarried3(s *scene3, a *Actor, bx, by int, d float64) {
+	if a.Toy != toyNone {
+		g.drawToy3(s, a, bx, by, d)
+	}
 	if a.Carry != INone {
 		ic := halfImg(Items[a.Carry].Icon, false)
 		s.r.Sprite(ic, bx-ic.W/2, by-a.Sheet.H-ic.H/2+4, d*0.995, e.SpriteOpt{})

@@ -677,6 +677,9 @@ func (g *Game) drawWater(view *Img, m *Map, vx0, vy0 int) {
 // drawCarried draws what a character is holding above their head or in
 // their arms: an item icon, a prop or another person.
 func (g *Game) drawCarried(view *Img, a *Actor, vx0, vy0 int) {
+	if a.Toy != toyNone {
+		g.drawToy(view, a, ap(a.X)-vx0, ap(a.Y)-vy0)
+	}
 	if a.Carry != INone {
 		ic := halfImg(Items[a.Carry].Icon, false)
 		view.Draw(ic, ap(a.X)-ic.W/2-vx0, ap(a.Y)-a.Sheet.H-ic.H/2+4-vy0)

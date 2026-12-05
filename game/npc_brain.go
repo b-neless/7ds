@@ -246,6 +246,7 @@ func (w *World) updateNeeds(a *Actor, dm float64) {
 func (w *World) endActivity(a *Actor) {
 	n := a.NPC
 	w.releaseSpots(a)
+	a.Toy = toyNone
 	if n.Act != nil && n.Act.Bld != nil {
 		w.removeWaiting(n.Act.Bld, a)
 	}

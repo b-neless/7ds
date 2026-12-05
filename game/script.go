@@ -861,6 +861,74 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(2)
 		shot("l1_write_letter")
 		g.UI.reset()
+	case "games":
+		// children's games: a kite on a breezy afternoon, stones skimmed on the Wend
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		w.Clock = float64(int(w.Clock/1440)+1)*1440 + 14*60
+		w.SetWeather(WClear)
+		w.Weather.Forced = true
+		w.Weather.Wind = 0.7
+		var kids []*Actor
+		for _, a := range w.Actors {
+			if a.NPC != nil && isChild(a) && !a.Removed {
+				kids = append(kids, a)
+			}
+		}
+		if len(kids) < 2 {
+			break
+		}
+		k := kids[0]
+		act := w.planKite(k)
+		if act == nil {
+			break
+		}
+		act.Interruptible = false
+		w.SetActivity(k, act)
+		for i := 0; i < 30*60 && act.I < 3; i++ {
+			w.Step(1.0 / 60)
+		}
+		w.Teleport(p, w.Over, k.X+2*TS, k.Y+TS)
+		p.Dir = DirLeft
+		g.Cam.init = false
+		ticks(40)
+		shot("ga1_kite")
+		// summer: skimming stones
+		for w.Season() != 1 {
+			w.Clock += 1440
+		}
+		w.applySeason(true)
+		w.Weather.Wind = 0.2
+		s := w.ObjectsOf(w.Over, OFishSpot)[1]
+		sx, sy := s.SpotPos(0)
+		k2 := kids[1]
+		w.Teleport(k2, w.Over, sx, sy)
+		sk := w.planSkimStones(k2)
+		if sk == nil {
+			break
+		}
+		sk.Interruptible = false
+		w.SetActivity(k2, sk)
+		for i := 0; i < 20*60; i++ {
+			w.Step(1.0 / 60)
+			n := 0
+			for _, pt := range w.Parts {
+				if pt.Kind == PSplash {
+					n++
+				}
+			}
+			if n >= 6 {
+				break
+			}
+		}
+		w.Teleport(p, w.Over, k2.X+3*TS, k2.Y+TS)
+		g.Cam.init = false
+		ticks(4)
+		shot("ga2_skimming_stones")
 	case "sheep":
 		// Gil's flock on the meadow, then shearing morning
 		pd := NewPlayerData()
