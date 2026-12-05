@@ -125,9 +125,9 @@ func TestMudAfterRain(t *testing.T) {
 	if countPrints(w, printBoot, inMud) < 8 {
 		t.Fatalf("only %d muddy prints", countPrints(w, printBoot, inMud))
 	}
-	w.Weather.Forced = false
 	w.SetWeather(WClear)
 	w.Weather.Rain = 0
+	w.Weather.Forced = true // and it stays dry
 	runMinutes(w, 300)
 	if w.groundWet > 0.35 {
 		t.Fatalf("still muddy (%.2f) five hours after the rain", w.groundWet)

@@ -210,6 +210,8 @@ type NPC struct {
 	Hometown              string
 	ApproachCool          float64
 	graveDay              int
+	failLabel             string  // the plan that keeps failing,
+	failSince             float64 // and since when
 	relayT                float64
 	DuelWith              *Actor
 	NPCLife

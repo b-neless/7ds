@@ -134,6 +134,7 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | A friend's hello carries the latest news they know | `TestFriendBringsNews` | **Passed** |
 | A villager at work offers a shift; drunk or bloody you're refused; the shift lasts three hours and is paid from their purse; once a day | `TestOddJobs` | **Passed** |
 | Starday is market day: longer stall hours, brisker trade at your stall, villagers go browsing; not on other days | `TestMarketDay` | **Passed** |
+| A plan that fails at once over and over makes a villager pause after half an hour, while a few quick failures just retry | `TestNoTightFailLoops` | **Passed** |
 | Ducks paddle about, never leave the water, fly off when you come close, and go south for the winter | `TestDucks` | **Passed** |
 | The shallows freeze on winter's third day (not the deep channel), boats are frozen in, children slide, a loaded winter keeps its ice, spring thaws it | `TestWinterIce` | **Passed** |
 | Spell ice on the river doesn't outlast a save out of season | `TestSpellIceThawsAfterLoad` | **Passed** |

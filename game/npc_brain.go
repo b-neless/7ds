@@ -110,8 +110,29 @@ func (w *World) updateNPC(a *Actor, dt float64) {
 	}
 	n.think -= dm
 	if n.Act == nil || n.Act.Done || n.Act.Failed {
+		// a plan that fails at once, the same plan again and again, is a
+		// loop; one that got somewhere before failing isn't
+		failed := n.Act != nil && n.Act.Failed && w.Clock-n.Act.Start < 1
+		label := ""
+		if n.Act != nil {
+			label = n.Act.Label
+		}
 		w.endActivity(a)
-		w.chooseActivity(a)
+		switch {
+		case !failed:
+			n.failLabel = ""
+		case label != n.failLabel:
+			n.failLabel, n.failSince = label, w.Clock
+		}
+		if failed && w.Clock-n.failSince >= 30 {
+			// the same plan has failed over and over for half an hour
+			// (somewhere they can't get to): stand a while and think
+			// again, rather than retrying every tick
+			n.failLabel = ""
+			w.SetActivity(a, newAct(ActIdle, "at a loss", waitS(10)))
+		} else {
+			w.chooseActivity(a)
+		}
 	} else if n.think <= 0 {
 		n.think = 6 + w.Rng.Float()*6
 		w.reconsider(a)
