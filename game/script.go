@@ -916,6 +916,19 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.Cam.init = false
 		ticks(20)
 		shot("fl1_before")
+		// first light the next morning: mist lying on the water
+		w.Clock = float64(int(w.Clock/1440)+1)*1440 + 12*60
+		rise, _ := w.sunTimes()
+		w.Clock = float64(int(w.Clock/1440))*1440 + (rise+0.2)*60
+		w.SetWeather(WClear)
+		w.Weather.Wind, w.Weather.Cloud = 0.1, 0
+		for i := 0; i < 20*60; i++ {
+			w.Step(1.0 / 60)
+		}
+		w.Teleport(p, w.Over, x, y)
+		g.Cam.init = false
+		ticks(30)
+		shot("fl0_river_mist")
 		w.SetWeather(WRain)
 		w.Weather.Forced = true
 		for i := 0; i < 6*60 && !w.flooding(); i++ {

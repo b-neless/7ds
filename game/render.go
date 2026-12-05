@@ -756,6 +756,13 @@ func (g *Game) drawParticles(view *Img, m *Map, vx0, vy0 int) {
 			view.Set(x, y, col)
 			view.Set(x-1, y-f, col)
 			view.Set(x+1, y-f, col)
+		case PMist:
+			// a low, soft bank of mist: faint at its birth and death
+			fade := math.Min(1, math.Min(pt.Life, pt.Max-pt.Life)/4)
+			col := e.WithAlpha(0xe8eef4, uint8(46*fade))
+			r := int(pt.Size / 2)
+			view.FillEllipse(x-r, y-r/3, 2*r+1, r*2/3+1, col)
+			view.FillEllipse(x-r/2, y-r/4-1, r+1, r/2+1, col)
 		case PLantern:
 			// a paper lantern rising: warm paper, a bright heart
 			fade := math.Min(1, pt.Life/6)

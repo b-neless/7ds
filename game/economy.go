@@ -387,8 +387,14 @@ func (w *World) ambientParticles() {
 			w.EmitAmb(w.Over, PFirefly, x, y, 10, 1, 0xd0ff80)
 		}
 	}
+	// mist lying on the river at dawn (and dew on the summer grass)
+	w.riverMist(p, r)
 	// a hoarfrost morning: the grass glitters as the low sun catches it
-	if f := w.frost(); f > 0.2 && w.Daylight() > 0.15 && p.Map == w.Over {
+	f := w.frost()
+	if d := w.dew(); d > f {
+		f = d
+	}
+	if f > 0.2 && w.Daylight() > 0.15 && p.Map == w.Over {
 		for k := 0; k < 10; k++ {
 			if !r.Chance(0.8 * f) {
 				continue

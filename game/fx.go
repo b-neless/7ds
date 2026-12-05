@@ -131,6 +131,7 @@ const (
 	PBat
 	PGoose
 	PLantern
+	PMist
 )
 
 type Particle struct {
@@ -257,6 +258,8 @@ func (w *World) updateParticles(dt float64) {
 				p.Z = 0
 				p.VX, p.VY, p.VZ = 0, 0, 0
 			}
+		case PMist:
+			p.Size += dt * 2 // spreading as it drifts
 		case PLantern:
 			p.VX += (w.Weather.Wind*14 - p.VX) * 0.2 * dt
 			p.X += math.Sin(p.Life*0.8+p.Size) * 4 * dt
