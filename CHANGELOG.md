@@ -17,6 +17,7 @@ Art pipeline (new)
 - Talk window, dialogue in white message windows, staffed market stalls, flower meadows, woods in packed masses, tall-grass patches.
 
 Visuals
+- Interiors are framed like handheld interior maps: step inside and the camera centres on the room (or keeps as much of it in view as fits), the world outside sinks into darkness, the back wall shows only a thin cut top, and the side and front walls are a low sill so the whole room reads at a glance. `-script rooms` captures every building from inside.
 - Diamond/Pearl-style presentation: 16-pixel autotiled terrain with rounded edges and shorelines, cliffs and stairs, chibi sprites with outlines, hip-roofed buildings, a slight perspective lens (can be turned off), four seasons with seasonal palettes and snow.
 - Layered sprites show equipment (helmets, armour, cloaks, shields, sheathed weapons), head bandages and lost or iron arms.
 

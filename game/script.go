@@ -617,6 +617,29 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.Cam.init = false
 		ticks(20)
 		shot("v2_vaults")
+	case "rooms":
+		// every building from inside, framed like an interior map
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Hour() < 11 {
+			w.Step(1.0 / 60)
+		}
+		for i, b := range w.Buildings {
+			if b.Map != w.Over || len(b.Doors) == 0 {
+				continue
+			}
+			dx, dy := b.DoorTile(0)
+			x, y := tileCenter(dx, dy-1)
+			w.Teleport(p, w.Over, x, y)
+			p.Dir = DirUp
+			g.Cam.init = false
+			ticks(40)
+			shot(fmt.Sprintf("r%02d_%s", i, artSlug(b.Name)))
+		}
 	case "pets":
 		// the strays, taming the dog, a pet at heel and its menu
 		pd := NewPlayerData()

@@ -520,7 +520,11 @@ func (w *World) petWander(a *Actor, dt float64) {
 	if p.thinkT <= 0 {
 		p.thinkT = 3 + w.Rng.Float()*5
 		if w.Rng.Chance(0.6) {
-			w.GoTo(a, a.Map, hx+w.Rng.FRange(-3.5, 3.5)*TS, hy+w.Rng.FRange(-2.5, 2.5)*TS)
+			// a stray keeps to the street; it doesn't wander indoors
+			gx, gy := hx+w.Rng.FRange(-3.5, 3.5)*TS, hy+w.Rng.FRange(-2.5, 2.5)*TS
+			if a.Map.BldAt(int(gx)/TS, int(gy)/TS) < 0 || p.Owner != 0 {
+				w.GoTo(a, a.Map, gx, gy)
+			}
 		}
 	}
 }

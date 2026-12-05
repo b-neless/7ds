@@ -297,6 +297,9 @@ func (g *Game) renderScene(s *scene3) (*Map, float64) {
 	view := r.Color
 	g.drawWeather(view, m)
 	g.light3D(s, m)
+	if pb := g.playerBuilding(); pb != nil && pb.Map == m && !m.Indoor {
+		g.roomFocus(s, pb)
+	}
 	if w.Flash > 0 {
 		f := w.Flash
 		if g.Set.ReduceFlash {
@@ -305,6 +308,50 @@ func (g *Game) renderScene(s *scene3) (*Map, float64) {
 		view.BlendRect(0, 0, view.W, view.H, e.WithAlpha(0xf0f4ff, uint8(e.Clamp(f*150, 0, 255))))
 	}
 	return m, zoom
+}
+
+// roomFocus: once you are inside, the world beyond the walls sinks into the
+// dark the way an interior map sits on black, so the room is the scene.
+func (g *Game) roomFocus(s *scene3, b *Building) {
+	k := (1 - b.Fade) * 0.95
+	if k < 0.02 {
+		return
+	}
+	bm := g.bmeshFor(b)
+	base := bm.base
+	hi := storyH * kV
+	X0, X1 := float64(b.X*TS), float64((b.X+b.W)*TS)
+	zf, Z1 := float64((b.Y+2)*TS), float64((b.Y+b.H)*TS)
+	// the room's outline on screen: the back wall's top, down its corners
+	// (which lean a little with the lens) and round the floor
+	const n = 6
+	var px, py [n]float64
+	for i, c := range [n][3]float64{{X0, base + hi, zf - backLip}, {X1, base + hi, zf - backLip}, {X1, base, zf}, {X1, base, Z1}, {X0, base, Z1}, {X0, base, zf}} {
+		px[i], py[i], _ = s.cam.Project(c[0], c[1], c[2])
+	}
+	view := s.r.Color
+	dark := e.Hex(0x0b0a10)
+	for y := 0; y < view.H; y++ {
+		fy := float64(y) + 0.5
+		lo, hi := math.Inf(1), math.Inf(-1)
+		for i := 0; i < n; i++ {
+			j := (i + 1) % n
+			y0, y1 := py[i], py[j]
+			if (fy < y0) == (fy < y1) {
+				continue
+			}
+			x := px[i] + (fy-y0)/(y1-y0)*(px[j]-px[i])
+			lo, hi = math.Min(lo, x), math.Max(hi, x)
+		}
+		row := view.Pix[y*view.W : (y+1)*view.W]
+		for x := range row {
+			fx := float64(x) + 0.5
+			if fx >= lo && fx <= hi {
+				continue
+			}
+			row[x] = e.Mix(row[x], dark, k) | 0xff000000
+		}
+	}
 }
 
 // visibleArea: the tiles the camera can see, with a margin.

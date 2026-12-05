@@ -239,6 +239,9 @@ func chimneyTex(st BStyle) *Img {
 }
 
 // buildInterior: the room with its roof off.
+// backLip is how much of the back wall's cut top shows (world units).
+const backLip = 6.0
+
 func buildInterior(b *Building, base float64) *mesh3 {
 	st := b.Style
 	m := b.Map
@@ -250,23 +253,30 @@ func buildInterior(b *Building, base float64) *mesh3 {
 	topTex := wallTopTex()
 	X0, X1 := b.X, b.X+b.W-1
 	Y0, Y1 := b.Y, b.Y+b.H-1
-	// the back wall: rows Y0..Y0+1, its face at Y0+2
+	// the back wall: rows Y0..Y0+1, its face at Y0+2. Only a thin lip of
+	// its top shows, the way a handheld interior's back wall meets the dark.
 	zf := float64((Y0 + 2) * TS)
-	ms.quad(vtx(float64(X0*TS), base+hi, float64(Y0*TS), 0, 0, 0.9), vtx(float64((X1+1)*TS), base+hi, float64(Y0*TS), float64(b.W*16), 0, 0.9),
-		vtx(float64((X1+1)*TS), base+hi, zf, float64(b.W*16), 32, 0.9), vtx(float64(X0*TS), base+hi, zf, 0, 32, 0.9), topTex, e.ModeOpaque)
+	ms.quad(vtx(float64(X0*TS), base+hi, zf-backLip, 0, 0, 0.9), vtx(float64((X1+1)*TS), base+hi, zf-backLip, float64(b.W*16), 0, 0.9),
+		vtx(float64((X1+1)*TS), base+hi, zf, float64(b.W*16), 3, 0.9), vtx(float64(X0*TS), base+hi, zf, 0, 3, 0.9), topTex, e.ModeOpaque)
 	bw := backWall3D(b)
 	if bw != nil {
 		x0, x1 := float64((X0+1)*TS), float64(X1*TS)
 		ms.quad(vtx(x0, base+hi, zf, 0, 0, shSouth), vtx(x1, base+hi, zf, float64(bw.W), 0, shSouth), vtx(x1, base, zf, float64(bw.W), float64(bw.H), shSouth), vtx(x0, base, zf, 0, float64(bw.H), shSouth), bw, e.ModeOpaque)
 	}
-	// other walls: side columns and partitions full height, the front row a sill
+	// the corners of the back wall, where the low side walls meet it
+	hv := hi / kV
+	for _, cx := range []float64{float64(X0 * TS), float64(X1 * TS)} {
+		ms.quad(vtx(cx, base+hi, zf, 0, 64-hv, shSouth*0.85), vtx(cx+TS, base+hi, zf, 16, 64-hv, shSouth*0.85), vtx(cx+TS, base, zf, 16, 64, shSouth*0.85), vtx(cx, base, zf, 0, 64, shSouth*0.85), in, e.ModeOpaque)
+	}
+	// other walls: the outer sides and front are a low sill so the whole
+	// room shows; partitions inside stand full height
 	for ty := Y0 + 2; ty <= Y1; ty++ {
 		for tx := X0; tx <= X1; tx++ {
 			if m.At(tx, ty) != TWall {
 				continue
 			}
 			h := hi
-			if ty == Y1 {
+			if ty == Y1 || tx == X0 || tx == X1 {
 				h = stub
 			}
 			x0, x1 := float64(tx*TS), float64(tx*TS+TS)

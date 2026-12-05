@@ -81,6 +81,9 @@ func (g *Game) updateCamera(dt float64) {
 	tx, ty := p.X, p.Y-16
 	tx += p.AimX * 26
 	ty += p.AimY * 18
+	if b := g.playerBuilding(); b != nil && !p.Map.Indoor && b.Map == p.Map {
+		tx, ty = roomFraming(b, tx, ty, c.Zoom)
+	}
 	if !c.init {
 		c.X, c.Y = tx, ty
 		c.init = true
@@ -109,6 +112,30 @@ func (g *Game) updateCamera(dt float64) {
 		c.sx, c.sy = 0, 0
 	}
 	w.Shake = math.Max(0, w.Shake-dt*18)
+}
+
+// roomFraming: inside a building the camera frames the room the way a
+// handheld frames an interior map: centred when the room fits on screen,
+// otherwise kept from showing more of the outside than it must.
+func roomFraming(b *Building, tx, ty, zoom float64) (float64, float64) {
+	vw := float64(ScreenW) / zoom
+	vz := float64(ScreenH) / zoom / math.Sin(camPitch)
+	x0, x1 := float64(b.X*TS), float64((b.X+b.W)*TS)
+	if x1-x0 <= vw-TS {
+		tx = (x0 + x1) / 2
+	} else {
+		tx = e.Clamp(tx, x0+vw/2-TS/2, x1-vw/2+TS/2)
+	}
+	// the back wall stands up out of the floor's top edge
+	z0 := float64(b.Y*TS) - 2*storyH/math.Sin(camPitch)
+	z1 := float64((b.Y+b.H)*TS) + 8
+	lz := ty + 16
+	if z1-z0 <= vz {
+		lz = (z0 + z1) / 2
+	} else {
+		lz = e.Clamp(lz, z0+vz/2, z1-vz/2)
+	}
+	return tx, lz - 16
 }
 
 // ambient returns the light colour for a map at the current time.
