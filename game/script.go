@@ -812,6 +812,56 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.Cam.init = false
 		ticks(30)
 		shot("w2_funeral")
+	case "works":
+		// the works page, the road lamps built, the shrine
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Hour() < 10 {
+			w.Step(1.0 / 60)
+		}
+		p.Inv.Add(IIronIngot, 2)
+		p.Inv.Add(IFirewood, 3)
+		wm := &WorksMenu{}
+		wm.msg = w.GiveToWorks(p)
+		g.UI.open(wm)
+		ticks(2)
+		shot("v1_works_menu")
+		g.UI.reset()
+		wk := w.currentWork()
+		for id, n := range workDefFor(wk.Key).Needs {
+			wk.Have[id] = n
+		}
+		w.finishWork(wk)
+		for w.Hour() < 21.5 {
+			w.Step(1.0 / 60)
+		}
+		pl := wk.Placed[1]
+		x, y := tileCenter(pl[0], pl[1]+2)
+		w.Teleport(p, w.Over, x, y)
+		g.Cam.init = false
+		ticks(40)
+		shot("v2_road_lamps")
+		for !w.currentWorkIs("flowers") {
+			cw := w.currentWork()
+			for id, n := range workDefFor(cw.Key).Needs {
+				cw.Have[id] = n
+			}
+			w.finishWork(cw)
+		}
+		for _, x := range w.Works {
+			if x.Key == "shrine" && len(x.Placed) > 0 {
+				sx, sy := tileCenter(x.Placed[0][0], x.Placed[0][1]+2)
+				w.Teleport(p, w.Over, sx, sy)
+				p.Dir = DirUp
+			}
+		}
+		g.Cam.init = false
+		ticks(40)
+		shot("v3_shrine")
 	case "insects":
 		// summer: butterflies by day, moths and glow-worms by night, the log
 		pd := NewPlayerData()

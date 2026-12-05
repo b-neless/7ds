@@ -2369,6 +2369,13 @@ type NoticeMenu struct{}
 func (m *NoticeMenu) Name() string { return "notices" }
 func (m *NoticeMenu) Update(g *Game) bool {
 	in := g.In
+	if in.Pressed(e.ALeft) || (in.MouseClicked(0) && mouseIn(g, 126, 288, 140, 16)) {
+		in.Consume(e.ALeft)
+		in.ConsumeMouse(0)
+		g.UI.close(m)
+		g.UI.open(&WorksMenu{})
+		return false
+	}
 	if g.W.Realm != nil && (in.Pressed(e.ARight) || (in.MouseClicked(0) && mouseIn(g, 380, 288, 140, 16))) {
 		in.Consume(e.ARight)
 		in.ConsumeMouse(0)
@@ -2417,6 +2424,9 @@ func (m *NoticeMenu) Draw(g *Game, fb *Img) {
 			break
 		}
 	}
+	fb.FillRect(126, 288, 140, 16, uiGold)
+	fb.RectLine(126, 288, 140, 16, uiDark)
+	fb.TextCentered(196, 292, "< Village works", uiInk, 1)
 	if w.Realm != nil {
 		fb.FillRect(380, 288, 140, 16, uiGold)
 		fb.RectLine(380, 288, 140, 16, uiDark)

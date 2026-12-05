@@ -85,6 +85,7 @@ type PlayerData struct {
 	TaxLate, TaxBarred                              bool           `json:",omitempty"`
 	PickedBld                                       int            `json:",omitempty"` // a door you picked tonight (building ID+1)
 	PickedUntil                                     float64        `json:",omitempty"`
+	ShrineDay                                       int            `json:",omitempty"` // last prayer at the wayside shrine (+1)
 	FestEntered                                     int            `json:",omitempty"`
 	FestWins                                        int            `json:",omitempty"`
 	PowerCD, PowerT, Ward                           float64
@@ -483,6 +484,8 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		if w.ownsWardrobe(a, o) {
 			return "Change your clothes"
 		}
+	case OShrine:
+		return "Pray at the shrine"
 	case OMailbox:
 		if n := len(w.postWaiting()); n > 0 {
 			return fmt.Sprintf("Check the post (%d)", n)
@@ -596,6 +599,8 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		return "notices"
 	case OMailbox:
 		return "post"
+	case OShrine:
+		return w.PrayAtShrine(a)
 	case OWardrobe:
 		if w.ownsWardrobe(a, o) {
 			return "wardrobe"

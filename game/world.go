@@ -322,11 +322,12 @@ const (
 	ODig
 	OForage
 	OMailbox
+	OShrine
 	NumObjKinds
 )
 
 var objNames = map[ObjKind]string{
-	OForage: "Forage", OMailbox: "Post box",
+	OForage: "Forage", OMailbox: "Post box", OShrine: "Wayside shrine",
 	OTree: "Tree", OBush: "Bush", ORock: "Boulder", OOre: "Ore vein", OStump: "Stump", OWell: "Well", OStall: "Market stall",
 	OCrate: "Crate", OBarrel: "Barrel", OBench: "Bench", OSign: "Signpost", ONotice: "Notice board", ODummy: "Training dummy",
 	OBed: "Bed", OTable: "Table", OChair: "Chair", OStool: "Stool", OCounter: "Counter", OKeg: "Keg", OHearth: "Hearth",
@@ -466,6 +467,7 @@ type World struct {
 	Cases          []*Case
 	Allotment      [4]int // the village allotment: x, y, w, h
 	Ceremonies     []*Ceremony
+	Works          []*Work // the village's projects (see works.go)
 	Crime          *CrimeState
 	Quests         []*Quest
 	Parts          []*Particle
