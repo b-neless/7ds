@@ -299,6 +299,9 @@ func (w *World) Step(dt float64) {
 	if int(w.Hour()) != hour && int(w.Hour()) == 9 {
 		w.happeningsDay()
 	}
+	if int(w.Hour()) != hour && int(w.Hour()) == 6 {
+		w.crowsDay() // first light
+	}
 	if int(w.Hour()) != hour && w.Player != nil && w.Player.Name != "" {
 		w.scanForRequests()
 	}
@@ -330,6 +333,7 @@ func (w *World) Step(dt float64) {
 		w.stallTick()
 		w.updateCarcasses(1)
 		w.moonHowls()
+		w.updateCrows()
 	}
 	w.ceremoniesTick()
 	w.updateRare(dt)
@@ -912,6 +916,9 @@ func (g *Game) UseItem(id ItemID) {
 		return
 	case id == IBedroll:
 		w.Toast(w.UnrollBedroll(a), 0xd0e0c0)
+		return
+	case id == IScarecrow:
+		w.Toast(w.PutUpScarecrow(a), 0xd0e0c0)
 		return
 	case id == IBugNet:
 		if msg := w.SwingNet(a); msg != "" {

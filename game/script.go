@@ -956,6 +956,32 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.Cam.init = false
 		ticks(30)
 		shot("c1_garden_crops")
+		// first light: the crows come down; then a scarecrow
+		w.Teleport(p, w.Over, x, y+8*TS)
+		for k := 0; k < 30; k++ {
+			w.crowsDay()
+			found := false
+			for _, o := range w.Over.Objects {
+				if o.Kind == OCrow {
+					found = true
+				}
+			}
+			if found {
+				break
+			}
+		}
+		w.Teleport(p, w.Over, x-5*TS, y-2*TS)
+		p.Dir = DirRight
+		g.Cam.init = false
+		ticks(30)
+		shot("c2_crows_in_the_rows")
+		p.Inv.Add(IScarecrow, 1)
+		w.Teleport(p, w.Over, x, y)
+		p.Dir = DirRight
+		w.PutUpScarecrow(p)
+		p.Dir = DirUp
+		ticks(30)
+		shot("c3_scarecrow")
 	case "ballad":
 		// Lark sings about you at the Kettle
 		pd := NewPlayerData()

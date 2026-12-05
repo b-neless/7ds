@@ -164,6 +164,7 @@ const (
 	ILegendPike
 	IBedroll
 	ICheese
+	IScarecrow
 	NumItems
 )
 
