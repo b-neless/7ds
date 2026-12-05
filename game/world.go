@@ -527,6 +527,7 @@ type World struct {
 	picnics        map[*Building]*Object // blankets out on the meadow
 	banks          []paddleBank          // the banks of the shallows, for paddling
 	derby          *derbyState           // the Wend Derby, on its day
+	Eco            *Eco                  // the country's animals (ecoworld.go)
 	galeDay        int                   // the last day (day+1) a gale blew
 	lastWatch      float64               // the clock when the watch last called the hour
 	Grinder        *Actor                // the knife-grinder, on his day

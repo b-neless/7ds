@@ -138,15 +138,17 @@ type SaveData struct {
 	Flock       bool            `json:",omitempty"` // saved since Gil kept sheep
 	Flood       int             `json:",omitempty"` // the Wend in flood till this day (day+1)
 	HayDay      int             `json:",omitempty"` // the hay meadow last mown (day+1)
-	Happening   *Happening      `json:",omitempty"`
-	Legend      int             `json:",omitempty"` // 1 caught, 2 hung at the Kettle
-	CartsSaved  bool            `json:",omitempty"`
-	BoatsSaved  bool            `json:",omitempty"`
-	PetsSaved   bool            `json:",omitempty"`
-	Ancestors   []Ancestor      `json:",omitempty"`
-	Stars       [][2]int        `json:",omitempty"`
-	StartPop    int             `json:",omitempty"`
-	FestJudged  int             `json:",omitempty"`
+	EcoZ        []byte          `json:",omitempty"` // the country's animals (gzipped JSON EcoSave)
+	eco         *EcoSave
+	Happening   *Happening `json:",omitempty"`
+	Legend      int        `json:",omitempty"` // 1 caught, 2 hung at the Kettle
+	CartsSaved  bool       `json:",omitempty"`
+	BoatsSaved  bool       `json:",omitempty"`
+	PetsSaved   bool       `json:",omitempty"`
+	Ancestors   []Ancestor `json:",omitempty"`
+	Stars       [][2]int   `json:",omitempty"`
+	StartPop    int        `json:",omitempty"`
+	FestJudged  int        `json:",omitempty"`
 	DayOffset   int
 	History     []*HistEntry
 	Realm       *Realm
@@ -233,6 +235,13 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Flock = true
 	sd.Flood = w.FloodUntil
 	sd.HayDay = w.HayDay
+	if w.Eco != nil {
+		z, err := packEco(w.Eco.save())
+		if err != nil {
+			return nil, err
+		}
+		sd.EcoZ = z
+	}
 	sd.Happening = w.Happening
 	if w.LegendCaught {
 		sd.Legend = 1
@@ -281,6 +290,9 @@ func readSave(path string) (*SaveData, error) {
 	}
 	if sd.Version > SaveVersion {
 		return nil, fmt.Errorf("save is from a newer version (%d)", sd.Version)
+	}
+	if _, err := sd.ecoData(); err != nil {
+		return nil, fmt.Errorf("corrupt save: %w", err)
 	}
 	return sd, nil
 }
@@ -576,6 +588,11 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.ensureMailbox()
 	w.FloodUntil = sd.Flood
 	w.HayDay = sd.HayDay
+	es, err := sd.ecoData()
+	if err != nil {
+		return err
+	}
+	w.loadEco(es)
 	w.Ceremonies = sd.Ceremonies
 	w.Works = sd.Works
 	w.Visit = sd.Visit

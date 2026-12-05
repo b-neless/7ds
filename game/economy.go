@@ -229,6 +229,7 @@ func (w *World) newDay() {
 	w.apprenticeshipsDay()
 	w.birthdaysDay()
 	w.spawnForage()
+	w.ecoDay()
 	if w.galeDay > 0 && w.galeDay == w.today1()-1 {
 		w.windfall() // branches down all through the woods
 	}

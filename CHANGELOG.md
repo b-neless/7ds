@@ -2,6 +2,14 @@
 
 ## 0.3.0-pre — the living realm
 
+Living ecology (new, in progress)
+- Every wild animal in the valley and the ten lands around it is now a lasting record: species, sex, birthday, mother and father, home, body condition, injuries, illness, learned caution, pack, and six inherited traits (size, speed, fertility, resistance, coat, boldness) with rare markings. Nothing is created to fill a gap: every animal after the founding is born to a mother that lived, and the dead stay dead.
+- Eight species to start (rabbit, roe deer, wild boar, grey wolf, red fox, hedgehog, mallard, and field voles counted as a swarm), each with its own food, breeding season, gestation or eggs, litter size, weaning, maturity, lifespan, crowding and diseases. Grass, browse, insects and pond weed grow by season on the real land; deer, boar and rabbits eat it down and starve or move on when it runs short.
+- Wolves live in packs with a breeding pair, hold dens, hunt deer, boar and rabbits by preference (taking the young, old and weak more often), scavenge carcasses, and found new packs only where the woods and game will hold them; lone wolves roam, follow howling and join packs. Foxes hunt alone, raid duck nests and eat voles. Young disperse when grown; ducks leave frozen water and come back in spring; hedgehogs sleep through the winter in their nests, and some never wake.
+- Dens, warrens, setts and nests are permanent homes that are dug, used, inherited and abandoned. Outbreaks of sickness strike crowded populations. Local, regional and global extinction are real and permanent; the country's own log records them.
+- The country runs four years before the story starts, steps a day at a time with the world, and is saved with the game (compressed; a damaged record is refused, never loaded as an empty country; older saves grow a country anew). `go run ./cmd/ecosim` runs it alone for centuries.
+- Not yet visible: the valley's rabbits, deer, boar, wolves, hedgehogs and ducks are still the older wildlife; the next step puts these records on the map.
+
 Art study (new)
 - ART_STUDY.md: measured comparison against genuine Diamond/Pearl captures (which references were and weren't available, character proportions, camera and tile projection, tall grass, water), the changes made and what is still different.
 - Master character (Rowan) rebuilt to the measured proportions in all four facings with stand and step frames; egg-shaped heads, 2×3 eyes, a short body; walk frames follow distance travelled with a pixel of lift on each step. Every villager's head and body uses the same construction.

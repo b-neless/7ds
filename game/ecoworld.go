@@ -1,0 +1,214 @@
+package game
+
+import (
+	"bytes"
+	"compress/gzip"
+	"encoding/json"
+	"fmt"
+	"io"
+	"sync"
+)
+
+// The ecology in the world: grown once per world seed (the first time the
+// country's animals are wanted), stepped a day at a time as the world's
+// days pass, and saved with the game.
+
+// ecoCache keeps a freshly grown country per seed and map, so worlds made
+// from the same seed (tests, a new game after a quit) needn't grow it again.
+var ecoCache = struct {
+	sync.Mutex
+	m map[uint64]*Eco
+}{m: map[uint64]*Eco{}}
+
+// treesOfMap: every tree on a map, felled ones included (they're skipped
+// when the country is measured).
+func treesOfMap(m *Map) []*Object {
+	var out []*Object
+	for _, o := range m.Objects {
+		if o.Kind == OTree {
+			out = append(out, o)
+		}
+	}
+	return out
+}
+
+// eco: the world's animals, grown if they haven't been yet.
+func (w *World) eco() *Eco {
+	if w.Eco != nil {
+		return w.Eco
+	}
+	ecoCache.Lock()
+	base := ecoCache.m[w.Seed]
+	if base == nil {
+		base = newEco(w.Over, treesOfMap(w.Over), w.Seed, 0)
+		ecoCache.m[w.Seed] = base
+	}
+	w.Eco = base.clone()
+	ecoCache.Unlock()
+	w.attachEco()
+	return w.Eco
+}
+
+// attachEco links the ecology to this world's map.
+func (w *World) attachEco() {
+	ec := w.Eco
+	ec.index()
+	ec.place = w.placeAnimalHome
+	ec.unplace = w.unplaceAnimalHome
+}
+
+// ecoDay brings the animals up to today.
+func (w *World) ecoDay() {
+	ec := w.eco()
+	for ec.Day < w.dayIndex()+ec.Epoch {
+		ec.Step()
+	}
+}
+
+// placeAnimalHome / unplaceAnimalHome: a home's place on the map (filled in
+// by the live layer).
+func (w *World) placeAnimalHome(h *AnimalHome)   {}
+func (w *World) unplaceAnimalHome(h *AnimalHome) {}
+
+// clone: a deep copy, so one grown country can seed many worlds.
+func (ec *Eco) clone() *Eco {
+	c := &Eco{Day: ec.Day, Epoch: ec.Epoch, Rng: ec.Rng, NextID: ec.NextID, Extinct: map[string]int{}, Gone: map[string]int{}}
+	for k, v := range ec.Extinct {
+		c.Extinct[k] = v
+	}
+	for k, v := range ec.Gone {
+		c.Gone[k] = v
+	}
+	c.Log = append([]string(nil), ec.Log...)
+	for _, r := range ec.Regions {
+		nr := *r
+		nr.Agg = append([]float64(nil), r.Agg...)
+		nr.Sick = append([]int32(nil), r.Sick...)
+		nr.Near = append([]int(nil), r.Near...)
+		c.Regions = append(c.Regions, &nr)
+	}
+	c.Animals = make([]*Animal, 0, len(ec.Animals))
+	for _, a := range ec.Animals {
+		na := *a
+		c.Animals = append(c.Animals, &na)
+	}
+	for _, h := range ec.Homes {
+		nh := *h
+		c.Homes = append(c.Homes, &nh)
+	}
+	for _, y := range ec.History {
+		ny := *y
+		c.History = append(c.History, &ny)
+	}
+	if ec.year != nil {
+		ny := *ec.year
+		c.year = &ny
+	}
+	c.index()
+	return c
+}
+
+// EcoSave: the country's animals in a save.
+type EcoSave struct {
+	Day     int
+	Epoch   int
+	Rng     uint64
+	NextID  int32
+	Regions []EcoRegionSave
+	Animals []*Animal
+	Homes   []*AnimalHome
+	History []*EcoYear
+	Year    *EcoYear
+	Extinct map[string]int
+	Gone    map[string]int
+	Log     []string
+}
+
+// EcoRegionSave: a region's food and troubles (its lie of the land comes
+// from the map).
+type EcoRegionSave struct {
+	Grass, Browse, Bugs, Pond, Carrion float64
+	Agg                                []float64
+	Sick                               []int32
+	Meadow, Forest, Water, Garden      float64
+}
+
+func (ec *Eco) save() *EcoSave {
+	s := &EcoSave{Day: ec.Day, Epoch: ec.Epoch, Rng: ec.Rng.S, NextID: ec.NextID, Animals: ec.Animals, Homes: ec.Homes, History: ec.History,
+		Year: ec.year, Extinct: ec.Extinct, Gone: ec.Gone, Log: ec.Log}
+	for _, r := range ec.Regions {
+		s.Regions = append(s.Regions, EcoRegionSave{Grass: r.Grass, Browse: r.Browse, Bugs: r.Bugs, Pond: r.Pond, Carrion: r.Carrion,
+			Agg: r.Agg, Sick: r.Sick, Meadow: r.Meadow, Forest: r.Forest, Water: r.Water, Garden: r.Garden})
+	}
+	return s
+}
+
+// loadEco: the animals as they were saved, on this world's land.
+func (w *World) loadEco(s *EcoSave) {
+	if s == nil {
+		w.Eco = nil // an older save: the country grows anew
+		return
+	}
+	ec := &Eco{Day: s.Day, Epoch: s.Epoch, NextID: s.NextID, Animals: s.Animals, Homes: s.Homes, History: s.History, year: s.Year,
+		Extinct: s.Extinct, Gone: s.Gone, Log: s.Log}
+	ec.Rng.S = s.Rng
+	ec.Regions = buildRegions(w.Over, treesOfMap(w.Over))
+	for i, rs := range s.Regions {
+		if i >= len(ec.Regions) {
+			break
+		}
+		r := ec.Regions[i]
+		r.Grass, r.Browse, r.Bugs, r.Pond, r.Carrion = rs.Grass, rs.Browse, rs.Bugs, rs.Pond, rs.Carrion
+		if len(rs.Agg) == len(Species) {
+			r.Agg = rs.Agg
+		}
+		if len(rs.Sick) == len(Species) {
+			r.Sick = rs.Sick
+		}
+		if !r.Valley {
+			r.Meadow, r.Forest, r.Water, r.Garden = rs.Meadow, rs.Forest, rs.Water, rs.Garden
+		}
+	}
+	if ec.Extinct == nil {
+		ec.Extinct = map[string]int{}
+	}
+	if ec.Gone == nil {
+		ec.Gone = map[string]int{}
+	}
+	w.Eco = ec
+	w.attachEco()
+}
+
+// packEco / ecoData: the animals go into a save gzipped (thousands of
+// records); a damaged blob is an error, never a quietly empty country.
+func packEco(s *EcoSave) ([]byte, error) {
+	var buf bytes.Buffer
+	zw := gzip.NewWriter(&buf)
+	if err := json.NewEncoder(zw).Encode(s); err != nil {
+		return nil, err
+	}
+	if err := zw.Close(); err != nil {
+		return nil, err
+	}
+	return buf.Bytes(), nil
+}
+
+func (sd *SaveData) ecoData() (*EcoSave, error) {
+	if sd.eco != nil || len(sd.EcoZ) == 0 {
+		return sd.eco, nil
+	}
+	zr, err := gzip.NewReader(bytes.NewReader(sd.EcoZ))
+	if err != nil {
+		return nil, fmt.Errorf("animal records: %w", err)
+	}
+	b, err := io.ReadAll(zr)
+	if err != nil {
+		return nil, fmt.Errorf("animal records: %w", err)
+	}
+	es := &EcoSave{}
+	if err := json.Unmarshal(b, es); err != nil {
+		return nil, fmt.Errorf("animal records: %w", err)
+	}
+	sd.eco = es
+	return es, nil
+}

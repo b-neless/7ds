@@ -218,6 +218,13 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | No grinder in the rain | `TestNoGrinderInRain` | **Passed** |
 | Gossip is overheard from 3 tiles but not 9, from 5.5 while sneaking, flagged when about you, resented at their elbow, and both overheard and told rumours appear on the Rumours page | `TestOverhearingGossip` | **Passed** |
 | A birth schedules a naming with a letter and the crier; on the day the family and priest are at the altar, and the player's attendance is noted | `TestNamingDay` | **Passed** |
+| Every animal born after the founding has a real mother of its own species, born before it, and a father that is male | `TestEcoEveryAnimalHasParents` | **Passed** |
+| Rabbits killed in one region never come back alive; nothing is recreated to fill the gap | `TestEcoNoRespawn` | **Passed** |
+| Kill every wolf: none ever return and the wolf is recorded extinct | `TestEcoExtinctionIsFinal` | **Passed** |
+| Young inherit their mother's size closely (traits are inherited, not rolled) | `TestEcoInheritance` | **Passed** |
+| Three boar left alone stay a small fragile population; rabbits halved recover within fifteen years | `TestEcoSmallPopulationsAreFragile` | **Passed** |
+| Seeds 777 and 2 keep every species alive for a century with nobody touching them | `TestEcoCenturyBalance` | **Passed** |
+| The ecology saves and loads with identical populations, keeps running, refuses a damaged record and grows anew for an older save | `TestEcoSaveLoad` | **Passed** |
 | Hedgehogs come out near home gardens at a summer dusk, go in the codex, roll into a still ball when the player is close, are gone by noon and stay in during winter | `TestHedgehogsAtDusk` | **Passed** |
 | Red sky before fair, watery before wet, red dawn on a wet day; swallows low before rain and high when fair; the sayings are taught and shown in the codex | `TestWeatherLore` | **Passed** |
 | No worms in winter | `TestNoWormsDry` | **Passed** |
