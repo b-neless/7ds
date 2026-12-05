@@ -43,6 +43,9 @@ func TestNamingDay(t *testing.T) {
 			if a.NPC != nil && a.NPC.Act != nil && a.NPC.Act.Label == "at a naming" && w.BuildingAt(a.Map, a.X, a.Y) == ch {
 				at[a.Name] = true
 			}
+			if a == baby && a.CarriedBy != nil && w.BuildingAt(a.Map, a.X, a.Y) == ch {
+				at[a.Name] = true // in a parent's arms at the naming
+			}
 		}
 	}
 	if !at["Elsie Ironvale"] || !at["Bram Ironvale"] || !at["Brother Aldo"] || !at[baby.Name] {

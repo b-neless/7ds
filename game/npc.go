@@ -158,6 +158,7 @@ type Event struct {
 }
 
 type NPC struct {
+	taken       int                // a carried child's parents: 1 looking for them, 2 raised the alarm
 	Langs       map[string]float64 `json:",omitempty"` // tongues known (nil: Common only, or by role)
 	ctxWho      int                // who the player was just talking about (for "he", "she")
 	ctxT        float64            // when

@@ -86,6 +86,7 @@ type Actor struct {
 	Hauling        *Object // a prop held in both arms
 	CarryingActor  *Actor  // a person over the shoulder
 	CarriedBy      *Actor
+	Cuddled        bool // in someone's arms willingly (a small animal or child: cuddle.go)
 	Downed         bool // at 0 HP in a non-lethal fight: crawling, can be gripped
 	DownT          float64
 	Restrained     bool

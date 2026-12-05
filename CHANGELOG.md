@@ -44,6 +44,12 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Picking up the little ones (new)
+- Grip (G) now lifts a small animal or a small child into your arms, if they'll let you. Your own cat or dog settles in your arms once it trusts you; a stray cat claws and bolts, a stray dog backs off growling, a hen flaps out of your hands, a wild rabbit kicks free, a duck won't be caught, and a hedgehog curls up into a prickly ball you can carry. Lift a lamb or a kid and its mother bleats after you; lift someone else's and they'll tell you to mind it.
+- Children under six: your own come to you gladly; another family's only if they know you well, or with a parent close by who trusts you and says so. A familiar carrier comforts a child, and a tired one dozes off in your arms; a stranger's arms make them fret. Carry a child out of their parents' sight and the parents come after you; take them off further and it's a child taken: the family raise the alarm and the Wardens hear of it. (All kept abstract.)
+- With someone in your arms you walk slower, can't swing a weapon, block or cast, and can't jump, climb or swim. Grip again to set them down, where they carry on as before. They're held at your chest, visibly.
+- Mothers and fathers in the village now carry their babies about, and set them down when they sleep or work.
+
 Rare gifts (new)
 - Beyond the Seven Threads a few people have something else. About one in forty is born with a rare gift; a villager with one may teach it to a very close friend over three sittings on different days ("teach me your gift"); SIN can grant them. Your gifts are on the character sheet.
 - Beastspeech: hold Insight near an animal to feel what it feels (frightened, hungry, wary of people, fond of you, weary...), read from the creature's actual state. It never makes an animal do anything.

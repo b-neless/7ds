@@ -406,7 +406,22 @@ func (g *Game) drawCarried3(s *scene3, a *Actor, bx, by int, d float64) {
 		img := art.Frames[0]
 		s.r.Sprite(img, bx-img.W/2, by-a.Sheet.H-img.H+8, d*0.995, e.SpriteOpt{})
 	}
-	if a.CarryingActor != nil && a.CarryingActor.Sheet != nil {
+	if c := a.CarryingActor; c != nil && c.Cuddled {
+		// in the arms, at the chest
+		var img *Img
+		if c.Sheet != nil {
+			img = c.Sheet.Frame(AnIdle, DirDown, 0, HNone)
+			img = halfImg(img, false)
+		} else if f := g.actorFrame(c); f != nil {
+			img = halfImg(f, false)
+		}
+		if img != nil {
+			// part of the carrier's upright plane, a hair in front of it,
+			// held against the chest
+			top := by - a.Sheet.H*36/100 - img.H/2
+			s.r.Sprite(img, bx-img.W/2, top, d, e.SpriteOpt{Upright: &s.cam, BaseRow: by - top, DepthBias: 0.004})
+		}
+	} else if a.CarryingActor != nil && a.CarryingActor.Sheet != nil {
 		img := a.CarryingActor.Sheet.Frame(AnKO, DirDown, 0, HNone)
 		s.r.Sprite(img, bx-img.W/2, by-a.Sheet.H-img.H/2+6, d*0.995, e.SpriteOpt{})
 	}

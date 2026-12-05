@@ -1627,6 +1627,26 @@ func RunScript(g *Game, name string, shot func(string)) error {
 			ticks(3)
 			shot("wi5_speaking")
 			g.UI.reset()
+			// a cat in your arms, a baby in her mother's
+			cat := w.SpawnPet(m, p.X+16, p.Y, PetCat, 0)
+			cat.Pet.Owner, cat.Pet.Trust = p.ID, 60
+			w.LiftLittle(p, cat)
+			var mother, father *Actor
+			for _, a := range w.Actors {
+				if a.NPC != nil && a.NPC.Spouse != 0 && a.NPC.Pron == "she" && w.AgeOf(a) < 45 {
+					mother, father = a, w.actorByID(a.NPC.Spouse)
+					break
+				}
+			}
+			if mother != nil && father != nil {
+				baby := w.Birth(mother, father)
+				w.Teleport(mother, m, p.X+3*TS, p.Y)
+				w.Teleport(baby, m, p.X+3*TS, p.Y+8)
+				mother.NPC.Act, mother.Sleeping = nil, false
+				w.cuddleTick()
+			}
+			ticks(10)
+			shot("wi6_carrying")
 		}
 	case "build":
 		// build mode: the panel, a fence going up beside another, and a

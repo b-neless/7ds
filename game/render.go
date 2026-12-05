@@ -716,7 +716,17 @@ func (g *Game) drawCarried(view *Img, a *Actor, vx0, vy0 int) {
 		img := art.Frames[0]
 		view.Draw(img, ap(a.X)-img.W/2-vx0, ap(a.Y)-a.Sheet.H-img.H+8-vy0)
 	}
-	if a.CarryingActor != nil && a.CarryingActor.Sheet != nil {
+	if c := a.CarryingActor; c != nil && c.Cuddled {
+		var img *Img
+		if c.Sheet != nil {
+			img = halfImg(c.Sheet.Frame(AnIdle, DirDown, 0, HNone), false)
+		} else if f := g.actorFrame(c); f != nil {
+			img = halfImg(f, false)
+		}
+		if img != nil {
+			view.Draw(img, ap(a.X)-img.W/2-vx0, ap(a.Y)-a.Sheet.H*36/100-img.H/2-vy0)
+		}
+	} else if a.CarryingActor != nil && a.CarryingActor.Sheet != nil {
 		c := a.CarryingActor
 		img := c.Sheet.Frame(AnKO, DirDown, 0, HNone)
 		view.Draw(img, ap(a.X)-img.W/2-vx0, ap(a.Y)-a.Sheet.H-img.H/2+6-vy0)

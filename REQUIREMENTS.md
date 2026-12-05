@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 134, Ongoing 4, Open 2088, Partial 1511.
+Totals: Done 136, Ongoing 4, Open 2082, Partial 1515.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -2929,16 +2929,16 @@ Totals: Done 134, Ongoing 4, Open 2088, Partial 1511.
 | WORLD | 46. Rare individual powers | Partial | Rare gifts are born to one in forty and held by the odd villager, who can hand them on to a close friend; no famous practitioners or lost knowledge yet |
 | WORLD | 47. No guaranteed player potential | Done | Character creation offers strong, modest, faint or no gift, and no gift gives other strengths; SIN can still set stats (TestMagicalGift) |
 | | **VOLUME V — PHYSICAL PICKING UP, CARRYING AND TRANSPORTATION** | | |
-| WORLD | 48. Universal carrying interactions | Open |  |
-| WORLD | 49. Visible carrying | Open |  |
-| WORLD | 50. Picking up small animals | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| WORLD | 51. Animal offspring | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| WORLD | 52. Carrying infants and toddlers | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| WORLD | 53. Caregiver recognition | Open |  |
-| WORLD | 54. Unauthorised removal | Open |  |
-| WORLD | 55. Carrying restrictions | Open |  |
-| WORLD | 56. Putting entities down | Open |  |
-| WORLD | 57. Carrying by NPCs | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| WORLD | 48. Universal carrying interactions | Partial | Small animals, young livestock, babies and small children, props, your furniture and downed people can be picked up; logs, stones and belongings carry in the bag (TestPickingUpLittleOnes) |
+| WORLD | 49. Visible carrying | Partial | Little ones are held at the chest, people over the shoulder, props in both arms, all drawn; no carrying on the back or in baskets yet |
+| WORLD | 50. Picking up small animals | Done | Answers by trust, ownership and kind: your own cat settles, a stray claws and bolts, a stray dog growls, a hen flaps free, a wild rabbit kicks free, a duck won't be caught, a hedgehog curls up (TestPickingUpLittleOnes) |
+| WORLD | 51. Animal offspring | Partial | Lambs and kids can be lifted; their mothers bleat and follow; they stay on the herdbook with their parents and needs; set down, they carry on |
+| WORLD | 52. Carrying infants and toddlers | Partial | Babies and children under six keep their identity, needs and family while carried; familiar arms comfort and a tired one sleeps; strangers' arms make them fret; parents carry their babies (TestPickingUpLittleOnes) |
+| WORLD | 53. Caregiver recognition | Partial | Children answer to parents and familiar people differently from strangers, comforted or fretting; no separation distress when apart without being carried |
+| WORLD | 54. Unauthorised removal | Partial | A child carried out of their parents' sight brings them after you; carried off further, it's a child taken: the family raise the alarm, it goes to the crime system, and they remember (abstract, TestPickingUpLittleOnes); no searches or rescue parties yet |
+| WORLD | 55. Carrying restrictions | Done | Carrying slows you by what it is, takes both hands (no weapon, block or casting), and stops jumping, climbing and swimming; one at a time (TestPickingUpLittleOnes) |
+| WORLD | 56. Putting entities down | Partial | Set down in front of you, animals and children carry on from there (a pet starts again from the new spot); positions of children and wild animals aren't kept across a save |
+| WORLD | 57. Carrying by NPCs | Partial | Parents carry their babies about and set them down to sleep or work; villagers carry goods and materials in deliveries; no pets or injured companions carried by NPCs yet |
 | | **VOLUME VI — COMPLETE BIRD ECOSYSTEMS** | | |
 | WORLD | 58. Substantial bird diversity | Partial | 31 kinds with their own food, habitat, nest, clutch, sitting time, broods, travels and enemies: sparrow, chaffinch, goldfinch, robin, blackbird, swallow, starling, woodpecker, blue tit, wood pigeon, dove, pheasant, partridge, quail, crow, raven, magpie, jay, kestrel, buzzard, falcon, eagle, tawny and barn owl, heron, kingfisher, goose, swan, gull, stork, crane (birds.go); no vultures, terns, pelicans, peacocks or parrots yet, as the realm has no coast, desert or jungle to hold them |
 | WORLD | 59. Bird habitats | Partial | Each kind's numbers in a land follow that land's woods, meadow, gardens, water and crags (the valley's cliffs measured from its tiles); there's no coast, desert or jungle in the realm yet |

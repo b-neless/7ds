@@ -31,6 +31,9 @@ func climbable(o *Object) (float64, bool) {
 
 // ClimbTree: up into the tree.
 func (w *World) ClimbTree(a *Actor, t *Object) string {
+	if a.CarryingActor != nil || a.Hauling != nil {
+		return "Not with your arms full."
+	}
 	h, ok := climbable(t)
 	if !ok {
 		return "Too slight to climb."

@@ -97,6 +97,9 @@ func (w *World) jumpReach(a *Actor, running bool) (float64, string) {
 
 // Jump: a jump from where you stand, the way you're facing.
 func (w *World) Jump(a *Actor, running bool) string {
+	if carryingLittle(a) {
+		return "Not with someone in your arms."
+	}
 	if a.hopDur > 0 || a.InTree != 0 {
 		return ""
 	}

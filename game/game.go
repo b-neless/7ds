@@ -376,6 +376,7 @@ func (w *World) Step(dt float64) {
 		w.fluxTick()
 		w.meetingsTick()
 		w.pilgrimTick()
+		w.cuddleTick()
 		if int(w.Clock)%60 == 0 {
 			w.birdFoodTick()
 		}
@@ -519,7 +520,14 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		w.DropProp(a, true)
 		return
 	}
-	// combat and casting first
+	// combat and casting first (not with your arms full)
+	if carryingLittle(a) && (in.Pressed(e.AAttack) || in.Pressed(e.ACast) || in.Pressed(e.ACast2) || in.Pressed(e.ABlock)) {
+		in.Consume(e.AAttack)
+		in.Consume(e.ACast)
+		in.Consume(e.ACast2)
+		in.Consume(e.ABlock)
+		w.Toast("Your arms are full. Set them down first (G).", 0xe0d0b0)
+	}
 	g.updatePlayerCombat(a, dt)
 	busy := a.Cb.AtkT > 0 || a.Cb.Dodge > 0 || a.Cb.Charging || a.Cb.Stun > 0 || a.hopDur > 0 || a.InTree != 0
 	if in.Pressed(e.AJump) {

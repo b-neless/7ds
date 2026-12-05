@@ -35,6 +35,12 @@ func (w *World) carrySpeed(a *Actor) float64 {
 	k := 0.72
 	if a.CarryingActor != nil {
 		k = 0.62
+		if carryingLittle(a) {
+			k = 0.9 // a cat or a hen
+			if a.CarryingActor.NPC != nil {
+				k = 0.8 // a child
+			}
+		}
 	}
 	if a.Big {
 		k += 0.25
@@ -85,6 +91,9 @@ func (g *Game) updateGrip(dt float64) {
 		}
 	case a.CarryingActor != nil:
 		g.gripHint = "[G] Put " + firstName(a.CarryingActor.Name) + " down"
+		if carryingLittle(a) {
+			g.gripHint = "[G] Set " + littleName(a.CarryingActor) + " down"
+		}
 	default:
 		fx, fy := dirVec(a.Dir)
 		px, py := a.X+fx*18, a.Y+fy*14
@@ -92,6 +101,11 @@ func (g *Game) updateGrip(dt float64) {
 			if t != a && t.Map == a.Map && !t.Removed && t.KO && t.CarriedBy == nil && t.Sheet != nil && dist(px, py, t.X, t.Y) < 40 {
 				g.gripHint = "[G] Hold to grip " + firstName(t.Name)
 				break
+			}
+		}
+		if g.gripHint == "" {
+			if t := w.littleAhead(a); t != nil {
+				g.gripHint = "[G] Pick up " + littleName(t)
 			}
 		}
 		if g.gripHint == "" {
@@ -112,7 +126,17 @@ func (g *Game) updateGrip(dt float64) {
 		w.DropProp(a, false)
 		return
 	case a.CarryingActor != nil:
+		if carryingLittle(a) {
+			w.SetDownLittle(a)
+			return
+		}
 		w.DropActor(a)
+		return
+	}
+	if t := w.littleAhead(a); t != nil {
+		if msg := w.LiftLittle(a, t); msg != "" {
+			w.Toast(msg, 0xf0e0c0)
+		}
 		return
 	}
 	fx, fy := dirVec(a.Dir)
@@ -458,7 +482,7 @@ func (w *World) followCarriers(dt float64) {
 			continue
 		}
 		t.X, t.Y, t.Map = a.X, a.Y-1, a.Map
-		if !t.KO && !t.Restrained {
+		if !t.KO && !t.Restrained && !t.Cuddled {
 			// awake: struggle
 			str := 0.25
 			if t.Big {
