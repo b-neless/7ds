@@ -861,6 +861,47 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(2)
 		shot("l1_write_letter")
 		g.UI.reset()
+	case "grinder":
+		// the knife-grinder's day in the square
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.SeasonDay() != grinderDay || w.Season() != 0 {
+			w.Clock += 1440
+		}
+		w.Clock = float64(int(w.Clock/1440))*1440 + 8.5*60
+		w.applySeason(true)
+		w.SetWeather(WClear)
+		w.Weather.Forced = true
+		w.Weather.Cloud = 0.2
+		for i := 0; i < 240*60; i++ {
+			w.Step(1.0 / 60)
+			if w.grindstone != nil && i%60 == 0 {
+				busy := 0
+				for c := range w.grindServed {
+					if c.NPC.Act != nil && c.NPC.Act.Label == "having a knife ground" && c.NPC.Act.I >= 2 {
+						busy++
+					}
+				}
+				if busy >= 2 {
+					break
+				}
+			}
+		}
+		if o := w.grindstone; o != nil {
+			w.Teleport(p, w.Over, o.X+2*TS, o.Y+2*TS)
+			p.Dir = DirLeft
+			g.Cam.init = false
+			ticks(40)
+			w.grindSparks(20)
+			ticks(3)
+			shot("gr1_knife_grinder")
+		} else {
+			fmt.Println("no grindstone")
+		}
 	case "evening":
 		// a summer evening sitting out, then the watch at midnight
 		pd := NewPlayerData()

@@ -112,6 +112,13 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 		add(fmt.Sprintf("Pay the hearth tax (%d gold)", p.P.taxOwed()), func() string { return w.PayTax(npc) })
 	}
 	o = append(o, w.serviceOptions(npc)...)
+	if npc == w.Grinder && w.grinderHere() {
+		if price, ids := w.grindPrice(p); len(ids) > 0 {
+			add(fmt.Sprintf("Sharpen my blades (%d coins)", price), func() string { return w.Grind(p, npc) })
+		} else {
+			add("Sharpen my blades", func() string { return w.Grind(p, npc) })
+		}
+	}
 	if n.Role == RoleSmith && !npc.Sleeping {
 		if price, ids := w.mendPrice(p); len(ids) > 0 {
 			add(fmt.Sprintf("Mend my gear (%d coins)", price), func() string { return w.Mend(p, npc) })

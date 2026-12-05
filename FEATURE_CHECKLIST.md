@@ -36,6 +36,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Sun-angle tree shadows, blob shadows | Done | |
 | Particles: smoke, embers, leaves, fireflies, birds, bats, splashes, sparks | Done | |
 | Worms and bait | Done | Rain brings up to eight worms around you (spring-autumn), gone two hours after; one baits each cast for better odds; hens eat them (TestWormsAfterRain, TestNoWormsDry) |
+| The knife-grinder | Done | Visiting tradesman on day 3 of each season (dry days), 9:00-16:00 at the square: grindstone with sparks; sharpens edged tools at about 55% of the smith's price, not hammers or picks; villagers queue and pay; carries realm news; crier and calendar; not saved (TestKnifeGrinderDay, TestNoGrinderInRain) |
 | Sitting out on the doorstep | Done | Fine evenings from spring to early autumn: villagers (older ones especially) sit beside their door, greet passers-by and neighbours, pipe smoke; not in rain, wind, fog, dark or winter (TestSittingOut) |
 | The night watch | Done | The night-shift Warden calls each hour from 22:00 to 05:00 with the handbell, with variants for weather, frost and wolves; heard from further off as a caption (TestNightWatchCalls) |
 | Autumn gales and windfall | Done | Autumn storms or wet high-wind days are gales: leaf storm and villager remarks; next morning about 14 fallen branches in the woods near the village, gathered as firewood by the player, Dorrin, villagers at leisure and children; they rot after 3 days (TestGaleWindfall, TestNoGaleOutOfSeason) |

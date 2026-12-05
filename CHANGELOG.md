@@ -41,6 +41,7 @@ The world lives
 - Blood on your clothes: a fight leaves its mark. Bloodied, you look it, people like you less, and they say so (Wardens want to know whose it is). Wash at the well, swim, stand in the rain or take a bath.
 - Lights at night: villagers out after dark carry a torch home (fewer on a bright full-moon night, all of them on a dark one), so you see lights moving through the village.
 - Well fed: a proper cooked meal stays with you for half a day. Stews and roasts are hearty (your wind comes back faster), broths and pottage warm you through in the cold, pies, tarts and cakes sweeten your temper (people warm to you), and fish suppers make the fish bite sooner. The latest meal is the one you feel; it shows in the status line and on the character sheet.
+- The knife-grinder: Wat Grindle comes on the third day of each season and grinds at the edge of the square, sparks flying. He sharpens swords, axes and spears for about half the smith's price, villagers queue with their knives, and he brings news from the road.
 - Sitting out: on fine evenings from spring to early autumn, villagers sit out by their front doors, greet passers-by, call to neighbours and smoke a pipe.
 - The night watch: the Warden on the night round calls the hours from ten until five ("Midnight, and all's well!"), changing the call for rain, snow, fog, frost or wolves.
 - Characters standing right in front of a wall are no longer cut off by it; people and standing props are now drawn as true vertical planes.

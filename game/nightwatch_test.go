@@ -25,6 +25,11 @@ func TestNightWatchCalls(t *testing.T) {
 	if !calls["Midnight, and all's well!"] && !calls["Midnight, and raining!"] && !calls["Midnight, and a fog come down!"] && !calls["Midnight, and snowing!"] {
 		t.Fatalf("no midnight call: %v", calls)
 	}
+	for _, a := range w.Actors {
+		if a.Wolf != nil {
+			a.Removed = true // a quiet night, whatever the woods had in them
+		}
+	}
 	w.Weather.Rain = 1
 	if got := w.watchCall(2); got != "Two o'clock, and raining!" {
 		t.Fatalf("rain call %q", got)

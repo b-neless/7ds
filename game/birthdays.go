@@ -114,6 +114,7 @@ func (w *World) calendarRows() []calEntry {
 		rows[i].day = i + 1
 	}
 	rows[4].notes = append(rows[4].notes, "Festival: "+FestivalNames[season])
+	rows[grinderDay-1].notes = append(rows[grinderDay-1].notes, "The knife-grinder comes")
 	if season == derbySeason {
 		rows[derbyDay-1].notes = append(rows[derbyDay-1].notes, "The Wend Derby (fishing)")
 	}

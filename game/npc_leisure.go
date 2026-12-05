@@ -61,6 +61,14 @@ func (w *World) planLeisure(a *Actor) *Activity {
 	if w.Season() == 2 && n.Role != RoleChild && !w.gale() && len(w.windfallLeft()) > 0 {
 		add(30+(1-tr.Social)*20, func() *Activity { return w.planWindfall(a, 3, "gathering windfall") }) // free firewood
 	}
+	if n.Role != RoleChild && w.grinderHere() && !w.grindServed[a] {
+		s := 15.0
+		switch n.Role {
+		case RoleCook, RoleInnkeeper, RoleBaker, RoleFarmer, RoleWoodcutter, RoleFisher:
+			s = 45 // the kitchen knife, the hatchet, the gutting knife
+		}
+		add(s, func() *Activity { return w.planGrinding(a) })
+	}
 	if n.Role != RoleChild && w.doorstepWeather() {
 		add(40+tr.Social*15+boolf(n.Role == RoleElder || n.Age > 45)*35, func() *Activity { return w.planDoorstep(a) })
 	}

@@ -72,6 +72,11 @@ func (w *World) crierNews() []string {
 			out = append(out, fmt.Sprintf("We bury %s %s, %s. Come and see them off.", c.Names, when, at))
 		}
 	}
+	if w.grinderToday() && w.Hour() < grinderTo {
+		out = append(out, "The knife-grinder's in the square today! Bring out your blunt blades!")
+	} else if w.SeasonDay() == grinderDay-1 {
+		out = append(out, "The knife-grinder's due tomorrow! Find your blunt knives!")
+	}
 	if w.derbyToday() && w.Hour() < derbyTo {
 		out = append(out, fmt.Sprintf("The Wend Derby today! Rods to the bridge, %d pennies to Wen Lo, weigh-in at two bells!", derbyFee))
 	} else if w.Season() == derbySeason && w.SeasonDay() == derbyDay-1 {
