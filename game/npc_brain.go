@@ -326,6 +326,11 @@ func (w *World) chooseActivity(a *Actor) {
 		}
 	}
 	if act == nil {
+		if v := w.visitFor(a); v != nil && !v.Told || v != nil && w.playerAtHome() {
+			act = w.planCall(a, v)
+		}
+	}
+	if act == nil {
 		switch blk {
 		case ActSleep:
 			act = w.planSleep(a)
@@ -382,6 +387,13 @@ func (w *World) reconsider(a *Actor) {
 	if cur.Kind != ActCeremony && cur.Kind != ActFlee && cur.Kind != ActRespond && w.activeCeremonyFor(a) != nil {
 		cur.Done = true
 		return
+	}
+	// calling on the player this evening
+	if cur.Kind != ActVisit && cur.Kind != ActCeremony && cur.Kind != ActFlee && cur.Kind != ActRespond && cur.Kind != ActWork {
+		if v := w.visitFor(a); v != nil && !v.Told {
+			cur.Done = true
+			return
+		}
 	}
 	// schedule changed (e.g. work hours ended)
 	switch cur.Kind {

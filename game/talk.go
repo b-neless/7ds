@@ -71,6 +71,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			return "#close"
 		})
 	}
+	if v := w.Visit; v != nil && v.Who == npc.ID && !v.Thanked && n.Act != nil && n.Act.Kind == ActVisit {
+		add("Thanks for coming by", func() string { return w.ThankVisitor(npc) })
+	}
 	if n.Role == RoleScholar && p.hasInsects() {
 		add("Sell insects to the Archive", func() string { return w.SellInsects(npc) })
 	}

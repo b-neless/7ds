@@ -183,6 +183,7 @@ func (w *World) newDay() {
 	w.petsDay()
 	w.horsesDay()
 	w.worksDay()
+	w.visitsDay()
 	w.casesDay()
 	w.apprenticeshipsDay()
 	w.birthdaysDay()

@@ -468,6 +468,7 @@ type World struct {
 	Allotment      [4]int // the village allotment: x, y, w, h
 	Ceremonies     []*Ceremony
 	Works          []*Work // the village's projects (see works.go)
+	Visit          *Visit  // a friend's call on the player this evening
 	Crime          *CrimeState
 	Quests         []*Quest
 	Parts          []*Particle
