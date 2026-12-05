@@ -495,9 +495,9 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 			speed *= 1.3
 		}
 		if a.Riding != nil {
-			speed = a.Speed * 1.85 // the horse does the work
+			speed = a.Speed * 1.85 * w.horseSpeed(a.Riding.Horse) // the horse does the work
 			if running {
-				speed = a.Speed * 2.3
+				speed = a.Speed * 2.3 * w.horseSpeed(a.Riding.Horse)
 				a.St = math.Min(a.MaxSt, a.St+dt*14) // and the running
 			}
 		}
@@ -785,9 +785,7 @@ func (g *Game) doInteract(it *Interactable) {
 	if it.Act != nil && it.Act.Horse != nil {
 		h := it.Act
 		if h.Horse.Owner == a.ID {
-			if msg := w.Mount(a, h); msg != "" {
-				w.Toast(msg, 0xe0e0e0)
-			}
+			g.UI.open(&HorseMenu{Horse: h})
 		} else {
 			w.Toast("You stroke the horse's neck. It snorts politely.", 0xe0e0e0)
 		}

@@ -812,6 +812,32 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.Cam.init = false
 		ticks(30)
 		shot("w2_funeral")
+	case "horsecare":
+		// your horse's menu after a brushing
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Hour() < 10 {
+			w.Step(1.0 / 60)
+		}
+		p.Coins = horsePrice
+		w.BuyHorse(w.ByName["Gil Barrow"])
+		h := w.myHorse()
+		x, y := tileCenter(60, 46)
+		w.Teleport(p, w.Over, x, y)
+		h.X, h.Y = x+24, y
+		p.Inv.Add(ICarrot, 2)
+		hm := &HorseMenu{Horse: h}
+		hm.msg = w.BrushHorse(p, h)
+		g.Cam.init = false
+		ticks(20)
+		g.UI.open(hm)
+		ticks(2)
+		shot("h1_horse_menu")
+		g.UI.reset()
 	case "gesture":
 		// the gesture menu, and a dance at the Kettle
 		pd := NewPlayerData()
