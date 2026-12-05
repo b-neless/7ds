@@ -139,6 +139,7 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Little happenings: lost ring and cat up a tree, saved | `TestLittleHappenings` | **Passed** |
 | Attire reactions: respect, wariness, charm and prices | `TestDressedTheirPart` | **Passed** |
 | Every item has a definition and an icon | `TestEveryItemHasAnIcon` | **Passed** |
+| A day and a half of village life with every new system active (house, post, horse, treasure hunt, friends): no panics, nobody off the map, nothing piling up, saves cleanly | `TestVillageLifeSoak` | **Passed** |
 | Wildlife art round-trips through the art kit | `TestWildArtRoundTrip` | **Passed** |
 
 ## Windows self-test (GitHub Actions, clean `windows-latest`)
