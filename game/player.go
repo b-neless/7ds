@@ -591,7 +591,7 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 	case OBellRope:
 		return "Ring the bell"
 	case OCampfire:
-		return "Rest by the fire"
+		return "By the fire"
 	case OKeg:
 		return "Pour a drink"
 	case OGarden:
@@ -778,11 +778,7 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		}
 		return "BONG! The whole village hears it."
 	case OCampfire:
-		if i := o.FreeSpot(SpSit, a); i >= 0 {
-			w.SitOn(a, o, i)
-		}
-		a.HP = math.Min(a.MaxHP, a.HP+10)
-		return "The fire warms you."
+		return "campfire"
 	case OKeg:
 		b := w.BuildingAt(o.Map, o.X, o.Y-8)
 		a.Inv.Add(IAle, 1)

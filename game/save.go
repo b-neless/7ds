@@ -134,6 +134,7 @@ type SaveData struct {
 	Works       []*Work         `json:",omitempty"`
 	Visit       *Visit          `json:",omitempty"`
 	Traps       []TrapSave      `json:",omitempty"`
+	Campfires   []CampfireSave  `json:",omitempty"`
 	Happening   *Happening      `json:",omitempty"`
 	Legend      int             `json:",omitempty"` // 1 caught, 2 hung at the Kettle
 	CartsSaved  bool            `json:",omitempty"`
@@ -225,6 +226,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Works = w.Works
 	sd.Visit = w.Visit
 	sd.Traps = w.saveTraps()
+	sd.Campfires = w.saveCampfires()
 	sd.Happening = w.Happening
 	if w.LegendCaught {
 		sd.Legend = 1
@@ -567,6 +569,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.Works = sd.Works
 	w.Visit = sd.Visit
 	w.loadTraps(sd.Traps, p)
+	w.loadCampfires(sd.Campfires)
 	if t := p.P.Treasure; t != nil {
 		w.placeTreasure(t.TX, t.TY)
 	}

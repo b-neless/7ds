@@ -165,6 +165,8 @@ const (
 	IBedroll
 	ICheese
 	IScarecrow
+	IGrilledFish
+	IRoastRabbit
 	NumItems
 )
 

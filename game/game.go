@@ -335,6 +335,7 @@ func (w *World) Step(dt float64) {
 		w.updateCarcasses(1)
 		w.moonHowls()
 		w.updateCrows()
+		w.updateCampfires(1)
 	}
 	w.ceremoniesTick()
 	w.updateRare(dt)
@@ -875,6 +876,8 @@ func (g *Game) doInteract(it *Interactable) {
 		g.UI.open(&StallMenu{})
 	case "wait":
 		g.UI.open(&WaitMenu{Seat: o})
+	case "campfire":
+		g.UI.open(&CampfireMenu{Fire: o})
 	case "wardrobe":
 		g.UI.open(&LookMenu{})
 	case "perform":
@@ -922,6 +925,9 @@ func (g *Game) UseItem(id ItemID) {
 		return
 	case id == IScarecrow:
 		w.Toast(w.PutUpScarecrow(a), 0xd0e0c0)
+		return
+	case id == IFirewood:
+		w.Toast(w.BuildCampfire(a), 0xffd0a0)
 		return
 	case id == IBugNet:
 		if msg := w.SwingNet(a); msg != "" {

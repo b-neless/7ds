@@ -23,11 +23,12 @@ const (
 	StOven
 	StStove
 	StBench
+	StCampfire
 )
 
-var StationNames = []string{"anvil", "furnace", "oven", "stove", "workbench"}
-var stationVerb = []string{"Strike", "Pump the bellows", "Watch the bake", "Stir", "Plane"}
-var stationSkill = []string{"smithing", "smelting", "cooking", "cooking", "woodcraft"}
+var StationNames = []string{"anvil", "furnace", "oven", "stove", "workbench", "campfire"}
+var stationVerb = []string{"Strike", "Pump the bellows", "Watch the bake", "Stir", "Plane", "Turn the spit"}
+var stationSkill = []string{"smithing", "smelting", "cooking", "cooking", "woodcraft", "cooking"}
 
 type Recipe struct {
 	Out     ItemID

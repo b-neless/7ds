@@ -129,6 +129,7 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Writing letters: notes, apologies, love letters, replies | `TestWritingLetters` | **Passed** |
 | The Old King of the Wend: only at autumn dawn over deep water, only once; trophy at the Kettle survives saves | `TestTheOldKing` | **Passed** |
 | Arrangements: firewood, bread and watering, weekly payment, lapse when unpaid | `TestArrangements` | **Passed** |
+| Firewood makes a fire outdoors (not indoors) that warms you, cooks, is saved, burns down (faster in rain) and goes out | `TestCampfire` | **Passed** |
 | Blows leave you bloodied: it shows, charm falls, people remark once a day; the well washes it off; sparring doesn't | `TestBloodOnYourClothes` | **Passed** |
 | Villagers out after dark carry lights, more on a moonless night; none at noon; no child with a torch | `TestVillagersCarryLights` | **Passed** |
 | Dishes give their buff (hearty stamina, sweet charm, warming), the latest replaces the last, plain food gives none, it wears off | `TestMeals` | **Passed** |

@@ -57,7 +57,7 @@ Saves, settings, screenshots and crash logs go to `%APPDATA%\Everwoven\`. Saves 
 - Survival needs (hunger, thirst, energy, hygiene; four difficulty settings), a 10-slot hotbar, and equipment you can see on your sprite.
 - Wounds by body part (head, body, arm, leg), bleeding, bandages, scars, and on Harsh, lost limbs and forged iron arms.
 - Grip and carry anything light, including people: carry the injured to the chapel, or carry off a thief, restrained with rope, to the Warden Post.
-- Crafting at the anvil, furnace, oven, stove and workbench: 69 recipes with a timing game, skills and masterworks; seven family recipes are taught only by friends' letters. A proper meal leaves you well fed for half a day: hearty, warming, sweet-tempered or fish-minded, by what you ate.
+- Crafting at the anvil, furnace, oven, stove and workbench: 73 recipes with a timing game, skills and masterworks; seven family recipes are taught only by friends' letters. A proper meal leaves you well fed for half a day: hearty, warming, sweet-tempered or fish-minded, by what you ate.
 - Talk to anyone by typing. Villagers answer from what they actually know: where someone is right now, their family, what they heard, old stories, wars far away.
 - Romance and marriage between adults: an engagement sets a wedding at the chapel on the next Restday (be there!); you share your spouse's home and can raise children in the village.
 - Friends can come along as companions: they follow you, sit with you, and fight beside you.
@@ -76,7 +76,7 @@ Saves, settings, screenshots and crash logs go to `%APPDATA%\Everwoven\`. Saves 
 - Village works: give materials to light the Wend road, build benches, a well, a wayside shrine and flower beds, and see them built.
 - Sit on any bench, chair or by a fire and interact again to wait an hour, until noon, evening or morning.
 - The moon waxes and wanes (watch the corner of the clock); full-moon nights are brighter and louder.
-- A bedroll to sleep out under the stars (best beside a fire); a summary of each day when you sleep through to morning, a Letters page in the journal, lockpicks for doors locked at night, and a photo mode (P).
+- A bedroll to sleep out under the stars beside a campfire you build yourself (and cook on); a summary of each day when you sleep through to morning, a Letters page in the journal, lockpicks for doors locked at night, and a photo mode (P).
 
 **SIN**: a hidden world-administration system (\` or F1, then type SIN; on a controller, LB+RB+Back). A command console and panels for god mode, spawning, editing people and their fates, time, weather, crime, the wider realm, history, undo/redo, hourly rewind and alternate realities. It only changes the world through the same systems the simulation uses.
 
