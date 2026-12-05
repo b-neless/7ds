@@ -36,6 +36,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Sun-angle tree shadows, blob shadows | Done | |
 | Particles: smoke, embers, leaves, fireflies, birds, bats, splashes, sparks | Done | |
 | Worms and bait | Done | Rain brings up to eight worms around you (spring-autumn), gone two hours after; one baits each cast for better odds; hens eat them (TestWormsAfterRain, TestNoWormsDry) |
+| Naming days | Done | Births schedule a chapel naming three days on at 14:00: family and child at the altar with the priest, guests in pews; notice, crier, calendar, letter to a friend of the parents; attendance remembered (TestNamingDay) |
 | Overhearing and the Rumours page | Done | Gossip heard within 4.5 tiles (6 sneaking) and not through walls, in the teller's distorted words; special caption when it's about you; caught listening at their elbow costs goodwill; journal Rumours tab with day, source and text for both told and overheard news (TestOverhearingGossip) |
 | The knife-grinder | Done | Visiting tradesman on day 3 of each season (dry days), 9:00-16:00 at the square: grindstone with sparks; sharpens edged tools at about 55% of the smith's price, not hammers or picks; villagers queue and pay; carries realm news; crier and calendar; not saved (TestKnifeGrinderDay, TestNoGrinderInRain) |
 | Sitting out on the doorstep | Done | Fine evenings from spring to early autumn: villagers (older ones especially) sit beside their door, greet passers-by and neighbours, pipe smoke; not in rain, wind, fog, dark or winter (TestSittingOut) |

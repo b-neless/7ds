@@ -50,7 +50,7 @@ func (w *World) moodAt(p *Actor) gestureMood {
 			if gx, gy := w.graveOf(c); p.Map == w.Over && dist(p.X, p.Y, gx, gy) < 10*TS {
 				m.funeral = true
 			}
-		case "wedding":
+		case "wedding", "naming":
 			if ch := w.chapel(); ch != nil && w.BuildingAt(p.Map, p.X, p.Y) == ch {
 				m.wedding = true
 			}

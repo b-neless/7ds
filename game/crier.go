@@ -66,7 +66,9 @@ func (w *World) crierNews() []string {
 			when = "tomorrow"
 		}
 		at := fmt.Sprintf("at %d o'clock", int(c.Hour))
-		if c.Kind == "wedding" {
+		if c.Kind == "naming" {
+			out = append(out, fmt.Sprintf("A naming %s %s at the chapel: little %s!", when, at, c.Names))
+		} else if c.Kind == "wedding" {
 			out = append(out, fmt.Sprintf("A wedding %s %s at the chapel: %s!", when, at, c.Names))
 		} else {
 			out = append(out, fmt.Sprintf("We bury %s %s, %s. Come and see them off.", c.Names, when, at))

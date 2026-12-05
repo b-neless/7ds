@@ -861,6 +861,31 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(2)
 		shot("l1_write_letter")
 		g.UI.reset()
+	case "naming":
+		// a new baby named before the village at the chapel
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		elsie, bram := w.ByName["Elsie Ironvale"], w.ByName["Bram Ironvale"]
+		w.Birth(elsie, bram)
+		w.Clock = float64(int(w.Clock/1440))*1440 + float64(namingDelay)*1440 + 13.3*60
+		w.SetWeather(WClear)
+		w.Weather.Forced = true
+		for w.Hour() < 14.25 {
+			w.Step(1.0 / 60)
+		}
+		if ch := w.chapel(); ch != nil {
+			x, y := ch.Center()
+			w.Teleport(p, ch.Map, x+2*TS, y+2*TS)
+			p.Dir = DirUp
+		}
+		g.Cam.init = false
+		w.Messages = nil
+		ticks(60)
+		shot("nm1_naming")
 	case "rumours":
 		// an evening in the Kettle with your ears open, then the journal
 		pd := NewPlayerData()

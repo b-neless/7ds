@@ -578,6 +578,7 @@ func (w *World) Birth(mother, father *Actor) *Actor {
 	}
 	w.ChronicleKind(HBirth, 2, fmt.Sprintf("%s was born to %s%s.", name, mother.Name, andName(father)), c.ID, mother.ID)
 	w.Say("%s was born", name)
+	w.scheduleNaming(c, mother, father)
 	return c
 }
 

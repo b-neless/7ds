@@ -15,7 +15,7 @@ import (
 // remembered for it.
 
 type Ceremony struct {
-	Kind   string // "wedding" or "funeral"
+	Kind   string // "wedding", "funeral" or "naming"
 	Day    int    // calendar day index
 	Hour   float64
 	Who    []int // the couple, or the departed
@@ -141,6 +141,9 @@ func (w *World) graveOf(c *Ceremony) (float64, float64) {
 func (w *World) planCeremony(a *Actor, c *Ceremony) *Activity {
 	n := a.NPC
 	until := float64(c.Day)*1440 - float64(w.DayOffset)*1440 + (c.Hour+1.25)*60
+	if c.Kind == "naming" {
+		return w.planNaming(a, c)
+	}
 	if c.Kind == "wedding" {
 		ch := w.chapel()
 		if ch == nil {
@@ -236,7 +239,7 @@ func (w *World) ceremoniesTick() {
 			continue
 		}
 		near := false
-		if c.Kind == "wedding" {
+		if c.Kind == "wedding" || c.Kind == "naming" {
 			if ch := w.chapel(); ch != nil && w.BuildingAt(p.Map, p.X, p.Y) == ch {
 				near = true
 			}
@@ -249,8 +252,11 @@ func (w *World) ceremoniesTick() {
 		}
 		c.Told = true
 		note := "came to our wedding"
-		if c.Kind == "funeral" {
+		switch c.Kind {
+		case "funeral":
 			note = "came to the funeral of " + firstName(c.Names)
+		case "naming":
+			note = "came to " + c.Names + "'s naming"
 		}
 		for _, id := range append(append([]int{}, c.Who...), c.Guests...) {
 			if a := w.actorByID(id); a != nil && a.NPC != nil && !a.NPC.Dead {
@@ -259,7 +265,9 @@ func (w *World) ceremoniesTick() {
 				a.NPC.Remember(w, MemHelped, p.ID, 0.5, note)
 			}
 		}
-		if c.Kind == "wedding" {
+		if c.Kind == "naming" {
+			w.Toast("You see little "+c.Names+" named before the village. The family are touched you came.", 0xffe0f0)
+		} else if c.Kind == "wedding" {
 			w.Toast("You attend the wedding of "+c.Names+". Everyone is glad you came.", 0xffd0e0)
 		} else {
 			w.Toast("You stand with the mourners for "+c.Names+".", 0xc0c8d8)
@@ -348,6 +356,9 @@ func (w *World) playerWeddingTick(c *Ceremony) {
 }
 
 func ceremonyLabel(c *Ceremony) string {
+	if c.Kind == "naming" {
+		return "the naming of " + c.Names
+	}
 	if c.Kind == "wedding" {
 		return "the wedding of " + c.Names
 	}
