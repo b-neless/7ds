@@ -557,6 +557,15 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		return "Look at the " + lower(o.Name)
 	case OWoodpile:
 		return "Pick grubs from the bark"
+	case OFishTub:
+		return "Look in the fish tub"
+	case OPond:
+		if p := w.pondOf(o); p != nil {
+			if p.Built == 0 {
+				return fmt.Sprintf("Dig the pond (%d/%d)", p.Spits, pondDigSpits)
+			}
+			return "Tend your stew pond"
+		}
 	case OBedroll:
 		if o.Owner == a {
 			return "Your bedroll"
@@ -868,6 +877,15 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		return w.PickWorm(a, o)
 	case OWoodpile:
 		return w.PickGrubs(a, o)
+	case OFishTub:
+		return "tub"
+	case OPond:
+		if p := w.pondOf(o); p != nil {
+			if p.Built == 0 {
+				return w.DigPond(a, p)
+			}
+			return "pond"
+		}
 	case OTree:
 		return w.PickApples(a, o)
 	case OForage:

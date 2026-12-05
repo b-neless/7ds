@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 43, Ongoing 4, Open 1259, Partial 973.
+Totals: Done 44, Ongoing 4, Open 1259, Partial 972.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -2678,7 +2678,7 @@ Totals: Done 43, Ongoing 4, Open 1259, Partial 973.
 | FISH | 5. Fishing equipment | Partial | Hand line, hazel and ash rods (reach, strain, reel speed, wear), hooks, landing net, keepnet, fish traps, a hand net for the shallows, bait tins; no floats/sinkers as separate parts, spears, crab pots or commercial nets yet |
 | FISH | 6. Crafting fishing equipment | Partial | Hand line, hazel and ash rods (reach, strain, reel speed, wear), hooks, landing net, keepnet, fish traps, a hand net for the shallows, bait tins; no floats/sinkers as separate parts, spears, crab pots or commercial nets yet |
 | FISH | 7. Fishing bait | Done | Worms, grubs, bread paste, hackled flies, minnows, gudgeon, roach, crayfish and berries; each kind of fish takes its own; consumed on the hook (a fly lasts a fish or two); chosen in the bag |
-| FISH | 8. Gathering bait naturally | Partial | Worms after rain, grubs from rotten bark on the woodpiles (not in winter), paste from bread, flies from fleece, little fish netted from the shallows out of the real stock; no bait sellers yet |
+| FISH | 8. Gathering bait naturally | Partial | Worms after rain and dug with a spade (more when wet, none when frozen), grubs from rotten bark on the woodpiles (not in winter), paste from bread, flies from fleece, little fish netted from the shallows out of the real stock; no bait sellers yet |
 | FISH | 9. Bait condition | Partial | Live bait keeps in a bait tin and holds 60; loose, a pocketful of 10 that dries out and dies within days; paste sours in a day or two; spoiled bait turns to spoiled food; no bait merchants yet |
 | FISH | 10. Actual casting | Partial | The float lands where your cast reaches: further out (into the deep) with practice, from any bank, a boat or a hole in the ice; line and float drawn on the water. No current, snags or tackle quality yet |
 | FISH | 11. Waiting for fish | Partial | A cast waits; some bite fast, some never: nothing is guaranteed |
@@ -2694,8 +2694,8 @@ Totals: Done 43, Ongoing 4, Open 1259, Partial 973.
 | FISH | 21. Commercial fishing | Partial | The village fisher sells real catches to the tavern; no boats, crews, markets or exports yet |
 | FISH | 22. Overfishing | Partial | Catches thin the stocks; fishers track catches by reach, move to better water, put small fish back, and close the worst-fished reach for the spawning with a notice; no fish farms yet |
 | FISH | 23. Fish reproduction | Done | Spawning seasons and grounds, fry and young, maturity, mortality; salmon and sturgeon run from the sea, eels go down to it; felled banks and hard winters spoil spawning |
-| FISH | 24. Fish farming | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
-| FISH | 25. Keeping fish at home | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 24. Fish farming | Partial | Stew ponds the player digs near the river and stocks from the keepnet: natural spawning, feeding, crowding and foul water with sickness, predation within the pond, harvesting by rod or net; limited by what the pond can raise. NPCs don't keep ponds yet |
+| FISH | 25. Keeping fish at home | Done | A fish tub at home keeps up to four small fish as individuals (kind, weight, day in); they need feeding every day or two and big fish pine and die; take one out to let it go; the stew pond for bigger fish |
 | FISH | 26. Live capture and release | Done | Fish stay alive in the keepnet for a while and can be let go at the water; derby anglers put back all but their best; released fish rejoin that reach |
 | FISH | 27. Preparing caught fish | Partial | Eaten raw or cooked at a campfire (grilled trout, fried fish, crayfish tails, smoked eel), sold, kept in a pantry, spoiling by season; not yet used as bait |
 | FISH | 28. Fishing competitions | Done | The Wend Derby |

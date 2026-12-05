@@ -197,13 +197,13 @@ func (w *World) NetShallows(a *Actor) string {
 	}
 	ec := w.eco()
 	x, y := tileCenter(tx, ty)
-	ri := w.ecoRegionAt(a.Map, x, y)
+	c := FishCast{Region: w.ecoRegionAt(a.Map, x, y), Pond: w.pondAt(a.Map, tx, ty)}
 	a.PlayAnim(AnAttack, HStaff, 0.4)
 	w.Emit(a.Map, PSplash, x, y, 0, 3, 0xa0d0ff)
-	if ri < 0 || len(ec.Regions[ri].Fish) != len(Fishes) || ec.Regions[ri].Water <= 0 {
+	rg := ec.waterOf(c)
+	if rg == nil || len(rg.Fish) != len(Fishes) || rg.Water <= 0 {
 		return "Nothing in the net but weed."
 	}
-	rg := ec.Regions[ri]
 	var got []string
 	for _, key := range []string{"minnow", "gudgeon", "crayfish"} {
 		fi := fishIdx(key)
@@ -214,7 +214,7 @@ func (w *World) NetShallows(a *Actor) string {
 				n++
 			}
 		}
-		if n = ec.TakeFish(ri, fi, n); n > 0 {
+		if n = ec.takeFrom(rg, fi, n, c.Pond == nil); n > 0 {
 			a.Inv.Add(Fishes[fi].Item, n)
 			logCatch(a, Fishes[fi].Item, n)
 			got = append(got, fmt.Sprintf("%d %s", n, plural(n, Fishes[fi].Key, Fishes[fi].Plural)))

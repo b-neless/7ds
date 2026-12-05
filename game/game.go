@@ -949,6 +949,12 @@ func (g *Game) doInteract(it *Interactable) {
 	case "fish":
 		g.fishT = (4 + w.Rng.Float()*3) * w.mealBite(a)
 		a.FaceToward(o.X+float64(dirOfSpot(o))*20, o.Y)
+	case "tub":
+		g.UI.open(&TubMenu{Tub: o})
+	case "pond":
+		if p := w.pondOf(o); p != nil {
+			g.UI.open(&PondMenu{Pond: p})
+		}
 	case "icefish":
 		// slower under the ice: the fish are sluggish in the cold
 		g.fishT = (5 + w.Rng.Float()*3) * w.mealBite(a)
@@ -997,6 +1003,12 @@ func (g *Game) UseItem(id ItemID) {
 		return
 	case id == IFishTrap:
 		w.Toast(w.SetFishTrap(a), 0xd0e0f0)
+		return
+	case id == ISpade:
+		w.Toast(w.DigWorms(a), 0xd8c8a0)
+		return
+	case id == IPondStakes:
+		w.Toast(w.MarkPond(a), 0xd8c8a0)
 		return
 	case id == IBugNet:
 		if msg := w.SwingNet(a); msg != "" {

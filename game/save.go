@@ -143,6 +143,9 @@ type SaveData struct {
 	Dwellings   []*Dwelling     `json:",omitempty"`
 	FishTally   [][2]float64    `json:",omitempty"`
 	FishClosed  map[int]int     `json:",omitempty"`
+	Ponds       []*Pond         `json:",omitempty"`
+	NextPondID  int             `json:",omitempty"`
+	TubFish     []*TubFish      `json:",omitempty"`
 	NextDwellID int             `json:",omitempty"`
 	NextLID     int             `json:",omitempty"`
 	eco         *EcoSave
@@ -244,6 +247,8 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Herdbook, sd.NextLID = w.Herdbook, w.NextLID
 	sd.Dwellings, sd.NextDwellID = w.Dwellings, w.NextDwellID
 	sd.FishTally, sd.FishClosed = w.FishTally, w.FishClosed
+	sd.Ponds, sd.NextPondID = w.Ponds, w.NextPondID
+	sd.TubFish = w.TubFish
 	if w.Eco != nil {
 		z, err := packEco(w.Eco.save())
 		if err != nil {
@@ -602,6 +607,16 @@ func (g *Game) loadSave(sd *SaveData) error {
 	}
 	w.Dwellings, w.NextDwellID = sd.Dwellings, sd.NextDwellID
 	w.FishTally, w.FishClosed = sd.FishTally, sd.FishClosed
+	w.Ponds, w.NextPondID = sd.Ponds, sd.NextPondID
+	w.TubFish = sd.TubFish
+	w.restorePonds()
+	for _, m := range w.MapList {
+		for _, o := range m.Objects {
+			if o.Kind == OFishTub {
+				w.refreshTub(o)
+			}
+		}
+	}
 	w.restoreDwellings()
 	es, err := sd.ecoData()
 	if err != nil {

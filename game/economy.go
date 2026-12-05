@@ -250,6 +250,8 @@ func (w *World) newDay() {
 	w.forecastDay()
 	w.ducksDay()
 	w.fishTallyDay()
+	w.pondsDay()
+	w.tubsDay()
 	w.fishClosingDay()
 	w.goalsDay()
 	w.settlersDay()

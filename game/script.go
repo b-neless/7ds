@@ -1031,6 +1031,64 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		}
 		ticks(2)
 		shot("fi5_bestiary")
+	case "pond":
+		// a stew pond marked out, half dug, filled and stocked, and its post
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		w.Clock = float64(int(w.Clock/1440))*1440 + 11*60
+		w.Weather.Kind, w.Weather.Forced, w.Weather.Rain = WClear, true, 0
+		m := w.Over
+		found := false
+		for ty := 30; ty < m.H-6 && !found; ty++ {
+			for tx := 20; tx < 40 && !found; tx++ {
+				if m.At(tx, ty) != TGrass || !m.Walkable(tx, ty) {
+					continue
+				}
+				cx, cy := tileCenter(tx, ty)
+				w.Teleport(p, m, cx, cy)
+				p.Dir = DirDown
+				_, _, why := w.pondSite(p)
+				found = why == ""
+			}
+		}
+		if !found {
+			return fmt.Errorf("no pond site")
+		}
+		p.Inv.Add(IPondStakes, 1)
+		p.Inv.Add(ISpade, 1)
+		fmt.Println(w.MarkPond(p))
+		pond := w.Ponds[0]
+		g.Cam.init = false
+		ticks(30)
+		w.Messages = nil
+		shot("po0_marked")
+		for i := 0; i < pondDigSpits/2; i++ {
+			p.St = p.MaxSt
+			w.DigPond(p, pond)
+		}
+		w.placePond(pond)
+		ticks(5)
+		shot("po1_half_dug")
+		for i := 0; i < pondDigSpits; i++ {
+			p.St = p.MaxSt
+			w.DigPond(p, pond)
+		}
+		for _, k := range []string{"tench", "roach", "carp"} {
+			pond.water().Fish[fishIdx(k)] = FishStock{Adult: 8, Age: 4, Cond: 1}
+		}
+		w.Teleport(p, m, float64((pond.TX+1)*TS+TS/2), float64((pond.TY+pondH+1)*TS+TS/2))
+		p.Dir = DirUp
+		g.Cam.init = false
+		ticks(30)
+		w.Messages = nil
+		shot("po2_pond")
+		g.UI.open(&PondMenu{Pond: pond})
+		ticks(2)
+		shot("po3_pond_menu")
 	case "hermit":
 		// a hermit's home at each stage
 		pd := NewPlayerData()

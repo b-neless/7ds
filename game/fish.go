@@ -451,8 +451,19 @@ func (ec *Eco) fishWater(rg *EcoRegion, s, ds int, newYear bool) {
 		grow *= 0.6 + 0.4*math.Min(1, ec.Clim.Summer)
 	}
 	var fed [nFishFood]float64
+	wantAll := 0.0
+	for g := 0; g < FFish; g++ {
+		wantAll += want[g]
+	}
+	rg.fed = 0
 	for g := 0; g < FFish; g++ {
 		food := T * fishFoodPerTile[k][g] * grow
+		if rg.Feed > 0 && wantAll > 0 {
+			// food thrown in: the fish take what they need of it
+			give := rg.Feed * want[g] / wantAll
+			rg.fed += math.Min(give, math.Max(0, want[g]-food))
+			food += give
+		}
 		fed[g] = 1.5
 		if want[g] > 0 {
 			fed[g] = math.Min(1.5, food/want[g])
@@ -874,6 +885,7 @@ func (ec *Eco) wholeFish(x float64) float64 {
 // FishCast: where and how a line goes in.
 type FishCast struct {
 	Region       int
+	Pond         *Pond // a stew pond, not the river
 	Deep, Ice    bool
 	Hour, Season int
 	Light        int // LightDawn, LightDay, LightDusk, LightNight
@@ -943,11 +955,8 @@ func fishActivity(f *FishDef, light, season int) float64 {
 // biteWeights: how likely each kind is to take this bait here, now.
 func (ec *Eco) biteWeights(c FishCast) ([]float64, float64) {
 	ws := make([]float64, len(Fishes))
-	if c.Region < 0 || c.Region >= len(ec.Regions) {
-		return ws, 0
-	}
-	rg := ec.Regions[c.Region]
-	if len(rg.Fish) != len(Fishes) || rg.Water <= 0 {
+	rg := ec.waterOf(c)
+	if rg == nil || len(rg.Fish) != len(Fishes) || rg.Water <= 0 {
 		return ws, 0
 	}
 	tot := 0.0
@@ -1017,12 +1026,38 @@ func (ec *Eco) HookFish(c FishCast, r *e.Rand) int {
 	return -1
 }
 
+// waterOf: the water a cast goes into.
+func (ec *Eco) waterOf(c FishCast) *EcoRegion {
+	if c.Pond != nil {
+		return c.Pond.water()
+	}
+	if c.Region < 0 || c.Region >= len(ec.Regions) {
+		return nil
+	}
+	return ec.Regions[c.Region]
+}
+
+// takeCast: one fish of a kind out of the water a cast went into.
+func (ec *Eco) takeCast(c FishCast, fi int) int {
+	if c.Pond != nil {
+		return ec.takeFrom(c.Pond.water(), fi, 1, false)
+	}
+	return ec.TakeFish(c.Region, fi, 1)
+}
+
 // TakeFish: n grown fish of a kind out of a water. Returns how many there were.
 func (ec *Eco) TakeFish(ri, fi, n int) int {
-	if ri < 0 || ri >= len(ec.Regions) || len(ec.Regions[ri].Fish) != len(Fishes) {
+	if ri < 0 || ri >= len(ec.Regions) {
 		return 0
 	}
-	st := &ec.Regions[ri].Fish[fi]
+	return ec.takeFrom(ec.Regions[ri], fi, n, true)
+}
+
+func (ec *Eco) takeFrom(rg *EcoRegion, fi, n int, wild bool) int {
+	if len(rg.Fish) != len(Fishes) {
+		return 0
+	}
+	st := &rg.Fish[fi]
 	got := min(n, int(st.hookable(Fishes[fi])))
 	if got <= 0 {
 		return 0
@@ -1030,7 +1065,7 @@ func (ec *Eco) TakeFish(ri, fi, n int) int {
 	adult := math.Min(float64(got), st.Adult)
 	st.Adult -= adult
 	st.Young -= float64(got) - adult
-	if ec.year != nil && len(ec.year.FishCaught) == len(Fishes) {
+	if wild && ec.year != nil && len(ec.year.FishCaught) == len(Fishes) {
 		ec.year.FishCaught[fi] += got
 	}
 	if st.count() < 0.5 {
@@ -1058,10 +1093,22 @@ func (ec *Eco) ReturnFish(ri, fi int, ageYears float64) {
 // and feeding: a water fished hard holds younger, smaller fish, and one
 // with few fish and plenty of food grows them big.
 func (ec *Eco) FishSize(ri, fi int, r *e.Rand) (age float64, oz int) {
+	if ri >= 0 && ri < len(ec.Regions) {
+		return ec.fishSizeIn(ec.Regions[ri], fi, r)
+	}
+	return ec.fishSizeIn(nil, fi, r)
+}
+
+// sizeOf: the size of a fish from the water a cast went into.
+func (ec *Eco) sizeOf(c FishCast, fi int, r *e.Rand) (float64, int) {
+	return ec.fishSizeIn(ec.waterOf(c), fi, r)
+}
+
+func (ec *Eco) fishSizeIn(rg *EcoRegion, fi int, r *e.Rand) (age float64, oz int) {
 	f := Fishes[fi]
 	st := FishStock{Age: f.Mature + 1, Cond: 1}
-	if ri >= 0 && ri < len(ec.Regions) && len(ec.Regions[ri].Fish) == len(Fishes) {
-		st = ec.Regions[ri].Fish[fi]
+	if rg != nil && len(rg.Fish) == len(Fishes) {
+		st = rg.Fish[fi]
 	}
 	mean := math.Max(0.3, st.Age-f.Mature)
 	age = f.Mature + mean*-math.Log(math.Max(1e-6, 1-r.Float()))

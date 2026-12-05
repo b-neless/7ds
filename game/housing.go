@@ -135,6 +135,9 @@ func (w *World) makeFurniture(m *Map, id ItemID, tx, ty, dir int) *Object {
 	case IBathtubKit:
 		o = w.put(m, OBathtub, tx, ty, 1, 1, single(PaintBathtub(), 23, 24))
 		o.useBelow()
+	case IFishTubKit:
+		o = w.put(m, OFishTub, tx, ty, 1, 1, single(PaintFishTub(0), 11, 19))
+		o.useBelow()
 	case IStoveKit:
 		o = w.put(m, OStove, tx, ty, 1, 1, single(PaintStove(0), 18, 46))
 		o.Light, o.LightC, o.Steam = 45, 0xff8a30, true
@@ -182,7 +185,7 @@ func (w *World) saveFurniture() []FurnitureSave {
 	var out []FurnitureSave
 	for _, m := range w.MapList {
 		for _, o := range m.Objects {
-			if o.Placed && !o.Hidden && o.Kind != OSnare && o.Kind != OHive {
+			if o.Placed && !o.Hidden && o.Kind != OSnare && o.Kind != OHive && o.Kind != OPond {
 				out = append(out, FurnitureSave{Kit: o.Kit, Map: m.ID, TX: o.TX, TY: o.TY, Dir: o.PlacedDir, Items: o.Items, Stage: o.Stage})
 			}
 		}

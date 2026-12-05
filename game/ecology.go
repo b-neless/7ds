@@ -221,6 +221,8 @@ type EcoRegion struct {
 	Kind                          WaterKind
 	Fish                          []FishStock // what lives in its water
 	Wood0                         float64     // the woods along its banks at the start
+	Feed                          float64     // food thrown in for the fish (a stew pond)
+	fed                           float64     // how much of it they ate today
 }
 
 // EcoClimate: what kind of year it is. Some summers are droughts, some

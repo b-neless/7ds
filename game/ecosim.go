@@ -131,8 +131,8 @@ func (r *EcoRegion) measure(m *Map, trees []*Object) {
 				r.Garden += 1.5
 			case t == TGrass:
 				r.Meadow++
-			case t == TWater || t == TDeep || t == TIce:
-				r.Water++
+			case (t == TWater || t == TDeep || t == TIce) && !m.pond[y*m.W+x]:
+				r.Water++ // a stew pond's water is its own
 			}
 		}
 	}

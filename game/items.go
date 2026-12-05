@@ -198,6 +198,9 @@ const (
 	IRodAsh
 	ILandingNet
 	IKeepnet
+	ISpade
+	IPondStakes
+	IFishTubKit
 	NumItems
 )
 

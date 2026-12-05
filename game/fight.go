@@ -67,7 +67,7 @@ func (g *Game) startBite(a *Actor, c FishCast, tx, ty int, bait ItemID, fi int) 
 	w := g.W
 	f := &fishFight{Phase: fightBite, Cast: c, TX: tx, TY: ty, Bait: bait, Fi: fi, T: fishBiteWindow(a)}
 	if fi >= 0 {
-		f.Age, f.Oz = w.eco().FishSize(c.Region, fi, w.Rng)
+		f.Age, f.Oz = w.eco().sizeOf(c, fi, w.Rng)
 	} else {
 		f.Oz = w.fishWeight(ILegendPike)
 	}

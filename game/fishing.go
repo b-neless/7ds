@@ -72,7 +72,7 @@ func (w *World) castAt(m *Map, tx, ty int, bait ItemID) FishCast {
 	h := w.Hour()
 	rise, set := w.sunTimes()
 	c := FishCast{Region: w.ecoRegionAt(m, x, y), Deep: m.At(tx, ty) == TDeep, Hour: int(h), Season: w.Season(), Bait: bait,
-		Light: lightAt(h, rise, set)}
+		Light: lightAt(h, rise, set), Pond: w.pondAt(m, tx, ty)}
 	c.Ice = w.objAtTile(m, tx, ty) != nil && w.objAtTile(m, tx, ty).Kind == OIceHole
 	k := w.Weather.Kind
 	c.Rain = k == WRain || k == WStorm
@@ -90,7 +90,7 @@ func (w *World) castFor(a *Actor, bait ItemID) (FishCast, bool) {
 	if w.iceHoleAhead(a) != nil {
 		c.Ice = true
 	}
-	return c, c.Region >= 0
+	return c, c.Region >= 0 || c.Pond != nil
 }
 
 // FishCatch: what would take a's bait here and now (a look at the odds,
@@ -174,7 +174,7 @@ func (w *World) resolveCast(a *Actor, bait ItemID) ItemID {
 		return INone
 	}
 	f := Fishes[fi]
-	age, oz := w.eco().FishSize(c.Region, fi, w.Rng)
+	age, oz := w.eco().sizeOf(c, fi, w.Rng)
 	if !w.Rng.Chance(landChance(a, f, oz)) {
 		msg := "It got away..."
 		if float64(oz) > f.AvgOz*2.5 && oz >= 48 {
@@ -196,7 +196,7 @@ func (w *World) resolveCast(a *Actor, bait ItemID) ItemID {
 func (w *World) landFish(a *Actor, c FishCast, fi, oz int, age float64, bait ItemID) ItemID {
 	ec := w.eco()
 	f := Fishes[fi]
-	if ec == nil || ec.TakeFish(c.Region, fi, 1) == 0 {
+	if ec == nil || ec.takeCast(c, fi) == 0 {
 		w.Float(a.Map, a.X, a.Y-36, "It got away...", 0xc0c0c0)
 		return INone
 	}
@@ -206,8 +206,8 @@ func (w *World) landFish(a *Actor, c FishCast, fi, oz int, age float64, bait Ite
 	logCatch(a, id, 1)
 	w.derbyCatch(a, id, oz)
 	where := ""
-	if c.Region >= 0 {
-		where = ec.Regions[c.Region].Name
+	if rg := ec.waterOf(c); rg != nil {
+		where = rg.Name
 	}
 	w.noteFish(a, fi, oz, c, where, true)
 	if a.P != nil {
@@ -309,11 +309,10 @@ func spotWater(o *Object) (int, int) {
 
 // trapCatch: what swims into a willow trap overnight: eels and crayfish
 // mostly, and the small fish of the bottom.
-func (ec *Eco) trapCatch(ri int, r *e.Rand) int {
-	if ri < 0 || ri >= len(ec.Regions) || len(ec.Regions[ri].Fish) != len(Fishes) {
+func (ec *Eco) trapCatch(rg *EcoRegion, r *e.Rand) int {
+	if rg == nil || len(rg.Fish) != len(Fishes) || rg.Water <= 0 {
 		return -1
 	}
-	rg := ec.Regions[ri]
 	trap := map[string]float64{"eel": 1, "crayfish": 1.2, "gudgeon": 0.4, "perch": 0.25, "roach": 0.25, "burbot": 0.4, "minnow": 0.15, "tench": 0.3}
 	ws := make([]float64, len(Fishes))
 	tot := 0.0
@@ -616,7 +615,7 @@ func (w *World) bankIn(ri int) (bx, by, wx, wy int, ok bool) {
 				continue
 			}
 			for _, d := range [][2]int{{1, 0}, {-1, 0}} {
-				if m.At(x+d[0], y+d[1]).IsWater() {
+				if m.At(x+d[0], y+d[1]).IsWater() && !m.pond[(y+d[1])*m.W+x+d[0]] {
 					cands = append(cands, [4]int{x, y, x + d[0], y + d[1]})
 					break
 				}
@@ -737,7 +736,9 @@ func (w *World) ReleaseFish(a *Actor, id ItemID) string {
 	a.P.Live = append(a.P.Live[:i], a.P.Live[i+1:]...)
 	a.Inv.Take(id, 1)
 	x, y := tileCenter(tx, ty)
-	if ec := w.eco(); ec != nil {
+	if p := w.pondAt(a.Map, tx, ty); p != nil {
+		w.stockPond(p, fi, l.Age)
+	} else if ec := w.eco(); ec != nil {
 		ec.ReturnFish(w.ecoRegionAt(a.Map, x, y), fi, l.Age)
 	}
 	if n := w.fishNote(Fishes[fi].Key); n != nil {

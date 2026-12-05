@@ -63,6 +63,7 @@ type Map struct {
 	Portals  []*Portal
 	puds     []puddle        // where water gathers after rain (wetcold.go)
 	pudAt    map[int32]int16 // tile -> puddle
+	pond     map[int]bool    // tiles of stew ponds (ponds.go)
 	pudDone  bool
 	Explored []bool
 	Seed     uint32
@@ -350,11 +351,13 @@ const (
 	OWorm
 	OAnimalHome
 	OShelter
+	OPond
+	OFishTub
 	NumObjKinds
 )
 
 var objNames = map[ObjKind]string{
-	OForage: "Forage", OMailbox: "Post box", OShrine: "Wayside shrine", OSnare: "Snare", OHive: "Beehive", OSnowman: "Snowman", OTreasure: "Turned earth", OCrock: "Preserving crock", OBrewBarrel: "Brewing barrel", OLostRing: "Something glinting", OCatTree: "A cat up a tree", OTrophy: "Trophy", OCarcass: "Carcass", OBedroll: "Bedroll", OScarecrow: "Scarecrow", OCrow: "Crow", OStick: "Stick", OFishTrap: "Fish trap", OWashstand: "Washstand", OBathtub: "Bathtub", OIceHole: "Ice hole", OWashLine: "Washing line", OWorm: "Earthworm", OAnimalHome: "Burrow", OShelter: "Shelter",
+	OForage: "Forage", OMailbox: "Post box", OShrine: "Wayside shrine", OSnare: "Snare", OHive: "Beehive", OSnowman: "Snowman", OTreasure: "Turned earth", OCrock: "Preserving crock", OBrewBarrel: "Brewing barrel", OLostRing: "Something glinting", OCatTree: "A cat up a tree", OTrophy: "Trophy", OCarcass: "Carcass", OBedroll: "Bedroll", OScarecrow: "Scarecrow", OCrow: "Crow", OStick: "Stick", OFishTrap: "Fish trap", OWashstand: "Washstand", OBathtub: "Bathtub", OIceHole: "Ice hole", OWashLine: "Washing line", OWorm: "Earthworm", OAnimalHome: "Burrow", OShelter: "Shelter", OPond: "Stew pond", OFishTub: "Fish tub",
 	OTree: "Tree", OBush: "Bush", ORock: "Boulder", OOre: "Ore vein", OStump: "Stump", OWell: "Well", OStall: "Market stall",
 	OCrate: "Crate", OBarrel: "Barrel", OBench: "Bench", OSign: "Signpost", ONotice: "Notice board", ODummy: "Training dummy",
 	OBed: "Bed", OTable: "Table", OChair: "Chair", OStool: "Stool", OCounter: "Counter", OKeg: "Keg", OHearth: "Hearth",
@@ -536,6 +539,10 @@ type World struct {
 	FishTally      [][2]float64          // the village fishers' casts and catches by reach, lately (fishing.go)
 	FishClosed     map[int]int           // reaches the fishers have closed, till this day
 	grubbed        map[*Object]int       // woodpiles picked over for grubs, and when
+	dugAt          map[int]int           // ground dug for worms, and when
+	Ponds          []*Pond               // stew ponds dug (ponds.go)
+	TubFish        []*TubFish            // fish kept in tubs at home (fishtub.go)
+	NextPondID     int
 	NextDwellID    int
 	NextLID        int
 	homeObjs       map[int32]*Object // the valley's dens, warrens and nests on the map

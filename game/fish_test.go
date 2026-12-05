@@ -674,3 +674,158 @@ func TestTackle(t *testing.T) {
 		t.Fatal("the store has no rods or hooks")
 	}
 }
+
+// A spade digs worms (none from frozen ground); pond stakes mark out a
+// stew pond near the river; dug out spit by spit it fills from the Wend
+// and holds no fish; fish let in from the keepnet live there, spawn,
+// grow and can be fished out with a rod or netted; overcrowding fouls
+// the water; the pond and its fish come through a save. A fish tub at
+// home keeps a few small fish that need feeding.
+func TestStewPondAndTub(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	atSeason(w, 0)
+	w.groundWet = 1
+	// dig for worms on open grass
+	m := w.Over
+	sx, sy := 0, 0
+	for y := 2; y < m.H-4 && sx == 0; y++ {
+		for x := 2; x < m.W-4; x++ {
+			if m.At(x, y) == TGrass && m.At(x+1, y) == TGrass && m.BldAt(x+1, y) < 0 && w.objAtTile(m, x+1, y) == nil && m.Walkable(x, y) {
+				sx, sy = x, y
+				break
+			}
+		}
+	}
+	x, y := tileCenter(sx, sy)
+	w.Teleport(p, m, x, y)
+	p.Dir = DirRight
+	p.St = p.MaxSt
+	if msg := w.DigWorms(p); !strings.Contains(msg, "worm") || p.Inv.Count(IWorm) == 0 {
+		t.Fatalf("digging after rain: %q", msg)
+	}
+	if msg := w.DigWorms(p); !strings.Contains(msg, "already") {
+		t.Fatalf("dug the same spot twice: %q", msg)
+	}
+	// a pond site: open grass, near the water, clear of buildings
+	found := false
+	for ty := 4; ty < m.H-6 && !found; ty++ {
+		for tx := 4; tx < m.W-6 && !found; tx++ {
+			if m.At(tx, ty) != TGrass || !m.Walkable(tx, ty) {
+				continue
+			}
+			cx, cy := tileCenter(tx, ty)
+			w.Teleport(p, m, cx, cy)
+			p.Dir = DirDown
+			if _, _, why := w.pondSite(p); why == "" {
+				found = true
+			}
+		}
+	}
+	if !found {
+		t.Skip("no pond site")
+	}
+	p.Inv.Add(IPondStakes, 1)
+	if msg := w.MarkPond(p); !strings.Contains(msg, "stakes") || len(w.Ponds) != 1 {
+		t.Fatalf("marking: %q", msg)
+	}
+	pd := w.Ponds[0]
+	if msg := w.DigPond(p, pd); !strings.Contains(msg, "spade") {
+		t.Fatalf("dug without a spade: %q", msg)
+	}
+	p.Inv.Add(ISpade, 1)
+	for i := 0; i < pondDigSpits; i++ {
+		p.St = p.MaxSt
+		w.DigPond(p, pd)
+	}
+	if pd.Built == 0 || m.At(pd.TX, pd.TY) != TWater || w.pondAt(m, pd.TX+1, pd.TY+1) != pd {
+		t.Fatalf("the pond didn't fill: built %d", pd.Built)
+	}
+	for fi := range Fishes {
+		if pd.water().Fish[fi].count() > 0 {
+			t.Fatal("a new pond came with fish in it")
+		}
+	}
+	// the river's reach doesn't count the pond's water
+	ri := w.ecoRegionAt(m, float64(pd.TX*TS), float64(pd.TY*TS))
+	before := w.Eco.Regions[ri].Water
+	w.Eco.Regions[ri].measure(m, treesOfMap(m))
+	if w.Eco.Regions[ri].Water != before {
+		t.Fatalf("the reach's water changed from %.0f to %.0f", before, w.Eco.Regions[ri].Water)
+	}
+	// stock it: tench and roach let go from the keepnet into the pond
+	p.Inv.Add(IKeepnet, 1)
+	wx, wy := pd.TX+1, pd.TY+pondH
+	px, py := tileCenter(wx, wy)
+	w.Teleport(p, m, px, py+2)
+	p.Dir = DirUp
+	tench, roach := fishIdx("tench"), fishIdx("roach")
+	for i := 0; i < 6; i++ {
+		for _, fi := range []int{tench, roach} {
+			id := Fishes[fi].Item
+			p.Inv.Add(id, 1)
+			p.P.Live = append(p.P.Live, LiveFish{Item: id, Clock: w.Clock, Oz: 20, Age: 4})
+			if msg := w.ReleaseFish(p, id); !strings.Contains(msg, "back into the water") {
+				t.Fatalf("letting a fish into the pond: %q", msg)
+			}
+		}
+	}
+	if pd.water().Fish[tench].Adult < 6 || pd.water().Fish[roach].Adult < 6 {
+		t.Fatalf("the pond holds %.0f tench and %.0f roach", pd.water().Fish[tench].Adult, pd.water().Fish[roach].Adult)
+	}
+	// a year goes by: they spawn
+	w.ecoDay()
+	for d := 0; d < DaysPerYear; d++ {
+		w.Eco.Step()
+		w.pondsDay()
+		pd.Feed += 0.5
+	}
+	young := pd.water().Fish[roach].Young + pd.water().Fish[roach].Fry + pd.water().Fish[tench].Young + pd.water().Fish[tench].Fry
+	if young < 1 {
+		t.Fatal("a year in the pond and no young")
+	}
+	// fish it with a rod: the cast goes into the pond's water
+	c, ok := w.castFor(p, IWorm)
+	if !ok || c.Pond != pd || w.eco().waterOf(c) != pd.water() {
+		t.Fatalf("a cast from the pond's bank: %+v", c)
+	}
+	// overcrowd it and the water fouls
+	pd.water().Fish[fishIdx("bream")].Adult = 400
+	for d := 0; d < 30; d++ {
+		w.pondsDay()
+	}
+	if pd.Quality >= 0.5 {
+		t.Fatalf("four hundred bream and the water's %.2f", pd.Quality)
+	}
+	// through a save
+	g.Save(0)
+	if err := g.Load(0); err != nil {
+		t.Fatal(err)
+	}
+	w = g.W
+	if len(w.Ponds) != 1 || w.Ponds[0].Built == 0 || w.Ponds[0].water().Fish[tench].count() == 0 || w.pondAt(w.Over, pd.TX, pd.TY) == nil {
+		t.Fatal("the pond didn't come through a save")
+	}
+	// a fish tub at home: a fish goes in, needs feeding, dies if not
+	p = w.Player
+	tub := w.makeFurniture(w.Over, IFishTubKit, 5, 5, DirDown)
+	p.Inv.Add(IKeepnet, 1)
+	p.Inv.Add(IRoach, 1)
+	p.P.Live = []LiveFish{{Item: IRoach, Clock: w.Clock, Oz: 6, Age: 3}}
+	if msg := w.PutInTub(p, tub); !strings.Contains(msg, "roach") || len(w.tubFish(tub)) != 1 {
+		t.Fatalf("into the tub: %q", msg)
+	}
+	p.Inv.Add(IGrub, 1)
+	w.Clock += 1440
+	if msg := w.FeedTub(p, tub); !strings.Contains(msg, "rise") {
+		t.Fatalf("feeding: %q", msg)
+	}
+	for d := 0; d < 8 && len(w.tubFish(tub)) > 0; d++ {
+		w.Clock += 1440
+		w.tubsDay()
+	}
+	if len(w.tubFish(tub)) != 0 {
+		t.Fatal("a fish lived on in a tub nobody fed")
+	}
+}

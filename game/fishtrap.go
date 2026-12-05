@@ -70,9 +70,9 @@ func (w *World) fishTrapDay(o *Object) {
 	if ec == nil {
 		return
 	}
-	ri := w.ecoRegionAt(o.Map, o.X, o.Y)
-	fi := ec.trapCatch(ri, w.amb())
-	if fi < 0 || ec.TakeFish(ri, fi, 1) == 0 {
+	c := FishCast{Region: w.ecoRegionAt(o.Map, o.X, o.Y), Pond: w.pondAt(o.Map, o.TX, o.TY)}
+	fi := ec.trapCatch(ec.waterOf(c), w.amb())
+	if fi < 0 || ec.takeCast(c, fi) == 0 {
 		return // nothing swam in: a trap in fished-out water stays empty
 	}
 	o.Stage = int(Fishes[fi].Item)

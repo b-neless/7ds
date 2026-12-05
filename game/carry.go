@@ -25,7 +25,7 @@ func carriable(o *Object) bool {
 	case OCrate, OBarrel, OSack, OHay, OStool, OPlant:
 		return !o.Hidden
 	}
-	if o.Placed && !o.Hidden && o.Kind != OBed && o.Kind != OBookshelf && o.Kind != OShelf {
+	if o.Placed && !o.Hidden && o.Kind != OBed && o.Kind != OBookshelf && o.Kind != OShelf && o.Kind != OPond && o.Kind != OFishTub {
 		return true // your own furniture: rearrange it as you like
 	}
 	return false
