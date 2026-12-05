@@ -61,6 +61,9 @@ func (w *World) planLeisure(a *Actor) *Activity {
 	if w.Season() == 2 && n.Role != RoleChild && !w.gale() && len(w.windfallLeft()) > 0 {
 		add(30+(1-tr.Social)*20, func() *Activity { return w.planWindfall(a, 3, "gathering windfall") }) // free firewood
 	}
+	if n.Role != RoleChild && w.doorstepWeather() {
+		add(40+tr.Social*15+boolf(n.Role == RoleElder || n.Age > 45)*35, func() *Activity { return w.planDoorstep(a) })
+	}
 	if w.hot() && n.Role != RoleChild {
 		add(45+(100-n.Needs[NComfort])*0.2, func() *Activity { return w.planShade(a) })
 		add(40, func() *Activity { return w.planCoolWell(a) })

@@ -861,6 +861,55 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(2)
 		shot("l1_write_letter")
 		g.UI.reset()
+	case "evening":
+		// a summer evening sitting out, then the watch at midnight
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Season() != 1 || w.IsRestDay() {
+			w.Clock += 1440
+		}
+		w.Clock = float64(int(w.Clock/1440))*1440 + 18.4*60
+		w.applySeason(true)
+		w.SetWeather(WClear)
+		w.Weather.Forced = true
+		w.Weather.Cloud, w.Weather.Wind = 0.1, 0.2
+		found := false
+		for i := 0; i < 90*60 && !found; i++ {
+			w.Step(1.0 / 60)
+			if i%60 != 0 {
+				continue
+			}
+			for _, a := range w.Actors {
+				if a.NPC != nil && a.NPC.Act != nil && a.NPC.Act.Label == "sitting out on the doorstep" && a.NPC.Act.I >= 2 {
+					w.Teleport(p, w.Over, a.X+TS, a.Y+2*TS)
+					p.Dir = DirUp
+					found = true
+					break
+				}
+			}
+		}
+		g.Cam.init = false
+		ticks(40)
+		shot("ev1_sitting_out")
+		for w.Hour() < 23.9 {
+			w.Step(1.0 / 60)
+		}
+		if a := w.theWatch(); a != nil {
+			w.Teleport(p, w.Over, a.X+2*TS, a.Y+TS)
+			p.Dir = DirLeft
+			g.Cam.init = false
+			for int(w.Hour()) != 0 {
+				w.Step(1.0 / 60)
+			}
+			ticks(20)
+			shot("ev2_the_watch")
+		} else {
+			fmt.Println("no watch out")
+		}
 	case "gale":
 		// an autumn gale, and the windfall the morning after
 		pd := NewPlayerData()

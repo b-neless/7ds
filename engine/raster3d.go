@@ -400,6 +400,13 @@ type SpriteOpt struct {
 	IgnoreZ    bool
 	ScaleX     int // integer upscale (0/1 = 1:1)
 	ClipBottom int // rows hidden from the bottom (wading, swimming)
+	// Upright, if set, makes the sprite a vertical plane standing on the
+	// ground at its base row (BaseRow, from the top of the image) rather
+	// than a card at one depth: each row takes the true depth of that
+	// plane, so someone standing in front of a wall is in front of all of
+	// it, not just their feet.
+	Upright *Cam3
+	BaseRow int
 }
 
 // Sprite draws img with its top-left at (x,y) at a single depth d (the
@@ -408,7 +415,14 @@ func (r *Raster) Sprite(img *Image, x, y int, d float64, o SpriteOpt) {
 	if img == nil {
 		return
 	}
-	iz := float32(1/d) * (1 + o.DepthBias)
+	iz0 := float32(1/d) * (1 + o.DepthBias)
+	iz := iz0
+	// on a vertical plane 1/depth is linear in the screen row:
+	// 1/d = (cos p + t sin p) / (camZ - planeZ), t = (CY - row) / F
+	var base float64
+	if c := o.Upright; c != nil {
+		base = c.cp + (c.CY-float64(y+o.BaseRow))/c.F*c.sp
+	}
 	lr, lg, lb := o.Light[0], o.Light[1], o.Light[2]
 	if lr == 0 && lg == 0 && lb == 0 {
 		lr, lg, lb = 1, 1, 1
@@ -418,6 +432,10 @@ func (r *Raster) Sprite(img *Image, x, y int, d float64, o SpriteOpt) {
 		py := y + yy
 		if py < 0 || py >= r.H {
 			continue
+		}
+		if c := o.Upright; c != nil && base > 0.01 {
+			k := (c.cp + (c.CY-float64(py))/c.F*c.sp) / base
+			iz = iz0 * float32(max(k, 0.2))
 		}
 		row := py * r.W
 		srow := yy * img.W

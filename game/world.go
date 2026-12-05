@@ -528,6 +528,7 @@ type World struct {
 	banks          []paddleBank          // the banks of the shallows, for paddling
 	derby          *derbyState           // the Wend Derby, on its day
 	galeDay        int                   // the last day (day+1) a gale blew
+	lastWatch      float64               // the clock when the watch last called the hour
 	LegendCaught   bool                  // the Old King of the Wend has been landed
 	LegendHung     bool                  // and hangs over the Kettle's bar
 	Crime          *CrimeState

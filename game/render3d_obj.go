@@ -88,6 +88,9 @@ func (g *Game) drawObjects3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 		by := o.Y + o.SortDY
 		sx, sy, _ := s.cam.Project(o.X, m.GroundY(o.X, o.Y), o.Y)
 		d := s.cam.Depth(o.X, m.GroundY(o.X, o.Y), by)
+		if o.SortDY == 0 {
+			opt.Upright, opt.BaseRow = &s.cam, art.OY
+		}
 		s.r.Sprite(img, int(math.Floor(sx))-art.OX, int(math.Floor(sy))-art.OY, d, opt)
 		if o.Over != nil {
 			ov := halfImg(o.Over, art == o.Art)
@@ -332,6 +335,11 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 		}
 		px, py := int(math.Floor(sx))-ox, int(math.Floor(sy))-oy
 		px += actorSway(a, g.Time)
+		if !a.Sleeping && !a.KO && a.Boat == nil && a.InBoat == nil && a.Seat == nil && a.hopDur == 0 && up == 0 {
+			// stood upright on the ground: a vertical plane, so walls
+			// behind don't cut off heads
+			opt.Upright, opt.BaseRow = &s.cam, oy
+		}
 		if a.Boat != nil {
 			// the hull behind whoever sits in it, the near side in front
 			s.r.Sprite(img, px, py, d*1.002, opt)
@@ -355,7 +363,7 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 			// never lost behind scenery: a faint silhouette shows through
 			// tall things (walls, trees), but grass, counters and fences
 			// simply cover the legs as they would
-			s.r.Sprite(img, px, py, d, e.SpriteOpt{Behind: 0xfff0f4ff, BehindA: 90, NoZWrite: true, Light: opt.Light, Flash: opt.Flash, DepthBias: 0.0005, ClipBottom: img.H * 9 / 20})
+			s.r.Sprite(img, px, py, d, e.SpriteOpt{Behind: 0xfff0f4ff, BehindA: 90, NoZWrite: true, Light: opt.Light, Flash: opt.Flash, DepthBias: 0.0005, ClipBottom: img.H * 9 / 20, Upright: opt.Upright, BaseRow: opt.BaseRow})
 		}
 	}
 }
