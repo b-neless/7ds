@@ -54,3 +54,30 @@ func TestLightningStrikes(t *testing.T) {
 		t.Fatal("lightning struck while you were upstairs")
 	}
 }
+
+// A distant flash, then the thunder a few seconds later.
+func TestThunderAfterTheFlash(t *testing.T) {
+	w := newTestWorld(t)
+	var played []float64
+	w.Sfx = func(name string, x, y float64, m *Map, vol float32) {
+		if name == "thunder" {
+			played = append(played, w.Clock)
+		}
+	}
+	w.SetWeather(WStorm)
+	w.Weather.Forced = true
+	flashAt := -1.0
+	for i := 0; i < 60*60*3 && len(played) == 0; i++ {
+		before := w.thunderIn
+		w.Step(tick)
+		if before <= 0 && w.thunderIn > 0 && flashAt < 0 {
+			flashAt = w.Clock // the flash: thunder pending
+		}
+	}
+	if flashAt < 0 || len(played) == 0 {
+		t.Fatal("no flash and thunder in three minutes of storm")
+	}
+	if played[0] <= flashAt {
+		t.Fatal("the thunder came with the flash, not after it")
+	}
+}

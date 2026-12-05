@@ -325,6 +325,15 @@ func (w *World) Step(dt float64) {
 	w.updateBugs(dt)
 	w.updateSnowballs(dt)
 	w.updatePrints(dm)
+	if w.thunderIn > 0 {
+		if w.thunderIn -= dt; w.thunderIn <= 0 {
+			w.Shake = math.Max(w.Shake, 2)
+			if w.Sfx != nil {
+				w.Sfx("thunder", 0, 0, nil, 0.8)
+			}
+			w.caption("thunder", nil)
+		}
+	}
 	w.updateBreath(dt)
 	w.brawlTick()
 	if int(w.Clock/10) != int((w.Clock-dm)/10) {

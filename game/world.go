@@ -498,6 +498,7 @@ type World struct {
 	deeps          []int32     // and where it runs deep
 	appleTrees     []*Object   // for the spring blossom
 	approachCool   int         // game minutes before anyone else comes over
+	thunderIn      float64     // seconds until the thunder of a distant flash
 	LegendCaught   bool        // the Old King of the Wend has been landed
 	LegendHung     bool        // and hangs over the Kettle's bar
 	Crime          *CrimeState

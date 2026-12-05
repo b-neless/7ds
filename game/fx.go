@@ -88,10 +88,8 @@ func (w *World) updateWeather(dm float64) {
 				return // struck close by
 			}
 			w.Flash = 1
-			w.Shake = math.Max(w.Shake, 2)
-			if w.Sfx != nil {
-				w.Sfx("thunder", 0, 0, nil, 0.8)
-			}
+			// a distant flash: the thunder rolls in a few seconds later
+			w.thunderIn = 1 + w.amb().Float()*3.5
 		}
 	}
 }
