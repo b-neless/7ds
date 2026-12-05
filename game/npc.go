@@ -158,56 +158,56 @@ type Event struct {
 }
 
 type NPC struct {
-	Role         Role
-	Title        string
-	Age          int
-	Pron         string
-	Tr           Traits
-	Likes        []ItemID
-	Dislikes     []ItemID
-	Home         *Building
-	Work         *Building
-	Bed          *Object
-	BedSpot      int
-	Sched        []Block
-	Needs        [NumNeeds]float64
-	Emo          Emotions
-	Rel          map[int]*Rel
-	Mem          []*Memory
-	Knows        map[int]bool
-	Src          map[int]*Hearsay // where they heard it, and their version
-	lastTold     int              // the last event they told the player about
-	Told         map[int]map[int]bool
-	Act          *Activity
-	Stack        []*Activity
-	think        float64
-	Tier         int
-	Shift        int
-	Patrol       []pt
-	PatrolI      int
-	Greeted      map[int]float64
-	Tipsy        float64 `json:",omitempty"` // ale in them
-	LookNoted    int     `json:",omitempty"` // the player's new look they've remarked on
-	GestureT     float64 `json:",omitempty"` // when the player's gestures last moved them
+	Role      Role
+	Title     string
+	Age       int
+	Pron      string
+	Tr        Traits
+	Likes     []ItemID
+	Dislikes  []ItemID
+	Home      *Building
+	Work      *Building
+	Bed       *Object
+	BedSpot   int
+	Sched     []Block
+	Needs     [NumNeeds]float64
+	Emo       Emotions
+	Rel       map[int]*Rel
+	Mem       []*Memory
+	Knows     map[int]bool
+	Src       map[int]*Hearsay // where they heard it, and their version
+	lastTold  int              // the last event they told the player about
+	Told      map[int]map[int]bool
+	Act       *Activity
+	Stack     []*Activity
+	think     float64
+	Tier      int
+	Shift     int
+	Patrol    []pt
+	PatrolI   int
+	Greeted   map[int]float64
+	Tipsy     float64 `json:",omitempty"` // ale in them
+	LookNoted int     `json:",omitempty"` // the player's new look they've remarked on
+	GestureT  float64 `json:",omitempty"` // when the player's gestures last moved them
 
 	// dressed for the weather (see dress.go); never saved
 	dressed               bool
 	plainSheet, foulSheet *Sheet
-	ConvCool     float64
-	Conv         *Conv
-	Injured      bool
-	Quest        *Quest
-	ReportEv     *Event
-	Faction      string
-	Bio          string
-	LastDecision string
-	History      []string
-	Busy         float64
-	Hometown     string
-	ApproachCool float64
-	graveDay     int
-	relayT       float64
-	DuelWith     *Actor
+	ConvCool              float64
+	Conv                  *Conv
+	Injured               bool
+	Quest                 *Quest
+	ReportEv              *Event
+	Faction               string
+	Bio                   string
+	LastDecision          string
+	History               []string
+	Busy                  float64
+	Hometown              string
+	ApproachCool          float64
+	graveDay              int
+	relayT                float64
+	DuelWith              *Actor
 	NPCLife
 }
 
