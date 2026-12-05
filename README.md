@@ -57,15 +57,23 @@ Saves, settings, screenshots and crash logs go to `%APPDATA%\Everwoven\`. Saves 
 - Survival needs (hunger, thirst, energy, hygiene; four difficulty settings), a 10-slot hotbar, and equipment you can see on your sprite.
 - Wounds by body part (head, body, arm, leg), bleeding, bandages, scars, and on Harsh, lost limbs and forged iron arms.
 - Grip and carry anything light, including people: carry the injured to the chapel, or carry off a thief, restrained with rope, to the Warden Post.
-- Crafting at the anvil, furnace, oven, stove and workbench: 31 recipes with a timing game, skills and masterworks.
+- Crafting at the anvil, furnace, oven, stove and workbench: 65 recipes with a timing game, skills and masterworks; seven family recipes are taught only by friends' letters.
 - Talk to anyone by typing. Villagers answer from what they actually know: where someone is right now, their family, what they heard, old stories, wars far away.
-- Romance and marriage between adults, at the chapel on Restday; you share your spouse's home and can raise children in the village.
+- Romance and marriage between adults: an engagement sets a wedding at the chapel on the next Restday (be there!); you share your spouse's home and can raise children in the village.
 - Friends can come along as companions: they follow you, sit with you, and fight beside you.
 - Buy the Vacant Cottage, build furniture at the workbench and arrange your home. Buy a horse from Gil and ride it. Swim the river.
 - Seven relics, each hidden where its generated history says it went (different in every world), with nothing on the map to point at them.
 - Real-time combat and six innate magic affinities whose spells change the world (fire burns grass, frost freezes rivers, gusts snuff fires...). Valor grows from real fights.
 - Crime with real witnesses, notoriety, fines, cells and pursuing knights.
 - A prologue questline with a boss in the old mine, and personal requests that come from the simulation itself. There is no required main story after that: the valley is yours to live in.
+
+**Village life**
+- Weddings and funerals that the village actually attends; a post that brings thank-yous, invitations, news, recipes and notes from friends; friends who call round of an evening; the hearth tax once you own a house.
+- The Kettle: ale (merry, drunk, reeling, the morning after), a hot bath, a barber's chair, dice, and a bard who sings old songs and, once you're known, ballads about you.
+- How you keep matters: hygiene changes prices, charm and remarks; change clothes at a wardrobe; gestures (B) to wave, bow, laugh, cheer, dance, wink or be rude; villagers put on cloaks and hoods when it's cold or wet.
+- Outdoors: rabbits, deer and charging boars; eight insects to net for the Archive; snares and beehives; pumpkins, strawberries and beans in your garden; treasure maps to buried strongboxes; snowmen and snowball fights in winter; horse care and trust.
+- Village works: give materials to light the Wend road, build benches, a well, a wayside shrine and flower beds, and see them built.
+- A summary of each day when you sleep through to morning, a Letters page in the journal, lockpicks for doors locked at night, and a photo mode (P).
 
 **SIN**: a hidden world-administration system (\` or F1, then type SIN; on a controller, LB+RB+Back). A command console and panels for god mode, spawning, editing people and their fates, time, weather, crime, the wider realm, history, undo/redo, hourly rewind and alternate realities. It only changes the world through the same systems the simulation uses.
 
