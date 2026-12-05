@@ -1974,6 +1974,10 @@ func (m *JournalMenu) rows(g *Game) []string {
 			if strings.HasPrefix(k, "bday:") {
 				continue // birthdays live on the Calendar page
 			}
+			if strings.HasPrefix(k, "find:") {
+				r = append(r, "Found: "+strings.TrimPrefix(k, "find:"))
+				continue
+			}
 			r = append(r, strings.TrimPrefix(strings.TrimPrefix(k, "place:"), "npc:"))
 		}
 		sort.Strings(r)

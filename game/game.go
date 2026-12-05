@@ -878,6 +878,9 @@ func (g *Game) UseItem(id ItemID) {
 	}
 	it := Items[id]
 	switch {
+	case id == ITreasureMap:
+		w.Toast(w.ReadTreasureMap(a), 0xf0e0b0)
+		return
 	case isSeed(id):
 		w.Toast(w.Sow(a, id), 0xd0e8a0)
 		return

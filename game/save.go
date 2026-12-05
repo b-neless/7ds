@@ -557,6 +557,9 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.Works = sd.Works
 	w.Visit = sd.Visit
 	w.loadTraps(sd.Traps, p)
+	if t := p.P.Treasure; t != nil {
+		w.placeTreasure(t.TX, t.TY)
+	}
 	w.rebuildWorks()
 	w.Ancestors = sd.Ancestors
 	w.restoreAncestorGraves()

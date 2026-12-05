@@ -150,6 +150,7 @@ const (
 	IStrawberryTart
 	IBeanBroth
 	IStoveKit
+	ITreasureMap
 	NumItems
 )
 

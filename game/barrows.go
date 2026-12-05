@@ -195,10 +195,11 @@ func (w *World) dig(a *Actor, o *Object) string {
 	a.Inv.Add(got, 1)
 	w.Float(a.Map, a.X, a.Y-40, "+"+Items[got].Name, 0xe0d0a0)
 	a.P.Codex["find:"+Items[got].Name] = true
+	more := w.treasureFromBarrow(a)
 	if got == IOldBones {
-		return "Only old bones. Whoever they were, they've been here a long time."
+		return "Only old bones. Whoever they were, they've been here a long time." + more
 	}
-	return "You dig carefully... " + Items[got].Name + ". " + Items[got].Desc
+	return "You dig carefully... " + Items[got].Name + ". " + Items[got].Desc + more
 }
 
 // DonateFinds gives artifacts to the Archive.

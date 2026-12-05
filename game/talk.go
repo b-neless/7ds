@@ -155,6 +155,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 		return w.smallTalk(npc, p)
 	})
 	add("Your day?", func() string { return w.dayReport(npc) })
+	if npc == w.Caravan && w.caravanHasMap() {
+		add(fmt.Sprintf("Buy an old map (%d)", treasureMapPrice), func() string { return w.BuyTreasureMap(npc) })
+	}
 	if npc == w.Caravan {
 		if i := w.relicForSale(); i >= 0 {
 			add(fmt.Sprintf("Buy %s (%d)", w.Relics[i].Name, caravanRelicPrice), func() string { return w.BuyRelic() })

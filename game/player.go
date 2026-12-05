@@ -88,6 +88,7 @@ type PlayerData struct {
 	ShrineDay                                       int            `json:",omitempty"` // last prayer at the wayside shrine (+1)
 	Snap                                            *DaySnap       `json:",omitempty"` // how things stood this morning
 	BalladDay                                       int            `json:",omitempty"` // last day you heard your own ballad (+1)
+	Treasure                                        *TreasureHunt  `json:",omitempty"` // the treasure map you're following
 	FestEntered                                     int            `json:",omitempty"`
 	FestWins                                        int            `json:",omitempty"`
 	PowerCD, PowerT, Ward                           float64
@@ -488,6 +489,10 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		}
 	case OShrine:
 		return "Pray at the shrine"
+	case OTreasure:
+		if t := a.P.Treasure; t != nil && t.TX == o.TX && t.TY == o.TY {
+			return "Dig here"
+		}
 	case OSnare:
 		if o.Owner == a {
 			if o.Stage > 0 {
@@ -617,6 +622,8 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		return "post"
 	case OShrine:
 		return w.PrayAtShrine(a)
+	case OTreasure:
+		return w.DigTreasure(a, o)
 	case OSnare, OHive:
 		if o.Owner == a {
 			return w.UseTrap(a, o)
