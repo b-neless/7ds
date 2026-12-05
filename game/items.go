@@ -211,6 +211,9 @@ const (
 	ILiveTrap
 	IFullTrap
 	IParkSign
+	IHayeNet
+	ILedAnimal
+	IFeedBin
 	NumItems
 )
 

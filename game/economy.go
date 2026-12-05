@@ -255,6 +255,7 @@ func (w *World) newDay() {
 	w.liveTrapsDay()
 	w.capturesDay()
 	w.fencesDay()
+	w.keepersDay()
 	w.fishClosingDay()
 	w.goalsDay()
 	w.settlersDay()

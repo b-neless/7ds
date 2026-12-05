@@ -293,3 +293,179 @@ func TestParkVisitors(t *testing.T) {
 		t.Fatal("the takings didn't reach your purse")
 	}
 }
+
+// A haye net takes a real deer; led on a rope it follows and goes over
+// the fence into a pen. Deer clear hurdles but not palisades; a boar
+// breaks hurdles and gets out, and the village hears of it. A keeper,
+// paid from the box, goes round the troughs each morning with water and
+// feed from the bin, and gives up when unpaid.
+func TestNetsAndKeepers(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	ec := w.eco()
+	atSeason(w, 1)
+	px, py, _ := buildPen(t, w, IPalisade, 6, 5)
+	m := w.Over
+	tr := w.makePenPiece(m, ITrough, px+2, py+1)
+	tr.Stage, tr.Items[IApple] = 999, 999
+	w.makePenPiece(m, IHutch, px+4, py+3)
+	// a net out in deer country
+	deer := spIdx("deer")
+	var spot [2]int
+	found := false
+	for ri := 0; ri < 9 && !found; ri++ {
+		n := 0
+		for _, a := range ec.Animals {
+			if a.alive() && int(a.Sp) == deer && int(a.Region) == ri {
+				n++
+			}
+		}
+		if n < 2 {
+			continue
+		}
+		rg := ec.Regions[ri]
+		for y := rg.Y0 + 2; y < rg.Y1-2 && !found; y++ {
+			for x := rg.X0 + 2; x < rg.X1-2 && !found; x++ {
+				if m.At(x+1, y) == TGrass && m.Walkable(x, y) && m.Walkable(x+1, y) && w.objAtTile(m, x+1, y) == nil && !w.objAt(m, x+1, y) && m.BldAt(x+1, y) < 0 {
+					spot, found = [2]int{x, y}, true
+				}
+			}
+		}
+	}
+	if !found {
+		t.Skip("no deer country")
+	}
+	x, y := tileCenter(spot[0], spot[1])
+	w.Teleport(p, m, x, y)
+	p.Dir = DirRight
+	p.Inv.Add(IHayeNet, 1)
+	if msg := w.SetHayeNet(p); !strings.Contains(msg, "net") {
+		t.Fatalf("setting the net: %q", msg)
+	}
+	var net *Object
+	for _, o := range m.Objects {
+		if o.Kind == OLiveTrap && o.Var == 1 {
+			net = o
+		}
+	}
+	for i := 0; i < 200 && net.Stage == 0; i++ {
+		w.liveTrapsDay()
+	}
+	if net.Stage == 0 {
+		t.Skip("nothing ran into the net")
+	}
+	an := ec.Animal(int32(net.Stage))
+	if an == nil || !netted(Species[an.Sp].Key) {
+		t.Fatalf("netted %+v", an)
+	}
+	if msg := w.TakeUpTrap(p, net); !strings.Contains(msg, "rope") || p.P.Cage == nil || !p.P.Cage.Led || p.Inv.Count(ILedAnimal) != 1 || p.Inv.Count(IHayeNet) != 1 {
+		t.Fatalf("taking it up: %q", msg)
+	}
+	var led *Actor
+	for _, a := range w.Actors {
+		if a.Wild != nil && a.Wild.Led && !a.Removed {
+			led = a
+		}
+	}
+	if led == nil {
+		t.Fatal("nothing on the rope")
+	}
+	// walk to the pen; it follows
+	gx, gy := tileCenter(px+1, py+6)
+	w.Teleport(p, m, gx, gy)
+	p.Dir = DirUp
+	for i := 0; i < 120; i++ {
+		w.updateWildlife(1.0 / 60)
+	}
+	if dist(led.X, led.Y, p.X, p.Y) > 60 {
+		t.Fatalf("the led animal is %.0f away", dist(led.X, led.Y, p.X, p.Y))
+	}
+	if Species[an.Sp].Key == "deer" {
+		if msg := w.LetOut(p); !strings.Contains(msg, "keep") {
+			t.Fatalf("over the fence: %q", msg)
+		}
+		c := w.captiveOf(an.ID)
+		if c == nil || c.actor != led || led.Wild.Led {
+			t.Fatal("the deer didn't go into the pen")
+		}
+		for d := 0; d < 30; d++ {
+			tr.Stage, tr.Items[IApple] = 999, 999
+			w.capturesDay()
+		}
+		if w.captiveOf(an.ID) == nil {
+			t.Fatal("a deer got out of a palisade pen")
+		}
+	} else {
+		w.LetOut(p) // a boar: put it in and move on
+	}
+	// a boar in a hurdle pen breaks out, and it's talked about
+	hx, hy, _ := buildPen(t, w, IHurdle, 5, 4)
+	t2 := w.makePenPiece(m, ITrough, hx+1, hy+1)
+	t2.Stage, t2.Items[IApple] = 999, 999
+	var boar *Animal
+	for _, a := range ec.Animals {
+		if a.alive() && Species[a.Sp].Key == "boar" {
+			boar = a
+			break
+		}
+	}
+	if boar == nil {
+		t.Skip("no boar")
+	}
+	w.retireActorOf(boar.ID)
+	ec.Capture(boar.ID)
+	bc := &Captive{Rec: boar.ID, PenX: hx, PenY: hy, Since: w.Day(), Owner: p.ID}
+	w.Captives = append(w.Captives, bc)
+	w.showCaptive(bc)
+	for d := 0; d < 40 && w.captiveOf(boar.ID) != nil; d++ {
+		t2.Stage, t2.Items[IApple] = 999, 999
+		w.capturesDay()
+	}
+	if w.captiveOf(boar.ID) != nil {
+		t.Fatal("a boar stayed forty days behind wattle hurdles")
+	}
+	heard := false
+	for _, n := range w.Notices {
+		heard = heard || strings.Contains(n, "boar is loose")
+	}
+	if !heard {
+		t.Fatal("nobody heard the boar was loose")
+	}
+	// a keeper
+	sign := w.makePenPiece(m, IParkSign, px+7, py+6)
+	w.setParkSign(sign)
+	bin := w.makePenPiece(m, IFeedBin, px+8, py+6)
+	bin.Items[ICarrot] = 30
+	w.Park.Till = 10
+	tr.Stage, tr.Items = 0, map[ItemID]int{}
+	if msg := w.HireKeeper(); !strings.Contains(msg, "takes the work") || w.keeper() == nil {
+		t.Fatalf("hiring: %q", msg)
+	}
+	k := w.keeper()
+	w.Clock = float64(int(w.Clock/1440)+1)*1440 + 6.5*60
+	var act *Activity
+	act = w.planKeeperRound(k)
+	if act == nil {
+		t.Fatal("no round for the keeper")
+	}
+	w.SetActivity(k, act)
+	for i := 0; i < 240 && tr.Stage == 0; i++ {
+		runMinutes(w, 1)
+	}
+	if tr.Stage == 0 || len(tr.Items) == 0 || bin.Items[ICarrot] >= 30 {
+		t.Fatalf("after the round: water %d, feed %v, bin %v (keeper doing %q)", tr.Stage, tr.Items, bin.Items, k.NPC.Act.Label)
+	}
+	coins := k.Coins
+	w.keepersDay()
+	if w.Park.Till != 10-keeperWage || k.Coins != coins+keeperWage {
+		t.Fatalf("wage: till %d, keeper coins %d→%d", w.Park.Till, coins, k.Coins)
+	}
+	w.Park.Till, p.Coins = 0, 0
+	for d := 0; d < 3; d++ {
+		w.keepersDay()
+	}
+	if w.Park.Keeper != nil {
+		t.Fatal("an unpaid keeper stayed on")
+	}
+}

@@ -57,7 +57,7 @@ Saves, settings, screenshots and crash logs go to `%APPDATA%\Everwoven\`. Saves 
 - Survival needs (hunger, thirst, energy, hygiene; four difficulty settings), a 10-slot hotbar, and equipment you can see on your sprite.
 - Wounds by body part (head, body, arm, leg), bleeding, bandages, scars, and on Harsh, lost limbs and forged iron arms.
 - Grip and carry anything light, including people: carry the injured to the chapel, or carry off a thief, restrained with rope, to the Warden Post.
-- Crafting at the anvil, furnace, oven, stove, workbench and campfire: 111 recipes with a timing game, skills and masterworks; seven family recipes are taught only by friends' letters. A proper meal leaves you well fed for half a day: hearty, warming, sweet-tempered or fish-minded, by what you ate.
+- Crafting at the anvil, furnace, oven, stove, workbench and campfire: 113 recipes with a timing game, skills and masterworks; seven family recipes are taught only by friends' letters. A proper meal leaves you well fed for half a day: hearty, warming, sweet-tempered or fish-minded, by what you ate.
 - Keep your ears open: villagers' gossip can be overheard (sneak closer), and everything you hear goes in the journal's Rumours page.
 - Talk to anyone by typing. Villagers answer from what they actually know: where someone is right now, their family, what they heard, old stories, wars far away.
 - Romance and marriage between adults: an engagement sets a wedding at the chapel on the next Restday (be there!); you share your spouse's home and can raise children in the village.

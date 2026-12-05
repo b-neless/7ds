@@ -1021,8 +1021,11 @@ func (g *Game) UseItem(id ItemID) {
 	case id == ILiveTrap:
 		w.Toast(w.SetLiveTrap(a), 0xd8c8a0)
 		return
-	case id == IFullTrap:
+	case id == IFullTrap || id == ILedAnimal:
 		w.Toast(w.LetOut(a), 0xd8e0a8)
+		return
+	case id == IHayeNet:
+		w.Toast(w.SetHayeNet(a), 0xd8c8a0)
 		return
 	case id == IBugNet:
 		if msg := w.SwingNet(a); msg != "" {

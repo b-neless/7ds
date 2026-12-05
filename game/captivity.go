@@ -53,6 +53,8 @@ func paintCaptiveIcon(m *Img, id ItemID) bool {
 	return true
 }
 
+// (deer and boar come in haye nets: keepers.go)
+
 // trappable: kinds a box trap takes.
 func trappable(key string) bool { return key == "rabbit" || key == "hedgehog" }
 
@@ -66,6 +68,7 @@ type Captive struct {
 	Hungry int     // days without enough food
 	Thirst int     // days without water
 	Owner  int
+	Keeper int // the keeper who feeds it, if any (keepers.go)
 	actor  *Actor
 }
 
@@ -73,6 +76,7 @@ type Captive struct {
 type Cage struct {
 	Rec   int32
 	Since float64 // when you took it up (game minutes)
+	Led   bool    // a netted animal on a rope, walking behind you
 }
 
 // --------------------------------------------------------------------------
@@ -213,9 +217,12 @@ func (w *World) liveTrapsDay() {
 		if ri < 0 {
 			continue
 		}
+		net := o.Var == 1
 		var cands []*Animal
 		for _, an := range ec.Animals {
-			if an.alive() && int(an.Region) == ri && trappable(Species[an.Sp].Key) && an.ageYears(ec.Day) >= 0.2 {
+			k := Species[an.Sp].Key
+			takes := trappable(k) && !net || netted(k) && net
+			if an.alive() && int(an.Region) == ri && takes && an.ageYears(ec.Day) >= 0.2 {
 				if Species[an.Sp].Hibernates && ec.season(ec.Day) == 3 {
 					continue // asleep for the winter
 				}
@@ -224,6 +231,9 @@ func (w *World) liveTrapsDay() {
 		}
 		rg := ec.Regions[ri]
 		chance := math.Min(0.6, float64(len(cands))/math.Max(1, rg.Meadow+rg.Garden)*12)
+		if net {
+			chance = math.Min(0.35, float64(len(cands))/math.Max(1, rg.Meadow+rg.Forest)*60)
+		}
 		if len(cands) == 0 || !w.amb().Chance(chance) {
 			continue
 		}
@@ -235,7 +245,11 @@ func (w *World) liveTrapsDay() {
 		w.retireActorOf(an.ID)
 		ec.Capture(an.ID)
 		o.Stage = int(an.ID)
-		o.Art = single(paintBoxTrap(true), 10, 12)
+		if net {
+			o.Art = single(PaintHayeNet(true), 16, 21)
+		} else {
+			o.Art = single(paintBoxTrap(true), 10, 12)
+		}
 	}
 }
 
@@ -250,9 +264,16 @@ func (w *World) retireActorOf(id int32) {
 
 // TakeUpTrap: lift a box trap; with an animal in it, you carry it.
 func (w *World) TakeUpTrap(a *Actor, o *Object) string {
+	kit := o.Kit
+	if kit == INone {
+		kit = ILiveTrap
+	}
 	if o.Stage == 0 {
 		w.RemoveObject(o)
-		a.Inv.Add(ILiveTrap, 1)
+		a.Inv.Add(kit, 1)
+		if kit == IHayeNet {
+			return "Nothing ran into it. You take the net down."
+		}
 		return "Empty. You knock the bait out and take the trap up."
 	}
 	if a.P == nil {
@@ -264,8 +285,25 @@ func (w *World) TakeUpTrap(a *Actor, o *Object) string {
 	an := w.Eco.Animal(int32(o.Stage))
 	w.RemoveObject(o)
 	if an == nil || !an.alive() {
-		a.Inv.Add(ILiveTrap, 1)
+		a.Inv.Add(kit, 1)
 		return "Whatever was in it is dead."
+	}
+	if kit == IHayeNet {
+		// untangled and on a rope: it walks behind you
+		a.Inv.Add(IHayeNet, 1)
+		a.Inv.Add(ILedAnimal, 1)
+		a.P.Cage = &Cage{Rec: an.ID, Since: w.Clock, Led: true}
+		if k, live := wildKindOf(int(an.Sp)); live {
+			c := w.SpawnWild(o.Map, o.X, o.Y, k)
+			c.Wild.Kept, c.Wild.Led = an.ID, true
+			w.recLook(c, an)
+		}
+		what := "It trembles, but it comes."
+		if Species[an.Sp].Key == "boar" {
+			what = "It fights the rope every step: hold on."
+		}
+		return fmt.Sprintf("There's %s in the net, %s. You get a rope on it and free it from the mesh. %s Lead it to a pen and let it go over the fence.",
+			aOrAn(lower(w.animalNoun(an))), w.animalWords(an), what)
 	}
 	a.P.Cage = &Cage{Rec: an.ID, Since: w.Clock}
 	a.Inv.Add(IFullTrap, 1)
@@ -314,12 +352,29 @@ func (w *World) LetOut(a *Actor) string {
 		return ""
 	}
 	ec := w.eco()
-	an := ec.Animal(a.P.Cage.Rec)
+	cage := a.P.Cage
+	an := ec.Animal(cage.Rec)
 	a.P.Cage = nil
-	a.Inv.Take(IFullTrap, 1)
-	a.Inv.Add(ILiveTrap, 1)
+	var led *Actor
+	if cage.Led {
+		a.Inv.Take(ILedAnimal, 1)
+		for _, x := range w.Actors {
+			if x.Wild != nil && x.Wild.Led && x.Wild.Kept == cage.Rec && !x.Removed {
+				led = x
+			}
+		}
+		if led != nil {
+			led.Wild.Led = false
+		}
+	} else {
+		a.Inv.Take(IFullTrap, 1)
+		a.Inv.Add(ILiveTrap, 1)
+	}
 	if an == nil || !an.alive() {
-		return "It's dead. The box was too long shut."
+		if led != nil {
+			led.Removed = true
+		}
+		return "It's dead. It was too long held."
 	}
 	fx, fy := dirVec(a.Dir)
 	tx, ty := a.TileXY()
@@ -331,6 +386,14 @@ func (w *World) LetOut(a *Actor) string {
 	if pen := w.enclosure(m, nx, ny); pen != nil {
 		c := &Captive{Rec: an.ID, PenX: nx, PenY: ny, Since: w.Day(), Stress: 0.5, Owner: a.ID}
 		w.Captives = append(w.Captives, c)
+		if led != nil {
+			// over the fence with it
+			x, y := tileCenter(nx, ny)
+			w.Teleport(led, m, x, y)
+			led.Wild.HomeX, led.Wild.HomeY = x, y
+			c.actor = led
+			return fmt.Sprintf("You heave the %s over the fence and slip the rope. It's yours to keep now: food, water, room.", w.animalNoun(an))
+		}
 		w.showCaptive(c)
 		return fmt.Sprintf("You open the box and the %s bolts out into the pen. It's yours to keep now: food, water, somewhere to hide.", w.animalNoun(an))
 	}
@@ -340,6 +403,11 @@ func (w *World) LetOut(a *Actor) string {
 		ri = int(an.Region)
 	}
 	ec.Release(an, ri, x, y)
+	if led != nil {
+		led.Wild.Kept, led.Wild.Rec, led.Wild.recRegion = 0, an.ID, ri
+		led.Wild.fleeT = 3
+		return fmt.Sprintf("You slip the rope and the %s is away, wild again.", w.animalNoun(an))
+	}
 	w.ecoSync()
 	return fmt.Sprintf("You open the box and the %s is gone into the grass, wild again.", w.animalNoun(an))
 }
@@ -356,12 +424,21 @@ func (w *World) cageTick() {
 	}
 	an := w.Eco.Animal(c.Rec)
 	p.P.Cage = nil
-	p.Inv.Take(IFullTrap, 1)
-	p.Inv.Add(ILiveTrap, 1)
-	if an != nil && an.alive() {
-		w.Eco.keptDied(an, "died in a trap")
+	if c.Led {
+		p.Inv.Take(ILedAnimal, 1)
+		for _, x := range w.Actors {
+			if x.Wild != nil && x.Wild.Kept == c.Rec {
+				x.Removed = true
+			}
+		}
+	} else {
+		p.Inv.Take(IFullTrap, 1)
+		p.Inv.Add(ILiveTrap, 1)
 	}
-	w.Toast("The animal in your box trap has died: too long shut in.", 0xd0b0a0)
+	if an != nil && an.alive() {
+		w.Eco.keptDied(an, "died of exhaustion and fright")
+	}
+	w.Toast("The animal you were holding has died: too long held.", 0xd0b0a0)
 }
 
 // --------------------------------------------------------------------------
@@ -402,6 +479,16 @@ func (w *World) restoreCaptives() {
 		c.actor = nil
 		w.showCaptive(c)
 	}
+	// an animal on your rope comes along again
+	if p := w.Player; p != nil && p.P != nil && p.P.Cage != nil && p.P.Cage.Led {
+		if an := w.Eco.Animal(p.P.Cage.Rec); an != nil && an.alive() {
+			if k, live := wildKindOf(int(an.Sp)); live {
+				c := w.SpawnWild(p.Map, p.X, p.Y+16, k)
+				c.Wild.Kept, c.Wild.Led = an.ID, true
+				w.recLook(c, an)
+			}
+		}
+	}
 }
 
 // captiveOf: the keeping record for an animal.
@@ -421,6 +508,10 @@ func keptFood(key string) []ItemID {
 		return []ItemID{ICarrot, ICabbage, IWheat, IApple}
 	case "hedgehog":
 		return []ItemID{IWorm, IGrub, IEgg}
+	case "deer":
+		return []ItemID{IApple, ICarrot, ICabbage, IWheat}
+	case "boar":
+		return []ItemID{IApple, IWheat, ICarrot, ICabbage, IHazelnuts, ISpoiled}
 	}
 	return nil
 }
@@ -432,6 +523,10 @@ func penRoom(key string) float64 {
 		return 2.5
 	case "hedgehog":
 		return 4
+	case "deer":
+		return 20
+	case "boar":
+		return 14
 	}
 	return 10
 }
@@ -502,6 +597,17 @@ func (w *World) capturesDay() {
 			if p.hurdle && digsOut(sp.Key) {
 				esc += 0.08
 			}
+			if p.hurdle && sp.Key == "deer" {
+				esc += 0.2 // over the hurdles
+			}
+			if sp.Key == "boar" && (p.hurdle || p.rotten > 0) && w.amb().Chance(0.3+0.4*c.Stress) {
+				w.boarAtTheFence(p.tiles)
+				if w.enclosure(m, c.PenX, c.PenY) == nil {
+					w.escape(c, an, "broken through the fence")
+					gone = append(gone, c)
+					continue
+				}
+			}
 			esc += 0.06 * float64(p.rotten)
 			esc *= 0.5 + c.Stress
 			if w.amb().Chance(esc) {
@@ -568,6 +674,9 @@ func (w *World) capturesDay() {
 			}
 			if c.Thirst > 0 {
 				target += 0.3
+			}
+			if c.Keeper != 0 {
+				target -= 0.1 // fed by someone they know
 			}
 			c.Stress += (math.Min(1, target) - c.Stress) * 0.25
 			// death: thirst, hunger, fright, age
@@ -651,6 +760,7 @@ func (w *World) escape(c *Captive, an *Animal, how string) {
 	if c.Owner == w.Player.ID {
 		w.Toast(fmt.Sprintf("Your %s has %s. It's loose in the country now.", w.animalNoun(an), how), 0xe0c0a0)
 	}
+	w.looseWarning(an, c.Owner)
 }
 
 func (w *World) captiveDied(c *Captive, an *Animal, cause string) {

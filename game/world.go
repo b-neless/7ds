@@ -358,11 +358,12 @@ const (
 	OHutch
 	OLiveTrap
 	OParkSign
+	OFeedBin
 	NumObjKinds
 )
 
 var objNames = map[ObjKind]string{
-	OForage: "Forage", OMailbox: "Post box", OShrine: "Wayside shrine", OSnare: "Snare", OHive: "Beehive", OSnowman: "Snowman", OTreasure: "Turned earth", OCrock: "Preserving crock", OBrewBarrel: "Brewing barrel", OLostRing: "Something glinting", OCatTree: "A cat up a tree", OTrophy: "Trophy", OCarcass: "Carcass", OBedroll: "Bedroll", OScarecrow: "Scarecrow", OCrow: "Crow", OStick: "Stick", OFishTrap: "Fish trap", OWashstand: "Washstand", OBathtub: "Bathtub", OIceHole: "Ice hole", OWashLine: "Washing line", OWorm: "Earthworm", OAnimalHome: "Burrow", OShelter: "Shelter", OPond: "Stew pond", OFishTub: "Fish tub", OGate: "Gate", OTrough: "Trough", OHutch: "Hutch", OLiveTrap: "Box trap", OParkSign: "Park sign",
+	OForage: "Forage", OMailbox: "Post box", OShrine: "Wayside shrine", OSnare: "Snare", OHive: "Beehive", OSnowman: "Snowman", OTreasure: "Turned earth", OCrock: "Preserving crock", OBrewBarrel: "Brewing barrel", OLostRing: "Something glinting", OCatTree: "A cat up a tree", OTrophy: "Trophy", OCarcass: "Carcass", OBedroll: "Bedroll", OScarecrow: "Scarecrow", OCrow: "Crow", OStick: "Stick", OFishTrap: "Fish trap", OWashstand: "Washstand", OBathtub: "Bathtub", OIceHole: "Ice hole", OWashLine: "Washing line", OWorm: "Earthworm", OAnimalHome: "Burrow", OShelter: "Shelter", OPond: "Stew pond", OFishTub: "Fish tub", OGate: "Gate", OTrough: "Trough", OHutch: "Hutch", OLiveTrap: "Box trap", OParkSign: "Park sign", OFeedBin: "Feed bin",
 	OTree: "Tree", OBush: "Bush", ORock: "Boulder", OOre: "Ore vein", OStump: "Stump", OWell: "Well", OStall: "Market stall",
 	OCrate: "Crate", OBarrel: "Barrel", OBench: "Bench", OSign: "Signpost", ONotice: "Notice board", ODummy: "Training dummy",
 	OBed: "Bed", OTable: "Table", OChair: "Chair", OStool: "Stool", OCounter: "Counter", OKeg: "Keg", OHearth: "Hearth",

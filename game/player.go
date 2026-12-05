@@ -579,6 +579,8 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		if o.Owner == a {
 			return "See to your park"
 		}
+	case OFeedBin:
+		return "Open the feed bin"
 	case OTrough:
 		return "Tend the trough"
 	case OHutch:
@@ -766,7 +768,7 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		if o.Owner == a || o.Name == "Healing cot" || w.mayUseBed(a, o) {
 			return "sleep"
 		}
-	case OPantry, OCrate, OChest:
+	case OPantry, OCrate, OChest, OFeedBin:
 		return "container"
 	case OWell:
 		a.St = a.MaxSt

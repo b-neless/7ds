@@ -71,6 +71,7 @@ type Wildlife struct {
 	recRegion     int
 	Wary          float64 // its learned fear of people
 	Kept          int32   // the record of a kept animal (captivity.go); Rec is 0
+	Led           bool    // on a rope behind the player (keepers.go)
 }
 
 func init() {
@@ -233,6 +234,9 @@ func (w *World) updateWildlife(dt float64) {
 		wl.fleeT -= dt
 		wl.think -= dt
 		a.Moving = false
+		if w.ledTick(a, dt) {
+			continue
+		}
 		if wl.Kind == WildDuck {
 			w.updateDuck(a, dt)
 			continue

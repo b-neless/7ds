@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 65, Ongoing 4, Open 1241, Partial 969.
+Totals: Done 68, Ongoing 4, Open 1238, Partial 969.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -2773,10 +2773,10 @@ Totals: Done 65, Ongoing 4, Open 1241, Partial 969.
 | ZOO | 7. Custom enclosure shapes | Done | Any shape closed in by fences, gates, walls, water or buildings |
 | ZOO | 8. Enclosure recognition | Done | Flood-fill from the pen: closed in on every side, under 500 tiles; open pens let animals out |
 | | **PART II — ANIMAL CAPTURE AND TRANSPORTATION** | | |
-| ZOO | 9. Bringing animals into enclosures | Partial | Box traps take rabbits and hedgehogs; let out over the fence into a pen. Bigger animals not yet |
+| ZOO | 9. Bringing animals into enclosures | Done | Box traps take rabbits and hedgehogs; haye nets take deer and boar, led on a rope; let out over the fence into a pen |
 | ZOO | 10. Captured animals retain their identities | Done | The very record from the wild: parents, age, sex, traits; kept, it stays in the country's count as kept |
 | ZOO | 11. Animal families | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 12. Animal transport | Partial | Carried in the box trap; a day and more shut in kills it; no carts or cages for big animals yet |
+| ZOO | 12. Animal transport | Partial | Small animals carried in the box trap, big ones led on a rope; held too long they die; no carts or cages yet |
 | ZOO | 13. Transportation risks | Partial | Death from being too long shut in a box; no injuries in transit yet |
 | ZOO | 14. Purchasing animals | Partial | Hens, cockerels, nanny and billy goats bought from Gil with lines on the herdbook |
 | | **PART III — FOUNDING A MEDIEVAL ZOO** | | |
@@ -2799,12 +2799,12 @@ Totals: Done 65, Ongoing 4, Open 1241, Partial 969.
 | ZOO | 30. Animal healthcare | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
 | | **PART V — ANIMAL ESCAPES AND EMERGENCY SITUATIONS** | | |
 | ZOO | 31. Animals may attempt to escape | Done | Rabbits dig under hurdles; anything through an open gate or a rotten panel; more when stressed |
-| ZOO | 32. Different animal capabilities | Partial | Diggers under hurdles; jumping, breaking and climbing come with the bigger animals |
+| ZOO | 32. Different animal capabilities | Done | Rabbits dig under hurdles, deer jump them, boar break them; palisades hold all three |
 | ZOO | 33. Individual escape behaviour | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | ZOO | 34. Accidental escapes | Open |  |
 | ZOO | 35. Escaped animals remain persistent | Done | An escaped animal is the same record back in the wild count, where it escaped |
-| ZOO | 36. Dangerous escaped animals | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 37. Community response | Open |  |
+| ZOO | 36. Dangerous escaped animals | Partial | A boar breaks hurdles and gets out; led boars may break free and charge |
+| ZOO | 37. Community response | Partial | A dangerous animal loose from a pen goes on the notice board and costs the owner standing; no organised hunt for it yet |
 | ZOO | 38. Recovering escaped animals | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
 | ZOO | 39. Extraordinary zoo disasters | Open |  |
 | ZOO | 40. Prevent unnecessary catastrophes | Open |  |
@@ -2812,9 +2812,9 @@ Totals: Done 65, Ongoing 4, Open 1241, Partial 969.
 | ZOO | 41. Genuine zoo visitors | Done | Villagers choose a park visit for their leisure by its appeal, their curiosity and the fee; they walk there, pay, watch at a fence and leave |
 | ZOO | 42. Admission fees | Done | Free, 1, 2 or 5 coins, set at the sign; paid into its box; a stiff fee puts people off and colours what they say |
 | ZOO | 43. Free wildlife parks | Done | Admission can be free |
-| ZOO | 44. Zoo workers | Open |  |
-| ZOO | 45. Animal keepers | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 46. Keeper relationships | Open |  |
+| ZOO | 44. Zoo workers | Partial | A keeper, hired at the park sign, does a morning round of water, feed and mending; no other staff yet |
+| ZOO | 45. Animal keepers | Done | The keeper waters, feeds from the park's feed bin and mends rotten panels each morning, paid daily; unpaid three days, they quit |
+| ZOO | 46. Keeper relationships | Partial | Animals fed by a keeper they know fret less; the keeper holds unpaid wages against you; no named bonds yet |
 | ZOO | 47. Visitor experiences | Partial | Visitors watch from the fence and talk about young animals, rare kinds and neglect; no guided paths or attractions yet |
 | ZOO | 48. Rare animal attractions | Done | Scarce and endangered kinds, and kinds gone from the wild, draw visitors most |
 | ZOO | 49. Visitor reviews and reputation | Done | Each visit leaves a remark and moves the park's standing; a bad name keeps people away |

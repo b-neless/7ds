@@ -44,7 +44,7 @@ func init() {
 
 // paintExtraIcon draws the icons for items defined outside items.go.
 func paintExtraIcon(m *Img, id ItemID) {
-	if paintPostIcon(m, id) || paintWildIcon(m, id) || paintGroomIcon(m, id) || paintLockIcon(m, id) || paintBugIcon(m, id) || paintTrapIcon(m, id) || paintCropIcon(m, id) || paintTreasureIcon(m, id) || paintArtisanIcon(m, id) || paintLostRingIcon(m, id) || paintLegendIcon(m, id) || paintBedrollIcon(m, id) || paintGoatIcon(m, id) || paintScarecrowIcon(m, id) || paintCampfireIcon(m, id) || paintFishTrapIcon(m, id) || paintWashIcon(m, id) || paintIceFishIcon(m, id) || paintSpoiledIcon(m, id) || paintFleeceIcon(m, id) || paintWormIcon(m, id) || paintFishKindIcon(m, id) || paintBaitIcon(m, id) || paintTackleIcon(m, id) || paintPondIcon(m, id) || paintTubIcon(m, id) || paintRiverFindIcon(m, id) || paintPenIcon(m, id) || paintCaptiveIcon(m, id) || paintParkSignIcon(m, id) {
+	if paintPostIcon(m, id) || paintWildIcon(m, id) || paintGroomIcon(m, id) || paintLockIcon(m, id) || paintBugIcon(m, id) || paintTrapIcon(m, id) || paintCropIcon(m, id) || paintTreasureIcon(m, id) || paintArtisanIcon(m, id) || paintLostRingIcon(m, id) || paintLegendIcon(m, id) || paintBedrollIcon(m, id) || paintGoatIcon(m, id) || paintScarecrowIcon(m, id) || paintCampfireIcon(m, id) || paintFishTrapIcon(m, id) || paintWashIcon(m, id) || paintIceFishIcon(m, id) || paintSpoiledIcon(m, id) || paintFleeceIcon(m, id) || paintWormIcon(m, id) || paintFishKindIcon(m, id) || paintBaitIcon(m, id) || paintTackleIcon(m, id) || paintPondIcon(m, id) || paintTubIcon(m, id) || paintRiverFindIcon(m, id) || paintPenIcon(m, id) || paintCaptiveIcon(m, id) || paintParkSignIcon(m, id) || paintKeeperIcon(m, id) {
 		return
 	}
 	fish := func(body, belly, fin uint32, long float64) {

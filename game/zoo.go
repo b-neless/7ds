@@ -56,6 +56,7 @@ type Park struct {
 	Visits       int
 	Rating       float64 // what people say: 0 shameful .. 1 a wonder
 	Remarks      []string
+	Keeper       *Keeper `json:",omitempty"`
 }
 
 const parkReach = 24 // tiles from the sign that count as the park
@@ -298,8 +299,12 @@ func (m *ParkMenu) Update(g *Game) bool {
 	if pk.Fee > 0 {
 		fee = fmt.Sprintf("Admission: %d %s", pk.Fee, plural(pk.Fee, "coin", "coins"))
 	}
-	m.l.items = []string{fee + " (change it)", fmt.Sprintf("Empty the box (%d coins)", pk.Till), "Done"}
-	m.l.off = []bool{false, pk.Till == 0, false}
+	keep := fmt.Sprintf("Take on a keeper (%d coins a day)", keeperWage)
+	if pk.Keeper != nil {
+		keep = "Let the keeper go"
+	}
+	m.l.items = []string{fee + " (change it)", fmt.Sprintf("Empty the box (%d coins)", pk.Till), keep, "Done"}
+	m.l.off = []bool{false, pk.Till == 0, false, false}
 	m.l.x, m.l.y, m.l.w, m.l.rowH = ScreenW/2-112, 246, 224, 13
 	switch m.l.update(g) {
 	case 0:
@@ -314,7 +319,9 @@ func (m *ParkMenu) Update(g *Game) bool {
 		w.Player.Coins += pk.Till
 		m.msg = fmt.Sprintf("You tip %d coins out of the box.", pk.Till)
 		pk.Till = 0
-	case 2, -2:
+	case 2:
+		m.msg = w.HireKeeper()
+	case 3, -2:
 		return true
 	}
 	return false
@@ -339,6 +346,7 @@ func (m *ParkMenu) Draw(g *Game, fb *Img) {
 	}
 	lines := []string{fmt.Sprintf("Your animal park: %d %s on show, %d %s. %d visitors so far; it's %s.",
 		l.n, plural(l.n, "animal", "animals"), l.kinds, plural(l.kinds, "kind", "kinds"), pk.Visits, name)}
+	lines = append(lines, w.keeperLine())
 	if len(pk.Remarks) == 0 {
 		lines = append(lines, "Nobody's been yet.")
 	}

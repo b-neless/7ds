@@ -179,6 +179,9 @@ func (w *World) makePenPiece(m *Map, id ItemID, tx, ty int) *Object {
 		o = w.put(m, OHutch, tx, ty, 1, 1, single(PaintHutch(), 11, 21))
 	case IParkSign:
 		o = w.put(m, OParkSign, tx, ty, 1, 1, single(PaintParkSign(), 10, 29))
+	case IFeedBin:
+		o = w.put(m, OFeedBin, tx, ty, 1, 1, single(PaintFeedBin(), 10, 19))
+		o.Items = map[ItemID]int{}
 	default:
 		return nil
 	}
