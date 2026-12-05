@@ -74,6 +74,7 @@ Saves, settings, screenshots and crash logs go to `%APPDATA%\Everwoven\`. Saves 
 - Outdoors: trails of footprints in the snow and mud, puddles after rain, breath on cold mornings; rabbits, deer and charging boars, and wolves that hunt them; eight insects to net for the Archive; snares and beehives; pumpkins, strawberries and beans in your garden; hens and milking goats in your yard; treasure maps to buried strongboxes; snowmen and snowball fights in winter; horse care and trust.
 - A stall of your own on the market square: lay out what you've made, set your prices and mind the counter while villagers come to buy.
 - Village works: give materials to light the Wend road, build benches, a well, a wayside shrine and flower beds, and see them built.
+- The moon waxes and wanes (watch the corner of the clock); full-moon nights are brighter and louder.
 - A bedroll to sleep out under the stars (best beside a fire); a summary of each day when you sleep through to morning, a Letters page in the journal, lockpicks for doors locked at night, and a photo mode (P).
 
 **SIN**: a hidden world-administration system (\` or F1, then type SIN; on a controller, LB+RB+Back). A command console and panels for god mode, spawning, editing people and their fates, time, weather, crime, the wider realm, history, undo/redo, hourly rewind and alternate realities. It only changes the world through the same systems the simulation uses.
