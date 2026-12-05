@@ -81,6 +81,8 @@ type PlayerData struct {
 	Hangover                                        float64        `json:",omitempty"` // game minutes of sore head left
 	LookDay                                         int            `json:",omitempty"` // when you last changed your look (+1)
 	LookWhat                                        string         `json:",omitempty"` // "hair" or "clothes"
+	TaxDue, TaxArrears, TaxSeason                   int            `json:",omitempty"` // the hearth tax
+	TaxLate, TaxBarred                              bool           `json:",omitempty"`
 	FestEntered                                     int            `json:",omitempty"`
 	FestWins                                        int            `json:",omitempty"`
 	PowerCD, PowerT, Ward                           float64

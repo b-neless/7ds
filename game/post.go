@@ -429,6 +429,7 @@ func (w *World) postMorning() {
 		return
 	}
 	w.ensureMailbox()
+	w.taxDay()
 	today := w.dayIndex()
 	rng := w.amb()
 	// the season's greeting from the elder (or the priest)

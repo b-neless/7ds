@@ -127,6 +127,10 @@ func (w *World) calendarRows() []calEntry {
 			rows[d-1].notes = append(rows[d-1].notes, capFirst(ceremonyLabel(c)))
 		}
 	}
+	if w.Player != nil && w.Player.P != nil && w.Player.P.TaxDue > 0 && !w.Player.P.TaxLate {
+		pd := w.Player.P
+		rows[taxDueDay-1].notes = append(rows[taxDueDay-1].notes, fmt.Sprintf("Hearth tax due (%d gold)", pd.taxOwed()))
+	}
 	for _, a := range people {
 		s, d := birthDay(a.NPC)
 		if s == season {

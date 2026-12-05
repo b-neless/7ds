@@ -237,6 +237,9 @@ func (w *World) HasKey(a *Actor, b *Building) bool {
 	if a.P != nil && b.Kind == BTavern && a.P.RentDays > 0 {
 		return true
 	}
+	if w.taxBarred(a, b) {
+		return false
+	}
 	if a.P != nil && (b.Owner == a || w.homeOfSpouse(a) == b) {
 		return true
 	}
