@@ -196,7 +196,7 @@ func (g *Game) collectLights(m *Map, vx0, vy0, vw, vh float64) {
 		}
 		lit := o.Lit
 		if o.Kind == OLamp {
-			lit = night > 0.3 || w.Weather.Fog > 0.4
+			lit = o.Lit || w.Weather.Fog > 0.4
 		}
 		if !lit {
 			continue
@@ -476,8 +476,8 @@ func (g *Game) DrawWorld(fb *Img) {
 			fr = int(o.Anim) % len(art.Frames)
 			if o.Kind == OLamp {
 				fr = 0
-				if 1-day > 0.3 || w.Weather.Fog > 0.4 {
-					fr = 1
+				if o.Lit || w.Weather.Fog > 0.4 {
+					fr = 1 // lit by the lamplighter (or in fog)
 				}
 			}
 		}

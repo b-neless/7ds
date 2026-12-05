@@ -1266,6 +1266,29 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		}
 		ticks(20)
 		shot("mo5_bats_at_dusk")
+		// the next evening: the lamplighter on the round
+		w.Clock = float64(int(w.Clock/1440)+1)*1440 + 18.6*60
+		w.SetWeather(WClear)
+		w.Weather.Cloud, w.Weather.Rain, w.Weather.Fog = 0, 0, 0
+		var lighter *Actor
+		for i := 0; i < 70*60 && lighter == nil; i++ {
+			w.Step(1.0 / 60)
+			for _, a := range w.Actors {
+				if a.NPC != nil && a.NPC.Act != nil && a.NPC.Act.Label == "lighting the lamps" && a.NPC.Act.I >= 9 {
+					lighter = a
+				}
+			}
+		}
+		if lighter != nil {
+			for i := 0; i < 20*60 && lighter.Moving; i++ {
+				w.Step(1.0 / 60)
+			}
+			w.Teleport(p, w.Over, lighter.X+3*TS, lighter.Y+TS)
+			p.Dir = DirLeft
+			g.Cam.init = false
+			ticks(30)
+			shot("mo6_lamplighter")
+		}
 	case "goats":
 		// your yard with a nanny goat or two and the hens
 		pd := NewPlayerData()

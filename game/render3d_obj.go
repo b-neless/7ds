@@ -32,7 +32,6 @@ func (g *Game) sprite3(s *scene3, m *Map, img *Img, x, y, up float64, ox, oy int
 func (g *Game) drawObjects3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 	w := g.W
 	p := g.focus()
-	day := w.Daylight()
 	X0, X1 := float64((x0-2)*TS), float64((x1+3)*TS)
 	Z0, Z1 := float64((z0-2)*TS), float64((z1+4)*TS)
 	for _, o := range m.Objects {
@@ -66,8 +65,8 @@ func (g *Game) drawObjects3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 			fr = int(o.Anim) % len(art.Frames)
 			if o.Kind == OLamp {
 				fr = 0
-				if 1-day > 0.3 || w.Weather.Fog > 0.4 {
-					fr = 1
+				if o.Lit || w.Weather.Fog > 0.4 {
+					fr = 1 // lit by the lamplighter (or in fog)
 				}
 			}
 		}
@@ -609,7 +608,7 @@ func (g *Game) collectLights3D(s *scene3, m *Map) {
 		}
 		lit := o.Lit
 		if o.Kind == OLamp {
-			lit = night > 0.3 || w.Weather.Fog > 0.4
+			lit = o.Lit || w.Weather.Fog > 0.4
 		}
 		if !lit {
 			continue

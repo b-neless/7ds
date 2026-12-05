@@ -35,6 +35,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Weather: clear, cloudy, rain, storm with lightning, fog, snow and blizzards | Done | Rare happenings too: tremors, falling stars (with starmetal to find), a spirit among the graves, a dragon overhead |
 | Sun-angle tree shadows, blob shadows | Done | |
 | Particles: smoke, embers, leaves, fireflies, birds, bats, splashes, sparks | Done | |
+| Lamplighter rounds | Done | Dusk and dawn rounds lamp by lamp (Warden first, else a free adult), catch-up if broken off, fog still lights, set by the hour on load (TestLamplighter, TestLampsOnLoad) |
 | Washday (washing lines) | Done | A line per house; Moonday hanging on dry mornings, taken in after 15:00, a run for it in the rain (TestWashday, TestRainOnTheWashing) |
 | Home fire (stove needs firewood) | Done | Own house only: logs burn 6h (max 24h), heat/glow/light/chimney smoke follow the fire, cold-house note in winter, saved (TestHomeFire, TestHomeFireWinterAndSave) |
 | Food spoilage, compost and scraps | Done | Perishables turn overnight by kind, place (bag, home pantry, stall), season and survival setting; spoiled food feeds hens or composts a crop (saved); morning summary line and keeping notes (TestFoodSpoils, TestSpoilageRates, TestCompostAndScraps) |

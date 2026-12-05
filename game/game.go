@@ -145,6 +145,7 @@ func (g *Game) attach(w *World) {
 	w.applySeason(true)
 	w.syncHomeFire()
 	w.clearShopFloors()
+	w.syncLamps()
 	w.Sfx = g.playSfx
 	g.Cam = Camera{Zoom: 1, TZoom: 1}
 	g.R = &Renderer{}
@@ -354,6 +355,7 @@ func (w *World) Step(dt float64) {
 		w.nightSounds()
 		w.spoilTick()
 		w.homeFireTick()
+		w.lampTick()
 	}
 	w.ceremoniesTick()
 	w.updateRare(dt)

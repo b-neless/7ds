@@ -503,6 +503,8 @@ type World struct {
 	approachCool   int         // game minutes before anyone else comes over
 	thunderIn      float64     // seconds until the thunder of a distant flash
 	trees          map[*Map][]*Object
+	lampEve        int  // the evening the lamplighter last went out (day+1)
+	lampMorn       int  // the morning they last went round to douse
 	LegendCaught   bool // the Old King of the Wend has been landed
 	LegendHung     bool // and hangs over the Kettle's bar
 	Crime          *CrimeState
