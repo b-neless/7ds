@@ -587,8 +587,8 @@ func (w *World) wardenLoop(_ *World, a *Actor) []*Step {
 func (w *World) farmerLoop(_ *World, a *Actor) []*Step {
 	var crops []*Object
 	for _, o := range w.Over.Objects {
-		if o.Kind == OCrop && !o.Hidden {
-			crops = append(crops, o)
+		if o.Kind == OCrop && !o.Hidden && !o.Planted {
+			crops = append(crops, o) // Gil's field, not other folk's sowing
 		}
 	}
 	crate := w.objNamedKind(w.Over, OCrate, 32, 59)

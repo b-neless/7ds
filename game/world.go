@@ -365,6 +365,7 @@ type Object struct {
 	Flat      bool
 	Bld       int
 	Placed    bool   // the player's furniture
+	Planted   bool   // a crop someone sowed (not part of Gil's field)
 	Kit       ItemID // what it packs back into
 	PlacedDir int
 	Owner     *Actor
@@ -459,6 +460,7 @@ type World struct {
 	nextID         int
 	Events         []*Event
 	Cases          []*Case
+	Allotment      [4]int // the village allotment: x, y, w, h
 	Crime          *CrimeState
 	Quests         []*Quest
 	Parts          []*Particle

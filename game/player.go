@@ -486,6 +486,9 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		}
 		return "Examine the disturbed earth"
 	case OCrop:
+		if o.Owner == a {
+			return w.cropAction(a, o)
+		}
 		if o.Stage >= 3 {
 			return "Harvest"
 		}
@@ -595,6 +598,18 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		}
 		return "Here lies Harl Fairweather. Fisherman, husband, friend."
 	case OCrop:
+		if o.Owner == a && o.Stage >= 3 {
+			// your own crop: lift it, and the square is free to sow again
+			id := []ItemID{ICarrot, ICabbage}[w.amb().Intn(2)]
+			n := 2 + w.amb().Intn(2)
+			a.Inv.Add(id, n)
+			w.RemoveObject(o)
+			w.Sound("pickup", a)
+			return fmt.Sprintf("You harvest %d %s.", n, Items[id].Name)
+		}
+		if o.Owner == a {
+			return w.WaterCrop(a, o)
+		}
 		if o.Stage >= 3 {
 			o.Stage, o.Growth = 0, 0
 			o.Art = cropArt(o.Var, 0)

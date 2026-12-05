@@ -815,6 +815,9 @@ func (g *Game) UseItem(id ItemID) {
 	}
 	it := Items[id]
 	switch {
+	case id == ISeeds:
+		w.Toast(w.Sow(a), 0xd0e8a0)
+		return
 	case id == IBandage:
 		msg := w.Bandage(a)
 		if msg == "" {

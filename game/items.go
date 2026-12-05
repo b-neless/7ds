@@ -184,7 +184,7 @@ func init() {
 	def(IDagger, "Dagger", CatWeapon, 25, "Very fast, short reach.").Weapon = &Weapon{Dmg: 8, Reach: 20, Speed: 1.5, Knock: 60, Held: HSword, Style: "Dagger"}
 	def(IBook, "Old book", CatMisc, 12, "Worn pages. Reading it teaches a little.")
 	def(ILute, "Lute", CatMisc, 40, "A travelling bard's companion.")
-	def(ISeeds, "Turnip seeds", CatMisc, 2, "Plant in tilled soil.")
+	def(ISeeds, "Vegetable seeds", CatMisc, 2, "Sow on the village allotment or in your own garden (use from the hotbar facing the soil). Grows carrots or cabbages.")
 	def(ITorch, "Torch", CatTool, 3, "Lights the way underground.")
 	def(IPelt, "Wolf pelt", CatMaterial, 10, "Thick grey fur.")
 	def(IFang, "Wolf fang", CatMaterial, 6, "Sharp. Some say lucky.")
