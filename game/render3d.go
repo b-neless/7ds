@@ -289,6 +289,7 @@ func (g *Game) renderScene(s *scene3) (*Map, float64) {
 
 	x0, z0, x1, z1 := g.visibleArea(s, m)
 	g.drawTerrain3D(s, m, x0, z0, x1, z1)
+	g.drawPuddles3D(s, m, x0, z0, x1, z1)
 	g.drawPrints3D(s, m, x0, z0, x1, z1)
 	g.drawBuildings3D(s, m, x0, z0, x1, z1)
 	g.drawShadows3D(s, m, x0, z0, x1, z1)

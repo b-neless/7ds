@@ -167,6 +167,7 @@ func (w *World) updatePrints(dm float64) {
 			continue
 		}
 		a.printX, a.printY = a.X, a.Y
+		w.splashThrough(a)
 		g, ok := w.groundFor(a)
 		if !ok {
 			continue

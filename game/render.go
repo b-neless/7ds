@@ -354,6 +354,7 @@ func (g *Game) DrawWorld(fb *Img) {
 
 	t := g.Time
 	g.drawWater(view, m, vx0, vy0)
+	g.drawPuddles2D(view, m, vx0, vy0)
 	g.drawPrints2D(view, m, vx0, vy0)
 
 	// fires on the ground
@@ -702,6 +703,8 @@ func (g *Game) drawParticles(view *Img, m *Map, vx0, vy0 int) {
 		}
 		a := pt.Life / pt.Max
 		switch pt.Kind {
+		case PBreath:
+			drawBreath(view, x, y, pt)
 		case PSmoke, PSteam:
 			al := uint8(e.Clamp(a*120, 0, 255))
 			col := e.WithAlpha(0x8a8a92, al)

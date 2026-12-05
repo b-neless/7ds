@@ -125,6 +125,7 @@ const (
 	PBird
 	PDebris
 	PRing
+	PBreath
 )
 
 type Particle struct {
@@ -142,12 +143,21 @@ type Particle struct {
 }
 
 func (w *World) Emit(m *Map, k PKind, x, y, z float64, n int, col uint32) {
+	w.emitWith(w.Rng, m, k, x, y, z, n, col)
+}
+
+// EmitAmb: purely visual particles that mustn't disturb the world's own
+// random sequence (breath, splashes from footsteps).
+func (w *World) EmitAmb(m *Map, k PKind, x, y, z float64, n int, col uint32) {
+	w.emitWith(w.amb(), m, k, x, y, z, n, col)
+}
+
+func (w *World) emitWith(r *e.Rand, m *Map, k PKind, x, y, z float64, n int, col uint32) {
 	for i := 0; i < n; i++ {
 		if len(w.Parts) > 1600 {
 			return
 		}
 		p := &Particle{Kind: k, Map: m, X: x, Y: y, Z: z, Col: col}
-		r := w.Rng
 		switch k {
 		case PSmoke, PSteam:
 			p.VX, p.VY, p.VZ = r.FRange(-4, 4)+w.Weather.Wind*8, r.FRange(-2, 2), r.FRange(10, 18)
@@ -201,6 +211,10 @@ func (w *World) Emit(m *Map, k PKind, x, y, z float64, n int, col uint32) {
 		case PBird:
 			p.VX, p.VY, p.VZ = r.FRange(-60, 60), r.FRange(-30, -10), r.FRange(30, 50)
 			p.Max = 3
+		case PBreath:
+			p.VX, p.VY, p.VZ = r.FRange(-2, 2)+w.Weather.Wind*6, r.FRange(-1, 1), r.FRange(3, 6)
+			p.Max = r.FRange(1.0, 1.4)
+			p.Size = 3
 		}
 		p.Life = p.Max
 		w.Parts = append(w.Parts, p)
@@ -236,6 +250,9 @@ func (w *World) updateParticles(dt float64) {
 			p.VX += (w.Rng.Float() - 0.5) * 40 * dt
 			p.VY += (w.Rng.Float() - 0.5) * 40 * dt
 			p.Z = 10 + math.Sin(p.Life*2)*4
+		case PBreath:
+			p.Size += dt * 3
+			p.VX *= 1 - dt
 		case PSmoke, PSteam:
 			p.Size += dt * 1.5
 			p.VX += w.Weather.Wind * 6 * dt

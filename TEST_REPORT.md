@@ -129,6 +129,8 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Writing letters: notes, apologies, love letters, replies | `TestWritingLetters` | **Passed** |
 | The Old King of the Wend: only at autumn dawn over deep water, only once; trophy at the Kettle survives saves | `TestTheOldKing` | **Passed** |
 | Arrangements: firewood, bread and watering, weekly payment, lapse when unpaid | `TestArrangements` | **Passed** |
+| Puddles fill with rain on paths and the square (not in buildings or the river), splash and wet your feet, dry out, and don't lie on snow | `TestPuddles` | **Passed** |
+| Breath shows in winter, not on a summer noon or indoors, without touching the world's random numbers | `TestBreathInTheCold` | **Passed** |
 | Snow trails: alternating boot prints, hooves and paws; they last hours, and falling snow fills them | `TestSnowTrails` | **Passed** |
 | Mud after rain on dirt paths, not grass or dry ground; the paths dry out | `TestMudAfterRain` | **Passed** |
 | A few wet prints after wading out of the water, then they dry | `TestWetFeet` | **Passed** |

@@ -61,6 +61,9 @@ type Map struct {
 	WaterPx  []bool
 	Objects  []*Object
 	Portals  []*Portal
+	puds     []puddle        // where water gathers after rain (wetcold.go)
+	pudAt    map[int32]int16 // tile -> puddle
+	pudDone  bool
 	Explored []bool
 	Seed     uint32
 	dirty    [][4]int

@@ -1022,6 +1022,11 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		}
 		g.Cam.init = false
 		ticks(70)
+		for _, a := range w.Actors {
+			a.breathT = 0 // everyone breathes out together, for the picture
+		}
+		p.Dir = DirRight
+		ticks(14)
 		shot("f1b_snow_grass")
 		// spring rain on the field paths
 		w.Clock += float64(DaysPerSeason) * 1440
@@ -1051,6 +1056,17 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.Cam.init = false
 		ticks(70)
 		shot("f2_mud")
+		// the square while it's still raining: puddles with rings
+		w.SetWeather(WRain)
+		for i := 0; i < 20*60; i++ {
+			w.Step(1.0 / 60)
+		}
+		x, y = tileCenter(60, 46)
+		w.Teleport(p, w.Over, x, y)
+		p.Dir = DirDown
+		g.Cam.init = false
+		ticks(70)
+		shot("f3_puddles_rain")
 	case "snow":
 		// a winter afternoon: snowmen, and a snowball fight
 		pd := NewPlayerData()

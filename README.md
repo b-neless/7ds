@@ -71,7 +71,7 @@ Saves, settings, screenshots and crash logs go to `%APPDATA%\Everwoven\`. Saves 
 - Weddings and funerals that the village actually attends; a post that brings thank-yous, invitations, news, recipes and notes from friends; friends who call round of an evening; the hearth tax once you own a house.
 - The Kettle: ale (merry, drunk, reeling, the morning after), a hot bath, a barber's chair, dice, and a bard who sings old songs and, once you're known, ballads about you.
 - How you keep matters: hygiene changes prices, charm and remarks; change clothes at a wardrobe; gestures (B) to wave, bow, laugh, cheer, dance, wink or be rude; villagers put on cloaks and hoods when it's cold or wet.
-- Outdoors: trails of footprints in the snow and mud; rabbits, deer and charging boars; eight insects to net for the Archive; snares and beehives; pumpkins, strawberries and beans in your garden; treasure maps to buried strongboxes; snowmen and snowball fights in winter; horse care and trust.
+- Outdoors: trails of footprints in the snow and mud, puddles after rain, breath on cold mornings; rabbits, deer and charging boars; eight insects to net for the Archive; snares and beehives; pumpkins, strawberries and beans in your garden; treasure maps to buried strongboxes; snowmen and snowball fights in winter; horse care and trust.
 - A stall of your own on the market square: lay out what you've made, set your prices and mind the counter while villagers come to buy.
 - Village works: give materials to light the Wend road, build benches, a well, a wayside shrine and flower beds, and see them built.
 - A summary of each day when you sleep through to morning, a Letters page in the journal, lockpicks for doors locked at night, and a photo mode (P).
