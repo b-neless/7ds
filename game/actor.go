@@ -91,6 +91,9 @@ type Actor struct {
 	Restrained    bool
 	Invisible     float64   // >0: unseen (admin power or magic)
 	Swimming      bool      // in the water up to the shoulders
+	hopFX, hopFY  float64   // a leap (over the Midsummer fire): from
+	hopTX, hopTY  float64   // to
+	hopT, hopDur  float64   // how far through it, in real seconds
 	Horse         *Horse    // this actor is a horse
 	Pet           *Pet      // this actor is a stray or someone's pet
 	Boat          *Boat     // this actor is a rowboat

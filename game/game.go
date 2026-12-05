@@ -324,6 +324,7 @@ func (w *World) Step(dt float64) {
 	if w.Player != nil && w.Player.Name != "" {
 		w.updatePlayerPassive(dt)
 	}
+	w.updateHops(dt)
 	w.updateHorses(dt)
 	w.updatePets(dt)
 	w.cartTrade(dm)
@@ -374,6 +375,7 @@ func (w *World) Step(dt float64) {
 		w.heatTick()
 		w.derbyTick()
 		w.hayTick()
+		w.midsummerTick()
 	}
 	w.ceremoniesTick()
 	w.updateRare(dt)
@@ -494,7 +496,7 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 	}
 	// combat and casting first
 	g.updatePlayerCombat(a, dt)
-	busy := a.Cb.AtkT > 0 || a.Cb.Dodge > 0 || a.Cb.Charging || a.Cb.Stun > 0
+	busy := a.Cb.AtkT > 0 || a.Cb.Dodge > 0 || a.Cb.Charging || a.Cb.Stun > 0 || a.hopDur > 0
 	if in.Pressed(e.ACast) || in.Pressed(e.ACast2) {
 		sec := in.Pressed(e.ACast2)
 		ax, ay := a.AimX, a.AimY

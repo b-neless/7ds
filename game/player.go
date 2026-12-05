@@ -76,6 +76,8 @@ type PlayerData struct {
 	DerbyBest                                       int     // your best fish of that derby, in ounces
 	DerbyFish                                       ItemID  // and what it was
 	DerbyWins                                       int
+	LeapDay                                         int  // the Midsummer you last leapt the fire (day+1)
+	LeptFire                                        bool // ever
 	Injury                                          Injuries
 	Age                                             float64 // years
 	Fame                                            map[string]float64
@@ -646,6 +648,9 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		if o.Name == "Longnight bonfire" && w.longnightEvening() && a.P != nil && a.P.LanternDay != w.today1() {
 			return "Light a sky lantern"
 		}
+		if o.Name == "Midsummer fire" && w.midsummerEvening() {
+			return "Leap the fire"
+		}
 		return "By the fire"
 	case OKeg:
 		return "Pour a drink"
@@ -858,6 +863,11 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		}
 		return "BONG! The whole village hears it."
 	case OCampfire:
+		if o.Name == "Midsummer fire" {
+			if msg := w.LeapFire(a, o); msg != "" {
+				return msg
+			}
+		}
 		if msg := w.LightLantern(a); msg != "" {
 			return msg
 		}

@@ -38,7 +38,11 @@ func (w *World) FestivalName() string {
 func (w *World) festivalHours() bool {
 	h := w.Hour()
 	if f := w.FestivalToday(); f >= 0 {
-		return h >= 9 && h < 21 && (!w.Weather.Raining() || f == 3)
+		end := 21.0
+		if f == 1 {
+			end = midsummerEnd // the fire, after the Games
+		}
+		return h >= 9 && h < end && (!w.Weather.Raining() || f == 3)
 	}
 	return w.IsRestDay() && h >= 17 && h < 22 && !w.Weather.Raining()
 }
@@ -350,7 +354,7 @@ func (w *World) festivalMorning() {
 	if f < 0 {
 		if w.SeasonDay() == festivalDay-1 {
 			nxt := w.Season()
-			what := map[int]string{0: "Bring flowers for the crown contest!", 1: "Footrace at the start line by the square!", 2: "Bring your best dish for the supper contest!", 3: "Lanterns, a bonfire, and gifts for friends."}[nxt]
+			what := map[int]string{0: "Bring flowers for the crown contest!", 1: "Footrace at the start line by the square, and the Midsummer fire at dusk!", 2: "Bring your best dish for the supper contest!", 3: "Lanterns, a bonfire, and gifts for friends."}[nxt]
 			w.PostNotice(fmt.Sprintf("Tomorrow: %s, in the square from nine bells. %s", FestivalNames[nxt], what))
 		}
 		return

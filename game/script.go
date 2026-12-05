@@ -861,6 +861,38 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(2)
 		shot("l1_write_letter")
 		g.UI.reset()
+	case "midsummer":
+		// Midsummer Eve: the fire in the square, dancing, a leap
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Season() != 1 || w.SeasonDay() != festivalDay {
+			w.Clock += 1440
+		}
+		w.Clock = float64(int(w.Clock/1440))*1440 + 19.8*60
+		w.applySeason(true)
+		w.SetWeather(WClear)
+		w.Weather.Forced = true
+		w.Weather.Cloud = 0
+		for i := 0; i < 80*60; i++ {
+			w.Step(1.0 / 60)
+		}
+		if fire := w.festFire(); fire != nil {
+			w.Teleport(p, w.Over, fire.X-2*TS, fire.Y+TS)
+			p.Dir = DirRight
+			g.Cam.init = false
+			ticks(60)
+			shot("ms1_midsummer_fire")
+			w.Teleport(p, w.Over, fire.X-2.5*TS, fire.Y-8)
+			w.LeapFire(p, fire)
+			ticks(16)
+			shot("ms2_leap")
+		} else {
+			fmt.Println("no fire")
+		}
 	case "hay":
 		// haymaking: the long grass in June, the scythes, the haycocks
 		pd := NewPlayerData()

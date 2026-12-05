@@ -45,6 +45,9 @@ func (w *World) updateNPC(a *Actor, dt float64) {
 	if n.Dead || a.Removed {
 		return
 	}
+	if a.hopDur > 0 {
+		return // in mid-air
+	}
 	if a.CarriedBy != nil || n.Frozen || (w.Admin != nil && w.Admin.FreezeNPCs) || a == w.Possessed {
 		if a.KO && a.CarriedBy == nil {
 			a.KOT -= dm

@@ -383,6 +383,13 @@ func (w *World) planPlay(a *Actor) *Activity {
 }
 
 func (w *World) planFestival(a *Actor) *Activity {
+	if w.midsummerEvening() {
+		if fire := w.festFire(); fire != nil {
+			if act := w.planFireDance(a, fire); act != nil {
+				return act
+			}
+		}
+	}
 	x := float64(55*TS) + w.Rng.Float()*float64(10*TS)
 	y := float64(41*TS) + w.Rng.Float()*float64(8*TS)
 	dance := w.Rng.Chance(0.6)

@@ -43,7 +43,11 @@ func (w *World) crierNews() []string {
 	}
 	sd := w.SeasonDay()
 	if f := w.FestivalToday(); f >= 0 {
-		out = append(out, fmt.Sprintf("It's %s! All to the square from nine bells!", FestivalNames[f]))
+		if f == 1 {
+			out = append(out, fmt.Sprintf("It's %s! All to the square from nine bells, and the Midsummer fire at dusk!", FestivalNames[f]))
+		} else {
+			out = append(out, fmt.Sprintf("It's %s! All to the square from nine bells!", FestivalNames[f]))
+		}
 	} else if d := festivalDay - sd; d > 0 && d <= 3 {
 		when := fmt.Sprintf("in %d days", d)
 		if d == 1 {
