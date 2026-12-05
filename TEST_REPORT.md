@@ -129,6 +129,8 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Writing letters: notes, apologies, love letters, replies | `TestWritingLetters` | **Passed** |
 | The Old King of the Wend: only at autumn dawn over deep water, only once; trophy at the Kettle survives saves | `TestTheOldKing` | **Passed** |
 | Arrangements: firewood, bread and watering, weekly payment, lapse when unpaid | `TestArrangements` | **Passed** |
+| Buying a goat (with a house and the coin), feeding, milking once a day, cheese from three jugs | `TestGoatMilk` | **Passed** |
+| A hungry goat gets out, is saved loose, and goes home when fed | `TestGoatGetsOut` | **Passed** |
 | A bedroll unrolls outdoors only, takes you to morning a little stiff, and rolls up again | `TestBedroll` | **Passed** |
 | No camping with wolves about; a winter night in the open chills you unless there's a fire | `TestCampingDangerAndCold` | **Passed** |
 | A bedroll left out is still there (once, and yours) after a save | `TestBedrollSaved` | **Passed** |

@@ -163,6 +163,7 @@ const (
 	ILostRing
 	ILegendPike
 	IBedroll
+	ICheese
 	NumItems
 )
 

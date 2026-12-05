@@ -12,6 +12,17 @@ func (g *Game) petInteract(a *Actor) {
 	pl := w.Player
 	pl.FaceToward(a.X, a.Y)
 	p := a.Pet
+	if p.Kind == PetGoat {
+		switch {
+		case p.Owner != pl.ID:
+			w.Toast("Maaah. (She's "+w.keeperName(p)+"'s.)", 0xe0e0e0)
+		case w.goatMilkable(p):
+			w.Toast(w.MilkGoat(pl, a), 0xffe0c0)
+		default:
+			w.Toast(w.FeedGoat(pl, a), 0xffe0c0)
+		}
+		return
+	}
 	if p.species().Livestock {
 		switch {
 		case p.Owner != pl.ID:

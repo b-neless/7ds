@@ -981,6 +981,39 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		}
 		ticks(30)
 		shot("b1_ballad")
+	case "goats":
+		// your yard with a nanny goat or two and the hens
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Hour() < 10 {
+			w.Step(1.0 / 60)
+		}
+		for _, b := range w.Buildings {
+			if b.Name == "Vacant Cottage" {
+				b.Owner = p
+			}
+		}
+		p.Coins = 500
+		w.BuyGoat(p)
+		w.BuyGoat(p)
+		w.BuyHen(p)
+		w.BuyHen(p)
+		if b := w.petHome(); b != nil {
+			ox, oy := b.Outside()
+			x, y := tileCenter(ox, oy+3)
+			w.Teleport(p, b.Map, x, y)
+		}
+		for i := 0; i < 20*60; i++ {
+			w.Step(1.0 / 60)
+		}
+		p.Dir = DirUp
+		g.Cam.init = false
+		ticks(70)
+		shot("gt1_goats_in_the_yard")
 	case "camp":
 		// a night under the stars by the travellers' campfire
 		pd := NewPlayerData()

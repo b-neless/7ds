@@ -76,6 +76,7 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	}
 	if npc.Name == "Gil Barrow" && !npc.Sleeping {
 		add("Buy a laying hen (25 coins)", func() string { return w.BuyHen(p) })
+		add(fmt.Sprintf("Buy a nanny goat (%d coins)", goatPrice), func() string { return w.BuyGoat(p) })
 	}
 	if w.nextBond(npc) != nil && !npc.Sleeping {
 		add("Spend a while with "+firstName(npc.Name), func() string { return w.ShareMoment(npc) })

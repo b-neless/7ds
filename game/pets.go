@@ -23,6 +23,7 @@ const (
 	PetCat
 	PetFox
 	PetHen
+	PetGoat
 	NumPetKinds
 )
 
@@ -87,6 +88,13 @@ var petSpeciesList = [NumPetKinds]petSpecies{
 			{0x9a9488, 0xc8c2b4, 0xf0ece2, 0xffffff, 0xe0d8c8, 0xb8b0a0, 0x6a5a3a},
 			{0x6a3a18, 0x9a5a28, 0xc07a3a, 0xe0a060, 0xe8c8a0, 0xc0a078, 0x5a3a1a},
 		}},
+	PetGoat: {Noun: "goat", Stray: "Goat", Likes: []ItemID{ICarrot, ICabbage, IWheat, IApple}, Days: 1, Speed: 40, HP: 30, Sound: "bleat", Livestock: true,
+		Names: []string{"Clover", "Nettle", "Bramble", "Tilly", "Hazel", "Juniper", "Old Meg", "Bess"},
+		Coats: [][7]uint32{
+			{0x8a8478, 0xb8b2a6, 0xdcd8ce, 0xf4f2ec, 0xece6d8, 0xc0b8a8, 0x4a4038}, // white
+			{0x5a3418, 0x7a4a24, 0xa86a38, 0xd09858, 0xf0e8d8, 0xc8bca8, 0x2a1e14}, // brown
+			{0x1a161c, 0x2a2430, 0x3e3644, 0x5a5262, 0xd8d0c4, 0xa8a094, 0x100c10}, // black
+		}},
 }
 
 // Pet is an animal's state; Owner 0 means it is still a stray.
@@ -108,6 +116,10 @@ type Pet struct {
 	HomeX     float64 // a stray's haunt
 	HomeY     float64
 	HomeMap   *Map
+	MilkDay   int     // goats: the day she was last milked
+	Loose     bool    // goats: got out and gone looking for food
+	YardX     float64 // goats: where her yard is
+	YardY     float64
 
 	thinkT, biteT, fleeT, idleT, lagT, growlT float64
 	target                                    *Actor
@@ -275,6 +287,19 @@ func petLabel(a *Actor) string {
 func (w *World) petInteractLabel(a *Actor) string {
 	p := a.Pet
 	pl := w.Player
+	if p.Kind == PetGoat {
+		switch {
+		case p.Owner != pl.ID:
+			return w.keeperName(p) + "'s goat"
+		case p.Loose && petFood(pl.Inv, p) != INone:
+			return "Coax " + p.PetName + " home with food"
+		case w.goatMilkable(p):
+			return "Milk " + p.PetName
+		case p.FedDay != w.Day() && petFood(pl.Inv, p) != INone:
+			return "Feed " + p.PetName
+		}
+		return p.PetName + " the goat"
+	}
 	if p.species().Livestock {
 		switch {
 		case p.Owner != pl.ID:
@@ -719,6 +744,10 @@ func (w *World) petsDay() {
 		sp := p.species()
 		a.HP = a.MaxHP
 		since := day - p.FedDay
+		if p.Kind == PetGoat {
+			w.goatDay(a, since)
+			continue
+		}
 		if sp.Livestock {
 			w.layEgg(a, since)
 			continue
@@ -793,7 +822,7 @@ func petPalette(p *Pet, collar bool) pxlPalette {
 	pal := pxlPalette{'1': e.Hex(c[0]), '2': e.Hex(c[1]), '3': e.Hex(c[2]), '4': e.Hex(c[3]),
 		'c': e.Hex(c[4]), 'C': e.Hex(c[5]), 'b': e.Hex(c[6]),
 		'e': e.Hex(0x1c1626), 'g': e.Hex(0xffffff), 'n': e.Hex(0x2a2228), 'p': e.Hex(0xe08a8a), 't': e.Hex(0xe05a64),
-		'r': e.Hex(0xc83838), 'R': e.Hex(0x8a2424), 'm': e.Hex(0xe8c048), 'y': e.Hex(0xe8b830)}
+		'r': e.Hex(0xc83838), 'R': e.Hex(0x8a2424), 'm': e.Hex(0xe8c048), 'y': e.Hex(0xe8b830), 'h': e.Hex(0x9a8a70)}
 	if !collar {
 		pal['r'], pal['R'], pal['m'] = pal['2'], pal['1'], pal['2']
 	}
@@ -910,6 +939,10 @@ type PetSave struct {
 	HomeMap   string
 	HomeX     float64
 	HomeY     float64
+	MilkDay   int     `json:",omitempty"`
+	Loose     bool    `json:",omitempty"`
+	YardX     float64 `json:",omitempty"`
+	YardY     float64 `json:",omitempty"`
 }
 
 func (w *World) savePets() []PetSave {
@@ -918,7 +951,8 @@ func (w *World) savePets() []PetSave {
 		p := a.Pet
 		s := PetSave{Kind: p.Kind, Coat: p.Coat, Name: p.PetName, Owner: p.Owner, Trust: p.Trust, Affection: p.Affection,
 			FedDay: p.FedDay, PetDay: p.PetDay, HurtDay: p.HurtDay, Gift: p.Gift, Mode: p.Mode,
-			Map: a.Map.ID, X: a.X, Y: a.Y, StayX: p.StayX, StayY: p.StayY, HomeX: p.HomeX, HomeY: p.HomeY}
+			Map: a.Map.ID, X: a.X, Y: a.Y, StayX: p.StayX, StayY: p.StayY, HomeX: p.HomeX, HomeY: p.HomeY,
+			MilkDay: p.MilkDay, Loose: p.Loose, YardX: p.YardX, YardY: p.YardY}
 		if p.StayMap != nil {
 			s.StayMap = p.StayMap.ID
 		}
@@ -956,6 +990,7 @@ func (w *World) loadPets(ps []PetSave) {
 		p.FedDay, p.PetDay, p.HurtDay, p.Gift, p.Mode = s.FedDay, s.PetDay, s.HurtDay, s.Gift, s.Mode
 		p.StayMap, p.StayX, p.StayY = w.Maps[s.StayMap], s.StayX, s.StayY
 		p.HomeX, p.HomeY = s.HomeX, s.HomeY
+		p.MilkDay, p.Loose, p.YardX, p.YardY = s.MilkDay, s.Loose, s.YardX, s.YardY
 		if hm := w.Maps[s.HomeMap]; hm != nil {
 			p.HomeMap = hm
 		}

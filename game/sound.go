@@ -67,6 +67,7 @@ func initAudio() {
 		meow.S[i] = float32((math.Sin(2*math.Pi*mph) + 0.35*math.Sin(4*math.Pi*mph) + 0.15*math.Sin(6*math.Pi*mph)) * env * 0.18)
 	}
 	add("meow", meow)
+	add("bleat", e.MixSounds([]*e.Sound{e.Tone(e.Saw, 330, 300, 0.12, 0.01, 0.12), e.Tone(e.Saw, 360, 310, 0.12, 0.005, 0.12), e.Tone(e.Saw, 340, 260, 0.22, 0.005, 0.12)}, []float64{0, 0.1, 0.2}))
 	add("cluck", e.MixSounds([]*e.Sound{e.Tone(e.Square, 620, 480, 0.05, 0.002, 0.18), e.Tone(e.Square, 640, 500, 0.05, 0.002, 0.16), e.Tone(e.Square, 700, 420, 0.09, 0.002, 0.2)}, []float64{0, 0.09, 0.2}))
 	add("hiss", e.NoiseBurst(0.6, 0.02, 0.3, 0.9, 0.6, 13))
 	add("fall", mix(e.Tone(e.Sine, 90, 30, 0.6, 0.005, 0.8), e.NoiseBurst(0.5, 0.01, 0.4, 0.08, 0.02, 14)))
@@ -251,7 +252,7 @@ type Caption struct {
 }
 
 var captionText = map[string]string{
-	"howl": "a wolf howls", "growl": "growling", "bark": "a dog barks", "meow": "a cat mews", "yip": "a fox yips", "cluck": "a hen clucks", "hiss": "hissing", "thunder": "thunder", "bell": "a bell rings",
+	"howl": "a wolf howls", "growl": "growling", "bark": "a dog barks", "meow": "a cat mews", "yip": "a fox yips", "cluck": "a hen clucks", "bleat": "a goat bleats", "hiss": "hissing", "thunder": "thunder", "bell": "a bell rings",
 	"fire": "fire crackles", "splash": "splash", "door": "a door opens", "sin": "a deep resonance", "zap": "lightning crackles",
 	"rumble": "stone rumbles", "clang": "hammer on anvil", "chop": "chopping wood", "fall": "something falls",
 	"charge": "a charging roar", "levelup": "a bright chime", "parry": "steel rings", "ice": "ice cracks",
