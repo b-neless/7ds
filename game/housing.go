@@ -178,15 +178,18 @@ type FurnitureSave struct {
 	TX, TY int
 	Dir    int
 	Items  map[ItemID]int `json:",omitempty"`
-	Stage  int            `json:",omitempty"` // days left in a crock or barrel
+	Stage  int            `json:",omitempty"` // days left in a crock or barrel; a gate open; a trough's water; a trap's catch
+	HP     float64        `json:",omitempty"` // a fence's soundness
 }
 
 func (w *World) saveFurniture() []FurnitureSave {
 	var out []FurnitureSave
 	for _, m := range w.MapList {
 		for _, o := range m.Objects {
-			if o.Placed && !o.Hidden && o.Kind != OSnare && o.Kind != OHive && o.Kind != OPond {
-				out = append(out, FurnitureSave{Kit: o.Kit, Map: m.ID, TX: o.TX, TY: o.TY, Dir: o.PlacedDir, Items: o.Items, Stage: o.Stage})
+			// only what's made again from its kit: fish traps, snares and
+			// hives are saved with the traps, ponds with their ponds
+			if o.Placed && !o.Hidden && (isKit(o.Kit) || isOutdoorKit(o.Kit) || o.Kit == ILiveTrap) {
+				out = append(out, FurnitureSave{Kit: o.Kit, Map: m.ID, TX: o.TX, TY: o.TY, Dir: o.PlacedDir, Items: o.Items, Stage: o.Stage, HP: o.HP})
 			}
 		}
 	}
@@ -199,16 +202,37 @@ func (w *World) loadFurniture(fs []FurnitureSave, owner *Actor) {
 		if m == nil {
 			continue
 		}
-		o := w.makeFurniture(m, f.Kit, f.TX, f.TY, f.Dir)
+		var o *Object
+		switch {
+		case isOutdoorKit(f.Kit):
+			o = w.makePenPiece(m, f.Kit, f.TX, f.TY)
+		case f.Kit == ILiveTrap:
+			o = w.put(m, OLiveTrap, f.TX, f.TY, 0, 0, single(paintBoxTrap(f.Stage != 0), 10, 12))
+			o.Placed, o.Kit = true, ILiveTrap
+		case isKit(f.Kit):
+			o = w.makeFurniture(m, f.Kit, f.TX, f.TY, f.Dir)
+		default:
+			continue // not furniture (an older save's fish trap): saved elsewhere
+		}
 		o.Owner = owner
 		o.PlacedDir = f.Dir
 		if f.Items != nil {
 			o.Items = f.Items
 		}
 		o.Stage = f.Stage
+		if f.HP > 0 {
+			o.HP = f.HP
+		}
 		if (o.Kind == OCrock || o.Kind == OBrewBarrel) && len(o.Items) > 0 {
 			o.Art = vesselArt(o.Kind, true)
 		}
+		if o.Kind == OGate && o.Stage == 1 {
+			w.setBlock(o, -1) // left open
+		}
+		if o.Kind == OFence && o.MaxHP > 0 {
+			w.restorePieceArt(o)
+		}
+		w.refreshPenPiece(o)
 	}
 }
 

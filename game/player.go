@@ -3,6 +3,7 @@ package game
 import (
 	"fmt"
 	"math"
+	"strings"
 
 	e "github.com/b-neless/7ds/engine"
 )
@@ -85,6 +86,7 @@ type PlayerData struct {
 	Bait                                            ItemID                `json:",omitempty"` // what you fish with (bait.go)
 	LessonDay                                       int                   `json:",omitempty"` // the day the fisher last taught you
 	FishLessons                                     []string              `json:",omitempty"` // the kinds they've told you about
+	Cage                                            *Cage                 `json:",omitempty"` // a box trap you carry with an animal in it
 	beastSeen                                       map[int32]bool
 	Injury                                          Injuries
 	Age                                             float64 // years
@@ -561,6 +563,29 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		return "Pick grubs from the bark"
 	case OFishTub:
 		return "Look in the fish tub"
+	case OLiveTrap:
+		if o.Owner == a {
+			if o.Stage != 0 {
+				return "Take up the box trap (it's shut)"
+			}
+			return "Take up the box trap"
+		}
+	case OGate:
+		if o.Stage == 0 {
+			return "Open the gate"
+		}
+		return "Shut the gate"
+	case OTrough:
+		return "Tend the trough"
+	case OHutch:
+		return "Look over the pen"
+	case OFence:
+		if o.Placed && o.Owner == a {
+			if o.MaxHP > 0 && o.HP < o.MaxHP*0.6 {
+				return "Mend the " + lower(o.Name)
+			}
+			return "Look over the fence"
+		}
 	case OPond:
 		if p := w.pondOf(o); p != nil {
 			if p.Built == 0 {
@@ -881,6 +906,23 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		return w.PickGrubs(a, o)
 	case OFishTub:
 		return "tub"
+	case OLiveTrap:
+		if o.Owner == a {
+			return w.TakeUpTrap(a, o)
+		}
+	case OGate:
+		return w.ToggleGate(a, o)
+	case OTrough:
+		return "trough"
+	case OHutch:
+		return strings.Join(w.penReport(o.Map, o.TX, o.TY), " ")
+	case OFence:
+		if o.Placed && o.Owner == a {
+			if o.MaxHP > 0 && o.HP < o.MaxHP*0.6 {
+				return w.MendFence(a, o)
+			}
+			return strings.Join(w.penReport(o.Map, o.TX+(o.TX-int(a.X)/TS), o.TY+(o.TY-int(a.Y)/TS)), " ")
+		}
 	case OPond:
 		if p := w.pondOf(o); p != nil {
 			if p.Built == 0 {

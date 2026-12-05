@@ -149,6 +149,7 @@ type SaveData struct {
 	Sunk        []*SunkThing           `json:",omitempty"`
 	SunkLaid    bool                   `json:",omitempty"`
 	AnglerLog   map[int]map[string]int `json:",omitempty"`
+	Captives    []*Captive             `json:",omitempty"`
 	NextDwellID int                    `json:",omitempty"`
 	NextLID     int                    `json:",omitempty"`
 	eco         *EcoSave
@@ -253,6 +254,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Ponds, sd.NextPondID = w.Ponds, w.NextPondID
 	sd.TubFish = w.TubFish
 	sd.Sunk, sd.SunkLaid, sd.AnglerLog = w.Sunk, w.SunkLaid, w.AnglerLog
+	sd.Captives = w.Captives
 	if w.Eco != nil {
 		z, err := packEco(w.Eco.save())
 		if err != nil {
@@ -615,6 +617,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.TubFish = sd.TubFish
 	w.Sunk, w.SunkLaid, w.AnglerLog = sd.Sunk, sd.SunkLaid, sd.AnglerLog
 	w.sinkFinds() // a save from before the riverbed was counted
+	w.Captives = sd.Captives
 	w.restorePonds()
 	for _, m := range w.MapList {
 		for _, o := range m.Objects {
@@ -629,6 +632,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 		return err
 	}
 	w.loadEco(es)
+	w.restoreCaptives() // the kept animals back in their pens
 	w.Ceremonies = sd.Ceremonies
 	w.Works = sd.Works
 	w.Visit = sd.Visit

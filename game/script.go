@@ -1089,6 +1089,72 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.UI.open(&PondMenu{Pond: pond})
 		ticks(2)
 		shot("po3_pond_menu")
+	case "pen":
+		// a fenced pen with a gate, trough and hutch, and rabbits in it
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		w.Clock = float64(int(w.Clock/1440))*1440 + 11*60
+		w.Weather.Kind, w.Weather.Forced, w.Weather.Rain = WClear, true, 0
+		m := w.Over
+		ec := w.eco()
+		px, py, found := 0, 0, false
+		for y := 30; y < m.H-10 && !found; y++ {
+			for x := 20; x < m.W-12 && !found; x++ {
+				ok := true
+				for yy := y - 1; yy <= y+4 && ok; yy++ {
+					for xx := x - 1; xx <= x+6 && ok; xx++ {
+						ok = m.At(xx, yy) == TGrass && m.Walkable(xx, yy) && m.BldAt(xx, yy) < 0 && w.objAtTile(m, xx, yy) == nil && !w.objAt(m, xx, yy)
+					}
+				}
+				if ok {
+					px, py, found = x, y, true
+				}
+			}
+		}
+		if !found {
+			return fmt.Errorf("no room")
+		}
+		for yy := py - 1; yy <= py+4; yy++ {
+			for xx := px - 1; xx <= px+6; xx++ {
+				if xx > px-1 && xx < px+6 && yy > py-1 && yy < py+4 {
+					continue
+				}
+				kit := IHurdle
+				if yy == py-1 {
+					kit = IPalisade
+				}
+				if yy == py+4 && xx == px+2 {
+					kit = IGateKit
+				}
+				w.makePenPiece(m, kit, xx, yy)
+			}
+		}
+		tr := w.makePenPiece(m, ITrough, px+4, py+1)
+		tr.Stage, tr.Items[ICarrot] = 8, 6
+		w.refreshPenPiece(tr)
+		w.makePenPiece(m, IHutch, px, py)
+		n := 0
+		for _, a := range append([]*Animal(nil), ec.Animals...) {
+			if n < 3 && a.alive() && Species[a.Sp].Key == "rabbit" {
+				w.retireActorOf(a.ID)
+				ec.Capture(a.ID)
+				c := &Captive{Rec: a.ID, PenX: px + 1, PenY: py + 1, Since: w.Day(), Owner: p.ID}
+				w.Captives = append(w.Captives, c)
+				w.showCaptive(c)
+				n++
+			}
+		}
+		w.Teleport(p, m, float64((px+2)*TS+TS/2), float64((py+6)*TS+TS/2))
+		p.Dir = DirUp
+		g.Cam.init = false
+		ticks(60)
+		w.Messages = nil
+		shot("pe0_pen")
+		fmt.Println(strings.Join(w.penReport(m, px+1, py+1), " | "))
 	case "hermit":
 		// a hermit's home at each stage
 		pd := NewPlayerData()

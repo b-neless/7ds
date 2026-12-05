@@ -180,6 +180,36 @@ func init() {
 		ec.note(fmt.Sprintf("Day %d: %d %s netted out of %s by order.", ec.dayNo(ec.Day), n, Fishes[fi].Plural, ec.Regions[ri].Name))
 		return fmt.Sprintf("%d %s netted from %s.", n, Fishes[fi].Plural, ec.Regions[ri].Name), nil
 	})
+	reg("Ecology", "zoo census", "zoo census", "Every animal in keeping: what it is, where it's penned, how it's faring; and the kinds alive only in captivity.", false, func(c *sinCtx, a []string) (string, error) {
+		w := c.w
+		ec := w.eco()
+		var b strings.Builder
+		fmt.Fprintf(&b, "%d animals in keeping.\n", len(w.Captives))
+		for _, cp := range w.Captives {
+			an := ec.Animal(cp.Rec)
+			if an == nil {
+				continue
+			}
+			where := "in a box trap"
+			if cp.PenX >= 0 {
+				where = fmt.Sprintf("penned at %d,%d", cp.PenX, cp.PenY)
+			}
+			fmt.Fprintf(&b, "#%d %s (%s), %s since day %d: stress %.2f, condition %.2f, hungry %d days, thirsty %d days\n",
+				an.ID, w.animalNoun(an), w.animalWords(an), where, cp.Since, cp.Stress, an.Fed, cp.Hungry, cp.Thirst)
+		}
+		for si, sp := range Species {
+			if _, ok := ec.Gone["wild:"+sp.Key]; ok {
+				fmt.Fprintf(&b, "%s: none left in the wild; %d in captivity.\n", sp.Name, ec.keptCount(si))
+			}
+		}
+		return strings.TrimRight(b.String(), "\n"), nil
+	})
+	reg("Ecology", "zoo inspect", "zoo inspect", "The enclosure in front of you: its size, grass, water, shelter, fences and the animals in it.", false, func(c *sinCtx, a []string) (string, error) {
+		p := c.w.Player
+		fx, fy := dirVec(p.Dir)
+		tx, ty := p.TileXY()
+		return strings.Join(c.w.penReport(p.Map, tx+int(fx), ty+int(fy)), "\n"), nil
+	})
 	reg("Ecology", "eco cull", "eco cull <species> [region|all]", "Kill every animal of a species in the valley region you're in (or everywhere): extinction is permanent.", true, func(c *sinCtx, a []string) (string, error) {
 		if err := need(a, 1); err != nil {
 			return "", err

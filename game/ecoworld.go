@@ -89,6 +89,10 @@ func (ec *Eco) clone() *Eco {
 	}
 	c.Log = append([]string(nil), ec.Log...)
 	c.Sea = append([]FishStock(nil), ec.Sea...)
+	for _, a := range ec.Kept {
+		na := *a
+		c.Kept = append(c.Kept, &na)
+	}
 	for _, r := range ec.Regions {
 		nr := *r
 		nr.Agg = append([]float64(nil), r.Agg...)
@@ -133,6 +137,7 @@ type EcoSave struct {
 	Log     []string
 	Sea     []FishStock `json:",omitempty"`
 	FishRng uint64      `json:",omitempty"`
+	Kept    []*Animal   `json:",omitempty"`
 }
 
 // EcoRegionSave: a region's food and troubles (its lie of the land comes
@@ -148,7 +153,7 @@ type EcoRegionSave struct {
 
 func (ec *Eco) save() *EcoSave {
 	s := &EcoSave{Day: ec.Day, Epoch: ec.Epoch, Clim: ec.Clim, Rng: ec.Rng.S, NextID: ec.NextID, Animals: ec.Animals, Homes: ec.Homes, History: ec.History,
-		Year: ec.year, Extinct: ec.Extinct, Gone: ec.Gone, Log: ec.Log, Sea: ec.Sea, FishRng: ec.FishRng.S}
+		Year: ec.year, Extinct: ec.Extinct, Gone: ec.Gone, Log: ec.Log, Sea: ec.Sea, FishRng: ec.FishRng.S, Kept: ec.Kept}
 	for _, r := range ec.Regions {
 		s.Regions = append(s.Regions, EcoRegionSave{Grass: r.Grass, Browse: r.Browse, Bugs: r.Bugs, Pond: r.Pond, Carrion: r.Carrion,
 			Agg: r.Agg, Sick: r.Sick, Meadow: r.Meadow, Forest: r.Forest, Water: r.Water, Garden: r.Garden, Fish: r.Fish, Wood0: r.Wood0})
@@ -165,7 +170,7 @@ func (w *World) loadEco(s *EcoSave) {
 		return
 	}
 	ec := &Eco{Day: s.Day, Epoch: s.Epoch, Clim: s.Clim, NextID: s.NextID, Animals: s.Animals, Homes: s.Homes, History: s.History, year: s.Year,
-		Extinct: s.Extinct, Gone: s.Gone, Log: s.Log}
+		Extinct: s.Extinct, Gone: s.Gone, Log: s.Log, Kept: s.Kept}
 	ec.Rng.S = s.Rng
 	ec.Regions = buildRegions(w.Over, treesOfMap(w.Over))
 	for i, rs := range s.Regions {

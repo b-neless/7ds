@@ -859,6 +859,9 @@ func objOverride(o *Object) *Art {
 			return a
 		}
 	}
+	if o.Kind == OFence && o.Var != fenceWorld {
+		return nil // hurdles and palisades someone put up: their own look
+	}
 	if k := kindSlug(o.Kind); k != "" {
 		return propOverride("prop_" + k)
 	}

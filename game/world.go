@@ -353,11 +353,15 @@ const (
 	OShelter
 	OPond
 	OFishTub
+	OGate
+	OTrough
+	OHutch
+	OLiveTrap
 	NumObjKinds
 )
 
 var objNames = map[ObjKind]string{
-	OForage: "Forage", OMailbox: "Post box", OShrine: "Wayside shrine", OSnare: "Snare", OHive: "Beehive", OSnowman: "Snowman", OTreasure: "Turned earth", OCrock: "Preserving crock", OBrewBarrel: "Brewing barrel", OLostRing: "Something glinting", OCatTree: "A cat up a tree", OTrophy: "Trophy", OCarcass: "Carcass", OBedroll: "Bedroll", OScarecrow: "Scarecrow", OCrow: "Crow", OStick: "Stick", OFishTrap: "Fish trap", OWashstand: "Washstand", OBathtub: "Bathtub", OIceHole: "Ice hole", OWashLine: "Washing line", OWorm: "Earthworm", OAnimalHome: "Burrow", OShelter: "Shelter", OPond: "Stew pond", OFishTub: "Fish tub",
+	OForage: "Forage", OMailbox: "Post box", OShrine: "Wayside shrine", OSnare: "Snare", OHive: "Beehive", OSnowman: "Snowman", OTreasure: "Turned earth", OCrock: "Preserving crock", OBrewBarrel: "Brewing barrel", OLostRing: "Something glinting", OCatTree: "A cat up a tree", OTrophy: "Trophy", OCarcass: "Carcass", OBedroll: "Bedroll", OScarecrow: "Scarecrow", OCrow: "Crow", OStick: "Stick", OFishTrap: "Fish trap", OWashstand: "Washstand", OBathtub: "Bathtub", OIceHole: "Ice hole", OWashLine: "Washing line", OWorm: "Earthworm", OAnimalHome: "Burrow", OShelter: "Shelter", OPond: "Stew pond", OFishTub: "Fish tub", OGate: "Gate", OTrough: "Trough", OHutch: "Hutch", OLiveTrap: "Box trap",
 	OTree: "Tree", OBush: "Bush", ORock: "Boulder", OOre: "Ore vein", OStump: "Stump", OWell: "Well", OStall: "Market stall",
 	OCrate: "Crate", OBarrel: "Barrel", OBench: "Bench", OSign: "Signpost", ONotice: "Notice board", ODummy: "Training dummy",
 	OBed: "Bed", OTable: "Table", OChair: "Chair", OStool: "Stool", OCounter: "Counter", OKeg: "Keg", OHearth: "Hearth",
@@ -545,6 +549,7 @@ type World struct {
 	Sunk           []*SunkThing          // things lying on the riverbed (riverlife.go)
 	SunkLaid       bool
 	AnglerLog      map[int]map[string]int // fish each villager has landed, by kind
+	Captives       []*Captive             // wild animals in keeping (captivity.go)
 	NextPondID     int
 	NextDwellID    int
 	NextLID        int

@@ -133,3 +133,25 @@ CHAT	CHAT-5$	Ongoing	This register
 CHAT	CHAT-6$	Partial	Hermits and the homeless leave to live apart (rare, from personality and circumstance), choose a woodland site near water, fell real trees, build camp, lean-to, hut and cabin, sleep there; every dwelling keeps its history; empty ones fall to ruin and can be taken on again; persistent, nothing spawned on approach. Still to do: treehouses, caves, underground homes, refugees and new villages, families living apart over generations
 *	hermit|settle anywhere|habitation|dwelling	Partial	Hermits build and live in their own homes out in the country with full histories (habitation.go); see CHAT-6
 CHAT	CHAT-7$	Ongoing	This register
+ZOO	Freely placeable fences	Done	Hurdles and palisades on any open outdoor tile, a panel per tile
+ZOO	Different fence heights	Done	Low wattle hurdles (dug under, jumped) and high palisades sunk deep
+ZOO	Enclosure gates	Done	Field gates that open and shut; an open gate opens the pen and animals walk out
+ZOO	Enclosure damage and deterioration	Partial	Wood rots by the day, faster when wet; rotten panels show and give way; mended with wood. Animals don't break fences yet
+ZOO	Custom enclosure shapes	Done	Any shape closed in by fences, gates, walls, water or buildings
+ZOO	Enclosure recognition	Done	Flood-fill from the pen: closed in on every side, under 500 tiles; open pens let animals out
+ZOO	Bringing animals into enclosures	Partial	Box traps take rabbits and hedgehogs; let out over the fence into a pen. Bigger animals not yet
+ZOO	Captured animals retain their identities	Done	The very record from the wild: parents, age, sex, traits; kept, it stays in the country's count as kept
+ZOO	Animal transport	Partial	Carried in the box trap; a day and more shut in kills it; no carts or cages for big animals yet
+ZOO	Transportation risks	Partial	Death from being too long shut in a box; no injuries in transit yet
+ZOO	Feeding schedules	Partial	Troughs with the right food for the kind; grazing in grassy pens; hunger tracked daily; no set feeding times yet
+ZOO	Drinking water	Done	A trough filled from a nearby well or river, or water at the pen's edge; thirst kills in days
+ZOO	Animal shelters	Done	Hutches; without one small animals fret
+ZOO	Animal happiness and stress	Partial	Stress from crowding, no shelter, hunger and thirst; it eases when settled; frantic animals can die; stress stops breeding
+ZOO	Animals may attempt to escape	Done	Rabbits dig under hurdles; anything through an open gate or a rotten panel; more when stressed
+ZOO	Different animal capabilities	Partial	Diggers under hurdles; jumping, breaking and climbing come with the bigger animals
+ZOO	Escaped animals remain persistent	Done	An escaped animal is the same record back in the wild count, where it escaped
+ZOO	Natural breeding in captivity	Done	Kept pairs breed in season like wild ones, if settled and fed; young are records with both parents, kept with their mother
+ZOO	Extinct animals remain extinct	Done	Extinction only when none live wild or kept; a kind alive only in keeping is noted as gone from the wild
+ZOO	Animal location inspection	Partial	SIN eco inspect and zoo census list where each kept animal is
+ZOO	Enclosure inspection	Done	Looking over a fence or hutch, the trough, or SIN zoo inspect: size, grass, water, shelter, failing panels, each animal's state
+ZOO	Zoo census	Done	SIN zoo census: every kept animal and the kinds alive only in captivity

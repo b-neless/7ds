@@ -151,6 +151,9 @@ func objModel(o *Object) *mesh3 {
 			return ms
 		}
 	}
+	if o.Kind == OFence && o.Var != fenceWorld {
+		return nil // hurdles and palisades someone put up: their own look
+	}
 	if k := kindSlug(o.Kind); k != "" {
 		return loadModel(k)
 	}

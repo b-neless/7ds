@@ -373,6 +373,7 @@ func (w *World) Step(dt float64) {
 		w.floodTick()
 		w.taleTick()
 		w.fishRising()
+		w.cageTick()
 		w.glimmerdaceGlow()
 		w.serviceTick()
 		w.picnicTick()
@@ -951,6 +952,8 @@ func (g *Game) doInteract(it *Interactable) {
 		a.FaceToward(o.X+float64(dirOfSpot(o))*20, o.Y)
 	case "tub":
 		g.UI.open(&TubMenu{Tub: o})
+	case "trough":
+		g.UI.open(&TroughMenu{Trough: o})
 	case "pond":
 		if p := w.pondOf(o); p != nil {
 			g.UI.open(&PondMenu{Pond: p})
@@ -1009,6 +1012,15 @@ func (g *Game) UseItem(id ItemID) {
 		return
 	case id == IPondStakes:
 		w.Toast(w.MarkPond(a), 0xd8c8a0)
+		return
+	case isOutdoorKit(id):
+		w.Toast(w.PlacePenPiece(a, id), 0xd8c8a0)
+		return
+	case id == ILiveTrap:
+		w.Toast(w.SetLiveTrap(a), 0xd8c8a0)
+		return
+	case id == IFullTrap:
+		w.Toast(w.LetOut(a), 0xd8e0a8)
 		return
 	case id == IBugNet:
 		if msg := w.SwingNet(a); msg != "" {

@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 45, Ongoing 4, Open 1258, Partial 972.
+Totals: Done 53, Ongoing 4, Open 1247, Partial 975.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -2764,20 +2764,20 @@ Totals: Done 45, Ongoing 4, Open 1258, Partial 972.
 |---|---|---|---|
 | | **ANIMAL ENCLOSURES, ZOOS, WILDLIFE PARKS, CAPTURE AND ANIMAL MANAGEMENT MASTER EXPANSION** | | |
 | | **PART I — COMPLETE ANIMAL ENCLOSURE CONSTRUCTION** | | |
-| ZOO | 1. Freely placeable fences | Open |  |
-| ZOO | 2. Different fence heights | Open |  |
-| ZOO | 3. Enclosure gates | Open |  |
-| ZOO | 4. Enclosure damage and deterioration | Open |  |
+| ZOO | 1. Freely placeable fences | Done | Hurdles and palisades on any open outdoor tile, a panel per tile |
+| ZOO | 2. Different fence heights | Done | Low wattle hurdles (dug under, jumped) and high palisades sunk deep |
+| ZOO | 3. Enclosure gates | Done | Field gates that open and shut; an open gate opens the pen and animals walk out |
+| ZOO | 4. Enclosure damage and deterioration | Partial | Wood rots by the day, faster when wet; rotten panels show and give way; mended with wood. Animals don't break fences yet |
 | ZOO | 5. Roofed enclosures | Open |  |
 | ZOO | 6. Underground enclosures | Open |  |
-| ZOO | 7. Custom enclosure shapes | Open |  |
-| ZOO | 8. Enclosure recognition | Open |  |
+| ZOO | 7. Custom enclosure shapes | Done | Any shape closed in by fences, gates, walls, water or buildings |
+| ZOO | 8. Enclosure recognition | Done | Flood-fill from the pen: closed in on every side, under 500 tiles; open pens let animals out |
 | | **PART II — ANIMAL CAPTURE AND TRANSPORTATION** | | |
 | ZOO | 9. Bringing animals into enclosures | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
 | ZOO | 10. Captured animals retain their identities | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
 | ZOO | 11. Animal families | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
 | ZOO | 12. Animal transport | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 13. Transportation risks | Open |  |
+| ZOO | 13. Transportation risks | Partial | Death from being too long shut in a box; no injuries in transit yet |
 | ZOO | 14. Purchasing animals | Partial | Hens, cockerels, nanny and billy goats bought from Gil with lines on the herdbook |
 | | **PART III — FOUNDING A MEDIEVAL ZOO** | | |
 | ZOO | 15. Establish wildlife parks | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
@@ -2790,8 +2790,8 @@ Totals: Done 45, Ongoing 4, Open 1258, Partial 972.
 | ZOO | 21. Species-specific habitats | Open |  |
 | ZOO | 22. Natural habitat construction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | ZOO | 23. Animal happiness and stress | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 24. Feeding schedules | Open |  |
-| ZOO | 25. Drinking water | Open |  |
+| ZOO | 24. Feeding schedules | Partial | Troughs with the right food for the kind; grazing in grassy pens; hunger tracked daily; no set feeding times yet |
+| ZOO | 25. Drinking water | Done | A trough filled from a nearby well or river, or water at the pen's edge; thirst kills in days |
 | ZOO | 26. Animal shelters | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
 | ZOO | 27. Animal privacy | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
 | ZOO | 28. Animal enrichment | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
@@ -2848,8 +2848,8 @@ Totals: Done 45, Ongoing 4, Open 1258, Partial 972.
 | ZOO | 74. Abandoned zoos | Open |  |
 | | **PART X — SIN ADMINISTRATION AND ANIMAL MANAGEMENT** | | |
 | ZOO | 75. Animal location inspection | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 76. Enclosure inspection | Open |  |
-| ZOO | 77. Zoo census | Open |  |
+| ZOO | 76. Enclosure inspection | Done | Looking over a fence or hutch, the trough, or SIN zoo inspect: size, grass, water, shelter, failing panels, each animal's state |
+| ZOO | 77. Zoo census | Done | SIN zoo census: every kept animal and the kinds alive only in captivity |
 | ZOO | 78. Extinction monitoring | Partial | Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO) |
 | ZOO | 79. Administrative emergency testing | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
 | | **PART XI — GRAPHICS AND PRESENTATION** | | |

@@ -203,6 +203,13 @@ const (
 	IFishTubKit
 	IHorseshoe
 	IOldKnife
+	IHurdle
+	IPalisade
+	IGateKit
+	ITrough
+	IHutch
+	ILiveTrap
+	IFullTrap
 	NumItems
 )
 

@@ -70,6 +70,7 @@ type Wildlife struct {
 	Rec           int32   // the animal it is (ecolive.go)
 	recRegion     int
 	Wary          float64 // its learned fear of people
+	Kept          int32   // the record of a kept animal (captivity.go); Rec is 0
 }
 
 func init() {
@@ -273,7 +274,9 @@ func (w *World) updateWildlife(dt float64) {
 			a.Moving = true
 			a.Dir = dirFromVec(dx, dy)
 			wl.graze = false
-			wl.HomeX, wl.HomeY = a.X, a.Y // settle wherever it ends up
+			if wl.Kept == 0 {
+				wl.HomeX, wl.HomeY = a.X, a.Y // settle wherever it ends up
+			}
 			continue
 		}
 		// amble and graze
@@ -347,6 +350,7 @@ func (w *World) boarTurn(a, p *Actor, sp *wildSpecies, dt float64) bool {
 func (w *World) killWild(src, t *Actor) {
 	t.Removed = true
 	w.ecoDied(t, src)
+	w.keptKilled(t, "killed in its pen")
 	w.Emit(t.Map, PDust, t.X, t.Y, 4, 10, 0x9a8a7a)
 	if src == nil || src != w.Player {
 		return

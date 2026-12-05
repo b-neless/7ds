@@ -253,6 +253,7 @@ type Eco struct {
 	Clim     EcoClimate  // this year's weather, as the animals feel it
 	Sea      []FishStock // the sea-run fish while they're at sea
 	FishRng  e.Rand      // the fish's own chances (kept apart from the land animals')
+	Kept     []*Animal   // animals taken into people's keeping (captivity.go)
 	Rng      e.Rand
 	Regions  []*EcoRegion
 	Animals  []*Animal
@@ -273,8 +274,11 @@ type Eco struct {
 }
 
 func (ec *Eco) index() {
-	ec.byID = make(map[int32]*Animal, len(ec.Animals))
+	ec.byID = make(map[int32]*Animal, len(ec.Animals)+len(ec.Kept))
 	for _, a := range ec.Animals {
+		ec.byID[a.ID] = a
+	}
+	for _, a := range ec.Kept {
 		ec.byID[a.ID] = a
 	}
 	ec.homeByID = make(map[int32]*AnimalHome, len(ec.Homes))

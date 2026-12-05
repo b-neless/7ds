@@ -1743,11 +1743,20 @@ func (ec *Eco) checkGone(c *census, day int) {
 				}
 			}
 		}
-		if total == 0 {
+		if total == 0 && ec.keptCount(si) > 0 {
+			// none in the wild, but alive in someone's keeping: not lost yet
+			if _, ok := ec.Gone["wild:"+sp.Key]; !ok {
+				ec.Gone["wild:"+sp.Key] = day
+				ec.note(fmt.Sprintf("Day %d: there are no %s left in the wild. The last of them live in captivity.", ec.dayNo(day), sp.Plural))
+			}
+		} else if total == 0 {
 			if _, ok := ec.Extinct[sp.Key]; !ok {
 				ec.Extinct[sp.Key] = day
 				ec.note(fmt.Sprintf("Day %d: the last of the %s has died. There are none anywhere now.", ec.dayNo(day), sp.Plural))
 			}
+		} else if _, ok := ec.Gone["wild:"+sp.Key]; ok {
+			delete(ec.Gone, "wild:"+sp.Key)
+			ec.note(fmt.Sprintf("Day %d: %s live in the wild again.", ec.dayNo(day), capFirst(sp.Plural)))
 		}
 		_, gone := ec.Gone[sp.Key]
 		switch {
@@ -1777,6 +1786,9 @@ func (ec *Eco) prune(day int) {
 		if a.alive() {
 			parent[a.Mother], parent[a.Father] = true, true
 		}
+	}
+	for _, a := range ec.Kept {
+		parent[a.Mother], parent[a.Father] = true, true
 	}
 	keep := ec.Animals[:0]
 	for _, a := range ec.Animals {
