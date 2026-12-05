@@ -48,7 +48,7 @@ func (w *World) fishTileAhead(a *Actor) (int, int, bool) {
 	}
 	fx, fy := dirVec(a.Dir)
 	tx, ty := a.TileXY()
-	reach := 2
+	reach := tackleOf(a).Reach
 	if a.P != nil {
 		reach += int(math.Min(2, a.P.Skill("fishing")/30))
 	}
@@ -143,7 +143,11 @@ func landChance(a *Actor, f *FishDef, oz int) float64 {
 	if a.InBoat != nil {
 		p += 0.04
 	}
-	return clampF(p, 0.35, 0.98)
+	p *= tackleOf(a).Land
+	if oz >= 64 && a.Inv != nil && a.Inv.Count(ILandingNet) == 0 && a.NPC == nil {
+		p *= 0.85 // hauled up the bank by the line, a big fish often tears free
+	}
+	return clampF(p, 0.3, 0.98)
 }
 
 // biteFor: the float sits, or something takes the bait. Returns the
@@ -681,7 +685,7 @@ func (w *World) liveFish(a *Actor, id ItemID) int {
 	}
 	for i := len(a.P.Live) - 1; i >= 0; i-- {
 		l := a.P.Live[i]
-		if l.Item == id && w.Clock-l.Clock <= keepnetMinutes && a.Inv.Count(id) > 0 {
+		if l.Item == id && w.Clock-l.Clock <= keepnetTime(a) && a.Inv.Count(id) > 0 {
 			return i
 		}
 	}

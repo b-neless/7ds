@@ -139,7 +139,7 @@ func (g *Game) updateFight(dt float64) {
 			}
 			f.Stam = math.Max(0, f.Stam-dt*pow*(0.05+0.1*b2f(reel)))
 		} else if reel {
-			f.Dist -= (0.2 + math.Min(0.15, sk/300)) * dt
+			f.Dist -= (0.2 + math.Min(0.15, sk/300)) * tackleOf(a).Reel * dt
 			f.Tension += (0.38 - f.Tension) * dt * 2
 			f.Stam = math.Max(0, f.Stam-dt*0.02)
 			a.St = math.Max(0, a.St-dt*(0.5+pow))
@@ -152,15 +152,22 @@ func (g *Game) updateFight(dt float64) {
 			f.Slack = 0
 		}
 		switch {
-		case f.Tension >= 1:
+		case f.Tension >= snapAt(a, tackleOf(a)):
 			g.loseFish(pickAmb(w, "Snap! The line's gone, and the fish with it.", "Too hard: the line parts."))
+			w.wearRod(a, true)
 			w.Sound("thwack", a)
 		case f.Slack > 1.8:
 			g.loseFish("The line goes slack. It's shaken the hook.")
+			w.wearRod(a, false)
 		case f.Dist >= 1.5:
 			g.loseFish("It runs out all your line and breaks free.")
+			w.wearRod(a, false)
+		case f.Dist <= 0 && f.Oz >= 64 && a.Inv.Count(ILandingNet) == 0 && w.amb().Chance(0.3):
+			g.loseFish("You haul it up the bank by the line and it flaps off the hook at your feet. A landing net...")
+			w.wearRod(a, false)
 		case f.Dist <= 0:
 			g.fight = nil
+			w.wearRod(a, false)
 			if f.Fi < 0 {
 				w.landLegend(a)
 				logCatch(a, ILegendPike, 1)
@@ -272,13 +279,13 @@ func (g *Game) drawFishing(fb *Img) {
 	case fightPlay:
 		fb.FillRect(bx-2, by-2, 164, 24, e.WithAlpha(0x101018, 200))
 		col := e.Hex(0x6ac06a)
-		switch {
-		case f.Tension > 0.8:
+		switch r := f.Tension / snapAt(a, tackleOf(a)); {
+		case r > 0.8:
 			col = e.Hex(0xe04a3a)
-		case f.Tension > 0.6:
+		case r > 0.6:
 			col = e.Hex(0xe0b04a)
 		}
-		fb.FillRect(bx, by, int(160*math.Min(1, f.Tension)), 6, col)
+		fb.FillRect(bx, by, int(160*math.Min(1, f.Tension/snapAt(a, tackleOf(a)))), 6, col)
 		fb.RectLine(bx, by, 160, 6, e.Hex(0xd8d0b8))
 		fb.FillRect(bx, by+9, int(160*math.Min(1, f.Dist/1.5)), 3, e.Hex(0x7ab0d8))
 		hint := "Hold E to reel in"

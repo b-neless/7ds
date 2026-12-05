@@ -193,6 +193,11 @@ const (
 	IBreadPaste
 	IFly
 	IBaitTin
+	IHooks
+	IRodHazel
+	IRodAsh
+	ILandingNet
+	IKeepnet
 	NumItems
 )
 

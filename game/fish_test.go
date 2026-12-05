@@ -573,3 +573,104 @@ func TestStrikeAndReel(t *testing.T) {
 		}
 	}
 }
+
+// Tackle: a hand line casts one tile out, a hazel rod two, an ash rod
+// three; better rods take more strain and worn ones less; a rod worn
+// through cracks when a line parts; without a landing net some big fish
+// flap off at the bank; without a keepnet a fish dies before long.
+func TestTackle(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	m := w.Over
+	// a bank with three tiles of water ahead
+	bx, by, dir, found := 0, 0, DirRight, false
+	for y := 0; y < m.H && !found; y++ {
+		for x := 1; x < m.W-4 && !found; x++ {
+			if !m.Walkable(x, y) || m.At(x, y).IsWater() || m.BldAt(x, y) >= 0 {
+				continue
+			}
+			if m.At(x+1, y).IsWater() && m.At(x+2, y).IsWater() && m.At(x+3, y).IsWater() {
+				bx, by, dir, found = x, y, DirRight, true
+			}
+		}
+	}
+	if !found {
+		t.Skip("no wide water")
+	}
+	x, y := tileCenter(bx, by)
+	w.Teleport(p, m, x, y)
+	p.Dir = dir
+	reach := func() int {
+		tx, _, ok := w.fishTileAhead(p)
+		if !ok {
+			return 0
+		}
+		return tx - bx
+	}
+	if r := reach(); r != 1 {
+		t.Fatalf("a hand line reaches %d tiles", r)
+	}
+	p.Inv.Add(IRodHazel, 1)
+	if r := reach(); r != 2 {
+		t.Fatalf("a hazel rod reaches %d tiles", r)
+	}
+	p.Inv.Add(IRodAsh, 1)
+	if r := reach(); r != 3 {
+		t.Fatalf("an ash rod reaches %d tiles", r)
+	}
+	if !(tackles[0].Snap < tackles[1].Snap && tackles[1].Snap < tackles[2].Snap) {
+		t.Fatal("better rods should take more strain")
+	}
+	p.Inv.Take(IRodAsh, 1)
+	fresh := snapAt(p, tackleOf(p))
+	p.P.Wear = map[ItemID]float64{IRodHazel: 0.95}
+	if snapAt(p, tackleOf(p)) >= fresh {
+		t.Fatal("a worn rod takes as much strain as a sound one")
+	}
+	w.wearRod(p, true)
+	if p.Inv.Count(IRodHazel) != 0 {
+		t.Fatal("a rod worn right through survived a parted line")
+	}
+	// the landing net
+	c, _ := w.castFor(p, IWorm)
+	tx, ty, _ := w.fishTileAhead(p)
+	trout := fishIdx("trout")
+	land := func() (landed int) {
+		for i := 0; i < 40; i++ {
+			g.fight = &fishFight{Phase: fightPlay, Cast: c, TX: tx, TY: ty, Fi: trout, Oz: 120, Dist: 0.0001, Tension: 0.3, Stam: 0.1}
+			before := p.Inv.Count(IFish)
+			for k := 0; k < 30 && g.fight != nil; k++ {
+				g.In.SetAction(e.AInteract, true)
+				g.updatePlayer(1.0/60, false)
+				g.In.EndTick()
+			}
+			g.fight = nil
+			if p.Inv.Count(IFish) > before {
+				landed++
+			}
+		}
+		return
+	}
+	without := land()
+	p.Inv.Add(ILandingNet, 1)
+	with := land()
+	if with != 40 || without >= with {
+		t.Fatalf("big trout landed: %d of 40 without a net, %d with", without, with)
+	}
+	// the keepnet
+	p.P.Live = []LiveFish{{Item: IFish, Clock: w.Clock, Oz: 12, Age: 4}}
+	w.Clock += 30
+	if w.canRelease(p, IFish) {
+		t.Fatal("half an hour out of the water without a keepnet and it's still alive")
+	}
+	p.Inv.Add(IKeepnet, 1)
+	if !w.canRelease(p, IFish) {
+		t.Fatal("a keepnet doesn't keep it alive")
+	}
+	// the store sells rods
+	store := w.BuildingByKind(BStore)
+	if store == nil || store.StockTarget[IRodHazel] == 0 || store.StockTarget[IHooks] == 0 {
+		t.Fatal("the store has no rods or hooks")
+	}
+}
