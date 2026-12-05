@@ -145,7 +145,7 @@ Which family a slot belongs to is decided by its name prefix:
 | `shutter` | shutter | `1`–`4` dark→light, becomes the building's shutter colour |
 | `door` | door | `F f` frame, `1`–`4` planks, `i I` iron, `m M` handle, `s S` step |
 | `roof_` | roof | `1` deep shadow, `2` course line, `3` base, `4` top edge, `5` lit side, `6` shaded side — becomes the roof colour |
-| `pet_` | animal | `1`–`4` coat dark→light, `c C` cream/white and its shade, `b` paws and ear backs — all swapped per coat; `e` eye, `n` nose, `p` pink, `t` tongue (a hen's comb), `y` beak and legs, `r R` collar, `m` collar tag, `k` outline. A stray wears no collar: `r R m` draw as coat shades until it is tamed |
+| `pet_` | animal | `1`–`4` coat dark→light, `c C` cream/white and its shade, `b` paws and ear backs — all swapped per coat; `e` eye, `n` nose, `p` pink, `t` tongue (a hen's comb), `y` beak and legs, `h` horn (goats), `r R` collar, `m` collar tag, `k` outline. A stray wears no collar: `r R m` draw as coat shades until it is tamed |
 | `prop_`, `icon_`, `portrait_`, `model_` | none | drawn exactly as painted |
 
 ### 4.1 Character classes
@@ -241,7 +241,7 @@ rows above a crown are trimmed automatically.
 
 | Slot | Cell | Placement |
 |---|---|---|
-| `pet_<dog\|cat\|fox\|hen>_left_<0-3>` | 24 × 16 | bottom row = paws on the ground, centred on the animal; 0 stand, 1 and 2 walk (cycle 0,1,0,2), 3 sitting (idle, or told to stay; hens: pecking) |
+| `pet_<dog\|cat\|fox\|hen\|goat>_left_<0-3>` | 24 × 16 (goat 24 × 18) | bottom row = paws on the ground, centred on the animal; 0 stand, 1 and 2 walk (cycle 0,1,0,2), 3 sitting (idle, or told to stay; hens: pecking; goats: grazing, head down) |
 | `pet_<kind>_down_<0-2>`, `pet_<kind>_up_<0-2>` | 24 × 16 | 0 stand, 1 and 2 walk (one paw lifted); sitting uses 0 |
 | `pet_<kind>_right_<n>` | 24 × 16 | optional: right-facing frames are the left ones mirrored unless you add these to the manifest |
 
