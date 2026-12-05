@@ -535,6 +535,7 @@ func (w *World) furnishStore(m *Map, b *Building) {
 		b.Stock[id] = n
 		b.StockTarget[id] = n
 	}
+	b.Back = copyStock(b.StockTarget) // a delivery's worth in the back room
 }
 
 func (w *World) furnishChapel(m *Map, b *Building) {

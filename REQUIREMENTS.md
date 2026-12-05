@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 119, Ongoing 4, Open 2112, Partial 1502.
+Totals: Done 120, Ongoing 4, Open 2111, Partial 1502.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -3052,8 +3052,8 @@ Totals: Done 119, Ongoing 4, Open 2112, Partial 1502.
 | WORLD | 158. Crafting stations | Partial | Anvil, furnace, oven, stove, workbench, campfire and by hand, each with its own skill and recipes; no loom, potter's wheel or leatherworking bench |
 | WORLD | 159. Recipe discovery | Open |  |
 | WORLD | 160. Crafting quality | Partial | The timing game and your skill give masterworks (an extra one) or rough work; no material grades yet |
-| WORLD | 161. Crafting catalogue usability | Open |  |
-| WORLD | 162. NPC crafting | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| WORLD | 161. Crafting catalogue usability | Done | Stations and by-hand lists; search by product or ingredient; a can-make filter; required and owned materials; the station; family-recipe knowledge; yield, strokes of work and value; product picture and description; what it's used for (TestCraftCatalogue) |
+| WORLD | 162. NPC crafting | Partial | Bram forges tools and weapons from ingots, Hettie bakes from flour, the Kettle cooks stew from its pantry and brews ale from grain, and the store's shelves fill only from goods the caravan brings (TestStoreStockedByTrade, TestKettleBrewsItsAle); no carpenter or tailor making furniture or clothes yet |
 | | **VOLUME XVI — BEVERAGES, BREWING AND TAVERNS** | | |
 | WORLD | 163. Beverage categories | Done | Water (clean and river), milk, apple juice, herb tea, cider, ale, Kingsbridge hopped beer, mead, bramble wine, Southern red, and the valley's own gruit (herb ale), each its own item with its own strength |
 | WORLD | 164. Brewing and fermentation | Done | Everything alcoholic is brewed over days in a barrel or cask from real ingredients; barrels must be scrubbed with water between brews; nothing alcoholic comes from a crafting button (TestHomeBrewing) |

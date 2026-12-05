@@ -153,17 +153,20 @@ func (w *World) stationAccess(a *Actor, o *Object) (int, *Building, string) {
 
 // CraftMenu lists the recipes of one station and runs the timing game.
 type CraftMenu struct {
-	Obj     *Object
-	St      Station
-	l       list
-	recs    []Recipe
-	playing bool
-	rec     Recipe
-	t       float64
-	hits    int
-	strikes int
-	result  string
-	flash   float64
+	Obj       *Object
+	St        Station
+	search    string // typed filter (I to search)
+	searching bool
+	onlyCan   bool // only what you have the makings of (K)
+	l         list
+	recs      []Recipe
+	playing   bool
+	rec       Recipe
+	t         float64
+	hits      int
+	strikes   int
+	result    string
+	flash     float64
 }
 
 func (m *CraftMenu) Name() string { return "craft" }
@@ -205,11 +208,46 @@ func (m *CraftMenu) Update(g *Game) bool {
 		}
 		return false
 	}
+	// typing a search
+	if m.searching {
+		for _, r := range in.Text {
+			if r >= 32 && r < 127 && len(m.search) < 20 {
+				m.search += string(r)
+			}
+		}
+		for i := 0; i < in.Backspace && len(m.search) > 0; i++ {
+			m.search = m.search[:len(m.search)-1]
+		}
+		if in.Pressed(e.AConfirm) || in.Pressed(e.ACancel) || in.Pressed(e.AMenu) {
+			in.Consume(e.AConfirm)
+			in.Consume(e.ACancel)
+			in.Consume(e.AMenu)
+			m.searching = false
+		}
+		m.l.sel, m.l.top = 0, 0
+	} else {
+		if in.Pressed(e.AInventory) {
+			in.Consume(e.AInventory)
+			m.searching, m.search = true, ""
+		}
+		if in.Pressed(e.ABuild) {
+			in.Consume(e.ABuild)
+			m.onlyCan = !m.onlyCan
+			m.l.sel, m.l.top = 0, 0
+		}
+	}
+	q := strings.ToLower(strings.TrimSpace(m.search))
 	m.recs = m.recs[:0]
 	var items []string
 	var off []bool
 	for _, r := range Recipes {
 		if r.Station != m.St || !w.knowsRecipe(r.Out) {
+			continue
+		}
+		if q != "" && !recipeMatches(r, q) {
+			continue
+		}
+		if m.onlyCan && !r.canMake(a) && !w.Admin.On(CheatInstantCraft) {
 			continue
 		}
 		m.recs = append(m.recs, r)
@@ -234,6 +272,9 @@ func (m *CraftMenu) Update(g *Game) bool {
 	off = append(off, false)
 	m.l.items, m.l.off = items, off
 	m.l.x, m.l.y, m.l.w, m.l.rowH = 60, 74, 230, 14
+	if m.searching {
+		return false // keys go to the search while typing
+	}
 	c := m.l.update(g)
 	if c == -2 || c == len(m.recs) {
 		return true
@@ -317,6 +358,25 @@ func (m *CraftMenu) Draw(g *Game, fb *Img) {
 	}
 	sk := a.P.Skill(stationSkill[m.St])
 	fb.Text(200, 50, fmt.Sprintf("%s skill %.0f", strings.Title(stationSkill[m.St]), sk), uiInk2, 1)
+	// the search and the filter
+	sq := m.search
+	if sq == "" && !m.searching {
+		sq = "Search (I)"
+	}
+	if m.searching && int(g.Time*2)%2 == 0 {
+		sq += "_"
+	}
+	fb.FillRect(330, 47, 120, 12, uiParch2)
+	fb.RectLine(330, 47, 120, 12, uiInk2)
+	fb.Text(333, 50, sq, uiInk, 1)
+	flt := "All (K: what I can make)"
+	if m.onlyCan {
+		flt = "What I can make (K: all)"
+	}
+	fb.Text(458, 50, flt, uiInk2, 1)
+	if len(m.recs) == 0 {
+		fb.Text(60, 80, "Nothing here matches.", uiInk2, 1)
+	}
 	m.l.draw(fb, uiInk)
 	if m.l.sel < len(m.recs) {
 		r := m.recs[m.l.sel]
@@ -340,6 +400,19 @@ func (m *CraftMenu) Draw(g *Game, fb *Img) {
 			fb.Draw(Items[id].Icon, x, y-3)
 			fb.Text(x+20, y+1, fmt.Sprintf("%s  %d/%d", Items[id].Name, have, r.In[id]), col, 1)
 			y += 16
+		}
+		// how long, how many, what it's for, where it was learnt
+		fb.Text(x, y+2, fmt.Sprintf("Makes %d · %d strokes of work · sells for about %d", r.N, r.Strikes, Items[r.Out].Price), uiInk2, 1)
+		y += 12
+		if uses := recipeUses(r.Out); uses != "" {
+			for _, l := range e.Wrap("Used for: "+uses, 270) {
+				fb.Text(x, y+2, l, uiInk2, 1)
+				y += 10
+			}
+		}
+		if _, fam := familyRecipes[r.Out]; fam {
+			fb.Text(x, y+2, "A family recipe, taught you in a friend's letter.", e.Hex(0x6a5a2a), 1)
+			y += 10
 		}
 		if fee, _, refuse := w.stationAccess(a, m.Obj); refuse != "" {
 			fb.Text(x, y+4, refuse, e.Hex(0xb04030), 1)
@@ -488,4 +561,39 @@ func recipeInputs(r Recipe) string {
 		}
 	}
 	return strings.Join(parts, ", ")
+}
+
+// recipeMatches: a search hits the product or anything that goes in.
+func recipeMatches(r Recipe, q string) bool {
+	if strings.Contains(strings.ToLower(Items[r.Out].Name), q) {
+		return true
+	}
+	for id := range r.In {
+		if strings.Contains(strings.ToLower(Items[id].Name), q) {
+			return true
+		}
+	}
+	return false
+}
+
+// recipeUses: what else an item goes into, as words (a few).
+func recipeUses(id ItemID) string {
+	seen := map[ItemID]bool{}
+	var names []string
+	for _, r := range Recipes {
+		if r.In[id] > 0 && !seen[r.Out] && r.Out != id {
+			seen[r.Out] = true
+			names = append(names, lower(Items[r.Out].Name))
+		}
+	}
+	for _, ar := range artisanRules {
+		if (ar.In == id || ar.In2 == id) && !seen[ar.Out] {
+			seen[ar.Out] = true
+			names = append(names, lower(Items[ar.Out].Name))
+		}
+	}
+	if len(names) > 5 {
+		names = append(names[:5], "and more")
+	}
+	return strings.Join(names, ", ")
 }

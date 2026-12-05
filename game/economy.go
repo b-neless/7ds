@@ -136,9 +136,10 @@ func (w *World) payOwner(b *Building, amt int) {
 	}
 }
 
-// restock trickles goods back onto a shop's shelves from its back room.
-// (In item order: the world's dice must fall the same way every time a
-// seed is played.)
+// restock trickles goods onto a shop's shelves from its back room, and
+// only what's there: the back room is filled by trade (the caravan) and
+// what's made, never from nowhere. (In item order: the world's dice must
+// fall the same way every time a seed is played.)
 func (w *World) restock(b *Building) {
 	own := w.brewsOwnAle(b)
 	for _, id := range sortedItems(b.StockTarget) {
@@ -146,9 +147,22 @@ func (w *World) restock(b *Building) {
 			if id == IAle && own {
 				continue // it comes from the casks, brewed (brewing.go)
 			}
+			if b.Back[id] <= 0 {
+				continue // none left in the back
+			}
+			b.Back[id]--
 			b.Stock[id]++
 		}
 	}
+}
+
+// copyStock: a stock map's copy.
+func copyStock(m map[ItemID]int) map[ItemID]int {
+	out := map[ItemID]int{}
+	for id, n := range m {
+		out[id] = n
+	}
+	return out
 }
 
 // sortedItems: a map's item keys in order.
@@ -540,8 +554,12 @@ func (w *World) spawnCaravan() {
 	ox, oy := store.Outside()
 	sx, sy := tileCenter(ox, oy+1)
 	act := newAct(ActTravel, "delivering goods", goTo(w.Over, sx, sy), useTick(AnTalk, HNone, 15, nil, func(w *World, a *Actor) bool {
+		// the goods go into the back room; Oswin puts them out
+		if store.Back == nil {
+			store.Back = map[ItemID]int{}
+		}
 		for id, t := range store.StockTarget {
-			store.Stock[id] = max(store.Stock[id], t)
+			store.Back[id] = max(store.Back[id], t)
 		}
 		if c := w.objIn(forge, OCrate); c != nil {
 			c.Items[IIronOre] += 6

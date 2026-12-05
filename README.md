@@ -40,6 +40,7 @@ Saves, settings, screenshots and crash logs go to `%APPDATA%\Everwoven\`. Saves 
 | Sneak (half pace, hard to notice; behind someone: pickpocket with E) | Ctrl / T | — |
 | Gesture (wave, bow, laugh, cheer, dance, wink, rude; snowball in winter) | B | — |
 | Photo mode (hide the HUD) | P | — |
+| Crafting: I searches, K shows only what you can make | (in the crafting list) | — |
 | Build mode (or the hammer button by the hotbar): arrows move the cursor, E builds, R turns, G takes down, Q/F change kind, Tab searches, V marks a favourite, Z shows only what you can build | K | — |
 | Zoom | Z / Shift + wheel | — |
 | Pause | Esc | Start |

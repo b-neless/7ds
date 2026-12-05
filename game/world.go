@@ -197,6 +197,7 @@ type Building struct {
 	OpenTo      float64
 	Stock       map[ItemID]int
 	StockTarget map[ItemID]int
+	Back        map[ItemID]int // the back room: goods come in by trade, go out onto the shelves
 	Till        int
 	Fade        float64
 	DoorOpen    []float64

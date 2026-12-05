@@ -44,6 +44,10 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Trade-fed shelves and a better crafting list (new)
+- Oswin's shelves fill only from his back room, and his back room only from the caravan: nothing turns up on them from nowhere any more. If the road's closed and the caravan doesn't come, what's sold runs out and stays out until it does. (With Bram forging from iron, Hettie baking from flour and Marta brewing from grain, every shop in the village now sells only what was made or brought.)
+- The crafting list can be searched (I, by product or ingredient) and cut down to what you have the makings of (K). Each recipe shows how many it makes, the strokes of work, roughly what it sells for, what else it's used for, and whether it was a family recipe from a friend's letter.
+
 Privies and sanitation (new)
 - You'll need to step aside now and then, sooner after a few drinks (kept discreet: a word on the status line, and a reminder when it's time). Left too long it slows you a little; it never goes further than that, and with survival needs off it doesn't come up at all.
 - Thistledown's houses and the Kettle each have a privy out at the side, set well back from the well and the river and off the paths. A bed of your own or a rented one has a chamber pot under it, so you wake with nothing pressing; a night on a bedroll, you don't.
