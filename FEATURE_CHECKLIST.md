@@ -70,6 +70,8 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Romance | Done | Villager courtship and marriage; player romance with adults (see below) |
 | Businesses rise and fail | Done | Weekly ledgers for the inn, forge, bakery, store and herbalist: real sales (player, tavern orders, villagers' everyday shopping, repairs) against deliveries, wages and upkeep; three bad weeks with an empty purse close the doors; a saver can take a shut trade on. Stipends for wardens, priest, scholar, elder and bard (TestVenturesAndGoals) |
 | Personal goals from ambitions | Done | Saving, a business of one's own, mastering a trade or rising in the Wardens, finding a partner, travelling for days and coming home; progress shows in conversation and successes on the notice board |
+| Insects and bug catching | Done | Eight species by season, hour, weather and habitat; bug net; catch chance by wariness, sneaking and skill; log page; selling to Mira with first-of-kind bonus (TestInsects) |
+| Lockpicking | Done | Lockpicks from the anvil, locked-door prompt, timing minigame with pins by building, breakage, noise that wakes and reports, door open until morning, lockpicking skill (TestLockpicking) |
 | Villagers dress for the weather | Done | Cloaks in cold or wet weather, hoods in rain and snow, removed when it clears; plain look saved (TestDressingForTheWeather) |
 | Wild boars | Done | Charge within range, gore with knockback, back off and recharge, flee when badly hurt; meat, tusk, spit-roast recipe; hand-made pxl frames (TestBoarsCharge) |
 | Horse care and trust | Done | Horse menu (ride, feed, brush, rename), grazing, hunger, bond from care and riding, pace and whistle speed by bond, refusal when neglected; saved (TestHorseCare) |
