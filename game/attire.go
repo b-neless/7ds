@@ -19,7 +19,7 @@ type attireRead struct {
 
 func (w *World) attire(p *Actor) attireRead {
 	pd := p.P
-	r := attireRead{charm: w.mealCharm(p), price: 1}
+	r := attireRead{charm: w.mealCharm(p) * w.bloodCharm(p), price: 1}
 	eq := pd.Equip
 	if eq[SlotCloak] == IWardenCloak {
 		r.respect = 1

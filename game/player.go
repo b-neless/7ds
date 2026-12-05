@@ -96,6 +96,7 @@ type PlayerData struct {
 	SleptOut                                        int             `json:",omitempty"` // nights under the stars
 	Scarecrows                                      []ScarecrowSpot `json:",omitempty"` // scarecrows you've put up
 	Meal                                            *MealBuff       `json:",omitempty"` // your last proper meal
+	Blood                                           float64         `json:",omitempty"` // 0..1: how much of a fight you're wearing
 	CrowDay                                         int             `json:",omitempty"` // crows were at your crops this day (+1; negative once you've seen)
 	FestEntered                                     int             `json:",omitempty"`
 	FestWins                                        int             `json:",omitempty"`
@@ -652,6 +653,7 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		a.St = a.MaxSt
 		p.Needs.Thirst = 100
 		p.Needs.Hygiene = math.Min(100, p.Needs.Hygiene+45)
+		p.washBlood(0.6)
 		w.Emit(a.Map, PSplash, o.X, o.Y-30, 10, 6, 0xa0d0ff)
 		return "You drink deep and splash your face. Thirst quenched, stamina restored."
 	case ONotice:

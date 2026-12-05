@@ -140,6 +140,7 @@ func (g *Game) TakeBath(keeper *Actor) string {
 		pd := p.P
 		pd.Needs.Hygiene = 100
 		pd.Needs.Warmth = 100
+		pd.Blood = 0
 		pd.Hangover = math.Max(0, pd.Hangover-90)
 		p.St = p.MaxSt
 		w.Toast("Clean, warm and new-made. (Hygiene restored)", 0xa0e0ff)
@@ -399,11 +400,19 @@ func (w *World) ownsWardrobe(a *Actor, o *Object) bool {
 
 // dingy: the grubby look, as a light multiplier on the player's sprite.
 func (pd *PlayerData) dingy() (float32, float32, float32, bool) {
+	r, g, b, ok := float32(1), float32(1), float32(1), false
 	switch pd.hygieneLevel() {
 	case 0:
-		return 0.78, 0.7, 0.6, true
+		r, g, b, ok = 0.78, 0.7, 0.6, true
 	case 1:
-		return 0.9, 0.84, 0.76, true
+		r, g, b, ok = 0.9, 0.84, 0.76, true
 	}
-	return 1, 1, 1, false
+	if pd.bloodied() {
+		// a rusty red cast over everything
+		k := float32(pd.Blood)
+		g *= 1 - 0.28*k
+		b *= 1 - 0.3*k
+		ok = true
+	}
+	return r, g, b, ok
 }

@@ -190,6 +190,7 @@ type NPC struct {
 	LookNoted   int     `json:",omitempty"` // the player's new look they've remarked on
 	GestureT    float64 `json:",omitempty"` // when the player's gestures last moved them
 	AttireNoted int     `json:",omitempty"` // the day they last remarked on your clothes (+1)
+	SawBlood    int     `json:",omitempty"` // the day they last remarked on blood on you (+1)
 
 	// dressed for the weather (see dress.go); never saved
 	dressed               bool

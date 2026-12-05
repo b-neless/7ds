@@ -160,6 +160,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			return "Leave me alone."
 		}
 		r.Fam = math.Min(100, r.Fam+2)
+		if s := w.bloodRemark(npc); s != "" {
+			return s
+		}
 		if s := w.newLookRemark(npc); s != "" {
 			return s
 		}

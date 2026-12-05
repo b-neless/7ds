@@ -171,6 +171,9 @@ func (g *Game) drawHUD(fb *Img) {
 	if p.Hauling != nil || p.CarryingActor != nil {
 		st = append(st, "carrying")
 	}
+	if pd.bloodied() {
+		st = append(st, "bloodied")
+	}
 	if k := w.meal(p); k != mealNone {
 		st = append(st, "well fed: "+mealNames[k])
 	}

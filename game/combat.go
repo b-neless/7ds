@@ -393,6 +393,10 @@ func (w *World) Damage(src, t *Actor, dmg, dx, dy, knock float64, magic bool) {
 	if t.P != nil {
 		w.woundPlayer(t, src, dmg, magic)
 	}
+	if dmg > 0 && !magic && t.Kind != KKnight && t.Cb.Spar != src {
+		w.stain(t, 0.08)   // your own, if it's you
+		w.stain(src, 0.12) // theirs, on you
+	}
 	t.HurtT = 0.18
 	t.Cb.SinceHit = 0
 	t.Cb.KBX, t.Cb.KBY = dx*knock, dy*knock
