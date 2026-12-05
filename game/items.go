@@ -170,6 +170,7 @@ const (
 	IFishTrap
 	IWashstandKit
 	IBathtubKit
+	IBurbot
 	NumItems
 )
 

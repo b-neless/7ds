@@ -492,6 +492,9 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 			g.fishT = 0
 		} else if g.fishT <= 0 {
 			odds, n := 0.55, 1
+			if w.iceHoleAhead(a) != nil {
+				odds = 0.5
+			}
 			if a.InBoat != nil {
 				// out on the water the fish are bigger and bolder
 				odds = 0.65
@@ -819,6 +822,10 @@ func (w *World) movePlayer(a *Actor, dx, dy float64) {
 func (g *Game) doInteract(it *Interactable) {
 	w := g.W
 	a := w.Player
+	if it.Ice {
+		w.Toast(w.CutIceHole(a), 0xc8e4f8)
+		return
+	}
 	if it.Door != nil {
 		if a.Inv.Count(ILockpick) > 0 {
 			g.UI.open(&LockMenu{Bld: it.Door})
@@ -905,6 +912,10 @@ func (g *Game) doInteract(it *Interactable) {
 	case "fish":
 		g.fishT = (4 + w.Rng.Float()*3) * w.mealBite(a)
 		a.FaceToward(o.X+float64(dirOfSpot(o))*20, o.Y)
+	case "icefish":
+		// slower under the ice: the fish are sluggish in the cold
+		g.fishT = (5 + w.Rng.Float()*3) * w.mealBite(a)
+		a.FaceToward(o.X, o.Y-16)
 	default:
 		g.UI.Say(nil, "", msg)
 	}

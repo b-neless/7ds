@@ -756,6 +756,9 @@ func (w *World) fisherLoop(_ *World, a *Actor) []*Step {
 		return []*Step{waitS(10)}
 	}
 	s := spots[w.Rng.Intn(len(spots))]
+	if st := w.iceFisherSteps(a, s); st != nil {
+		return st
+	}
 	return []*Step{goObj(s, SpUse), useTick(AnFish, HRod, 40, func(w *World, a *Actor, dm float64) {
 		if w.Rng.Chance(dm * 0.2) {
 			dx, _ := dirVec(a.Dir)

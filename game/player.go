@@ -372,6 +372,7 @@ type Interactable struct {
 	Obj   *Object
 	Act   *Actor
 	Door  *Building // a locked door
+	Ice   bool      // a sheet of ice to cut a fishing hole in
 	X, Y  float64
 }
 
@@ -470,6 +471,12 @@ func (w *World) FindInteract(a *Actor) *Interactable {
 			lbl = fmt.Sprintf("Pick the lock (%d)", n)
 		}
 		best = &Interactable{Label: lbl, Door: b, X: a.X, Y: a.Y}
+	}
+	if best == nil && iceTool(a) {
+		if tx, ty, ok := w.iceAhead(a); ok {
+			x, y := tileCenter(tx, ty)
+			best = &Interactable{Label: "Cut a fishing hole", Ice: true, X: x, Y: y}
+		}
 	}
 	return best
 }
@@ -600,7 +607,15 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 			return "Harvest"
 		}
 	case OFishSpot:
+		if _, _, hole, frozen := w.fishSpotIce(o); frozen {
+			if hole != nil {
+				return "Fish through the ice"
+			}
+			return "The river's frozen"
+		}
 		return "Fish"
+	case OIceHole:
+		return "Fish through the ice"
 	case OForage:
 		return "Gather " + lower(o.Name)
 	case OStage:
@@ -788,7 +803,12 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 			return "You harvest " + Items[id].Name + " (2). These are Gil's crops..."
 		}
 	case OFishSpot:
+		if _, _, hole, frozen := w.fishSpotIce(o); frozen && hole == nil {
+			return "The water's frozen over here. Out on the ice, an axe or a pick will cut you a fishing hole."
+		}
 		return "fish"
+	case OIceHole:
+		return "icefish"
 	case OForage:
 		return w.PickForage(a, o)
 	case OStage:

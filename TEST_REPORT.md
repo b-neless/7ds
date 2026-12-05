@@ -139,6 +139,10 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | A trap in the shallows catches overnight, keeps its catch through a save, empties and resets; ice stops it | `TestFishTrap` | **Passed** |
 | Ducks paddle about, never leave the water, fly off when you come close, and go south for the winter | `TestDucks` | **Passed** |
 | The shallows freeze on winter's third day (not the deep channel), boats are frozen in, children slide, a loaded winter keeps its ice, spring thaws it | `TestWinterIce` | **Passed** |
+| Cutting a hole needs an axe or pick and ice ahead; the prompt, stamina and wear; the hole blocks walking; winter fish only through it, burbot mostly after dark; holes close overnight; no holes in grass | `TestIceFishing` | **Passed** |
+| A bank spot facing ice says so and won't fish; with a hole cut there it fishes through it | `TestFishSpotsFreeze` | **Passed** |
+| Wen walks to a frozen spot, cuts a hole and fishes it; with a hole there he doesn't cut another | `TestWenFishesTheIce` | **Passed** |
+| Every fishing spot stands on a bank facing water | `TestFishSpotsOnTheBank` | **Passed** |
 | Spell ice on the river doesn't outlast a save out of season | `TestSpellIceThawsAfterLoad` | **Passed** |
 | Firewood makes a fire outdoors (not indoors) that warms you, cooks, is saved, burns down (faster in rain) and goes out | `TestCampfire` | **Passed** |
 | Blows leave you bloodied: it shows, charm falls, people remark once a day; the well washes it off; sparring doesn't | `TestBloodOnYourClothes` | **Passed** |

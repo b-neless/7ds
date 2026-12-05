@@ -90,6 +90,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Washstand and bathtub | Done | Furniture kits; wash (hygiene, blood) and a 40-minute home bath; saved (TestWashingAtHome) |
 | Fish traps | Done | Bench-made trap set in shallow water; nightly catch of eel/trout/perch; empty and reset; ice stops it; saved (TestFishTrap) |
 | Ducks on the river | Done | Mallards (new sprites) on open water spring-autumn, paddle and dabble, fly off when approached, gone in winter (TestDucks) |
+| Ice fishing | Done | Axe or pick cuts a hole in the ice ahead (stamina, wear); winter catch table with burbot after dark; holes block walking and close overnight; Wen ice-fishes; frozen bank spots explain themselves (TestIceFishing, TestFishSpotsFreeze, TestWenFishesTheIce) |
 | Winter ice | Done | Shallows freeze from winter day 3, thaw in spring; boats frozen in; children slide; derived from the original river so saves and spells can't leave stray ice (TestWinterIce, TestSpellIceThawsAfterLoad) |
 | Campfires and campfire cooking | Done | Firewood builds a fire outdoors; 8h burn, rain shortens; warmth, light; campfire station with four recipes; sit/cook/put out menu; saved (TestCampfire) |
 | Blood on clothes | Done | Physical blows stain you; bloodied tint, status, lower charm, once-a-day remarks by role, Warden respect; washed by well, swim, rain, bath; not from sparring (TestBloodOnYourClothes) |

@@ -708,14 +708,43 @@ func (w *World) decorateYards(m *Map, forge, post, farm, wen, cabin, chapel *Bui
 	for _, p := range [][3]int{{14, 38, DirLeft}, {21, 52, DirRight}, {13, 30, DirRight}, {22, 41, DirLeft}} {
 		tx, ty := p[0], p[1]
 		// find a dry bank tile next to water
+		bank := func(x, y int) bool {
+			return m.At(x, y).Walkable() && (m.At(x-1, y).IsWater() || m.At(x+1, y).IsWater()) && m.BldAt(x, y) < 0
+		}
 		for r := 0; r < 6; r++ {
-			if m.At(tx, ty).Walkable() && (m.At(tx-1, ty).IsWater() || m.At(tx+1, ty).IsWater()) {
+			if bank(tx, ty) {
 				break
 			}
 			if p[2] == DirLeft {
 				tx++
 			} else {
 				tx--
+			}
+		}
+		if !bank(tx, ty) {
+			// the river wanders: the nearest bank along the row, then the rows either side
+			tx = -1
+			apart := func(x, y int) bool { // not on top of another spot
+				for _, o := range w.ObjectsOf(m, OFishSpot) {
+					if abs(o.TX-x) <= 3 && abs(o.TY-y) <= 3 {
+						return false
+					}
+				}
+				return true
+			}
+		search:
+			for r := 0; r < 14; r++ {
+				for _, dy := range []int{0, 1, -1, 2, -2, 3, -3, 4, -4} {
+					for _, x := range []int{p[0] + r, p[0] - r} {
+						if bank(x, p[1]+dy) && apart(x, p[1]+dy) {
+							tx, ty = x, p[1]+dy
+							break search
+						}
+					}
+				}
+			}
+			if tx < 0 {
+				continue
 			}
 		}
 		fs := w.put(m, OFishSpot, tx, ty, 0, 0, nil)

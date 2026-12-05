@@ -1432,6 +1432,45 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.Cam.init = false
 		ticks(40)
 		shot("w2_frozen_river")
+		// ice fishing: Wen over his hole at a bank spot, you over yours
+		for _, s := range w.ObjectsOf(w.Over, OFishSpot) {
+			tx, ty, _, frozen := w.fishSpotIce(s)
+			if !frozen {
+				continue
+			}
+			for _, a := range w.Actors {
+				if a.NPC != nil && a.NPC.Role == RoleFisher {
+					w.placeIceHole(w.Over, tx, ty, a)
+					sx, sy := s.SpotPos(0)
+					w.Teleport(a, w.Over, sx, sy)
+					act := newAct(ActWork, "fishing", w.iceFisherSteps(a, s)...)
+					act.Interruptible = false
+					w.SetActivity(a, act)
+				}
+			}
+			// you a couple of tiles out on the ice
+			for _, dy := range []int{2, -2, 3, -3} {
+				if w.Over.At(tx, ty+dy) == TIce && w.Over.At(tx+dirOfSpot(s), ty+dy) == TIce {
+					x, y := tileCenter(tx, ty+dy)
+					w.Teleport(p, w.Over, x, y)
+					p.Dir = DirRight
+					if dirOfSpot(s) < 0 {
+						p.Dir = DirLeft
+					}
+					break
+				}
+			}
+			break
+		}
+		p.Inv.Add(IAxe, 1)
+		p.P.Weapon = IAxe
+		p.St = p.MaxSt
+		w.Toast(w.CutIceHole(p), 0xc8e4f8)
+		g.fishT = 30
+		g.Cam.init = false
+		ticks(100) // past the chopping: rod out over the hole
+		shot("w3_ice_fishing")
+		g.fishT = 0
 	case "traps":
 		// a snare with a catch and a full hive beside the cottage
 		pd := NewPlayerData()
