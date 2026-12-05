@@ -133,7 +133,7 @@ func (w *World) rowBoat(a *Actor, dx, dy float64) {
 	a.Swimming = false
 	a.Dir = dir
 	b.Map, b.X, b.Y, b.Dir, b.Moving = a.Map, a.X, a.Y, dir, a.X != ox || a.Y != oy
-	if b.Moving && w.Rng.Chance(0.08) {
+	if b.Moving && w.amb().Chance(0.08) {
 		// oars dipping either side
 		w.Emit(a.Map, PSplash, a.X-8, a.Y, 0, 1, 0xc0e0ff)
 		w.Emit(a.Map, PSplash, a.X+8, a.Y, 0, 1, 0xc0e0ff)

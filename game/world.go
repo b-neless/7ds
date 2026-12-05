@@ -455,6 +455,7 @@ type World struct {
 	lastSeason     int
 	Weather        *Weather
 	Rng            *e.Rand
+	ambRng         *e.Rand // ambient systems (animals, boats, carts, cases, lessons) roll their own dice
 	nextID         int
 	Events         []*Event
 	Cases          []*Case

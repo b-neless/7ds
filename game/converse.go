@@ -470,6 +470,9 @@ func (w *World) Converse(npc *Actor, said string) (string, string) {
 	case IMood:
 		return say(w.moodTalk(npc))
 	case IAmbition:
+		if t := w.apprenticeTalk(npc); t != "" {
+			return say(t)
+		}
 		if n.Ambition == "" {
 			return say("Dreams? I just want a quiet life.")
 		}

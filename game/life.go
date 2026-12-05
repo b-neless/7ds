@@ -285,8 +285,21 @@ func (w *World) comeOfAge(a *Actor) {
 	if role == RoleWarden && w.Rng.Chance(0.5) {
 		role = RoleFarmer
 	}
+	journeyman := false
+	if n.Master != 0 {
+		// an apprenticeship decides it
+		role = n.Trade
+		if m := w.actorByID(n.Master); m != nil && m.NPC != nil && m.NPC.Work != nil {
+			n.Work = m.NPC.Work
+		}
+		journeyman = n.Craft >= 0.6
+		n.Master = 0
+	}
 	n.Role = role
 	n.Title = RoleTitles[role]
+	if journeyman {
+		n.Title = "Journeyman " + strings.ToLower(RoleTitles[role])
+	}
 	n.Sched = schedFor(role, 0, false)
 	n.Ambition = pickAmbition(w, role)
 	w.ChronicleKind(HGeneral, 1, a.Name+" came of age and took up work as a "+strings.ToLower(RoleTitles[role])+".", a.ID)

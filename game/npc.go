@@ -232,6 +232,10 @@ type NPCLife struct {
 	Away        string   `json:",omitempty"` // moved away: where to
 	Goal        *Goal    `json:",omitempty"` // what they're working toward
 	GiftDay     int      `json:",omitempty"`
+	Master      int      `json:",omitempty"` // an apprentice's master
+	Trade       Role     `json:",omitempty"` // the trade they're learning
+	Craft       float64  `json:",omitempty"` // how far the apprenticeship has got (0..1)
+	Lessons     float64  `json:",omitempty"` // hours of lessons, in tenths
 }
 
 // Block is part of a daily schedule.
@@ -281,6 +285,8 @@ const (
 	ActTravel
 	ActWander
 	ActCompanion
+	ActLesson
+	ActApprentice
 	NumActs
 )
 
@@ -290,6 +296,7 @@ var ActNames = [NumActs]string{
 	"fleeing", "on patrol", "investigating", "giving chase", "reporting a crime", "seeking a healer", "playing",
 	"at the festival", "visiting a grave", "making a delivery", "fighting", "fighting a fire", "talking with you",
 	"looking for you", "having lunch", "confronting someone", "travelling", "wandering", "travelling with you",
+	"at lessons", "learning a trade",
 }
 
 type StepKind int

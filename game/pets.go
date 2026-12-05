@@ -105,6 +105,17 @@ type Pet struct {
 
 func (p *Pet) species() *petSpecies { return &petSpeciesList[p.Kind] }
 
+// amb is the dice for ambient systems, kept apart from the world's main
+// stream so adding an animal or a boat doesn't reshuffle everyone's day.
+func (w *World) amb() *e.Rand {
+	if w.ambRng == nil {
+		w.ambRng = e.NewRand(w.Seed*0x9E3779B97F4A7C15 + 0x5bd1e995)
+	}
+	return w.ambRng
+}
+
+func pickAmb(w *World, opts ...string) string { return opts[w.amb().Intn(len(opts))] }
+
 // SpawnPet puts an animal into the world.
 func (w *World) SpawnPet(m *Map, x, y float64, kind PetKind, coat int) *Actor {
 	sp := &petSpeciesList[kind]
@@ -135,7 +146,7 @@ func (w *World) spawnStrays(m *Map) {
 	}
 	// the dog: the edge of the square, where scraps fall from the stalls
 	if x, y, ok := near(53, 47); ok {
-		w.SpawnPet(m, x, y, PetDog, w.Rng.Intn(len(petSpeciesList[PetDog].Coats)))
+		w.SpawnPet(m, x, y, PetDog, w.amb().Intn(len(petSpeciesList[PetDog].Coats)))
 	}
 	// the cat: by the Gilded Kettle's door
 	if tv := w.BuildingByKind(BTavern); tv != nil && len(tv.Doors) > 0 {
@@ -321,7 +332,7 @@ func (w *World) tamePet(pl, a *Actor) {
 	p.Affection = 0.6
 	p.Mode = PetFollow
 	if p.PetName == "" {
-		p.PetName = sp.Names[w.Rng.Intn(len(sp.Names))]
+		p.PetName = sp.Names[w.amb().Intn(len(sp.Names))]
 	}
 	a.Name = p.PetName
 	w.Emit(a.Map, PHeart, a.X, a.Y-14, 10, 8, 0xff7090)
@@ -512,16 +523,16 @@ func (w *World) petWander(a *Actor, dt float64) {
 	if a.HasGoal {
 		if w.Navigate(a, dt, sp.Speed*0.5) || a.PathFail {
 			a.HasGoal = false
-			p.thinkT = 3 + w.Rng.Float()*5
+			p.thinkT = 3 + w.amb().Float()*5
 		}
 		return
 	}
 	a.Moving = false
 	if p.thinkT <= 0 {
-		p.thinkT = 3 + w.Rng.Float()*5
-		if w.Rng.Chance(0.6) {
+		p.thinkT = 3 + w.amb().Float()*5
+		if w.amb().Chance(0.6) {
 			// a stray keeps to the street; it doesn't wander indoors
-			gx, gy := hx+w.Rng.FRange(-3.5, 3.5)*TS, hy+w.Rng.FRange(-2.5, 2.5)*TS
+			gx, gy := hx+w.amb().FRange(-3.5, 3.5)*TS, hy+w.amb().FRange(-2.5, 2.5)*TS
 			if a.Map.BldAt(int(gx)/TS, int(gy)/TS) < 0 || p.Owner != 0 {
 				w.GoTo(a, a.Map, gx, gy)
 			}
@@ -672,7 +683,7 @@ func (w *World) petGuard(a, pl *Actor, dt float64) bool {
 	a.Moving = false
 	if p.biteT <= 0 {
 		p.biteT = 0.9
-		w.Damage(a, t, sp.Dmg*w.Rng.FRange(0.85, 1.15), dx/d, dy/d, 70, false)
+		w.Damage(a, t, sp.Dmg*w.amb().FRange(0.85, 1.15), dx/d, dy/d, 70, false)
 		w.Sound(sp.Sound, a)
 	}
 	return true
@@ -705,9 +716,9 @@ func (w *World) petsDay() {
 			w.PostNotice(fmt.Sprintf("Day %d: %s the %s was seen scavenging again. It looked thin.", day, name, sp.Noun))
 			continue
 		}
-		if p.Affection >= 0.5 && since <= 1 && p.Gift == INone && w.Rng.Chance(0.35) {
-			p.Gift = sp.Gifts[w.Rng.Intn(len(sp.Gifts))]
-			if p.Kind == PetDog && w.Rng.Chance(0.05) {
+		if p.Affection >= 0.5 && since <= 1 && p.Gift == INone && w.amb().Chance(0.35) {
+			p.Gift = sp.Gifts[w.amb().Intn(len(sp.Gifts))]
+			if p.Kind == PetDog && w.amb().Chance(0.05) {
 				p.Gift = IRing // dug up from somewhere
 			}
 		}
@@ -729,21 +740,21 @@ func (w *World) petRemark(npc, pet *Actor) string {
 	p := pet.Pet
 	name := p.PetName
 	if npc.NPC != nil && npc.NPC.Role == RoleChild {
-		return w.pick([]string{"Is that " + name + "? Can I pet " + name + "? Please?", "Your " + p.species().Noun + " is the best!"}, npc, w.Player)
+		return pickAmb(w, "Is that "+name+"? Can I pet "+name+"? Please?", "Your "+p.species().Noun+" is the best!")
 	}
 	switch p.Kind {
 	case PetCat:
 		if npc.NPC != nil && npc.NPC.Role == RoleInnkeeper {
 			return "So that's where my mouser went. Treat " + name + " well, mind."
 		}
-		return w.pick([]string{"A cat that picks a person. Lucky you.", "Hello, " + name + ". Aren't you grand.", "That cat looks at me like I owe it money."}, npc, w.Player)
+		return pickAmb(w, "A cat that picks a person. Lucky you.", "Hello, "+name+". Aren't you grand.", "That cat looks at me like I owe it money.")
 	case PetFox:
-		return w.pick([]string{"Is that a fox? Following you? Keep it off my hens.", "Never seen a tame fox. You've a way with creatures.", "Hello, " + name + ". Sharp little face."}, npc, w.Player)
+		return pickAmb(w, "Is that a fox? Following you? Keep it off my hens.", "Never seen a tame fox. You've a way with creatures.", "Hello, "+name+". Sharp little face.")
 	}
 	if npc.NPC != nil && npc.NPC.Role == RoleWarden {
 		return "Good dog, that. Keeps an eye out. Like me."
 	}
-	return w.pick([]string{"And who's this? Hello, " + name + "!", "That stray's filled out since you took it in.", "Good dog. Good " + name + "."}, npc, w.Player)
+	return pickAmb(w, "And who's this? Hello, "+name+"!", "That stray's filled out since you took it in.", "Good dog. Good "+name+".")
 }
 
 // ---------------------------------------------------------------------------

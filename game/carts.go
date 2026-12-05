@@ -158,10 +158,10 @@ func (w *World) cartTrade(dm float64) {
 				goods = append(goods, id)
 			}
 		}
-		if len(goods) == 0 || !w.Rng.Chance(dm*0.06) {
+		if len(goods) == 0 || !w.amb().Chance(dm*0.06) {
 			continue
 		}
-		id := goods[w.Rng.Intn(len(goods))]
+		id := goods[w.amb().Intn(len(goods))]
 		price := max(1, w.Price(nil, id, true))
 		for _, b := range w.Actors {
 			if b.NPC == nil || b.Map != c.Map || !b.Alive() || b.Sleeping || b.Talking != nil || b.Coins < price || b.NPC.Role == RoleChild {
@@ -181,7 +181,7 @@ func (w *World) cartTrade(dm float64) {
 			c.Cart.Earned += price
 			b.FaceToward(c.X, c.Y)
 			if b.BubbleT <= 0 {
-				b.Say(pickStr(w, "I'll have one of those.", "How much? Go on then.", "Just what I needed.", "One, please."), 2.5)
+				b.Say(pickAmb(w, "I'll have one of those.", "How much? Go on then.", "Just what I needed.", "One, please."), 2.5)
 			}
 			b.NPC.R(p.ID).Aff = math.Min(100, b.NPC.R(p.ID).Aff+0.5)
 			w.Sound("coin", nil)

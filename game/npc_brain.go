@@ -340,7 +340,12 @@ func (w *World) chooseActivity(a *Actor) {
 				act = w.planWork(a)
 			}
 		case ActPlay:
-			act = w.planPlay(a)
+			if n.Role == RoleChild {
+				act = w.schoolMorning(a)
+			}
+			if act == nil {
+				act = w.planPlay(a)
+			}
 		case ActGoHome:
 			act = w.planGoHome(a, 60)
 		default:

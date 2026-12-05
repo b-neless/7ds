@@ -575,9 +575,27 @@ func (w *World) furnishHouse(m *Map, b *Building, beds [][3]int, sx, sy, px, py,
 	st.Light, st.LightC, st.Steam = 45, 0xff8a30, true
 	st.useBelow()
 	w.container(m, OPantry, px, py, PaintBarrel(false), map[ItemID]int{IBread: 2, IApple: 2, ICarrot: 1})
+	// keep the square inside each door clear, or nobody gets in or out
+	inner := func(x, y int) bool {
+		for i := range b.Doors {
+			if dx, dy := b.DoorTile(i); x == dx && y == dy-1 {
+				return true
+			}
+		}
+		return false
+	}
+	right := true
+	if inner(tx, ty) {
+		// a small cottage: the table goes in the front corner with one chair
+		tx, right = b.X+b.W-2, false
+	}
 	t := w.table(m, tx, ty, 1, true)
-	w.chair(m, tx-1, ty, DirRight, t)
-	w.chair(m, tx+1, ty, DirLeft, t)
+	if !inner(tx-1, ty) {
+		w.chair(m, tx-1, ty, DirRight, t)
+	}
+	if right && !inner(tx+1, ty) {
+		w.chair(m, tx+1, ty, DirLeft, t)
+	}
 	w.wallLamp(m, b.X+1, b.Y+b.H-2)
 	r := w.put(m, ORug, tx, ty-1, 0, 0, single(PaintRug(blanket, 54, 30), 27, 28))
 	r.Flat = true

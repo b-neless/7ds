@@ -302,7 +302,7 @@ func (w *World) buildClues(cs *Case, c *Actor, sx, sy float64, item ItemID) {
 		}
 	}
 	for i := len(watchers) - 1; i > 0; i-- {
-		j := w.Rng.Intn(i + 1)
+		j := w.amb().Intn(i + 1)
 		watchers[i], watchers[j] = watchers[j], watchers[i]
 	}
 	head := headWord(c)
@@ -325,15 +325,15 @@ func (w *World) buildClues(cs *Case, c *Actor, sx, sy float64, item ItemID) {
 		// motive: who has been short of money lately
 		var broke []*Actor
 		for _, a := range w.suspects() {
-			if a.NPC != nil && a != c && a.Coins < 12 && w.Rng.Chance(0.6) {
+			if a.NPC != nil && a != c && a.Coins < 12 && w.amb().Chance(0.6) {
 				broke = append(broke, a)
 			}
 		}
 		names := firstName(c.Name) + " has"
 		ids := []int{c.ID}
 		if len(broke) > 0 {
-			o := broke[w.Rng.Intn(len(broke))]
-			if w.Rng.Chance(0.5) {
+			o := broke[w.amb().Intn(len(broke))]
+			if w.amb().Chance(0.5) {
 				names = firstName(o.Name) + " and " + firstName(c.Name) + " have both"
 			} else {
 				names = firstName(c.Name) + " and " + firstName(o.Name) + " have both"
@@ -414,8 +414,8 @@ func (w *World) PettyTheft(c *Actor, b *Building) *Case {
 		return nil
 	}
 	sort.Slice(items, func(i, j int) bool { return items[i] < items[j] })
-	it := items[w.Rng.Intn(len(items))]
-	n := min(b.Stock[it], 1+w.Rng.Intn(2))
+	it := items[w.amb().Intn(len(items))]
+	n := min(b.Stock[it], 1+w.amb().Intn(2))
 	b.Stock[it] -= n
 	c.Inv.Add(it, n)
 	victim := b.Owner
@@ -557,10 +557,10 @@ func (w *World) maybePettyTheft() {
 		if n == nil || a.Removed || n.Dead || n.Jailed || n.Away != "" || n.Role == RoleChild || n.Role == RoleWarden || n.Role == RolePriest || n.Role == RoleElder {
 			continue
 		}
-		if a.Coins >= 6 || n.Tr.Generous > 0.6 || !w.Rng.Chance(0.12+0.15*(1-n.Tr.Generous)) {
+		if a.Coins >= 6 || n.Tr.Generous > 0.6 || !w.amb().Chance(0.12+0.15*(1-n.Tr.Generous)) {
 			continue
 		}
-		b := shops[w.Rng.Intn(len(shops))]
+		b := shops[w.amb().Intn(len(shops))]
 		if b.Owner == a || n.Work == b || n.Home == b {
 			continue
 		}
@@ -620,7 +620,7 @@ func (w *World) AskAboutCase(cs *Case, npc *Actor) string {
 		cs.Asked = append(cs.Asked, npc.ID)
 	}
 	if npc.ID == cs.Culprit {
-		return pickStr(w, "Me? I was home all night. Ask anyone. ...Why are you looking at me like that?",
+		return pickAmb(w, "Me? I was home all night. Ask anyone. ...Why are you looking at me like that?",
 			"A theft? Terrible. Terrible. I don't know anything about it. Excuse me.",
 			"I— no. Nothing. I saw nothing. I have to go.")
 	}
@@ -639,7 +639,7 @@ func (w *World) AskAboutCase(cs *Case, npc *Actor) string {
 	if len(told) > 0 {
 		return strings.Join(told, " ")
 	}
-	return pickStr(w, "I didn't see a thing, sorry. I was fast asleep.", "Can't help you there. I was home with the shutters closed.", "No idea. Have you asked the Wardens?")
+	return pickAmb(w, "I didn't see a thing, sorry. I was fast asleep.", "Can't help you there. I was home with the shutters closed.", "No idea. Have you asked the Wardens?")
 }
 
 // Accuse names someone as the culprit.
@@ -683,7 +683,7 @@ func (w *World) Accuse(cs *Case, npc *Actor) string {
 		if found <= 1 {
 			return "...How did you— Fine. FINE. It was me. I was hungry and I had nothing. I'll pay it back. (The Wardens send your reward: " + itoa(cs.Reward) + " coins.)"
 		}
-		return pickStr(w, "...It was me. I was hungry and there was nothing in the house. I'm sorry. I'll make it right.",
+		return pickAmb(w, "...It was me. I was hungry and there was nothing in the house. I'm sorry. I'll make it right.",
 			"I— yes. Yes, all right. I took it. Don't look at me like that, you've never been that hungry.") +
 			" (The Wardens send your reward: " + itoa(cs.Reward) + " coins.)"
 	}
@@ -697,7 +697,7 @@ func (w *World) Accuse(cs *Case, npc *Actor) string {
 		cs.Dropped = true
 		return "How DARE you! I've never stolen a thing in my life! ...And word is you've been pointing fingers all over the village. The Wardens won't want your help after this."
 	}
-	return pickStr(w, "How DARE you! I've never stolen a thing in my life!", "Me?! Get out of my sight.", "You've got the wrong person, and you'll regret saying that.")
+	return pickAmb(w, "How DARE you! I've never stolen a thing in my life!", "Me?! Get out of my sight.", "You've got the wrong person, and you'll regret saying that.")
 }
 
 // caseOptions are the conversation choices an investigation adds.
