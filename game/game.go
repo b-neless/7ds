@@ -300,6 +300,7 @@ func (w *World) Step(dt float64) {
 	w.updatePets(dt)
 	w.cartTrade(dm)
 	w.updateWildlife(dt)
+	w.ceremoniesTick()
 	w.updateRare(dt)
 	w.updateRace(dt)
 	for i := 0; i < len(w.Captions); i++ {

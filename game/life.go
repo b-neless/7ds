@@ -423,6 +423,7 @@ func (w *World) Marry(a, b *Actor) {
 		}
 	}
 	w.ChronicleKind(HMarriage, 2, a.Name+" and "+b.Name+" were married at the Chapel of the Dawn.", a.ID, b.ID)
+	w.scheduleWedding(a, b)
 	w.Say("%s and %s married", a.Name, b.Name)
 }
 

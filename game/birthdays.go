@@ -121,6 +121,12 @@ func (w *World) calendarRows() []calEntry {
 		}
 	}
 	sort.Slice(people, func(i, j int) bool { return people[i].Name < people[j].Name })
+	for _, c := range w.Ceremonies {
+		if c.Day/DaysPerSeason == w.dayIndex()/DaysPerSeason {
+			d := c.Day%DaysPerSeason + 1
+			rows[d-1].notes = append(rows[d-1].notes, capFirst(ceremonyLabel(c)))
+		}
+	}
 	for _, a := range people {
 		s, d := birthDay(a.NPC)
 		if s == season {

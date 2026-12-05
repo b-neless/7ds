@@ -291,6 +291,7 @@ const (
 	ActCompanion
 	ActLesson
 	ActApprentice
+	ActCeremony
 	NumActs
 )
 
@@ -300,7 +301,7 @@ var ActNames = [NumActs]string{
 	"fleeing", "on patrol", "investigating", "giving chase", "reporting a crime", "seeking a healer", "playing",
 	"at the festival", "visiting a grave", "making a delivery", "fighting", "fighting a fire", "talking with you",
 	"looking for you", "having lunch", "confronting someone", "travelling", "wandering", "travelling with you",
-	"at lessons", "learning a trade",
+	"at lessons", "learning a trade", "at a ceremony",
 }
 
 type StepKind int

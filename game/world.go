@@ -463,6 +463,7 @@ type World struct {
 	Events         []*Event
 	Cases          []*Case
 	Allotment      [4]int // the village allotment: x, y, w, h
+	Ceremonies     []*Ceremony
 	Crime          *CrimeState
 	Quests         []*Quest
 	Parts          []*Particle

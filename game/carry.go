@@ -417,6 +417,7 @@ func (w *World) KillActor(t *Actor, cause string, by *Actor) {
 			w.Inherit(t, b)
 		}
 	}
+	w.scheduleFuneral(t)
 }
 
 // Inherit passes a dead person's property to their spouse or eldest child.

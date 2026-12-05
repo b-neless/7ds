@@ -777,6 +777,41 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(3)
 		shot("b6_cart_menu")
 		g.UI.reset()
+	case "wedding":
+		// a wedding in the chapel, and a funeral in the yard
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		a, b := w.ByName["Tobin Reed"], w.ByName["Hettie Crumb"]
+		a.NPC.Spouse, b.NPC.Spouse = 0, 0
+		w.Marry(a, b)
+		c := w.Ceremonies[len(w.Ceremonies)-1]
+		w.Clock = float64(c.Day-w.DayOffset)*1440 + 10.4*60
+		for w.Hour() < 11.6 {
+			w.Step(1.0 / 60)
+		}
+		ch := w.chapel()
+		cx, cy := ch.Center()
+		w.Teleport(p, ch.Map, cx-40, cy+40)
+		g.Cam.init = false
+		ticks(30)
+		shot("w1_wedding")
+		nan := w.ByName["Nanette Fairweather"]
+		w.KillActor(nan, "old age", nil)
+		w.addGrave(nan)
+		f := w.Ceremonies[len(w.Ceremonies)-1]
+		w.Clock = float64(f.Day-w.DayOffset)*1440 + 14.8*60
+		for w.Hour() < 15.6 {
+			w.Step(1.0 / 60)
+		}
+		gx, gy := w.graveOf(f)
+		w.Teleport(p, w.Over, gx-60, gy+30)
+		g.Cam.init = false
+		ticks(30)
+		shot("w2_funeral")
 	case "pets":
 		// the strays, taming the dog, a pet at heel and its menu
 		pd := NewPlayerData()
