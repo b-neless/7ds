@@ -21,6 +21,58 @@ var stallDefs = map[string]stallDef{
 	"Woodware stall": {[]ItemID{IFirewood}, 10, 13, []string{"Dry kindling, split this week!", "Firewood! Keep the chill out!", "Seasoned logs, cheap as you like."}},
 }
 
+// Market day. Every Starday the square fills: the stallholders stay at
+// their counters from eight till three, folk with time on their hands go
+// down to browse (and buy, from the stallholders and from you), and a
+// stall of your own does better business than any other day.
+
+const marketWeekDay = 5 // Starday
+
+func (w *World) marketDay() bool { return w.WeekDay() == marketWeekDay && !w.Festival }
+
+// marketHours: when a stall is staffed today.
+func (w *World) marketHours(d stallDef) (int, int) {
+	if w.marketDay() {
+		return min(d.from, 8), max(d.to, 15)
+	}
+	return d.from, d.to
+}
+
+// planMarket: a turn round the stalls.
+func (w *World) planMarket(a *Actor) *Activity {
+	var stalls []*Object
+	for _, o := range w.Over.Objects {
+		if o.Kind == OStall && len(o.Spots) > 1 {
+			stalls = append(stalls, o)
+		}
+	}
+	if len(stalls) == 0 {
+		return nil
+	}
+	var st []*Step
+	for i := 0; i < 3; i++ {
+		o := stalls[w.amb().Intn(len(stalls))]
+		spot := 1 + w.amb().Intn(len(o.Spots)-1)
+		st = append(st, goObjSpot(o, spot), useTick(AnIdle, HNone, 3+w.amb().Float()*4, func(w *World, a *Actor, dm float64) {
+			if a.BubbleT <= 0 && w.amb().Chance(dm*0.05) {
+				a.Say(pickAmb(w, "Mm, what's good today?", "How much for that?", "Busy one this week.", "I'll come back for that."), 2.5)
+			}
+		}, nil))
+	}
+	act := newAct(ActShop, "browsing the market", st...)
+	act.Until = w.Clock + 60
+	return act
+}
+
+// marketMorning: the word goes round at eight.
+func (w *World) marketMorning() {
+	p := w.Player
+	if !w.marketDay() || p == nil || p.Map != w.Over {
+		return
+	}
+	w.Toast("It's market day: the square will be busy till three.", 0xf0e0a0)
+}
+
 func (w *World) stallNamed(name string) *Object {
 	if w.Over == nil {
 		return nil
@@ -55,7 +107,8 @@ func (w *World) hawkSteps(a *Actor, name string, min int) []*Step {
 	for _, id := range d.items {
 		n += a.Inv.Count(id)
 	}
-	if h < d.from || h >= d.to || n < min {
+	from, to := w.marketHours(d)
+	if h < from || h >= to || n < min {
 		return nil
 	}
 	return []*Step{goObjSpot(st, 0), useTick(AnIdle, HNone, 45, func(w *World, a *Actor, dm float64) {

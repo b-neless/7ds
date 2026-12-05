@@ -881,6 +881,22 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.UI.open(&StallMenu{})
 		ticks(2)
 		shot("m4_takings")
+		g.UI.reset()
+		// a Starday: market day in the square
+		for w.WeekDay() != marketWeekDay {
+			w.Clock += 1440
+		}
+		w.Clock = float64(w.Day()-1)*1440 + 8*60
+		w.SetWeather(WClear)
+		for w.Hour() < 11 {
+			w.Step(1.0 / 60)
+		}
+		mx, my := tileCenter(60, 47)
+		w.Teleport(p, w.Over, mx, my)
+		p.Dir = DirDown
+		g.Cam.init = false
+		ticks(40)
+		shot("m5_market_day")
 	case "happenings":
 		// a cat stuck up a tree, and a lost ring glinting in the grass
 		pd := NewPlayerData()

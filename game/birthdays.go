@@ -114,6 +114,15 @@ func (w *World) calendarRows() []calEntry {
 		rows[i].day = i + 1
 	}
 	rows[4].notes = append(rows[4].notes, "Festival: "+FestivalNames[season])
+	for i := range rows {
+		wd := (w.Day() - 1 - (w.SeasonDay() - rows[i].day)) % 7
+		if wd < 0 {
+			wd += 7
+		}
+		if wd == marketWeekDay && i != 4 {
+			rows[i].notes = append(rows[i].notes, "Market day")
+		}
+	}
 	var people []*Actor
 	for _, a := range w.Actors {
 		if a.NPC != nil && a.Kind == KNPC && !a.Removed && !a.NPC.Dead && w.knownBirthday(a) {

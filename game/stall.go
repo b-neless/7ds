@@ -377,6 +377,9 @@ func (w *World) stallRate(s *PlayerStall) float64 {
 	if w.Festival {
 		f *= 1.8
 	}
+	if w.marketDay() {
+		f *= 1.6
+	}
 	p := w.Player
 	f *= 0.5 + 0.5*p.P.hygieneCharm()
 	f *= w.attire(p).charm

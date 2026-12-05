@@ -294,6 +294,7 @@ func (w *World) Step(dt float64) {
 	}
 	if int(w.Hour()) != hour && int(w.Hour()) == 8 {
 		w.postMorning()
+		w.marketMorning()
 	}
 	if int(w.Hour()) != hour {
 		w.dressForWeather()

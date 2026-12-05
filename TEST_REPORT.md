@@ -129,6 +129,7 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Writing letters: notes, apologies, love letters, replies | `TestWritingLetters` | **Passed** |
 | The Old King of the Wend: only at autumn dawn over deep water, only once; trophy at the Kettle survives saves | `TestTheOldKing` | **Passed** |
 | Arrangements: firewood, bread and watering, weekly payment, lapse when unpaid | `TestArrangements` | **Passed** |
+| Starday is market day: longer stall hours, brisker trade at your stall, villagers go browsing; not on other days | `TestMarketDay` | **Passed** |
 | The shallows freeze on winter's third day (not the deep channel), boats are frozen in, children slide, a loaded winter keeps its ice, spring thaws it | `TestWinterIce` | **Passed** |
 | Spell ice on the river doesn't outlast a save out of season | `TestSpellIceThawsAfterLoad` | **Passed** |
 | Firewood makes a fire outdoors (not indoors) that warms you, cooks, is saved, burns down (faster in rain) and goes out | `TestCampfire` | **Passed** |

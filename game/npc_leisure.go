@@ -58,6 +58,9 @@ func (w *World) planLeisure(a *Actor) *Activity {
 	if n.Role == RoleChild {
 		add(60, func() *Activity { return w.planPlay(a) })
 	}
+	if w.marketDay() && h >= 8 && h < 15 && n.Role != RoleChild && a.Coins >= 5 {
+		add(40+tr.Social*25, func() *Activity { return w.planMarket(a) })
+	}
 	// try options in descending score until one is feasible
 	for len(opts) > 0 {
 		bi := 0
