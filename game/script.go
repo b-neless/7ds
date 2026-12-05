@@ -1335,6 +1335,36 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		}
 		ticks(8)
 		shot("w1_snow_day")
+		// a few days on: the shallows have frozen and the children slide
+		for w.SeasonDay() < iceFromDay {
+			w.Clock += 1440
+		}
+		w.applyIce()
+		var ice [2]int
+		bd := 1e9
+		for _, i := range w.shallows {
+			tx, ty := int(i)%w.Over.W, int(i)/w.Over.W
+			if w.Over.At(tx, ty) == TIce && w.Over.At(tx, ty+1) == TIce && w.Over.At(tx, ty-1) == TIce {
+				if d := float64((tx-26)*(tx-26) + (ty-49)*(ty-49)); d < bd {
+					ice, bd = [2]int{tx, ty}, d
+				}
+			}
+		}
+		for i, k := range kids {
+			k.NPC.Act = nil
+			w.SetActivity(k, w.planIcePlay(k))
+			x, y := tileCenter(ice[0], ice[1]+i)
+			w.Teleport(k, w.Over, x, y)
+		}
+		for i := 0; i < 4*60; i++ {
+			w.Step(1.0 / 60)
+		}
+		x, y = tileCenter(ice[0]+3, ice[1])
+		w.Teleport(p, w.Over, x, y)
+		p.Dir = DirLeft
+		g.Cam.init = false
+		ticks(40)
+		shot("w2_frozen_river")
 	case "traps":
 		// a snare with a catch and a full hive beside the cottage
 		pd := NewPlayerData()

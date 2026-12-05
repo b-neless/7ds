@@ -162,6 +162,8 @@ func (w *World) landAhead(a *Actor) (float64, float64, bool) {
 // Board puts the player in a boat.
 func (w *World) Board(p, b *Actor) string {
 	switch {
+	case w.frozenIn(b):
+		return "The boat's frozen fast in the ice. It'll keep till the thaw."
 	case p.Riding != nil:
 		return "Leave your horse on the bank first."
 	case p.Hauling != nil || p.CarryingActor != nil || p.Pushing != nil:

@@ -491,6 +491,8 @@ type World struct {
 	Happening      *Happening  // today's small trouble
 	Prints         []Footprint // trails in the snow and mud (see footprints.go)
 	groundWet      float64     // 0..1: how muddy the paths are after rain
+	shallows       []int32     // where the Wend runs shallow, as the world was made (winterice.go)
+	deeps          []int32     // and where it runs deep
 	LegendCaught   bool        // the Old King of the Wend has been landed
 	LegendHung     bool        // and hangs over the Kettle's bar
 	Crime          *CrimeState

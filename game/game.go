@@ -140,6 +140,7 @@ func (g *Game) StartNew(name string, pd *PlayerData, seed uint64) {
 func (g *Game) attach(w *World) {
 	g.W = w
 	w.ensureCommonStall()
+	w.applyIce()
 	w.applySeason(true)
 	w.Sfx = g.playSfx
 	g.Cam = Camera{Zoom: 1, TZoom: 1}

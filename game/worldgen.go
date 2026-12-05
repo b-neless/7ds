@@ -273,6 +273,7 @@ func GenerateWorld(seed uint64) *World {
 	w.placeAllotment(m)
 	w.spawnForage()
 	w.wildlifeDay(true)
+	w.noteWaters()
 	return w
 }
 

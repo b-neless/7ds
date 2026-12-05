@@ -328,6 +328,11 @@ func (w *World) planPlay(a *Actor) *Activity {
 	if w.Festival {
 		return w.planFestival(a)
 	}
+	if w.Season() == 3 && w.iceOn() && w.Weather.Snow < 0.7 && w.amb().Chance(0.3) {
+		if act := w.planIcePlay(a); act != nil {
+			return act
+		}
+	}
 	if w.Season() == 3 && w.Weather.Snow < 0.7 && w.amb().Chance(0.7) {
 		return w.planSnowPlay(a)
 	}
