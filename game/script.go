@@ -861,6 +861,43 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(2)
 		shot("l1_write_letter")
 		g.UI.reset()
+	case "derby":
+		// the Wend Derby: rods along the bank, then the weigh-in
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Season() != derbySeason || w.SeasonDay() != derbyDay {
+			w.Clock += 1440
+		}
+		w.Clock = float64(int(w.Clock/1440))*1440 + 6.6*60
+		w.applySeason(true)
+		w.SetWeather(WClear)
+		w.Weather.Forced = true
+		w.Weather.Cloud = 0.2
+		for i := 0; i < 200*60; i++ {
+			w.Step(1.0 / 60)
+		}
+		if d := w.derby; d != nil && d.table != nil {
+			w.Teleport(p, w.Over, d.table.X+2*TS, d.table.Y+TS)
+			p.Dir = DirLeft
+			g.Cam.init = false
+			ticks(40)
+			shot("db1_derby")
+			p.Coins += 20
+			w.EnterDerby(w.derbyHost())
+			p.Inv.Add(ISalmon, 1)
+			p.P.DerbyBest, p.P.DerbyFish = 150, ISalmon
+			for w.Hour() < derbyTo+0.05 {
+				w.Step(1.0 / 60)
+			}
+			ticks(20)
+			shot("db2_weigh_in")
+		} else {
+			fmt.Println("no derby table")
+		}
 	case "heat":
 		// a scorcher: the children paddle, the grown-ups find shade
 		pd := NewPlayerData()

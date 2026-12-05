@@ -68,6 +68,11 @@ func (w *World) crierNews() []string {
 			out = append(out, fmt.Sprintf("We bury %s %s, %s. Come and see them off.", c.Names, when, at))
 		}
 	}
+	if w.derbyToday() && w.Hour() < derbyTo {
+		out = append(out, fmt.Sprintf("The Wend Derby today! Rods to the bridge, %d pennies to Wen Lo, weigh-in at two bells!", derbyFee))
+	} else if w.Season() == derbySeason && w.SeasonDay() == derbyDay-1 {
+		out = append(out, "The Wend Derby tomorrow! Dig your worms tonight!")
+	}
 	switch {
 	case w.marketDay():
 		out = append(out, "Market day! Stalls on the square till three bells!")

@@ -359,6 +359,9 @@ func (w *World) chooseActivity(a *Actor) {
 			act = w.planCatWatch(a, h)
 		}
 	}
+	if act == nil && blk != ActSleep && w.derbyOn() {
+		act = w.planDerby(a)
+	}
 	if act == nil && w.serviceTime() {
 		act = w.planService(a)
 	}

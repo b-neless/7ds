@@ -200,6 +200,10 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | In plate in the open sun you get thirsty far faster than under a tree; there is a warning and a HUD status, and a splash cools you for a while | `TestHeatTellsOnYou` | **Passed** |
 | On a hot afternoon villagers rest in the shade, children paddle, and nobody gets stuck on these plans | `TestHotAfternoonInTheVillage` | **Passed** |
 | The evening forecast warns of a scorcher | `TestScorcherForecast` | **Passed** |
+| Fish weights stay in range and read as anglers say them ("an eel of 1 lb 4 oz") | `TestFishWeights` | **Passed** |
+| Derby day: the crier announces it, the table goes up, villagers fish from pegs, the player enters and wins the weigh-in, and it is all packed away | `TestWendDerby` | **Passed** |
+| A best fish counts only if it is still in your bag at the table | `TestDerbyWeighInRules` | **Passed** |
+| The derby is on the autumn calendar | `TestDerbyOnTheCalendar` | **Passed** |
 | No worms in winter | `TestNoWormsDry` | **Passed** |
 | A thrown stick flies, the dog fetches it back and is fonder of you; cats won't; not indoors | `TestFetch` | **Passed** |
 | Sitting on a bench and waiting until evening runs the world for nine hours; you stay seated and get hungrier | `TestWaitOnABench` | **Passed** |

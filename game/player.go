@@ -72,6 +72,10 @@ type PlayerData struct {
 	heatLoad                                        float64 // the sun on you this minute (heat.go)
 	coolUntil                                       float64 // a dip or a splash keeps the heat off till then
 	heatWarned                                      int     // the day (+1) you were last warned of the heat
+	DerbyDay                                        int     // the derby you entered (day+1)
+	DerbyBest                                       int     // your best fish of that derby, in ounces
+	DerbyFish                                       ItemID  // and what it was
+	DerbyWins                                       int
 	Injury                                          Injuries
 	Age                                             float64 // years
 	Fame                                            map[string]float64

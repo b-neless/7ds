@@ -371,6 +371,7 @@ func (w *World) Step(dt float64) {
 		w.serviceTick()
 		w.picnicTick()
 		w.heatTick()
+		w.derbyTick()
 	}
 	w.ceremoniesTick()
 	w.updateRare(dt)
@@ -530,6 +531,7 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 			if w.legendBites(a) {
 				w.landLegend(a)
 				logCatch(a, ILegendPike, 1)
+				w.derbyCatch(a, ILegendPike)
 				w.Sound("splash", a)
 				return
 			}
@@ -542,6 +544,7 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 				id := w.FishCatch(a)
 				a.Inv.Add(id, n)
 				logCatch(a, id, n)
+				w.derbyCatch(a, id)
 				lbl := "+" + Items[id].Name
 				if n > 1 {
 					lbl = "+2 " + Items[id].Name

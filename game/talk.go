@@ -204,6 +204,13 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			add(fmt.Sprintf("Buy %s (%d)", w.Relics[i].Name, caravanRelicPrice), func() string { return w.BuyRelic() })
 		}
 	}
+	if w.derbyToday() && w.Hour() < derbyTo && npc == w.derbyHost() {
+		if p.P.DerbyDay != w.today1() {
+			add(fmt.Sprintf("Enter the derby (%d)", derbyFee), func() string { return w.EnterDerby(npc) })
+		} else {
+			add("How's the derby going?", func() string { return w.DerbyStanding() })
+		}
+	}
 	add("Any rumours?", func() string { return w.rumour(npc) })
 	if b := w.ShopOf(npc); b != nil || n.Role == RoleInnkeeper {
 		if b == nil {
