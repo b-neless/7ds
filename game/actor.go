@@ -18,6 +18,7 @@ const (
 	KBoat
 	KCart
 	KWild
+	KBug
 )
 
 type pt struct{ X, Y int }
@@ -96,6 +97,7 @@ type Actor struct {
 	Cart          *Cart     // this actor is a handcart
 	Pushing       *Actor    // the cart this actor is pushing
 	Wild          *Wildlife // a wild creature (game for hunting)
+	Bug           *Bug      // an insect
 	Riding        *Actor    // the horse the player sits on
 	outX, outY    float64   // last outdoor spot (where a horse is left)
 	drownWarned   bool

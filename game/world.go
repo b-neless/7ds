@@ -438,6 +438,7 @@ type World struct {
 	Maps           map[string]*Map
 	MapList        []*Map
 	Buildings      []*Building
+	bugHaunt       *bugHaunts // where the insects live (see insects.go)
 	Actors         []*Actor
 	Player         *Actor
 	Clock          float64

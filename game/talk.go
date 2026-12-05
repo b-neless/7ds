@@ -71,6 +71,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			return "#close"
 		})
 	}
+	if n.Role == RoleScholar && p.hasInsects() {
+		add("Sell insects to the Archive", func() string { return w.SellInsects(npc) })
+	}
 	if n.Role == RoleWarden && p.P.taxOwed() > 0 {
 		add(fmt.Sprintf("Pay the hearth tax (%d gold)", p.P.taxOwed()), func() string { return w.PayTax(npc) })
 	}

@@ -129,6 +129,15 @@ const (
 	ITusk
 	IRoastBoar
 	ILockpick
+	IBugNet
+	IBugCabbageWhite
+	IBugRedAdmiral
+	IBugBumblebee
+	IBugLadybird
+	IBugDamselfly
+	IBugStagBeetle
+	IBugMoth
+	IBugGlowWorm
 	NumItems
 )
 

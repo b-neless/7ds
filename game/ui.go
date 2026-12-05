@@ -2146,12 +2146,18 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 		}
 	case jtCodex:
 		fb.Text(dx, 72, "Places, people and lore you have discovered.", uiInk2, 1)
-		for i, l := range logRows(w.Player) {
+		// the catch log in two columns: water and woods, then game and insects
+		col, row := 0, 0
+		for _, l := range logRows(w.Player) {
 			c := uiInk
 			if l[0] != ' ' {
 				c = uiSel
+				if l == "Hunting" {
+					col, row = 1, 0
+				}
 			}
-			fb.Text(dx, 150+i*10, l, c, 1)
+			fb.Text(dx+col*150, 150+row*10, l, c, 1)
+			row++
 		}
 		for i, l := range e.Wrap("The Hollowing: a violet blight older than the kingdom of Hearthmoor. It twists beasts and stone alike. The Wardens of Kingsbridge keep watch over the valley villages.", 290) {
 			fb.Text(dx, 96+i*10, l, uiInk, 1)

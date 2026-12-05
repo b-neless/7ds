@@ -213,7 +213,7 @@ func (m *LockMenu) Draw(g *Game, fb *Img) {
 	}
 	// the sweep
 	bx, bw := x0+20, W-40
-	by := y0+60
+	by := y0 + 60
 	fb.FillRect(bx, by, bw, 10, e.Hex(0x161b24))
 	sw := int(m.width(pd) * float64(bw))
 	sx := bx + int(m.spot*float64(bw)) - sw/2

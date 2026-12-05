@@ -812,6 +812,60 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.Cam.init = false
 		ticks(30)
 		shot("w2_funeral")
+	case "insects":
+		// summer: butterflies by day, moths and glow-worms by night, the log
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		w.Clock += float64(DaysPerSeason) * 1440
+		for w.Hour() < 11 {
+			w.Step(1.0 / 60)
+		}
+		w.SetWeather(WClear)
+		w.Weather.Rain = 0
+		w.bugsAbout()
+		near := func(k BugKind) *Actor {
+			for _, a := range w.Actors {
+				if a.Bug != nil && !a.Removed && a.Bug.Kind == k {
+					return a
+				}
+			}
+			return nil
+		}
+		if b := near(BugCabbageWhite); b != nil {
+			w.Teleport(p, w.Over, b.X-30, b.Y+10)
+			p.Inv.Add(IBugNet, 1)
+			p.FaceToward(b.X, b.Y)
+			g.Cam.init = false
+			ticks(40)
+			shot("i1_butterflies")
+		}
+		for w.Hour() < 22.5 {
+			w.Step(1.0 / 60)
+		}
+		w.Weather.Rain = 0
+		w.bugsAbout()
+		if b := near(BugMoth); b != nil {
+			w.Teleport(p, w.Over, b.X-30, b.Y+20)
+			g.Cam.init = false
+			ticks(40)
+			shot("i2_moths")
+		}
+		if b := near(BugGlowWorm); b != nil {
+			w.Teleport(p, w.Over, b.X-24, b.Y+16)
+			g.Cam.init = false
+			ticks(40)
+			shot("i3_glowworms")
+		}
+		logCatch(p, IBugCabbageWhite, 2)
+		logCatch(p, IBugMoth, 1)
+		g.UI.open(&JournalMenu{tab: jtCodex})
+		ticks(2)
+		shot("i4_log")
+		g.UI.reset()
 	case "lock":
 		// a locked door at night, and the pick at work
 		pd := NewPlayerData()

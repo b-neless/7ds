@@ -231,7 +231,7 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 		if a.Map != m || a.Removed || a.Sleeping || a.CarriedBy != nil || a.X < X0 || a.X > X1 || a.Y < Z0 || a.Y > Z1 || g.hiddenInside(m, a.X, a.Y) {
 			continue
 		}
-		if a.Swimming || a.Boat != nil || a.InBoat != nil {
+		if a.Swimming || a.Boat != nil || a.InBoat != nil || a.Bug != nil {
 			continue
 		}
 		sw := 10.0
@@ -310,6 +310,9 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 		}
 		if a.Riding != nil {
 			oy += 9
+		}
+		if a.Bug != nil {
+			up += a.Bug.alt
 		}
 		if a.Boat != nil {
 			oy = img.H/2 + 1

@@ -306,6 +306,10 @@ func (w *World) Step(dt float64) {
 	w.updatePets(dt)
 	w.cartTrade(dm)
 	w.updateWildlife(dt)
+	w.updateBugs(dt)
+	if int(w.Clock/15) != int((w.Clock-dm)/15) {
+		w.bugsAbout()
+	}
 	w.ceremoniesTick()
 	w.updateRare(dt)
 	w.updateRace(dt)
@@ -863,6 +867,11 @@ func (g *Game) UseItem(id ItemID) {
 	switch {
 	case id == ISeeds:
 		w.Toast(w.Sow(a), 0xd0e8a0)
+		return
+	case id == IBugNet:
+		if msg := w.SwingNet(a); msg != "" {
+			w.Toast(msg, 0xd0e0c0)
+		}
 		return
 	case id == IBandage:
 		msg := w.Bandage(a)

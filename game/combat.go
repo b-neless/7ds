@@ -343,7 +343,7 @@ func (w *World) Damage(src, t *Actor, dmg, dx, dy, knock float64, magic bool) {
 	if t.Pet != nil && (src == nil || src.Mon == nil) {
 		return // only wild things hurt the animals
 	}
-	if t.Cart != nil || t.Boat != nil {
+	if t.Cart != nil || t.Boat != nil || t.Bug != nil {
 		return
 	}
 	// blocking / parry
