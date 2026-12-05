@@ -153,7 +153,10 @@ func (g *Game) playSfx(name string, x, y float64, m *Map, vol float32) {
 	if len(list) == 0 {
 		return
 	}
-	s := list[g.W.Rng.Intn(len(list))]
+	if g.sfxRng == nil {
+		g.sfxRng = e.NewRand(0x50f7d1ce)
+	}
+	s := list[g.sfxRng.Intn(len(list))]
 	pan := float32(0)
 	p := g.W.Player
 	if m != nil && p != nil {
@@ -172,7 +175,7 @@ func (g *Game) playSfx(name string, x, y float64, m *Map, vol float32) {
 		vol *= float32(att * att)
 		pan = float32(e.Clamp((x-p.X)/(10*TS), -0.8, 0.8))
 	}
-	pitch := float32(0.94 + g.W.Rng.Float()*0.12)
+	pitch := float32(0.94 + g.sfxRng.Float()*0.12)
 	g.Mix.Play(s, vol, pan, pitch)
 }
 

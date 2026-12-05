@@ -34,6 +34,7 @@ type Game struct {
 	menuW                *World
 	menuCam              Camera
 	skipTo               float64
+	sfxRng               *e.Rand // which variant of a sound, at what pitch: not the world's dice
 	skipMsg              string
 	skipDone             func()
 	fade                 float64
