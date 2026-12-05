@@ -79,9 +79,40 @@ FISH	Stray animals	Done	Strays (dog, cat, fox) earn trust with feeding and can b
 FISH	Naming animals	Done	Tamed pets are named; farm animals have names on the herdbook
 FISH	Playing with animals	Partial	Fetch with dogs
 FISH	Animal breeders|Mixed-breed	Partial	Farm animal lines with inherited traits; no breeds or crossbreeds yet
-ZOO	Purchasing animals	Partial	Hens, cockerels, nanny and billy goats bought from Gil with lines on the herdbook
 CHAT	CHAT-8$	Done	Permanent constraint, enforced by TestStaysMedieval; recorded in GAME_DESIGN.md
 # --- across all documents
+ZOO	Purchasing animals	Partial	Hens, cockerels, nanny and billy goats bought from Gil with lines on the herdbook
+ZOO	Freely placeable fences	Done	Hurdles and palisades on any open outdoor tile, a panel per tile
+ZOO	Different fence heights	Done	Low wattle hurdles (dug under, jumped) and high palisades sunk deep
+ZOO	Enclosure gates	Done	Field gates that open and shut; an open gate opens the pen and animals walk out
+ZOO	Enclosure damage and deterioration	Partial	Wood rots by the day, faster when wet; rotten panels show and give way; mended with wood. Animals don't break fences yet
+ZOO	Custom enclosure shapes	Done	Any shape closed in by fences, gates, walls, water or buildings
+ZOO	Enclosure recognition	Done	Flood-fill from the pen: closed in on every side, under 500 tiles; open pens let animals out
+ZOO	Bringing animals into enclosures	Partial	Box traps take rabbits and hedgehogs; let out over the fence into a pen. Bigger animals not yet
+ZOO	Captured animals retain their identities	Done	The very record from the wild: parents, age, sex, traits; kept, it stays in the country's count as kept
+ZOO	Animal transport	Partial	Carried in the box trap; a day and more shut in kills it; no carts or cages for big animals yet
+ZOO	Transportation risks	Partial	Death from being too long shut in a box; no injuries in transit yet
+ZOO	Feeding schedules	Partial	Troughs with the right food for the kind; grazing in grassy pens; hunger tracked daily; no set feeding times yet
+ZOO	Drinking water	Done	A trough filled from a nearby well or river, or water at the pen's edge; thirst kills in days
+ZOO	Animal shelters	Done	Hutches; without one small animals fret
+ZOO	Animal happiness and stress	Partial	Stress from crowding, no shelter, hunger and thirst; it eases when settled; frantic animals can die; stress stops breeding
+ZOO	Animals may attempt to escape	Done	Rabbits dig under hurdles; anything through an open gate or a rotten panel; more when stressed
+ZOO	Different animal capabilities	Partial	Diggers under hurdles; jumping, breaking and climbing come with the bigger animals
+ZOO	Escaped animals remain persistent	Done	An escaped animal is the same record back in the wild count, where it escaped
+ZOO	Natural breeding in captivity	Done	Kept pairs breed in season like wild ones, if settled and fed; young are records with both parents, kept with their mother
+ZOO	Extinct animals remain extinct	Done	Extinction only when none live wild or kept; a kind alive only in keeping is noted as gone from the wild
+ZOO	Animal location inspection	Partial	SIN eco inspect and zoo census list where each kept animal is
+ZOO	Enclosure inspection	Done	Looking over a fence or hutch, the trough, or SIN zoo inspect: size, grass, water, shelter, failing panels, each animal's state
+ZOO	Zoo census	Done	SIN zoo census: every kept animal and the kinds alive only in captivity
+ZOO	Establish wildlife parks	Partial	A park sign puts the pens near it on show; the player's own park only so far
+ZOO	Starting small	Done	A park can be one pen of rabbits by a sign; it grows with what you keep
+ZOO	Zoo ownership	Partial	The player's park: its sign, fee, box and takings; no deeds, sale or inheritance yet
+ZOO	Genuine zoo visitors	Done	Villagers choose a park visit for their leisure by its appeal, their curiosity and the fee; they walk there, pay, watch at a fence and leave
+ZOO	Admission fees	Done	Free, 1, 2 or 5 coins, set at the sign; paid into its box; a stiff fee puts people off and colours what they say
+ZOO	Free wildlife parks	Done	Admission can be free
+ZOO	Visitor experiences	Partial	Visitors watch from the fence and talk about young animals, rare kinds and neglect; no guided paths or attractions yet
+ZOO	Rare animal attractions	Done	Scarce and endangered kinds, and kinds gone from the wild, draw visitors most
+ZOO	Visitor reviews and reputation	Done	Each visit leaves a remark and moves the park's standing; a bad name keeps people away
 *	bestiar|encyclopa	Partial	Bestiary journal tab for wildlife; no historical encyclopaedia yet
 *	animal|wildlife|ecosystem|extinct	Partial	Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO)
 *	domestic|breeding|livestock	Partial	Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do
@@ -133,34 +164,3 @@ CHAT	CHAT-5$	Ongoing	This register
 CHAT	CHAT-6$	Partial	Hermits and the homeless leave to live apart (rare, from personality and circumstance), choose a woodland site near water, fell real trees, build camp, lean-to, hut and cabin, sleep there; every dwelling keeps its history; empty ones fall to ruin and can be taken on again; persistent, nothing spawned on approach. Still to do: treehouses, caves, underground homes, refugees and new villages, families living apart over generations
 *	hermit|settle anywhere|habitation|dwelling	Partial	Hermits build and live in their own homes out in the country with full histories (habitation.go); see CHAT-6
 CHAT	CHAT-7$	Ongoing	This register
-ZOO	Freely placeable fences	Done	Hurdles and palisades on any open outdoor tile, a panel per tile
-ZOO	Different fence heights	Done	Low wattle hurdles (dug under, jumped) and high palisades sunk deep
-ZOO	Enclosure gates	Done	Field gates that open and shut; an open gate opens the pen and animals walk out
-ZOO	Enclosure damage and deterioration	Partial	Wood rots by the day, faster when wet; rotten panels show and give way; mended with wood. Animals don't break fences yet
-ZOO	Custom enclosure shapes	Done	Any shape closed in by fences, gates, walls, water or buildings
-ZOO	Enclosure recognition	Done	Flood-fill from the pen: closed in on every side, under 500 tiles; open pens let animals out
-ZOO	Bringing animals into enclosures	Partial	Box traps take rabbits and hedgehogs; let out over the fence into a pen. Bigger animals not yet
-ZOO	Captured animals retain their identities	Done	The very record from the wild: parents, age, sex, traits; kept, it stays in the country's count as kept
-ZOO	Animal transport	Partial	Carried in the box trap; a day and more shut in kills it; no carts or cages for big animals yet
-ZOO	Transportation risks	Partial	Death from being too long shut in a box; no injuries in transit yet
-ZOO	Feeding schedules	Partial	Troughs with the right food for the kind; grazing in grassy pens; hunger tracked daily; no set feeding times yet
-ZOO	Drinking water	Done	A trough filled from a nearby well or river, or water at the pen's edge; thirst kills in days
-ZOO	Animal shelters	Done	Hutches; without one small animals fret
-ZOO	Animal happiness and stress	Partial	Stress from crowding, no shelter, hunger and thirst; it eases when settled; frantic animals can die; stress stops breeding
-ZOO	Animals may attempt to escape	Done	Rabbits dig under hurdles; anything through an open gate or a rotten panel; more when stressed
-ZOO	Different animal capabilities	Partial	Diggers under hurdles; jumping, breaking and climbing come with the bigger animals
-ZOO	Escaped animals remain persistent	Done	An escaped animal is the same record back in the wild count, where it escaped
-ZOO	Natural breeding in captivity	Done	Kept pairs breed in season like wild ones, if settled and fed; young are records with both parents, kept with their mother
-ZOO	Extinct animals remain extinct	Done	Extinction only when none live wild or kept; a kind alive only in keeping is noted as gone from the wild
-ZOO	Animal location inspection	Partial	SIN eco inspect and zoo census list where each kept animal is
-ZOO	Enclosure inspection	Done	Looking over a fence or hutch, the trough, or SIN zoo inspect: size, grass, water, shelter, failing panels, each animal's state
-ZOO	Zoo census	Done	SIN zoo census: every kept animal and the kinds alive only in captivity
-ZOO	Establish wildlife parks	Partial	A park sign puts the pens near it on show; the player's own park only so far
-ZOO	Starting small	Done	A park can be one pen of rabbits by a sign; it grows with what you keep
-ZOO	Zoo ownership	Partial	The player's park: its sign, fee, box and takings; no deeds, sale or inheritance yet
-ZOO	Genuine zoo visitors	Done	Villagers choose a park visit for their leisure by its appeal, their curiosity and the fee; they walk there, pay, watch at a fence and leave
-ZOO	Admission fees	Done	Free, 1, 2 or 5 coins, set at the sign; paid into its box; a stiff fee puts people off and colours what they say
-ZOO	Free wildlife parks	Done	Admission can be free
-ZOO	Visitor experiences	Partial	Visitors watch from the fence and talk about young animals, rare kinds and neglect; no guided paths or attractions yet
-ZOO	Rare animal attractions	Done	Scarce and endangered kinds, and kinds gone from the wild, draw visitors most
-ZOO	Visitor reviews and reputation	Done	Each visit leaves a remark and moves the park's standing; a bad name keeps people away
