@@ -802,9 +802,13 @@ type Wheel struct {
 	NPC  *Actor
 	opts []wheelOpt
 	sel  int
+	top  int // first row shown when there are more choices than fit
 	init bool
 	sub  bool
 }
+
+// wheelMax: how many choices fit on screen at once; the rest scroll.
+const wheelMax = 13
 
 func (m *Wheel) Name() string { return "wheel" }
 
@@ -838,7 +842,14 @@ func (m *Wheel) Update(g *Game) bool {
 		m.sel = (m.sel - 1 + n) % n
 		w.Sound("ui", nil)
 	}
+	if in.Wheel != 0 && n > 0 {
+		m.sel = max(0, min(n-1, m.sel-in.Wheel))
+	}
+	m.scroll()
 	for i := range m.opts {
+		if i < m.top || i >= m.top+wheelMax {
+			continue
+		}
 		x, y, w0, h0 := m.rowRect(i)
 		if mouseIn(g, x, y, w0, h0) {
 			if in.MouseMoved {
@@ -895,8 +906,21 @@ const (
 	wheelRowH = 15
 )
 
+// scroll keeps the selected choice in view.
+func (m *Wheel) scroll() {
+	if m.sel < m.top {
+		m.top = m.sel
+	}
+	if m.sel >= m.top+wheelMax {
+		m.top = m.sel - wheelMax + 1
+	}
+	if m.top > max(0, len(m.opts)-wheelMax) {
+		m.top = max(0, len(m.opts)-wheelMax)
+	}
+}
+
 func (m *Wheel) frame() (x, y, w, h int) {
-	rows := len(m.opts)
+	rows := min(len(m.opts), wheelMax)
 	h = 12 + rows*wheelRowH + 8
 	w = wheelW
 	x = ScreenW - w - 10
@@ -909,7 +933,7 @@ func (m *Wheel) frame() (x, y, w, h int) {
 
 func (m *Wheel) rowRect(i int) (int, int, int, int) {
 	x, y, w, _ := m.frame()
-	return x + 8, y + 10 + i*wheelRowH, w - 16, wheelRowH - 1
+	return x + 8, y + 10 + (i-m.top)*wheelRowH, w - 16, wheelRowH - 1
 }
 
 func (m *Wheel) Draw(g *Game, fb *Img) {
@@ -972,7 +996,18 @@ func (m *Wheel) Draw(g *Game, fb *Img) {
 	// the choices, with a pointing cursor
 	x, y, w, h := m.frame()
 	dsBox(fb, x, y, w, h)
+	if m.top > 0 {
+		_, ry, _, _ := m.rowRect(m.top)
+		dsText(fb, x+w-30, ry+4, "↑", 1)
+	}
+	if m.top+wheelMax < len(m.opts) {
+		_, ry, _, _ := m.rowRect(m.top + wheelMax - 1)
+		dsText(fb, x+w-34, ry+4, "more", 1)
+	}
 	for i, o := range m.opts {
+		if i < m.top || i >= m.top+wheelMax {
+			continue
+		}
 		rx, ry, rw, rh := m.rowRect(i)
 		sel := i == m.sel
 		if sel {
