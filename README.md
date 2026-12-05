@@ -57,11 +57,12 @@ Saves, settings, screenshots and crash logs go to `%APPDATA%\Everwoven\`. Saves 
 - Survival needs (hunger, thirst, energy, hygiene; four difficulty settings), a 10-slot hotbar, and equipment you can see on your sprite.
 - Wounds by body part (head, body, arm, leg), bleeding, bandages, scars, and on Harsh, lost limbs and forged iron arms.
 - Grip and carry anything light, including people: carry the injured to the chapel, or carry off a thief, restrained with rope, to the Warden Post.
-- Crafting at the anvil, furnace, oven, stove, workbench and campfire: 114 recipes with a timing game, skills and masterworks; seven family recipes are taught only by friends' letters. A proper meal leaves you well fed for half a day: hearty, warming, sweet-tempered or fish-minded, by what you ate.
+- Crafting at the anvil, furnace, oven, stove, workbench and campfire: 119 recipes with a timing game, skills and masterworks; seven family recipes are taught only by friends' letters. A proper meal leaves you well fed for half a day: hearty, warming, sweet-tempered or fish-minded, by what you ate.
 - Keep your ears open: villagers' gossip can be overheard (sneak closer), and everything you hear goes in the journal's Rumours page.
 - Talk to anyone by typing. Villagers answer from what they actually know: where someone is right now, their family, what they heard, old stories, wars far away.
 - Romance and marriage between adults: an engagement sets a wedding at the chapel on the next Restday (be there!); you share your spouse's home and can raise children in the village.
 - Friends can come along as companions: they follow you, sit with you, and fight beside you.
+- Fence pens and gardens with eight kinds of fence (wattle, palisade, post and rail, boarded, garden paling, dry stone, wrought iron) that join up into continuous fences with corners and gates, each keeping animals in, or not, by its own nature.
 - Buy the Vacant Cottage, build furniture at the workbench and arrange your home. Buy a horse from Gil and ride it. Swim the river.
 - Seven relics, each hidden where its generated history says it went (different in every world), with nothing on the map to point at them.
 - Fighting arts learnt from the villagers who know them (the watch's Lantern Guard, a fell monk's Stone Root, a sword-for-hire's Willow Step, the Ember Veil from an old treatise, tavern brawling): each changes how you block, roll and strike, comes by degrees, fades if neglected, and can outgrow your teacher. Ask around to find a teacher; the journal's Arts page keeps your progress.

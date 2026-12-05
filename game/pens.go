@@ -162,14 +162,12 @@ func PaintHutch() *Img {
 func (w *World) makePenPiece(m *Map, id ItemID, tx, ty int) *Object {
 	var o *Object
 	switch id {
-	case IHurdle:
-		o = w.put(m, OFence, tx, ty, 1, 1, single(PaintHurdle(), 16, 19))
-		o.Var = fenceHurdle
-		o.Name = "Wattle hurdle"
-	case IPalisade:
-		o = w.put(m, OFence, tx, ty, 1, 1, single(PaintPalisade(), 16, 33))
-		o.Var = fencePalisade
-		o.Name = "Palisade"
+	case IHurdle, IPalisade, IRailFence, IPlankFence, IPicketFence, IStoneWall, IIronRailing:
+		k := fenceKindFor(id)
+		img := PaintFenceKind(k.Var)
+		o = w.put(m, OFence, tx, ty, 1, 1, single(img, img.W/2, img.H-1))
+		o.Var = k.Var
+		o.Name = k.Name
 	case IGateKit:
 		o = w.put(m, OGate, tx, ty, 1, 1, single(PaintGate(false), 8, 23))
 	case ITrough:
@@ -222,7 +220,10 @@ func (w *World) PlacePenPiece(a *Actor, id ItemID) string {
 		return "You plant the sign. The animals in your pens near it are on show; set the admission at the sign."
 	}
 	w.Sound("hammer", a)
-	return map[ItemID]string{IHurdle: "You drive the hurdle's stakes in.", IPalisade: "You sink the stakes and lash them.",
+	if k := fenceKindFor(id); k != nil {
+		return k.Place
+	}
+	return map[ItemID]string{
 		IGateKit: "You hang the gate. It's shut.", ITrough: "You set the trough down.", IHutch: "You set the hutch down."}[id]
 }
 
@@ -235,10 +236,7 @@ func (w *World) refreshPenPiece(o *Object) {
 		o.Art = single(PaintTrough(o.Stage > 0, len(o.Items) > 0), 13, 13)
 	case OFence:
 		if o.Var != fenceWorld && o.MaxHP > 0 && o.HP < o.MaxHP*0.3 {
-			img := PaintHurdle()
-			if o.Var == fencePalisade {
-				img = PaintPalisade()
-			}
+			img := PaintFenceKind(o.Var)
 			for y := 0; y < img.H; y++ {
 				for x := 0; x < img.W; x++ {
 					if c := img.At(x, y); c>>24 != 0 && (x+y)%3 == 0 {
@@ -276,21 +274,20 @@ func (w *World) MendFence(a *Actor, o *Object) string {
 	if o.HP >= o.MaxHP*0.95 {
 		return "It's sound."
 	}
-	if !a.Inv.Take(IWood, 1) {
-		return "You'll need a length of wood to mend it."
+	k := fenceKindOf(o.Var)
+	if !a.Inv.Take(k.Mend, 1) {
+		return "You'll need " + aOrAn(lower(Items[k.Mend].Name)) + " to mend it."
 	}
 	o.HP = o.MaxHP
 	w.restorePieceArt(o)
 	w.Sound("hammer", a)
-	return "You knock in new stakes and weave the gaps. Sound again."
+	return k.MendText
 }
 
 func (w *World) restorePieceArt(o *Object) {
-	switch o.Var {
-	case fenceHurdle:
-		o.Art = single(PaintHurdle(), 16, 19)
-	case fencePalisade:
-		o.Art = single(PaintPalisade(), 16, 33)
+	if o.Kind == OFence && o.Var != fenceWorld {
+		img := PaintFenceKind(o.Var)
+		o.Art = single(img, img.W/2, img.H-1)
 	}
 	w.refreshPenPiece(o)
 }
@@ -331,9 +328,9 @@ func (w *World) fencesDay() {
 		if o.Kind != OFence || o.Var == fenceWorld || o.Hidden || o.MaxHP == 0 {
 			continue
 		}
-		rot := 0.6
-		if o.Var == fencePalisade {
-			rot = 0.4
+		rot := fenceKindOf(o.Var).Rot
+		if rot == 0 {
+			continue // stone doesn't rot
 		}
 		if w.groundWet > 0.5 {
 			rot *= 1.5
@@ -409,8 +406,8 @@ func sortInts(xs []int) {
 	}
 }
 
-// penFences: the fence panels round an enclosure, and the weakest of them.
-func (w *World) penFences(m *Map, tiles []int) (fences []*Object, hasHurdle bool, rotten int) {
+// penFences: the fence panels round an enclosure, and what they let through.
+func (w *World) penFences(m *Map, tiles []int) (fences []*Object, weak penWeak) {
 	in := map[int]bool{}
 	for _, i := range tiles {
 		in[i] = true
@@ -429,11 +426,17 @@ func (w *World) penFences(m *Map, tiles []int) (fences []*Object, hasHurdle bool
 			}
 			seen[o] = true
 			fences = append(fences, o)
-			if o.Kind == OFence && o.Var == fenceHurdle {
-				hasHurdle = true
+			if o.Kind == OFence {
+				k := fenceKindOf(o.Var)
+				weak.dig = weak.dig || k.Dig
+				weak.gaps = weak.gaps || k.Gaps
+				weak.boar = weak.boar || k.BoarBreaks
+				if k.DeerJump > weak.jump {
+					weak.jump = k.DeerJump
+				}
 			}
 			if o.Kind == OFence && o.MaxHP > 0 && o.HP < o.MaxHP*0.3 {
-				rotten++
+				weak.rotten++
 			}
 		}
 	}

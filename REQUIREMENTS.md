@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 82, Ongoing 4, Open 1360, Partial 1097.
+Totals: Done 87, Ongoing 4, Open 1353, Partial 1099.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -3018,15 +3018,15 @@ Totals: Done 82, Ongoing 4, Open 1360, Partial 1097.
 | WORLD | 127. Hiring builders | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | WORLD | 128. Building interface usability | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | | **VOLUME XIII — FENCING AND ENVIRONMENTAL ART RECONSTRUCTION** | | |
-| WORLD | 129. Correct the current fence artwork | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| WORLD | 130. Connected fence topology | Open |  |
-| WORLD | 131. Correct perspective | Open |  |
-| WORLD | 132. Actual fence geometry | Open |  |
-| WORLD | 133. Fence variation | Open |  |
-| WORLD | 134. Terrain adaptation | Open |  |
-| WORLD | 135. Gate integration | Open |  |
-| WORLD | 136. Shared rendering quality | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| WORLD | 137. Asset quality benchmark | Open |  |
+| WORLD | 129. Correct the current fence artwork | Done | Fences are connected low-poly geometry with pixel textures, not a flat picture per tile (fence3d.go) |
+| WORLD | 130. Connected fence topology | Partial | Straight runs, corners, end posts, T-junctions, crossings and gates join automatically with no gaps; different kinds meet at the shared edge but heights don't step between them |
+| WORLD | 131. Correct perspective | Done | North-south and east-west runs are the same 3D construction: one height, thickness, post spacing, texture scale and sun |
+| WORLD | 132. Actual fence geometry | Done | Posts, rails, boards, wattle panels, sharpened stakes, coping stones and bars with tops and sides |
+| WORLD | 133. Fence variation | Done | Garden paling, post and rail, plank, wattle, palisade, dry-stone, wrought iron and the village's rail fences, each with its own escape rules, rot and mending |
+| WORLD | 134. Terrain adaptation | Partial | Each rail end and post sits on the ground where it is; the valley's ground steps at cliffs rather than sloping, and fences can't cross a step |
+| WORLD | 135. Gate integration | Done | A gate hangs between its own posts in the line of its fence and visibly swings open a quarter turn; opening changes what can pass |
+| WORLD | 136. Shared rendering quality | Partial | Fences and gates rebuilt; troughs, hutches, signs and stalls are still sprites |
+| WORLD | 137. Asset quality benchmark | Partial | `-script fences` builds two pens sharing a wall, every kind, gates shut and open, a paling crossing, kept animals, by the cottages and trees, in summer and winter; no stable or market stall in that frame yet |
 | | **VOLUME XIV — WILDERNESS SURVIVAL FROM NOTHING** | | |
 | WORLD | 138. Surviving without civilisation | Open |  |
 | WORLD | 139. Primitive resource gathering | Open |  |

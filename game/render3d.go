@@ -31,6 +31,8 @@ type scene3 struct {
 	bld   map[*Building]*bmesh
 	trees map[*Object]*mesh3
 	m     *Map
+	// connected fence geometry, rebuilt when a fence or its neighbours change
+	fences map[*Object]*fenceCached
 }
 
 type tri3 struct {
@@ -251,7 +253,7 @@ func (g *Game) DrawWorld3D(fb *Img) {
 // handheld captures (development only; the game itself stays widescreen).
 func (g *Game) DSView() *Img {
 	main := g.scene()
-	s := &scene3{r: e.NewRaster(256, 192), bld: main.bld, trees: main.trees}
+	s := &scene3{r: e.NewRaster(256, 192), bld: main.bld, trees: main.trees, fences: main.fences}
 	g.renderScene(s)
 	return s.r.Color
 }

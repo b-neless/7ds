@@ -34,8 +34,19 @@ func (g *Game) drawObjects3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 	p := g.focus()
 	X0, X1 := float64((x0-2)*TS), float64((x1+3)*TS)
 	Z0, Z1 := float64((z0-2)*TS), float64((z1+4)*TS)
+	var fidx map[int]*Object
 	for _, o := range m.Objects {
 		if o.X < X0 || o.X > X1 || o.Y < Z0 || o.Y > Z1 || !g.objectVisible3D(m, o) {
+			continue
+		}
+		if (o.Kind == OFence || o.Kind == OGate) && objModel(o) == nil && objOverride(o) == nil {
+			// fences are built as one connected structure
+			if fidx == nil {
+				fidx = fenceIndex(m)
+			}
+			s.r.Cull = false
+			s.draw(g.fenceMesh(s, m, fidx, o), 0, 0, 0)
+			s.r.Cull = true
 			continue
 		}
 		if ms := objModel(o); ms != nil {

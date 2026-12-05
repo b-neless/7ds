@@ -216,6 +216,11 @@ const (
 	IFeedBin
 	ITrainingPost
 	IEmberTreatise
+	IRailFence
+	IPlankFence
+	IPicketFence
+	IStoneWall
+	IIronRailing
 	NumItems
 )
 

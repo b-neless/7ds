@@ -158,6 +158,15 @@ LEGACY	^63\. Discovering talent	Partial	A teacher tells you after the first less
 LEGACY	^65\. Forgetting and skill deterioration	Partial	Fighting arts fade unpractised to a floor; other skills don't yet
 LEGACY	^87\. Ask about fighting styles	Partial	"Who could teach me to fight?": villagers name who practises what and what they're like as teachers
 LEGACY	^88\. Ask for instruction	Partial	Lessons in fighting arts and fishing; not other trades yet
+WORLD	^129\. Correct the current fence artwork	Done	Fences are connected low-poly geometry with pixel textures, not a flat picture per tile (fence3d.go)
+WORLD	^130\. Connected fence topology	Partial	Straight runs, corners, end posts, T-junctions, crossings and gates join automatically with no gaps; different kinds meet at the shared edge but heights don't step between them
+WORLD	^131\. Correct perspective	Done	North-south and east-west runs are the same 3D construction: one height, thickness, post spacing, texture scale and sun
+WORLD	^132\. Actual fence geometry	Done	Posts, rails, boards, wattle panels, sharpened stakes, coping stones and bars with tops and sides
+WORLD	^133\. Fence variation	Done	Garden paling, post and rail, plank, wattle, palisade, dry-stone, wrought iron and the village's rail fences, each with its own escape rules, rot and mending
+WORLD	^134\. Terrain adaptation	Partial	Each rail end and post sits on the ground where it is; the valley's ground steps at cliffs rather than sloping, and fences can't cross a step
+WORLD	^135\. Gate integration	Done	A gate hangs between its own posts in the line of its fence and visibly swings open a quarter turn; opening changes what can pass
+WORLD	^136\. Shared rendering quality	Partial	Fences and gates rebuilt; troughs, hutches, signs and stalls are still sprites
+WORLD	^137\. Asset quality benchmark	Partial	`-script fences` builds two pens sharing a wall, every kind, gates shut and open, a paling crossing, kept animals, by the cottages and trees, in summer and winter; no stable or market stall in that frame yet
 *	bestiar|encyclopa	Partial	Bestiary journal tab for wildlife; no historical encyclopaedia yet
 *	animal|wildlife|ecosystem|extinct	Partial	Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO)
 *	domestic|breeding|livestock	Partial	Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do

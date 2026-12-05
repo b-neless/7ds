@@ -167,9 +167,9 @@ func (w *World) breakFree(a *Actor) {
 // boarAtTheFence: a kept boar shoves at a hurdle; one gives way.
 func (w *World) boarAtTheFence(tiles []int) {
 	m := w.Over
-	fences, _, _ := w.penFences(m, tiles)
+	fences, _ := w.penFences(m, tiles)
 	for _, o := range fences {
-		if o.Kind == OFence && (o.Var == fenceHurdle || o.HP < o.MaxHP*0.3) {
+		if o.Kind == OFence && (fenceKindOf(o.Var).BoarBreaks || o.HP < o.MaxHP*0.3) {
 			o.HP -= 35
 			if o.HP <= 0 {
 				w.RemoveObject(o)
@@ -358,9 +358,9 @@ func (w *World) keeperTends(a *Actor, t *Object) {
 		// a rotten panel mended
 		tiles := w.enclosure(w.Over, t.TX, t.TY)
 		if tiles != nil && bin.Items[IWood] > 0 {
-			fences, _, _ := w.penFences(w.Over, tiles)
+			fences, _ := w.penFences(w.Over, tiles)
 			for _, f := range fences {
-				if f.Kind == OFence && f.MaxHP > 0 && f.HP < f.MaxHP*0.5 {
+				if f.Kind == OFence && f.MaxHP > 0 && f.HP < f.MaxHP*0.5 && fenceKindOf(f.Var).Mend == IWood {
 					bin.Items[IWood]--
 					f.HP = f.MaxHP
 					w.restorePieceArt(f)

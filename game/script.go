@@ -1155,6 +1155,113 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		w.Messages = nil
 		shot("pe0_pen")
 		fmt.Println(strings.Join(w.penReport(m, px+1, py+1), " | "))
+	case "fences":
+		// the fence benchmark: two pens sharing a wall (T-junctions), every
+		// kind of fence, gates shut and open, a garden paling with a
+		// crossing, animals, the cottages and stalls nearby
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		w.Clock = float64(int(w.Clock/1440))*1440 + 11*60
+		w.Weather.Kind, w.Weather.Forced, w.Weather.Rain = WClear, true, 0
+		m := w.Over
+		ox, oy, found := 0, 0, false
+		for y := 30; y < m.H-12 && !found; y++ {
+			for x := 20; x < m.W-14 && !found; x++ {
+				ok := true
+				for yy := y; yy <= y+10 && ok; yy++ {
+					for xx := x; xx <= x+12 && ok; xx++ {
+						o := w.objAtTile(m, xx, yy)
+						ok = m.At(xx, yy) == TGrass && m.Walkable(xx, yy) && m.BldAt(xx, yy) < 0 && (o == nil || o.Kind == OFlowers || o.Kind == OGrass)
+					}
+				}
+				if ok {
+					ox, oy, found = x, y, true
+				}
+			}
+		}
+		if !found {
+			return fmt.Errorf("no room for the benchmark")
+		}
+		fmt.Println("benchmark at", ox, oy, "of", m.W, m.H)
+		for _, o := range append([]*Object(nil), m.Objects...) {
+			if (o.Kind == OFlowers || o.Kind == OGrass) && o.TX >= ox && o.TX <= ox+12 && o.TY >= oy && o.TY <= oy+10 {
+				w.RemoveObject(o)
+			}
+		}
+		put := func(id ItemID, x, y int) *Object {
+			o := w.makePenPiece(m, id, ox+x, oy+y)
+			w.refreshPenPiece(o)
+			return o
+		}
+		for x := 0; x <= 6; x++ {
+			put(IRailFence, x, 0)
+			if x != 3 {
+				put(IRailFence, x, 4)
+			}
+		}
+		for y := 1; y <= 3; y++ {
+			put(IRailFence, 0, y)
+			put(IRailFence, 6, y)
+		}
+		put(IGateKit, 3, 4)
+		for x := 7; x <= 11; x++ {
+			put(IPalisade, x, 0)
+		}
+		for y := 0; y <= 4; y++ {
+			put(IStoneWall, 12, y)
+		}
+		put(IPlankFence, 7, 4)
+		put(IPlankFence, 8, 4)
+		gate := put(IGateKit, 9, 4)
+		gate.Stage = 1
+		w.setBlock(gate, -1)
+		put(IIronRailing, 10, 4)
+		put(IIronRailing, 11, 4)
+		for x := 0; x <= 6; x++ {
+			put(IPicketFence, x, 8)
+		}
+		for y := 6; y <= 10; y++ {
+			if y != 8 {
+				put(IPicketFence, 3, y)
+			}
+		}
+		for x := 8; x <= 11; x++ {
+			put(IHurdle, x, 8)
+		}
+		put(IHutch, 1, 1)
+		tr := put(ITrough, 4, 2)
+		tr.Stage, tr.Items[ICarrot] = 8, 6
+		w.refreshPenPiece(tr)
+		ec := w.eco()
+		n := 0
+		for _, an := range append([]*Animal(nil), ec.Animals...) {
+			if n < 4 && an.alive() && (Species[an.Sp].Key == "rabbit" || Species[an.Sp].Key == "hedgehog") {
+				w.retireActorOf(an.ID)
+				ec.Capture(an.ID)
+				px, py := ox+1+n%2*7, oy+2
+				c := &Captive{Rec: an.ID, PenX: px, PenY: py, Since: w.Day(), Owner: p.ID}
+				w.Captives = append(w.Captives, c)
+				w.showCaptive(c)
+				n++
+			}
+		}
+		w.Teleport(p, m, float64((ox+6)*TS+TS/2), float64((oy+6)*TS+TS/2))
+		p.Dir = DirUp
+		g.Cam.init = false
+		ticks(60)
+		w.Messages = nil
+		shot("fb0_fences")
+		CurrentSeason = 3
+		ticks(2)
+		shot("fb1_fences_winter")
+		CurrentSeason = w.Season()
+		w.ToggleGate(p, gate)
+		ticks(2)
+		shot("fb2_gate_shut")
 	case "arts":
 		// a training post, and the journal's Arts page after some lessons
 		pd := NewPlayerData()

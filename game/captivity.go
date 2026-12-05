@@ -534,6 +534,9 @@ func penRoom(key string) float64 {
 // escapes: how an animal of a kind gets out of a pen of hurdles.
 func digsOut(key string) bool { return key == "rabbit" }
 
+// slipsThrough: small enough to get between rails or bars.
+func slipsThrough(key string) bool { return key == "rabbit" || key == "hedgehog" }
+
 // capturesDay: a day for every kept animal: food, water, shelter, room,
 // worry, escape, breeding, age.
 func (w *World) capturesDay() {
@@ -545,13 +548,12 @@ func (w *World) capturesDay() {
 	day := ec.Day
 	s := ec.season(day)
 	type pen struct {
-		tiles  []int
-		who    []*Captive
-		hutch  bool
-		water  bool
-		grass  int
-		hurdle bool
-		rotten int
+		tiles []int
+		who   []*Captive
+		hutch bool
+		water bool
+		grass int
+		weak  penWeak
 	}
 	pens := map[int]*pen{}
 	var order []int
@@ -576,7 +578,7 @@ func (w *World) capturesDay() {
 		p := pens[key]
 		if p == nil {
 			p = &pen{tiles: tiles}
-			_, p.hurdle, p.rotten = w.penFences(m, tiles)
+			_, p.weak = w.penFences(m, tiles)
 			p.hutch = len(w.penPieces(m, tiles, OHutch)) > 0
 			p.water = w.penWater(m, tiles)
 			p.grass = grassIn(m, tiles)
@@ -592,15 +594,22 @@ func (w *World) capturesDay() {
 		for _, c := range p.who {
 			an := ec.Animal(c.Rec)
 			sp := Species[an.Sp]
-			// escapes: diggers under hurdles, anything through a rotten panel
+			// escapes: by what the fences let through, and rotten panels
 			esc := 0.0
-			if p.hurdle && digsOut(sp.Key) {
+			how := "got out through a rotten panel"
+			if p.weak.dig && digsOut(sp.Key) {
 				esc += 0.08
+				how = "dug out under the fence"
 			}
-			if p.hurdle && sp.Key == "deer" {
-				esc += 0.2 // over the hurdles
+			if p.weak.gaps && slipsThrough(sp.Key) {
+				esc += 0.15
+				how = "slipped out between the rails"
 			}
-			if sp.Key == "boar" && (p.hurdle || p.rotten > 0) && w.amb().Chance(0.3+0.4*c.Stress) {
+			if sp.Key == "deer" && p.weak.jump > 0 {
+				esc += p.weak.jump // over the fence
+				how = "jumped the fence"
+			}
+			if sp.Key == "boar" && (p.weak.boar || p.weak.rotten > 0) && w.amb().Chance(0.3+0.4*c.Stress) {
 				w.boarAtTheFence(p.tiles)
 				if w.enclosure(m, c.PenX, c.PenY) == nil {
 					w.escape(c, an, "broken through the fence")
@@ -608,10 +617,10 @@ func (w *World) capturesDay() {
 					continue
 				}
 			}
-			esc += 0.06 * float64(p.rotten)
+			esc += 0.06 * float64(p.weak.rotten)
 			esc *= 0.5 + c.Stress
 			if w.amb().Chance(esc) {
-				w.escape(c, an, map[bool]string{true: "dug out under the hurdles", false: "got out through a rotten panel"}[digsOut(sp.Key) && p.hurdle])
+				w.escape(c, an, how)
 				gone = append(gone, c)
 				continue
 			}
@@ -811,7 +820,8 @@ func (w *World) penReport(m *Map, tx, ty int) []string {
 			}
 		}
 	}
-	_, hurdle, rotten := w.penFences(m, tiles)
+	_, weak := w.penFences(m, tiles)
+	rotten := weak.rotten
 	lines := []string{fmt.Sprintf("An enclosure of %d tiles, %d of grass.", len(tiles), grassIn(m, tiles))}
 	var needs []string
 	if len(w.penPieces(m, tiles, OHutch)) == 0 {
@@ -829,9 +839,7 @@ func (w *World) penReport(m *Map, tx, ty int) []string {
 	if rotten > 0 {
 		needs = append(needs, fmt.Sprintf("%d rotten %s", rotten, plural(rotten, "panel", "panels")))
 	}
-	if hurdle {
-		needs = append(needs, "hurdles a rabbit could dig under")
-	}
+	needs = append(needs, weak.words()...)
 	if len(needs) > 0 {
 		lines = append(lines, "Wanting: "+strings.Join(needs, "; ")+".")
 	}
