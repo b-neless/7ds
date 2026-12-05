@@ -476,3 +476,100 @@ func TestBait(t *testing.T) {
 		t.Fatalf("worms in a pocket (%d left) kept as well as in a tin (%d)", loose, tinned)
 	}
 }
+
+// Strike and reel: the float goes under and you must strike in time or
+// it's gone; hooked, you reel while it rests and ease off when it runs,
+// and it comes to the bank; reel hard through a big pike's runs and the
+// line snaps, and the pike is still in the river. Simple fishing plays it
+// out for you.
+func TestStrikeAndReel(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	g.Set.SimpleFishing = false
+	s := w.ObjectsOf(w.Over, OFishSpot)[0]
+	sx, sy := s.SpotPos(0)
+	w.Teleport(p, w.Over, sx, sy)
+	p.Dir = DirRight
+	if dirOfSpot(s) < 0 {
+		p.Dir = DirLeft
+	}
+	p.Inv.Add(IWorm, 400)
+	frame := func(strike bool) {
+		if strike {
+			g.In.SetAction(e.AInteract, true)
+		}
+		g.updatePlayer(1.0/60, false)
+		g.In.EndTick()
+		g.In.SetAction(e.AInteract, false)
+	}
+	bite := func() bool {
+		for i := 0; i < 300; i++ {
+			g.fishT = 0.0001
+			frame(false)
+			if g.fight != nil {
+				return true
+			}
+		}
+		return false
+	}
+	if !bite() {
+		t.Fatal("three hundred casts and never a bite")
+	}
+	ec := w.eco()
+	f := g.fight
+	before := ec.Regions[f.Cast.Region].Fish[f.Fi].hookable(Fishes[f.Fi])
+	for i := 0; i < 200 && g.fight != nil; i++ {
+		frame(false) // watching the float go under and doing nothing
+	}
+	if g.fight != nil || ec.Regions[f.Cast.Region].Fish[f.Fi].hookable(Fishes[f.Fi]) != before {
+		t.Fatal("a missed bite should leave the fish where it was")
+	}
+	// strike and play it properly
+	landed := 0
+	for tries := 0; tries < 6 && landed == 0; tries++ {
+		if !bite() {
+			t.Fatal("no bite")
+		}
+		frame(true)
+		if g.fight == nil || g.fight.Phase != fightPlay {
+			t.Fatal("striking didn't hook it")
+		}
+		bag := fishInBag(p)
+		for i := 0; i < 6000 && g.fight != nil; i++ {
+			p.St = p.MaxSt
+			frame(g.fight.Run <= 0 && g.fight.Tension < 0.75)
+		}
+		if g.fight != nil {
+			t.Fatal("a fight that never ends")
+		}
+		if fishInBag(p) == bag+1 {
+			landed++
+		}
+	}
+	if landed == 0 {
+		t.Fatal("played carefully, six fish and not one landed")
+	}
+	// haul a big pike in through its runs and the line goes
+	pike := fishIdx("pike")
+	c, _ := w.castFor(p, IWorm)
+	tx, ty, _ := w.fishTileAhead(p)
+	pk := ec.Regions[c.Region].Fish[pike].hookable(Fishes[pike])
+	g.fight = &fishFight{Phase: fightPlay, Cast: c, TX: tx, TY: ty, Bait: IWorm, Fi: pike, Oz: 420, Dist: 1, Tension: 0.35, Stam: 1}
+	for i := 0; i < 6000 && g.fight != nil; i++ {
+		p.St = p.MaxSt
+		frame(true)
+	}
+	if g.fight != nil || p.Inv.Count(IPike) > 0 || ec.Regions[c.Region].Fish[pike].hookable(Fishes[pike]) != pk {
+		t.Fatalf("hauling a big pike in by force: fight %v, pike in bag %d", g.fight != nil, p.Inv.Count(IPike))
+	}
+	// simple fishing never asks for a strike
+	g.Set.SimpleFishing = true
+	for i := 0; i < 50; i++ {
+		g.fishT = 0.0001
+		frame(false)
+		if g.fight != nil {
+			t.Fatal("simple fishing started a fight")
+		}
+	}
+}

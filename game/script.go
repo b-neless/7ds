@@ -966,6 +966,71 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.UI.open(&JournalMenu{tab: jtRumours})
 		ticks(4)
 		shot("ru2_rumours_page")
+	case "fishing":
+		// a line in the Wend, a bite, a fish on, and the bestiary page
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		g.Set.SimpleFishing = false
+		w.Clock = float64(int(w.Clock/1440))*1440 + 7*60
+		w.Weather.Kind, w.Weather.Forced, w.Weather.Rain = WClear, true, 0
+		bx, by, wx, _, ok := w.bankIn(0)
+		if !ok {
+			return fmt.Errorf("no bank")
+		}
+		x, y := tileCenter(bx, by)
+		w.Teleport(p, w.Over, x, y)
+		p.Dir = DirRight
+		if wx < bx {
+			p.Dir = DirLeft
+		}
+		g.Cam.init = false
+		p.Inv.Add(IWorm, 50)
+		ticks(30)
+		w.Messages = nil
+		shot("fi0_bank")
+		g.fishT = 30
+		ticks(30)
+		shot("fi1_float")
+		for i := 0; i < 400 && g.fight == nil; i++ {
+			g.fishT = 0.0001
+			ticks(1)
+		}
+		if g.fight == nil {
+			return fmt.Errorf("no bite")
+		}
+		shot("fi2_bite")
+		g.In.SetAction(e.AInteract, true)
+		ticks(1)
+		g.In.SetAction(e.AInteract, true)
+		for i := 0; i < 50 && g.fight != nil; i++ {
+			ticks(1)
+		}
+		shot("fi3_reeling")
+		for i := 0; i < 6000 && g.fight != nil; i++ {
+			g.In.SetAction(e.AInteract, g.fight.Run <= 0 && g.fight.Tension < 0.75)
+			p.St = p.MaxSt
+			ticks(1)
+		}
+		g.In.SetAction(e.AInteract, false)
+		ticks(2)
+		shot("fi4_landed")
+		for k, n := range p.P.Angling {
+			fmt.Println("landed:", k, n.Best, "oz")
+		}
+		g.UI.open(&JournalMenu{tab: jtBestiary})
+		ticks(2)
+		m := g.UI.top().(*JournalMenu)
+		for i, si := range m.beasts {
+			if si < 0 && w.fishNote(Fishes[-1-si].Key) != nil {
+				m.l.sel = i
+			}
+		}
+		ticks(2)
+		shot("fi5_bestiary")
 	case "hermit":
 		// a hermit's home at each stage
 		pd := NewPlayerData()

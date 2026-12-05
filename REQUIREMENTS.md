@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 42, Ongoing 4, Open 1261, Partial 972.
+Totals: Done 42, Ongoing 4, Open 1259, Partial 974.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -2680,10 +2680,10 @@ Totals: Done 42, Ongoing 4, Open 1261, Partial 972.
 | FISH | 7. Fishing bait | Done | Worms, grubs, bread paste, hackled flies, minnows, gudgeon, roach, crayfish and berries; each kind of fish takes its own; consumed on the hook (a fly lasts a fish or two); chosen in the bag |
 | FISH | 8. Gathering bait naturally | Partial | Worms after rain, grubs from rotten bark on the woodpiles (not in winter), paste from bread, flies from fleece, little fish netted from the shallows out of the real stock; no bait sellers yet |
 | FISH | 9. Bait condition | Partial | Live bait keeps in a bait tin and holds 60; loose, a pocketful of 10 that dries out and dies within days; paste sours in a day or two; spoiled bait turns to spoiled food; no bait merchants yet |
-| FISH | 10. Actual casting | Open |  |
+| FISH | 10. Actual casting | Partial | The float lands where your cast reaches: further out (into the deep) with practice, from any bank, a boat or a hole in the ice; line and float drawn on the water. No current, snags or tackle quality yet |
 | FISH | 11. Waiting for fish | Partial | A cast waits; some bite fast, some never: nothing is guaranteed |
 | FISH | 12. Fish behaviour | Partial | Takes depend on numbers, condition, light, season, rain, bright days, depth, ice and bait; no reaction to disturbance yet |
-| FISH | 13. Bites and reeling | Open |  |
+| FISH | 13. Bites and reeling | Partial | Float dips: strike within a moment; then reel against line tension while the fish runs and tires, by its kind and size; lines snap, hooks are thrown, runs break free; your stamina; a Simple option plays it for you. No rods or tackle with wear yet |
 | FISH | 14. Fish sizes | Done | Weights come from the stock's mean age and condition: hard-fished water gives younger, smaller fish; bests recorded in the bestiary |
 | FISH | 15. Legendary fish | Done | The Old King of the Wend: one persistent fish, gone once caught |
 | FISH | 16. Fishing skill | Partial | Fishing skill grows by practice: longer casts, more bites, fewer lost fish; NPC fishers learn from their own catches by reach, not a shared skill yet |

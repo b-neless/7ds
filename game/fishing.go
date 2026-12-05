@@ -146,27 +146,31 @@ func landChance(a *Actor, f *FishDef, oz int) float64 {
 	return clampF(p, 0.35, 0.98)
 }
 
-// resolveCast: the float dips, or it doesn't. Returns what was landed.
-func (w *World) resolveCast(a *Actor, bait ItemID) ItemID {
+// biteFor: the float sits, or something takes the bait. Returns the
+// cast, the water it went into and the kind that bit (-1: nothing).
+func (w *World) biteFor(a *Actor, bait ItemID) (FishCast, int, int, int) {
 	ec := w.eco()
 	c, ok := w.castFor(a, bait)
-	if !ok || ec == nil {
-		w.Float(a.Map, a.X, a.Y-36, "Nothing's biting.", 0xc0c0c0)
-		return INone
-	}
-	if !w.Rng.Chance(w.biteOdds(a, c)) {
+	tx, ty, _ := w.fishTileAhead(a)
+	if !ok || ec == nil || !w.Rng.Chance(w.biteOdds(a, c)) {
 		w.Float(a.Map, a.X, a.Y-36, pickAmb(w, "Nothing's biting.", "Not a nibble.", "The float sits still."), 0xc0c0c0)
 		if a.P != nil {
 			a.P.GrowSkill("fishing", 0.03)
 		}
-		return INone
+		return c, tx, ty, -1
 	}
-	fi := ec.HookFish(c, w.Rng)
+	return c, tx, ty, ec.HookFish(c, w.Rng)
+}
+
+// resolveCast: the simple way: a bite, and the odds of landing it, played
+// out at once. Returns what was landed.
+func (w *World) resolveCast(a *Actor, bait ItemID) ItemID {
+	c, _, _, fi := w.biteFor(a, bait)
 	if fi < 0 {
 		return INone
 	}
 	f := Fishes[fi]
-	age, oz := ec.FishSize(c.Region, fi, w.Rng)
+	age, oz := w.eco().FishSize(c.Region, fi, w.Rng)
 	if !w.Rng.Chance(landChance(a, f, oz)) {
 		msg := "It got away..."
 		if float64(oz) > f.AvgOz*2.5 && oz >= 48 {
@@ -180,7 +184,15 @@ func (w *World) resolveCast(a *Actor, bait ItemID) ItemID {
 		}
 		return INone
 	}
-	if ec.TakeFish(c.Region, fi, 1) == 0 {
+	return w.landFish(a, c, fi, oz, age, bait)
+}
+
+// landFish: a fish on the bank: out of its water and into your bag (or
+// keepnet), logged, and practice gained.
+func (w *World) landFish(a *Actor, c FishCast, fi, oz int, age float64, bait ItemID) ItemID {
+	ec := w.eco()
+	f := Fishes[fi]
+	if ec == nil || ec.TakeFish(c.Region, fi, 1) == 0 {
 		w.Float(a.Map, a.X, a.Y-36, "It got away...", 0xc0c0c0)
 		return INone
 	}

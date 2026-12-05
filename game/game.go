@@ -44,6 +44,7 @@ type Game struct {
 	Slot                 int
 	interact             *Interactable
 	fishT                float64
+	fight                *fishFight // a bite to strike, or a fish on the line (fight.go)
 	koT                  float64
 	portalCD             float64
 	Shot                 bool
@@ -521,23 +522,40 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 	mx, my := in.MoveVector()
 	moving := (mx != 0 || my != 0) && !busy && !a.Cb.Block
 	a.Moving = false
+	if g.fight != nil {
+		g.interact = nil
+		g.updateFight(dt)
+		return
+	}
 	if g.fishT > 0 {
+		g.interact = nil // the rod's in your hands
 		g.fishT -= dt
 		a.SetAnim(AnFish, HRod)
+		simple := g.Set == nil || g.Set.SimpleFishing
 		if moving || in.Pressed(e.ACancel) {
 			g.fishT = 0
 		} else if g.fishT <= 0 {
 			if w.legendBites(a) {
-				w.landLegend(a)
-				logCatch(a, ILegendPike, 1)
-				w.derbyCatch(a, ILegendPike, w.fishWeight(ILegendPike))
-				w.Sound("splash", a)
+				if simple {
+					w.landLegend(a)
+					logCatch(a, ILegendPike, 1)
+					w.derbyCatch(a, ILegendPike, w.fishWeight(ILegendPike))
+					w.Sound("splash", a)
+				} else {
+					tx, ty, _ := w.fishTileAhead(a)
+					g.startBite(a, FishCast{Region: -1}, tx, ty, INone, -1)
+				}
 				return
 			}
-			// a worm on the hook if you've one; what bites is one of the
-			// fish living in the water you cast into
-			if w.resolveCast(a, w.baitOn(a)) != INone {
-				w.Sound("splash", a)
+			// your bait on the hook; what bites is one of the fish living
+			// in the water you cast into
+			bait := w.baitOn(a)
+			if simple {
+				if w.resolveCast(a, bait) != INone {
+					w.Sound("splash", a)
+				}
+			} else if c, tx, ty, fi := w.biteFor(a, bait); fi >= 0 {
+				g.startBite(a, c, tx, ty, bait, fi)
 			}
 		}
 		return
@@ -1098,6 +1116,7 @@ func (g *Game) Draw(fb *Img) {
 		return
 	}
 	g.DrawWorld(fb)
+	g.drawFishing(fb)
 	g.drawRareOverlay(fb)
 	if g.fade > 0 {
 		// transitions fade the world only: the HUD and menus stay readable

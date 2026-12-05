@@ -10,34 +10,35 @@ import (
 )
 
 type Settings struct {
-	Fullscreen  bool
-	Scale       int
-	VSync       bool
-	FPSCap      int
-	Master      float64
-	Music       float64
-	Sfx         float64
-	Amb         float64
-	Shake       float64
-	ReduceFlash bool
-	NameTags    bool
-	TextSpeed   float64
-	DayLen      float64
-	FireSpread  bool
-	ShowFPS     bool
-	FlatCamera  bool // turn off the handheld-style camera perspective
-	Survival    int  // survival difficulty (SurvivalNames); default gentle
-	SurvivalSet bool
-	TextScale   int  // 1 or 2
-	ColorBlind  bool // add shapes to colour-coded markers
-	Captions    bool // show sound captions
-	SinEachRun  bool // require typing SIN again after every launch
-	AllowFinish bool // allow finishing downed people (off by default)
-	Population  int  // PopNames: 0 normal, 1 bustling, 2 quiet
-	Classic2D   bool // the old flat renderer, for very slow machines
-	Trees3D     bool // low-poly trees instead of painted ones
-	Bind        [e.NumActions][]int
-	path        string
+	Fullscreen    bool
+	Scale         int
+	VSync         bool
+	FPSCap        int
+	Master        float64
+	Music         float64
+	Sfx           float64
+	Amb           float64
+	Shake         float64
+	ReduceFlash   bool
+	NameTags      bool
+	TextSpeed     float64
+	DayLen        float64
+	FireSpread    bool
+	ShowFPS       bool
+	FlatCamera    bool // turn off the handheld-style camera perspective
+	Survival      int  // survival difficulty (SurvivalNames); default gentle
+	SurvivalSet   bool
+	TextScale     int  // 1 or 2
+	ColorBlind    bool // add shapes to colour-coded markers
+	Captions      bool // show sound captions
+	SinEachRun    bool // require typing SIN again after every launch
+	AllowFinish   bool // allow finishing downed people (off by default)
+	Population    int  // PopNames: 0 normal, 1 bustling, 2 quiet
+	Classic2D     bool // the old flat renderer, for very slow machines
+	Trees3D       bool // low-poly trees instead of painted ones
+	SimpleFishing bool // strike and reel automatically, by the odds
+	Bind          [e.NumActions][]int
+	path          string
 }
 
 // Windows virtual-key codes are used as the canonical key IDs.

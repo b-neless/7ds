@@ -1131,7 +1131,7 @@ var settingCats = []struct {
 	{"Graphics", []int{16, 9, 8, 23}},
 	{"Audio", []int{4, 5, 6, 7, 17}},
 	{"Interface", []int{10, 11, 21, 18}},
-	{"Gameplay", []int{13, 19, 20}},
+	{"Gameplay", []int{13, 19, 20, 24}},
 	{"Survival", []int{15}},
 	{"Simulation", []int{12, 22}},
 }
@@ -1161,6 +1161,7 @@ var settingDesc = map[int]string{
 	21: "Large text for speech, conversation, books, captions and notices.",
 	22: "How full the valley tends to be: settlers arrive or people move away.",
 	23: "Low-poly 3D trees instead of painted ones.",
+	24: "Strike and reel: strike when the float goes under, then reel and ease off as the fish runs. Simple: bites are struck and fish played for you, by the odds.",
 }
 
 func (m *SettingsMenu) Name() string { return "settings" }
@@ -1207,6 +1208,7 @@ func (m *SettingsMenu) Update(g *Game) bool {
 		"Text size: " + map[bool]string{true: "Large", false: "Standard"}[s.TextScale >= 2],
 		"Village population: " + PopNames[min(max(s.Population, 0), 2)],
 		"3D trees: " + onoff(s.Trees3D),
+		"Fishing: " + map[bool]string{true: "Simple (struck and reeled for you)", false: "Strike and reel"}[s.SimpleFishing],
 		"Back",
 	}
 	// split "Label: value" for the designed rows; show only this tab's rows
@@ -1336,6 +1338,8 @@ func (m *SettingsMenu) Update(g *Game) bool {
 			}
 		case 23:
 			s.Trees3D = !s.Trees3D
+		case 24:
+			s.SimpleFishing = !s.SimpleFishing
 		case 22:
 			// cycle Quiet <- Normal -> Bustling
 			order := []int{2, 0, 1}
