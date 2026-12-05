@@ -363,6 +363,9 @@ func (w *World) chooseActivity(a *Actor) {
 		act = w.washChores(a, blk)
 	}
 	if act == nil {
+		act = w.snowChores(a, blk)
+	}
+	if act == nil {
 		switch blk {
 		case ActSleep:
 			act = w.planSleep(a)

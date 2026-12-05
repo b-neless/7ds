@@ -240,3 +240,29 @@ func (w *World) washRain(a *Actor) bool {
 	w.SetActivity(a, w.planTakeIn(a, o, true))
 	return true
 }
+
+// Winter mornings: after a fall of snow someone from each house goes out
+// with the broom and clears the doorstep, once a morning.
+func (w *World) snowChores(a *Actor, blk ActKind) *Activity {
+	n := a.NPC
+	h := w.Hour()
+	if w.Season() != 3 || h < 7 || h >= 10.5 || isChild(a) || blk == ActSleep || blk == ActWork && !w.IsRestDay() || n.Home == nil || n.Companion {
+		return nil
+	}
+	b := n.Home
+	if len(b.Doors) == 0 || b.Map != w.Over || a.Map != w.Over || b.swept == w.today1() || w.Weather.Snow > 0.6 {
+		return nil
+	}
+	b.swept = w.today1()
+	ox, oy := b.Outside()
+	x, y := tileCenter(ox, oy)
+	return newAct(ActMorning, "clearing the snow from the step", goTo(b.Map, x, y), &Step{Kind: SFace, X: x, Y: y - 20},
+		useTick(AnSweep, HBroom, 10, func(w *World, a *Actor, dm float64) {
+			if w.amb().Chance(dm * 1.5) {
+				w.EmitAmb(a.Map, PDust, a.X+w.amb().FRange(-10, 10), a.Y, 2, 2, 0xf4f8fc)
+			}
+			if a.BubbleT <= 0 && w.amb().Chance(dm*0.03) {
+				a.Say(pickAmb(w, "More of it every morning.", "Mind the step, it's slippery.", "Cold enough for you?"), 2.2)
+			}
+		}, nil))
+}

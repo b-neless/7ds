@@ -201,6 +201,7 @@ type Building struct {
 	HearthLit   bool
 	Waiting     []*Actor
 	lastBell    int
+	swept       int // the morning its step was cleared of snow (day+1)
 	Orders      []*Order
 }
 
