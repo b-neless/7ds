@@ -72,6 +72,7 @@ EVERWOVEN stays medieval fantasy however many years pass, in every world. Civili
 - **Basics:** light combo ×3 (third hit stronger), hold for a charged heavy, dodge roll (i-frames, stamina), block (25% damage) with a 0.2 s parry window that staggers the attacker.
 - **Feedback:** hitstop, shake, flashes, knockback, damage numbers.
 - **Wolves:** circle, telegraph (crouch and a red "!"), lunge, recover, and flee when hurt. Hollow wolves never flee. The Alpha's lunge ends in a shockwave.
+- **Fighting styles:** five disciplines (Stone Root, Willow Step, Lantern Guard, Ember Veil, Hearth Brawling) change the rules above: block leak, block cost, knockback, parry window, roll cost, length and distance, counters, damage dealt and taken, wind and magic. Each technique has a proficiency threshold; its chance to come off rises from now-and-then to always over about fourteen points past it, scaled by fitness (wind, health, age). Styles are taught by villagers to a ceiling set by their own level and their trust in the student; practice past the ceiling runs at an eighth of the rate. Unpractised styles fade after twenty days to three fifths of the best ever reached. Villagers who know a style use it: they block, step aside and counter by level and fitness.
 - **Villagers** are knocked out, never killed. They recover injured and walk to the chapel to be healed. Hitting a villager is assault.
 
 ## Crime and the Wardens

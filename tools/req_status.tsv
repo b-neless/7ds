@@ -118,6 +118,46 @@ ZOO	Animal keepers	Done	The keeper waters, feeds from the park's feed bin and me
 ZOO	Keeper relationships	Partial	Animals fed by a keeper they know fret less; the keeper holds unpaid wages against you; no named bonds yet
 ZOO	Dangerous escaped animals	Partial	A boar breaks hurdles and gets out; led boars may break free and charge
 ZOO	Community response	Partial	A dangerous animal loose from a pen goes on the notice board and costs the owner standing; no organised hunt for it yet
+LEGACY	^6\. Fighting styles must be genuine	Partial	Five styles change real rules: roll cost, length and distance, guard leak, block cost and knockback, parry window, counters, damage dealt and taken, stamina and magic; no new stances or hotbar techniques yet
+LEGACY	^7\. Multiple martial disciplines	Partial	Five disciplines: defensive unarmed or staff (Stone Root), agile sword (Willow Step), protective guard (Lantern Guard), magic-assisted blade (Ember Veil), fists (Hearth Brawling); no spear, archery, mounted, dual-wield or heavy-weapon schools yet
+LEGACY	^8\. Every style has its own identity	Partial	Founder, origin, founding year, weapons, philosophy, lore, techniques, strengths, weaknesses, known practitioners, written record and lost techniques; no schools or derived styles yet
+LEGACY	^9\. Example fighting style — Stone Root	Done	Rooted Stance, Turning Stone (longer parry), Stone's Answer (counter after a block that staggers), Deep Breath (wind returns faster standing ground), Unmoved (no knockback); short roll; fists or staff only
+LEGACY	^10\. Example fighting style — Willow Step	Partial	Light Feet, Bending Reed, Cut from the Roll, Quick Hands, Willow's Dance; weak in heavy armour and wide open when winded; terrain doesn't restrict it yet; no distinct animations
+LEGACY	^11\. Example fighting style — Lantern Guard	Partial	Steady Light, Shield Wall (folk beside you take less while you block), Lantern Bash (shove from the guard), Watchman's Composure, Last Light; hits lighter; there are no shields and watchmen don't coordinate yet
+LEGACY	^12\. Example fighting style — Ember Veil	Done	Needs the ember affinity and a blade or staff; Warm Blade, Kindle (a charged strike sets the weapon burning, costs magic), Veil of Sparks, Ash Step, Heart of Coals; weak when drained of magic; affinity alone teaches nothing
+LEGACY	^13\. Individual techniques	Partial	Techniques with prerequisites (proficiency), costs (wind, magic), reliability that grows with practice and falls with fatigue; no environmental limits or per-technique recovery
+LEGACY	^14\. Active and passive techniques	Partial	Active: Lantern Bash (strike from the guard), Kindle (charged strike), Cut from the Roll; the rest passive; not on the hotbar
+LEGACY	^15\. Fighting style mastery	Done	Nine ranks from aware of it to able to make it their own; a technique just reached comes off now and then, every time once practised
+LEGACY	^16\. Skills versus physical capability	Partial	Proficiency is scaled by wind, health and age (an old master keeps the knowledge, loses the legs); strength (Vigor) and equipment count; no coordination stat
+LEGACY	^17\. Fighting style compatibility	Partial	Several styles per person; you choose which to fight in, and it applies only with the weapon it suits; no combined styles
+LEGACY	^18\. No universally superior	Partial	Each style has a real weakness in the rules (short roll, exposed when winded, lighter blows, magic-hungry, fists only); no balance tournament measured yet
+LEGACY	^19\. Fighting styles influence NPC behaviour	Partial	Villagers who know a style block, step aside, counter and strike harder by their level and fitness; their tactical choices don't yet change with style
+LEGACY	^20\. Distinctive fighting animations	Partial	Existing block, dodge and heavy animations, sparks and embers for the Ember Veil; no style-specific sprite sets yet
+LEGACY	^21\. Actual masters exist	Done	Seeded at the start: the captain and the watch (Lantern Guard), the priest (Stone Root, from a fell monastery), a villager with a past on the high road (Willow Step, kept quiet), tavern regulars (Hearth Brawling)
+LEGACY	^22\. Masters possess genuine histories	Done	Each has who taught them and how, in their own words; later practitioners come only from lessons, a parent or a friend who teaches them
+LEGACY	^23\. Finding a teacher	Partial	Ask villagers who could teach you; family and close friends know the secret ones; a treatise for the art nobody here knows; no travelling teachers, schools or demonstrations yet
+LEGACY	^24\. Teachers can refuse	Done	Refusals for work, the hour, illness, distrust, your notoriety against their beliefs, missing affinity, no fee, unwillingness, once a day, too tired
+LEGACY	^25\. Different teaching philosophies	Partial	Discipline, protection, coin, company and fire shape refusals, fees and how lessons begin; one philosophy per style rather than per teacher
+LEGACY	^26\. Establishing trust	Done	Trust grows with lessons and more with lessons on consecutive days and sparring; how far a teacher will take you follows their trust
+LEGACY	^27\. Structured training	Partial	Hour-long lessons, a buildable training post, sparring, real fights; cost time and wind; no study or meditation yet
+LEGACY	^28\. Sparring	Done	Agreed bouts to a yield, practice for both, the teacher's comments after a bout with their own student
+LEGACY	^29\. Teachers observe progress	Done	Feedback from the real state: your rank, wind, fatigue, how much the lesson took, idleness, aptitude, the next technique within reach, all they can show
+LEGACY	^30\. Individual student aptitude	Done	Hidden aptitude per person and style, teacher quality, fitness and practice set the pace; a slow learner still gets there
+LEGACY	^31\. Apprentices may surpass	Done	The teacher notices once; generous or fond teachers are proud, others bristle and remember
+LEGACY	^32\. Multiple teachers	Partial	Different teachers for different styles; one teacher per style; teachers don't argue philosophy yet
+LEGACY	^33\. Teacher-student relationships	Partial	After six lessons the teacher calls you their student; affection and respect grow; no visits or funerals specific to it yet
+LEGACY	^34\. Interrupted apprenticeships	Done	What you learnt stays; unpractised it fades after twenty days, never below three fifths of your best; the teacher remarks on it; you pick up where you left off
+LEGACY	^35\. A master's death	Done	Students keep what they had; techniques nobody living knows are announced lost; a student keeps a fragment of the last thing they were shown, and a committed one makes working it out their ambition
+LEGACY	^44\. Secret techniques	Partial	A master can keep their art secret, owning up only to friends; no secret individual techniques yet
+LEGACY	^45\. Rediscovering forgotten	Done	Lost techniques are recorded; someone practising past what they were taught can work one out again, and it's posted and chronicled
+LEGACY	^58\. Knowledge is individually possessed	Partial	Fighting arts are held person by person and die with them; other knowledge is still largely shared
+LEGACY	^59\. Books provide knowledge	Partial	Cinderhand's treatise teaches the Ember Veil's forms to the fire-touched as far as its pages go, and practice does the rest
+LEGACY	^61\. Exceptional natural aptitude	Partial	Hidden aptitude per fighting style (0.6 to 1.4)
+LEGACY	^62\. Potential does not guarantee	Partial	Aptitude only sets the pace; nothing comes without lessons and practice
+LEGACY	^63\. Discovering talent	Partial	A teacher tells you after the first lesson, and now and then later, if it comes easily or hard
+LEGACY	^65\. Forgetting and skill deterioration	Partial	Fighting arts fade unpractised to a floor; other skills don't yet
+LEGACY	^87\. Ask about fighting styles	Partial	"Who could teach me to fight?": villagers name who practises what and what they're like as teachers
+LEGACY	^88\. Ask for instruction	Partial	Lessons in fighting arts and fishing; not other trades yet
 *	bestiar|encyclopa	Partial	Bestiary journal tab for wildlife; no historical encyclopaedia yet
 *	animal|wildlife|ecosystem|extinct	Partial	Persistent ecology of 8 species with homes, breeding, food webs, extinction, bestiary (see ECO)
 *	domestic|breeding|livestock	Partial	Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do

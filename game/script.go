@@ -1155,6 +1155,65 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		w.Messages = nil
 		shot("pe0_pen")
 		fmt.Println(strings.Join(w.penReport(m, px+1, py+1), " | "))
+	case "arts":
+		// a training post, and the journal's Arts page after some lessons
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		w.Clock = float64(int(w.Clock/1440))*1440 + 11*60
+		w.Weather.Kind, w.Weather.Forced, w.Weather.Rain = WClear, true, 0
+		rhea := w.ByName["Captain Rhea Stonehart"]
+		rhea.NPC.R(p.ID).Aff = 30
+		lantern := styleByKey("lantern")
+		for d := 0; d < 12; d++ {
+			p.St, p.HP = p.MaxSt, p.MaxHP
+			fmt.Println(g.TakeLesson(rhea, lantern))
+			w.Clock = g.skipTo
+			g.skipTo = 0
+			g.skipDone()
+			fmt.Println(w.Messages[len(w.Messages)-1].Text)
+			w.Clock = float64(int(w.Clock/1440)+1)*1440 + 11*60
+		}
+		for _, a := range w.Actors {
+			if a.NPC != nil && a.Kind == KNPC && a.NPC.Role == RoleInnkeeper {
+				fmt.Println(w.AskAboutTeachers(a))
+			}
+		}
+		m := w.Over
+		px, py, found := 0, 0, false
+		for y := 40; y < m.H-10 && !found; y++ {
+			for x := 40; x < m.W-12 && !found; x++ {
+				ok := true
+				for yy := y - 2; yy <= y+2 && ok; yy++ {
+					for xx := x - 3; xx <= x+3 && ok; xx++ {
+						ok = m.At(xx, yy) == TGrass && m.Walkable(xx, yy) && m.BldAt(xx, yy) < 0 && w.objAtTile(m, xx, yy) == nil && !w.objAt(m, xx, yy)
+					}
+				}
+				if ok {
+					px, py, found = x, y, true
+				}
+			}
+		}
+		if !found {
+			return fmt.Errorf("no room")
+		}
+		w.makePenPiece(m, ITrainingPost, px+1, py)
+		w.Teleport(p, m, float64(px*TS+TS/2), float64(py*TS+TS/2))
+		p.Dir = DirRight
+		p.St, p.HP = p.MaxSt, p.MaxHP
+		g.Cam.init = false
+		ticks(30)
+		w.Messages = nil
+		shot("ar0_post")
+		jm := &JournalMenu{tab: jtArts}
+		g.UI.open(jm)
+		ticks(2)
+		jm.l.sel = 1
+		ticks(1)
+		shot("ar1_arts")
 	case "hermit":
 		// a hermit's home at each stage
 		pd := NewPlayerData()

@@ -359,11 +359,12 @@ const (
 	OLiveTrap
 	OParkSign
 	OFeedBin
+	OTrainingPost
 	NumObjKinds
 )
 
 var objNames = map[ObjKind]string{
-	OForage: "Forage", OMailbox: "Post box", OShrine: "Wayside shrine", OSnare: "Snare", OHive: "Beehive", OSnowman: "Snowman", OTreasure: "Turned earth", OCrock: "Preserving crock", OBrewBarrel: "Brewing barrel", OLostRing: "Something glinting", OCatTree: "A cat up a tree", OTrophy: "Trophy", OCarcass: "Carcass", OBedroll: "Bedroll", OScarecrow: "Scarecrow", OCrow: "Crow", OStick: "Stick", OFishTrap: "Fish trap", OWashstand: "Washstand", OBathtub: "Bathtub", OIceHole: "Ice hole", OWashLine: "Washing line", OWorm: "Earthworm", OAnimalHome: "Burrow", OShelter: "Shelter", OPond: "Stew pond", OFishTub: "Fish tub", OGate: "Gate", OTrough: "Trough", OHutch: "Hutch", OLiveTrap: "Box trap", OParkSign: "Park sign", OFeedBin: "Feed bin",
+	OForage: "Forage", OMailbox: "Post box", OShrine: "Wayside shrine", OSnare: "Snare", OHive: "Beehive", OSnowman: "Snowman", OTreasure: "Turned earth", OCrock: "Preserving crock", OBrewBarrel: "Brewing barrel", OLostRing: "Something glinting", OCatTree: "A cat up a tree", OTrophy: "Trophy", OCarcass: "Carcass", OBedroll: "Bedroll", OScarecrow: "Scarecrow", OCrow: "Crow", OStick: "Stick", OFishTrap: "Fish trap", OWashstand: "Washstand", OBathtub: "Bathtub", OIceHole: "Ice hole", OWashLine: "Washing line", OWorm: "Earthworm", OAnimalHome: "Burrow", OShelter: "Shelter", OPond: "Stew pond", OFishTub: "Fish tub", OGate: "Gate", OTrough: "Trough", OHutch: "Hutch", OLiveTrap: "Box trap", OParkSign: "Park sign", OFeedBin: "Feed bin", OTrainingPost: "Training post",
 	OTree: "Tree", OBush: "Bush", ORock: "Boulder", OOre: "Ore vein", OStump: "Stump", OWell: "Well", OStall: "Market stall",
 	OCrate: "Crate", OBarrel: "Barrel", OBench: "Bench", OSign: "Signpost", ONotice: "Notice board", ODummy: "Training dummy",
 	OBed: "Bed", OTable: "Table", OChair: "Chair", OStool: "Stool", OCounter: "Counter", OKeg: "Keg", OHearth: "Hearth",
@@ -553,6 +554,10 @@ type World struct {
 	AnglerLog      map[int]map[string]int // fish each villager has landed, by kind
 	Captives       []*Captive             // wild animals in keeping (captivity.go)
 	Park           *Park                  // your animal park (zoo.go)
+	Martial        map[int]*Practice      // villagers' fighting styles (martial.go)
+	MastersSeeded  bool
+	StyleLost      map[string]float64 // the most anyone living knows of each style
+	LostTech       map[string]bool    // techniques nobody living knows, "style:tech"
 	NextPondID     int
 	NextDwellID    int
 	NextLID        int

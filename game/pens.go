@@ -182,6 +182,8 @@ func (w *World) makePenPiece(m *Map, id ItemID, tx, ty int) *Object {
 	case IFeedBin:
 		o = w.put(m, OFeedBin, tx, ty, 1, 1, single(PaintFeedBin(), 10, 19))
 		o.Items = map[ItemID]int{}
+	case ITrainingPost:
+		o = w.put(m, OTrainingPost, tx, ty, 1, 1, single(PaintTrainingPost(), 8, 33))
 	default:
 		return nil
 	}

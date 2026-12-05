@@ -12,28 +12,32 @@ import (
 // knockback, stagger and telegraphed enemy attacks.
 
 type Combat struct {
-	AtkT     float64
-	AtkDur   float64
-	Combo    int
-	ComboT   float64
-	Heavy    bool
-	Charge   float64
-	Charging bool
-	Dodge    float64
-	DX, DY   float64
-	Block    bool
-	BlockT   float64
-	Stagger  float64
-	CD       float64
-	CD2      float64
-	Hit      map[*Actor]bool
-	HitObj   map[*Object]bool
-	SinceHit float64
-	Buffer   float64
-	KBX, KBY float64
-	Slow     float64
-	Stun     float64
-	Spar     *Actor
+	AtkT      float64
+	AtkDur    float64
+	Combo     int
+	ComboT    float64
+	Heavy     bool
+	Charge    float64
+	Charging  bool
+	Dodge     float64
+	DX, DY    float64
+	Block     bool
+	BlockT    float64
+	Stagger   float64
+	CD        float64
+	CD2       float64
+	Hit       map[*Actor]bool
+	HitObj    map[*Object]bool
+	SinceHit  float64
+	Buffer    float64
+	KBX, KBY  float64
+	Slow      float64
+	Stun      float64
+	Spar      *Actor
+	Riposte   float64 // Stone's Answer: a hard strike back after a block (martial.go)
+	RollCut   float64 // Cut from the Roll
+	KindleT   float64 // Kindle: a burning weapon
+	LastLight int     // the day Last Light last held
 }
 
 func (w *World) applyKnockback(a *Actor, dt float64) {
@@ -66,10 +70,14 @@ func (g *Game) updatePlayerCombat(a *Actor, dt float64) {
 	cb.CD2 = math.Max(0, cb.CD2-dt)
 	cb.ComboT = math.Max(0, cb.ComboT-dt)
 	cb.Buffer = math.Max(0, cb.Buffer-dt)
+	cb.Riposte = math.Max(0, cb.Riposte-dt)
+	cb.RollCut = math.Max(0, cb.RollCut-dt)
+	cb.KindleT = math.Max(0, cb.KindleT-dt)
 	if cb.Stun > 0 {
 		cb.Stun -= dt
 		return
 	}
+	dst, dif, ddist := w.dodgeCost(a)
 	// dodge roll
 	if cb.Dodge > 0 {
 		cb.Dodge -= dt
@@ -77,14 +85,18 @@ func (g *Game) updatePlayerCombat(a *Actor, dt float64) {
 		if a.P.Race == Sylph {
 			sp = 270
 		}
+		sp *= ddist
 		w.moveBy(a, cb.DX*sp*dt, cb.DY*sp*dt)
 		a.Iframe = math.Max(a.Iframe, 0.02)
 		if cb.Dodge <= 0 {
 			a.AnimLock = 0
+			if w.tech(a, "willow", "cut") {
+				cb.RollCut = 0.45 // strike as you come up
+			}
 		}
 		return
 	}
-	if in.Pressed(e.ADodge) && a.St >= 18 && cb.AtkT <= 0 {
+	if in.Pressed(e.ADodge) && a.St >= dst && cb.AtkT <= 0 {
 		in.Consume(e.ADodge)
 		mx, my := in.MoveVector()
 		if mx == 0 && my == 0 {
@@ -93,11 +105,14 @@ func (g *Game) updatePlayerCombat(a *Actor, dt float64) {
 		l := math.Hypot(mx, my)
 		cb.DX, cb.DY = mx/l, my/l
 		cb.Dodge = 0.3
-		a.Iframe = 0.26
-		a.St -= 18
+		a.Iframe = dif
+		a.St -= dst
 		a.PlayAnim(AnDodge, HNone, 0.3)
 		w.Sound("whoosh", a)
 		w.Emit(a.Map, PDust, a.X, a.Y, 2, 5, 0xd8c8a8)
+		if w.tech(a, "ember", "ash") {
+			w.emberTrail(a)
+		}
 		return
 	}
 	// blocking
@@ -105,6 +120,11 @@ func (g *Game) updatePlayerCombat(a *Actor, dt float64) {
 	if cb.Block {
 		cb.BlockT += dt
 		a.PlayAnim(AnBlock, wp.Held, 0.05)
+		if in.Pressed(e.AAttack) && a.St >= 15 && w.tech(a, "lantern", "bash") {
+			in.Consume(e.AAttack)
+			w.lanternBash(a)
+			return
+		}
 	} else {
 		cb.BlockT = 0
 	}
@@ -163,6 +183,13 @@ func (g *Game) startAttack(a *Actor, wp *Weapon, heavy bool) {
 	dur := 0.32 / wp.Speed
 	if heavy {
 		dur = 0.5 / wp.Speed
+		if a.P != nil && a.MP >= 12 && w.tech(a, "ember", "kindle") {
+			a.MP -= 12
+			cb.KindleT = 8 // the blade takes fire
+			w.Emit(a.Map, PMagic, a.X, a.Y-14, 10, 12, 0xff8a30)
+		}
+	} else if w.tech(a, "willow", "hands") {
+		dur *= 0.85
 	}
 	cb.AtkT, cb.AtkDur, cb.Heavy = dur, dur, heavy
 	cb.Hit = map[*Actor]bool{}
@@ -210,6 +237,22 @@ func (w *World) meleeSweep(a *Actor, wp *Weapon, heavy bool) {
 		}
 		cb.Hit[t] = true
 		dmg := wp.Dmg * (1 + a.P.Vigor/45) * a.P.ArmFactor() * a.P.racePowerDamageDealt() * wearFactor(a) * a.P.DrinkDamage()
+		dmg *= w.styleDamageDealt(a, heavy)
+		if w.tech(a, "ember", "warm") {
+			dmg += 2
+		}
+		if cb.KindleT > 0 {
+			dmg *= 1.4
+			w.Emit(t.Map, PMagic, t.X, t.Y-14, 8, 8, 0xff8a30)
+		}
+		answer := cb.Riposte > 0
+		cb.Riposte, cb.RollCut = 0, 0
+		if w.tech(a, "ember", "coals") {
+			a.MP = math.Min(a.MaxMP, a.MP+3) // Heart of Coals: the fight feeds the fire
+		}
+		if s := w.activeStyle(a); s != nil && t.Cb.Spar == nil && (t.Mon != nil || t.NPC != nil) {
+			w.practise(a, s.Key, 0.03) // a real fight teaches
+		}
 		w.wearHit(a, heavy)
 		if a.Big {
 			dmg *= 1.2
@@ -225,6 +268,9 @@ func (w *World) meleeSweep(a *Actor, wp *Weapon, heavy bool) {
 		}
 		hit := dmg * w.Rng.FRange(0.9, 1.1)
 		w.Damage(a, t, hit, ax, ay, kn, false)
+		if answer {
+			w.staggerFoe(t, 0.8)
+		}
 		w.racePowerOnHit(a, hit)
 	}
 	for _, o := range a.Map.Objects {
@@ -346,9 +392,21 @@ func (w *World) Damage(src, t *Actor, dmg, dx, dy, knock float64, magic bool) {
 	if t.Cart != nil || t.Boat != nil || t.Bug != nil {
 		return
 	}
+	// shield wall: a Lantern Guard blocking close by takes some of it
+	if src != nil && !magic {
+		dmg *= w.shieldWall(t)
+	}
+	// a villager who knows a style defends themselves with it
+	if t.NPC != nil && src != nil && !magic {
+		if d, done := w.npcDefend(src, t, dmg, dx, dy); done {
+			return
+		} else {
+			dmg = d
+		}
+	}
 	// blocking / parry
 	if t.P != nil && t.Cb.Block {
-		if t.Cb.BlockT < 0.2 && !magic {
+		if t.Cb.BlockT < w.parryWindow(t) && !magic {
 			w.Sound("parry", t)
 			w.Emit(t.Map, PSpark, t.X+dx*-8, t.Y-14, 12, 12, 0xffffff)
 			w.Hitstop = 6
@@ -364,10 +422,23 @@ func (w *World) Damage(src, t *Actor, dmg, dx, dy, knock float64, magic bool) {
 			w.Grow(t, "resolve", 0.15, w.ValorOf(src))
 			return
 		}
-		dmg *= 0.25
-		t.St = math.Max(0, t.St-12)
-		knock *= 0.3
+		through, stam, kk := w.styleBlock(t)
+		dmg *= through
+		t.St = math.Max(0, t.St-stam)
+		knock *= kk
 		w.Sound("block", t)
+		if w.tech(t, "stoneroot", "answer") {
+			t.Cb.Riposte = 0.8 // and now the answer
+		}
+		if src != nil && w.tech(t, "ember", "sparks") {
+			w.Damage(t, src, 4, -dx, -dy, 40, true)
+		}
+		if s := w.activeStyle(t); s != nil && src != nil && src.Cb.Spar == nil {
+			w.practise(t, s.Key, 0.02)
+		}
+	}
+	if w.tech(t, "stoneroot", "unmoved") {
+		knock = 0
 	}
 	if t.Mon != nil && t.Mon.Alpha {
 		knock *= 0.3
@@ -378,6 +449,7 @@ func (w *World) Damage(src, t *Actor, dmg, dx, dy, knock float64, magic bool) {
 	if src == w.Player && w.Admin.On(CheatOneHit) && t != w.Player {
 		dmg = t.HP + t.MaxHP
 	}
+	dmg *= w.styleDamageTaken(t)
 	if t.P != nil {
 		dmg *= raceDamageTaken(t, src)
 		if t.P.Equip[SlotCloak] == IRelicVeil && src != nil && src.Mon != nil && src.Mon.Corrupt {
@@ -388,6 +460,11 @@ func (w *World) Damage(src, t *Actor, dmg, dx, dy, knock float64, magic bool) {
 		if w.Admin.On(CheatGod) && t == w.Player {
 			dmg = 0
 		}
+	}
+	if t.HP-dmg <= 0 && t.Cb.LastLight != w.Day() && w.tech(t, "lantern", "lastlight") {
+		dmg = math.Max(0, t.HP-1) // the Last Light holds
+		t.Cb.LastLight = w.Day()
+		w.Float(t.Map, t.X, t.Y-48, "Last Light!", 0xffe080)
 	}
 	t.HP -= dmg
 	if t.P != nil {
@@ -556,6 +633,7 @@ func (w *World) NPCAttack(a, t *Actor) {
 			dmg = 26
 		}
 	}
+	dmg *= w.npcStyleStrike(a)
 	if l < 40 {
 		if t == w.Player && a.Cb.Spar == nil && a.NPC != nil && a.NPC.Role == RoleWarden {
 			dmg *= 0.6 // subdue, don't kill
@@ -616,6 +694,7 @@ func (w *World) endSpar(winner, loser *Actor) {
 		}
 	}
 	p.P.RankExam = false
+	w.sparLesson(p, npc, winner == p)
 }
 
 // ---------------------------------------------------------------------------

@@ -162,6 +162,7 @@ func (w *World) SpawnRoster() {
 			a.NPC.PatrolI = w.Rng.Intn(len(route))
 		}
 	}
+	w.seedMasters() // who already practises a fighting art, and how they came by it
 }
 
 func (w *World) buildingNamed(name string) *Building {

@@ -1917,7 +1917,7 @@ type JournalMenu struct {
 	checked   bool
 }
 
-var journalTabs = []string{"Quests", "People", "Calendar", "Cases", "Codex", "Bestiary", "Chronicle", "Rumours", "Family", "Deeds", "Letters"}
+var journalTabs = []string{"Quests", "People", "Calendar", "Cases", "Codex", "Bestiary", "Chronicle", "Rumours", "Family", "Deeds", "Letters", "Arts"}
 
 // journal tab indices
 const (
@@ -1932,9 +1932,10 @@ const (
 	jtFamily
 	jtDeeds
 	jtLetters
+	jtArts
 )
 
-const jtabW = 50
+const jtabW = 47
 
 func (m *JournalMenu) Name() string { return "journal" }
 func (m *JournalMenu) Update(g *Game) bool {
@@ -1964,8 +1965,13 @@ func (m *JournalMenu) Update(g *Game) bool {
 	}
 	m.l.items = m.rows(g)
 	m.l.x, m.l.y, m.l.w, m.l.rowH, m.l.max = 50, 70, 230, 12, 20
-	if m.l.update(g) == -2 {
+	switch r := m.l.update(g); {
+	case r == -2:
 		return true
+	case r >= 0 && m.tab == jtArts:
+		if s := g.W.chooseStyle(r); s != "" {
+			g.W.Toast(s, 0xffe0a0)
+		}
 	}
 	return false
 }
@@ -2083,6 +2089,8 @@ func (m *JournalMenu) rows(g *Game) []string {
 		}
 	case jtDeeds:
 		r = m.deedRows(w)
+	case jtArts:
+		r = w.artsRows()
 	case jtLetters:
 		m.letters = m.letters[:0]
 		pd := w.Player.P
@@ -2284,6 +2292,8 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 		}
 	case jtFamily:
 		m.drawFamily(g, fb, dx)
+	case jtArts:
+		w.drawArts(fb, m.l.sel, dx)
 	case jtLetters:
 		if n := len(w.postWaiting()); n > 0 {
 			fb.Text(dx, 72, fmt.Sprintf("%d unopened, waiting %s.", n, w.postWhere()), uiSel, 1)

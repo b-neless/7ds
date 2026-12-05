@@ -188,6 +188,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 |---|---|---|
 | Contextual interaction wheel (~20 options) + typed conversation | Done | Talk, say anything, day, rumours, trade, give, compliment, apologise, threaten, spar, lessons, directions, rent, quests, courtship |
 | Real-time melee: combos, heavy, dodge, block/parry, hitstop, knockback | Done | |
+| Fighting styles, masters and apprenticeships | Partial | Five styles that change real fighting rules, techniques learnt by degrees, masters with histories seeded in the valley, asking who teaches, refusals, philosophies, trust, hour-long lessons, a training post, sparring as a lesson, teacher feedback from the real state, hidden aptitude, surpassing a teacher, fading, villagers training each other, lost and rediscovered techniques, a treatise for the lost art, the journal's Arts page. Still to do: inventing styles, schools and monasteries, competitions and titles, style animations (TestFightingStyleMasters, TestStylesChangeTheFight, TestVillagersFightWithTheirStyle, TestLearningFromATeacher, TestMastersStudentsAndLoss, TestVillagersLearnFromEachOther, TestEmberTreatiseAndJournal) |
 | Weapon types | Done | Sword, greatsword, dagger, axe, pickaxe, hammer, war hammer, spear, staff, wand, bow, crossbow, fists, relic blade |
 | Innate magic: 6 affinities × 2 spells with environment effects and mastery | Done | |
 | Valor (Arcana+Vigor+Resolve), base/equipped/temporary, Insight readings with suppression | Done | |

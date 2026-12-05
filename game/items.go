@@ -214,6 +214,8 @@ const (
 	IHayeNet
 	ILedAnimal
 	IFeedBin
+	ITrainingPost
+	IEmberTreatise
 	NumItems
 )
 

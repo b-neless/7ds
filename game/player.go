@@ -87,6 +87,7 @@ type PlayerData struct {
 	LessonDay                                       int                   `json:",omitempty"` // the day the fisher last taught you
 	FishLessons                                     []string              `json:",omitempty"` // the kinds they've told you about
 	Cage                                            *Cage                 `json:",omitempty"` // a box trap you carry with an animal in it
+	Martial                                         *Practice             `json:",omitempty"` // your fighting styles (martial.go)
 	beastSeen                                       map[int32]bool
 	Injury                                          Injuries
 	Age                                             float64 // years
@@ -581,6 +582,11 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		}
 	case OFeedBin:
 		return "Open the feed bin"
+	case OTrainingPost:
+		if s := w.activeStyle(a); s != nil {
+			return "Practise your " + s.Name + " forms"
+		}
+		return "Hit the training post"
 	case OTrough:
 		return "Tend the trough"
 	case OHutch:
@@ -918,6 +924,8 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		}
 	case OGate:
 		return w.ToggleGate(a, o)
+	case OTrainingPost:
+		return "practise"
 	case OParkSign:
 		if o.Owner == a && w.Park != nil {
 			return "park"
@@ -1059,6 +1067,9 @@ func (w *World) updatePlayerStats(a *Actor, dt float64) {
 		wind := 1.0
 		if p.Hangover > 0 {
 			wind = 0.6
+		}
+		if !a.Moving || a.Cb.Block {
+			wind *= 1 + 0.5*w.techHold(a, "stoneroot", "breath") // Deep Breath: standing your ground
 		}
 		a.St = math.Min(a.MaxSt, a.St+dt*22*wind*w.mealStamina(a))
 	}

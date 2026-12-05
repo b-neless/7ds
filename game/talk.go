@@ -87,6 +87,20 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			add(fmt.Sprintf("Sell Gil %s the %s (%d coins)", a.Pet.PetName, stockNoun(a.Pet, w), stockPrice(a.Pet)), func() string { return w.SellStock(p, a) })
 		}
 	}
+	if !npc.Sleeping && n.Role != RoleChild {
+		add("Who could teach me to fight?", func() string { return w.AskAboutTeachers(npc) })
+	}
+	for _, s := range w.lessonOffers(npc) {
+		s := s
+		lbl := "Ask for a lesson in the " + s.Name
+		if s.Philosophy == "coin" {
+			lbl += " (8 coins)"
+		}
+		add(lbl, func() string { return g.TakeLesson(npc, s) })
+	}
+	if npc == w.Caravan && w.caravanHasTreatise() {
+		add(fmt.Sprintf("Buy a scorched old book (%d)", treatisePrice), func() string { return w.BuyTreatise(npc) })
+	}
 	if w.mayTeachFishing(npc) {
 		add("Fish beside "+firstName(npc.Name)+" and learn", func() string { return w.LearnFishing(npc) })
 	}

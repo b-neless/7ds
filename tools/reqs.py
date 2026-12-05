@@ -34,6 +34,7 @@ ORDER = [  # (file id, short key, when it was sent) in the order received
     ("0b2f545a", "LEGACY", "The Art of Living, Learning and Leaving a Legacy (martial arts, schools, hobbies, beauty, legacy)"),
     ("a1ef81eb", "FISH", "Complete fishing, aquatic ecosystems, animal interaction and companionship"),
     ("540b60b3", "ZOO", "Animal enclosures, zoos, wildlife parks, capture and animal management"),
+    ("fb6ae831", "WORLD", "The Complete Living World (conversation, individual magic, birds, carrying, building mode, survival, guilds, academies, continents)"),
 ]
 
 CHAT = [  # requests sent as chat messages rather than files

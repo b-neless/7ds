@@ -956,6 +956,8 @@ func (g *Game) doInteract(it *Interactable) {
 		g.UI.open(&TroughMenu{Trough: o})
 	case "park":
 		g.UI.open(&ParkMenu{Sign: o})
+	case "practise":
+		w.Toast(g.PractiseForms(), 0xffe0a0)
 	case "pond":
 		if p := w.pondOf(o); p != nil {
 			g.UI.open(&PondMenu{Pond: p})
@@ -987,6 +989,9 @@ func (g *Game) UseItem(id ItemID) {
 	switch {
 	case id == ITreasureMap:
 		w.Toast(w.ReadTreasureMap(a), 0xf0e0b0)
+		return
+	case id == IEmberTreatise:
+		w.Toast(g.ReadTreatise(), 0xffc080)
 		return
 	case id == ISpoiled:
 		w.Toast(w.Compost(a), 0xc8b890)
