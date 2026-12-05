@@ -879,7 +879,11 @@ func (m *Wheel) choose(g *Game, i int) bool {
 	if o.label == "Goodbye" {
 		return true
 	}
+	g.W.claim(m.NPC, VHonest)
 	reply := o.fn()
+	if strings.HasPrefix(o.label, "Ask about the theft") || o.label == "About the theft" {
+		reply += g.W.senseClaim(m.NPC)
+	}
 	m.opts = g.talkOptions(m.NPC)
 	if m.sel >= len(m.opts) {
 		m.sel = 0

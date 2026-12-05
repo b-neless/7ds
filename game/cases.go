@@ -620,6 +620,7 @@ func (w *World) AskAboutCase(cs *Case, npc *Actor) string {
 		cs.Asked = append(cs.Asked, npc.ID)
 	}
 	if npc.ID == cs.Culprit {
+		w.claim(npc, VLie)
 		return pickAmb(w, "Me? I was home all night. Ask anyone. ...Why are you looking at me like that?",
 			"A theft? Terrible. Terrible. I don't know anything about it. Excuse me.",
 			"I— no. Nothing. I saw nothing. I have to go.")
@@ -631,6 +632,7 @@ func (w *World) AskAboutCase(cs *Case, npc *Actor) string {
 		}
 		if cl.NeedsAff && npc.NPC.R(p.ID).Aff < 10 {
 			told = append(told, "I'd rather not talk about it. Not with you.")
+			w.claim(npc, VRefusal)
 			continue
 		}
 		cl.Found = true

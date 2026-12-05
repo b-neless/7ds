@@ -316,6 +316,7 @@ func (w *World) Understand(u *utter, npc *Actor) (Intent, *Actor) {
 // wares.
 func (w *World) Converse(npc *Actor, said string) (string, string) {
 	p := w.Player
+	w.claim(npc, VHonest)
 	theirs := w.mainTongue(npc)
 	if theirs == common || w.profOf(npc, common) >= 0.6 || npc.Sleeping {
 		return w.converseCore(npc, said)
@@ -338,6 +339,7 @@ func (w *World) Converse(npc *Actor, said string) (string, string) {
 		return reply, ""
 	case !limitedIntent(in, prof):
 		reply = pickStr(w, "I am sorry, I do not understand.", "Slower? I not understand.", "*shakes head, smiling* No. I do not know these words.")
+		w.claim(npc, VMisheard)
 	default:
 		reply, act = w.converseCore(npc, said)
 	}
@@ -376,6 +378,9 @@ func (w *World) converseCore(npc *Actor, said string) (string, string) {
 	say := func(s string) (string, string) { return w.voice(npc, s, in), "" }
 	if news := w.meetingNews(npc); news != "" {
 		return say(news) // first, about the meeting
+	}
+	if u.any("truthsense", "tell when people lie", "tell when someone lies", "hear lies", "sense lies", "sense a lie", "know when someone lies", "know when people lie", "detect lies", "hear a lie", "feel a lie") {
+		return say(w.truthsenseTalk(npc, u))
 	}
 	switch in {
 	case IMeet:
@@ -509,6 +514,9 @@ func (w *World) converseCore(npc *Actor, said string) (string, string) {
 	case IAboutPerson:
 		return say(w.aboutPerson(npc, who))
 	case IAboutMe:
+		if l, ok := w.politeLie(npc); ok {
+			return say(l)
+		}
 		return say(w.aboutPlayer(npc))
 	case IWherePlace:
 		name, x, y, _ := w.placeQuery(u)
@@ -544,6 +552,9 @@ func (w *World) converseCore(npc *Actor, said string) (string, string) {
 		}
 		return say(w.jobTalk(npc))
 	case IDoing:
+		if u.any("last night", "yesterday", "the night", "that night") {
+			return say(w.nightAccount(npc))
+		}
 		return say(w.dayReport(npc))
 	case IMood:
 		return say(w.moodTalk(npc))
@@ -579,6 +590,7 @@ func (w *World) converseCore(npc *Actor, said string) (string, string) {
 		return say(w.sicknessTalk(npc))
 	}
 	// not understood
+	w.claim(npc, VMisheard)
 	if child {
 		return say(pickStr(w, "Huh? You talk funny.", "I don't get it."))
 	}
@@ -765,6 +777,15 @@ func (w *World) whereIs(npc, who *Actor) string {
 	}
 	if who.Map == npc.Map && dist(who.X, who.Y, npc.X, npc.Y) < 9*TS {
 		return pickStr(w, fn+"'s right over there.", "Just there, look.", "Turn around!")
+	}
+	// out of sight: what they believe, which may not be so
+	if b, guess := w.believedPlace(npc, who); guess {
+		if w.BuildingAt(who.Map, who.X, who.Y) != b {
+			w.claim(npc, VMistaken)
+		} else {
+			w.claim(npc, VUnsure)
+		}
+		return pickStr(w, "At this hour? I'd think "+fn+"'s at "+b.Name+".", fn+" should be at "+b.Name+" about now.")
 	}
 	doing := ""
 	if wn.Act != nil {
@@ -1240,7 +1261,7 @@ func (m *TalkPanel) ask(g *Game, text string) bool {
 	m.log = append(m.log, "You: "+text)
 	reply, act := w.Converse(m.NPC, text)
 	if reply != "" {
-		m.log = append(m.log, firstName(m.NPC.Name)+": "+reply)
+		m.log = append(m.log, firstName(m.NPC.Name)+": "+reply+w.senseClaim(m.NPC))
 		m.NPC.Say(reply, 4)
 	}
 	if len(m.log) > 40 {

@@ -331,7 +331,7 @@ func (w *World) SpeakAloud(p *Actor, text string, vol int) (*Actor, []string) {
 	} else {
 		a.Say(reply, 4)
 	}
-	return a, append(log, firstName(a.Name)+": "+reply)
+	return a, append(log, firstName(a.Name)+": "+reply+w.senseClaim(a))
 }
 
 // ---- the bar at the bottom of the screen

@@ -44,6 +44,12 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Honesty, mistakes and Truthsense (new)
+- What villagers tell you is what they believe. Asked where someone is when they haven't seen them, a villager who doesn't live or work with them (or know them well) says where they ought to be at that hour, which can be wrong without being a lie.
+- Lies come only with a reason: a thief asked about the theft, or what they were doing last night; someone who dislikes you but fears you, or is the kind to smooth things over, asked what they think of you. A blunt one with no reason to lie says it straight.
+- Truthsense is a rare gift: the feel of a deliberate falsehood as it's spoken. It never tells you the truth itself. Practised, it also tells a sincere mistake, a guess, holding back, and someone who didn't follow you. It costs a little mana each time (with none, you feel nothing) and grows with use. The talk log marks what you sense; a lie gives a faint violet shimmer about the speaker.
+- Very few have it. In about two valleys in five, one villager does and keeps it quiet: they'll deny it to an acquaintance (a lie, if you could tell), own to it to a close friend, and teach a very close one over three sittings on different days. About one in fifty are born with it. It shows on your character sheet.
+
 Tongues, pilgrims and interpreters (new)
 - Hearthmoor speaks Common, and so does everyone in Thistledown; every other kingdom of the realm has its own tongue. Every ninth day a pilgrim from one of them comes up the east road and spends the day in the village, knowing only a little Common. They leave in the evening.
 - Talk with them and you understand what you can: the words you know come through and the rest is their own speech. The same word is always the same foreign word, so you can learn it by ear, and names always come through. With little shared tongue they follow a greeting, thanks, a goodbye or a simple question, and not much else.

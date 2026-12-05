@@ -550,8 +550,9 @@ type World struct {
 	Works          []*Work // the village's projects (see works.go)
 	Visit          *Visit  // a friend's call on the player this evening
 	Meetings       []*Meeting
-	Pilgrim        *Actor // a foreign pilgrim spending the day here
-	speechAct      string // what the last line spoken aloud asked of the game (#give, #shop)
+	Pilgrim        *Actor           // a foreign pilgrim spending the day here
+	said           map[int]Veracity // how each person's last statement stands (truthsense.go)
+	speechAct      string           // what the last line spoken aloud asked of the game (#give, #shop)
 	Snowballs      []*Snowball
 	Brawl          *Brawl      // a fight at the Kettle, if one's going
 	Happening      *Happening  // today's small trouble

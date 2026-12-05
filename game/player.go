@@ -102,6 +102,9 @@ type PlayerData struct {
 	CanUsed                                         int                `json:",omitempty"` // waterings gone from the can since it was last filled
 	Relief                                          float64            `json:",omitempty"` // how much you need a privy (0..100)
 	Langs                                           map[string]float64 `json:",omitempty"` // other tongues, how well (0..1)
+	Truthsense                                      float64            `json:",omitempty"` // the gift, and how practised (0: none)
+	TSKnown                                         bool               `json:",omitempty"` // you know who in the valley has it
+	TSLessons, TSLessonDay                          int                `json:",omitempty"`
 	warnRelief, warnRelief2                         bool
 	Spouse                                          int
 	Donated                                         int
@@ -311,6 +314,9 @@ func masteryUnlock(a Affinity, lvl int) string {
 
 // NewPlayer creates the player's actor from character creation choices.
 func (w *World) NewPlayer(name string, pd *PlayerData) *Actor {
+	if pd.Truthsense == 0 && truthsenseInnate(w.Seed, name) {
+		pd.Truthsense = 0.15 // born with it: one in fifty
+	}
 	a := &Actor{ID: w.NewID(), Name: name, Kind: KPlayer, Map: w.Over, Speed: 72, Inv: NewInv(), Size: 5, P: pd}
 	l := pd.Look
 	l.Race = pd.Race

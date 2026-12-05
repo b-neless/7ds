@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 125, Ongoing 4, Open 2095, Partial 1513.
+Totals: Done 129, Ongoing 4, Open 2091, Partial 1513.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -2904,14 +2904,14 @@ Totals: Done 125, Ongoing 4, Open 2095, Partial 1513.
 | WORLD | 23. Dialogue cannot override simulation rules | Partial | DS-style windows, HUD, dialogue, menus |
 | WORLD | 24. NPC dialogue quality testing | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | | **VOLUME III — DECEPTION, HONESTY AND TRUTHSENSE** | | |
-| WORLD | 25. NPCs can knowingly lie | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| WORLD | 26. Distinguish belief from objective truth | Open |  |
-| WORLD | 27. Truthsense magical ability | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| WORLD | 28. Truthsense limitations | Open |  |
-| WORLD | 29. Partial truth and ambiguity | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| WORLD | 30. Truthsense presentation | Open |  |
-| WORLD | 31. Truthsense rarity | Open |  |
-| WORLD | 32. NPC Truthsense practitioners | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| WORLD | 25. NPCs can knowingly lie | Partial | Lies arise only from motives: thieves deny the theft and lie about last night; hidden dislike behind fear or politeness; a practitioner denies the gift to acquaintances; most talk stays honest (TestTruthAndTruthsense); no lies about possessions, jobs or relationships yet |
+| WORLD | 26. Distinguish belief from objective truth | Partial | Each answer is marked against what's true and what the speaker believes (honest, lie, sincere mistake, guess, holding back, refusal, misunderstanding); out-of-sight whereabouts come from belief and can be wrong without being lies (TestTruthAndTruthsense); most other answers still draw on true state |
+| WORLD | 27. Truthsense magical ability | Done | Truthsense senses deliberate dishonesty in what you can understand, integrated with conversation, the speech bar and case questioning (truthsense.go, TestTruthAndTruthsense) |
+| WORLD | 28. Truthsense limitations | Done | It tells lies apart from sincere mistakes, guesses, holding back, refusals and misunderstandings, never reveals the truth, costs mana and fails without it (TestTruthAndTruthsense) |
+| WORLD | 29. Partial truth and ambiguity | Partial | Holding back and refusal are distinct from lies; mastery decides what is told apart, by fixed rules; few answers yet hold back without refusing |
+| WORLD | 30. Truthsense presentation | Done | A violet shimmer at the speaker and a note in the talk log; no list of secrets |
+| WORLD | 31. Truthsense rarity | Done | One in fifty born with it; a hidden practitioner in about two valleys in five who teaches only a very close friend; never given automatically (TestTruthAndTruthsense) |
+| WORLD | 32. NPC Truthsense practitioners | Partial | A villager may have it and keep it quiet, deny it to acquaintances and own to it to friends; no rulers' advisers or researchers, and nobody reacts to learning of it yet |
 | | **VOLUME IV — RARE MAGIC AND INDIVIDUAL SUPERNATURAL ABILITIES** | | |
 | WORLD | 33. Magic must remain uncommon | Partial | Innate magic: 6 affinities with environmental effects and mastery |
 | WORLD | 34. Magical potential versus magical proficiency | Partial | Innate magic: 6 affinities with environmental effects and mastery |
