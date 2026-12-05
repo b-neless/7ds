@@ -486,6 +486,11 @@ func (w *World) merchantLoop(_ *World, a *Actor) []*Step {
 func (w *World) priestLoop(_ *World, a *Actor) []*Step {
 	b := a.NPC.Work
 	h := w.Hour()
+	if w.IsRestDay() && h >= serviceStart-0.1 && h < serviceEnd-0.2 {
+		if st := w.sermonSteps(a); st != nil {
+			return st
+		}
+	}
 	if h >= 11.8 && h < 12.3 && w.Day() != b.lastBell {
 		b.lastBell = w.Day()
 		rope := w.objIn(b, OBellRope)

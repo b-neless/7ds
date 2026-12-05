@@ -359,6 +359,9 @@ func (w *World) chooseActivity(a *Actor) {
 			act = w.planCatWatch(a, h)
 		}
 	}
+	if act == nil && w.serviceTime() {
+		act = w.planService(a)
+	}
 	if act == nil {
 		act = w.washChores(a, blk)
 	}
@@ -420,6 +423,14 @@ func (w *World) reconsider(a *Actor) {
 	blk := n.BlockAt(h)
 	if w.washRain(a) {
 		return // the rain's caught the washing out
+	}
+	// the bell's gone for service: off to the chapel
+	if w.serviceTime() && cur.Label != "at the Restday service" && w.goesToService(a) {
+		switch cur.Kind {
+		case ActIdle, ActMorning, ActRelax, ActStroll, ActWander, ActSocial, ActTavern, ActPlay, ActRead, ActShop, ActLeisure:
+			cur.Done = true
+			return
+		}
 	}
 	// a wedding or a funeral to be at
 	if cur.Kind != ActCeremony && cur.Kind != ActFlee && cur.Kind != ActRespond && w.activeCeremonyFor(a) != nil {
@@ -712,6 +723,9 @@ func (w *World) ambientSocial(a *Actor) {
 	n := a.NPC
 	if (w.Tick+a.ID)%20 > 3 || a.Sleeping || n.Conv != nil || a.Talking != nil {
 		return
+	}
+	if n.Act != nil && (n.Act.Label == "at the Restday service" || n.Act.Label == "telling a tale by the fire") {
+		return // hush: not while Aldo's preaching, or in the middle of a tale
 	}
 	for _, b := range w.Actors {
 		if b == a || b.Map != a.Map || b.Removed || b.KO || b.Sleeping {

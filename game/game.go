@@ -368,6 +368,7 @@ func (w *World) Step(dt float64) {
 		w.floodTick()
 		w.taleTick()
 		w.fishRising()
+		w.serviceTick()
 	}
 	w.ceremoniesTick()
 	w.updateRare(dt)

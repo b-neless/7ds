@@ -514,6 +514,7 @@ type World struct {
 	lampMorn       int  // the morning they last went round to douse
 	crierDay       int  // the morning the news was last cried (day+1)
 	taleDay        int  // the evening a tale was last told by the Kettle fire (day+1)
+	serviceBellDay int  // the Restday the bell was rung for service (day+1)
 	LegendCaught   bool // the Old King of the Wend has been landed
 	LegendHung     bool // and hangs over the Kettle's bar
 	Crime          *CrimeState

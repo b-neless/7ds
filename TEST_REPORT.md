@@ -193,6 +193,7 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Fish rise far more at dusk than at noon | `TestFishRising` | **Passed** |
 | Some nights bring dreams, including of a dead friend and the flood; long summary lines wrap inside the panel | `TestDreams` | **Passed** |
 | An autumn evening at the Kettle: a regular tells a tale by the fire and you, listening, learn a piece of history | `TestFiresideTale` | **Passed** |
+| Restday: the bell rings, the chapel fills, Aldo preaches, and being there for the service steadies you; no service on working days | `TestRestdayService` | **Passed** |
 | No worms in winter | `TestNoWormsDry` | **Passed** |
 | A thrown stick flies, the dog fetches it back and is fonder of you; cats won't; not indoors | `TestFetch` | **Passed** |
 | Sitting on a bench and waiting until evening runs the world for nine hours; you stay seated and get hungrier | `TestWaitOnABench` | **Passed** |

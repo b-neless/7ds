@@ -47,6 +47,8 @@ type PlayerData struct {
 	Spoiled                                         map[ItemID]int     `json:",omitempty"` // went off since you last heard
 	HomeFire                                        float64            `json:",omitempty"` // game minutes the stove at home will burn
 	LanternDay                                      int                `json:",omitempty"` // the Longnight you lit your lantern (day+1)
+	ServiceDay                                      int                `json:",omitempty"` // the Restday you last sat through the service (day+1)
+	ServiceMins                                     int                `json:"-"`          // minutes in a pew at this service
 	Cabinet                                         map[ItemID]bool    `json:",omitempty"` // specimens given to the Archive's cabinet
 	ColdHomeDay                                     int                `json:",omitempty"` // told the house was cold (day+1)
 	Wear                                            map[ItemID]float64 `json:",omitempty"` // how worn each tool and weapon is (0 new, 1 worn out)

@@ -861,6 +861,30 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(2)
 		shot("l1_write_letter")
 		g.UI.reset()
+	case "service":
+		// Restday morning at the Chapel of the Dawn
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		w.Clock = float64(int(w.Clock/1440)+1)*1440 + 8.9*60
+		for !w.IsRestDay() {
+			w.Clock += 1440
+		}
+		w.SetWeather(WClear)
+		for w.Hour() < serviceStart+0.25 {
+			w.Step(1.0 / 60)
+		}
+		if ch := w.BuildingByKind(BChapel); ch != nil {
+			x, y := w.insidePoint(ch)
+			w.Teleport(p, ch.Map, x, y)
+			p.Dir = DirUp
+		}
+		g.Cam.init = false
+		ticks(60)
+		shot("sv1_restday_service")
 	case "tale":
 		// an autumn evening at the Kettle: a tale by the fire
 		pd := NewPlayerData()
