@@ -336,6 +336,7 @@ func (w *World) Step(dt float64) {
 	w.cartTrade(dm)
 	w.updateWildlife(dt)
 	w.updateBugs(dt)
+	w.updateHawk(dt)
 	w.updateSnowballs(dt)
 	w.updatePrints(dm)
 	if w.thunderIn > 0 {
@@ -377,6 +378,7 @@ func (w *World) Step(dt float64) {
 		w.meetingsTick()
 		w.pilgrimTick()
 		w.cuddleTick()
+		w.hawkMinute()
 		if int(w.Clock)%60 == 0 {
 			w.birdFoodTick()
 		}
@@ -1069,6 +1071,17 @@ func (g *Game) UseItem(id ItemID) {
 	switch {
 	case id == ITreasureMap:
 		w.Toast(w.ReadTreasureMap(a), 0xf0e0b0)
+		return
+	case id == IGauntlet:
+		if a.P.Hawk == nil || a.P.Hawk.Gone != "" {
+			msg := "You've no hawk to fly. The caravan master can bring a young one up from the Kingsbridge mews."
+			if a.P.Hawk != nil {
+				msg = a.P.Hawk.Name + " " + a.P.Hawk.Gone + ". " + msg
+			}
+			w.Toast(msg, 0xe0d0b0)
+			return
+		}
+		g.UI.open(&HawkMenu{})
 		return
 	case id == IEmberTreatise:
 		w.Toast(g.ReadTreatise(), 0xffc080)

@@ -192,6 +192,8 @@ func (w *World) makePenPiece(m *Map, id ItemID, tx, ty int) *Object {
 		o.Items = map[ItemID]int{}
 	case IBirdBath:
 		o = w.put(m, OBirdBath, tx, ty, 1, 1, single(PaintBirdBath(), 8, 17))
+	case IMewsKit:
+		o = w.put(m, OMews, tx, ty, 1, 1, single(PaintMews(), 17, 39))
 	case ILeanTo:
 		o = w.put(m, OLeanTo, tx, ty, 0, 0, single(PaintLeanTo(), 32, 48)) // you stand and sleep under it
 	default:

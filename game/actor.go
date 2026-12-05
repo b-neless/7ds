@@ -109,6 +109,7 @@ type Actor struct {
 	Pushing        *Actor    // the cart this actor is pushing
 	Wild           *Wildlife // a wild creature (game for hunting)
 	Bug            *Bug      // an insect
+	Hawk           *Hawk     // the player's hawk (falconry.go)
 	Riding         *Actor    // the horse the player sits on
 	outX, outY     float64   // last outdoor spot (where a horse is left)
 	printX         float64   // where the last footprint was left

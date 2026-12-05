@@ -668,6 +668,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.restoreDwellings()
 	w.seedKegs(w.BuildingByKind(BTavern), false) // an older save: the back room's ale goes into a cask
 	w.placePrivies()                             // (made with the world; an older one had none)
+	w.spawnHawk()                                // your hawk, from her record
 	es, err := sd.ecoData()
 	if err != nil {
 		return err

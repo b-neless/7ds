@@ -1647,6 +1647,17 @@ func RunScript(g *Game, name string, shot func(string)) error {
 			}
 			ticks(10)
 			shot("wi6_carrying")
+			w.SetDownLittle(p)
+			// a goshawk on the fist, then flying
+			p.Inv.Add(IGauntlet, 1)
+			p.Coins += 100
+			w.BuyHawk(1)
+			ticks(5)
+			shot("wi7_hawk_on_fist")
+			p.P.Hawk.Stage = 4
+			w.HawkDo("Cast her off")
+			ticks(40)
+			shot("wi8_hawk_flying")
 		}
 	case "build":
 		// build mode: the panel, a fence going up beside another, and a

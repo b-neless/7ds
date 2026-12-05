@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 136, Ongoing 4, Open 2081, Partial 1516.
+Totals: Done 136, Ongoing 4, Open 2080, Partial 1517.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -2958,7 +2958,7 @@ Totals: Done 136, Ongoing 4, Open 2081, Partial 1516.
 | WORLD | 73. Cutting down occupied trees | Done | Felling a tree with a nest destroys the nest and its eggs or chicks, told plainly; woodcutters who know a tree is in use often spare it for now (TestTreeNests) |
 | WORLD | 74. Finding nests | Partial | Look up into a tree with a nest, climb the tree to see it close, or look in a nest box; found nests go in the bird book; no abandoned-building or fallen-branch finds yet |
 | WORLD | 75. Bird cages and aviaries | Open |  |
-| WORLD | 76. Falconry | Open |  |
+| WORLD | 76. Falconry | Partial | A named hawk (kestrel or goshawk) with her own needs: manning, lure training, free flight, entering, recall shaped by training and hunger, hunting rabbits and giving up the kill, daily feeding or she leaves, a mews to rest in, a falconry skill (TestFalconry); no NPC falconers or other quarry yet |
 | WORLD | 77. Messenger birds | Partial | Named homing pigeons with home lofts in Thistledown and Kingsbridge carry letters along a real network (bird, courier by road, bird back), are swapped by the caravan, fed from a grain bin, weaken when hungry and can be lost in storms (TestPigeonPost); no training of young birds or ravens yet |
 | WORLD | 78. Bird migration | Done | Swallows, storks and cranes leave in autumn and return in spring, geese come for the winter, water birds leave frozen water for open water; the numbers really move between lands (TestBirdsKeepGoing) |
 | WORLD | 79. Bird calls | Partial | Ten new calls besides the blackbird, robin and owl; songs and calls come from the kinds really living where you stand, from the very bird in sight where there is one, by time of day and season (TestBirdsong); mountains and coasts have no birds of their own to hear yet |

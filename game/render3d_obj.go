@@ -250,7 +250,7 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 		if a.Map != m || a.Removed || a.Sleeping || a.CarriedBy != nil || a.X < X0 || a.X > X1 || a.Y < Z0 || a.Y > Z1 || g.hiddenInside(m, a.X, a.Y) {
 			continue
 		}
-		if a.Swimming || a.Boat != nil || a.InBoat != nil || a.Bug != nil {
+		if a.Swimming || a.Boat != nil || a.InBoat != nil || a.Bug != nil || a.Hawk != nil {
 			continue
 		}
 		sw := 10.0
@@ -343,6 +343,10 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 		}
 		if a.Bug != nil {
 			up += a.Bug.alt
+		}
+		if a.Hawk != nil {
+			up += a.Hawk.alt
+			opt.DepthBias = 0.01 // on the fist, or in the air: never behind whoever holds her
 		}
 		if a.Boat != nil {
 			oy = img.H/2 + 1

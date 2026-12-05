@@ -257,6 +257,8 @@ const (
 	ICrateKit
 	ICookingPot
 	IBasket
+	IGauntlet
+	IMewsKit
 	NumItems
 )
 

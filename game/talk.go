@@ -383,6 +383,12 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			return r
 		})
 	}
+	if npc == w.Caravan {
+		for k := range hawkKinds {
+			k := k
+			add(fmt.Sprintf("A young %s from the Kingsbridge mews (%d)", hawkKinds[k].Noun, hawkKinds[k].Price), func() string { return w.BuyHawk(k) })
+		}
+	}
 	if npc.Name == "Mira Venn" {
 		has := false
 		for _, t := range artifactTable {

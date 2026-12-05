@@ -44,6 +44,12 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Falconry (new)
+- With a falconer's glove (made at the bench from a deer hide), the caravan master will bring you a young hawk from the Kingsbridge mews: a kestrel, cheap and gentle, a learner's bird that hunts mice and brings you nothing but practice; or a goshawk, dear, nervous and slow to train, that takes rabbits. She has a name, and sits on your fist where everyone can see her.
+- She has to be made. Manning first: carry her on your fist through the day until she sits quiet. Then the lure, once a day, and never when she's fed: first on a line, then free. Once she comes back to the lure she can fly free; once she's come down to you on three different days she's entered, and will hunt.
+- Use the glove for what she needs next: feed her, swing the lure, cast her off or call her down, or put her in her mews (a yard piece) to rest. Flying free she wheels high over you; an entered goshawk stoops at a rabbit near you, and if she takes it she sits on the kill until you call her in and trade her a scrap for it. A full-fed hawk won't hunt and is slow to come down, and may leave; a sharp-set one comes readily.
+- She must be fed meat every day: unfed for days she flies off to fend for herself. Cast her off before she's trained to come back and she may simply go. Falconry is a skill that grows as you work with her.
+
 The pigeon post (new)
 - The Wardens keep a pigeon loft by their post. Write to a friend who has moved away from the valley: a Kingsbridge bird carries your letter home to Kingsbridge overnight, a courier takes it on along the roads to their town (as many days as the road is long), and their answer comes back by road to Kingsbridge and then on a Thistledown bird, home to the loft and into your post.
 - Homing birds only fly home, so each time the caravan comes it brings the Kingsbridge birds back up and takes the Thistledown birds down. With no Kingsbridge bird in the loft, your letter waits for the caravan.
