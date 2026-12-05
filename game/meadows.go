@@ -119,8 +119,18 @@ var bloomMask = [5][5]uint8{
 	{0, 3, 3, 3, 0},
 }
 
+// bloomSmall: a younger flower, 3x3.
+var bloomSmall = [3][3]uint8{
+	{0, 1, 0},
+	{1, 4, 3},
+	{0, 3, 0},
+}
+
 // bloomPixel paints flower-bed pixels: flowers on an 8x8 lattice with
-// alternate rows offset, each drawn from the tile its centre sits in.
+// alternate rows offset, each drawn from the tile its centre sits in. So
+// the beds don't read as wallpaper, each flower is nudged a pixel or so,
+// some are buds, some are a second colour, and gaps open up, more so at a
+// bed's ragged edge.
 func (g *gbake) bloomPixel(px, py int) (uint32, bool) {
 	if len(g.m.Bloom) == 0 || g.pal.Snowy {
 		return 0, false
@@ -143,7 +153,47 @@ func (g *gbake) bloomPixel(px, py int) (uint32, bool) {
 	if set == 0 || set == bloomDeepGrass {
 		return 0, false
 	}
-	mx, my := ox-2, oy-1
+	// the bed thins out towards its edge
+	tx, ty := ccx/AS, ccy/AS
+	edge := false
+	for _, d := range [4][2]int{{1, 0}, {-1, 0}, {0, 1}, {0, -1}} {
+		if g.m.bloomAt(tx+d[0], ty+d[1]) != set {
+			edge = true
+		}
+	}
+	gap := 0.05
+	if edge {
+		gap = 0.18
+	}
+	if e.Rnd01(col, row, g.sd+401) < gap {
+		if (ox == 0 || ox == 7) && oy == 4 {
+			return hx(g.pal.Grass[1]), true
+		}
+		return 0, false
+	}
+	jx := int(e.Rnd01(col, row, g.sd+402)*3) - 1
+	jy := int(e.Rnd01(col, row, g.sd+403)*2) - 0
+	if e.Rnd01(col, row, g.sd+404) < 0.08 {
+		// a bud: smaller, same colours
+		bx, by := ox-3-jx, oy-2-jy
+		if bx >= 0 && bx < 3 && by >= 0 && by < 3 {
+			if k := bloomSmall[by][bx]; k != 0 {
+				cs := bloomSets[set]
+				switch k {
+				case 3:
+					return hx(cs[1]), true
+				case 4:
+					return hx(0xf8d040), true
+				}
+				return hx(cs[0]), true
+			}
+		}
+		if by == 3 && bx == 1 {
+			return hx(g.pal.Grass[1]), true
+		}
+		return 0, false
+	}
+	mx, my := ox-2-jx, oy-1-jy
 	if my == 5 && mx >= 1 && mx <= 3 {
 		return hx(g.pal.Grass[1]), true // the little shadow under each flower
 	}
@@ -159,9 +209,11 @@ func (g *gbake) bloomPixel(px, py int) (uint32, bool) {
 		return 0, false
 	}
 	cs := bloomSets[set]
-	// a mixed bed: neighbouring flowers in a set alternate two shades
+	// a mixed bed: a few flowers of another colour among the rest
 	if set == 1 && (col+row)%3 == 0 {
 		cs = bloomSets[3]
+	} else if e.Rnd01(col, row, g.sd+405) < 0.12 {
+		cs = bloomSets[set%5+1]
 	}
 	switch k {
 	case 2:
