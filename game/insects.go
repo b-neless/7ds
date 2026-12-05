@@ -307,7 +307,7 @@ func (w *World) SwingNet(p *Actor) string {
 		}
 	}
 	if best == nil {
-		return ""
+		return w.NetShallows(p) // no insect: sweep the shallows for little fish
 	}
 	sp := &bugSpeciesList[best.Bug.Kind]
 	chance := 0.95 - sp.Wary + p.P.Skill("insects")/200

@@ -80,7 +80,7 @@ func (w *World) ecoDay() {
 
 // clone: a deep copy, so one grown country can seed many worlds.
 func (ec *Eco) clone() *Eco {
-	c := &Eco{Day: ec.Day, Epoch: ec.Epoch, Clim: ec.Clim, Rng: ec.Rng, NextID: ec.NextID, Extinct: map[string]int{}, Gone: map[string]int{}}
+	c := &Eco{Day: ec.Day, Epoch: ec.Epoch, Clim: ec.Clim, Rng: ec.Rng, FishRng: ec.FishRng, NextID: ec.NextID, Extinct: map[string]int{}, Gone: map[string]int{}}
 	for k, v := range ec.Extinct {
 		c.Extinct[k] = v
 	}
@@ -132,6 +132,7 @@ type EcoSave struct {
 	Gone    map[string]int
 	Log     []string
 	Sea     []FishStock `json:",omitempty"`
+	FishRng uint64      `json:",omitempty"`
 }
 
 // EcoRegionSave: a region's food and troubles (its lie of the land comes
@@ -147,7 +148,7 @@ type EcoRegionSave struct {
 
 func (ec *Eco) save() *EcoSave {
 	s := &EcoSave{Day: ec.Day, Epoch: ec.Epoch, Clim: ec.Clim, Rng: ec.Rng.S, NextID: ec.NextID, Animals: ec.Animals, Homes: ec.Homes, History: ec.History,
-		Year: ec.year, Extinct: ec.Extinct, Gone: ec.Gone, Log: ec.Log, Sea: ec.Sea}
+		Year: ec.year, Extinct: ec.Extinct, Gone: ec.Gone, Log: ec.Log, Sea: ec.Sea, FishRng: ec.FishRng.S}
 	for _, r := range ec.Regions {
 		s.Regions = append(s.Regions, EcoRegionSave{Grass: r.Grass, Browse: r.Browse, Bugs: r.Bugs, Pond: r.Pond, Carrion: r.Carrion,
 			Agg: r.Agg, Sick: r.Sick, Meadow: r.Meadow, Forest: r.Forest, Water: r.Water, Garden: r.Garden, Fish: r.Fish, Wood0: r.Wood0})
@@ -189,6 +190,7 @@ func (w *World) loadEco(s *EcoSave) {
 	}
 	if len(s.Sea) == len(Fishes) {
 		ec.Sea = s.Sea
+		ec.FishRng.S = s.FishRng
 	} else {
 		// a save from before the fish were counted: the waters stocked as
 		// they'd be after long years left alone

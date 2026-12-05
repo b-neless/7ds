@@ -45,6 +45,9 @@ FISH	Actual fish populations	Done	19 kinds of fish live as stocks in every water
 FISH	Fishing anywhere suitable	Partial	Any bank of the Wend, boats over deep water, holes in the ice; marsh, fen, brook and tarn waters are simulated but beyond the map; the moor's peat pools hold no fish; no sea coast in this world yet
 FISH	Extensive fish species	Partial	19 kinds (trout, perch, eel, salmon, pike, burbot, roach, bream, tench, carp, chub, gudgeon, minnow, grayling, sturgeon, crayfish, char, and the original glimmerdace and bogjaw); freshwater only so far
 FISH	Species-specific characteristics	Done	Each kind: waters, temperature, depth, diet, average and greatest size, lifespan, maturity, spawning season and grounds, migration, baits, feeding hours, food value and price
+FISH	Fishing bait	Done	Worms, grubs, bread paste, hackled flies, minnows, gudgeon, roach, crayfish and berries; each kind of fish takes its own; consumed on the hook (a fly lasts a fish or two); chosen in the bag
+FISH	Gathering bait naturally	Partial	Worms after rain, grubs from rotten bark on the woodpiles (not in winter), paste from bread, flies from fleece, little fish netted from the shallows out of the real stock; no bait sellers yet
+FISH	Bait condition	Partial	Live bait keeps in a bait tin and holds 60; loose, a pocketful of 10 that dries out and dies within days; paste sours in a day or two; spoiled bait turns to spoiled food; no bait merchants yet
 FISH	Fish behaviour	Partial	Takes depend on numbers, condition, light, season, rain, bright days, depth, ice and bait; no reaction to disturbance yet
 FISH	Fish sizes	Done	Weights come from the stock's mean age and condition: hard-fished water gives younger, smaller fish; bests recorded in the bestiary
 FISH	Fishing skill	Partial	Fishing skill grows by practice: longer casts, more bites, fewer lost fish; NPC fishers learn from their own catches by reach, not a shared skill yet

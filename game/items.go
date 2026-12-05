@@ -189,6 +189,10 @@ const (
 	IBogjaw
 	IFriedFish
 	ICrayfishTails
+	IGrub
+	IBreadPaste
+	IFly
+	IBaitTin
 	NumItems
 )
 

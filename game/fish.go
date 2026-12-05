@@ -344,6 +344,7 @@ func seaReach(n int) []bool {
 // world.
 func (ec *Eco) stockWaters(seed uint64) {
 	r := e.NewRand(seed*0x2545f4914f6cdd1d + 1031)
+	ec.FishRng = *e.NewRand(seed*0x9e3779b97f4a7c15 + 4049)
 	reach := seaReach(len(ec.Regions))
 	linked := make([]bool, len(ec.Regions))
 	for _, l := range waterways {
@@ -615,11 +616,14 @@ func (ec *Eco) fishMove() {
 			if rf <= 0 || rf-rt < 0.02 {
 				continue
 			}
+			// whole fish swim across, a few a day at most from a crowded
+			// water to an empty one
 			p := 0.006 * (rf - rt) / rf
-			na, ny := from.Adult*p, from.Young*p*1.3
+			na, ny := ec.wholeFish(from.Adult*p), ec.wholeFish(from.Young*p*1.3)
 			if f.Run == RunOcean {
 				na = 0 // silver eels head for the sea, not upstream
 			}
+			na, ny = math.Min(na, from.Adult), math.Min(ny, from.Young)
 			from.Adult -= na
 			from.Young -= ny
 			if to.Adult+na > 0 {
@@ -850,6 +854,19 @@ func (ec *Eco) fishValleyKind(fi int) bool {
 }
 
 func clampF(x, lo, hi float64) float64 { return math.Max(lo, math.Min(hi, x)) }
+
+// wholeFish: a flow of fish as whole fish: 0.3 of a fish is one fish
+// three days in ten.
+func (ec *Eco) wholeFish(x float64) float64 {
+	if x <= 0 {
+		return 0
+	}
+	n := math.Floor(x)
+	if ec.FishRng.Chance(x - n) {
+		n++
+	}
+	return n
+}
 
 // --------------------------------------------------------------------------
 // Fishing: a fish on the hook is one out of the water

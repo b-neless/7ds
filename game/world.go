@@ -535,6 +535,7 @@ type World struct {
 	Dwellings      []*Dwelling           // homes made out in the country (habitation.go)
 	FishTally      [][2]float64          // the village fishers' casts and catches by reach, lately (fishing.go)
 	FishClosed     map[int]int           // reaches the fishers have closed, till this day
+	grubbed        map[*Object]int       // woodpiles picked over for grubs, and when
 	NextDwellID    int
 	NextLID        int
 	homeObjs       map[int32]*Object // the valley's dens, warrens and nests on the map

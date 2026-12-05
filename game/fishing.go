@@ -120,14 +120,6 @@ func (w *World) fishWeight(id ItemID) int {
 	return oz
 }
 
-// baitOn: what goes on the hook: a worm if you've one.
-func (w *World) baitOn(a *Actor) ItemID {
-	if a.Inv.Take(IWorm, 1) {
-		return IWorm
-	}
-	return INone
-}
-
 // biteOdds: the chance of a bite on this cast, with the rise and the
 // angler's craft.
 func (w *World) biteOdds(a *Actor, c FishCast) float64 {
@@ -182,6 +174,7 @@ func (w *World) resolveCast(a *Actor, bait ItemID) ItemID {
 		}
 		w.Float(a.Map, a.X, a.Y-36, msg, 0xc0c0c0)
 		w.noteFish(a, fi, 0, c, "", false)
+		w.spendFly(a, bait, false)
 		if a.P != nil {
 			a.P.GrowSkill("fishing", 0.15)
 		}
@@ -192,6 +185,7 @@ func (w *World) resolveCast(a *Actor, bait ItemID) ItemID {
 		return INone
 	}
 	id := f.Item
+	w.spendFly(a, bait, true)
 	a.Inv.Add(id, 1)
 	logCatch(a, id, 1)
 	w.derbyCatch(a, id, oz)

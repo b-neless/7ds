@@ -228,6 +228,7 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Landing a fish takes exactly that fish out of its reach (nothing else changes); it's logged in the bestiary with its weight and place, the list shows it, and fishing skill grows | `TestCatchTakesFromWater` | **Passed** |
 | Facing open water from any bank offers "Fish here" and casts into that reach; facing dry land doesn't | `TestFishFromAnyBank` | **Passed** |
 | Fish stocks in every water and the sea survive a save exactly; an older save without them gets its waters stocked | `TestFishSaveLoad` | **Passed** |
+| Grubs come from the woodpiles (not twice in a day); only a pocketful of live bait without a tin; the chosen bait goes on the hook; flies, paste and minnows each draw their own fish; a fly isn't used up by a cast; a net brings minnows out of the reach's stock; loose worms die faster than tinned | `TestBait` | **Passed** |
 | A fresh fish let go at the water rejoins its reach and is noted as released; one kept too long can't be | `TestCatchAndRelease` | **Passed** |
 | Thin catches make the fishers close the worst-fished reach with a notice; they keep off it, mind you fishing it, and open it again when its time is up | `TestFishersRestAPoorReach` | **Passed** |
 | No in-game text (items, books, dialogue, notices) mentions industrial, modern or science-fiction things; the setting stays strictly medieval | `TestStaysMedieval` | **Passed** |

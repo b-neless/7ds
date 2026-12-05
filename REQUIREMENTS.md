@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 41, Ongoing 4, Open 1263, Partial 971.
+Totals: Done 42, Ongoing 4, Open 1261, Partial 972.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -2677,9 +2677,9 @@ Totals: Done 41, Ongoing 4, Open 1263, Partial 971.
 | FISH | 4. Species-specific characteristics | Done | Each kind: waters, temperature, depth, diet, average and greatest size, lifespan, maturity, spawning season and grounds, migration, baits, feeding hours, food value and price |
 | FISH | 5. Fishing equipment | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
 | FISH | 6. Crafting fishing equipment | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
-| FISH | 7. Fishing bait | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
-| FISH | 8. Gathering bait naturally | Open |  |
-| FISH | 9. Bait condition | Open |  |
+| FISH | 7. Fishing bait | Done | Worms, grubs, bread paste, hackled flies, minnows, gudgeon, roach, crayfish and berries; each kind of fish takes its own; consumed on the hook (a fly lasts a fish or two); chosen in the bag |
+| FISH | 8. Gathering bait naturally | Partial | Worms after rain, grubs from rotten bark on the woodpiles (not in winter), paste from bread, flies from fleece, little fish netted from the shallows out of the real stock; no bait sellers yet |
+| FISH | 9. Bait condition | Partial | Live bait keeps in a bait tin and holds 60; loose, a pocketful of 10 that dries out and dies within days; paste sours in a day or two; spoiled bait turns to spoiled food; no bait merchants yet |
 | FISH | 10. Actual casting | Open |  |
 | FISH | 11. Waiting for fish | Partial | A cast waits; some bite fast, some never: nothing is guaranteed |
 | FISH | 12. Fish behaviour | Partial | Takes depend on numbers, condition, light, season, rain, bright days, depth, ice and bait; no reaction to disturbance yet |

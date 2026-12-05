@@ -250,6 +250,7 @@ type Eco struct {
 	Epoch    int         // the country day on the world's day 0
 	Clim     EcoClimate  // this year's weather, as the animals feel it
 	Sea      []FishStock // the sea-run fish while they're at sea
+	FishRng  e.Rand      // the fish's own chances (kept apart from the land animals')
 	Rng      e.Rand
 	Regions  []*EcoRegion
 	Animals  []*Animal

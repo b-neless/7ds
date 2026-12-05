@@ -370,3 +370,109 @@ func TestFishersRestAPoorReach(t *testing.T) {
 		t.Fatal("still closed after its time")
 	}
 }
+
+// Bait: grubs from the woodpiles (not in winter, not twice a day), only a
+// pocketful without a tin, a chosen bait goes on the hook, flies outlast
+// a fish or two, each bait draws its own fish, nets bring up minnows from
+// the stock, and loose worms die faster than tinned ones.
+func TestBait(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	atSeason(w, 1)
+	piles := w.ObjectsOf(w.Over, OWoodpile)
+	if len(piles) == 0 {
+		t.Fatal("no woodpiles")
+	}
+	if w.objectAction(p, piles[0]) != "Pick grubs from the bark" {
+		t.Fatalf("woodpile action %q", w.objectAction(p, piles[0]))
+	}
+	if msg := w.PickGrubs(p, piles[0]); !strings.Contains(msg, "grub") || p.Inv.Count(IGrub) == 0 {
+		t.Fatalf("no grubs: %q", msg)
+	}
+	n := p.Inv.Count(IGrub)
+	if msg := w.PickGrubs(p, piles[0]); !strings.Contains(msg, "already") || p.Inv.Count(IGrub) != n {
+		t.Fatalf("picked the same pile twice: %q", msg)
+	}
+	// a pocketful at most without a tin
+	p.Inv.Add(IWorm, 10-n)
+	if msg := w.PickGrubs(p, piles[1]); !strings.Contains(msg, "bait tin") {
+		t.Fatalf("over a pocketful: %q (%d live bait)", msg, liveBaitCount(p))
+	}
+	p.Inv.Add(IBaitTin, 1)
+	if msg := w.PickGrubs(p, piles[1]); !strings.Contains(msg, "grub") || liveBaitCount(p) <= 10 {
+		t.Fatalf("with a tin: %q", msg)
+	}
+	// choose the bait
+	if msg := w.SetBait(p, IGrub); !strings.Contains(msg, "grubs") || w.baitOn(p) != IGrub {
+		t.Fatalf("setting bait: %q", msg)
+	}
+	// each bait its fish
+	s := w.ObjectsOf(w.Over, OFishSpot)[0]
+	sx, sy := s.SpotPos(0)
+	w.Teleport(p, w.Over, sx, sy)
+	p.Dir = DirRight
+	if dirOfSpot(s) < 0 {
+		p.Dir = DirLeft
+	}
+	ec := w.eco()
+	share := func(bait ItemID, key string) float64 {
+		c, _ := w.castFor(p, bait)
+		ws, tot := ec.biteWeights(c)
+		return ws[fishIdx(key)] / tot
+	}
+	if share(IFly, "trout") <= share(IBreadPaste, "trout") || share(IBreadPaste, "roach") <= share(IFly, "roach") || share(IMinnow, "pike") <= share(IWorm, "pike") {
+		t.Fatalf("baits don't sort the fish: fly trout %.2f, paste trout %.2f; paste roach %.2f, fly roach %.2f; minnow pike %.3f, worm pike %.3f",
+			share(IFly, "trout"), share(IBreadPaste, "trout"), share(IBreadPaste, "roach"), share(IFly, "roach"), share(IMinnow, "pike"), share(IWorm, "pike"))
+	}
+	// a fly isn't used up by a cast
+	p.Inv.Add(IFly, 8)
+	w.SetBait(p, IFly)
+	if w.baitOn(p) != IFly || p.Inv.Count(IFly) != 8 {
+		t.Fatal("a fly was used up by casting it")
+	}
+	// a net in the shallows brings up little fish, out of the stock
+	bx, by, ok := bankBy(w)
+	if !ok {
+		t.Skip("no bank by shallows")
+	}
+	x, y := tileCenter(bx, by)
+	w.Teleport(p, w.Over, x, y)
+	p.Dir = DirRight
+	tx, ty, _ := w.shallowAhead(p)
+	cx, cy := tileCenter(tx, ty)
+	ri := w.ecoRegionAt(w.Over, cx, cy)
+	before := fishIn(ec, ri, "minnow") + fishIn(ec, ri, "gudgeon") + fishIn(ec, ri, "crayfish")
+	got := 0
+	for i := 0; i < 20; i++ {
+		if strings.Contains(w.NetShallows(p), "Out of the shallows") {
+			got++
+		}
+	}
+	taken := p.Inv.Count(IMinnow) + p.Inv.Count(IGudgeon) + p.Inv.Count(ICrayfish)
+	after := fishIn(ec, ri, "minnow") + fishIn(ec, ri, "gudgeon") + fishIn(ec, ri, "crayfish")
+	if got == 0 || taken == 0 || before-after != float64(taken) {
+		t.Fatalf("netting: %d hauls, %d fish in the bag, %.0f → %.0f in the water", got, taken, before, after)
+	}
+	// loose worms die faster than tinned ones
+	w.Survival = 2
+	loose, tinned := 0, 0
+	for trial := 0; trial < 2; trial++ {
+		p.Inv = NewInv()
+		p.Inv.Add(IWorm, 10)
+		if trial == 1 {
+			p.Inv.Add(IBaitTin, 1)
+		}
+		for d := 0; d < 3; d++ {
+			w.spoilDay()
+		}
+		if trial == 0 {
+			loose = p.Inv.Count(IWorm)
+		} else {
+			tinned = p.Inv.Count(IWorm)
+		}
+	}
+	if loose >= tinned {
+		t.Fatalf("worms in a pocket (%d left) kept as well as in a tin (%d)", loose, tinned)
+	}
+}

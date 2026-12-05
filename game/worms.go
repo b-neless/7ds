@@ -98,6 +98,9 @@ func (w *World) PickWorm(a *Actor, o *Object) string {
 	if o.Kind != OWorm || o.Hidden {
 		return ""
 	}
+	if liveBaitCount(a) >= baitRoom(a) {
+		return "Your pockets are full of wriggling things: you'd need a bait tin to carry more."
+	}
 	w.RemoveObject(o)
 	a.Inv.Add(IWorm, 1)
 	a.PlayAnim(AnFarm, HNone, 0.5)

@@ -82,6 +82,7 @@ type PlayerData struct {
 	Bestiary                                        map[string]*BeastNote `json:",omitempty"` // bestiary.go
 	Angling                                         map[string]*FishNote  `json:",omitempty"` // fishing.go: the fish you've landed
 	Live                                            []LiveFish            `json:",omitempty"` // fish in your keepnet, still alive
+	Bait                                            ItemID                `json:",omitempty"` // what you fish with (bait.go)
 	beastSeen                                       map[int32]bool
 	Injury                                          Injuries
 	Age                                             float64 // years
@@ -554,6 +555,8 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		return "Look at the " + lower(o.Name)
 	case OShelter:
 		return "Look at the " + lower(o.Name)
+	case OWoodpile:
+		return "Pick grubs from the bark"
 	case OBedroll:
 		if o.Owner == a {
 			return "Your bedroll"
@@ -863,6 +866,8 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		return "icefish"
 	case OWorm:
 		return w.PickWorm(a, o)
+	case OWoodpile:
+		return w.PickGrubs(a, o)
 	case OTree:
 		return w.PickApples(a, o)
 	case OForage:

@@ -1602,9 +1602,14 @@ func (m *InventoryMenu) Update(g *Game) bool {
 		in.Consume(e.AInteract)
 		g.UseItem(id)
 	}
-	if in.Pressed(e.ABlock) && fishOfItem(id) >= 0 {
+	if in.Pressed(e.ABlock) {
 		in.Consume(e.ABlock)
-		g.W.Toast(g.W.ReleaseFish(a, id), 0x9ad0f0)
+		switch {
+		case g.W.canRelease(a, id):
+			g.W.Toast(g.W.ReleaseFish(a, id), 0x9ad0f0)
+		case isBait(id):
+			g.W.Toast(g.W.SetBait(a, id), 0xd0e0c0)
+		}
 	}
 	for i, act := range []e.Action{e.AHot1, e.AHot2, e.AHot3, e.AHot4, e.AHot5, e.AHot6, e.AHot7, e.AHot8, e.AHot9, e.AHot10} {
 		if in.Pressed(act) {
@@ -1680,6 +1685,8 @@ func (m *InventoryMenu) Draw(g *Game, fb *Img) {
 		}
 		if g.W.canRelease(a, ids[m.sel]) {
 			fb.Text(dx, y, "Still alive in your keepnet: L to let it go.", e.Hex(0x9ad0f0), 1)
+		} else if l := g.W.baitLine(a, ids[m.sel]); l != "" {
+			fb.Text(dx, y, "Bait. "+l, e.Hex(0xd0e0c0), 1)
 		}
 	}
 	// stats
