@@ -265,6 +265,8 @@ func wndProc(hwnd, umsg, wparam, lparam uintptr) uintptr {
 			p.in.Backspace++
 		} else if r == 13 {
 			p.in.Text = append(p.in.Text, '\n')
+		} else if r == 9 {
+			p.in.Text = append(p.in.Text, '\t') // Tab, for the speech bar's volume
 		} else if r >= 32 {
 			p.in.Text = append(p.in.Text, r)
 		}

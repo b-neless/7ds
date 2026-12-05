@@ -44,6 +44,13 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Speaking aloud (new)
+- Press Enter (or /) and type, and you say it out loud where you stand, in a bar along the bottom of the screen. Moving, fighting and the hotbar don't hear your typing; Esc closes it.
+- Only those in earshot hear you. Tab changes how you say it: whisper (a couple of steps), say, call out, or shout (across the village); a line in capitals or ending "!!" is a shout. Walls cut it short; a full tavern, music, rain or a storm drown it; old ears hear less; the sleeping wake only to a shout.
+- Name someone at the start or end ("Marta, how are you?", "Blacksmith, any news?", or what you'd call your own spouse) and they answer, not whoever happens to be nearest. Ask "anyone" or "everyone" and the one best able to answer does (who knows, who's not busy, who likes you), and only one. Say something to nobody in particular and whoever you're facing takes it. Half-heard, people ask you to say it again.
+- Shouting turns heads; at night it wakes people, who won't thank you for it. Call out in the empty woods and nothing answers.
+- Villagers now remember who you were just talking about: ask where Gil is, then "Is he married?", and they know who "he" is.
+
 Household things that do something (new)
 - A bench (seats two), a writing desk (at home, write your letters at it; the carrier takes them) and a storage crate, all made at the workbench and set up at home.
 - A cooking pot (forged at the anvil from an ingot, or from Oswin) is needed to boil water or brew herb tea over a campfire; a kitchen stove has its own pots.

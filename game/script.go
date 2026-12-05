@@ -1598,6 +1598,28 @@ func RunScript(g *Game, name string, shot func(string)) error {
 			shot("wi4_privy")
 			p.P.Relief = 0
 		}
+		// speaking aloud in the square
+		{
+			x, y := w.openMeadow(60, 40, 10, 6)
+			px, py := tileCenter(x+2, y+3)
+			w.Teleport(p, m, px, py)
+			p.Dir = DirRight
+			marta, bram := w.ByName["Marta Hollis"], w.ByName["Bram Ironvale"]
+			w.Teleport(marta, m, px+3*TS, py)
+			w.Teleport(bram, m, px+2*TS, py+TS)
+			g.Cam.init = false
+			ticks(5)
+			bar := &SayBar{}
+			g.UI.open(bar)
+			ticks(2)
+			_, l1 := w.SpeakAloud(p, "Marta, how are you?", VSay)
+			_, l2 := w.SpeakAloud(p, "Does anyone know where Gil is?", VSay)
+			bar.log = append(append(bar.log, l1...), l2...)
+			bar.line = []rune("Bram, is the forge hot today")
+			ticks(3)
+			shot("wi5_speaking")
+			g.UI.reset()
+		}
 	case "build":
 		// build mode: the panel, a fence going up beside another, and a
 		// refusal with its reason

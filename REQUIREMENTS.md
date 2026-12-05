@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 120, Ongoing 4, Open 2108, Partial 1505.
+Totals: Done 123, Ongoing 4, Open 2103, Partial 1507.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -2888,12 +2888,12 @@ Totals: Done 120, Ongoing 4, Open 2108, Partial 1505.
 | WORLD | 8. Depression and withdrawal | Open |  |
 | WORLD | 9. Personal boundaries | Open |  |
 | | **VOLUME II — NATURAL TEXT CHAT AND CONVERSATION** | | |
-| WORLD | 10. Implement a proper text input system | Open |  |
-| WORLD | 11. Local speech | Open |  |
-| WORLD | 12. Addressing individuals by name | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| WORLD | 13. Contextual group conversations | Open |  |
-| WORLD | 14. Different speech volumes | Open |  |
-| WORLD | 15. Genuine conversation context | Open |  |
+| WORLD | 10. Implement a proper text input system | Done | A speech bar along the bottom (Enter or /) takes typed lines; Enter says, Tab changes volume, Esc closes; while it's open nothing reaches movement, combat or the hotbar, and it won't open on the frame a window closed (speech.go); the per-person talk window remains for long conversations |
+| WORLD | 11. Local speech | Partial | Typed lines are spoken where you stand and heard by distance, walls, crowd and music noise, rain and storms, old ears, sleep and volume (TestSpeakingAloud); everyone shares one language, so comprehension isn't modelled |
+| WORLD | 12. Addressing individuals by name | Done | First name, full name, surname, nickname (Old Nan), trade or title, and spouse terms at a line's start or end address that person, who answers if they heard; others stay quiet (TestSpeakingAloud) |
+| WORLD | 13. Contextual group conversations | Partial | Questions to anyone or everyone get one answer, from whoever is best placed by knowledge, availability and liking; no further turns from the rest of the group yet |
+| WORLD | 14. Different speech volumes | Done | Whisper, say, call out and shout carry 2, 7, 16 and 30 steps (less through walls and noise); whispers aren't heard beyond; shouts turn heads and at night wake and annoy people; calling in empty woods gets no answer (TestSpeakingAloud) |
+| WORLD | 15. Genuine conversation context | Partial | Villagers keep who you were just discussing for a quarter of an hour, so he, she and they in a follow-up mean that person (TestSpeakingAloud); places and topics aren't carried over yet |
 | WORLD | 16. Talking about actual events | Open |  |
 | WORLD | 17. Natural conversational actions | Open |  |
 | WORLD | 18. Conversations may fail | Open |  |

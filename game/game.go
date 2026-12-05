@@ -16,6 +16,7 @@ const (
 
 // Game is the whole application: menus, the running world and the UI.
 type Game struct {
+	quietFrame           bool    // no window was open as this frame began (Enter may open the speech bar)
 	accusing             *Actor  // a villager the player is about to accuse
 	photo                bool    // photo mode: no HUD
 	photoT               float64 // how long the photo-mode hint still shows
@@ -222,6 +223,7 @@ func (g *Game) Update() {
 	if w.Admin == nil {
 		w.Admin = &AdminState{}
 	}
+	g.quietFrame = !g.UI.Modal()
 	g.UI.Update()
 	modal := g.UI.Modal()
 	if w.Hitstop > 0 {
@@ -769,6 +771,9 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 	if in.Pressed(e.AInventory) {
 		in.Consume(e.AInventory)
 		g.UI.open(&InventoryMenu{})
+	}
+	if g.quietFrame && !modal && sayKeyed(in) {
+		g.UI.open(&SayBar{}) // speak aloud
 	}
 	if in.Pressed(e.AJournal) {
 		in.Consume(e.AJournal)

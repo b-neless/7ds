@@ -210,6 +210,8 @@ func (w *World) Understand(u *utter, npc *Actor) (Intent, *Actor) {
 	var who *Actor
 	if len(people) > 0 {
 		who = people[0]
+	} else if n := npc.NPC; n != nil && n.ctxWho != 0 && w.Clock-n.ctxT < 15 && u.any("he", "him", "his", "she", "her", "hers", "they", "them") {
+		who = w.actorByID(n.ctxWho) // the one we were just talking about
 	}
 	where := u.any("where", "find", "seen", "whereabouts", "location")
 	switch {
@@ -305,6 +307,9 @@ func (w *World) Converse(npc *Actor, said string) (string, string) {
 	r := n.R(p.ID)
 	u := newUtter(said)
 	in, who := w.Understand(u, npc)
+	if who != nil && who != npc {
+		n.ctxWho, n.ctxT = who.ID, w.Clock
+	}
 	child := n.Role == RoleChild || w.AgeOf(npc) < 16
 	if in == ISilent {
 		return "", ""

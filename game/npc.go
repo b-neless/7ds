@@ -158,6 +158,8 @@ type Event struct {
 }
 
 type NPC struct {
+	ctxWho      int     // who the player was just talking about (for "he", "she")
+	ctxT        float64 // when
 	Role        Role
 	Title       string
 	Age         int
