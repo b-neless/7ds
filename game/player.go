@@ -532,6 +532,13 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 			}
 			return "Check the snare"
 		}
+	case OFishTrap:
+		if o.Owner == a {
+			if o.Stage > 0 {
+				return "Empty the fish trap"
+			}
+			return "Lift the fish trap"
+		}
 	case OHive:
 		if o.Owner == a {
 			if o.Stage >= 3 {
@@ -687,6 +694,10 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 	case OSnare, OHive:
 		if o.Owner == a {
 			return w.UseTrap(a, o)
+		}
+	case OFishTrap:
+		if o.Owner == a {
+			return w.CheckFishTrap(a, o)
 		}
 	case OWardrobe:
 		if w.ownsWardrobe(a, o) {

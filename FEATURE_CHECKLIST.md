@@ -87,6 +87,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | The post (letters, gifts, family recipes, post box) | Done | Thank-you notes, invitations, funeral word, recipe letters unlocking 7 dishes, missing-you and courtship notes, seasonal greeting; innkeeper keeps post until you own a house, then a flagged post box; journal Letters page; saved (TestThePost) |
 | Odd jobs | Done | Six trades offer 3-hour shifts during work hours; pay from the employer's purse, skill training, relationship; once a day each; refusals for drink, blood, exhaustion, hunger, dislike, an empty purse (TestOddJobs) |
 | Market day | Done | Starday: stall hours 8-15, villagers browse the stalls, player stall trade x1.6, calendar mark, morning note (TestMarketDay) |
+| Fish traps | Done | Bench-made trap set in shallow water; nightly catch of eel/trout/perch; empty and reset; ice stops it; saved (TestFishTrap) |
 | Ducks on the river | Done | Mallards (new sprites) on open water spring-autumn, paddle and dabble, fly off when approached, gone in winter (TestDucks) |
 | Winter ice | Done | Shallows freeze from winter day 3, thaw in spring; boats frozen in; children slide; derived from the original river so saves and spells can't leave stray ice (TestWinterIce, TestSpellIceThawsAfterLoad) |
 | Campfires and campfire cooking | Done | Firewood builds a fire outdoors; 8h burn, rain shortens; warmth, light; campfire station with four recipes; sit/cook/put out menu; saved (TestCampfire) |

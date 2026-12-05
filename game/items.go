@@ -167,6 +167,7 @@ const (
 	IScarecrow
 	IGrilledFish
 	IRoastRabbit
+	IFishTrap
 	NumItems
 )
 

@@ -164,6 +164,8 @@ func (w *World) trapsDay() {
 					o.Stage = 1
 					o.Art = snareImg(true)
 				}
+			case OFishTrap:
+				w.fishTrapDay(o)
 			case OHive:
 				if w.Season() == 3 || o.Stage >= 3 {
 					continue
@@ -247,7 +249,7 @@ func (w *World) saveTraps() []TrapSave {
 	var out []TrapSave
 	for _, m := range w.MapList {
 		for _, o := range m.Objects {
-			if (o.Kind == OSnare || o.Kind == OHive) && !o.Hidden {
+			if (o.Kind == OSnare || o.Kind == OHive || o.Kind == OFishTrap) && !o.Hidden {
 				out = append(out, TrapSave{Map: m.ID, Kind: o.Kind, TX: o.TX, TY: o.TY, Stage: o.Stage})
 			}
 			if o.Kind == OSnowman && !o.Hidden {
@@ -267,6 +269,10 @@ func (w *World) loadTraps(ts []TrapSave, p *Actor) {
 		if s.Kind == OSnowman {
 			o := w.put(m, OSnowman, s.TX, s.TY, 1, 1, snowmanImg(s.Stage))
 			o.Var, o.Name = s.Stage, s.Name
+			continue
+		}
+		if s.Kind == OFishTrap {
+			w.placeFishTrap(m, s.TX, s.TY, ItemID(s.Stage)).Owner = p
 			continue
 		}
 		var o *Object

@@ -933,6 +933,9 @@ func (g *Game) UseItem(id ItemID) {
 	case id == IFirewood:
 		w.Toast(w.BuildCampfire(a), 0xffd0a0)
 		return
+	case id == IFishTrap:
+		w.Toast(w.SetFishTrap(a), 0xd0e0f0)
+		return
 	case id == IBugNet:
 		if msg := w.SwingNet(a); msg != "" {
 			w.Toast(msg, 0xd0e0c0)
