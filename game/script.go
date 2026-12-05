@@ -812,6 +812,31 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.Cam.init = false
 		ticks(30)
 		shot("w2_funeral")
+	case "ballad":
+		// Lark sings about you at the Kettle
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		for w.Hour() < 20 {
+			w.Step(1.0 / 60)
+		}
+		p.P.Kills, p.P.Rank = 14, 1
+		w.AddFame(20)
+		lark := w.ByName["Lark"]
+		w.Teleport(p, lark.Map, lark.X-30, lark.Y+30)
+		g.Cam.init = false
+		ticks(20)
+		for i := 0; i < 40; i++ {
+			lark.BubbleT = 0
+			if w.bardSings(lark) {
+				break
+			}
+		}
+		ticks(30)
+		shot("b1_ballad")
 	case "snow":
 		// a winter afternoon: snowmen, and a snowball fight
 		pd := NewPlayerData()

@@ -87,6 +87,7 @@ type PlayerData struct {
 	PickedUntil                                     float64        `json:",omitempty"`
 	ShrineDay                                       int            `json:",omitempty"` // last prayer at the wayside shrine (+1)
 	Snap                                            *DaySnap       `json:",omitempty"` // how things stood this morning
+	BalladDay                                       int            `json:",omitempty"` // last day you heard your own ballad (+1)
 	FestEntered                                     int            `json:",omitempty"`
 	FestWins                                        int            `json:",omitempty"`
 	PowerCD, PowerT, Ward                           float64

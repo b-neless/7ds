@@ -426,6 +426,9 @@ func (w *World) bardLoop(_ *World, a *Actor) []*Step {
 			if w.Rng.Chance(dm * 0.8) {
 				w.Emit(a.Map, PNote, a.X+6, a.Y-26, 0, 1, []uint32{0xffe060, 0xa0e0ff, 0xffa0d0}[w.Rng.Intn(3)])
 			}
+			if w.amb().Chance(dm * 0.06) {
+				w.bardSings(a)
+			}
 			for _, b := range w.Actors {
 				if b.NPC != nil && b != a && b.Map == a.Map && dist(a.X, a.Y, b.X, b.Y) < 6*TS {
 					b.NPC.Needs[NFun] = math.Min(100, b.NPC.Needs[NFun]+dm*0.4)
