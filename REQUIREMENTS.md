@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 123, Ongoing 4, Open 2103, Partial 1507.
+Totals: Done 124, Ongoing 4, Open 2101, Partial 1508.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -2895,9 +2895,9 @@ Totals: Done 123, Ongoing 4, Open 2103, Partial 1507.
 | WORLD | 14. Different speech volumes | Done | Whisper, say, call out and shout carry 2, 7, 16 and 30 steps (less through walls and noise); whispers aren't heard beyond; shouts turn heads and at night wake and annoy people; calling in empty woods gets no answer (TestSpeakingAloud) |
 | WORLD | 15. Genuine conversation context | Partial | Villagers keep who you were just discussing for a quarter of an hour, so he, she and they in a follow-up mean that person (TestSpeakingAloud); places and topics aren't carried over yet |
 | WORLD | 16. Talking about actual events | Open |  |
-| WORLD | 17. Natural conversational actions | Open |  |
-| WORLD | 18. Conversations may fail | Open |  |
-| WORLD | 19. Natural conversation interface | Partial | DS-style windows, HUD, dialogue, menus |
+| WORLD | 17. Natural conversational actions | Partial | In words: arrange a meeting (they really come), ask round for supper, offer a gift, ask to buy, ask the way, ask for work, ask someone to follow or to go, apologise, ask someone to leave (from your house they go home) (TestArrangingToMeet); training, building help and expeditions aren't asked for in words yet |
+| WORLD | 18. Conversations may fail | Done | Requests are refused for strangers, missing where or when, unreasonable hours, working hours, far dates and double bookings; agreed meetings fall through when people fall ill, storms blow up or they're caught up, and they say why; half-heard lines are asked again (TestArrangingToMeet, TestSpeakingAloud) |
+| WORLD | 19. Natural conversation interface | Partial | A bottom-screen speech bar with recent lines and speakers named, speech bubbles in the world, the talk window for long conversations, text size settings; no separate unread marker or scrolling history yet |
 | WORLD | 20. Nearby conversations between NPCs | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | WORLD | 21. Language comprehension | Open |  |
 | WORLD | 22. Smart offline dialogue architecture | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |

@@ -58,6 +58,10 @@ const (
 	IBank
 	IDonate
 	IDismiss
+	IMeet
+	ISupper
+	IGift
+	IGoAway
 	IUnknown
 )
 
@@ -214,7 +218,16 @@ func (w *World) Understand(u *utter, npc *Actor) (Intent, *Actor) {
 		who = w.actorByID(n.ctxWho) // the one we were just talking about
 	}
 	where := u.any("where", "find", "seen", "whereabouts", "location")
+	asksMeet := u.any("meet me", "meet you", "lets meet", "let's meet", "meet up", "see you at", "see you in", "see you by", "see you on", "come to my", "come round", "come over", "join me at", "meet at", "meet tomorrow", "meet tonight")
 	switch {
+	case u.any("supper", "dinner") && u.any("come", "round", "over", "invite", "join me", "would you like"):
+		return ISupper, nil
+	case asksMeet:
+		return IMeet, nil
+	case u.any("a gift for you", "a present for you", "i brought you", "something for you", "have a gift", "here's a gift", "here is a gift", "got you something"):
+		return IGift, nil
+	case u.any("go away", "leave me alone", "get out", "leave my house", "get lost", "please leave", "off you go", "clear off") && !npc.NPC.Companion:
+		return IGoAway, nil
 	case u.any("bye", "goodbye", "farewell", "see you", "see ya", "later", "gotta go", "must go", "leave you"):
 		return IBye, nil
 	case u.any("sorry", "apologise", "apologize", "apologies", "forgive", "my bad"):
@@ -325,6 +338,27 @@ func (w *World) Converse(npc *Actor, said string) (string, string) {
 	r.Fam = math.Min(100, r.Fam+0.6)
 	n.Needs[NSocial] = math.Min(100, n.Needs[NSocial]+1.5)
 	say := func(s string) (string, string) { return w.voice(npc, s, in), "" }
+	if news := w.meetingNews(npc); news != "" {
+		return say(news) // first, about the meeting
+	}
+	switch in {
+	case IMeet:
+		return say(w.ArrangeMeeting(npc, u))
+	case ISupper:
+		if w.playerHouse() == nil {
+			return say("Supper where? You've no house of your own.")
+		}
+		return say(w.InviteToSupper(npc))
+	case IGift:
+		return w.voice(npc, pickStr(w, "Oh? For me?", "A present? Let's see."), in), "#give"
+	case IGoAway:
+		if b := w.playerHouse(); b != nil && w.BuildingAt(npc.Map, npc.X, npc.Y) == b {
+			w.SetActivity(npc, w.planGoHome(npc, 60))
+			return w.voice(npc, pickStr(w, "Oh. Right. I'll be off, then.", "Sorry, I'll go."), in), "#end"
+		}
+		r.Aff = math.Max(-100, r.Aff-1)
+		return w.voice(npc, pickStr(w, "Charming. Fine.", "I'm going, I'm going."), in), "#end"
+	}
 
 	switch in {
 	case IGreet:
@@ -1179,6 +1213,10 @@ func (m *TalkPanel) ask(g *Game, text string) bool {
 	switch act {
 	case "#end":
 		m.closed = true
+		return true
+	case "#give":
+		g.UI.close(m)
+		g.UI.open(&GiveMenu{NPC: m.NPC})
 		return true
 	case "#bank":
 		g.UI.close(m)

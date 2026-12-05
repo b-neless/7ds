@@ -549,6 +549,8 @@ type World struct {
 	Ceremonies     []*Ceremony
 	Works          []*Work // the village's projects (see works.go)
 	Visit          *Visit  // a friend's call on the player this evening
+	Meetings       []*Meeting
+	speechAct      string // what the last line spoken aloud asked of the game (#give, #shop)
 	Snowballs      []*Snowball
 	Brawl          *Brawl      // a fight at the Kettle, if one's going
 	Happening      *Happening  // today's small trouble

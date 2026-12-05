@@ -134,6 +134,7 @@ type SaveData struct {
 	Ceremonies  []*Ceremony            `json:",omitempty"`
 	Works       []*Work                `json:",omitempty"`
 	Visit       *Visit                 `json:",omitempty"`
+	Meetings    []*Meeting             `json:",omitempty"`
 	Traps       []TrapSave             `json:",omitempty"`
 	Campfires   []CampfireSave         `json:",omitempty"`
 	Flock       bool                   `json:",omitempty"` // saved since Gil kept sheep
@@ -254,6 +255,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Ceremonies = w.Ceremonies
 	sd.Works = w.Works
 	sd.Visit = w.Visit
+	sd.Meetings = w.Meetings
 	sd.Traps = w.saveTraps()
 	sd.Campfires = w.saveCampfires()
 	sd.Flock = true
@@ -671,6 +673,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.Ceremonies = sd.Ceremonies
 	w.Works = sd.Works
 	w.Visit = sd.Visit
+	w.Meetings = sd.Meetings
 	w.loadTraps(sd.Traps, p)
 	w.loadCampfires(sd.Campfires)
 	if t := p.P.Treasure; t != nil {

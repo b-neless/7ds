@@ -321,7 +321,8 @@ func (w *World) SpeakAloud(p *Actor, text string, vol int) (*Actor, []string) {
 		a.Say(r, 3)
 		return a, append(log, firstName(a.Name)+": "+r)
 	}
-	reply, _ := w.Converse(a, text)
+	reply, act := w.Converse(a, text)
+	w.speechAct = act
 	if reply == "" {
 		return a, log
 	}
@@ -365,8 +366,24 @@ func (m *SayBar) Update(g *Game) bool {
 				in.Text = in.Text[:0]
 				return true
 			}
-			_, lines := w.SpeakAloud(w.Player, text, m.vol)
+			who, lines := w.SpeakAloud(w.Player, text, m.vol)
 			m.log = append(m.log, lines...)
+			act := w.speechAct
+			w.speechAct = ""
+			if who != nil && act == "#give" {
+				in.Text = in.Text[:0]
+				g.UI.close(m)
+				g.UI.open(&GiveMenu{NPC: who})
+				return false
+			}
+			if who != nil && act == "#shop" {
+				if b := w.ShopOf(who); b != nil {
+					in.Text = in.Text[:0]
+					g.UI.close(m)
+					g.UI.open(&ShopMenu{B: b, Keeper: who})
+					return false
+				}
+			}
 			if len(m.log) > 6 {
 				m.log = m.log[len(m.log)-6:]
 			}

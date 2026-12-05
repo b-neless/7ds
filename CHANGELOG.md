@@ -44,6 +44,11 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Arranging to meet, and asking in words (new)
+- Ask someone, in your own words, to meet you somewhere at a time: "Meet me at the well at noon tomorrow", "See you at the Kettle this evening", "Come to my house on Fireday at six". They need to know where and when (they'll ask), and they say no if they hardly know you, if they're working then, at an unreasonable hour, too far ahead, or if you've already a meeting with them.
+- If they agree, they really come: they set off in good time, wait an hour, and greet you when you turn up. Stand them up and they'll remember it, and tell you. If they're taken ill, a storm blows up, or something they can't leave comes up, they don't come, and say why the next time you speak.
+- Also in plain words: ask a friend round for supper (as the menu does), say you've a gift for someone (the giving opens), or tell someone to leave (from your house, they go home).
+
 Speaking aloud (new)
 - Press Enter (or /) and type, and you say it out loud where you stand, in a bar along the bottom of the screen. Moving, fighting and the hotbar don't hear your typing; Esc closes it.
 - Only those in earshot hear you. Tab changes how you say it: whisper (a couple of steps), say, call out, or shout (across the village); a line in capitals or ending "!!" is a shout. Walls cut it short; a full tavern, music, rain or a storm drown it; old ears hear less; the sleeping wake only to a shout.
