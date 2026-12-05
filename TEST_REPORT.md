@@ -135,6 +135,10 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | A villager at work offers a shift; drunk or bloody you're refused; the shift lasts three hours and is paid from their purse; once a day | `TestOddJobs` | **Passed** |
 | Starday is market day: longer stall hours, brisker trade at your stall, villagers go browsing; not on other days | `TestMarketDay` | **Passed** |
 | A plan that fails at once over and over makes a villager pause after half an hour, while a few quick failures just retry | `TestNoTightFailLoops` | **Passed** |
+| Every furniture and work spot on every map can be walked to from the way in | `TestEverySpotReachable` | **Passed** |
+| Two days of village life with no villager failing the same plan over and over (busy spots wait, spots freed on moving on) | `TestNoInstantFailLoops` | **Passed** |
+| Points chosen inside a building can be reached from its door | `TestInsidePointsReachable` | **Passed** |
+| Standing on the goal is an empty path, and a bed can be got into from beside it | `TestPathWhenAlreadyThere` | **Passed** |
 | A washstand and a bathtub at home clean you up and stay through a save | `TestWashingAtHome` | **Passed** |
 | A trap in the shallows catches overnight, keeps its catch through a save, empties and resets; ice stops it | `TestFishTrap` | **Passed** |
 | Ducks paddle about, never leave the water, fly off when you come close, and go south for the winter | `TestDucks` | **Passed** |

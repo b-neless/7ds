@@ -92,6 +92,10 @@ func (w *World) findSeat(a *Actor, b *Building, m *Map, x, y float64, needTable 
 }
 
 func (w *World) insidePoint(b *Building) (float64, float64) {
+	if cells := reachableInside(b); len(cells) > 0 {
+		c := cells[w.Rng.Intn(len(cells))]
+		return tileCenter(c.X, c.Y)
+	}
 	for i := 0; i < 40; i++ {
 		tx := b.X + 1 + w.Rng.Intn(max(b.W-2, 1))
 		ty := b.Y + 2 + w.Rng.Intn(max(b.H-3, 1))
@@ -100,6 +104,37 @@ func (w *World) insidePoint(b *Building) (float64, float64) {
 		}
 	}
 	return b.Center()
+}
+
+// reachableInside: the floor of a building you can walk to from its door
+// (not the far side of the cell bars, nor a nook boxed in by furniture).
+func reachableInside(b *Building) []pt {
+	m := b.Map
+	var q, out []pt
+	seen := map[pt]bool{}
+	for _, d := range b.Doors {
+		p := pt{b.X + d, b.Y + b.H - 1}
+		if m.Walkable(p.X, p.Y) && !seen[p] {
+			q = append(q, p)
+			seen[p] = true
+		}
+	}
+	for len(q) > 0 {
+		p := q[0]
+		q = q[1:]
+		if p.Y >= b.Y+2 && p.Y < b.Y+b.H-1 && m.PortalAt(p.X, p.Y) == nil {
+			out = append(out, p)
+		}
+		for _, d := range [4]pt{{1, 0}, {-1, 0}, {0, 1}, {0, -1}} {
+			n := pt{p.X + d.X, p.Y + d.Y}
+			if n.X < b.X || n.X >= b.X+b.W || n.Y < b.Y || n.Y >= b.Y+b.H || seen[n] || !m.Walkable(n.X, n.Y) {
+				continue
+			}
+			seen[n] = true
+			q = append(q, n)
+		}
+	}
+	return out
 }
 
 func (w *World) homeOf(a *Actor) *Building {

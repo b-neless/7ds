@@ -87,7 +87,9 @@ func (w *World) FindPath(a *Actor, m *Map, sx, sy, gx, gy int, avoid *pt) []pt {
 		}
 		ps.closed[n.i] = closed
 		if n.i == goal {
-			var out []pt
+			// already there is a path too (an empty one), not a failure:
+			// someone standing beside their bed can still get into it
+			out := []pt{}
 			for i := goal; i != start && i >= 0; i = int(ps.from[i]) {
 				out = append(out, pt{i % m.W, i / m.W})
 			}

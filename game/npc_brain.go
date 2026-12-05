@@ -508,6 +508,7 @@ func (w *World) runActivity(a *Actor, dt, dm float64) {
 	case SGo:
 		if !st.begun {
 			st.begun = true
+			w.releaseSpots(a) // off somewhere else: the last spot is free
 			if !w.GoTo(a, st.Map, st.X, st.Y) {
 				act.Failed = true
 				return
@@ -531,9 +532,24 @@ func (w *World) runActivity(a *Actor, dt, dm float64) {
 				idx = o.FreeSpot(st.SpotK, a)
 			}
 			if idx < 0 {
-				act.Failed = true
+				// someone else is at it: wait a few minutes for a turn
+				// rather than giving up and asking again every moment
+				st.begun = false
+				act.T += dm
+				if act.T > spotWait {
+					act.Failed = true
+					return
+				}
+				if a.Seat == nil {
+					a.HasGoal = false
+					a.SetAnim(AnIdle, HNone)
+					a.FaceToward(o.X, o.Y)
+				}
 				return
 			}
+			act.T = 0
+			// one place at a time: whatever spot the last step used is free now
+			w.releaseSpots(a)
 			st.Spot = idx
 			if a.Seat == o && a.SeatSpot == idx {
 				next()
@@ -656,6 +672,9 @@ func (w *World) runActivity(a *Actor, dt, dm float64) {
 		}
 	}
 }
+
+// spotWait: game minutes an NPC waits for a busy spot before giving up.
+const spotWait = 4
 
 func seatedAnim(a *Actor, an Anim) Anim {
 	if a.Seat == nil {

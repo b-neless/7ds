@@ -506,7 +506,8 @@ func (w *World) furnishStore(m *Map, b *Building) {
 	w.put(m, OShelf, 69, 28, 1, 1, single(PaintShelf(0, 13), 17, 57)).useBelow()
 	w.counter(m, OCounter, 66, 30, 3)
 	w.bed(m, 70, 31, false, 0x8a5a36)
-	w.container(m, OCrate, 65, 31, PaintCrate(), map[ItemID]int{IIronOre: 2})
+	// in the corner by the door, clear of the way round behind the counter
+	w.container(m, OCrate, 65, 32, PaintCrate(), map[ItemID]int{IIronOre: 2})
 	w.container(m, OPantry, 69, 31, PaintBarrel(false), map[ItemID]int{IApple: 4, IBread: 1})
 	w.wallLamp(m, 70, 28)
 	for id, n := range map[ItemID]int{IApple: 10, ICarrot: 6, ISeeds: 10, ISeedPumpkin: 4, ISeedStrawberry: 4, ISeedBean: 6, ITorch: 6, IPotion: 2, IFlowers: 3, IFlour: 4, IMilk: 4, IHoney: 2, IBook: 2, IRing: 1, IStaff: 1, IBedroll: 1} {
