@@ -153,7 +153,7 @@ func (g *Game) ambient(m *Map) (float64, float64, float64) {
 	}
 	type key struct{ h, r, gg, b float64 }
 	keys := []key{{0, 0.24, 0.28, 0.5}, {4.5, 0.26, 0.29, 0.5}, {6, 0.88, 0.66, 0.6}, {7.5, 1, 0.96, 0.92}, {12, 1, 1, 1}, {17, 1, 0.97, 0.92}, {19, 1, 0.74, 0.56}, {20.5, 0.46, 0.42, 0.66}, {22, 0.26, 0.29, 0.52}, {24, 0.24, 0.28, 0.5}}
-	h := w.Hour()
+	h := w.solarHour() // the light keeps to the sun, not the clock
 	var r, gg, b float64
 	for i := 0; i < len(keys)-1; i++ {
 		if h >= keys[i].h && h <= keys[i+1].h {
@@ -166,6 +166,10 @@ func (g *Game) ambient(m *Map) (float64, float64, float64) {
 	}
 	cl := w.Weather.Cloud*0.16 + w.Weather.Rain*0.14
 	r, gg, b = r*(1-cl), gg*(1-cl), b*(1-cl*0.7)
+	if f := w.frost(); f > 0 && !m.Indoor {
+		// a hoarfrost morning: cold, pale, blue-white
+		r, gg, b = r*(1-0.12*f), gg*(1-0.03*f), math.Min(1.12, b*(1+0.1*f))
+	}
 	if m.Indoor {
 		r, gg, b = r*0.7+0.1, gg*0.7+0.08, b*0.7+0.05
 	}

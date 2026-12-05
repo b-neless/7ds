@@ -36,6 +36,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Sun-angle tree shadows, blob shadows | Done | |
 | Particles: smoke, embers, leaves, fireflies, birds, bats, splashes, sparks | Done | |
 | Worms and bait | Done | Rain brings up to eight worms around you (spring-autumn), gone two hours after; one baits each cast for better odds; hens eat them (TestWormsAfterRain, TestNoWormsDry) |
+| Hoarfrost mornings | Done | Clear cold mornings: cold tint and glittering grass for ~2.5h after sunrise; light colour follows the solar hour (TestHoarfrostAndSolarLight) |
 | Spring floods | Done | 4h+ heavy spring rain floods the low meadows gradually (around people, not over them), 2 days after rain then drains; notice, crier, chatter; saved (TestSpringFlood, TestNoSummerFlood) |
 | Seasonal day length | Done | Sunrise/sunset by time of year (solstices at the start of summer and winter); lights, wildlife, birdsong and lamp rounds follow; calendar shows the times (TestSeasonalDaylight) |
 | Longnight lanterns | Done | Square lanterns lit at dusk, villagers' sky lanterns, your own once a Longnight naming lost friends and forebears (TestLongnightLanterns) |

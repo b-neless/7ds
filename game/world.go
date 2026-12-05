@@ -588,6 +588,43 @@ func (w *World) sunTimes() (rise, set float64) {
 	return 12.75 - l/2, 12.75 + l/2
 }
 
+// solarHour: the hour as the light sees it, the clock stretched so that
+// sunrise falls at six and sunset at half past seven, as on the equinox
+// the colour of the sky through the day was drawn for.
+func (w *World) solarHour() float64 {
+	h := w.Hour()
+	rise, set := w.sunTimes()
+	const noon = 12.75
+	switch {
+	case h < rise:
+		return h * 6 / rise
+	case h < noon:
+		return 6 + (h-rise)*(noon-6)/(noon-rise)
+	case h < set:
+		return noon + (h-noon)*(19.5-noon)/(set-noon)
+	}
+	return 19.5 + (h-set)*(24-19.5)/(24-set)
+}
+
+// frost: how white the grass is this morning (0..1). Clear, still late
+// autumn and winter nights leave a hoarfrost that the sun burns off in
+// the first couple of hours.
+func (w *World) frost() float64 {
+	s, sd := w.Season(), w.SeasonDay()
+	if !(s == 3 || s == 2 && sd >= 6 || s == 0 && sd <= 2) || w.Weather.Cloud > 0.5 || w.Weather.Raining() {
+		return 0
+	}
+	h := w.Hour()
+	rise, _ := w.sunTimes()
+	switch {
+	case h > rise+2.5:
+		return 0 // burned off (and not yet formed again tonight)
+	case h < rise:
+		return 1
+	}
+	return (rise + 2.5 - h) / 2.5
+}
+
 // Daylight returns 0 (night) .. 1 (full day): two hours of dawn round
 // sunrise, two of dusk round sunset.
 func (w *World) Daylight() float64 {

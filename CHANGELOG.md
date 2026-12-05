@@ -41,6 +41,8 @@ The world lives
 - Blood on your clothes: a fight leaves its mark. Bloodied, you look it, people like you less, and they say so (Wardens want to know whose it is). Wash at the well, swim, stand in the rain or take a bath.
 - Lights at night: villagers out after dark carry a torch home (fewer on a bright full-moon night, all of them on a dark one), so you see lights moving through the village.
 - Well fed: a proper cooked meal stays with you for half a day. Stews and roasts are hearty (your wind comes back faster), broths and pottage warm you through in the cold, pies, tarts and cakes sweeten your temper (people warm to you), and fish suppers make the fish bite sooner. The latest meal is the one you feel; it shows in the status line and on the character sheet.
+- The sky's colour through the day follows sunrise and sunset, so winter evenings get dark when the sun goes down.
+- Hoarfrost: clear late-autumn and winter mornings come up cold and blue-white, the grass glittering until the sun burns it off.
 - Spring floods: a long day of heavy spring rain brings the Wend over its banks onto the low meadows for a couple of days. The village talks of nothing else, the crier warns folk off the banks, Wen won't fish it, and a boat can row out over the drowned grass.
 - Fixed: every load or new game kept the previous world in memory (a few hundred MB each time).
 - Seasonal day length: summer days are long (sunrise about 4:15, sunset about 21:15 at the start of summer) and winter days short (7:45 to 17:45). Torches, night creatures, birdsong and the lamplighter all follow the light, and the calendar shows today's sunrise and sunset.

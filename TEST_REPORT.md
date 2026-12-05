@@ -188,6 +188,7 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Heavy spring rain floods the meadows (nobody drowned where they stood), the crier and villagers talk of it, a save keeps it, and it drains back to grass after dry days | `TestSpringFlood` | **Passed** |
 | Summer storms don't flood the meadows | `TestNoSummerFlood` | **Passed** |
 | Making six more worlds (as loads do) doesn't grow the heap: the old world is let go | `TestWorldsDontLeak` | **Passed** |
+| A clear late-autumn dawn has frost that's gone by mid-morning; none under cloud or in summer; a winter evening after sunset is lit as night and noon as noon | `TestHoarfrostAndSolarLight` | **Passed** |
 | No worms in winter | `TestNoWormsDry` | **Passed** |
 | A thrown stick flies, the dog fetches it back and is fonder of you; cats won't; not indoors | `TestFetch` | **Passed** |
 | Sitting on a bench and waiting until evening runs the world for nine hours; you stay seated and get hungrier | `TestWaitOnABench` | **Passed** |

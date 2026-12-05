@@ -387,6 +387,18 @@ func (w *World) ambientParticles() {
 			w.EmitAmb(w.Over, PFirefly, x, y, 10, 1, 0xd0ff80)
 		}
 	}
+	// a hoarfrost morning: the grass glitters as the low sun catches it
+	if f := w.frost(); f > 0.2 && w.Daylight() > 0.15 && p.Map == w.Over {
+		for k := 0; k < 10; k++ {
+			if !r.Chance(0.8 * f) {
+				continue
+			}
+			x, y := p.X+r.FRange(-300, 300), p.Y+r.FRange(-170, 170)
+			if t := w.Over.At(int(x)/TS, int(y)/TS); t == TGrass || t == TFarm {
+				w.Parts = append(w.Parts, &Particle{Kind: PStar, Map: w.Over, X: x, Y: y, Z: 1, Life: 0.4, Max: 0.4, Col: 0xffffff})
+			}
+		}
+	}
 	// spring: blossom drifting down from the apple trees
 	if w.Season() == 0 && !w.IsNight() && r.Chance(0.6) {
 		if t := w.nearAppleTree(p, r); t != nil {

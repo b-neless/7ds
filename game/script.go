@@ -1207,6 +1207,23 @@ func RunScript(g *Game, name string, shot func(string)) error {
 			ticks(20)
 			shot("b5_picked")
 		}
+		// a clear morning late in the autumn: hoarfrost on the grass
+		for w.Season() != 2 || w.SeasonDay() != 8 {
+			w.Clock += 1440
+		}
+		rise, _ := w.sunTimes()
+		w.Clock = float64(int(w.Clock/1440))*1440 + (rise+0.7)*60
+		w.applySeason(true)
+		w.SetWeather(WClear)
+		w.Weather.Forced = true
+		w.Weather.Cloud = 0
+		if fl := w.flock(); len(fl) > 0 {
+			w.Teleport(p, w.Over, fl[0].Pet.HomeX, fl[0].Pet.HomeY+2*TS)
+		}
+		w.Messages = nil
+		g.Cam.init = false
+		ticks(60)
+		shot("b6_frost")
 	case "market":
 		// the plaza on a market morning, and your own stall
 		pd := NewPlayerData()

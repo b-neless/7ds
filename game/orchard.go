@@ -68,7 +68,7 @@ func (w *World) PickApples(a *Actor, o *Object) string {
 	w.EmitAmb(o.Map, PLeaf, o.X, o.Y-40, 30, 3, 0x7a9a3a)
 	w.Sound("pickup", a)
 	w.syncApples()
-	return "You reach up and twist off " + itemCount(IApple, n) + ", crisp and cold."
+	return "You reach up and twist off " + pluralName("apple") + " (" + itoa(n) + "), crisp and cold."
 }
 
 // syncApples hangs fruit on the trees that have it.
