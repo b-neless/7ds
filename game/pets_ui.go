@@ -146,8 +146,8 @@ func (m *PetMenu) Update(g *Game) bool {
 		}
 		return s
 	}
-	m.l.items = []string{"Pet " + p.PetName, feed, mark(PetFollow, "Follow me"), mark(PetStay, "Stay here"), mark(PetHome, "Go home"), "Rename", "Done"}
-	m.l.off = []bool{false, food == INone || p.FedDay == w.Day(), false, false, w.petHome() == nil, false, false}
+	m.l.items = []string{"Pet " + p.PetName, feed, mark(PetFollow, "Follow me"), mark(PetStay, "Stay here"), mark(PetHome, "Go home"), "Rename", "Throw a stick", "Done"}
+	m.l.off = []bool{false, food == INone || p.FedDay == w.Day(), false, false, w.petHome() == nil, false, pl.Map.Indoor || !fetches(p), false}
 	m.l.x, m.l.y, m.l.w, m.l.rowH = ScreenW/2-112, 192, 224, 13
 	switch m.l.update(g) {
 	case 0:
@@ -162,7 +162,13 @@ func (m *PetMenu) Update(g *Game) bool {
 		m.msg = w.SetPetMode(a, PetHome)
 	case 5:
 		m.startNaming(false)
-	case 6, -2:
+	case 6:
+		if msg := w.ThrowStick(pl, a); msg != "" {
+			m.msg = msg
+			return false
+		}
+		return true
+	case 7, -2:
 		return true
 	}
 	return false
@@ -173,7 +179,7 @@ func (m *PetMenu) Draw(g *Game, fb *Img) {
 	a := m.Pet
 	p := a.Pet
 	sp := p.species()
-	x0, y0, W, H := ScreenW/2-128, 80, 256, 212
+	x0, y0, W, H := ScreenW/2-128, 80, 256, 226
 	if m.naming {
 		H = 96
 	}

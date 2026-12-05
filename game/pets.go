@@ -123,6 +123,8 @@ type Pet struct {
 
 	thinkT, biteT, fleeT, idleT, lagT, growlT float64
 	target                                    *Actor
+	fetch                                     *fetchGame
+	FetchDay, Fetches                         int // games of fetch today
 }
 
 func (p *Pet) species() *petSpecies { return &petSpeciesList[p.Kind] }
@@ -595,6 +597,9 @@ func (w *World) updateOwnedPet(a, pl *Actor, dt float64) {
 		w.Toast(fmt.Sprintf("%s drops something at your feet: %s.", p.PetName, strings.ToLower(Items[p.Gift].Name)), 0xffd8a0)
 		w.Sound("pickup", pl)
 		p.Gift = INone
+	}
+	if w.updateFetch(a, pl, dt) {
+		return
 	}
 	switch p.Mode {
 	case PetStay:
