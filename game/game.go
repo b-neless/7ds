@@ -280,6 +280,9 @@ func (w *World) Step(dt float64) {
 	if w.Day() != day {
 		w.newDay()
 	}
+	if int(w.Hour()) != hour && int(w.Hour()) == 18 {
+		w.forecastNotice()
+	}
 	if int(w.Hour()) != hour && w.Player != nil && w.Player.Name != "" {
 		w.scanForRequests()
 	}

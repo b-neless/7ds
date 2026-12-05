@@ -40,6 +40,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 		})
 	}
 	o = append(o, g.caseOptions(npc)...)
+	if (n.Role == RoleFarmer || n.Role == RoleFisher) && !npc.Sleeping {
+		add("What'll the weather do tomorrow?", func() string { return w.forecastLine() })
+	}
 	if w.willDice(npc) {
 		add("Fancy a game of dice?", func() string {
 			g.UI.close(g.UI.top())

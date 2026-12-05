@@ -32,6 +32,8 @@ type Weather struct {
 	next      float64 // game minutes until next change
 	boltT     float64
 	Forced    bool
+	Outlook   Outlook // today's run of weather
+	Tomorrow  Outlook // already settled: what the forecast says
 }
 
 func NewWeather() *Weather { return &Weather{Kind: WClear, next: 240, Wind: 0.3} }
@@ -45,14 +47,18 @@ func (w *World) updateWeather(dm float64) {
 	if wt.next <= 0 && !wt.Forced {
 		r := w.Rng.Float()
 		prev := wt.Kind
+		ot := outlookTable[OutChangeable]
+		if int(wt.Outlook) < len(outlookTable) {
+			ot = outlookTable[wt.Outlook]
+		}
 		switch {
-		case r < 0.42:
+		case r < ot[0]:
 			wt.Kind = WClear
-		case r < 0.64:
+		case r < ot[1]:
 			wt.Kind = WCloudy
-		case r < 0.84:
+		case r < ot[2]:
 			wt.Kind = WRain
-		case r < 0.92:
+		case r < ot[3]:
 			wt.Kind = WStorm
 		default:
 			wt.Kind = WFog

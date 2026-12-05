@@ -182,6 +182,7 @@ func (w *World) newDay() {
 	w.apprenticeshipsDay()
 	w.birthdaysDay()
 	w.spawnForage()
+	w.forecastDay()
 	w.goalsDay()
 	if w.WeekDay() == 0 {
 		w.ledgersWeek()

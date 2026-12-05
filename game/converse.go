@@ -490,6 +490,9 @@ func (w *World) Converse(npc *Actor, said string) (string, string) {
 	case IMagic:
 		return say(w.magicTalk(npc))
 	case IWeather:
+		if n.Role == RoleFarmer || n.Role == RoleFisher || n.Role == RoleElder {
+			return say(w.weatherTalk() + " " + w.forecastLine())
+		}
 		return say(w.weatherTalk())
 	case ITime:
 		return say(fmt.Sprintf("It's about %d o'clock. %s.", int(w.Hour()), w.DateString()))
