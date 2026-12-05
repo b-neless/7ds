@@ -35,6 +35,7 @@ Living waters (new)
 - Rises on the water come from the fish that are there; on summer nights the glimmerdace shoals show as faint green lights in proportion to their numbers.
 - The bestiary has a page for every kind you land: your catches, releases and losses, your best fish with where and when, and the baits and hours that have worked. Kinds you've never landed stay locked, and kinds that die out are marked.
 - New cooking: fried fish from any of the new kinds at a campfire, and crayfish tails. The craft list now says which fish a recipe uses.
+- ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
 Living apart (new)

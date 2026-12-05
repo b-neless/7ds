@@ -1,0 +1,50 @@
+seed 2: start: rabbit 1513(375) deer 377(19) boar 504(68) wolf 55(4) fox 333(35) hedgehog 742(144) duck 428(5) vole 837(521) 
+   fish: trout 3745(1085) perch 1957(230) eel 3147(348) salmon 660(0) pike 143(16) burbot 540(123) roach 2148(721) bream 3212(162) tench 1271(18) carp 543(2) chub 646(299) gudgeon 4689(1844) minnow 31397(7262) grayling 1249(509) sturgeon 102(0) crayfish 7686(2051) char 422(0) glimmerdace 4059(1804) bogjaw 979(0) 
+year    50: rabbit 2142(567) deer 307(29) boar 527(65) wolf 111(6) fox 298(53) hedgehog 739(137) duck 528(15) vole 724(481) 
+            fish: trout 3672(651) perch 2293(95) eel 3295(305) salmon 798(0) pike 165(15) burbot 648(124) roach 2553(469) bream 3740(128) tench 1511(14) carp 591(2) chub 535(168) gudgeon 4455(1312) minnow 39942(8619) grayling 1009(254) sturgeon 106(0) crayfish 8625(2111) char 549(0) glimmerdace 4237(1700) bogjaw 1056(0) 
+year   100: rabbit 2103(573) deer 298(26) boar 515(57) wolf 91(8) fox 244(55) hedgehog 734(153) duck 415(10) vole 732(487) 
+            fish: trout 3381(388) perch 2440(49) eel 3402(263) salmon 871(0) pike 160(3) burbot 654(87) roach 2835(241) bream 4144(96) tench 1663(14) carp 651(2) chub 369(47) gudgeon 4699(1129) minnow 45418(9531) grayling 964(147) sturgeon 110(0) crayfish 10037(2358) char 553(0) glimmerdace 4779(1811) bogjaw 1099(0) 
+year   150: rabbit 1972(506) deer 209(27) boar 415(55) wolf 53(1) fox 217(41) hedgehog 771(132) duck 420(14) vole 710(494) 
+            fish: trout 3606(668) perch 2148(63) eel 3361(324) salmon 836(0) pike 140(3) burbot 653(105) roach 2419(365) bream 3778(108) tench 1487(14) carp 601(3) chub 380(73) gudgeon 4980(1653) minnow 42040(9172) grayling 1049(277) sturgeon 110(0) crayfish 9312(2342) char 542(0) glimmerdace 4725(1980) bogjaw 1058(0) 
+year   200: rabbit 1828(527) deer 358(28) boar 601(60) wolf 71(5) fox 305(60) hedgehog 758(157) duck 320(16) vole 783(533) 
+            fish: trout 4097(1184) perch 2435(261) eel 3385(359) salmon 762(0) pike 164(16) burbot 641(134) roach 2865(800) bream 3758(178) tench 1500(20) carp 591(3) chub 713(324) gudgeon 5121(1940) minnow 41857(8921) grayling 1337(531) sturgeon 107(0) crayfish 8783(2217) char 499(0) glimmerdace 4441(1880) bogjaw 1050(0) 
+year   250: rabbit 2145(588) deer 391(34) boar 585(49) wolf 85(7) fox 310(56) hedgehog 763(150) duck 477(5) vole 771(525) 
+            fish: trout 4630(1336) perch 2554(269) eel 3500(359) salmon 910(0) pike 165(15) burbot 748(157) roach 3103(838) bream 3878(182) tench 1535(20) carp 585(2) chub 730(339) gudgeon 5543(2074) minnow 44545(9286) grayling 1301(514) sturgeon 106(0) crayfish 9316(2329) char 557(0) glimmerdace 4759(1966) bogjaw 1041(0) 
+year   300: rabbit 1999(488) deer 178(22) boar 587(53) wolf 71(3) fox 262(55) hedgehog 772(170) duck 422(3) vole 709(482) 
+            fish: trout 4232(1222) perch 2759(283) eel 3465(361) salmon 770(0) pike 186(18) burbot 685(144) roach 3385(867) bream 4151(192) tench 1636(26) carp 655(3) chub 746(340) gudgeon 5725(2124) minnow 43250(9013) grayling 1334(526) sturgeon 108(0) crayfish 9684(2400) char 537(0) glimmerdace 4925(2023) bogjaw 1097(0) 
+
+summary, seed 2, 300 years (populations from year 10):
+species      min   mean    max     cv crash recover    births    deaths  vLost  vBack extinct
+rabbit       835   1973   2507   0.15     3       3    777004    776499      0      0 -
+deer         113    271    517   0.31     1       0     29457     29684      0      0 -
+boar         347    545    732   0.13     0       0     87033     86968      0      0 -
+wolf          28     83    118   0.19     1       1      6914      6901      2      2 -
+fox          160    269    340   0.10     0       0     33774     33846      0      0 -
+hedgehog     684    757    845   0.04     0       0     94040     94009      0      0 -
+duck         291    430    576   0.12     0       0     93503     93506      9      9 -
+vole         427    711    979   0.13     0       0    456248    220895      0      0 -
+food (grass+browse, yearly mean): min 1573 mean 5371 max 8476
+
+fish (big enough to catch, all waters and the sea; vLost/vBack: the valley's reaches):
+fish             min    mean     max     cv crash recover  vLost  vBack extinct
+trout           2659    3920    4886   0.14     0       0      0      0 -
+perch           1819    2469    3093   0.11     0       0      0      0 -
+eel             3106    3449    3722   0.03     0       0      0      0 -
+salmon           523     792     961   0.11     0       0      0      0 -
+pike             127     164     199   0.09     0       0      0      0 -
+burbot           507     665     792   0.09     0       0      0      0 -
+roach           1814    2891    3973   0.17     0       0      0      0 -
+bream           3295    3895    4542   0.07     0       0      0      0 -
+tench           1366    1563    1794   0.06     0       0      0      0 -
+carp             526     614     745   0.07     0       0      1      1 -
+chub             317     594     777   0.30     0       0      0      0 -
+gudgeon         3497    5103    6334   0.12     0       0      0      0 -
+minnow          9742   12743   15108   0.07     0       0      0      0 -
+grayling         755    1176    1483   0.17     0       0      0      0 -
+sturgeon         103     108     113   0.02     0       0      0      0 -
+crayfish        7886    9283   10622   0.06     0       0      0      0 -
+char             443     536     597   0.06     0       0      0      0 -
+glimmerdace     3567    4630    5480   0.07     0       0      0      0 -
+bogjaw           995    1069    1169   0.03     0       0      0      0 -
+landed by anglers: 264404
+extinct: map[]  (21.5s)

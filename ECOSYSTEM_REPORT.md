@@ -56,6 +56,62 @@ Each problem below was a real flaw in the biology, and each was fixed in the bio
 
 Extinction remains real. The test suite shows a handful of isolated animals dying out. A species culled to nothing with SIN never returns. In the game, hunting, felling the woods or a run of hard years can still drive a part of the valley's population to nothing.
 
+## The waters
+
+The fish were added to the same country after the land animals' runs above, and run with them in the same simulator, a day at a time. There are nineteen kinds in every water that suits them: the three reaches of the Wend in the valley, the brooks of the woods and hills, the Southern Marsh and the Fenlands, the Kingsbridge river and the fell tarns. The Western Moor's peat pools hold none. Each water holds counted fish of each kind (this year's fry, the growing young and the grown fish, with their mean age and condition). They spawn on their own grounds in their own season, the young grow up, they compete for the water's insects, weed, plankton and bottom food, the hunters eat the fry and small fish, and whole fish wander along the waterways towards less crowded water. Salmon and sturgeon grow up at sea and run up the rivers to spawn; eels grow up in fresh water and go down to the sea to spawn. The sea holds only the fish that went down to it, so nothing comes into the country from outside. The tarns are cut off, and each holds only the kinds that happened to reach it, which differs from world to world.
+
+### Left alone for 1,000 years
+
+Three seeds ran for 1,000 years with nobody fishing. No kind of fish died out. Only one was ever lost from the valley's reaches: in seed 2 the fen carp, which barely lives in the Wend, twice dwindled to nothing there and came back from the marsh. The populations below count fish big enough to catch, in all waters and the sea, from year 10.
+
+| Fish | Seed 777 (min / mean / max) | Seed 2 | Seed 3 |
+|---|---|---|---|
+| trout | 3,286 / 4,392 / 5,102 | 3,385 / 4,278 / 5,081 | 3,346 / 4,441 / 5,150 |
+| perch | 1,676 / 2,584 / 3,318 | 1,925 / 2,622 / 3,182 | 1,768 / 2,616 / 3,281 |
+| eel | 3,104 / 3,490 / 3,705 | 3,101 / 3,494 / 3,718 | 3,086 / 3,492 / 3,772 |
+| salmon | 478 / 788 / 988 | 522 / 784 / 1,023 | 480 / 782 / 981 |
+| pike | 117 / 169 / 213 | 135 / 174 / 211 | 123 / 170 / 215 |
+| burbot | 499 / 674 / 819 | 506 / 687 / 819 | 532 / 716 / 871 |
+| roach | 1,812 / 3,100 / 4,331 | 2,099 / 3,165 / 4,082 | 1,897 / 3,113 / 4,190 |
+| bream | 2,783 / 3,884 / 4,763 | 3,130 / 3,946 / 4,636 | 2,862 / 3,895 / 4,696 |
+| tench | 1,171 / 1,563 / 1,885 | 1,267 / 1,583 / 1,834 | 1,170 / 1,567 / 1,863 |
+| carp | 446 / 607 / 756 | 506 / 622 / 744 | 456 / 609 / 758 |
+| chub | 596 / 721 / 806 | 641 / 730 / 795 | 622 / 723 / 808 |
+| gudgeon | 3,917 / 5,416 / 6,324 | 4,217 / 5,473 / 6,343 | 4,045 / 5,429 / 6,401 |
+| minnow | 8,708 / 12,883 / 15,414 | 9,070 / 12,690 / 15,110 | 8,878 / 13,080 / 15,919 |
+| grayling | 1,059 / 1,302 / 1,550 | 1,083 / 1,314 / 1,522 | 1,052 / 1,308 / 1,545 |
+| sturgeon | 100 / 106 / 111 | 103 / 107 / 111 | 101 / 106 / 111 |
+| crayfish | 6,806 / 9,195 / 10,814 | 7,345 / 9,301 / 10,755 | 7,180 / 9,319 / 10,918 |
+| char | 804 / 975 / 1,112 | 438 / 534 / 611 | 268 / 337 / 383 |
+| glimmerdace | 3,392 / 4,664 / 5,482 | 3,638 / 4,711 / 5,483 | 3,454 / 4,676 / 5,583 |
+| bogjaw | 928 / 1,059 / 1,175 | 974 / 1,071 / 1,166 | 928 / 1,061 / 1,174 |
+
+The fish are steadier than the land animals: a population of fish is spread over many year classes, and a bad spawning year only thins one of them. The swings come from the weather: hard winters scour the trout's and salmon's autumn spawning gravel, and warm summers bring on the roach, bream, tench and carp. The pike, as the top hunters, are fewest: about 170 in the whole country, and fifteen or so in the valley. The fell char differ most from seed to seed, because each world's tarns hold whichever fish happened to reach them.
+
+### A century of hard angling, and after
+
+Two runs added heavy angling from year 50 to year 150: sixty casts a day, with a worm, in each of the valley's three reaches, about 2,600 fish a year taken out of the valley. The figures below are fish big enough to catch in the valley's reaches: before the angling (years 30 to 50), at its end (years 130 to 150), the first ten years after it stopped, and fifty and a hundred and fifty years on.
+
+| Fish | Before | Fished | Next 10 years | 50 years on | 150 years on |
+|---|---:|---:|---:|---:|---:|
+| trout | 1,276 | 344 | 1,090 | 1,225 | 1,196 |
+| perch | 268 | 45 | 154 | 259 | 267 |
+| pike | 16 | 4 | 3 | 9 | 17 |
+| chub | 333 | 44 | 186 | 322 | 324 |
+| grayling | 498 | 140 | 452 | 513 | 529 |
+| roach | 823 | 230 | 621 | 807 | 808 |
+
+That is seed 777; seed 2 ran the same way. Hard angling cut the valley's game fish to between an eighth and a third of their numbers, and the catch fell with them. Nothing was fished out completely, because fish kept swimming in from the North Woods' brooks and the Southern Marsh. Once the angling stopped, trout, chub, grayling and roach were back within ten years. The pike, slow to grow and few to begin with, took 30 to 50 years.
+
+### What the long runs found in the fish, and what was fixed
+
+1. **Fish that could never come back.** The first version moved fish between waters as fractions of a fish. A fished-out reach next to a marsh full of pike received a quarter of a pike a day, and the rule that clears away the last fraction of a population erased it every night, so the valley's pike, once fished out, never returned. Fish now move as whole fish (a quarter of a fish is one fish on one day in four, drawn from the fish's own random stream). In the same run the pike came back over decades.
+2. **Fractions of fish spawning.** A reach could keep a remnant of 0.7 of a sturgeon, and that remnant spawned. Spawning now takes a pair. `TestSturgeonCanBeLost` checks that netting every sturgeon run wipes them out within decades and that none return.
+3. **No years good or bad.** At first, how the year treated the eggs was applied before the spawning grounds' limit, which hid it, so every year class was the same size. The year now decides how many of the fry the grounds raised survive.
+
+`TestFishStocksPersist`, `TestOverfishingAndRecovery`, `TestSturgeonCanBeLost` and `TestTarnsDifferByWorld` keep these checks in every build. The run summaries are in `docs/ecoruns/` (the `*_press` files are the angling runs); `go run ./cmd/ecosim -seed 777 -years 300 -fishing 60 -fishfrom 50 -fishto 150 -csv out.csv` reproduces the angling run with every year's numbers, and the `fish_` columns of any run's CSV hold each kind's numbers, the valley's share and the catch.
+
+
 ## Detailed tables
 
 Columns:
