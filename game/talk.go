@@ -143,6 +143,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 		if s := w.newLookRemark(npc); s != "" {
 			return s
 		}
+		if s := w.attireRemark(npc); s != "" {
+			return s
+		}
 		if h := w.happeningFor(npc); h != nil && h.Kind == "ring" {
 			return "Have you seen a silver ring? I've lost mine somewhere near " + h.Place + ". There's a reward."
 		}
@@ -152,7 +155,7 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 		smell := w.smellRemark(npc)
 		if w.Clock-n.Greeted[-p.ID] > 60 {
 			n.Greeted[-p.ID] = w.Clock
-			r.Aff = math.Min(100, r.Aff+1.5*p.P.hygieneCharm())
+			r.Aff = math.Min(100, r.Aff+1.5*p.P.hygieneCharm()*w.attire(p).charm)
 			if drunkLevel(p.P.Drink) == 1 {
 				r.Aff = math.Min(100, r.Aff+1) // merry company
 			}
