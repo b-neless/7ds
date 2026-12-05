@@ -861,6 +861,63 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		ticks(2)
 		shot("l1_write_letter")
 		g.UI.reset()
+	case "washday":
+		// Moonday: the washing out on the lines, then the rain catching it
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		w.Clock = float64(int(w.Clock/1440)+1)*1440 + 6*60
+		for w.WeekDay() != washDay || w.Season() == 3 {
+			w.Clock += 1440
+		}
+		w.applySeason(true)
+		w.SetWeather(WClear)
+		w.Weather.Forced = true
+		w.Weather.Wind = 0.5
+		for w.Hour() < 9.6 {
+			w.Step(1.0 / 60)
+		}
+		var line *Object
+		for _, o := range w.ObjectsOf(w.Over, OWashLine) {
+			if o.Stage == 1 && (line == nil || o.Name == "Fairweather Cottage") {
+				line = o
+			}
+		}
+		if line != nil {
+			w.Teleport(p, w.Over, line.X+2*TS, line.Y+2*TS)
+			p.Dir = DirLeft
+			g.Cam.init = false
+			ticks(70)
+			shot("wd1_washday")
+			for _, o := range w.ObjectsOf(w.Over, OWashLine) {
+				if o.Name != "Vacant Cottage" && o.Stage == 0 {
+					w.hangOut(o)
+				}
+			}
+			w.SetWeather(WRain)
+			w.Weather.Rain = 1
+			for i := 0; i < 50; i++ {
+				w.Step(1.0 / 60)
+			}
+			// whoever's running for a line
+			for _, a := range w.Actors {
+				if a.NPC != nil && a.NPC.Act != nil && a.NPC.Act.Label == "bringing in the washing" {
+					if o := w.homeLine(a); o != nil && o.Stage == 1 {
+						w.Teleport(p, w.Over, o.X+2*TS, o.Y+2*TS)
+						for i := 0; i < 600 && dist(a.X, a.Y, o.X, o.Y) > 4*TS; i++ {
+							w.Step(1.0 / 60)
+						}
+						break
+					}
+				}
+			}
+			g.Cam.init = false
+			ticks(30)
+			shot("wd2_rain_on_the_washing")
+		}
 	case "blossom":
 		// spring: petals drifting from the apple trees
 		pd := NewPlayerData()

@@ -127,21 +127,36 @@ func (w *World) nightSounds() {
 
 // treeAround: a tree somewhere between near and far from you.
 func (w *World) treeAround(p *Actor, near, far float64) *Object {
-	objs := p.Map.Objects
-	if len(objs) == 0 {
-		return nil
-	}
-	r := w.amb()
-	for k := 0; k < 40; k++ {
-		o := objs[r.Intn(len(objs))]
-		if o.Kind != OTree || o.Hidden {
-			continue
+	var in []*Object
+	for _, o := range w.treesOf(p.Map) {
+		if o.Hidden {
+			continue // felled
 		}
 		if d := dist(o.X, o.Y, p.X, p.Y); d >= near && d <= far {
-			return o
+			in = append(in, o)
 		}
 	}
-	return nil
+	if len(in) == 0 {
+		return nil
+	}
+	return in[w.amb().Intn(len(in))]
+}
+
+// treesOf: the trees of a map, gathered once.
+func (w *World) treesOf(m *Map) []*Object {
+	if w.trees == nil {
+		w.trees = map[*Map][]*Object{}
+	}
+	ts, ok := w.trees[m]
+	if !ok {
+		for _, o := range m.Objects {
+			if o.Kind == OTree {
+				ts = append(ts, o)
+			}
+		}
+		w.trees[m] = ts
+	}
+	return ts
 }
 
 // waterAround: the open water nearest you, if any is in earshot.

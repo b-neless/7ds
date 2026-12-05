@@ -144,6 +144,7 @@ func (g *Game) attach(w *World) {
 	w.ducksDay()
 	w.applySeason(true)
 	w.syncHomeFire()
+	w.clearShopFloors()
 	w.Sfx = g.playSfx
 	g.Cam = Camera{Zoom: 1, TZoom: 1}
 	g.R = &Renderer{}

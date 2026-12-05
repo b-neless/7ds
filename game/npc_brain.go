@@ -359,6 +359,9 @@ func (w *World) chooseActivity(a *Actor) {
 		}
 	}
 	if act == nil {
+		act = w.washChores(a, blk)
+	}
+	if act == nil {
 		switch blk {
 		case ActSleep:
 			act = w.planSleep(a)
@@ -411,6 +414,9 @@ func (w *World) reconsider(a *Actor) {
 	}
 	h := w.Hour()
 	blk := n.BlockAt(h)
+	if w.washRain(a) {
+		return // the rain's caught the washing out
+	}
 	// a wedding or a funeral to be at
 	if cur.Kind != ActCeremony && cur.Kind != ActFlee && cur.Kind != ActRespond && w.activeCeremonyFor(a) != nil {
 		cur.Done = true

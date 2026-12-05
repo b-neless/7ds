@@ -177,6 +177,7 @@ func (w *World) newDay() {
 	w.applyIce()
 	w.iceHolesDay()
 	w.spoilDay()
+	w.clearShopFloors() // a crate someone left in the way
 	w.lifeDay()
 	w.realmDay()
 	w.diseaseDay()

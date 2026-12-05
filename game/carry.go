@@ -531,3 +531,71 @@ func (m *GripMenu) Draw(g *Game, fb *Img) {
 
 // CrimeEventVictim registers a crime against a person.
 func (w *World) CrimeEventVictim(a *Actor, k CrimeKind, v *Actor) { w.CrimeEvent(a, k, nil, v) }
+
+// moveObj shifts a one-tile object to another tile.
+func (w *World) moveObj(o *Object, tx, ty int) {
+	if o.Solid() {
+		w.setBlock(o, -1)
+	}
+	o.TX, o.TY = tx, ty
+	o.X = float64(tx*TS) + TS/2
+	o.Y = float64((ty + 1) * TS)
+	o.Bld = o.Map.BldAt(tx, ty)
+	if o.Solid() {
+		w.setBlock(o, 1)
+	}
+}
+
+// shopReachable: every spot in a public building can be walked to from
+// its door.
+func (w *World) shopReachable(b *Building) bool {
+	if len(b.Doors) == 0 {
+		return true
+	}
+	ox, oy := b.Outside()
+	for _, o := range b.Map.Objects {
+		if o.Bld != b.ID || o.Hidden {
+			continue
+		}
+		for i := range o.Spots {
+			x, y := o.SpotPos(i)
+			if w.FindPath(nil, b.Map, ox, oy, int(x)/TS, int(y)/TS, nil) == nil {
+				return false
+			}
+		}
+	}
+	return true
+}
+
+// clearShopFloors moves a crate, barrel or sack that walls off part of a
+// shop (an older save's layout, or one carried in) to a tile where it
+// doesn't.
+func (w *World) clearShopFloors() {
+	for _, b := range w.Buildings {
+		if !b.Public || w.shopReachable(b) {
+			continue
+		}
+		var movable []*Object
+		for _, o := range b.Map.Objects {
+			if o.Bld == b.ID && carriable(o) && o.TW <= 1 && o.TH <= 1 {
+				movable = append(movable, o)
+			}
+		}
+	fix:
+		for _, o := range movable {
+			ox, oy := o.TX, o.TY
+			for y := b.Y + 2; y < b.Y+b.H-1; y++ {
+				for x := b.X + 1; x < b.X+b.W-1; x++ {
+					if !b.Map.Walkable(x, y) || w.objAtTile(b.Map, x, y) != nil || b.Map.BldAt(x, y) != b.ID {
+						continue
+					}
+					w.moveObj(o, x, y)
+					if w.shopReachable(b) {
+						break fix
+					}
+					w.moveObj(o, ox, oy)
+				}
+			}
+		}
+	}
+}

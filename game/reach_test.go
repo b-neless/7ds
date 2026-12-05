@@ -101,3 +101,31 @@ func TestPathWhenAlreadyThere(t *testing.T) {
 		}
 	}
 }
+
+// A crate in the way of a shop's counter (an old save's layout, or one you
+// carried there) is shifted aside so the shopkeeper can get round.
+func TestShopFloorsKeptClear(t *testing.T) {
+	w := newTestWorld(t)
+	store := w.BuildingByKind(BStore)
+	var crate *Object
+	for _, o := range store.Map.Objects {
+		if o.Kind == OCrate && o.Bld == store.ID {
+			crate = o
+		}
+	}
+	if crate == nil {
+		t.Fatal("no crate in the store")
+	}
+	// put it back where it used to be, walling off the counter
+	w.moveObj(crate, store.X+1, store.Y+5)
+	if w.shopReachable(store) {
+		t.Skip("that spot no longer blocks anything")
+	}
+	w.clearShopFloors()
+	if !w.shopReachable(store) {
+		t.Fatal("the counter is still walled off")
+	}
+	if crate.Bld != store.ID || crate.Hidden {
+		t.Fatal("the crate left the shop")
+	}
+}

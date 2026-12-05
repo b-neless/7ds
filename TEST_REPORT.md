@@ -162,6 +162,9 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Spoiled food composts a crop (faster growth, once), hens take it after grain, and both survive a save | `TestCompostAndScraps` | **Passed** |
 | A bought house's stove starts cold; firewood lays a fire (warmer, lit art), four logs fill it, it burns out with a note; villagers' stoves stay warm | `TestHomeFire` | **Passed** |
 | A cold house in winter says so once; a lit fire survives a save and the stove comes back lit | `TestHomeFireWinterAndSave` | **Passed** |
+| Every house has its own line; a dry Moonday sees most households hang out the washing and bring it in by evening; nothing goes out on a Tideday | `TestWashday` | **Passed** |
+| Rain on the washing sends someone running to bring it in | `TestRainOnTheWashing` | **Passed** |
+| A crate walling off the store counter is shifted aside, staying in the shop | `TestShopFloorsKeptClear` | **Passed** |
 | A thrown stick flies, the dog fetches it back and is fonder of you; cats won't; not indoors | `TestFetch` | **Passed** |
 | Sitting on a bench and waiting until evening runs the world for nine hours; you stay seated and get hungrier | `TestWaitOnABench` | **Passed** |
 | No waiting with a wolf beside you | `TestNoWaitingInDanger` | **Passed** |
