@@ -470,8 +470,9 @@ func (w *World) Step(dt float64) {
 		}
 	}
 	w.updateNPCs(dt)
-	w.raceTick(dt) // the Harvest Gallop, after the riders have moved (horserace.go)
-	w.tiltTick(dt) // and the lists (tilt.go)
+	w.raceTick(dt)  // the Harvest Gallop, after the riders have moved (horserace.go)
+	w.tiltTick(dt)  // and the lists (tilt.go)
+	w.shoveTick(dt) // and the chalk circle (shove.go)
 	w.followCarriers(dt)
 	w.updateMonsters(dt)
 	w.updateProjectiles(dt)

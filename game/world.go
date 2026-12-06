@@ -569,6 +569,8 @@ type World struct {
 	race           *raceState  // the Harvest Gallop being run (horserace.go)
 	vigil          *vigilState // the Midwinter Vigil being kept (vigil.go)
 	tilt           *tiltState  // a match at the Midsummer Tilt (tilt.go)
+	melee          *meleeState // the Bloomtide Mêlée being fought (melee.go)
+	shove          *shoveState // a shove at the Shield Shove (shove.go)
 	ArchiveKeeper  int         // who keeps the Archive after Mira (archive_keep.go)
 	ArchiveVisit   int
 	ArchiveShut    bool

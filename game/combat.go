@@ -433,6 +433,7 @@ func (w *World) Damage(src, t *Actor, dmg, dx, dy, knock float64, magic bool) {
 	if t.Cart != nil || t.Boat != nil || t.Bug != nil {
 		return
 	}
+	w.meleeStruck(src, t) // in the mêlée, the one struck turns on the striker (melee.go)
 	// shield wall: a Lantern Guard blocking close by takes some of it
 	if src != nil && !magic {
 		dmg *= w.shieldWall(t)

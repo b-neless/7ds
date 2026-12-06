@@ -125,6 +125,8 @@ type Tourney struct {
 	Visitors   []int       `json:",omitempty"` // travelling fighters who came for it
 	Lent       bool        `json:",omitempty"` // a practice sword lent to you
 	PrevWeap   ItemID      `json:",omitempty"`
+	LentOff    bool        `json:",omitempty"` // a shield lent for the shove (shove.go)
+	PrevOff    ItemID      `json:",omitempty"` // and what you had in your off hand
 	Recruit    bool        `json:",omitempty"` // the champion has been offered a place
 	Ev         int         `json:",omitempty"` // the news of the win, for who's heard
 	Admin      bool        `json:",omitempty"` // set up or changed through SIN
@@ -492,6 +494,9 @@ func (w *World) fightWill(t *Tourney, a *Actor) float64 {
 	}
 	if t.Key == "staff" && (n.Role == RoleWoodcutter || n.Role == RoleFarmer) {
 		s += 0.15 // a staff's an old friend to those who walk the fields
+	}
+	if shoveTourney(t) {
+		s += 0.6 * (w.shoveStrength(a) - 0.6) // the strong fancy their chances
 	}
 	if tiltTourney(t) {
 		if w.ownHorse(a) != nil {
@@ -933,7 +938,9 @@ func (w *World) drawBracket(t *Tourney) {
 		}
 		t.State = 1
 		t.NextAt = w.Clock + 2
-		if org != nil {
+		if org != nil && meleeTourney(t) {
+			org.Say(fmt.Sprintf("Lots are drawn! %d for %s: I'll call the sides at the ring.", len(in), d.Name), 5)
+		} else if org != nil {
 			org.Say(fmt.Sprintf("Lots are drawn! %d entries for %s. Each in turn, please, and I'll give my marks.", len(in), d.Name), 5)
 		}
 		for _, id := range in {
@@ -1040,6 +1047,10 @@ func (w *World) runMatches(t *Tourney) {
 		w.runVigil(t) // all at once, out on the common (vigil.go)
 		return
 	}
+	if meleeTourney(t) {
+		w.runMelee(t) // all at once, two sides in the ring (melee.go)
+		return
+	}
 	if t.def().Judged != "" {
 		w.runJudged(t)
 		return
@@ -1070,6 +1081,10 @@ func (w *World) runMatches(t *Tourney) {
 	}
 	if tiltTourney(t) {
 		w.runTiltMatch(t, m) // at the lists (tilt.go)
+		return
+	}
+	if shoveTourney(t) {
+		w.runShoveMatch(t, m) // in the chalk circle (shove.go)
 		return
 	}
 	if duelTourney(t) {
@@ -1282,6 +1297,9 @@ func boutHeld(t *Tourney) Held {
 	if t != nil && t.Key == "staff" {
 		return HStaff
 	}
+	if t != nil && t.Key == "shove" {
+		return HNone // hands behind the shield
+	}
 	return HWoodSword
 }
 
@@ -1464,6 +1482,9 @@ func (w *World) boutRules(a *Actor) bool {
 	case t.Key == "wrestling" && a.P.Weapon != INone:
 		w.boutFoul(t, a, "took a weapon into the wrestling")
 		return false
+	case t.Key == "shove":
+		w.shoveFoul(a) // no striking in the shove (shove.go)
+		return false
 	}
 	return true
 }
@@ -1488,6 +1509,9 @@ func (w *World) boutFoul(t *Tourney, a *Actor, why string) {
 // boutOver: the hook from the end of a spar. Returns false if this wasn't a
 // tournament bout.
 func (w *World) boutOver(winner, loser *Actor) bool {
+	if w.meleeOver(winner, loser) {
+		return true // out of the mêlée (melee.go)
+	}
 	t := w.tourneyToday()
 	if t == nil || t.State != 1 {
 		return false
@@ -1716,6 +1740,16 @@ func (w *World) returnPracticeSword(t *Tourney) {
 	}
 	if t.Key == "tilt" && p.Inv.Count(ITiltLance) > 0 {
 		p.Inv.Take(ITiltLance, 1) // the Wardens' lance goes back (tilt.go)
+	}
+	if t.LentOff {
+		t.LentOff = false // the forge's shield goes back (shove.go)
+		if p.Inv.Count(IWoodShield) > 0 {
+			p.Inv.Take(IWoodShield, 1)
+		}
+		p.P.Equip[SlotOff] = INone
+		if t.PrevOff != INone && p.Inv.Count(t.PrevOff) > 0 {
+			p.P.Equip[SlotOff] = t.PrevOff
+		}
 	}
 	if t.PrevWeap != INone && p.Inv.Count(t.PrevWeap) > 0 {
 		p.P.Weapon = t.PrevWeap

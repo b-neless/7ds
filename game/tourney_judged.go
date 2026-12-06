@@ -192,6 +192,15 @@ func (w *World) judgedWill(t *Tourney, a *Actor) float64 {
 			s += 0.35
 		}
 		s += 0.2 * tr.Brave
+	case "melee":
+		s += 0.45*tr.Brave + 0.15*tr.Temper
+		if n.Role == RoleWarden {
+			s += 0.25
+		}
+		if w.activeStyle(a) != nil {
+			s += 0.2
+		}
+		s -= 0.02 * float64(max(0, n.Age-45))
 	case "vigil":
 		s += 0.45*tr.Brave - 0.005*float64(max(0, n.Age-45))
 		if n.Role == RoleWarden || n.Role == RoleWoodcutter || n.Role == RoleFarmer {

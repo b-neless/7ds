@@ -529,6 +529,9 @@ func (g *Game) drawOverlays(fb *Img, m *Map, vx, vy, zoom float64) {
 			}
 			fb.TextOutline(sx-e.TextWidth(s)/2, sy-12, s, col, e.Hex(0x140e14), 1)
 		}
+		if side, ok := w.meleeSide(a); ok {
+			fb.FillRect(sx-4, sy-18, 8, 4, e.Hex(meleeColours[side])) // their side's ribbon (melee.go)
+		}
 		if g.Set.NameTags && a.NPC != nil && a != p && dist(a.X, a.Y, p.X, p.Y) < 4*TS && a.BubbleT <= 0 {
 			name := firstName(a.Name)
 			fb.TextOutline(sx-e.TextWidth(name)/2, sy-10, name, e.Hex(0xf0e8d0), e.Hex(0x140e14), 1)
