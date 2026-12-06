@@ -44,6 +44,25 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Actions and emotes (new)
+- The gesture key (B, rebindable under Controls) now opens "Actions and emotes", with shelves you page through with left and right.
+  - Gestures: wave, smile, laugh, nod, shake your head, shrug, bow, salute, clap, beckon, point, cheer, sigh, gasp, cover your face, facepalm, cross your arms, look confused or disappointed, surprise, excitement, a wink and a rude gesture.
+  - Feelings shown plainly: tears, quiet sadness, anger, frustration, fear, nerves, embarrassment, relief, pride, happiness, affection and grief.
+  - Things you do with the person in front of you: shake hands, a high five, an embrace, holding hands, a pat on the shoulder, sitting beside them, comforting them, a kiss, and celebrating together.
+  - Dancing.
+- Pin up to four favourites with P and use them with 1 to 4.
+- Each has its own small, restrained movement: hands to the face for tears, arms up for a cheer, hands on hips for pride, a hand at the back of the head with a blush for embarrassment.
+- None of it is just for show:
+  - A nod acknowledges someone, and a smile gets a smile back from people who know you.
+  - A beckon brings a friend over, and your tears bring your friends to you.
+  - Pointing turns heads (and if there are wolves there, they see them).
+  - A salute pleases a Warden, and applause pleases a performer.
+  - Anger makes the timid step back, and a gasp sets people looking round.
+  - The kind ask if you're lost when you look confused.
+  - At a funeral, sorrow, a nod, a hand or an embrace are fitting; anything frivolous isn't.
+- Touch has to be welcome. Anyone civil shakes your hand. A high five comes from friends, children and festivals. Embraces follow the same rules as hugs. Hand-holding is for sweethearts (and your own children). A pat on the shoulder is for friends and the low-hearted. A kiss happens only between willing adults who are courting or married; trying it otherwise is remembered. Nothing like it is ever possible with a child.
+- Villagers do these things on their own, now and then and never constantly: they yawn when tired, stretch in the morning, shiver out in a winter night, wipe their brows working in the heat, cry at home in deep grief, smile in a good conversation, start in fear when wolves come close, and cheer when they achieve something.
+
 Mud on your boots (new)
 - After rain the paths and fields turn to mud, and walking them leaves you grubbier and gets it on your boots. It scuffs off slowly on grass, and comes off on the next floor you walk in on, in muddy prints. A floor stays tracked with mud until somebody sweeps it, and it keeps across a save.
 - Walk into someone's home muddy while they're in and they'll tell you to wipe your feet. The house-proud and short-tempered mind most. A muddy floor makes a home less comfortable to live in, so its people get the broom out.

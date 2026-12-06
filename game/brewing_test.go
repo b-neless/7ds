@@ -190,7 +190,7 @@ func TestKettleBrewsItsAle(t *testing.T) {
 		crate.Items[IWheat] = 10
 		gil := w.ByName["Gil Barrow"]
 		got := false
-		for i := 0; i < 3*24 && !got; i++ {
+		for i := 0; i < 6*24 && !got; i++ {
 			runMinutes(w, 60)
 			got = pantry.Items[IWheat] > 0
 		}

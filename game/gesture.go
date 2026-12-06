@@ -2,8 +2,6 @@ package game
 
 import (
 	"math"
-
-	e "github.com/b-neless/7ds/engine"
 )
 
 // Gestures. Press the gesture key to wave, bow, laugh, cheer, dance, wink
@@ -84,9 +82,13 @@ func isChild(a *Actor) bool {
 // Gesture performs one and lets the onlookers react. Returns how many
 // people reacted.
 func (w *World) Gesture(p *Actor, gs Gesture) int {
-	p.PlayAnim(gestureAnim[gs], HNone, gestureDur[gs])
-	if s := gestureSay[gs]; s != "" {
-		p.Say(s, 2)
+	if gs >= NumGestures {
+		w.doEmote(p, gs)
+	} else {
+		p.PlayAnim(gestureAnim[gs], HNone, gestureDur[gs])
+		if s := gestureSay[gs]; s != "" {
+			p.Say(s, 2)
+		}
 	}
 	mood := w.moodAt(p)
 	seen := w.gestureWitnesses(p)
@@ -141,12 +143,15 @@ func (w *World) reactToGesture(a, p *Actor, gs Gesture, mood gestureMood) bool {
 	defer func() { n.GestureT = w.Clock }()
 	child := isChild(a)
 	elder := n.Role == RoleElder || n.Role == RolePriest || n.Role == RoleWarden
-	if mood.funeral && gs != GBow && gs != GWave {
+	if mood.funeral && !fitsFuneral(gs) {
 		feel(-10, -8)
 		n.Emo.Anger = math.Min(1, n.Emo.Anger+0.3)
 		n.Remember(w, MemInsult, p.ID, 0.6, "was disrespectful at a funeral")
 		say("Have you no shame? At a funeral!", "Show some respect.", "How dare you. Today of all days.")
 		return true
+	}
+	if gs >= NumGestures {
+		return w.reactToEmote(a, p, gs, mood, fresh)
 	}
 	switch gs {
 	case GWave:
@@ -240,39 +245,4 @@ func (w *World) reactToGesture(a, p *Actor, gs Gesture, mood gestureMood) bool {
 		}
 	}
 	return true
-}
-
-// GestureMenu: pick a gesture.
-type GestureMenu struct{ l list }
-
-func (m *GestureMenu) Name() string { return "gesture" }
-func (m *GestureMenu) Update(g *Game) bool {
-	if g.In.Pressed(e.AGesture) {
-		g.In.Consume(e.AGesture)
-		return true
-	}
-	m.l.items = append(m.l.items[:0], gestureNames[:]...)
-	snow := g.W.snowy(g.W.Player)
-	if snow {
-		m.l.items = append(m.l.items, "Throw a snowball")
-	}
-	m.l.x, m.l.y, m.l.w, m.l.rowH = ScreenW/2+52, 150, 120, 14
-	c := m.l.update(g)
-	if c == -2 {
-		return true
-	}
-	if c == int(NumGestures) && snow {
-		g.W.ThrowSnowball(g.W.Player, nil)
-		return true
-	}
-	if c >= 0 {
-		g.W.Gesture(g.W.Player, Gesture(c))
-		return true
-	}
-	return false
-}
-func (m *GestureMenu) Draw(g *Game, fb *Img) {
-	panel(fb, ScreenW/2+40, 128, 144, 18+len(m.l.items)*14+6)
-	fb.Text(ScreenW/2+52, 134, "Gesture", uiSel, 1)
-	m.l.draw(fb, uiInk)
 }

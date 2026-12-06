@@ -412,6 +412,9 @@ func (w *World) goalDone(a *Actor, what string) {
 	a.NPC.Remember(w, MemQuestDone, 0, 0.8, "achieved: "+what)
 	w.PostNotice(a.Name + " " + what + ".")
 	a.Say("I did it!", 4)
+	if a.Seat == nil && !a.Removed {
+		a.PlayAnim(AnCheer, HNone, 2) // and they show it
+	}
 }
 
 // setOff: a traveller leaves for a while.

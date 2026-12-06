@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 148, Ongoing 4, Open 2208, Partial 1584.
+Totals: Done 152, Ongoing 4, Open 2203, Partial 1585.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4475,15 +4475,15 @@ Totals: Done 148, Ongoing 4, Open 2208, Partial 1584.
 | LIFE | 7. Crafting interface improvements | Done | Icon, name, output count, materials against what you have, tools, know-how, time, description, quality, craftable and unavailable shown differently, batches, browsing without materials, search and a what-I-can-make filter (screenshots wi2_by_hand, wi2b_tools, wi2c_cup) |
 | LIFE | 8. Recipe descriptions | Partial | Every new item says what it does in play; older items' descriptions still being rewritten the same way |
 | | **VOLUME II — COMPLETE EMOTES AND PHYSICAL EXPRESSION** | | |
-| LIFE | 9. Dedicated Actions and Emotes menu | Partial | DS-style windows, HUD, dialogue, menus |
-| LIFE | 10. Social gestures | Open |  |
-| LIFE | 11. Emotional expression | Open |  |
-| LIFE | 12. Physical social interactions | Open |  |
+| LIFE | 9. Dedicated Actions and Emotes menu | Done | B (rebindable in Controls) opens Actions and emotes: gestures, feelings, shared actions and dance on separate shelves; four quick slots pinned with P and used with 1-4 (emotes.go; screenshot e3_feelings_menu) |
+| LIFE | 10. Social gestures | Partial | All twenty-one listed gestures, each with its own animation and effect; NPCs nod, smile, salute, clap, laugh, cheer and wave back of their own accord, but don't yet choose facepalms, shrugs and the like unprompted (TestEmotesAndTouch) |
+| LIFE | 11. Emotional expression | Partial | Crying, sadness, anger, frustration, fear, nervousness, embarrassment, relief, pride, happiness, affection and grief as restrained poses with small touches (tears, a blush, a breath); villagers cry in grief, start in fear and cheer achievements on their own; other feelings not yet shown by NPCs unprompted |
+| LIFE | 12. Physical social interactions | Done | Handshakes, high fives, embraces, holding hands, a pat on the shoulder, sitting beside someone, comforting, a kiss between willing courting or married adults, celebrating together, each with the other person's own rules and both performing it; nothing romantic with a child (TestEmotesAndTouch) |
 | LIFE | 13. Dancing | Open |  |
 | LIFE | 14. NPC reactions to dancing | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | LIFE | 15. Dancing as a learnable cultural activity | Open |  |
-| LIFE | 16. Emotes affect real social state | Open |  |
-| LIFE | 17. Natural autonomous gestures | Open |  |
+| LIFE | 16. Emotes affect real social state | Done | A nod acknowledges, a beckon brings friends, pointing directs attention to what's there, comfort eases a low, rude gestures and unwanted touches are remembered, funeral etiquette (TestEmotesAndTouch, TestGestures) |
+| LIFE | 17. Natural autonomous gestures | Done | Yawning when tired, stretching on waking, waving to acquaintances, smiling in good conversation, crying in grief, shivering in winter nights, wiping brows in the heat, starting at wolves, cheering achievements, each rate-limited (TestEmotesAndTouch) |
 | | **VOLUME III — BIOLOGICAL NEEDS AND BODILY FREEDOM** | | |
 | LIFE | 18. Complete biological needs | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |
 | LIFE | 19. Voluntary biological actions | Open |  |

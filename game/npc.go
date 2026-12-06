@@ -192,6 +192,7 @@ type NPC struct {
 	Greeted     map[int]float64
 	spaceT      float64 // when they asked the player to leave them be
 	spacePush   int     // how often the player kept on at them since
+	gestT       float64 // when they last made a gesture of their own
 	lastIn      Intent  // what the player last asked them
 	heardWords  int     // how long the player's last speech was
 	talkDay     int     // the day (+1) of talkN
@@ -278,6 +279,11 @@ type NPCLife struct {
 	HugDay      int      `json:",omitempty"` // the day the player last offered a hug (+1)
 	HugNo       int      `json:",omitempty"` // hugs declined running
 	CatchDay    int      `json:",omitempty"` // the day the player last played catch with them (+1)
+	ShookDay    int      `json:",omitempty"` // the day they last shook the player's hand (+1)
+	HighDay     int      `json:",omitempty"` // a high five (+1)
+	HandDay     int      `json:",omitempty"` // held hands (+1)
+	KissDay     int      `json:",omitempty"` // a kiss (+1)
+	StretchDay  int      `json:",omitempty"` // stretched on waking (+1)
 }
 
 // Block is part of a daily schedule.

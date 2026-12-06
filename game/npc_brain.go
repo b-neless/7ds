@@ -767,6 +767,9 @@ func pickStr(w *World, opts ...string) string { return opts[w.Rng.Intn(len(opts)
 // ambientSocial handles greetings and spontaneous conversations.
 func (w *World) ambientSocial(a *Actor) {
 	n := a.NPC
+	if (w.Tick+a.ID)%20 == 0 {
+		w.ambientGesture(a)
+	}
 	if (w.Tick+a.ID)%20 > 3 || a.Sleeping || n.Conv != nil || a.Talking != nil {
 		return
 	}

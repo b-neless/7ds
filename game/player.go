@@ -115,6 +115,7 @@ type PlayerData struct {
 	Spouse                                          int
 	Donated                                         int
 	Marks                                           []MapMark
+	EmoteQuick                                      []int           `json:",omitempty"` // gestures pinned to quick slots 1-4
 	Guild                                           *Membership     `json:",omitempty"`
 	Party                                           string          `json:",omitempty"`
 	PartyMissed                                     int             `json:",omitempty"`

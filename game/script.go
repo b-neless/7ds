@@ -3747,6 +3747,71 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		w.Gesture(p, GDance)
 		ticks(20)
 		shot("e2_dance")
+		// feelings, touch and the shelves
+		g.UI.open(&GestureMenu{tab: 1})
+		ticks(2)
+		shot("e3_feelings_menu")
+		g.UI.reset()
+		var near []*Actor
+		for _, a := range w.Actors {
+			if a.NPC != nil && a.Map == t.Map && w.BuildingAt(a.Map, a.X, a.Y) == t && a.NPC.Role != RoleChild && !a.Sleeping {
+				near = append(near, a)
+			}
+		}
+		if len(near) >= 3 {
+			a := near[0]
+			a.Seat = nil
+			w.Teleport(a, t.Map, p.X+20, p.Y)
+			p.FaceToward(a.X, a.Y)
+			a.NPC.R(p.ID).Aff, a.NPC.R(p.ID).Fam = 40, 40
+			w.withSomeone(p, a, GHandshake)
+			for i, an := range []Anim{AnClap, AnLaugh, AnCheer} {
+				if i+1 < len(near) && near[i+1].Seat == nil {
+					near[i+1].PlayAnim(an, HNone, 3)
+				}
+			}
+			ticks(10)
+			shot("e4_handshake")
+			p.PlayAnim(AnCry, HNone, 3)
+			a.PlayAnim(AnHug, HNone, 3)
+			ticks(10)
+			shot("e5_cry_comfort")
+		}
+	case "emotes":
+		// a row of villagers on the green, each showing something
+		pd := NewPlayerData()
+		pd.Look = Look{Race: Human, Build: 1, Height: 1, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x9c4a2a, Eye: 0x3a9a55, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2e, Boots: 0x2e2220}
+		g.StartNew("Rowan", pd, 4242)
+		g.UI.reset()
+		w := g.W
+		p := w.Player
+		w.Clock = float64(int(w.Clock/1440))*1440 + 13*60
+		w.Weather.Kind, w.Weather.Forced, w.Weather.Rain = WClear, true, 0
+		cx, cy := w.openMeadow(60, 40, 14, 5)
+		var who []*Actor
+		for _, a := range w.Actors {
+			if a.NPC != nil && a.Kind == KNPC && a.NPC.Role != RoleChild && a.Map == w.Over && len(who) < 6 {
+				who = append(who, a)
+			}
+		}
+		rows := [][]Anim{{AnCry, AnCheer, AnClap, AnFacepalm, AnCrossArms, AnShrug}, {AnPoint, AnSalute, AnProud, AnFear, AnYawn, AnShy}}
+		for k, set := range rows {
+			for i, a := range who {
+				a.Sleeping, a.Seat, a.NPC.Act = false, nil, nil
+				x, y := tileCenter(cx+2+i*2, cy+2)
+				w.Teleport(a, w.Over, x, y)
+				a.Dir = DirDown
+				a.PlayAnim(set[i], HNone, 30)
+				a.BubbleT = 0
+			}
+			x, y := tileCenter(cx+7, cy+3)
+			w.Teleport(p, w.Over, x, y+10)
+			p.Dir = DirUp
+			g.Cam.init = false
+			w.Messages = nil
+			ticks(12)
+			shot(fmt.Sprintf("em%d_row", k+1))
+		}
 	case "groom":
 		// grubby and remarked on, the barber's chair, the wardrobe
 		pd := NewPlayerData()

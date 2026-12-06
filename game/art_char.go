@@ -1248,6 +1248,45 @@ const (
 	AnSitEat
 	AnSitDrink
 	AnSitRead
+	AnNod
+	AnShakeHead
+	AnShrug
+	AnSalute
+	AnClap
+	AnBeckon
+	AnPoint
+	AnCheer
+	AnSigh
+	AnGasp
+	AnCoverFace
+	AnFacepalm
+	AnCrossArms
+	AnConfused
+	AnCry
+	AnSad
+	AnAngry
+	AnFear
+	AnNervous
+	AnShy
+	AnProud
+	AnHug
+	AnHandshake
+	AnHighFive
+	AnHoldHands
+	AnPat
+	AnYawn
+	AnStretch
+	AnShiver
+	AnWipeBrow
+	AnSmile
+	AnLaugh
+	AnExcited
+	AnSurprise
+	AnAffection
+	AnGrieve
+	AnJig
+	AnCourtly
+	AnRound
 	NumAnims
 )
 
@@ -1267,6 +1306,9 @@ var AnimFPS = [NumAnims]float64{
 }
 
 func animPose(a Anim, f, dir int, held Held) Pose {
+	if p, ok := emotePose(a, f, dir); ok {
+		return p
+	}
 	p := Pose{HandL: [2]int{0, 1}, HandR: [2]int{0, 1}}
 	side := dir == DirLeft || dir == DirRight
 	switch a {
