@@ -361,7 +361,38 @@ type CreateMenu struct {
 	sheet   *Sheet
 	dirty   bool
 	editing bool
+	top     int // the first row shown: the list scrolls to fit the panel
 }
+
+// The creation list's layout: a window of rows that scrolls with the
+// selection, and the Begin button pinned under it, always on screen.
+const (
+	createRowY   = 46
+	createRowH   = 13
+	createRows   = 20                                     // rows shown at once
+	createBeginY = createRowY + createRows*createRowH + 8 // the Begin button
+	createPanelH = 332
+)
+
+// createListLen: the scrolling rows (everything but the Begin button).
+func createListLen() int { return len(createFields) - 1 }
+
+// scrollTo keeps the selected row in the window.
+func (m *CreateMenu) scrollTo() {
+	if m.sel >= createListLen() {
+		return // the Begin button, below the list
+	}
+	if m.sel < m.top {
+		m.top = m.sel
+	}
+	if m.sel >= m.top+createRows {
+		m.top = m.sel - createRows + 1
+	}
+	m.top = max(0, min(m.top, createListLen()-createRows))
+}
+
+// beginRect: the Begin button.
+func beginRect() (x, y, w, h int) { return 22, createBeginY, 266, 18 }
 
 var createFields = []string{"Name", "Race", "Beginning", "Family", "Background", "Innate magic", "Magical gift", "Body", "Height", "Skin", "Hair", "Hair colour", "Eyes", "Beard", "Outfit", "Outfit colour", "Accent colour", "Headwear", "Marking", "Cloak", "World seed", "History", "Realm size", "Peoples", "Population", "Difficulty", "Magic", "Disasters", "Temper", "Detail", "Randomise", "Begin adventure"}
 
@@ -560,12 +591,18 @@ func (m *CreateMenu) Update(g *Game) bool {
 	}
 	if in.Pressed(e.ADown) {
 		m.sel = (m.sel + 1) % len(createFields)
+		m.scrollTo()
 	}
 	if in.Pressed(e.AUp) {
 		m.sel = (m.sel - 1 + len(createFields)) % len(createFields)
+		m.scrollTo()
 	}
-	for i := range createFields {
-		if mouseIn(g, 20, 50+i*13-2, 250, 12) {
+	if in.Wheel != 0 && mouseIn(g, 10, 10, 290, createPanelH) {
+		m.top = max(0, min(createListLen()-createRows, m.top-in.Wheel))
+	}
+	for r := 0; r < createRows && m.top+r < createListLen(); r++ {
+		i := m.top + r
+		if mouseIn(g, 20, createRowY+r*createRowH-2, 270, 12) {
 			if in.MouseMoved {
 				m.sel = i
 			}
@@ -580,6 +617,17 @@ func (m *CreateMenu) Update(g *Game) bool {
 					m.activate(g)
 				}
 			}
+		}
+	}
+	if bx, by, bw, bh := beginRect(); mouseIn(g, bx, by, bw, bh) {
+		if in.MouseMoved {
+			m.sel = len(createFields) - 1
+		}
+		if in.MouseClicked(0) {
+			in.ConsumeMouse(0)
+			m.sel = len(createFields) - 1
+			m.activate(g)
+			return false
 		}
 	}
 	f = createFields[m.sel]
@@ -672,10 +720,14 @@ func (m *CreateMenu) Draw(g *Game, fb *Img) {
 	for y := 0; y < ScreenH; y++ {
 		fb.FillRect(0, y, ScreenW, 1, e.Mix(e.Hex(0x2a1e3a), e.Hex(0x8a4a3a), float64(y)/ScreenH))
 	}
-	panel(fb, 10, 10, 290, 340)
+	panel(fb, 10, 10, 290, createPanelH)
 	header(fb, 22, 20, "Create your hero")
-	for i, f := range createFields {
-		y := 50 + i*13
+	m.scrollTo()
+	full := ""
+	for r := 0; r < createRows && m.top+r < createListLen(); r++ {
+		i := m.top + r
+		f := createFields[i]
+		y := createRowY + r*createRowH
 		c := uiInk
 		if i == m.sel {
 			fb.BlendRect(16, y-2, 278, 12, e.WithAlpha(0x9a3a2a, 50))
@@ -688,11 +740,45 @@ func (m *CreateMenu) Draw(g *Game, fb *Img) {
 				fb.Text(130, y, "<", uiInk2, 1)
 				fb.Text(280, y, ">", uiInk2, 1)
 			}
-			fb.Text(140, y, v, c, 1)
+			short := v
+			for e.TextWidth(short) > 134 && len(short) > 4 {
+				short = strings.TrimRight(short[:len(short)-4], " ,") + "..."
+			}
+			fb.Text(140, y, short, c, 1)
+			if i == m.sel && short != v {
+				full = f + ": " + v // too long for the row: in full along the bottom
+			}
 		}
 	}
+	if full != "" {
+		fb.Text(ScreenW-14-e.TextWidth(full), ScreenH-13, full, uiSel, 1)
+	}
+	// more above or below: say so
+	arrow := func(x, y, d int) { // a little triangle, pointing up (-1) or down (1)
+		for k := 0; k < 4; k++ {
+			fb.HLine(x-3+k, x+3-k, y+d*k, uiInk2)
+		}
+	}
+	if m.top > 0 {
+		arrow(284, createRowY-6, -1)
+		fb.Text(240, createRowY-11, "more", uiInk2, 1)
+	}
+	if m.top+createRows < createListLen() {
+		arrow(284, createRowY+createRows*createRowH, 1)
+		fb.Text(240, createRowY+createRows*createRowH-2, "more", uiInk2, 1)
+	}
+	// the Begin button, always on screen
+	kx, ky, kw, kh := beginRect()
+	on := m.sel == len(createFields)-1
+	fb.FillRect(kx, ky, kw, kh, e.Hex(map[bool]uint32{true: 0x9a3a2a, false: 0x5a3a2a}[on]))
+	fb.RectLine(kx, ky, kw, kh, e.Hex(0xe0c080))
+	label := "Begin adventure"
+	if m.newLife {
+		label = "Begin this life"
+	}
+	fb.Text(kx+kw/2-e.TextWidth(label)/2, ky+5, label, e.Hex(0xfff0d0), 1)
 	// preview
-	panel(fb, 310, 10, 320, 340)
+	panel(fb, 310, 10, 320, createPanelH)
 	cx, cy := 470, 180
 	fb.FillEllipse(cx-60, cy+60, 120, 24, e.WithAlpha(0x000000, 60))
 	if m.sheet != nil {
@@ -724,7 +810,7 @@ func (m *CreateMenu) Draw(g *Game, fb *Img) {
 		for i, l := range e.Wrap(blurb, 296) {
 			fb.Text(322, y+14+i*10, l, uiInk, 1)
 		}
-		fb.Text(14, ScreenH-10, "Arrows/mouse to change · Enter to select · Esc back", e.Hex(0xe0d0b0), 1)
+		fb.Text(14, ScreenH-13, "Arrows/mouse to change · Enter to select · Esc back", e.Hex(0xe0d0b0), 1)
 		return
 	}
 	if createFields[m.sel] == "Beginning" {
@@ -733,7 +819,7 @@ func (m *CreateMenu) Draw(g *Game, fb *Img) {
 		for i, l := range e.Wrap(StartBlurb[st], 296) {
 			fb.Text(322, y+14+i*10, l, uiInk, 1)
 		}
-		fb.Text(14, ScreenH-10, "Arrows/mouse to change · Enter to select · Esc back", e.Hex(0xe0d0b0), 1)
+		fb.Text(14, ScreenH-13, "Arrows/mouse to change · Enter to select · Esc back", e.Hex(0xe0d0b0), 1)
 		return
 	}
 	aff := Affinity(m.idx["Innate magic"])

@@ -317,6 +317,15 @@ func (w *World) answerLetter(l Letter) {
 	if pd.Guild != nil {
 		return
 	}
+	if w.guildOfferStands(g.Name) {
+		// the place they offered the champion (guild_tourneys.go)
+		pd.GuildOffer = ""
+		pd.Guild = &Membership{Name: g.Name, Kind: g.Kind, Seat: g.Seat, Since: w.dayIndex(), Paid: 1, Season: w.Year()*4 + w.Season()}
+		g.Members++
+		w.letterNote(g.Name, fmt.Sprintf("As we promised our champion: you are admitted as an Initiate, the first season's dues waived. (%s; dues %d a season after this.)", guildBenefit[g.Kind], guildDues[g.Kind]), 0xa0ffa0)
+		w.ChronicleKind(HPlayer, 1, p.Name+" was admitted to "+g.Name+" of "+g.Seat+", a place won at a contest.", p.ID)
+		return
+	}
 	if ok, why := w.guildBar(g.Kind); !ok {
 		w.letterNote(g.Name, why, 0xffc080)
 		return
@@ -489,6 +498,9 @@ func (m *GuildMenu) build(g *Game) {
 				return "You write to " + n + " that you won't ride with them again."
 			})
 		}
+	}
+	if pd.GuildOffer != "" && w.guildOfferStands(pd.GuildOffer) && pd.Guild == nil {
+		add(fmt.Sprintf("%s offered you a place for the contest you won: write to them to take it up.", capFirst(pd.GuildOffer)), true, nil)
 	}
 	for _, gd := range w.KnownGuilds() {
 		gd := gd

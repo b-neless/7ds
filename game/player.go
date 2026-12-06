@@ -128,6 +128,8 @@ type PlayerData struct {
 	InterpLang                                      string                 `json:",omitempty"` // an interpreter hired abroad, for the day (languages_more.go)
 	InterpDay                                       int                    `json:",omitempty"`
 	Tilt                                            float64                `json:",omitempty"` // how well you ride at the lists (tilt.go)
+	GuildOffer                                      string                 `json:",omitempty"` // a guild's place, offered for a contest won (guild_tourneys.go)
+	GuildOfferDay                                   int                    `json:",omitempty"`
 	WalkX, WalkY                                    float64                `json:",omitempty"`
 	Seen                                            map[string]bool        `json:",omitempty"` // country you've seen
 	hicT, bodyT                                     float64

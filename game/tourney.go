@@ -125,6 +125,7 @@ type Tourney struct {
 	Visitors   []int       `json:",omitempty"` // travelling fighters who came for it
 	Lent       bool        `json:",omitempty"` // a practice sword lent to you
 	PrevWeap   ItemID      `json:",omitempty"`
+	Guild      string      `json:",omitempty"` // a realm guild holding it this year (guild_tourneys.go)
 	LentOff    bool        `json:",omitempty"` // a shield lent for the shove (shove.go)
 	PrevOff    ItemID      `json:",omitempty"` // and what you had in your off hand
 	Recruit    bool        `json:",omitempty"` // the champion has been offered a place
@@ -292,6 +293,7 @@ func (w *World) tourneyDay() {
 			w.announceTourney(d, ev)
 		}
 	}
+	w.patronsDay() // a villager of means putting on their own (patrons.go)
 	for _, t := range w.Tourneys {
 		switch {
 		case t.State == 0 && t.Day > day:
@@ -327,7 +329,10 @@ func (w *World) announceTourney(d *tourneyDef, day int) {
 	t := &Tourney{Key: d.Key, Year: StartYear + day/DaysPerYear, Day: day, Fee: d.Fee}
 	w.Tourneys = append(w.Tourneys, t)
 	org := w.tourneyOrganiser(d)
-	if org != nil {
+	if f := w.guildAnnounce(t, d); f != nil {
+		org = f // a guild holds it this year, its factor running it (guild_tourneys.go)
+		t.Sponsor = f.Name
+	} else if org != nil {
 		t.Sponsor = org.Name
 		t.Gold = min(d.MaxGold, org.Coins/2)
 		org.Coins -= t.Gold
@@ -338,8 +343,8 @@ func (w *World) announceTourney(d *tourneyDef, day int) {
 		t.PrizeFrom = b.Name
 	}
 	when := fmt.Sprintf("the %d%s of %s", d.Day, ordinal(d.Day), MonthNames[d.Season])
-	notice := fmt.Sprintf("%s: %s at %s, %s from %s. %s %s",
-		capFirst(d.Name), strings.ToUpper(d.Kind[:1])+d.Kind[1:], d.Where, when, clockWord(d.Hour), w.prizeLine(t), fmt.Sprintf("Entry %d pennies; register with %s or here.", t.fee(), firstNameOr(org, "the organiser")))
+	notice := fmt.Sprintf("%s: %s at %s, %s from %s. %s %s%s",
+		capFirst(d.Name), strings.ToUpper(d.Kind[:1])+d.Kind[1:], d.Where, when, clockWord(d.Hour), w.prizeLine(t), fmt.Sprintf("Entry %d pennies; register with %s or here.", t.fee(), firstNameOr(org, "the organiser")), t.guildLine())
 	w.PostNotice(notice)
 	// a travelling fighter writes to say they're coming
 	if d.Judged == "" {
@@ -878,11 +883,7 @@ func (w *World) tourneyTick() {
 	case 0:
 		if h >= d.Hour-0.5 {
 			if w.tring == nil {
-				if org := w.tOrg(t); w.livingFree(org) && !org.Sleeping {
-					if act := w.planTourney(org); act != nil {
-						w.SetActivity(org, act)
-					}
-				}
+				w.keepOrganiser(t)
 			}
 			w.ringUp(t)
 		}
@@ -894,12 +895,31 @@ func (w *World) tourneyTick() {
 		}
 	case 1:
 		w.ringUp(t)
+		if org := w.tOrg(t); org != nil && (org.Sleeping || org.NPC != nil && org.NPC.Act == nil) {
+			w.keepOrganiser(t) // dozed off, or wandered: back to it
+		}
 		w.passTheHat(t)
 		w.runMatches(t)
 	case 2:
 		if h >= d.Hour+8 {
 			w.ringDown()
 		}
+	}
+}
+
+// keepOrganiser: the organiser is up and at their post for their own
+// contest (even one who'd dozed off, or a visitor sleeping off the road).
+func (w *World) keepOrganiser(t *Tourney) {
+	org := w.tOrg(t)
+	if !w.livingFree(org) || org.Cb.Spar != nil {
+		return
+	}
+	if org.Sleeping || org.Seat != nil {
+		w.StandUp(org)
+		org.Sleeping = false
+	}
+	if act := w.planTourney(org); act != nil {
+		w.SetActivity(org, act)
 	}
 }
 
@@ -1722,6 +1742,9 @@ func (w *World) crownChampion(t *Tourney, id int) {
 	}
 	if t.Lent && p.P != nil {
 		w.returnPracticeSword(t)
+	}
+	if t.Guild != "" {
+		w.guildOffer(t, c) // the guild that held it offers its champion a place (guild_tourneys.go)
 	}
 }
 
