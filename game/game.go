@@ -1112,6 +1112,9 @@ func (g *Game) UseItem(id ItemID) {
 			g.UI.open(&ContainerMenu{Obj: o})
 		}
 		return
+	case id == IBroom:
+		w.Toast(w.Sweep(a), 0xd8c8a0)
+		return
 	case id == IRaftKit:
 		w.Toast(w.LaunchRaft(a), 0xd0e0f0)
 		return

@@ -58,6 +58,9 @@ func (w *World) planLeisure(a *Actor) *Activity {
 			return act
 		})
 	}
+	if home := w.homeOf(a); home != nil && home.Dirt > 0.3 && n.Role != RoleChild {
+		add(20+tr.Diligent*45+home.Dirt*20, func() *Activity { return w.planSweep(a, home) })
+	}
 	if home := w.homeOf(a); home != nil {
 		p := w.pantryOf(home)
 		if p != nil && foodCount(p.Items) < 2 && a.Coins > 12 {

@@ -225,6 +225,9 @@ func (w *World) updateNeeds(a *Actor, dm float64) {
 	if a.Seat != nil && !asleep {
 		n.Needs[NComfort] += dm * 0.15
 	}
+	if h := n.Home; h != nil && h.Dirt > 0.4 && w.BuildingAt(a.Map, a.X, a.Y) == h {
+		n.Needs[NComfort] -= dm * 0.06 * h.Dirt // a muddy floor
+	}
 	if w.Weather.Raining() && a.Map == w.Over && w.BuildingAt(a.Map, a.X, a.Y) == nil {
 		n.Needs[NComfort] -= dm * 0.3
 	}

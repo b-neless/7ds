@@ -696,6 +696,12 @@ func paintCampIcon(m *Img, id ItemID) bool {
 		m.FillEllipse(1, 6, 13, 5, e.Hex(0x9a7a5a))
 		m.Line(12, 8, 15, 5, e.Hex(0x7a5a3a))
 		m.Line(12, 8, 15, 11, e.Hex(0x7a5a3a))
+	case IBroom:
+		m.Line(3, 1, 10, 9, wood)
+		for i := 0; i < 5; i++ {
+			m.Line(9, 8+i/2, 7+i*2, 15, e.Hex(0xd8c070))
+		}
+		m.HLine(8, 11, 9, e.Hex(0xc8b878))
 	case IJerky:
 		for i := 0; i < 3; i++ {
 			m.Line(3+i*3, 13, 6+i*3, 2, e.Hex(0x7a3a2a))

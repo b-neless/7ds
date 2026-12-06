@@ -116,6 +116,7 @@ type Actor struct {
 	printY         float64
 	printSide      int     // which foot
 	wetFeet        int     // wet prints still to leave after wading
+	mudBoots       float64 // mud on the boots, to be tracked indoors (0..1)
 	breathT        float64 // seconds to the next visible breath
 	drownWarned    bool
 	Valor          float64

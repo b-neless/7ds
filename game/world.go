@@ -172,6 +172,8 @@ const (
 )
 
 type Building struct {
+	Dirt        float64 // mud tracked in on the floor (0..1); swept with a broom
+	mudScold    float64 // when someone last told the player to wipe their feet here
 	ID          int
 	Name        string
 	Kind        BKind

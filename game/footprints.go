@@ -113,6 +113,9 @@ func (w *World) groundFor(a *Actor) (printGround, bool) {
 	tx, ty := int(a.X)/TS, int(a.Y-2)/TS
 	t := m.At(tx, ty)
 	if b := m.BldAt(tx, ty); b >= 0 {
+		if a.mudBoots > 0.15 {
+			return inMud, true // tracked in on the floor
+		}
 		return 0, false // a floor
 	}
 	if w.Season() == 3 && snowTakes(t) {
@@ -169,6 +172,7 @@ func (w *World) updatePrints(dm float64) {
 		a.printX, a.printY = a.X, a.Y
 		w.splashThrough(a)
 		g, ok := w.groundFor(a)
+		w.muddyStep(a, g, ok)
 		if !ok {
 			continue
 		}

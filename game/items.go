@@ -311,6 +311,7 @@ const (
 	IBarkBox
 	IDriedFish
 	IJerky
+	IBroom
 	NumItems
 )
 
