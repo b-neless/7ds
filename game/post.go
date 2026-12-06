@@ -124,6 +124,9 @@ func paintPostIcon(m *Img, id ItemID) bool {
 // knowsRecipe: a family recipe needs teaching; everything else is common
 // knowledge.
 func (w *World) knowsRecipe(id ItemID) bool {
+	if id >= InvSlot0 {
+		return w.knowsInventedRecipe(id)
+	}
 	if _, ok := familyRecipes[id]; !ok {
 		return true
 	}

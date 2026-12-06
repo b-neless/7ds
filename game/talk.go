@@ -89,6 +89,7 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			return "\"I'm not proud of it. I'm paying it back, a bit each week. Give me time.\""
 		})
 	}
+	g.inventionTalk(npc, add)
 	if n.Role == RoleScholar && w.Realm != nil && !w.isMinor(p) {
 		add("Plan an expedition", func() string {
 			g.UI.open(&ExpeditionMenu{})

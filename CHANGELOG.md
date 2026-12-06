@@ -44,7 +44,33 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
-Justice: hearings, sentences and life afterwards (new)
+Inventions of your own, and the valley's (new)
+- Work out something of your own, built only from what the world already does:
+  - a bake or a dish from real ingredients;
+  - a drink of water or milk and what you flavour it with;
+  - a remedy with silverleaf at its heart, for one illness most of all;
+  - a garment recut and dyed with woad, madder, weld, walnut, oak-gall, lichen or nettle;
+  - furniture stained, limewashed or painted;
+  - a tool with a lighter, heavier, longer or balanced head;
+  - a building plan drawn a bay wider or deeper and coloured as you like;
+  - a weave of your own magic (tighter, deeper or quicker);
+  - a song in a mode, tempo and shape, which the game really plays;
+  - a dance after one you know;
+  - a board game whose rules the game really plays out.
+- Ideas are worked at in sessions at the right stove, oven, loom, bench or anvil, or anywhere for songs, dances, games and plans. Each try is noted until it comes right. What you make cooks, wears, chops, builds, casts and plays like anything else, and comes back whole from a save.
+- Every invention keeps its record: the inventor, the date and place, what it asks of whoever makes it, how it came about, its first name, later changes, and everyone who learnt it and how. Find it all in the journal's new Inventions page.
+- Knowledge spreads:
+  - teach it, or ask someone to show you theirs;
+  - write it in your journal for others to read, and the Archive's scholars read what's left there;
+  - apprentices, family and workmates pick it up;
+  - show it to whoever's about, and the valley's own inventors announce a showing at the well;
+  - bards play songs they know, and people learn a game by playing it;
+  - traders carry it down the roads, and people who move away or travel take it with them.
+- Enough people knowing something makes it part of how folk live.
+- A season after something reaches a place, that place may make its own version of it, recipes, dances, games and fighting techniques alike, with its ancestry kept. Versions come back up the road with the caravan master, who'll teach them.
+- Make your own version of anything you know.
+- Names and designs stay medieval: nothing out of its time is accepted.
+
 - The Wardens work a theft a clue a day. Only when what they hold points to one person do they bring that person before a hearing; a thinner case goes cold. A confession goes to the court too.
 - Hearings sit at the Warden Post at ten bells and are posted on the notice board. The elder judges the village's own small wrongs and the crown's magistrate rides out from Kingsbridge for anything graver. The accused, the one wronged, the witnesses, the Wardens and anyone speaking for the accused all go.
 - A friend who's well thought of may speak for the accused, or you can (be there, and be known). A judge weighs the evidence, a confession, the accused's past and the advocate's word.

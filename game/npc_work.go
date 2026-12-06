@@ -398,6 +398,11 @@ func (w *World) cookLoop(_ *World, a *Actor) []*Step {
 	if stove == nil {
 		return []*Step{waitS(10)}
 	}
+	if b.Stock[IStew] >= b.StockTarget[IStew] {
+		if st := w.cookInvented(a, b, stove, pantry); st != nil {
+			return st // a dish of someone's own (inventions.go)
+		}
+	}
 	if b.Stock[IStew] < b.StockTarget[IStew] {
 		return []*Step{goObj(stove, SpUse), useTick(AnWork, HNone, 30, func(w *World, a *Actor, dm float64) {
 			if w.Rng.Chance(dm * 0.6) {

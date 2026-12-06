@@ -362,7 +362,18 @@ type ItemDef struct {
 	Icon   *Img
 }
 
-var Items = make([]*ItemDef, NumItems)
+// Items: the built-in items, then (from InvSlot0) the slots that people's
+// own inventions take (inventions.go). The slots sit far past the built-in
+// items so adding items to the list never moves them.
+var Items = make([]*ItemDef, InvSlot0+InvSlots)
+
+const (
+	InvSlot0 ItemID = 2000
+	InvSlots        = 96
+)
+
+// itemOK: a real item id.
+func itemOK(id ItemID) bool { return id > INone && int(id) < len(Items) && Items[id] != nil }
 
 func init() {
 	def := func(id ItemID, name string, cat ItemCat, price int, desc string) *ItemDef {
@@ -619,17 +630,34 @@ func (v *Inventory) Add(id ItemID, n int) {
 	}
 }
 
-func (v *Inventory) Has(id ItemID, n int) bool { return v.Items[id] >= n }
+func (v *Inventory) Has(id ItemID, n int) bool { return v.Count(id) >= n }
 
 func (v *Inventory) Take(id ItemID, n int) bool {
 	if v.Items[id] < n {
-		return false
+		// a tool of someone's own design does a tool's work (inventions.go)
+		if v.Count(id) < n {
+			return false
+		}
+		n -= v.Items[id]
+		v.Add(id, -v.Items[id])
+		for _, s := range toolVariants[id] {
+			k := min(n, v.Items[s])
+			v.Add(s, -k)
+			n -= k
+		}
+		return true
 	}
 	v.Add(id, -n)
 	return true
 }
 
-func (v *Inventory) Count(id ItemID) int { return v.Items[id] }
+func (v *Inventory) Count(id ItemID) int {
+	n := v.Items[id]
+	for _, s := range toolVariants[id] {
+		n += v.Items[s]
+	}
+	return n
+}
 
 // Sorted lists items by category then name.
 func (v *Inventory) Sorted(cat int) []ItemID {

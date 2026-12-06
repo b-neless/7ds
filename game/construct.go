@@ -35,6 +35,7 @@ type prefabDef struct {
 	Hours     float64
 	Stall     bool // a market stall: an open stall, not a building
 	Fit       string
+	Inv       int // someone's own plan (inventions.go)
 }
 
 var prefabs = []prefabDef{

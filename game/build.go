@@ -463,6 +463,9 @@ func (m *BuildMenu) entries(g *Game) []ItemID {
 	var out []ItemID
 	q := strings.ToLower(strings.TrimSpace(m.search))
 	for _, id := range src {
+		if !w.mayBuildEntry(id) {
+			continue // someone's own design: only for those who know it
+		}
 		if q != "" && !strings.Contains(strings.ToLower(entryName(id)), q) {
 			continue
 		}

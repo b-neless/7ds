@@ -2,6 +2,7 @@ package game
 
 import (
 	"fmt"
+	"strings"
 )
 
 // Homes. Buy the Vacant Cottage from Oswin, inherit a house by marriage, or
@@ -85,11 +86,18 @@ func (w *World) PlaceKit(a *Actor, id ItemID) string {
 	o.Owner = a
 	o.PlacedDir = a.Dir
 	w.Sound("pickup", a)
-	return "You set down the " + Items[id].Name[:len(Items[id].Name)-4] + "."
+	return "You set down the " + strings.TrimSuffix(Items[id].Name, " kit") + "."
 }
 
 // makeFurniture builds the object a kit becomes.
 func (w *World) makeFurniture(m *Map, id ItemID, tx, ty, dir int) *Object {
+	if v := w.inventionForItem(id); v != nil && v.Kind == "furniture" {
+		// someone's own design: the piece it's built from, finished and named
+		o := w.makeFurniture(m, v.Base, tx, ty, dir)
+		o.Kit, o.Name = id, v.Name
+		o.Art = tintArt(o.Art, v.C1)
+		return o
+	}
 	var o *Object
 	switch id {
 	case IChairKit:

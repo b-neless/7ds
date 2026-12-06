@@ -63,7 +63,7 @@ func iceHoleImg() *Art {
 
 // iceTool: an axe or a pick in hand will cut ice.
 func iceTool(a *Actor) bool {
-	return a.P != nil && (a.P.Weapon == IAxe || a.P.Weapon == IPickaxe)
+	return a.P != nil && (baseItem(a.P.Weapon) == IAxe || baseItem(a.P.Weapon) == IPickaxe)
 }
 
 // iceAhead: a sound sheet of ice in front of you, clear to cut.

@@ -80,6 +80,22 @@ func (w *World) bardSings(a *Actor) bool {
 		}
 		return true
 	}
+	if v := w.songFor(a); v != nil {
+		// a song of someone's own, if the bard knows one
+		ensureSongSound(v)
+		w.Sound(songSound(v), a)
+		a.Say("♪ "+v.Name+" ♪", 4.5)
+		for _, b := range w.Actors {
+			if b.NPC != nil && b != a && b.Map == a.Map && dist(a.X, a.Y, b.X, b.Y) < 6*TS && !hasIt(v, b) && v.canLearn(w, b) && w.amb().Chance(0.15) {
+				w.learnt(&v.Authorship, b, "hearing "+a.Name+" play it")
+			}
+		}
+		if hearing && !hasIt(v, p) && w.amb().Chance(0.3) {
+			w.learnt(&v.Authorship, p, "hearing "+a.Name+" play it")
+			w.Toast(fmt.Sprintf("You've heard %s enough times to have it: %s's %s.", v.Name, v.ByName, "song"), 0xffe0a0)
+		}
+		return false
+	}
 	a.Say("♪ "+valleySongs[w.amb().Intn(len(valleySongs))]+" ♪", 4.5)
 	return false
 }

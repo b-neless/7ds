@@ -140,6 +140,23 @@ func (m *PerformMenu) finish(w *World) {
 	p.P.PlayedDay = w.Day()
 	b := w.BuildingAt(m.Stage.Map, m.Stage.X, m.Stage.Y)
 	aud := w.audience(b)
+	// a song of your own (or one you've learnt) instead of an old tune
+	song := ""
+	if v := w.bestSong(p); v != nil {
+		ensureSongSound(v)
+		w.Sound(songSound(v), p)
+		m.score = math.Min(1, m.score+0.12*v.Quality)
+		song = v.Name
+		for _, a := range aud {
+			if hasIt(v, a) {
+				a.NPC.R(p.ID).Aff = math.Min(100, a.NPC.R(p.ID).Aff+1)
+			} else if m.score >= 0.45 && v.canLearn(w, a) && hash01(fmt.Sprintf("stage:%d:%d:%d", v.ID, a.ID, w.dayIndex())) < 0.3 {
+				w.learnt(&v.Authorship, a, "hearing "+p.Name+" play it at the Kettle")
+			}
+		}
+		w.checkSignificant(v)
+	}
+	p.P.GrowSkill("music", 0.5+m.score)
 	tips := 0
 	for _, a := range aud {
 		r := a.NPC.R(p.ID)
@@ -160,7 +177,12 @@ func (m *PerformMenu) finish(w *World) {
 	w.Grow(p, "resolve", 0.05+m.score*0.15, 0)
 	judged := w.playForJudges(p, m.score)
 	w.hobby("music", 1)
-	defer func() { m.msg += judged }()
+	defer func() {
+		if song != "" {
+			m.msg = "You play " + song + ". " + m.msg
+		}
+		m.msg += judged
+	}()
 	switch {
 	case len(aud) == 0:
 		m.msg = "You play to an empty room. The tables don't tip."

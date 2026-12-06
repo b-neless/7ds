@@ -444,6 +444,7 @@ func (w *World) Step(dt float64) {
 	w.ceremoniesTick()
 	w.mootTick()
 	w.justiceTick()
+	w.demoTick()
 	w.updateRare(dt)
 	w.updateRace(dt)
 	for i := 0; i < len(w.Captions); i++ {
@@ -1254,7 +1255,9 @@ func (g *Game) UseItem(id ItemID) {
 		a.P.soothe(id)
 		w.drankFrom(a, id)
 		w.rawFoodRisk(a, id)
-		if a.P.Sick != nil && (id == IPotion || id == IHerb) {
+		if w.remedyFor(a, id) {
+			// a remedy of someone's own (inventions.go)
+		} else if a.P.Sick != nil && (id == IPotion || id == IHerb) {
 			if id == IPotion {
 				w.Treat(a, 0.45)
 			} else {

@@ -155,6 +155,8 @@ type SaveData struct {
 	Myths       []*Myth                `json:",omitempty"`
 	Small       *SmallLife             `json:",omitempty"`
 	Hearings    []*Hearing             `json:",omitempty"`
+	Inventions  []*Invention           `json:",omitempty"`
+	Demos       []*Demo                `json:",omitempty"`
 	Records     map[int][]*Conviction  `json:",omitempty"`
 	Debts       []*Debt                `json:",omitempty"`
 	Visit       *Visit                 `json:",omitempty"`
@@ -298,6 +300,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Alms, sd.DoleGiven, sd.Myths = w.Alms, w.DoleGiven, w.Myths
 	sd.Small = w.Small
 	sd.Hearings, sd.Records, sd.Debts = w.Hearings, w.Records, w.Debts
+	sd.Inventions, sd.Demos = w.Inventions, w.Demos
 	sd.Visit = w.Visit
 	sd.Meetings = w.Meetings
 	sd.Pigeons, sd.PigeonMail, sd.LoftGrain = w.Pigeons, w.PigeonMail, w.LoftGrain
@@ -409,6 +412,10 @@ func (g *Game) loadSave(sd *SaveData) error {
 	fresh := *pd
 	w.NewPlayer(sd.Player.Name, &fresh)
 	p := w.Player
+	// people's inventions first: their items, recipes and plans are real
+	// before anything that holds or refers to them is restored
+	w.Inventions, w.Demos = sd.Inventions, sd.Demos
+	w.applyInventions()
 	// restore tiles before baking
 	for id, s := range sd.Tiles {
 		m := w.Maps[id]

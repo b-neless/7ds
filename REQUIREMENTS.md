@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 256, Ongoing 4, Open 2104, Partial 1580.
+Totals: Done 261, Ongoing 4, Open 2099, Partial 1580.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4608,11 +4608,11 @@ Totals: Done 256, Ongoing 4, Open 2104, Partial 1580.
 | LIFE | 122. Legal outcomes | Done | Dismissal, fines, compensation as a debt, days in the cells with release, pardons (by the judge, by you as elder, at the spring moot, and on petition), apology before the village as reconciliation, and banishment over the hills as the valley's custom for the thrice-caught (TestElderRulesAndPardons, TestLifeAfterPunishment) |
 | LIFE | 123. Life after punishment | Done | Paid work in the fields for those who stole from hunger, debts repaid and forgiven, trust recovering day by day, moving away when shunned, records spent after two years so they can stand at the moot, and villagers saying it's behind them; the same for you through amends, making good and pardons (TestLifeAfterPunishment, TestElderRulesAndPardons) |
 | | **VOLUME XX — INVENTION AND CREATIVE FREEDOM** | | |
-| LIFE | 124. Supported original inventions | Open |  |
-| LIFE | 125. Personal authorship | Open |  |
-| LIFE | 126. Sharing inventions | Open |  |
-| LIFE | 127. Invented traditions | Open |  |
-| LIFE | 128. Permanent setting restrictions | Open |  |
+| LIFE | 124. Supported original inventions | Done | Recipes (bakes), meals (dishes), beverages, clothing, furniture, building plans, martial techniques, compatible weaves of the inventor's own magic, medicines, songs, board games, dances and tools, each built from existing mechanics (craft recipes, items, looks, weapons, prefabs, spell cost and power, the synth, a real rules engine), by you and by the valley's cooks, bakers, herbalists, smiths, woodcutters, bards, children, scholars and farmers (TestInventADish, TestInventionsSaveAndUse, TestSongsAndBoardGames, TestWeaveOfYourOwn, TestNPCInventorsDemonstrate, TestInventADance) |
+| LIFE | 125. Personal authorship | Done | Every invention and technique records its inventor, date, place, required knowledge, development history session by session, original name, later modifications and everyone who learnt it, when and how; shown in the journal's Inventions page (TestInventADish) |
+| LIFE | 126. Sharing inventions | Done | Teachers (both ways in talk), journals and the Archive's books, apprenticeship, family and workmates, trade along the realm's passages, travel and moving away, demonstrations (yours, and announced showings by the valley's inventors), bards playing and games played; significance once eight know it or three places do (TestSharingInventions, TestNPCInventorsDemonstrate) |
+| LIFE | 127. Invented traditions | Done | A season after reaching a place, recipes, dances, songs, games, designs and fighting techniques may become that place's own version, with Parent and Region kept and the lineage shown; versions return with the caravan master; you can make your own version of anything you know (TestSharingInventions, TestInventADance) |
+| LIFE | 128. Permanent setting restrictions | Done | Inventions can only recombine existing medieval mechanics within bounds (fixed ingredient, dye, finish, head, weave, plan, dance and rule choices); names containing anything out of its time are refused (TestInventADish) |
 | | **VOLUME XXI — SOUND, MOVEMENT AND VISUAL IMMERSION** | | |
 | LIFE | 129. Actual environmental sound | Partial | Synthesised sound effects and captions, songs |
 | LIFE | 130. Environmental acoustics | Open |  |

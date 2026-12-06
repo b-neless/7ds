@@ -48,10 +48,10 @@ func init() {
 // woolWarmth: what woollens add to keeping warm.
 func (p *PlayerData) woolWarmth() float64 {
 	w := 0.0
-	if p.Equip[SlotBody] == IWoolTunic {
+	if baseItem(p.Equip[SlotBody]) == IWoolTunic {
 		w += 1.2
 	}
-	if p.Equip[SlotCloak] == IWoolCloak {
+	if baseItem(p.Equip[SlotCloak]) == IWoolCloak {
 		w += 0.8 // on top of any cloak's
 	}
 	return w

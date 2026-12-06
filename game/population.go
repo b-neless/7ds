@@ -97,6 +97,7 @@ func (w *World) MoveAway(a *Actor, place string) {
 	n := a.NPC
 	n.Away = place
 	a.Removed = true
+	w.carryAway(a, place) // what they know goes with them (inventions.go)
 	if n.Home != nil {
 		for i, r := range n.Home.Residents {
 			if r == a {

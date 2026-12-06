@@ -1970,7 +1970,7 @@ type JournalMenu struct {
 	checked   bool
 }
 
-var journalTabs = []string{"Quests", "People", "Calendar", "Cases", "Codex", "Bestiary", "Chronicle", "Rumours", "Family", "Deeds", "Letters", "Arts", "Memories", "Places", "Skills", "Money", "Notes"}
+var journalTabs = []string{"Quests", "People", "Calendar", "Cases", "Codex", "Bestiary", "Chronicle", "Rumours", "Family", "Deeds", "Letters", "Arts", "Memories", "Places", "Skills", "Money", "Notes", "Inventions"}
 
 // journal tab indices
 const (
@@ -1991,6 +1991,7 @@ const (
 	jtSkills
 	jtMoney
 	jtNotes
+	jtInventions
 )
 
 const jtabW = 62
@@ -2039,6 +2040,13 @@ func (m *JournalMenu) Update(g *Game) bool {
 		return true
 	case r >= 0 && m.tab == jtNotes:
 		g.UI.open(&JournalReader{books: g.W.heldJournals(g.W.Player)})
+	case r >= 0 && m.tab == jtInventions:
+		_, cs, _ := g.W.inventionRows()
+		if r == 0 {
+			g.UI.open(&IdeaMenu{St: -1})
+		} else if r < len(cs) {
+			g.UI.open(&InventionView{C: cs[r]})
+		}
 	case r >= 0 && m.tab == jtArts:
 		if s := g.W.chooseStyle(r); s != "" {
 			g.W.Toast(s, 0xffe0a0)
@@ -2062,6 +2070,8 @@ func (m *JournalMenu) rows(g *Game) []string {
 	w := g.W
 	var r []string
 	switch m.tab {
+	case jtInventions:
+		r, _, _ = w.inventionRows()
 	case jtCalendar:
 		for _, c := range w.calendarRows() {
 			lbl := fmt.Sprintf("%2d %s", c.day, MonthNames[w.Season()])
@@ -2212,6 +2222,24 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 	m.l.draw(fb, uiInk)
 	dx := 300
 	switch m.tab {
+	case jtInventions:
+		_, cs, _ := w.inventionRows()
+		y := 72
+		if m.l.sel == 0 {
+			for _, l := range e.Wrap("Work out something of your own: a bake, a dish, a drink, a remedy, a garment, furniture, a tool, a building plan, a weave, a song, a dance or a board game. Recipes, garments, furniture and tools are worked out at the stove, oven, loom, workbench or anvil; songs and games anywhere. Fighting techniques come at the training post.", 290) {
+				fb.Text(dx, y, l, uiInk, 1)
+				y += 10
+			}
+		} else if m.l.sel < len(cs) && cs[m.l.sel] != nil {
+			for _, ln := range w.recordLines(cs[m.l.sel]) {
+				for _, l := range e.Wrap(ln, 290) {
+					if y < 330 {
+						fb.Text(dx, y, l, uiInk, 1)
+						y += 10
+					}
+				}
+			}
+		}
 	case jtCalendar:
 		m.drawCalendar(g, fb, dx)
 	case jtCases:

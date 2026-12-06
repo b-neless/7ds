@@ -591,8 +591,11 @@ type World struct {
 	Alms           int              // the chapel's alms box (religion.go)
 	DoleGiven      int
 	Myths          []*Myth
-	Small          *SmallLife // the country's small creatures (smallfauna.go)
-	Hearings       []*Hearing // the court's business (justice.go)
+	Small          *SmallLife   // the country's small creatures (smallfauna.go)
+	Hearings       []*Hearing   // the court's business (justice.go)
+	Inventions     []*Invention // people's own inventions (inventions.go)
+	nextInv        int
+	Demos          []*Demo
 	nextHearing    int
 	Records        map[int][]*Conviction
 	Debts          []*Debt

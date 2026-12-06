@@ -86,6 +86,7 @@ func resetWorldCaches() {
 	halfCache = map[*Img]*Img{}
 	backWallCache = map[*Building]*Img{}
 	appleOverlays = map[*Art]*Img{}
+	resetInventionGlobals()
 }
 
 func GenerateWorld(seed uint64) *World {

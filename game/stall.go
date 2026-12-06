@@ -75,7 +75,7 @@ func (pd *PlayerData) stall() *PlayerStall {
 func (s *PlayerStall) goods() []ItemID {
 	var ids []ItemID
 	for id, n := range s.Goods {
-		if n > 0 && id > INone && id < NumItems && Items[id] != nil {
+		if n > 0 && itemOK(id) {
 			ids = append(ids, id)
 		}
 	}

@@ -76,6 +76,8 @@ func (w *World) Cast(a *Actor, secondary bool, ax, ay float64) string {
 	if p.Weapon == IStaff && a.Inv.Count(IStaff) > 0 {
 		cost *= 0.8
 	}
+	wCost, wPow, wCD := w.weaveMul(a) // a weave of your own (inventions.go)
+	cost *= wCost
 	cd := &a.Cb.CD
 	if secondary {
 		cd = &a.Cb.CD2
@@ -103,7 +105,7 @@ func (w *World) Cast(a *Actor, secondary bool, ax, ay float64) string {
 	if p.Weapon == IStaff {
 		a.Held = HStaff
 	}
-	pw := w.spellPower(a)
+	pw := w.spellPower(a) * wPow
 	col := AffColor[p.Aff]
 	p.Glow, p.GlowC = 1, col
 	*cd = 0.45
@@ -285,6 +287,7 @@ func (w *World) Cast(a *Actor, secondary bool, ax, ay float64) string {
 			w.Sound("light", a)
 		}
 	}
+	*cd *= wCD
 	w.Grow(a, "arcana", 0.02, 0)
 	w.Grow(a, "mastery", 0.3, 0)
 	w.Broadcast(&Stimulus{Kind: StSpell, Map: a.Map, X: a.X, Y: a.Y, Radius: 10 * TS, Actor: a, Severity: math.Min(1, sev), NeedLOS: true})

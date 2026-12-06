@@ -130,6 +130,7 @@ type PlayerData struct {
 	Langs                                           map[string]float64 `json:",omitempty"` // other tongues, how well (0..1)
 	Truthsense                                      float64            `json:",omitempty"` // the gift, and how practised (0: none)
 	Gift                                            int                `json:",omitempty"` // magical gift: 0 strong, 1 modest, 2 faint, 3 none
+	Weave                                           int                `json:",omitempty"` // the weave of your own you cast with (inventions.go)
 	Gifts                                           map[string]float64 `json:",omitempty"` // rare gifts (gifts.go)
 	Hawk                                            *HawkData          `json:",omitempty"` // your hawk (falconry.go)
 	GiftLessons                                     map[string]int     `json:",omitempty"`
@@ -788,7 +789,7 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		if o.Stage > 0 {
 			return ""
 		}
-		if a.P.Weapon == IPickaxe || a.P.Weapon == IAxe || a.P.Weapon == IStonePick || hasDigger(a) {
+		if wb := baseItem(a.P.Weapon); wb == IPickaxe || wb == IAxe || wb == IStonePick || hasDigger(a) {
 			return "Dig here"
 		}
 		return "Examine the disturbed earth"

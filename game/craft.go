@@ -312,7 +312,7 @@ func (m *CraftMenu) Update(g *Game) bool {
 	m.recs = m.recs[:0]
 	var items []string
 	var off []bool
-	for _, r := range Recipes {
+	for _, r := range append(append([]Recipe(nil), Recipes...), w.inventedRecipes(m.St)...) {
 		if r.Station != m.St || !w.knowsRecipe(r.Out) {
 			continue
 		}
@@ -343,6 +343,11 @@ func (m *CraftMenu) Update(g *Game) bool {
 			off = append(off, !r.canMake(a))
 		}
 	}
+	idea := w.stationIdeas(m.St)
+	if idea {
+		items = append(items, "Work out something new here...")
+		off = append(off, false)
+	}
 	items = append(items, "Done")
 	off = append(off, false)
 	m.l.items, m.l.off = items, off
@@ -359,7 +364,11 @@ func (m *CraftMenu) Update(g *Game) bool {
 		return false // keys go to the search while typing
 	}
 	c := m.l.update(g)
-	if c == -2 || c == len(m.recs) {
+	if idea && c == len(m.recs) {
+		g.UI.open(&IdeaMenu{St: m.St})
+		return false
+	}
+	if c == -2 || c == len(m.recs) || idea && c == len(m.recs)+1 {
 		return true
 	}
 	if c >= 0 && c < len(m.recs) {
@@ -452,6 +461,9 @@ func (w *World) FinishCraft(a *Actor, r Recipe, hits int) string {
 		extra += " Turned on the spit, none of it burnt."
 	}
 	a.Inv.Add(r.Out, n)
+	if v := w.inventionForItem(r.Out); v != nil {
+		v.Made = true
+	}
 	waterLeavesFlask(a, r)
 	if a.P != nil {
 		a.P.GrowSkill(stationSkill[r.Station], 1+quality*2)

@@ -384,6 +384,9 @@ func (w *World) chooseActivity(a *Actor) {
 	if act == nil && len(w.Hearings) > 0 && !n.Jailed {
 		act = w.planHearing(a)
 	}
+	if act == nil && len(w.Demos) > 0 && blk != ActSleep {
+		act = w.planDemo(a)
+	}
 	if act == nil {
 		if v := w.visitFor(a); v != nil && !v.Told || v != nil && w.playerAtHome() {
 			act = w.planCall(a, v)

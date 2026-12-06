@@ -665,6 +665,7 @@ func (w *World) arrive(j *Journey) string {
 		return "Home: the smell of Thistledown's chimneys, and the east road under your feet."
 	}
 	p.P.Away = j.To
+	w.carryAway(p, j.To) // what you know travels with you (inventions.go)
 	if p.P.Visited == nil {
 		p.P.Visited = map[string]int{}
 	}

@@ -126,7 +126,7 @@ func (w *World) saveDropped() []DroppedSave {
 
 func (w *World) loadDropped(ds []DroppedSave) {
 	for _, d := range ds {
-		if m := w.Maps[d.Map]; m != nil && d.Item > INone && d.Item < NumItems && Items[d.Item] != nil {
+		if m := w.Maps[d.Map]; m != nil && itemOK(d.Item) {
 			w.putDown(m, d.X, d.Y, d.Item, d.N)
 		}
 	}

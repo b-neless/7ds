@@ -22,14 +22,9 @@ import (
 
 // Invented: a technique someone made.
 type Invented struct {
-	Name, Style, Kind string
-	Mag               float64
-	By                int
-	ByName            string
-	Day               int
-	Known             []int
-	Written           bool `json:",omitempty"`
-	Lost              bool `json:",omitempty"`
+	Style, Kind string
+	Mag         float64
+	Authorship  // the record it keeps (inventions.go)
 }
 
 var techKinds = []struct{ Key, Name, What string }{
@@ -104,8 +99,13 @@ func (w *World) Invent(a *Actor, kind, name string) (*Invented, string) {
 		}
 	}
 	l := w.styleLevel(a, s.Key)
-	t := &Invented{Name: name, Style: s.Key, Kind: kind, Mag: 0.05 + 0.1*math.Min(1, (l-inventLevel)/(100-inventLevel)),
-		By: a.ID, ByName: a.Name, Day: w.dayIndex(), Known: []int{a.ID}}
+	t := &Invented{Style: s.Key, Kind: kind, Mag: 0.05 + 0.1*math.Min(1, (l-inventLevel)/(100-inventLevel))}
+	t.Name, t.By, t.ByName, t.Day = name, a.ID, a.Name, w.dayIndex()
+	t.Place = w.placeOf(a)
+	t.Needs = fmt.Sprintf("%s %d", s.Name, 30)
+	t.History = []string{fmt.Sprintf("%s: worked out over hours at %s.", dateOfDay(w.dayIndex()), t.Place)}
+	w.learnt(&t.Authorship, a, "made it")
+	w.notePlace(&t.Authorship, w.homeName())
 	w.Techniques = append(w.Techniques, t)
 	w.ChronicleKind(HDiscovery, 2, fmt.Sprintf("%s devised %s, a %s of the %s style: %s.", a.Name, t.Name, techKindName(kind), s.Name, techKindWhat(kind)), a.ID)
 	return t, ""
@@ -134,7 +134,7 @@ func (w *World) TeachInvented(from, to *Actor, t *Invented) string {
 	if to.NPC != nil && to.NPC.R(from.ID).Aff < 15 {
 		return firstName(to.Name) + " isn't interested in learning from you."
 	}
-	t.Known = append(t.Known, to.ID)
+	w.learnt(&t.Authorship, to, "taught by "+from.Name)
 	if to.NPC != nil {
 		to.NPC.Remember(w, MemHelped, from.ID, 0.4, "taught me "+t.Name)
 		to.NPC.R(from.ID).Respect = math.Min(100, to.NPC.R(from.ID).Respect+8)
@@ -175,13 +175,13 @@ func (w *World) LearnFromWriting(a *Actor, j *Journal) string {
 			continue
 		}
 		for _, en := range j.Entries {
-			if strings.HasPrefix(en.Text, t.Name+", a ") && w.styleLevel(a, t.Style) >= 30 {
-				t.Known = append(t.Known, a.ID)
-				t.Lost = false
+			if strings.HasPrefix(en.Text, t.Name+", a ") && w.styleLevel(a, t.Style) >= 30 && !hasInt(t.Known, a.ID) {
+				w.learnt(&t.Authorship, a, "from "+j.Author+"'s journal")
 				learned = append(learned, t.Name)
 			}
 		}
 	}
+	learned = append(learned, w.learnFromJournal(a, j)...)
 	if len(learned) == 0 {
 		return ""
 	}
@@ -233,7 +233,7 @@ func (w *World) techniquesDay() {
 				continue
 			}
 			if r := x.NPC.Rel[by.ID]; r != nil && (r.Kin == "mentor" || r.Kin == "student" || r.Aff > 50) && hash01(fmt.Sprintf("teach:%s:%d:%d", t.Name, x.ID, w.dayIndex())) < 0.05 {
-				t.Known = append(t.Known, x.ID)
+				w.learnt(&t.Authorship, x, "from "+by.Name+", who made it")
 			}
 		}
 	}

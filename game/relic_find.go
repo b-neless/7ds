@@ -191,7 +191,7 @@ func (w *World) relicObjectAction(a *Actor, o *Object) string {
 		return "Clear the rubble"
 	case OGrave:
 		if o.Name == "" {
-			if a.P.Weapon == IPickaxe && o.Stage == 0 {
+			if baseItem(a.P.Weapon) == IPickaxe && o.Stage == 0 {
 				return "Dig up the grave"
 			}
 			return "Read the worn stone"
@@ -235,7 +235,7 @@ func (w *World) useRelicObject(a *Actor, o *Object) (string, bool) {
 		if o.Name != "" {
 			return "", false
 		}
-		if p.Weapon == IPickaxe && o.Stage == 0 {
+		if baseItem(p.Weapon) == IPickaxe && o.Stage == 0 {
 			o.Stage = 1
 			a.PlayAnim(AnWork, HPick, 1.2)
 			w.CrimeEvent(a, CrimeVandal, o, nil)
