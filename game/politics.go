@@ -48,6 +48,10 @@ type Plot struct {
 	Owner      int  `json:",omitempty"` // the player's ID while theirs
 	Leased     bool `json:",omitempty"`
 	RentDue    int  `json:",omitempty"` // day the next season's rent falls due
+	Owes       int  `json:",omitempty"` // still owed on a plot bought on credit (landcredit.go)
+	Install    int  `json:",omitempty"` // what's due each season
+	PayDue     int  `json:",omitempty"` // when the next payment falls due
+	Paid       int  `json:",omitempty"` // what's been paid on it so far
 }
 
 type VillagePolitics struct {
@@ -63,6 +67,7 @@ type VillagePolitics struct {
 	Disputes   []*Dispute      `json:",omitempty"`
 	NextID     int             `json:",omitempty"`
 	Leave      map[int]bool    `json:",omitempty"`
+	Chest      int             `json:",omitempty"` // the village's own coin: plot sales, rents, payments (landcredit.go)
 	Plots      []*Plot         `json:",omitempty"`
 	Tally      []string        `json:",omitempty"` // the last moot's count
 	Attended   int             `json:",omitempty"` // the day the player was at the moot
@@ -527,12 +532,15 @@ func (w *World) politicsDay() {
 			w.settle(d, w.npcJudgement(d, judge), judge)
 		}
 	}
+	w.creditDay() // payments on land bought on credit (landcredit.go)
+	w.chestDay()  // and what the chest buys for the works
 	// leases fall due at the start of each season
 	p := w.Player
 	for _, pl := range vp.Plots {
 		if pl.Owner == p.ID && pl.Leased && today >= pl.RentDue {
 			if p.Coins >= pl.Rent {
 				p.Coins -= pl.Rent
+				vp.Chest += pl.Rent
 				pl.RentDue = today + DaysPerSeason
 				w.Toast(fmt.Sprintf("The season's rent on %s: %d coins.", pl.Name, pl.Rent), 0xd0d0a0)
 			} else {
@@ -799,6 +807,7 @@ func (w *World) BuyPlot(pl *Plot, lease bool) string {
 		return fmt.Sprintf("You need %d coins.", cost)
 	}
 	p.Coins -= cost
+	w.Pol.Chest += cost
 	pl.Owner, pl.Leased = p.ID, lease
 	if lease {
 		pl.RentDue = w.dayIndex() + DaysPerSeason
@@ -1008,6 +1017,9 @@ func (m *VillageMenu) Update(g *Game) bool {
 			switch {
 			case pl.Owner == p.ID && pl.Leased:
 				add(fmt.Sprintf("%s: yours on lease, %d coins a season", capFirst(pl.Name), pl.Rent), nil)
+			case pl.Owner == p.ID && pl.Owes > 0:
+				add(fmt.Sprintf("%s: yours on credit, %d still owed (%d due %s)", capFirst(pl.Name), pl.Owes, min(pl.Install, pl.Owes), w.whenDay(pl.PayDue)), nil)
+				add(fmt.Sprintf("   Pay %d toward it now", min(pl.Install, pl.Owes)), func(g *Game) string { return w.PayOnPlot(pl) })
 			case pl.Owner == p.ID:
 				add(capFirst(pl.Name)+": yours", nil)
 			case pl.Owner != 0:
@@ -1015,6 +1027,7 @@ func (m *VillageMenu) Update(g *Game) bool {
 			default:
 				add(fmt.Sprintf("Buy %s (%d coins)", pl.Name, pl.Price), func(g *Game) string { return w.BuyPlot(pl, false) })
 				add(fmt.Sprintf("Lease %s (%d coins a season)", pl.Name, pl.Rent), func(g *Game) string { return w.BuyPlot(pl, true) })
+				add(fmt.Sprintf("Buy %s on credit (%d down, then %d a season)", pl.Name, creditDown(pl), creditInstall(pl)), func(g *Game) string { return w.BuyPlotOnCredit(pl) })
 			}
 		}
 		add("Back", func(g *Game) string { m.page = 0; return "" })

@@ -545,6 +545,9 @@ type World struct {
 	Tourneys       []*Tourney         // the competitions, this year's and every year's
 	Fighters       []int              // travelling fighters who come for them
 	tring          *tourneyRing
+	ChapelKeep     []*KeptGoods // the kinless dead's things, kept (auction.go)
+	Auction        *Auction
+	PoorBox        int
 	Arrows         []*Arrow     // in flight
 	Techniques     []*Invented  // techniques people made
 	Travellers     []int        // people met on the road, who live elsewhere

@@ -516,6 +516,12 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	if n.Home != nil && n.Role != RoleChild && (r.Aff >= 40 || r.Family) && (w.Hour() >= 17 || w.Hour() <= 4) {
 		add("Ask to stay the night", func() string { return w.StayTheNight(npc) })
 	}
+	if w.auctionOn() && npc == w.auctioneer() {
+		add("Bid at the auction", func() string {
+			g.UI.open(&AuctionMenu{})
+			return ""
+		})
+	}
 	if w.canPlanJourney(npc) {
 		add("Plan to travel on together", func() string { return w.PlanJourney(npc) })
 	}

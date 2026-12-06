@@ -266,6 +266,8 @@ func (w *World) newDay() {
 	w.abroadInvitesDay() // a champion's name brings letters (arena_abroad.go)
 	w.fighterLivesDay()  // travelling fighters retire, in their own ways
 	w.travelPlansDay()   // a plan to travel together, kept or not
+	w.auctionDay()       // the chapel sells what's gone unclaimed
+	w.poorBoxDay()
 	w.trapsDay()
 	w.snowDay()
 	w.vesselsDay()

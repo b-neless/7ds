@@ -85,11 +85,10 @@ func (w *World) households() []household {
 
 // bornInto: the player is a child of one of the valley's households.
 func (w *World) bornInto(p *Actor, age float64) string {
-	hs := w.households()
-	if len(hs) == 0 {
+	h, note, ok := w.householdFor(p, p.P.Birth)
+	if !ok {
 		return ""
 	}
-	h := hs[int(hash01(fmt.Sprintf("born:%s:%d", p.Name, w.Seed))*float64(len(hs)))%len(hs)]
 	pd := p.P
 	pd.Age = age
 	pd.Parents = [2]int{h.a.ID, h.b.ID}
@@ -132,9 +131,14 @@ func (w *World) bornInto(p *Actor, age float64) string {
 	}
 	x, y := h.home.Center()
 	w.Teleport(p, h.home.Map, x, y)
-	w.ChronicleKind(HBirth, 2, fmt.Sprintf("%s, child of %s and %s, of %s.", p.Name, h.a.Name, h.b.Name, h.home.Name), p.ID, h.a.ID, h.b.ID)
 	mum, dad := h.a, h.b
-	return fmt.Sprintf("You wake at home in %s. %s is already up; %s's voice is in the kitchen. You're %d, and the day is full of things you're not allowed to do yet.", h.home.Name, firstName(mum.Name), firstName(dad.Name), int(age))
+	if p.P.Birth == 7 && note == "" {
+		w.takenIn(p, h)
+		w.ChronicleKind(HBirth, 2, fmt.Sprintf("%s, a foundling taken in by %s and %s, of %s.", p.Name, h.a.Name, h.b.Name, h.home.Name), p.ID, h.a.ID, h.b.ID)
+		return fmt.Sprintf("You wake at home in %s. You were left at this door as a baby, and %s and %s took you in; this is home, and they're yours. You're %d.%s", h.home.Name, firstName(mum.Name), firstName(dad.Name), int(age), note)
+	}
+	w.ChronicleKind(HBirth, 2, fmt.Sprintf("%s, child of %s and %s, of %s.", p.Name, h.a.Name, h.b.Name, h.home.Name), p.ID, h.a.ID, h.b.ID)
+	return fmt.Sprintf("You wake at home in %s. %s is already up; %s's voice is in the kitchen. You're %d, and the day is full of things you're not allowed to do yet.%s", h.home.Name, firstName(mum.Name), firstName(dad.Name), int(age), note)
 }
 
 // becomeVillager: you step into the life of one of the villagers.

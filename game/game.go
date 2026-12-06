@@ -442,6 +442,7 @@ func (w *World) Step(dt float64) {
 		w.heatTick()
 		w.derbyTick()
 		w.tourneyTick()
+		w.auctionTick()
 		w.childTick()
 		w.hayTick()
 		w.midsummerTick()

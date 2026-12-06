@@ -328,6 +328,7 @@ func (w *World) layToRest(o *Object, d *Actor) {
 		}
 	default:
 		if len(o.Items) > 0 {
+			w.keepAtChapel(name, o.Items) // (auction.go)
 			w.ChronicleKind(HGeneral, 1, "The belongings of "+name+" are kept at the chapel for any kin who come.")
 		}
 	}

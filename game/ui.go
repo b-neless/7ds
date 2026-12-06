@@ -363,7 +363,7 @@ type CreateMenu struct {
 	editing bool
 }
 
-var createFields = []string{"Name", "Race", "Beginning", "Background", "Innate magic", "Magical gift", "Body", "Height", "Skin", "Hair", "Hair colour", "Eyes", "Beard", "Outfit", "Outfit colour", "Accent colour", "Headwear", "Marking", "Cloak", "World seed", "History", "Realm size", "Peoples", "Population", "Difficulty", "Magic", "Disasters", "Temper", "Detail", "Randomise", "Begin adventure"}
+var createFields = []string{"Name", "Race", "Beginning", "Family", "Background", "Innate magic", "Magical gift", "Body", "Height", "Skin", "Hair", "Hair colour", "Eyes", "Beard", "Outfit", "Outfit colour", "Accent colour", "Headwear", "Marking", "Cloak", "World seed", "History", "Realm size", "Peoples", "Population", "Difficulty", "Magic", "Disasters", "Temper", "Detail", "Randomise", "Begin adventure"}
 
 // histChoices: how long the realm runs before you arrive (longer is slower
 // to set up).
@@ -392,6 +392,8 @@ func (m *CreateMenu) count(f string) int {
 		return int(NumRaces)
 	case "Beginning":
 		return len(StartNames)
+	case "Family":
+		return len(BirthKinds)
 	case "History":
 		return len(histChoices)
 	case "Realm size":
@@ -477,6 +479,8 @@ func (m *CreateMenu) valueName(f string) string {
 		return condDetailNames[i] + " simulation"
 	case "Background":
 		return Backgrounds[i]
+	case "Family":
+		return BirthKinds[i]
 	case "Innate magic":
 		return AffNames[i]
 	case "Magical gift":
@@ -639,6 +643,7 @@ func (m *CreateMenu) activate(g *Game) {
 		pd.Race = Race(m.idx["Race"])
 		pd.Background = m.idx["Background"]
 		pd.Start = m.idx["Beginning"]
+		pd.Birth = m.idx["Family"]
 		pd.Aff = Affinity(m.idx["Innate magic"])
 		pd.Gift = m.idx["Magical gift"]
 		pd.Look = m.look()
@@ -707,6 +712,21 @@ func (m *CreateMenu) Draw(g *Game, fb *Img) {
 		fb.Text(bx, by+22+i*10, l, uiInk, 1)
 	}
 	y := 270
+	if createFields[m.sel] == "Family" {
+		bk := m.idx["Family"]
+		fb.Text(322, y, "Born into: "+BirthKinds[bk], uiSel, 1)
+		blurb := BirthBlurb[bk]
+		switch m.idx["Beginning"] {
+		case StartChild, StartYouth, StartBorn:
+		default:
+			blurb = "Only for a start as a child, a youth or a newborn: you begin grown otherwise. " + blurb
+		}
+		for i, l := range e.Wrap(blurb, 296) {
+			fb.Text(322, y+14+i*10, l, uiInk, 1)
+		}
+		fb.Text(14, ScreenH-10, "Arrows/mouse to change · Enter to select · Esc back", e.Hex(0xe0d0b0), 1)
+		return
+	}
 	if createFields[m.sel] == "Beginning" {
 		st := m.idx["Beginning"]
 		fb.Text(322, y, "Beginning: "+StartNames[st], uiSel, 1)

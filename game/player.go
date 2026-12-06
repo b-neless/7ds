@@ -217,6 +217,9 @@ type PlayerData struct {
 	KnownIn                                         map[string]bool `json:",omitempty"` // towns that know your face
 	TravelPlan                                      *TravelPlan     `json:",omitempty"` // a departure agreed with someone (travel_plans.go)
 	EarlyDone                                       bool            `json:",omitempty"` // a newborn's first years told (earlyyears.go)
+	Birth                                           int             `json:",omitempty"` // the kind of household asked for (birthfamily.go)
+	Adopted                                         bool            `json:",omitempty"` // taken in as a foundling
+	Defaulted                                       bool            `json:",omitempty"` // let a plot bought on credit go back (landcredit.go)
 	EarlyYears                                      []string        `json:",omitempty"`
 	Insight                                         bool
 	Suppress                                        bool

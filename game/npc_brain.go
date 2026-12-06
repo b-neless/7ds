@@ -415,6 +415,9 @@ func (w *World) chooseActivity(a *Actor) {
 	if act == nil && blk != ActSleep && w.derbyOn() {
 		act = w.planDerby(a)
 	}
+	if act == nil && blk != ActSleep && w.auctionOn() {
+		act = w.planAuction(a)
+	}
 	if act == nil && blk != ActSleep && w.tourneyOn() {
 		act = w.planTourney(a)
 	}

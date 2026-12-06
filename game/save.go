@@ -136,6 +136,9 @@ type SaveData struct {
 	Remains     []RemainsSave          `json:",omitempty"`
 	Dropped     []DroppedSave          `json:",omitempty"`
 	Loans       []*Loan                `json:",omitempty"`
+	ChapelKeep  []*KeptGoods           `json:",omitempty"` // (auction.go)
+	Auction     *Auction               `json:",omitempty"`
+	PoorBox     int                    `json:",omitempty"`
 	Journals    []*Journal             `json:",omitempty"`
 	Tourneys    []*Tourney             `json:",omitempty"`
 	Fighters    []int                  `json:",omitempty"`
@@ -288,6 +291,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Remains = w.saveRemains()
 	sd.Dropped = w.saveDropped()
 	sd.Loans = w.Loans
+	sd.ChapelKeep, sd.Auction, sd.PoorBox = w.ChapelKeep, w.Auction, w.PoorBox
 	sd.Journals = w.Journals
 	sd.Tourneys, sd.Fighters = w.Tourneys, w.Fighters
 	sd.Techniques = w.Techniques
@@ -700,6 +704,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 		w.loadRemains(sd.Remains)
 		w.loadDropped(sd.Dropped)
 		w.Loans = sd.Loans
+		w.ChapelKeep, w.Auction, w.PoorBox = sd.ChapelKeep, sd.Auction, sd.PoorBox
 		w.Journals = sd.Journals
 		w.Tourneys, w.Fighters = sd.Tourneys, sd.Fighters
 		w.Techniques = sd.Techniques
