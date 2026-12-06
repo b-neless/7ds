@@ -212,6 +212,10 @@ func (w *World) tookFromDead(a *Actor, o *Object, id ItemID) {
 	if a.P.FromDead[d.ID] == nil {
 		a.P.FromDead[d.ID] = map[ItemID]int{}
 	}
+	if w.issuedKit(d, id) {
+		w.tookKit(a, d, id) // the Wardens', not the family's (issued_kit.go)
+		return
+	}
 	a.P.FromDead[d.ID][id]++
 	if w.kinOf(d, a) || o.Owner == a {
 		return // recovering family things
@@ -307,6 +311,7 @@ func (w *World) remainsDay() {
 // layToRest: the body is buried and their things go where they should.
 func (w *World) layToRest(o *Object, d *Actor) {
 	delete(o.Items, ISpoiled)
+	w.kitBackToPost(o, d) // a Warden's issue goes back to the armoury (issued_kit.go)
 	heir := o.Owner
 	name := "someone"
 	if d != nil {

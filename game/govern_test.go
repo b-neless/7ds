@@ -44,6 +44,15 @@ func TestElderOfYourOwnPlace(t *testing.T) {
 	if hall := townFind(p.Map, "court"); hall == nil || !reach(w, p, hall) {
 		t.Fatal("no elders' hall to walk to")
 	}
+	houses := 0
+	for _, b := range p.Map.Facades {
+		if b.Kind == BHouse {
+			houses++
+		}
+	}
+	if fam := s.Pop / familySize; houses < min(fam, 8) {
+		t.Fatalf("%d families and %d houses", fam, houses)
+	}
 	w.leaveStreets()
 	// a season turns: a quarrel, and the laws
 	start := (day/DaysPerSeason + 1) * DaysPerSeason

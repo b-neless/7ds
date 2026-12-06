@@ -893,6 +893,9 @@ func (w *World) GiveGift(npc *Actor, id ItemID) string {
 	if msg, ok := w.returnedFromDead(npc, id); ok {
 		return msg
 	}
+	if msg, ok := w.returnedKit(npc, id); ok {
+		return msg
+	}
 	if msg := w.choreGift(npc, id); msg != "" {
 		return msg
 	}

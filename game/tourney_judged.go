@@ -67,6 +67,9 @@ func (w *World) venue(t *Tourney) (*Map, float64, float64, *Building) {
 	case "course":
 		s := raceCourse()[0]
 		return w.Over, s[0], s[1], nil
+	case "common":
+		x, y := vigilSpot(5)
+		return w.Over, x, y, nil
 	case "square":
 		x, y := tileCenter(60, 44)
 		return w.Over, x, y, nil
@@ -180,6 +183,11 @@ func (w *World) judgedWill(t *Tourney, a *Actor) float64 {
 			s += 0.35
 		}
 		s += 0.2 * tr.Brave
+	case "vigil":
+		s += 0.45*tr.Brave - 0.005*float64(max(0, n.Age-45))
+		if n.Role == RoleWarden || n.Role == RoleWoodcutter || n.Role == RoleFarmer {
+			s += 0.2
+		}
 	case "race":
 		if n.Role == RoleFarmer || n.Role == RoleWarden {
 			s += 0.3
@@ -622,7 +630,7 @@ func (w *World) judgedLines(t *Tourney, name func(int) string) []string {
 	for i, m := range t.Matches {
 		s := name(m.A)
 		switch {
-		case m.How == "marked" && raceTourney(t):
+		case m.How == "marked" && (raceTourney(t) || vigilTourney(t)):
 			s += ": " + m.What // a race is placed by the time, not marked
 			if m.Win != 0 {
 				s += " - WINNER"

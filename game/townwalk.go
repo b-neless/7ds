@@ -145,7 +145,7 @@ func (w *World) townGreeting(s *Settlement) string {
 	case "village":
 		parts = append(parts, fmt.Sprintf("The lanes of %s.", s.Name))
 	default:
-		parts = append(parts, fmt.Sprintf("The two lanes of the hamlet of %s.", s.Name))
+		parts = append(parts, fmt.Sprintf("The lanes of the hamlet of %s.", s.Name))
 	}
 	parts = append(parts, townWorks[min(max(s.Works, 0), 3)])
 	if l := arenaLine(s, k); l != "" && !s.Home {
@@ -202,9 +202,15 @@ func (w *World) buildTown(s *Settlement) *Map {
 	if streets == 0 {
 		streets = 2
 	}
-	W := map[string]int{"hamlet": 46, "village": 58, "town": 68, "city": 84}[s.Kind]
+	W := map[string]int{"hamlet": 54, "village": 62, "town": 68, "city": 84}[s.Kind]
 	if W == 0 {
-		W = 46
+		W = 54
+	}
+	if s.Kind == "hamlet" || s.Kind == "village" {
+		// enough lanes for a house to each family, and the places it keeps
+		per := (W - 6) / 8
+		need := max(3, s.Pop/familySize) + 6
+		streets = max(streets, min(5, (need+per-1)/per))
 	}
 	const bandH, firstStreet = 13, 12
 	mainY := firstStreet + bandH*(streets-1)
@@ -563,11 +569,12 @@ func (tl *townLay) innName() string {
 	return "The " + a[int(h*float64(len(a)))%len(a)] + " " + b[int(hash01("inn2:"+tl.s.Name)*float64(len(b)))%len(b)]
 }
 
-// houses: as many as the town's people would fill, as the plots allow.
+// houses: a house for each of a hamlet's or village's families (a town's
+// and a city's as many as the streets hold), as the plots allow.
 func (tl *townLay) houses() {
 	want := map[string]int{"hamlet": 6, "village": 12, "town": 20, "city": 30}[tl.s.Kind]
-	if want == 0 {
-		want = 6
+	if tl.s.Kind == "hamlet" || tl.s.Kind == "village" || want == 0 {
+		want = max(3, tl.s.Pop/familySize)
 	}
 	for i := 0; i < want; i++ {
 		bw, bh := 6+tl.r.Intn(3), 6+tl.r.Intn(2)

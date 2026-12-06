@@ -124,6 +124,7 @@ type PlayerData struct {
 	Away                                            string                 `json:",omitempty"` // out of the valley: where
 	Visited                                         map[string]int         `json:",omitempty"` // towns you've been to
 	Walking                                         string                 `json:",omitempty"` // the town whose streets you're walking (townwalk.go)
+	KitFrom                                         map[ItemID]int         `json:",omitempty"` // Wardens' issue taken off the dead (issued_kit.go)
 	WalkX, WalkY                                    float64                `json:",omitempty"`
 	Seen                                            map[string]bool        `json:",omitempty"` // country you've seen
 	hicT, bodyT                                     float64

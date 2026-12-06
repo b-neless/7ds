@@ -563,10 +563,11 @@ type World struct {
 	droppedFac     []*Building  // a town's buildings, let go (the renderer forgets them)
 	townFolk       []*Actor     // the people in a town's streets (townfolk.go)
 	folkBandNow    int
-	wantSkip       float64    // minutes an action in town takes
-	duel           *duelState // the Weaving Duel's duel in progress (tourney_duel.go)
-	race           *raceState // the Harvest Gallop being run (horserace.go)
-	ArchiveKeeper  int        // who keeps the Archive after Mira (archive_keep.go)
+	wantSkip       float64     // minutes an action in town takes
+	duel           *duelState  // the Weaving Duel's duel in progress (tourney_duel.go)
+	race           *raceState  // the Harvest Gallop being run (horserace.go)
+	vigil          *vigilState // the Midwinter Vigil being kept (vigil.go)
+	ArchiveKeeper  int         // who keeps the Archive after Mira (archive_keep.go)
 	ArchiveVisit   int
 	ArchiveShut    bool
 	TravHurt       int          // travellers hurt or ill in the valley (travrest.go)

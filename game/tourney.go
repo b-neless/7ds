@@ -1021,6 +1021,10 @@ func (w *World) runMatches(t *Tourney) {
 		w.runRace(t) // all at once, round the course (horserace.go)
 		return
 	}
+	if vigilTourney(t) {
+		w.runVigil(t) // all at once, out on the common (vigil.go)
+		return
+	}
 	if t.def().Judged != "" {
 		w.runJudged(t)
 		return
