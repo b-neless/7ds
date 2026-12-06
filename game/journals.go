@@ -24,7 +24,8 @@ type Journal struct {
 	Author   string
 	AuthorID int
 	Entries  []JournalEntry `json:",omitempty"`
-	Holder   int            // who has it (0 nobody, -1 the Archive)
+	Holder   int
+	Wear     float64 `json:",omitempty"` // how worn the pages are (1: past reading)            // who has it (0 nobody, -1 the Archive)
 }
 
 type JournalEntry struct {

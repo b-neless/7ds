@@ -44,6 +44,22 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+History that happened, and the records that keep it (new)
+- A new game now runs the realm itself for decades before you arrive. Choose 30, 100 or 300 years at creation; longer takes longer to set up.
+  - Rulers age, die and are succeeded.
+  - Wars are fought and end.
+  - Towns grow, sicken, are sacked, abandoned or founded.
+  - Guilds and companies rise and fall, colosseums are begun, and markets swing.
+  All of it goes into the chronicle with its real dates, and it's long since old news in the valley.
+- Every ten years the realm's mapmakers record it as they know it. In the Archive you can set any two maps side by side and see what changed: kingdoms gone, towns founded or abandoned, places changing hands, inns on the roads.
+- The Archive (ask Mira) and the chapel (ask Brother Aldo) keep records you can read:
+  - the parish register of births, marriages and deaths;
+  - a census of the valley taken each spring;
+  - the musters of the wars;
+  - the deeds of the realm's companies.
+- You can look into the history of your family name, your home, Thistledown, your fighting style, your magic, the chapel's faith, or something you inherited. Some questions have no answer.
+- The Archive's journals slowly wear. Without a keeper they wear fast, and a book worn past reading is lost.
+
 Journeys beyond the valley (new)
 - You can now travel out of Thistledown by paid passage:
   - Corin Vale's caravan to Kingsbridge.

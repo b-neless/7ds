@@ -363,7 +363,11 @@ type CreateMenu struct {
 	editing bool
 }
 
-var createFields = []string{"Name", "Race", "Beginning", "Background", "Innate magic", "Magical gift", "Body", "Height", "Skin", "Hair", "Hair colour", "Eyes", "Beard", "Outfit", "Outfit colour", "Accent colour", "Headwear", "Marking", "Cloak", "World seed", "Randomise", "Begin adventure"}
+var createFields = []string{"Name", "Race", "Beginning", "Background", "Innate magic", "Magical gift", "Body", "Height", "Skin", "Hair", "Hair colour", "Eyes", "Beard", "Outfit", "Outfit colour", "Accent colour", "Headwear", "Marking", "Cloak", "World seed", "History", "Randomise", "Begin adventure"}
+
+// histChoices: how long the realm runs before you arrive (longer is slower
+// to set up).
+var histChoices = []int{30, 100, 300}
 
 func NewCreateMenu(g *Game) *CreateMenu {
 	m := &CreateMenu{name: []rune("Ash"), pd: NewPlayerData(), idx: map[string]int{}, seed: uint64(g.Time*1000) + 7}
@@ -385,6 +389,8 @@ func (m *CreateMenu) count(f string) int {
 		return int(NumRaces)
 	case "Beginning":
 		return len(StartNames)
+	case "History":
+		return len(histChoices)
 	case "Background":
 		return len(Backgrounds)
 	case "Innate magic":
@@ -432,6 +438,8 @@ func (m *CreateMenu) valueName(f string) string {
 		return RaceNames[i]
 	case "Beginning":
 		return StartNames[i]
+	case "History":
+		return fmt.Sprintf("%d years lived before you arrive", histChoices[i])
 	case "Background":
 		return Backgrounds[i]
 	case "Innate magic":
@@ -599,6 +607,7 @@ func (m *CreateMenu) activate(g *Game) {
 		pd.Aff = Affinity(m.idx["Innate magic"])
 		pd.Gift = m.idx["Magical gift"]
 		pd.Look = m.look()
+		g.histYears = histChoices[m.idx["History"]]
 		if m.newLife && g.W != nil {
 			g.State = StPlay
 			g.NewLifeHere(string(m.name), pd)

@@ -579,6 +579,12 @@ func (w *World) realmDay() {
 		return
 	}
 	r.LastDay = day
+	w.realmDayAt(day)
+}
+
+// realmDayAt: one day of the realm (in play, or before it).
+func (w *World) realmDayAt(day int) {
+	r := w.Realm
 	if !r.Seeded {
 		r.Seeded = true
 		w.seedParties(day)
@@ -587,7 +593,7 @@ func (w *World) realmDay() {
 	yearDays := float64(DaysPerYear)
 	w.arenaDay(day, w.realmRand(day*7+3))
 	w.econDay(day, w.realmRand(day*11+5))
-	w.roadsideDay()
+	w.roadsideDay(day)
 
 	// rulers age, and die
 	for _, k := range r.Kingdoms {
@@ -972,7 +978,7 @@ func (w *World) guildDay(day int, rng *e.Rand) {
 			s := towns[rng.Intn(len(towns))]
 			h := &histGen{w: w, r: rng}
 			kd := pickR(rng, []string{"merchants", "mages", "masons", "healers", "thieves", "adventurers"})
-			g := &Guild{Name: guildName(h, kd), Kind: kd, Seat: s.Name, Members: 4 + rng.Intn(10), Rep: 30, Founded: w.Year()}
+			g := &Guild{Name: guildName(h, kd), Kind: kd, Seat: s.Name, Members: 4 + rng.Intn(10), Rep: 30, Founded: w.realmYear(day)}
 			r.Guilds = append(r.Guilds, g)
 			what := map[string]string{"merchants": "a merchant company", "mages": "a society of mages", "masons": "a masons' guild", "healers": "an order of healers", "thieves": "a thieves' guild, they say", "adventurers": "an adventurers' guild"}[kd]
 			w.realmNews(day, s, 0.35, HBusiness, fmt.Sprintf("%s was founded in %s: %s.", strings.Title(g.Name[:1])+g.Name[1:], s.Name, what))

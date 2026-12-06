@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 227, Ongoing 4, Open 2134, Partial 1579.
+Totals: Done 229, Ongoing 4, Open 2130, Partial 1581.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4562,11 +4562,11 @@ Totals: Done 227, Ongoing 4, Open 2134, Partial 1579.
 | LIFE | 84. Roadside infrastructure | Partial | Campsites, wells, guide posts, inns, stables and roadside markets grow along roads as the traffic of journeys and trade runs builds up; you stop at them on the road. They can't be walked yet, and there are no ferry stations (TestRoadsideGrows) |
 | LIFE | 85. Travel disruptions | Done | Snow in winter, gales for ships, broken wheels and roads closed by war hold journeys up by days; most arrive (TestJourneyToKingsbridgeAndBack) |
 | | **VOLUME XII — ACTUAL WORLD HISTORY AND RECORD KEEPING** | | |
-| LIFE | 86. Pre-existing simulated history | Partial | Generated history and chronicle of events |
-| LIFE | 87. Historical records | Open |  |
-| LIFE | 88. Historical maps | Open |  |
-| LIFE | 89. Lost historical knowledge | Open |  |
-| LIFE | 90. Historical investigation | Open |  |
+| LIFE | 86. Pre-existing simulated history | Partial | Before play the realm is really simulated for 30, 100 or 300 years (your choice, by how long you'll wait): successions, wars, plagues, sackings, abandonments, new hamlets, guilds, companies, colosseums, markets and bankruptcies, all dated and in the chronicle; deep history before that is generated. The village's own families, buildings, knowledge, wildlife and environment aren't simulated in advance yet (TestPrehistoryAndRecords) |
+| LIFE | 87. Historical records | Partial | Journals, the family page, the chronicle, the parish register of births, marriages and deaths, maps every ten years, war musters, the roll of champions, the census, the companies' deeds, the bestiary and wildlife log, all from real events; no academy or magical-research records (TestPrehistoryAndRecords) |
+| LIFE | 88. Historical maps | Done | Mapmakers record the realm every ten years, as far as their knowledge reaches; any two can be compared for kingdoms, towns, abandonments, changes of hands and roads with inns (TestPrehistoryAndRecords) |
+| LIFE | 89. Lost historical knowledge | Partial | The Archive's books wear and are lost (fast without a keeper); styles and techniques die with the last who knows them; the chronicle (SIN's view) keeps what people may have lost. Libraries don't close yet (TestPrehistoryAndRecords) |
+| LIFE | 90. Historical investigation | Done | At the Archive you can look into your family name, your home, Thistledown, your fighting style, your magic, the chapel's faith and what you've inherited, from real records; some questions have no answer (TestPrehistoryAndRecords) |
 | | **VOLUME XIII — MEDICINE AND HEALTHCARE** | | |
 | LIFE | 91. Regional illness variation | Partial | Illness for people; outbreaks among animals; no contagion model between people yet |
 | LIFE | 92. Physicians | Open |  |

@@ -543,9 +543,13 @@ type World struct {
 	Tourneys       []*Tourney         // the competitions, this year's and every year's
 	Fighters       []int              // travelling fighters who come for them
 	tring          *tourneyRing
-	Arrows         []*Arrow    // in flight
-	Techniques     []*Invented // techniques people made
-	Travellers     []int       // people met on the road, who live elsewhere
+	Arrows         []*Arrow     // in flight
+	Techniques     []*Invented  // techniques people made
+	Travellers     []int        // people met on the road, who live elsewhere
+	Maps2          []*MapRecord // the realm's maps, by year
+	Censuses       []*Census    // the valley counted, by year
+	prehist        bool
+	prehistDay     int
 	tspots         map[string][]pt
 	DayOffset      int // calendar day the game started on
 	History        []*HistEntry

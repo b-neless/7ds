@@ -17,6 +17,7 @@ const (
 // Game is the whole application: menus, the running world and the UI.
 type Game struct {
 	FastMult             int // world speed while you play (1, 2 or 4)
+	histYears            int // how long the realm runs before a new game
 	routine              *Routine
 	routineReport        string // how the last one went
 	skipInterruptible    bool
@@ -117,6 +118,7 @@ func (g *Game) toTitle() {
 // StartNew begins a new game from character creation.
 func (g *Game) StartNew(name string, pd *PlayerData, seed uint64) {
 	w := GenerateWorld(seed)
+	w.Prehistory(g.histYears) // the realm's decades before you arrive
 	w.SpawnRoster()
 	for _, m := range w.MapList {
 		BakeGround(m)

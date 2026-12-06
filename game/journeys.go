@@ -379,14 +379,14 @@ var roadside = []struct {
 	name string
 }{{4, "a campsite by a spring"}, {10, "a well with a trough"}, {18, "a guide post at the crossroads"}, {30, "a roadside inn"}, {45, "stables at the inn"}, {65, "a roadside market"}}
 
-func (w *World) roadsideDay() {
+func (w *World) roadsideDay(day int) {
 	r := w.Realm
 	if r == nil || r.Econ == nil {
 		return
 	}
 	// trade runs travel the roads too
 	for _, run := range r.Econ.Runs {
-		if run.Depart == w.Day()-1 {
+		if run.Depart == day-1 {
 			w.route(run.From, run.To).Traffic += 0.5
 		}
 	}
@@ -394,7 +394,7 @@ func (w *World) roadsideDay() {
 		for _, x := range roadside {
 			if rt.Traffic >= x.at && !hasStr(rt.Built, x.name) {
 				rt.Built = append(rt.Built, x.name)
-				w.realmNews(w.Day(), r.S(rt.A), 0.1, HGeneral, fmt.Sprintf("There's %s now on the road between %s and %s.", x.name, rt.A, rt.B))
+				w.realmNews(day, r.S(rt.A), 0.1, HGeneral, fmt.Sprintf("There's %s now on the road between %s and %s.", x.name, rt.A, rt.B))
 			}
 		}
 	}

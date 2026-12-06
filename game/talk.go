@@ -437,6 +437,12 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	if p.Inv.Count(IBook) > 0 && n.Role != RoleChild {
 		add("Read together", func() string { return w.ReadTogether(p, npc) })
 	}
+	if npc.Name == "Mira Venn" || n.Role == RolePriest {
+		add(map[bool]string{true: "Look through the parish register", false: "Search the Archive's records"}[n.Role == RolePriest], func() string {
+			g.UI.open(&RecordsMenu{})
+			return ""
+		})
+	}
 	if npc.Name == "Mira Venn" && len(w.archiveJournals()) > 0 {
 		add("Read the journals in the Archive", func() string {
 			g.UI.open(&JournalReader{books: w.archiveJournals()})

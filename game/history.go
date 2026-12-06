@@ -47,6 +47,9 @@ func (w *World) Chronicle(text string) *HistEntry {
 
 func (w *World) ChronicleKind(k HistKind, imp int, text string, who ...int) *HistEntry {
 	h := &HistEntry{Year: w.Year(), Season: w.Season(), Day: w.SeasonDay(), Kind: k, Text: text, Importance: imp, Who: who}
+	if y, s, d, ok := w.histDate(); ok {
+		h.Year, h.Season, h.Day = y, s, d // the years before play
+	}
 	w.History = append(w.History, h)
 	// keep long-running worlds bounded: archive trivia beyond a cap
 	if len(w.History) > 4000 {

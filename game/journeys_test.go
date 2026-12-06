@@ -137,7 +137,7 @@ func TestRoadsideGrows(t *testing.T) {
 	w.econ()
 	rt := w.route("Kingsbridge", "Thistledown")
 	rt.Traffic = 35
-	w.roadsideDay()
+	w.roadsideDay(w.Day())
 	if !hasStr(rt.Built, "a roadside inn") || !hasStr(rt.Built, "a campsite by a spring") {
 		t.Fatalf("a busy road grew nothing: %v", rt.Built)
 	}
