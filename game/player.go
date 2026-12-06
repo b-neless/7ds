@@ -1093,7 +1093,8 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 	case OForage:
 		return w.PickForage(a, o)
 	case OStage:
-		if w.stageAction(a, o) == "Play the lute" {
+		switch w.stageAction(a, o) {
+		case "Play the lute", "Play the flute", "Play for the judge":
 			return "perform"
 		}
 		return "You've played tonight. Give the regulars a rest; come back tomorrow."

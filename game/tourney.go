@@ -45,10 +45,13 @@ type tourneyDef struct {
 	orgRole   Role                                    // who stands in
 	prize     func(w *World) (ItemID, int, *Building) // an object prize from a sponsor's stock
 	What      string                                  // "the Bouts", for talk
+	Judged    string                                  // a judged contest: "craft", "music" or "dance"
+	Venue     string                                  // "ring", "square" or "kettle"
+	Where     string                                  // the venue, in words
 }
 
 var tourneyDefs = []*tourneyDef{
-	{Key: "bouts", Name: "the Warden's Bouts", What: "the Bouts", Kind: "bouts", Season: 1, Day: 8, Hour: 10, Fee: 5, Max: 8, MaxGold: 30,
+	{Key: "bouts", Name: "the Warden's Bouts", What: "the Bouts", Kind: "bouts", Season: 1, Day: 8, Hour: 10, Fee: 5, Max: 8, MaxGold: 30, Venue: "ring", Where: "the Warden Post yard, in the ring",
 		Rules:    "Wooden swords, lent at the ring. One against one, until one yields or goes down; if it runs long, it's given on points. No steel and no magic in the ring, and no blow after a yield, or you're out. Winners go through to the next round.",
 		Eligible: "Anyone sixteen or older, villager or visitor, who isn't sick, hurt or under arrest.",
 		orgRole:  RoleWarden,
@@ -64,7 +67,7 @@ var tourneyDefs = []*tourneyDef{
 			}
 			return INone, 0, b
 		}},
-	{Key: "wrestling", Name: "the Thaw Wrestling", What: "the wrestling", Kind: "wrestling", Season: 0, Day: 7, Hour: 10, Fee: 3, Max: 8, MaxGold: 20,
+	{Key: "wrestling", Name: "the Thaw Wrestling", What: "the wrestling", Kind: "wrestling", Season: 0, Day: 7, Hour: 10, Fee: 3, Max: 8, MaxGold: 20, Venue: "ring", Where: "the Warden Post yard, in the ring",
 		Rules:    "Bare hands only: no weapons, no magic. Put your opponent down or make them yield. A blow after the yield puts you out. Winners go through to the next round.",
 		Eligible: "Anyone sixteen or older, villager or visitor, who isn't sick, hurt or under arrest.",
 		orgRole:  RoleInnkeeper,
@@ -125,6 +128,17 @@ type Tourney struct {
 	Recruit   bool    `json:",omitempty"` // the champion has been offered a place
 	Ev        int     `json:",omitempty"` // the news of the win, for who's heard
 	Admin     bool    `json:",omitempty"` // set up or changed through SIN
+	OrgID     int     `json:",omitempty"` // the organiser, when it's you
+	Fee       int     `json:",omitempty"` // entry, if set when it was announced
+	Own       bool    `json:",omitempty"` // a one-off someone organised, not the yearly one
+}
+
+// fee: what it costs to enter.
+func (t *Tourney) fee() int {
+	if t.Fee > 0 || t.Own {
+		return t.Fee
+	}
+	return t.def().Fee
 }
 
 // TMatch is one bout in the bracket.
@@ -135,6 +149,8 @@ type TMatch struct {
 	How   string
 	Done  bool
 	Hits  [2]int
+	Score float64 `json:",omitempty"` // a judged entry's marks (0..100)
+	What  string  `json:",omitempty"` // what was shown
 }
 
 type tourneyRing struct {
@@ -291,7 +307,7 @@ func (w *World) tourneyDay() {
 
 // announceTourney: the organiser puts the purse up and the word goes out.
 func (w *World) announceTourney(d *tourneyDef, day int) {
-	t := &Tourney{Key: d.Key, Year: StartYear + day/DaysPerYear, Day: day}
+	t := &Tourney{Key: d.Key, Year: StartYear + day/DaysPerYear, Day: day, Fee: d.Fee}
 	w.Tourneys = append(w.Tourneys, t)
 	org := w.tourneyOrganiser(d)
 	if org != nil {
@@ -305,14 +321,19 @@ func (w *World) announceTourney(d *tourneyDef, day int) {
 		t.PrizeFrom = b.Name
 	}
 	when := fmt.Sprintf("the %d%s of %s", d.Day, ordinal(d.Day), MonthNames[d.Season])
-	notice := fmt.Sprintf("%s: %s in the Warden Post yard, %s from %s. %s %s",
-		capFirst(d.Name), strings.ToUpper(d.Kind[:1])+d.Kind[1:], when, clockWord(d.Hour), w.prizeLine(t), fmt.Sprintf("Entry %d pennies; register with %s or here.", d.Fee, firstNameOr(org, "the organiser")))
+	notice := fmt.Sprintf("%s: %s at %s, %s from %s. %s %s",
+		capFirst(d.Name), strings.ToUpper(d.Kind[:1])+d.Kind[1:], d.Where, when, clockWord(d.Hour), w.prizeLine(t), fmt.Sprintf("Entry %d pennies; register with %s or here.", t.fee(), firstNameOr(org, "the organiser")))
 	w.PostNotice(notice)
 	// a travelling fighter writes to say they're coming
-	if v := w.visitingFighter(t); v != nil {
-		t.Visitors = append(t.Visitors, v.ID)
-		t.Entrants = append(t.Entrants, v.ID)
-		t.Fees += d.Fee
+	if d.Judged == "" {
+		if v := w.visitingFighter(t); v != nil {
+			t.Visitors = append(t.Visitors, v.ID)
+			t.Entrants = append(t.Entrants, v.ID)
+			t.Fees += t.fee()
+			if w.dayIndex() >= t.Day-1 {
+				w.fighterArrives(v)
+			}
+		}
 	}
 	w.registerNPCs(t, day-w.dayIndex())
 	w.inviteToTourney(t, org)
@@ -324,7 +345,7 @@ func clockWord(h float64) string {
 
 // prizeLine: what's in the purse.
 func (w *World) prizeLine(t *Tourney) string {
-	s := fmt.Sprintf("Purse %d gold (the entry fees and %d from %s)", t.Gold+t.Fees, t.Gold, firstNameOr(w.ByName[t.Sponsor], "the organiser"))
+	s := fmt.Sprintf("Purse %d gold (the entry fees and %d from %s)", t.Gold+t.Fees, t.Gold, firstNameOr(w.tOrg(t), "the organiser"))
 	if t.Gold == 0 {
 		s = fmt.Sprintf("Purse %d gold (the entry fees)", t.Fees)
 	}
@@ -356,7 +377,7 @@ func (w *World) inviteToTourney(t *Tourney, org *Actor) {
 		return
 	}
 	w.sendLetter(Mail{From: org.Name, Sign: firstName(org.Name), Subject: capFirst(d.Name), Day: w.dayIndex(),
-		Body: fmt.Sprintf("%s is on the %d%s of %s, from %s in the yard. %s Entry is %d pennies; come and see me to put your name down.", capFirst(d.Name), d.Day, ordinal(d.Day), MonthNames[d.Season], clockWord(d.Hour), why, d.Fee)})
+		Body: fmt.Sprintf("%s is on the %d%s of %s, from %s in the yard. %s Entry is %d pennies; come and see me to put your name down.", capFirst(d.Name), d.Day, ordinal(d.Day), MonthNames[d.Season], clockWord(d.Hour), why, t.fee())})
 }
 
 // eligible: "" if a can enter, else why not.
@@ -366,7 +387,21 @@ func (w *World) eligible(t *Tourney, a *Actor) string {
 			return "dead"
 		}
 		if w.AgeOf(a) > 0 && w.AgeOf(a) < 16 {
-			return "You have to be sixteen to fight."
+			return "You have to be sixteen to enter."
+		}
+		switch t.def().Judged {
+		case "music":
+			if a.Inv.Count(ILute) == 0 && a.Inv.Count(IFlute) == 0 {
+				return "You'll need an instrument: a lute, or a flute you've made."
+			}
+		case "dance":
+			known := false
+			for k := range w.dancesOf(a) {
+				known = known || knows(w.dancesOf(a), k)
+			}
+			if !known {
+				return "You don't know a dance well enough yet. Watch one danced, or ask to be taught."
+			}
 		}
 		return ""
 	}
@@ -386,6 +421,9 @@ func (w *World) eligible(t *Tourney, a *Actor) string {
 
 // fightWill: how much someone wants a place in it.
 func (w *World) fightWill(t *Tourney, a *Actor) float64 {
+	if t.def().Judged != "" {
+		return w.judgedWill(t, a)
+	}
 	n := a.NPC
 	tr := n.Tr
 	s := 0.15 + 0.45*tr.Brave + 0.15*tr.Temper + 0.1*tr.Social
@@ -420,7 +458,7 @@ func (w *World) fightWill(t *Tourney, a *Actor) float64 {
 // at a time as the day approaches; daysLeft is how far off it is.
 func (w *World) registerNPCs(t *Tourney, daysLeft int) {
 	d := t.def()
-	org := w.ByName[t.Sponsor]
+	org := w.tOrg(t)
 	want := d.Max - 1 // one place kept back for a late name
 	if daysLeft <= 0 {
 		want = d.Max
@@ -462,8 +500,8 @@ func (w *World) registerNPCs(t *Tourney, daysLeft int) {
 			wardens++
 		}
 		t.Entrants = append(t.Entrants, c.a.ID)
-		t.Fees += d.Fee
-		c.a.Coins = max(0, c.a.Coins-d.Fee)
+		t.Fees += t.fee()
+		c.a.Coins = max(0, c.a.Coins-t.fee())
 	}
 }
 
@@ -485,6 +523,8 @@ func (w *World) Register(t *Tourney) string {
 	p := w.Player
 	d := t.def()
 	switch {
+	case t.OrgID == p.ID:
+		return "You're running it; you can't enter it as well."
 	case t.State != 0:
 		return "It's too late to enter now."
 	case t.entered(p.ID) && !t.isOut(p.ID):
@@ -504,20 +544,19 @@ func (w *World) Register(t *Tourney) string {
 	if live >= d.Max {
 		return fmt.Sprintf("Sorry, all %d places are taken this year.", d.Max)
 	}
-	if p.Coins < d.Fee {
-		return fmt.Sprintf("Entry is %d pennies. Come back when you have them.", d.Fee)
+	if p.Coins < t.fee() {
+		return fmt.Sprintf("Entry is %d pennies. Come back when you have them.", t.fee())
 	}
-	p.Coins -= d.Fee
-	t.Fees += d.Fee
+	p.Coins -= t.fee()
+	t.Fees += t.fee()
 	t.Entrants = append(t.Entrants, p.ID)
-	return fmt.Sprintf("Your name goes down for %s, %d pennies paid. Be in the yard by %s on the day.", d.Name, d.Fee, clockWord(d.Hour))
+	return fmt.Sprintf("Your name goes down for %s, %d pennies paid. Be in the yard by %s on the day.", d.Name, t.fee(), clockWord(d.Hour))
 }
 
 // Withdraw: the player takes their name off. The fee comes back if it's
 // before the day.
 func (w *World) WithdrawFrom(t *Tourney) string {
 	p := w.Player
-	d := t.def()
 	if !t.entered(p.ID) || t.isOut(p.ID) {
 		return "You're not entered."
 	}
@@ -526,8 +565,8 @@ func (w *World) WithdrawFrom(t *Tourney) string {
 	}
 	t.setOut(p.ID, "withdrew")
 	if w.dayIndex() < t.Day {
-		p.Coins += d.Fee
-		t.Fees -= d.Fee
+		p.Coins += t.fee()
+		t.Fees -= t.fee()
 		for i, id := range t.Entrants {
 			if id == p.ID {
 				t.Entrants = append(t.Entrants[:i], t.Entrants[i+1:]...)
@@ -535,7 +574,7 @@ func (w *World) WithdrawFrom(t *Tourney) string {
 			}
 		}
 		t.Out, t.OutWhy = t.Out[:len(t.Out)-1], t.OutWhy[:len(t.OutWhy)-1]
-		return fmt.Sprintf("Your name comes off the list and your %d pennies come back.", d.Fee)
+		return fmt.Sprintf("Your name comes off the list and your %d pennies come back.", t.fee())
 	}
 	if m := t.match(); m != nil && (m.A == p.ID || m.B == p.ID) && !m.Done {
 		o := m.B
@@ -677,6 +716,14 @@ func (w *World) fighterLeaves(a *Actor) {
 // ringCentre: the middle of the ring, in the Warden Post yard.
 func ringCentre() (float64, float64) { return tileCenter(88, 46) }
 
+// tOrg: who's running it.
+func (w *World) tOrg(t *Tourney) *Actor {
+	if t.OrgID != 0 {
+		return w.actorByID(t.OrgID)
+	}
+	return w.ByName[t.Sponsor]
+}
+
 func (w *World) ringSpot(side int) (float64, float64) {
 	cx, cy := ringCentre()
 	return cx + float64(side*2-1)*1.6*TS, cy
@@ -706,6 +753,10 @@ func (w *World) ringUp(t *Tourney) {
 		return
 	}
 	w.ringDown()
+	if t.def().Venue != "ring" {
+		w.tableUp(t)
+		return
+	}
 	r := &tourneyRing{key: t.Key}
 	o := w.put(w.Over, OProp, 88, 45, 0, 0, ringArt())
 	o.Flat = true
@@ -726,7 +777,9 @@ func (w *World) ringDown() {
 	if w.tring == nil {
 		return
 	}
-	w.RemoveObject(w.tring.ring)
+	if w.tring.ring != nil {
+		w.RemoveObject(w.tring.ring)
+	}
 	for _, s := range w.tring.posts {
 		w.RemoveObject(s)
 	}
@@ -748,7 +801,7 @@ func (w *World) tourneyTick() {
 	case 0:
 		if h >= d.Hour-0.5 {
 			if w.tring == nil {
-				if org := w.ByName[t.Sponsor]; w.livingFree(org) && !org.Sleeping {
+				if org := w.tOrg(t); w.livingFree(org) && !org.Sleeping {
 					if act := w.planTourney(org); act != nil {
 						w.SetActivity(org, act)
 					}
@@ -757,6 +810,9 @@ func (w *World) tourneyTick() {
 			w.ringUp(t)
 		}
 		if h >= d.Hour {
+			if t.OrgID != 0 && t.OrgID == w.Player.ID && !w.openedByYou(t) {
+				return
+			}
 			w.drawBracket(t)
 		}
 	case 1:
@@ -788,7 +844,7 @@ func (w *World) drawBracket(t *Tourney) {
 		t.setOut(p.ID, "withdrew")
 	}
 	in := t.liveEntrants()
-	org := w.ByName[t.Sponsor]
+	org := w.tOrg(t)
 	if len(in) < 2 {
 		w.callOff(t, "Not enough fighters came forward.")
 		return
@@ -796,6 +852,24 @@ func (w *World) drawBracket(t *Tourney) {
 	sort.Slice(in, func(i, j int) bool {
 		return hash01(fmt.Sprintf("lot%d:%d", t.Day, in[i])) < hash01(fmt.Sprintf("lot%d:%d", t.Day, in[j]))
 	})
+	if d := t.def(); d.Judged != "" {
+		for _, id := range in {
+			t.Matches = append(t.Matches, &TMatch{Round: 1, A: id})
+		}
+		t.State = 1
+		t.NextAt = w.Clock + 2
+		if org != nil {
+			org.Say(fmt.Sprintf("Lots are drawn! %d entries for %s. Each in turn, please, and I'll give my marks.", len(in), d.Name), 5)
+		}
+		for _, id := range in {
+			if a := w.actorByID(id); a != nil && a.NPC != nil && !a.Sleeping {
+				if act := w.planTourney(a); act != nil {
+					w.SetActivity(a, act)
+				}
+			}
+		}
+		return
+	}
 	size := 2
 	for size < len(in) {
 		size *= 2
@@ -824,7 +898,7 @@ func (w *World) drawBracket(t *Tourney) {
 	t.State = 1
 	t.NextAt = w.Clock + 2
 	// the organiser and the fighters are fetched to the yard
-	if org != nil && org.Cb.Spar == nil {
+	if org != nil && org.NPC != nil && org.Cb.Spar == nil {
 		if act := w.planTourney(org); act != nil {
 			w.SetActivity(org, act)
 		}
@@ -850,11 +924,11 @@ func (w *World) callOff(t *Tourney, why string) {
 	d := t.def()
 	for _, id := range t.Entrants {
 		if a := w.actorByID(id); a != nil {
-			a.Coins += d.Fee
+			a.Coins += t.fee()
 		}
 	}
 	t.Fees = 0
-	if org := w.ByName[t.Sponsor]; org != nil {
+	if org := w.tOrg(t); org != nil {
 		org.Coins += t.Gold
 		org.Say(why+" No "+d.What+" this year. Your pennies back, everyone.", 4)
 	}
@@ -873,6 +947,10 @@ func (w *World) callOff(t *Tourney, why string) {
 
 // runMatches: call, fight, decide, next.
 func (w *World) runMatches(t *Tourney) {
+	if t.def().Judged != "" {
+		w.runJudged(t)
+		return
+	}
 	m := t.match()
 	if m == nil {
 		if w.Clock < t.NextAt {
@@ -1019,7 +1097,7 @@ func roundName(t *Tourney, m *TMatch) string {
 func (w *World) callMatch(t *Tourney, m *TMatch) {
 	t.CalledAt, t.FightAt = w.Clock, 0
 	a, b := w.actorByID(m.A), w.actorByID(m.B)
-	org := w.ByName[t.Sponsor]
+	org := w.tOrg(t)
 	if a == nil || b == nil {
 		return
 	}
@@ -1095,7 +1173,7 @@ func (w *World) startBout(t *Tourney, m *TMatch) {
 			w.SetActivity(x, w.planBout(t, x, []*Actor{b, a}[i]))
 		}
 	}
-	if org := w.ByName[t.Sponsor]; org != nil {
+	if org := w.tOrg(t); org != nil {
 		org.Say(pickAmb(w, "Fight!", "Begin!", "Go!"), 2)
 	}
 }
@@ -1238,7 +1316,7 @@ func (w *World) boutFoul(t *Tourney, a *Actor, why string) {
 		o = m.B
 	}
 	t.setOut(a.ID, "disqualified: "+why)
-	if org := w.ByName[t.Sponsor]; org != nil {
+	if org := w.tOrg(t); org != nil {
 		org.Say(fmt.Sprintf("Stop! %s %s. Disqualified!", firstName(a.Name), why), 4)
 	}
 	w.finishMatch(t, m, o, a.ID, "disqualified")
@@ -1292,7 +1370,7 @@ func (w *World) finishMatch(t *Tourney, m *TMatch, win, lose int, how string) {
 	if how == "bye" {
 		return
 	}
-	org := w.ByName[t.Sponsor]
+	org := w.tOrg(t)
 	if org != nil {
 		switch how {
 		case "walkover", "withdrawal", "forfeit":
@@ -1376,7 +1454,7 @@ func (w *World) crownChampion(t *Tourney, id int) {
 	t.ChampName = c.Name
 	// the runner-up: who lost the final
 	for _, m := range t.Matches {
-		if m.Win == id && m.How != "bye" {
+		if m.Win == id && m.How != "bye" && t.def().Judged == "" {
 			lose := m.A
 			if lose == id {
 				lose = m.B
@@ -1398,9 +1476,13 @@ func (w *World) crownChampion(t *Tourney, id int) {
 		c.Inv.Add(t.Prize, t.PrizeN)
 	}
 	title := fmt.Sprintf("Champion of %s, %d", d.Name, t.Year)
-	org := w.ByName[t.Sponsor]
+	org := w.tOrg(t)
+	andPrize := ""
+	if t.Prize != INone {
+		andPrize = " and " + countName(t.Prize, t.PrizeN)
+	}
 	if org != nil {
-		org.Say(fmt.Sprintf("Your champion: %s! The purse is yours, %d gold%s.", c.Name, purse-runnerShare, map[bool]string{true: " and " + countName(t.Prize, t.PrizeN), false: ""}[t.Prize != INone]), 5)
+		org.Say(fmt.Sprintf("Your champion: %s! The purse is yours, %d gold%s.", c.Name, purse-runnerShare, andPrize), 5)
 	}
 	text := fmt.Sprintf("%s won %s of %d.", c.Name, d.Name, t.Year)
 	if t.Runner != "" {
@@ -1409,7 +1491,7 @@ func (w *World) crownChampion(t *Tourney, id int) {
 	ev := w.festNews(c, text)
 	t.Ev = ev.ID
 	// everyone at the ring saw it
-	cx, cy := ringCentre()
+	_, cx, cy, _ := w.venue(t)
 	for _, a := range w.Actors {
 		if a.NPC != nil && a.Map == w.Over && dist(a.X, a.Y, cx, cy) < 12*TS {
 			a.NPC.Knows[ev.ID] = true
@@ -1420,7 +1502,7 @@ func (w *World) crownChampion(t *Tourney, id int) {
 	if c == p {
 		p.P.Honours = append(p.P.Honours, title)
 		w.AddFame(8)
-		w.Toast(fmt.Sprintf("You're the champion! %d gold%s.", purse-runnerShare, map[bool]string{true: " and " + countName(t.Prize, t.PrizeN), false: ""}[t.Prize != INone]), 0xffe060)
+		w.Toast(fmt.Sprintf("You've won %s! %d gold%s.", t.def().Name, purse-runnerShare, andPrize), 0xffe060)
 		if d.Key == "bouts" && p.P.Rank == 0 && org != nil {
 			t.Recruit = true
 			w.sendLetter(Mail{From: org.Name, Sign: firstName(org.Name), Subject: "A place in the Wardens", Day: w.dayIndex() + 1,
@@ -1497,18 +1579,26 @@ func (w *World) tourneyWatchWhy(t *Tourney, a *Actor) string {
 }
 
 // spectatorSpots: tiles around the ring, nearest first.
-func (w *World) spectatorSpots() []pt {
-	if w.tspots != nil {
-		return w.tspots
+func (w *World) spectatorSpots(t *Tourney) []pt {
+	key := t.def().Venue
+	if out, ok := w.tspots[key]; ok {
+		return out
 	}
-	m := w.Over
-	cx, cy := 88, 46
+	m, vx, vy, b := w.venue(t)
+	cx, cy := int(vx)/TS, int(vy)/TS
+	lo, hi := 3.2, 5.2
+	if b != nil {
+		lo, hi = 1.5, 6.5 // indoors, as close as the room allows
+	}
 	var out []pt
-	for y := cy - 5; y <= cy+5; y++ {
-		for x := cx - 7; x <= cx+7; x++ {
+	for y := cy - 7; y <= cy+7; y++ {
+		for x := cx - 9; x <= cx+9; x++ {
 			dx, dy := float64(x-cx)/1.4, float64(y-cy)
 			d := math.Hypot(dx, dy)
-			if d < 3.2 || d > 5.2 || !m.Walkable(x, y) || m.BldAt(x, y) >= 0 || w.objAtTile(m, x, y) != nil {
+			if d < lo || d > hi || !m.Walkable(x, y) || w.objAtTile(m, x, y) != nil {
+				continue
+			}
+			if bi := m.BldAt(x, y); b == nil && bi >= 0 || b != nil && bi != b.ID {
 				continue
 			}
 			out = append(out, pt{x, y})
@@ -1519,7 +1609,10 @@ func (w *World) spectatorSpots() []pt {
 		dj := math.Hypot(float64(out[j].X-cx)/1.4, float64(out[j].Y-cy))
 		return di < dj || di == dj && (out[i].Y < out[j].Y || out[i].Y == out[j].Y && out[i].X < out[j].X)
 	})
-	w.tspots = out
+	if w.tspots == nil {
+		w.tspots = map[string][]pt{}
+	}
+	w.tspots[key] = out
 	return out
 }
 
@@ -1531,11 +1624,11 @@ func (w *World) planTourney(a *Actor) *Activity {
 		return nil
 	}
 	n := a.NPC
-	cx, cy := ringCentre()
+	vm, cx, cy, _ := w.venue(t)
 	until := w.Clock + 40
-	if a.Name == t.Sponsor {
-		x, y := tileCenter(88, 49)
-		act := newAct(ActWork, "running "+t.def().What, goTo(w.Over, x, y), &Step{Kind: SFace, X: cx, Y: cy}, use(AnIdle, HNone, 40, nil))
+	if a == w.tOrg(t) {
+		x, y := w.judgeSpot(t)
+		act := newAct(ActWork, "running "+t.def().What, goTo(vm, x, y), &Step{Kind: SFace, X: cx, Y: cy}, use(AnIdle, HNone, 40, nil))
 		act.Interruptible = false
 		act.Until = until
 		return act
@@ -1555,20 +1648,23 @@ func (w *World) planTourney(a *Actor) *Activity {
 	if why == "sport" && n.BlockAt(w.Hour()) == ActWork && !w.IsRestDay() {
 		return nil
 	}
-	if why == "disapproves" {
+	if why == "disapproves" && t.def().Judged == "" {
 		x, y := tileCenter(86, 52)
 		return newAct(ActStroll, "passing the yard", goTo(w.Over, x, y), &Step{Kind: SFace, X: cx, Y: cy}, fxS(func(w *World, a *Actor) bool {
 			a.Say(pickAmb(w, "Grown people hitting each other for coins. I don't hold with it.", "It's not right, fighting for sport.", "Somebody will get hurt, you mark my words."), 3.5)
 			return true
 		}), waitS(2))
 	}
-	spots := w.spectatorSpots()
+	if why == "disapproves" {
+		why = "sport" // there's no harm in a contest of skill
+	}
+	spots := w.spectatorSpots(t)
 	if len(spots) == 0 {
 		return nil
 	}
 	taken := map[pt]bool{}
 	for _, b := range w.Actors {
-		if b != a && b.NPC != nil && b.NPC.Act != nil && (strings.HasPrefix(b.NPC.Act.Label, "watching ") || b.NPC.Act.Label == "waiting to fight" || strings.HasPrefix(b.NPC.Act.Label, "selling ")) {
+		if b != a && b.NPC != nil && b.NPC.Act != nil && (strings.HasPrefix(b.NPC.Act.Label, "watching ") || strings.HasPrefix(b.NPC.Act.Label, "waiting ") || strings.HasPrefix(b.NPC.Act.Label, "selling ")) {
 			tx, ty := b.TileXY()
 			taken[pt{tx, ty}] = true
 		}
@@ -1593,8 +1689,11 @@ func (w *World) planTourney(a *Actor) *Activity {
 	label := "watching " + t.def().What
 	if why == "fighting" && !t.isOut(a.ID) {
 		label = "waiting to fight"
+		if t.def().Judged != "" {
+			label = "waiting for their turn"
+		}
 	}
-	act := newAct(ActFestival, label, goTo(w.Over, x, y), &Step{Kind: SFace, X: cx, Y: cy},
+	act := newAct(ActFestival, label, goTo(vm, x, y), &Step{Kind: SFace, X: cx, Y: cy},
 		useTick(AnIdle, HNone, 40, func(w *World, a *Actor, dm float64) {
 			w.spectatorTalk(t, a, why, dm)
 		}, nil))
@@ -1604,6 +1703,10 @@ func (w *World) planTourney(a *Actor) *Activity {
 
 // spectatorTalk: a word now and then while a bout is on.
 func (w *World) spectatorTalk(t *Tourney, a *Actor, why string, dm float64) {
+	if t.def().Judged != "" {
+		w.judgedTalk(t, a, why, dm)
+		return
+	}
 	m := t.match()
 	if m == nil || t.FightAt == 0 || a.BubbleT > 0 || !w.amb().Chance(dm*0.05) {
 		return
@@ -1643,7 +1746,7 @@ func (n *NPC) prn() string {
 
 // crowdReacts: everyone watching takes the result their own way.
 func (w *World) crowdReacts(t *Tourney, wa, la *Actor, how string) {
-	cx, cy := ringCentre()
+	_, cx, cy, _ := w.venue(t)
 	for _, a := range w.Actors {
 		n := a.NPC
 		if n == nil || a == wa || a == la || a.Map != w.Over || a.Sleeping || dist(a.X, a.Y, cx, cy) > 9*TS {
@@ -1830,6 +1933,14 @@ func (w *World) tourneyTalk(npc *Actor) string {
 	if t == nil {
 		return ""
 	}
+	if t.def().Judged != "" {
+		_, what := w.npcEntry(t, npc)
+		s := fmt.Sprintf("I'm entering %s, with %s. Wish me luck!", t.def().Name, what)
+		if t.entered(w.Player.ID) && !t.isOut(w.Player.ID) {
+			s += " You're in it too? Then may the best one win."
+		}
+		return s
+	}
 	var best *Actor
 	bv := 0.0
 	for _, id := range t.liveEntrants() {
@@ -1895,7 +2006,7 @@ func (w *World) ensureChampionsBoard() {
 			o := w.put(m, OProp, c[0], c[1], 1, 1, championsBoardArt())
 			o.Name = "Roll of champions"
 			o.addSpot(0, 18, DirUp, SpUse)
-			w.tspots = nil
+			w.tspots = nil // the board takes a tile
 			return
 		}
 	}
@@ -1989,7 +2100,16 @@ func (m *TourneyMenu) Update(g *Game) bool {
 	w := g.W
 	ts := m.tourneys(w)
 	if len(ts) == 0 {
-		return g.In.Pressed(e.ACancel) || g.In.Pressed(e.AConfirm) || g.In.MouseClicked(0)
+		m.l.items = append(m.l.items[:0], "Organise your own", "Close")
+		m.l.x, m.l.y, m.l.w, m.l.rowH, m.l.max = 150, 252, 200, 14, 4
+		switch m.l.update(g) {
+		case 0:
+			g.UI.close(m)
+			g.UI.open(&OrganiseMenu{})
+		case 1, -2:
+			return true
+		}
+		return false
 	}
 	if m.sel >= len(ts) {
 		m.sel = 0
@@ -2001,17 +2121,24 @@ func (m *TourneyMenu) Update(g *Game) bool {
 	if in {
 		m.l.items = append(m.l.items, "Withdraw")
 	} else {
-		m.l.items = append(m.l.items, fmt.Sprintf("Register (%d pennies)", t.def().Fee))
+		m.l.items = append(m.l.items, fmt.Sprintf("Register (%d pennies)", t.fee()))
 	}
 	if len(ts) > 1 {
 		m.l.items = append(m.l.items, "The other competition")
 	}
+	m.l.items = append(m.l.items, "Organise your own")
 	m.l.items = append(m.l.items, "Close")
 	m.l.x, m.l.y, m.l.w, m.l.rowH, m.l.max = 150, 252, 200, 14, 4
 	c := m.l.update(g)
 	switch {
 	case c == -2 || c == len(m.l.items)-1:
 		return true
+	case c == len(m.l.items)-2:
+		g.UI.close(m)
+		g.UI.open(&OrganiseMenu{})
+		return false
+	case c == 0 && t.OrgID == p.ID:
+		m.msg = "You're running this one."
 	case c == 0 && in:
 		m.msg = w.WithdrawFrom(t)
 	case c == 0:
@@ -2036,7 +2163,7 @@ func (w *World) tourneyInfo(t *Tourney) []string {
 		when += fmt.Sprintf(" (in %d days)", days)
 	}
 	org := "the organiser"
-	if a := w.ByName[t.Sponsor]; a != nil {
+	if a := w.tOrg(t); a != nil {
 		org = a.Name
 	}
 	status := fmt.Sprintf("%d of %d places taken.", len(t.liveEntrants()), d.Max)
@@ -2054,10 +2181,10 @@ func (w *World) tourneyInfo(t *Tourney) []string {
 	}
 	return []string{
 		"When: " + when,
-		"Where: the Warden Post yard, in the ring",
+		"Where: " + d.Where,
 		"Organiser: " + org,
 		"Eligibility: " + d.Eligible,
-		fmt.Sprintf("Entry: %d pennies", d.Fee),
+		fmt.Sprintf("Entry: %d pennies", t.fee()),
 		"Rules: " + d.Rules,
 		"Prize: " + w.prizeLine(t),
 		"Status: " + status + map[bool]string{true: " (set up through SIN)", false: ""}[t.Admin],
@@ -2070,8 +2197,9 @@ func (m *TourneyMenu) Draw(g *Game, fb *Img) {
 	panel(fb, 130, 30, 380, 300)
 	ts := m.tourneys(w)
 	if len(ts) == 0 {
-		header(fb, 146, 38, "Tournaments")
-		fb.Text(146, 64, "Nothing announced just now.", uiInk2, 1)
+		header(fb, 146, 38, "Competitions")
+		fb.Text(146, 64, "Nothing announced just now. You could put one on yourself.", uiInk2, 1)
+		m.l.draw(fb, uiInk)
 		return
 	}
 	t := ts[m.sel%len(ts)]
@@ -2126,6 +2254,9 @@ func (w *World) bracketLines(t *Tourney) []string {
 			return a.Name
 		}
 		return "?"
+	}
+	if t.def().Judged != "" {
+		return w.judgedLines(t, name)
 	}
 	for i, m := range t.Matches {
 		s := fmt.Sprintf("%s: %s v %s", capFirst(roundName(t, m)), name(m.A), name(m.B))
@@ -2203,9 +2334,15 @@ func (w *World) planPieBasket(t *Tourney, a *Actor) *Activity {
 	if bak == nil || bak.Stock[IPie] <= 0 {
 		return nil
 	}
-	x, y := tileCenter(93, 50)
-	cx, cy := ringCentre()
-	act := newAct(ActWork, "selling pies at "+t.def().What, goTo(w.Over, x, y), &Step{Kind: SFace, X: cx, Y: cy},
+	vm, cx, cy, vb := w.venue(t)
+	if vb != nil {
+		return nil // not indoors: the Kettle has its own kitchen
+	}
+	x, y := cx+5*TS, cy+4*TS
+	if t.def().Venue == "ring" {
+		x, y = tileCenter(93, 50)
+	}
+	act := newAct(ActWork, "selling pies at "+t.def().What, goTo(vm, x, y), &Step{Kind: SFace, X: cx, Y: cy},
 		useTick(AnIdle, HBasket, 40, func(w *World, a *Actor, dm float64) {
 			if a.BubbleT <= 0 && w.amb().Chance(dm*0.02) {
 				a.Say(pickAmb(w, "Pies! Hot pies! Three pennies!", "Something to keep your strength up!", "Pies for the crowd!"), 2.5)

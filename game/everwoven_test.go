@@ -2583,9 +2583,11 @@ func TestSeasonalFestivals(t *testing.T) {
 		t.Fatal("touching the chapel door didn't count")
 	}
 	coins = p.Coins
+	judge = w.festJudge()
+	jc := judge.Coins
 	w.Teleport(p, w.Over, sx, sy)
 	w.updateRace(1.0 / 60)
-	if w.Race != nil || p.Coins != coins+40 || p.P.FestWins < 1 {
+	if w.Race != nil || p.Coins <= coins || p.Coins-coins != jc-judge.Coins || p.P.FestWins < 1 {
 		t.Fatal("a fast race wasn't won")
 	}
 	// autumn: nobody enters, someone still wins

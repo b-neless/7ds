@@ -44,6 +44,22 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Contests of skill, and competitions of your own (new)
+- Three more yearly competitions are run like the Bouts (announced, registered for, a real purse, a crowd), but judged instead of fought:
+  - The Craft Fair in the square on the 3rd of Emberfall, judged by the smith. Show the judge something you made; it's marked on how well it's made and how hard it was.
+  - The Dancing Contest in the square on a Highsun evening, judged by the elder. Dance one of your dances when you're called.
+  - The Minstrels' Contest on the Kettle's stage in Frostmere, judged by Marta. Play the stage tune when you're called.
+  Villagers are marked on their real trade, training and dances. Entrants talk about what they'll show, and the crowd reacts to each entry.
+- To enter the music contest you need an instrument; to enter the dancing you need to know a dance.
+- You can organise your own competition from the notice board's Competitions page:
+  - Choose the kind, how far off, how much of your own coin goes in the purse, and the entry fee.
+  - The notice goes up in your name, and villagers register.
+  - On the day you must be there to open it. If you aren't, it's called off and everyone's money comes back, yours included.
+- Prize money now always comes from somewhere real:
+  - The festival contests are paid from a morning collection in the judge's hat.
+  - The Wend Derby's purse is the fees people actually paid, plus what Wen puts in from his own purse.
+- Fixed: playing the flute on the Kettle's stage now works, as its description always said it would.
+
 Tournaments, the ring and arenas across the realm (new)
 - There are two real competitions each year in the Warden Post yard:
   - The Warden's Bouts, fought with wooden swords on the 8th of Highsun. The Captain of the Wardens runs it.

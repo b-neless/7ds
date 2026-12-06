@@ -139,8 +139,8 @@ func init() {
 		if t.entered(x.ID) {
 			return "", errors.New(x.Name + " is already entered")
 		}
-		x.Coins = max(0, x.Coins-t.def().Fee)
-		t.Fees += t.def().Fee
+		x.Coins = max(0, x.Coins-t.fee())
+		t.Fees += t.fee()
 		t.Entrants = append(t.Entrants, x.ID)
 		t.Admin = true
 		return x.Name + " is entered for " + t.def().Name + ".", nil

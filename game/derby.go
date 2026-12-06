@@ -24,7 +24,7 @@ const (
 	derbyFrom   = 7.0
 	derbyTo     = 14.0 // the weigh-in
 	derbyFee    = 5
-	derbyPurse  = 25 // the village's share of the prize
+	derbyPurse  = 25 // the most Wen adds from his own purse
 	derbyMaxNPC = 6
 )
 
@@ -40,6 +40,7 @@ type derbyState struct {
 	called   map[*Actor]bool // fetched from what they were doing
 	judged   bool
 	warned   bool
+	fees     int // the entry pennies actually paid
 }
 
 // derbyToday: is today derby day?
@@ -171,6 +172,14 @@ func (w *World) derbySetup() *derbyState {
 	host := w.derbyHost()
 	if host != nil {
 		d.entrants = w.derbyEntrants(host)
+		for _, a := range d.entrants {
+			paid := min(a.Coins, derbyFee)
+			a.Coins -= paid
+			d.fees += paid
+		}
+	}
+	if p := w.Player; p != nil && p.P != nil && p.P.DerbyDay == w.today1() {
+		d.fees += derbyFee // (a reload: your entry's on the slate)
 	}
 	m := w.Over
 	banks := w.paddleBanks()
@@ -270,6 +279,8 @@ func (w *World) EnterDerby(host *Actor) string {
 	p.P.DerbyBest, p.P.DerbyFish = 0, INone
 	if w.derby == nil || w.derby.day != w.today1() {
 		w.derbySetup()
+	} else {
+		w.derby.fees += derbyFee
 	}
 	return fmt.Sprintf("Wen chalks your name on the slate. \"Every fish you land before two bells, I'll hear about. Keep your best one in your bag, mind, and be at my table at two for the weigh-in. %s's leading so far.\"", w.derbyLeaderLine())
 }
@@ -438,13 +449,16 @@ func (w *World) derbyWeighIn() {
 		}
 	}
 	sort.SliceStable(all, func(i, j int) bool { return all[i].oz > all[j].oz })
-	entrants := len(d.entrants)
-	if entered {
-		entrants++
+	// the purse: the pennies paid, and what Wen puts in himself
+	purse := d.fees
+	if host != nil {
+		share := min(derbyPurse, host.Coins/2)
+		host.Coins -= share
+		purse += share
 	}
-	purse := derbyPurse + derbyFee*entrants
 	if len(all) == 0 {
 		if host != nil {
+			host.Coins += purse
 			host.Say("Not a fish worth weighing all day! The purse waits for next year.", 3.5)
 		}
 		if entered {

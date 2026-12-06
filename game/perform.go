@@ -30,6 +30,9 @@ func (w *World) stageAction(p *Actor, o *Object) string {
 	if !w.stageFree(o) {
 		return ""
 	}
+	if w.judgedTurn(p, "music") != nil {
+		return "Play for the judge"
+	}
 	if p.P != nil && p.P.PlayedDay == w.Day() {
 		return "The room's heard you tonight"
 	}
@@ -155,6 +158,8 @@ func (m *PerformMenu) finish(w *World) {
 	}
 	p.Coins += tips
 	w.Grow(p, "resolve", 0.05+m.score*0.15, 0)
+	judged := w.playForJudges(p, m.score)
+	defer func() { m.msg += judged }()
 	switch {
 	case len(aud) == 0:
 		m.msg = "You play to an empty room. The tables don't tip."

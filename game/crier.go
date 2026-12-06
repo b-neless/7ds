@@ -59,9 +59,13 @@ func (w *World) crierNews() []string {
 		d := t.def()
 		switch days := t.Day - day; {
 		case t.State == 0 && days == 0:
-			out = append(out, fmt.Sprintf("%s today in the Warden Post yard, from %s! Fighters to %s!", capFirst(d.Name), clockWord(d.Hour), firstNameOr(w.ByName[t.Sponsor], "the organiser")))
+			who := "Fighters"
+			if d.Judged != "" {
+				who = "Entrants"
+			}
+			out = append(out, fmt.Sprintf("%s today at %s, from %s! %s to %s!", capFirst(d.Name), d.Where, clockWord(d.Hour), who, firstNameOr(w.tOrg(t), "the organiser")))
 		case t.State == 0 && days > 0 && days <= 4:
-			out = append(out, fmt.Sprintf("%s in %d days! %d pennies to enter; %d gold in the purse!", capFirst(d.Name), days, d.Fee, t.Gold+t.Fees))
+			out = append(out, fmt.Sprintf("%s in %d days! %d pennies to enter; %d gold in the purse!", capFirst(d.Name), days, t.fee(), t.Gold+t.Fees))
 		case t.State == 2 && days == 0:
 			out = append(out, fmt.Sprintf("%s is champion of %s!", t.ChampName, d.Name))
 		}

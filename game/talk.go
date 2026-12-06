@@ -48,6 +48,12 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	if s := w.tourneyTalk(npc); s != "" && n.Role != RoleChild {
 		add("Talk about "+w.tourneyAheadName(npc), func() string { return w.tourneyTalk(npc) })
 	}
+	if t := w.judgedTurn(p, "craft"); t != nil && npc == w.tOrg(t) {
+		add("Show the judge something you made", func() string {
+			g.UI.open(&ShowCraftMenu{})
+			return ""
+		})
+	}
 	if w.sellingPies(npc) {
 		add("Buy a pie (3 pennies)", func() string { return w.BuyPie(npc) })
 	}

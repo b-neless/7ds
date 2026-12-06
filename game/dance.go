@@ -151,6 +151,10 @@ func (w *World) Dance(p *Actor, k string) string {
 	}
 	skill := d[k]
 	p.PlayAnim(s.An, HNone, 6)
+	judged := ""
+	if p.P != nil {
+		judged = w.danceForJudges(p, k, skill)
+	}
 	w.learnDance(p, k, 0.03) // practice
 	occ := w.danceOccasion(p)
 	w.musicStrikesUp(p)
@@ -164,6 +168,8 @@ func (w *World) Dance(p *Actor, k string) string {
 		}
 	}
 	switch {
+	case judged != "":
+		return fmt.Sprintf("You dance the %s for the judge.", s.Name) + judged
 	case joined > 0:
 		return fmt.Sprintf("You dance the %s, and %d join in.", s.Name, joined)
 	case reacted > 0:

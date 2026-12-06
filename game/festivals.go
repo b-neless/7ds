@@ -180,7 +180,12 @@ func (w *World) contestResult(won bool, rival, what string) string {
 	f := w.FestivalToday()
 	w.FestJudged = w.dayIndex()
 	if won {
+		// the prize is what's in the judge's hat, up to forty
 		prize := 40
+		if j := w.festJudge(); j != nil {
+			prize = min(40, j.Coins)
+			j.Coins -= prize
+		}
 		p.Coins += prize
 		w.AddFame(3)
 		p.P.FestWins++
@@ -365,6 +370,19 @@ func (w *World) festivalMorning() {
 	for _, a := range w.Actors {
 		if a.NPC != nil {
 			a.NPC.Knows[ev.ID] = true
+		}
+	}
+	// the prize purse: everyone who can spare a couple of pennies puts
+	// them in the judge's hat in the morning
+	if j := w.festJudge(); f != 3 && j != nil {
+		for _, a := range w.Actors {
+			n := a.NPC
+			if n == nil || a == j || a.Removed || n.Dead || n.Away != "" || isChild(a) || a.Coins < 6 {
+				continue
+			}
+			give := 2 + int(2*n.Tr.Generous)
+			a.Coins -= give
+			j.Coins += give
 		}
 	}
 	if f == 3 {
