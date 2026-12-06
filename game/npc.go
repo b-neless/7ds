@@ -194,6 +194,8 @@ type NPC struct {
 	spacePush   int     // how often the player kept on at them since
 	lastIn      Intent  // what the player last asked them
 	heardWords  int     // how long the player's last speech was
+	talkDay     int     // the day (+1) of talkN
+	talkN       int     // things the player has said to them today
 	misT        float64 // when they last misunderstood the player
 	lastInT     float64 // and when
 	workAsk     int     // idle questions while they're at work

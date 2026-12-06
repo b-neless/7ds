@@ -38,6 +38,7 @@ ORDER = [  # (file id, short key, when it was sent) in the order received
     ("86505370", "THREADS", "The Seven Threads: the complete magic expansion (powers, moves, Legendary Laws and abilities)"),
     ("e694f22c", "HUMAN", "The Human Experience (individual simulation, emotion, memory, knowledge, conversation, persuasion, family, play)"),
     ("5d34d374", "INTERACT", "The Complete Interactive World (accessibility loops, grief, gatherings, attention, romance, traps, cultures, caves, food, crafting)"),
+    ("e11f550d", "LIFE", "The Ultimate Life and Immersion Expansion (hand crafting, emotes, dancing, bodily needs, looting, arenas, tournaments, childhood, time, journals, generations)"),
 ]
 
 CHAT = [  # requests sent as chat messages rather than files

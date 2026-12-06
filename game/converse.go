@@ -376,9 +376,13 @@ func (w *World) converseCore(npc *Actor, said string) (string, string) {
 	r.Fam = math.Min(100, r.Fam+0.6)
 	n.Needs[NSocial] = math.Min(100, n.Needs[NSocial]+1.5)
 	thanks := w.spaceThanks(npc, in)
+	tired := w.chatter(npc)
 	say := func(s string) (string, string) {
 		if thanks != "" {
 			s = thanks + " " + s
+		}
+		if tired != "" {
+			s += " " + tired
 		}
 		return w.voice(npc, s, in), ""
 	}
@@ -984,6 +988,9 @@ func (w *World) aboutPlayer(npc *Actor) string {
 		bits = append(bits, "I'm wary of you.")
 	default:
 		bits = append(bits, "Honestly? I don't like you.")
+	}
+	if l := w.opinionLine(npc); l != "" {
+		bits = append(bits, l)
 	}
 	if m := n.RecallAbout(p.ID, MemTheft, MemAssault, MemThreat, MemInsult, MemBrokenPromise); m != nil && m.Str > 0.2 {
 		bits = append(bits, "I haven't forgotten that you "+m.Note+".")

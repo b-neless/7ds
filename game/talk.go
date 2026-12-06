@@ -576,7 +576,7 @@ func (w *World) compliment(npc *Actor) string {
 	if n.Tr.Temper > 0.6 {
 		gain *= 0.5
 	}
-	r.Aff = math.Min(100, r.Aff+gain)
+	r.Aff = math.Min(100, r.Aff+w.warmth(npc, gain))
 	n.Emo.Happy += 0.1
 	n.Emo.Embarrass = 0.6
 	n.Remember(w, MemCompliment, p.ID, 0.2, "said something kind")
@@ -687,7 +687,7 @@ func (w *World) GiveGift(npc *Actor, id ItemID) string {
 	}
 	switch {
 	case liked:
-		r.Aff = math.Min(100, r.Aff+15)
+		r.Aff = math.Min(100, r.Aff+w.warmth(npc, 15))
 		n.Emo.Happy += 0.25
 		n.Remember(w, MemGift, p.ID, 0.7, "gave me "+lower(name))
 		w.Emit(npc.Map, PHeart, npc.X, npc.Y-34, 0, 3, 0)
@@ -705,7 +705,7 @@ func (w *World) GiveGift(npc *Actor, id ItemID) string {
 		n.Remember(w, MemGift, p.ID, 0.4, "fed me when I was hungry")
 		return "Oh, I'm famished. Bless you."
 	}
-	r.Aff = math.Min(100, r.Aff+4)
+	r.Aff = math.Min(100, r.Aff+w.warmth(npc, 4))
 	n.Remember(w, MemGift, p.ID, 0.3, "gave me "+lower(name))
 	return pickStr(w, "That's kind. Thank you.", "Oh! Thank you.", "Well, I'll find a use for it.")
 }

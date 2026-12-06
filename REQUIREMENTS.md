@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 139, Ongoing 4, Open 2075, Partial 1519.
+Totals: Done 140, Ongoing 4, Open 2215, Partial 1585.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -2883,7 +2883,7 @@ Totals: Done 139, Ongoing 4, Open 2075, Partial 1519.
 | WORLD | 3. Do not exaggerate social activity | Done | Reserved people often nod instead of speaking; housemates at home don't greet; where four are talking nearby others keep quiet and seldom start; two quiet people and households at meals chat less (TestNotEveryoneTalks) |
 | WORLD | 4. Individual communication styles | Done | Thirteen manners (reserved, warm, blunt, sarcastic, humorous, formal, hesitant, enthusiastic, impatient, thoughtful, suspicious, talkative, distracted) from traits, role and upbringing; formal register for clergy, scholars, elders and the titled; rustic register for fishers, farmers and woodcutters (TestMannersOfSpeech) |
 | WORLD | 5. Natural imperfections | Done | Occasional misunderstanding (never twice running), self-correction, cutting in, changing the subject, hesitation, distraction, repeating directions, declining (boundaries), jokes and half answers completed on asking again; all occasional (TestMannersOfSpeech) |
-| WORLD | 6. Individual opinions of the player | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| WORLD | 6. Individual opinions of the player | Done | Chemistry from the player's shown nature against each person's traits plus individual chemistry scales gifts and compliments; talk builds familiarity not affection; chatter tires the reserved and short-tempered; people say whether they admire, fear, distrust, feel kinship with or have little in common with you (TestOpinionsDiffer) |
 | WORLD | 7. Emotional continuity | Partial | Lasting lows from loss, brightness from weddings, births, achievements, apprenticeships and homecomings, and unease after frights, each decaying over days and shaping behaviour and talk (TestLowMoodsAndBoundaries); moment-to-moment emotions still reset within hours |
 | WORLD | 8. Depression and withdrawal | Partial | Event-driven lows only (no random conditions): more time home, less from pastimes, less tavern and festivals, appetite and sleep changes, still working; friends call and conversation, sitting with them and hugs help; recovery always (TestLowMoodsAndBoundaries); no condition unrelated to an event |
 | WORLD | 9. Personal boundaries | Partial | Asking to be left be when low or exhausted, not to be interrupted at work, reserved strangers declining talk of their love life or illness, hugs declined, late guests asked to go; respect thanked, pushing resented and ends the talk (TestLowMoodsAndBoundaries); NPC-to-NPC boundaries not modelled |
@@ -4457,6 +4457,248 @@ Totals: Done 139, Ongoing 4, Open 2075, Partial 1519.
 | INTERACT | 388. Catalogue completeness test | Partial | Acceptance tests in TEST_REPORT.md |
 | INTERACT | 389. Long-term balance testing | Partial | Acceptance tests in TEST_REPORT.md |
 | INTERACT | 390. Truthful implementation reporting | Open |  |
+
+## LIFE: The Ultimate Life and Immersion Expansion (hand crafting, emotes, dancing, bodily needs, looting, arenas, tournaments, childhood, time, journals, generations)
+
+| § | Requirement | Status | Notes |
+|---|---|---|---|
+| | **THE ULTIMATE LIFE AND IMMERSION EXPANSION** | | |
+| LIFE | MASTER SPECIFICATION — COMPLETE LIFE PROGRESSION, HAND CRAFTING, PHYSICAL EXPRESSION, ARENAS, TOURNAMENTS, BIOLOGICAL NEEDS, COMBAT, WORLD HISTORY, CIVILISATION AND EVERYDAY INTERACTION | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |
+| | **FOUNDATIONAL DEVELOPMENT DIRECTIVE** | | |
+| | **VOLUME I — EXPANDED HAND CRAFTING** | | |
+| LIFE | 1. Improve the existing By Hand crafting menu | Partial | DS-style windows, HUD, dialogue, menus |
+| LIFE | 2. Hand crafting categories | Open |  |
+| LIFE | 3. Primitive materials | Open |  |
+| LIFE | 4. Expanded hand-crafting recipes | Open |  |
+| LIFE | 5. Primitive crafting progression | Open |  |
+| LIFE | 6. Hand crafting limitations | Open |  |
+| LIFE | 7. Crafting interface improvements | Partial | DS-style windows, HUD, dialogue, menus |
+| LIFE | 8. Recipe descriptions | Open |  |
+| | **VOLUME II — COMPLETE EMOTES AND PHYSICAL EXPRESSION** | | |
+| LIFE | 9. Dedicated Actions and Emotes menu | Partial | DS-style windows, HUD, dialogue, menus |
+| LIFE | 10. Social gestures | Open |  |
+| LIFE | 11. Emotional expression | Open |  |
+| LIFE | 12. Physical social interactions | Open |  |
+| LIFE | 13. Dancing | Open |  |
+| LIFE | 14. NPC reactions to dancing | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LIFE | 15. Dancing as a learnable cultural activity | Open |  |
+| LIFE | 16. Emotes affect real social state | Open |  |
+| LIFE | 17. Natural autonomous gestures | Open |  |
+| | **VOLUME III — BIOLOGICAL NEEDS AND BODILY FREEDOM** | | |
+| LIFE | 18. Complete biological needs | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |
+| LIFE | 19. Voluntary biological actions | Open |  |
+| LIFE | 20. Inappropriate locations | Open |  |
+| LIFE | 21. Inappropriate targeting | Open |  |
+| LIFE | 22. Different cultural expectations | Open |  |
+| LIFE | 23. NPC privacy | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LIFE | 24. Biological accidents | Open |  |
+| LIFE | 25. Hygiene consequences | Partial | Hygiene, baths, washstand, laundry lines, barber |
+| LIFE | 26. Cleaning after accidents | Open |  |
+| LIFE | 27. Animals and biological needs | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| LIFE | 28. Gameplay balancing | Open |  |
+| | **VOLUME IV — BODIES, LOOTING AND PERSONAL POSSESSIONS** | | |
+| LIFE | 29. Persistent deceased individuals | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LIFE | 30. Inspecting bodies | Open |  |
+| LIFE | 31. Searching possessions | Open |  |
+| LIFE | 32. Physical equipment | Open |  |
+| LIFE | 33. Loot ownership | Open |  |
+| LIFE | 34. NPC reactions to looting | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LIFE | 35. Returning possessions | Open |  |
+| LIFE | 36. NPC looting | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LIFE | 37. Bodies and decomposition | Open |  |
+| | **VOLUME V — COLOSSEUMS, ARENAS AND GLADIATORIAL SOCIETIES** | | |
+| LIFE | 38. Genuine arena buildings | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LIFE | 39. Large colosseum construction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LIFE | 40. Different arena cultures | Open |  |
+| LIFE | 41. Voluntary arena participation | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LIFE | 42. Forced fictional arena participation | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LIFE | 43. Arena opponents | Open |  |
+| LIFE | 44. Opponent relationships | Open |  |
+| LIFE | 45. Arena match types | Open |  |
+| LIFE | 46. Surrender | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LIFE | 47. Arena audiences | Open |  |
+| LIFE | 48. Audience behaviour | Open |  |
+| LIFE | 49. Arena finances | Open |  |
+| LIFE | 50. Arena fame | Open |  |
+| LIFE | 51. Long-term gladiator lives | Open |  |
+| | **VOLUME VI — TOURNAMENTS, PRIZES AND COMPETITIONS** | | |
+| LIFE | 52. Organised tournaments | Open |  |
+| LIFE | 53. Tournament announcements | Open |  |
+| LIFE | 54. Tournament registration | Open |  |
+| LIFE | 55. Genuine tournament brackets | Open |  |
+| LIFE | 56. Prize funding | Open |  |
+| LIFE | 57. Winning and losing | Open |  |
+| LIFE | 58. Recurring tournaments | Open |  |
+| LIFE | 59. Tournament social life | Open |  |
+| | **VOLUME VII — COMPLETE CHARACTER CREATION AND CHILDHOOD** | | |
+| LIFE | 60. Starting circumstances | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LIFE | 61. Birth circumstances | Partial | Villager births, naming days, children's games; no playable childhood yet |
+| LIFE | 62. Childhood gameplay | Partial | Villager births, naming days, children's games; no playable childhood yet |
+| LIFE | 63. Growing independence | Open |  |
+| LIFE | 64. Family ambitions | Partial | Family tree page, succession, inheritance, ancestors |
+| | **VOLUME VIII — TIME MANAGEMENT AND LONG-TERM LIFE** | | |
+| LIFE | 65. Normal time controls | Open |  |
+| LIFE | 66. Safe acceleration | Open |  |
+| LIFE | 67. Interrupt conditions | Open |  |
+| LIFE | 68. Long-term routines | Open |  |
+| LIFE | 69. Calendar accessibility | Partial | Birthdays and calendar in the journal |
+| | **VOLUME IX — COMPLETE COMBAT AND MARTIAL DISCIPLINES** | | |
+| LIFE | 70. Ordinary combat must feel satisfying | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LIFE | 71. Weapon categories | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LIFE | 72. Learnable martial styles | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LIFE | 73. Practice and sparring | Open |  |
+| LIFE | 74. Inventing martial techniques | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LIFE | 75. Combat self-preservation | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| | **VOLUME X — ECONOMIC DEVELOPMENT** | | |
+| LIFE | 76. Regional resources | Open |  |
+| LIFE | 77. Trade routes | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| LIFE | 78. Medieval finance | Open |  |
+| LIFE | 79. Economic opportunities | Open |  |
+| LIFE | 80. Economic decline and recovery | Open |  |
+| | **VOLUME XI — CONTINENTAL TRANSPORTATION** | | |
+| LIFE | 81. Paid transportation | Open |  |
+| LIFE | 82. Purchasing passage | Open |  |
+| LIFE | 83. Life during journeys | Open |  |
+| LIFE | 84. Roadside infrastructure | Open |  |
+| LIFE | 85. Travel disruptions | Open |  |
+| | **VOLUME XII — ACTUAL WORLD HISTORY AND RECORD KEEPING** | | |
+| LIFE | 86. Pre-existing simulated history | Partial | Generated history and chronicle of events |
+| LIFE | 87. Historical records | Open |  |
+| LIFE | 88. Historical maps | Open |  |
+| LIFE | 89. Lost historical knowledge | Open |  |
+| LIFE | 90. Historical investigation | Open |  |
+| | **VOLUME XIII — MEDICINE AND HEALTHCARE** | | |
+| LIFE | 91. Regional illness variation | Partial | Illness for people; outbreaks among animals; no contagion model between people yet |
+| LIFE | 92. Physicians | Open |  |
+| LIFE | 93. Healthcare institutions | Partial | Illness for people; outbreaks among animals; no contagion model between people yet |
+| LIFE | 94. Recovery takes time | Open |  |
+| LIFE | 95. Disease balancing | Partial | Illness for people; outbreaks among animals; no contagion model between people yet |
+| | **VOLUME XIV — LONG-TERM ENVIRONMENTAL CHANGE** | | |
+| LIFE | 96. Dynamic geography | Open |  |
+| LIFE | 97. Permanent environmental consequences | Open |  |
+| LIFE | 98. Community adaptation | Open |  |
+| LIFE | 99. Natural disaster rarity | Open |  |
+| | **VOLUME XV — POLITICS, LAND AND FOUNDING CIVILISATIONS** | | |
+| LIFE | 100. Political freedom | Open |  |
+| LIFE | 101. Government variation | Open |  |
+| LIFE | 102. Founding communities | Open |  |
+| LIFE | 103. Land ownership | Open |  |
+| LIFE | 104. Peaceful political development | Open |  |
+| | **VOLUME XVI — MASSIVE EXPEDITIONS** | | |
+| LIFE | 105. Large expedition organisation | Open |  |
+| LIFE | 106. Expedition logistics | Open |  |
+| LIFE | 107. Base camps | Open |  |
+| LIFE | 108. Expedition discoveries | Open |  |
+| LIFE | 109. Independent expedition lives | Open |  |
+| | **VOLUME XVII — RELIGION, MYTHOLOGY AND WORLDVIEWS** | | |
+| LIFE | 110. Religious diversity | Open |  |
+| LIFE | 111. Religious institutions | Open |  |
+| LIFE | 112. Myths may originate from real events | Open |  |
+| LIFE | 113. Changing beliefs | Open |  |
+| | **VOLUME XVIII — DEEPER ECOLOGICAL SYSTEMS** | | |
+| LIFE | 114. Small wildlife diversity | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| LIFE | 115. Insects | Open |  |
+| LIFE | 116. Animal engineering | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| LIFE | 117. Hibernation and seasonal behaviour | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| LIFE | 118. Pollination and seed dispersal | Open |  |
+| LIFE | 119. Marine ecosystems | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| | **VOLUME XIX — JUSTICE, CONSEQUENCES AND REINTEGRATION** | | |
+| LIFE | 120. Meaningful legal institutions | Open |  |
+| LIFE | 121. Evidence and uncertainty | Open |  |
+| LIFE | 122. Legal outcomes | Open |  |
+| LIFE | 123. Life after punishment | Open |  |
+| | **VOLUME XX — INVENTION AND CREATIVE FREEDOM** | | |
+| LIFE | 124. Supported original inventions | Open |  |
+| LIFE | 125. Personal authorship | Open |  |
+| LIFE | 126. Sharing inventions | Open |  |
+| LIFE | 127. Invented traditions | Open |  |
+| LIFE | 128. Permanent setting restrictions | Open |  |
+| | **VOLUME XXI — SOUND, MOVEMENT AND VISUAL IMMERSION** | | |
+| LIFE | 129. Actual environmental sound | Partial | Synthesised sound effects and captions, songs |
+| LIFE | 130. Environmental acoustics | Open |  |
+| LIFE | 131. Quiet environments | Open |  |
+| LIFE | 132. Movement animations | Open |  |
+| LIFE | 133. Physical interaction alignment | Open |  |
+| LIFE | 134. Environmental quality | Open |  |
+| | **VOLUME XXII — ADDITIONAL SMALL IMMERSIVE MECHANICS** | | |
+| LIFE | 135. Getting wet | Open |  |
+| LIFE | 136. Mud and dirt | Open |  |
+| LIFE | 137. Sneezing and coughing | Open |  |
+| LIFE | 138. Hiccups | Open |  |
+| LIFE | 139. Stomach sounds | Partial | Synthesised sound effects and captions, songs |
+| LIFE | 140. Fatigue expressions | Open |  |
+| LIFE | 141. Sitting anywhere appropriate | Open |  |
+| LIFE | 142. Lying down | Open |  |
+| LIFE | 143. Looking at the sky | Open |  |
+| LIFE | 144. Personal humming and whistling | Open |  |
+| LIFE | 145. Dropping held possessions | Open |  |
+| LIFE | 146. Lending possessions | Open |  |
+| LIFE | 147. Sharing meals | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| LIFE | 148. Tasting food | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| LIFE | 149. Looking through books together | Partial | Books and libraries |
+| LIFE | 150. Personal favourite places | Open |  |
+| LIFE | 151. Seasonal habits | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| LIFE | 152. Avoiding unpleasant conditions | Open |  |
+| LIFE | 153. Looking for shade | Open |  |
+| LIFE | 154. Warming beside fires | Open |  |
+| LIFE | 155. Remembering everyday preferences | Open |  |
+| LIFE | 156. Small disagreements | Open |  |
+| | **VOLUME XXIII — PERSONAL JOURNAL AND LIFE RECORDS** | | |
+| LIFE | 157. Complete personal journal | Partial | Journal: quests, people, calendar, cases, codex, bestiary, chronicle, rumours, family, deeds, letters |
+| LIFE | 158. Personal memory boundaries | Open |  |
+| LIFE | 159. Writing physical journals | Partial | Journal: quests, people, calendar, cases, codex, bestiary, chronicle, rumours, family, deeds, letters |
+| LIFE | 160. Journals survive death | Partial | Journal: quests, people, calendar, cases, codex, bestiary, chronicle, rumours, family, deeds, letters |
+| LIFE | 161. Appointments and reminders | Open |  |
+| | **VOLUME XXIV — DEATH AND GENERATIONAL CONTINUATION** | | |
+| LIFE | 162. Death does not end the world | Open |  |
+| LIFE | 163. Selecting a new life | Open |  |
+| LIFE | 164. Independent knowledge | Open |  |
+| LIFE | 165. Legacy | Open |  |
+| LIFE | 166. Returning centuries later | Open |  |
+| | **VOLUME XXV — WORLD GENERATION SETTINGS** | | |
+| LIFE | 167. World creation interface | Partial | DS-style windows, HUD, dialogue, menus |
+| LIFE | 168. Default balanced world | Open |  |
+| LIFE | 169. Alternative world conditions | Open |  |
+| LIFE | 170. Unique worlds | Open |  |
+| LIFE | 171. Actual supported scale | Open |  |
+| | **VOLUME XXVI — PERFORMANCE AND TECHNICAL INTEGRITY** | | |
+| LIFE | 172. Simulation levels | Open |  |
+| LIFE | 173. Distant simulation remains genuine | Open |  |
+| LIFE | 174. Shared action architecture | Open |  |
+| LIFE | 175. Efficient environmental simulation | Open |  |
+| LIFE | 176. Save persistence | Partial | Three slots, versioned JSON, atomic writes, backup recovery |
+| LIFE | 177. Reliable controls | Open |  |
+| LIFE | 178. Accessibility | Open |  |
+| LIFE | 179. Keep development cohesive | Open |  |
+| | **VOLUME XXVII — SIN EXPANSION** | | |
+| LIFE | 180. Preserve all previous SIN functions | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| LIFE | 181. Arena inspection | Open |  |
+| LIFE | 182. Tournament administration | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| LIFE | 183. Biological state inspection | Open |  |
+| LIFE | 184. Crafting catalogue inspection | Open |  |
+| LIFE | 185. Historical inspection | Open |  |
+| | **VOLUME XXVIII — MANDATORY END-TO-END VALIDATION** | | |
+| LIFE | 186. Hand crafting progression test | Partial | Acceptance tests in TEST_REPORT.md |
+| LIFE | 187. Crafting dependency test | Partial | Acceptance tests in TEST_REPORT.md |
+| LIFE | 188. Emote test | Partial | Acceptance tests in TEST_REPORT.md |
+| LIFE | 189. Dancing test | Partial | Acceptance tests in TEST_REPORT.md |
+| LIFE | 190. Biological needs test | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |
+| LIFE | 191. Body looting test | Partial | Acceptance tests in TEST_REPORT.md |
+| LIFE | 192. Tournament test | Partial | Acceptance tests in TEST_REPORT.md |
+| LIFE | 193. Colosseum test | Partial | Acceptance tests in TEST_REPORT.md |
+| LIFE | 194. Forced arena scenario test | Partial | Acceptance tests in TEST_REPORT.md |
+| LIFE | 195. Childhood test | Partial | Villager births, naming days, children's games; no playable childhood yet |
+| LIFE | 196. Time acceleration test | Partial | Acceptance tests in TEST_REPORT.md |
+| LIFE | 197. Transportation test | Partial | Acceptance tests in TEST_REPORT.md |
+| LIFE | 198. Economic test | Partial | Acceptance tests in TEST_REPORT.md |
+| LIFE | 199. Historical generation test | Partial | Acceptance tests in TEST_REPORT.md |
+| LIFE | 200. Settlement founding test | Partial | Acceptance tests in TEST_REPORT.md |
+| LIFE | 201. Ecological test | Partial | Acceptance tests in TEST_REPORT.md |
+| LIFE | 202. Generational continuation test | Partial | Acceptance tests in TEST_REPORT.md |
+| LIFE | 203. Gameplay accessibility audit | Open |  |
+| LIFE | 204. Graphical and audio acceptance | Partial | Synthesised sound effects and captions, songs |
+| LIFE | 205. Long-term stability | Open |  |
+| LIFE | 206. Truthful completion register | Open |  |
 
 ## Requests sent in chat
 
