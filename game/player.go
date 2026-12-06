@@ -213,6 +213,9 @@ type PlayerData struct {
 	SleepWay                                        map[string]bool `json:",omitempty"` // how you've said you like to sleep
 	Guest                                           *GuestStay      `json:",omitempty"` // stopping the night at a friend's
 	Keepsakes                                       []string        `json:",omitempty"` // carvings friends made you, and who
+	Invites                                         []*AbroadInvite `json:",omitempty"` // to fight at other towns' grounds (arena_abroad.go)
+	KnownIn                                         map[string]bool `json:",omitempty"` // towns that know your face
+	TravelPlan                                      *TravelPlan     `json:",omitempty"` // a departure agreed with someone (travel_plans.go)
 	Insight                                         bool
 	Suppress                                        bool
 	Rank                                            int

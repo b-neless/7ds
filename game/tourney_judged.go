@@ -93,6 +93,10 @@ func (w *World) judgeSpot(t *Tourney) (float64, float64) {
 // presentSpot: where an entrant stands to be judged.
 func (w *World) presentSpot(t *Tourney) (*Map, float64, float64) {
 	m, x, y, _ := w.venue(t)
+	if t.def().Judged == "archery" {
+		lx, ly := lineSpot()
+		return w.Over, lx, ly
+	}
 	if t.def().Venue == "kettle" {
 		if b := w.BuildingByKind(BTavern); b != nil {
 			if st := w.objIn(b, OStage); st != nil {
@@ -120,6 +124,10 @@ func judgingTableArt() *Art {
 func (w *World) tableUp(t *Tourney) {
 	r := &tourneyRing{key: t.Key}
 	w.tring = r
+	if t.def().Judged == "archery" {
+		w.buttUp(r)
+		return
+	}
 	if t.def().Judged != "craft" {
 		return
 	}
@@ -155,6 +163,12 @@ func (w *World) judgedWill(t *Tourney, a *Actor) float64 {
 			best = math.Max(best, v)
 		}
 		s += 0.5 * best
+	case "archery":
+		switch n.Role {
+		case RoleWarden, RoleWoodcutter:
+			s += 0.35
+		}
+		s += 0.2 * tr.Brave
 	}
 	switch n.Role {
 	case RoleInnkeeper, RoleCook, RolePriest:
@@ -246,11 +260,17 @@ func (w *World) runJudged(t *Tourney) {
 		return
 	}
 	pm, px, py := w.presentSpot(t)
+	if w.archeryTurn(t, m, a) {
+		return // six arrows loosed and scored
+	}
 	if a == w.Player {
-		if w.Clock-t.CalledAt > tCallWait {
+		if w.Clock-t.CalledAt > tCallWait && t.Shots == 0 {
+			if t.def().Judged == "archery" {
+				w.returnBow(t, a)
+			}
 			w.judgedOut(t, m, "didn't answer the call")
 		}
-		return // your turn is played by you: show, dance or play
+		return // your turn is played by you: show, dance, play or shoot
 	}
 	// a villager: walk up, then show their piece
 	if t.FightAt == 0 {
@@ -266,6 +286,9 @@ func (w *World) runJudged(t *Tourney) {
 			w.judgedOut(t, m, "didn't answer the call")
 		}
 		return
+	}
+	if t.def().Judged == "archery" {
+		return // scored arrow by arrow (archeryTurn)
 	}
 	if w.Clock-t.FightAt >= 4 {
 		score, what := w.npcEntry(t, a)
@@ -294,9 +317,14 @@ func (w *World) callEntrant(t *Tourney, m *TMatch) {
 			w.Toast("Your turn: dance one of your dances (Actions menu, Dance) in the square.", 0xffe060)
 		case "music":
 			w.Toast("Your turn: take the Kettle's stage and play.", 0xffe060)
+		case "archery":
+			t.Shots, t.Pts = 0, 0
+			w.lendBow(t, a)
+			w.Toast("Your turn at the butts: stand at the line, face the butt and loose six arrows.", 0xffe060)
 		}
 		return
 	}
+	t.Shots, t.Pts = 0, 0
 	if a.NPC == nil {
 		return
 	}
@@ -332,6 +360,8 @@ func (w *World) planPresent(t *Tourney, a *Actor) *Activity {
 		}
 	case "craft":
 		an, held = AnTalk, HBasket
+	case "archery":
+		return w.planShoot(t, a)
 	}
 	act := newAct(ActFestival, "being judged", use(an, held, 5, nil))
 	act.Interruptible = false
@@ -597,5 +627,7 @@ func (w *World) judgedTalk(t *Tourney, a *Actor, why string, dm float64) {
 		a.Say(pickAmb(w, "Shh! "+fn+"'s playing.", "Oh, I know this one.", "Lovely."), 2.5)
 	case "dance":
 		a.Say(pickAmb(w, "Light on the feet, that "+fn+"!", "Go on, "+fn+"!", "I could never do that."), 2.5)
+	case "archery":
+		a.Say(pickAmb(w, "Steady, "+fn+"...", "Ooh, right in the gold!", "Wide! Wind took that one.", "Hold your breath, they say."), 2.5)
 	}
 }

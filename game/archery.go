@@ -23,6 +23,7 @@ type Arrow struct {
 	Dmg, Knock   float64
 	By           *Actor
 	Bolt         bool
+	Contest      bool // loosed at the butt in the archery: over everyone's heads
 	hitObj       bool
 	trailT       float64
 }
@@ -80,6 +81,14 @@ func (w *World) loose(a *Actor, wp *Weapon, draw float64) string {
 	}
 	ar := &Arrow{Map: a.Map, X: a.X + ax*12, Y: a.Y - 14 + ay*12, VX: ax * speed, VY: ay * speed,
 		Left: wp.Reach * (2 + 2*power), Dmg: dmg, Knock: wp.Knock, By: a, Bolt: wp.Speed < 0.7}
+	if t := w.judgedTurn(a, "archery"); t != nil {
+		if w.atVenue(t, a) && t.Shots < archeryShots {
+			ar.Contest = true // your turn at the butts
+			t.Shots++
+		} else if !w.atVenue(t, a) {
+			w.Toast("Take the line first: it doesn't count from there.", 0xffc0a0)
+		}
+	}
 	w.Arrows = append(w.Arrows, ar)
 	a.PlayAnim(AnAttack, HStaff, 0.25)
 	w.Sound("whoosh", a)
@@ -106,8 +115,15 @@ func (w *World) arrowStep(ar *Arrow, dt float64) bool {
 		ar.X += sx
 		ar.Y += sy
 		ar.Left -= math.Hypot(sx, sy)
+		// the archery butt
+		if w.arrowAtButt(ar) {
+			return false
+		}
 		// someone in the way
 		for _, t := range w.Actors {
+			if ar.Contest {
+				break // the marshal keeps the lane clear
+			}
 			if t == ar.By || t.Map != ar.Map || t.Removed || t.KO || !t.Alive() || t.Riding != nil && t == ar.By.Riding {
 				continue
 			}
@@ -143,6 +159,9 @@ func (w *World) arrowStep(ar *Arrow, dt float64) bool {
 
 // arrowLands: whole (lying where it fell) or broken.
 func (w *World) arrowLands(ar *Arrow, struck bool) {
+	if ar.Contest {
+		return // the yard's boy gathers the misses after
+	}
 	tx, ty := int(ar.X)/TS, int(ar.Y+14)/TS
 	t := ar.Map.At(tx, ty)
 	if t == TWater || t == TDeep {

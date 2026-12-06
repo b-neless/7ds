@@ -101,40 +101,44 @@ const (
 
 // Tourney is one year's competition.
 type Tourney struct {
-	Key       string
-	Year      int
-	Day       int // dayIndex of the event
-	Entrants  []int
-	Out       []int    `json:",omitempty"` // withdrawn, disqualified or hurt out of it
-	OutWhy    []string `json:",omitempty"`
-	Matches   []*TMatch
-	Fees      int
-	Sponsor   string
-	Gold      int // from the organiser's own purse
-	Prize     ItemID
-	PrizeN    int
-	PrizeFrom string
-	State     int // 0 announced, 1 under way, 2 done, 3 called off
-	Champion  int
-	ChampName string
-	Runner    string
-	Cur       int         // the match being fought (index+1; 0 none)
-	CalledAt  float64     // when it was called
-	FightAt   float64     // when it began (0: not yet)
-	NextAt    float64     // not before this, the next call
-	Visitors  []int       `json:",omitempty"` // travelling fighters who came for it
-	Lent      bool        `json:",omitempty"` // a practice sword lent to you
-	PrevWeap  ItemID      `json:",omitempty"`
-	Recruit   bool        `json:",omitempty"` // the champion has been offered a place
-	Ev        int         `json:",omitempty"` // the news of the win, for who's heard
-	Admin     bool        `json:",omitempty"` // set up or changed through SIN
-	OrgID     int         `json:",omitempty"` // the organiser, when it's you
-	Fee       int         `json:",omitempty"` // entry, if set when it was announced
-	Own       bool        `json:",omitempty"` // a one-off someone organised, not the yearly one
-	Bets      []*Wager    `json:",omitempty"` // the book (tourney_money.go)
-	Hat       int         `json:",omitempty"` // what the hat's gathered, for the purse
-	HatFrom   map[int]int `json:",omitempty"`
-	HatRound  bool        `json:",omitempty"`
+	Key        string
+	Year       int
+	Day        int // dayIndex of the event
+	Entrants   []int
+	Out        []int    `json:",omitempty"` // withdrawn, disqualified or hurt out of it
+	OutWhy     []string `json:",omitempty"`
+	Matches    []*TMatch
+	Fees       int
+	Sponsor    string
+	Gold       int // from the organiser's own purse
+	Prize      ItemID
+	PrizeN     int
+	PrizeFrom  string
+	State      int // 0 announced, 1 under way, 2 done, 3 called off
+	Champion   int
+	ChampName  string
+	Runner     string
+	Cur        int         // the match being fought (index+1; 0 none)
+	CalledAt   float64     // when it was called
+	FightAt    float64     // when it began (0: not yet)
+	NextAt     float64     // not before this, the next call
+	Visitors   []int       `json:",omitempty"` // travelling fighters who came for it
+	Lent       bool        `json:",omitempty"` // a practice sword lent to you
+	PrevWeap   ItemID      `json:",omitempty"`
+	Recruit    bool        `json:",omitempty"` // the champion has been offered a place
+	Ev         int         `json:",omitempty"` // the news of the win, for who's heard
+	Admin      bool        `json:",omitempty"` // set up or changed through SIN
+	OrgID      int         `json:",omitempty"` // the organiser, when it's you
+	Fee        int         `json:",omitempty"` // entry, if set when it was announced
+	Own        bool        `json:",omitempty"` // a one-off someone organised, not the yearly one
+	Bets       []*Wager    `json:",omitempty"` // the book (tourney_money.go)
+	Hat        int         `json:",omitempty"` // what the hat's gathered, for the purse
+	HatFrom    map[int]int `json:",omitempty"`
+	HatRound   bool        `json:",omitempty"`
+	Shots      int         `json:",omitempty"` // arrows loosed in the turn at the butts (tourney_archery.go)
+	Pts        float64     `json:",omitempty"` // and what they've scored
+	LentBow    bool        `json:",omitempty"`
+	LentArrows int         `json:",omitempty"`
 }
 
 // fee: what it costs to enter.
@@ -295,7 +299,7 @@ func (w *World) tourneyDay() {
 			switch {
 			case day == t.Day-1 && a.NPC.Away != "" && t.State == 0:
 				w.fighterArrives(a)
-			case day > t.Day && a.NPC.Away == "" && !a.Removed:
+			case day > t.Day && a.NPC.Away == "" && !a.Removed && !w.planned(a):
 				w.fighterLeaves(a)
 			}
 		}
@@ -609,6 +613,9 @@ func (w *World) visitingFighter(t *Tourney) *Actor {
 		a := w.actorByID(id)
 		if a == nil || a.NPC == nil || a.NPC.Dead || a.NPC.Away == "" || w.AgeOf(a) > 52 {
 			continue
+		}
+		if a.NPC.Retired != "" {
+			continue // they've another life now
 		}
 		if r.Chance(0.6) {
 			return a
@@ -1527,6 +1534,9 @@ func (w *World) crownChampion(t *Tourney, id int) {
 		p.P.Honours = append(p.P.Honours, title)
 		w.AddFame(8)
 		w.Toast(fmt.Sprintf("You've won %s! %d gold%s.", t.def().Name, purse-runnerShare, andPrize), 0xffe060)
+		if hash01(fmt.Sprintf("fameinv%d", t.Day)) < 0.5 {
+			w.inviteAbroad() // your name travels
+		}
 		if d.Key == "bouts" && p.P.Rank == 0 && org != nil {
 			t.Recruit = true
 			w.sendLetter(Mail{From: org.Name, Sign: firstName(org.Name), Subject: "A place in the Wardens", Day: w.dayIndex() + 1,
@@ -1626,6 +1636,9 @@ func (w *World) spectatorSpots(t *Tourney) []pt {
 			}
 			if bi := m.BldAt(x, y); b == nil && bi >= 0 || b != nil && bi != b.ID {
 				continue
+			}
+			if key == "butts" && y >= 45 && y <= 47 && x >= 82 && x <= 94 {
+				continue // the lane from the line to the butt is kept clear
 			}
 			out = append(out, pt{x, y})
 		}

@@ -138,6 +138,8 @@ type News struct {
 
 type Realm struct {
 	WorksSet    bool `json:",omitempty"` // settlements' sanitation set (older saves: not yet)
+	FerriesSet  bool `json:",omitempty"` // the ferry crossings laid out (ferries.go)
+	SendingsSet bool `json:",omitempty"` // the mages' sendings between capitals
 	W, H        int
 	Biome       []uint8
 	Kingdoms    []*Kingdom

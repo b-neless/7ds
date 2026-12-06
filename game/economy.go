@@ -262,7 +262,10 @@ func (w *World) newDay() {
 	w.horsesDay()
 	w.worksDay()
 	w.visitsDay()
-	w.invitationsDay() // friends ask you to things (prefs.go)
+	w.invitationsDay()   // friends ask you to things (prefs.go)
+	w.abroadInvitesDay() // a champion's name brings letters (arena_abroad.go)
+	w.fighterLivesDay()  // travelling fighters retire, in their own ways
+	w.travelPlansDay()   // a plan to travel together, kept or not
 	w.trapsDay()
 	w.snowDay()
 	w.vesselsDay()

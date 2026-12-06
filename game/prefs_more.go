@@ -113,7 +113,7 @@ func petSpot(k PetKind) func(w *World) (*Map, float64, float64, bool) {
 // horseSpot: a horse in the valley, or Gil's yard where his are.
 func horseSpot(w *World) (*Map, float64, float64, bool) {
 	for _, a := range w.Actors {
-		if a.Kind == KHorse && !a.Removed && a.Map == w.Over && w.Player.Riding != a {
+		if a.Kind == KHorse && !a.Removed && a.Map == w.Over && (w.Player == nil || w.Player.Riding != a) {
 			return w.Over, a.X + TS, a.Y, true
 		}
 	}

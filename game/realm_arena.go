@@ -213,7 +213,7 @@ func (w *World) tourneyAbroad(day int, rng *e.Rand) {
 	var fighter *Actor
 	for _, id := range w.Fighters {
 		a := w.actorByID(id)
-		if a == nil || a.NPC == nil || a.NPC.Dead || a.NPC.Away == "" {
+		if a == nil || a.NPC == nil || a.NPC.Dead || a.NPC.Away == "" || a.NPC.Retired != "" {
 			continue
 		}
 		if rng.Chance(0.25 + float64(a.Valor)/800) {

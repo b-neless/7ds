@@ -355,26 +355,11 @@ func (w *World) wantsPrivy(a *Actor) bool {
 	return n.Relief >= 70 && !a.Sleeping && n.Conv == nil && (n.Act == nil || n.Act.Kind != ActWork || n.Relief >= 90)
 }
 
-// planPrivy: off to the nearest privy (their own, or the inn's), or out of
-// sight in the trees if there isn't one near.
+// planPrivy: where someone goes, by what's there, what they're used to,
+// how urgent it is, who's about, how modest they are and how well they
+// know the place (privacy.go).
 func (w *World) planPrivy(a *Actor) *Activity {
-	var best *Object
-	bd := 40.0 * TS
-	for _, o := range w.Over.Objects {
-		if o.Kind == OPrivy && !o.Hidden {
-			if d := dist(o.X, o.Y, a.X, a.Y); d < bd {
-				best, bd = o, d
-			}
-		}
-	}
-	done := func(w *World, a *Actor) bool {
-		a.NPC.Relief = 0
-		return true
-	}
-	if best == nil || a.Map != w.Over {
-		return newAct(ActWander, "stepping aside", use(AnIdle, HNone, 3, done))
-	}
-	return newAct(ActWander, "at the privy", goTo(w.Over, best.X, best.Y+TS), &Step{Kind: SFace, X: best.X, Y: best.Y}, use(AnIdle, HNone, 3, done))
+	return w.planPrivate(a)
 }
 
 // npcAccident: the old and the ill, sometimes.

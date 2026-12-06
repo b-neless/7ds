@@ -516,6 +516,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	if n.Home != nil && n.Role != RoleChild && (r.Aff >= 40 || r.Family) && (w.Hour() >= 17 || w.Hour() <= 4) {
 		add("Ask to stay the night", func() string { return w.StayTheNight(npc) })
 	}
+	if w.canPlanJourney(npc) {
+		add("Plan to travel on together", func() string { return w.PlanJourney(npc) })
+	}
 	if r.Aff >= 10 && n.Role != RoleChild && !hasCloak(p) && !n.CloakLent {
 		add("Ask to borrow their cloak", func() string { return w.BorrowCloak(p, npc) })
 	}

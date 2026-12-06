@@ -68,7 +68,7 @@ type Route struct {
 	Built   []string
 }
 
-var serviceKinds = map[string]string{"caravan": "caravan", "coach": "coach", "wagon": "carrier's wagon", "ship": "passenger ship", "ferry": "ferry"}
+var serviceKinds = map[string]string{"caravan": "caravan", "coach": "coach", "wagon": "carrier's wagon", "ship": "passenger ship", "ferry": "ferry", "sending": "mage's sending"}
 
 // services: the realm's passages, laid out once from its roads and coasts.
 func (w *World) services() []*Passage {
@@ -77,6 +77,8 @@ func (w *World) services() []*Passage {
 		return nil
 	}
 	if len(r.Passages) > 0 {
+		w.addFerries() // an older save's passages had none
+		w.addSendings()
 		return r.Passages
 	}
 	id := 0
@@ -133,6 +135,8 @@ func (w *World) services() []*Passage {
 			add(kind, op, a, b, 2+int(hash01("ev:"+a.Name+b.Name)*3), int(hash01("ph:"+a.Name+b.Name)*3), 7, 4+int(hash01("se:"+a.Name+b.Name)*6), price, days)
 		}
 	}
+	w.addFerries()
+	w.addSendings()
 	return r.Passages
 }
 
@@ -233,6 +237,12 @@ func (w *World) BookPassage(s *Passage) string {
 		op.Coins += price
 	}
 	pd.Booking = &Booking{Passage: s.ID, Day: day, Paid: price}
+	if s.Kind == "sending" {
+		return fmt.Sprintf("Magister %s will send you to %s %s at %s. Come rested: it takes it out of you.", surname(s.Operator), s.To, w.whenDay(day), clockWord(s.Hour))
+	}
+	if s.Kind == "ferry" {
+		return fmt.Sprintf("Your seat's held: the ferry over to %s, leaving the landing %s at %s. The crossing takes an hour or two.", s.To, w.whenDay(day), clockWord(s.Hour))
+	}
 	return fmt.Sprintf("Your seat's held: the %s to %s, leaving %s at %s. About %d day%s on the road.", serviceKinds[s.Kind], s.To, w.whenDay(day), clockWord(s.Hour), s.Days, map[bool]string{true: "s", false: ""}[s.Days > 1])
 }
 
@@ -343,6 +353,7 @@ func (w *World) beginJourney(s *Passage) {
 	rt := w.route(s.From, s.To)
 	rt.Traffic += 1
 	j.Stops = append([]string(nil), rt.Built...)
+	w.joinPlanned(j) // whoever planned the road with you
 	pd.Journey = j
 	pd.Away = "the road to " + s.To
 	w.parkPlayer()
@@ -672,6 +683,12 @@ func (w *World) passengerTalk(a *Actor) string {
 func (g *Game) travelDay(j *Journey) string {
 	w := g.W
 	s := w.service(j.Passage)
+	if s != nil && s.Kind == "ferry" {
+		return g.crossDay(j)
+	}
+	if s != nil && s.Kind == "sending" {
+		return g.sendDay(j)
+	}
 	var parts []string
 	// hold-ups
 	h := hash01(fmt.Sprintf("delay:%d:%d:%d", j.Passage, w.dayIndex(), j.Day))
@@ -736,6 +753,9 @@ func (w *World) arrive(j *Journey) string {
 		if a := w.actorByID(id); a != nil && a.NPC != nil && a.NPC.R(p.ID).Fam > 0 {
 			a.NPC.Remember(w, MemMet, p.ID, 0.3, "travelled together to "+j.To)
 		}
+		if a := w.actorByID(id); a != nil && a.NPC != nil && isFighter(w, a) {
+			a.NPC.Away = j.To // a fighter who came along is in town now
+		}
 	}
 	if j.To == w.Realm.Home().Name {
 		w.homeAgain()
@@ -752,7 +772,7 @@ func (w *World) arrive(j *Journey) string {
 		s.Known = true
 	}
 	w.ChronicleKind(HPlayer, 1, fmt.Sprintf("%s travelled to %s.", p.Name, j.To), p.ID)
-	return "You've arrived in " + j.To + "."
+	return "You've arrived in " + j.To + "." + w.recognised(j.To)
 }
 
 // ---------------------------------------------------------------------------
@@ -864,6 +884,21 @@ func (w *World) townOptions(g *Game, add func(string, func(*Game) bool), m *Jour
 		g.PassTimeAway(end)
 		return false
 	})
+	w.retiredOptions(g, town, add, m) // old fighters who settled here (fighter_lives.go)
+	for _, iv := range p.P.Invites {
+		if iv.Town != town || iv.Done || iv.Day < w.dayIndex() {
+			continue
+		}
+		iv := iv
+		label := fmt.Sprintf("The %s at the %s (%s, purse %d)", iv.Kind, strings.TrimPrefix(iv.Ground, "the "), w.whenDay(iv.Day), iv.Purse)
+		if iv.Day == w.dayIndex() {
+			label = fmt.Sprintf("Fight in the %s at the %s (purse %d)", iv.Kind, strings.TrimPrefix(iv.Ground, "the "), iv.Purse)
+		}
+		add(label, func(g *Game) bool {
+			m.msg = w.FightAbroad(iv)
+			return false
+		})
+	}
 	add("Read the town's notices", func(g *Game) bool {
 		var ls []string
 		for i := len(w.Realm.News) - 1; i >= 0 && len(ls) < 3; i-- {
