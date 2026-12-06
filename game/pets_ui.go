@@ -25,6 +25,10 @@ func (g *Game) petInteract(a *Actor) {
 	}
 	if p.Kind == PetSheep {
 		w.Sound("baa", a)
+		if p.Owner == pl.ID && !p.Shorn && pl.Inv.Count(IShears) > 0 {
+			w.Toast(w.ShearOwn(pl, a), 0xffe0c0) // (shears.go)
+			return
+		}
 		w.Toast(w.sheepRemark(a), 0xe0e0e0)
 		return
 	}

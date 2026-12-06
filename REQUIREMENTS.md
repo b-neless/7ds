@@ -6,9 +6,9 @@ Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in t
 
 Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
 
-Totals: Done 336, Ongoing 4, Open 2072, Partial 1532.
+Totals: Done 338, Ongoing 4, Open 2072, Partial 1530.
 
-By level: Designed 2072, Partially implemented 1536, Functional 102, Tested 234.
+By level: Designed 2072, Partially implemented 1534, Functional 102, Tested 236.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -1666,7 +1666,7 @@ By level: Designed 2072, Partially implemented 1536, Functional 102, Tested 234.
 | WWL | 150. Apprenticeships | Open | Designed |  |
 | | **VOLUME XIV — LANGUAGES, CULTURES AND BELIEFS** | | | |
 | WWL | 151. Cultural development | Open | Designed |  |
-| WWL | 152. Language knowledge | Partial | Partially implemented | People know tongues to different degrees and it governs what's understood in conversation; reading, research and diplomacy aren't affected yet |
+| WWL | 152. Language knowledge | Partial | Partially implemented | People know tongues to different degrees and it governs what's understood in conversation, what you pay and are offered at a foreign market, how warmly a court takes an envoy's message, and what a grammar can teach you (TestTonguesAndThePilgrim, TestTonguesInTradeStudyAndDiplomacy); research isn't affected yet |
 | WWL | 153. Dialects and language change | Open | Designed |  |
 | WWL | 154. Endangered languages | Open | Designed |  |
 | WWL | 155. Sign languages | Open | Designed |  |
@@ -2111,9 +2111,9 @@ By level: Designed 2072, Partially implemented 1536, Functional 102, Tested 234.
 | FREE | 279. Unknown people and recognition | Open | Designed |  |
 | | **VOLUME XXVIII — LANGUAGES, ISOLATED CULTURES AND DISCOVERY** | | | |
 | FREE | 280. Genuine language differences | Partial | Partially implemented | Each kingdom has its own tongue; individuals have their own proficiency (the player, pilgrims, the scholar, the caravan master); a pilgrim arrives understanding little Common (TestTonguesAndThePilgrim) |
-| FREE | 281. Gradual language learning | Partial | Partially implemented | Proficiency grows through conversation and lessons, a little at a time; at low levels only some words come through; no reading or study from books yet |
+| FREE | 281. Gradual language learning | Partial | Partially implemented | Proficiency grows through conversation, hearing it spoken, lessons from a friendly speaker, and study of the Archive's grammars (a day's reading at a time, only as far as getting by), a little at a time; at low levels only some words come through (TestTonguesAndThePilgrim, TestTonguesInTradeStudyAndDiplomacy). Writing practice isn't separate yet |
 | FREE | 282. Contextual translation | Done | Tested | Lines reveal the words you know, little words first and names always, with the same foreign word for the same word every time; unknown, a few words, some, conversational and fluent are distinct, and no single lesson makes you fluent (TestTonguesAndThePilgrim) |
-| FREE | 283. Interpreters | Partial | Partially implemented | The scholar and the caravan master, knowing other tongues to different degrees, translate when close by, with gaps where their knowledge runs out; they don't yet help in trade, diplomacy or documents |
+| FREE | 283. Interpreters | Partial | Partially implemented | The scholar and the caravan master, knowing other tongues to different degrees, translate when close by, with gaps where their knowledge runs out; abroad an interpreter can be hired at the inn for the day, and with them you trade at fair prices and the court's letters are put fairly (TestTonguesInTradeStudyAndDiplomacy). Not yet for research, medicine or old documents |
 | FREE | 284. Isolated communities discovering outsiders | Open | Designed |  |
 | | **VOLUME XXIX — RELIGION, CULTS, MONKS AND FORBIDDEN MAGIC** | | | |
 | FREE | 285. Beliefs develop through history | Partial | Partially implemented | Generated history and chronicle of events |
@@ -2395,7 +2395,7 @@ By level: Designed 2072, Partially implemented 1536, Functional 102, Tested 234.
 | LEGACY | 8. Every style has its own identity | Partial | Partially implemented | Founder, origin, founding year, weapons, philosophy, lore, techniques, strengths, weaknesses, known practitioners, written record and lost techniques; no schools or derived styles yet |
 | LEGACY | 9. Example fighting style — Stone Root | Done | Functional | Rooted Stance, Turning Stone (longer parry), Stone's Answer (counter after a block that staggers), Deep Breath (wind returns faster standing ground), Unmoved (no knockback); short roll; fists or staff only |
 | LEGACY | 10. Example fighting style — Willow Step | Partial | Partially implemented | Light Feet, Bending Reed, Cut from the Roll, Quick Hands, Willow's Dance; weak in heavy armour and wide open when winded; terrain doesn't restrict it yet; no distinct animations |
-| LEGACY | 11. Example fighting style — Lantern Guard | Partial | Partially implemented | Steady Light, Shield Wall (folk beside you take less while you block), Lantern Bash (shove from the guard), Watchman's Composure, Last Light; hits lighter; there are no shields and watchmen don't coordinate yet |
+| LEGACY | 11. Example fighting style — Lantern Guard | Partial | Partially implemented | Steady Light, Shield Wall (folk beside you take less while you block), Lantern Bash (shove from the guard), Watchman's Composure, Last Light; hits lighter; behind a real shield the guard holds better still, and shields block for everyone (TestShieldsBlock); watchmen don't coordinate yet |
 | LEGACY | 12. Example fighting style — Ember Veil | Done | Functional | Needs the ember affinity and a blade or staff; Warm Blade, Kindle (a charged strike sets the weapon burning, costs magic), Veil of Sparks, Ash Step, Heart of Coals; weak when drained of magic; affinity alone teaches nothing |
 | LEGACY | 13. Individual techniques | Partial | Partially implemented | Techniques with prerequisites (proficiency), costs (wind, magic), reliability that grows with practice and falls with fatigue; no environmental limits or per-technique recovery |
 | LEGACY | 14. Active and passive techniques | Partial | Partially implemented | Active: Lantern Bash (strike from the guard), Kindle (charged strike), Cut from the Roll; the rest passive; not on the hotbar |
@@ -3047,7 +3047,7 @@ By level: Designed 2072, Partially implemented 1536, Functional 102, Tested 234.
 | WORLD | 150. Wilderness shelters | Partial | Partially implemented | A lean-to made by hand and put up in build mode keeps rain and wind off you and your bedroll; bedrolls; no tents, cabins or treehouses in the wild yet |
 | | **VOLUME XV — EXTENSIVE CRAFTING AND USEFUL ITEMS** | | | |
 | WORLD | 151. Crafting must support the entire simulation | Open | Designed |  |
-| WORLD | 152. Tool categories | Partial | Partially implemented | Axes (iron and flint), pickaxe, hammer, spade, fishing rods, nets, bug net, lockpick, watering can, flasks and a bone needle kept for sewing; materials matter (flint blunts fast); no saws, chisels, shears, tongs, brooms |
+| WORLD | 152. Tool categories | Partial | Partially implemented | Axes (iron and flint), pickaxes (iron and stone), hammers, spades and a wooden shovel, a flint hoe for weeds, fishing rods, nets, a bug net, knives, a lockpick, a watering can, flasks, a broom, sheep shears and a bone needle kept for sewing, each with its work; materials matter (flint blunts fast) (TestHandMadeThingsWork, TestWeedsAndTheHoe, TestShearYourOwnSheep). No saws, chisels or tongs yet |
 | WORLD | 153. Construction components | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | WORLD | 154. Household furniture | Partial | Partially implemented | Beds, tables, chairs, benches, stools, writing desks (letters), wardrobes (change your look), chests and crates (storage), shelves, bookcases, lamps, washstands, bathtubs, stoves, crocks, brewing barrels, looms, each with a use (TestHouseholdThings); no cabinets or mirrors |
 | WORLD | 155. Household utensils | Partial | Partially implemented | A cooking pot needed to boil over a campfire, a rush basket that brings more home from the wild, flasks, preserving crocks and barrels (TestHouseholdThings, TestHomeBrewing); no plates, bowls, cups, jugs or ladles |
@@ -3069,9 +3069,9 @@ By level: Designed 2072, Partially implemented 1536, Functional 102, Tested 234.
 | WORLD | 170. Market stalls | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
 | | **VOLUME XVII — MEDIEVAL SANITATION AND REGIONAL INFRASTRUCTURE** | | | |
 | WORLD | 171. Different levels of sanitation | Done | Tested | Realm places have works by size and wealth (pits and the woods, privies, drains and a bathhouse, conduits and castle garderobes) that change with prosperity; Thistledown has privies; the wilds have none (TestRealmSanitation) |
-| WORLD | 172. Appropriate medieval facilities | Partial | Partially implemented | Privies by the houses and the Kettle, chamber pots by beds, washstands and bathtubs, and in the realm drains, bathhouses and garderobes as each place's works; no bathhouse you can visit yet |
+| WORLD | 172. Appropriate medieval facilities | Done | Tested | Privies by the valley's houses and the Kettle, chamber pots by beds, washstands and bathtubs; abroad, walked: latrine pits behind wattle screens, privies behind the houses, street drains, bathhouses you can bathe at, public latrines over the conduits, and a capital court's garderobe, each by the place's works (TestTownCustoms, TestWalkAboutATown, TestWalkTheColosseum) |
 | WORLD | 173. Wilderness sanitation | Done | Tested | A discreet need; out in the wilds you step behind the trees only with cover, nobody in sight and no water close, never among the houses; a little hygiene lost; nothing graphic (TestPriviesAndTheWilds) |
-| WORLD | 174. Unequal infrastructure | Partial | Partially implemented | Sanitation varies with size and wealth and rises and falls with prosperity, and the poorly kept places take the fevers worse; roads, water supply and other works don't vary yet |
+| WORLD | 174. Unequal infrastructure | Done | Tested | Sanitation varies with size and wealth (pits to conduits) and rises and falls with prosperity, and the poorly kept places take the fevers worse; healers by what a place keeps (herb-wife to hospital, a physicians' school); walked, a hamlet's dirt lanes and well differ from a town's cobbles, palisade and drains and a city's walls, fountains and conduits; building in brick or stone where a place is rich; a court and garderobe in a capital, a governor's or town hall by its government; fighting grounds and faith houses by its culture (TestWalkAboutATown, TestTownCustoms, TestWalkTheColosseum, TestRealmHealthcare) |
 | | **VOLUME XVIII — AN ENORMOUS GROUNDED FANTASY WORLD** | | | |
 | WORLD | 175. Preserve continental scale | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
 | WORLD | 176. Actual world size | Open | Designed |  |

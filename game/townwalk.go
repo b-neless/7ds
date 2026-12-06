@@ -516,7 +516,17 @@ func (tl *townLay) specials() {
 		sh.Name, sh.Town = "Wayside shrine", "temple"
 	}
 	if k != nil && k.Capital == s.Name {
-		tl.place("The court of "+k.Name, BWarden, 12, 9, SignShield, "court", true)
+		if c := tl.place("The court of "+k.Name, BWarden, 12, 9, SignShield, "court", true); c != nil && s.Works >= 3 {
+			// its garderobe, built out from the wall over the conduit
+			gx, gy := c.X+c.W, c.Y+c.H-4
+			if tl.free(gx, gy, 3, 4) {
+				st := tl.style(BWarden, 0)
+				st.Wall, st.WallC, st.Roof = 1, c.Style.WallC, 2
+				w.facade(tl.m, "The court's garderobe", BWarden, gx, gy, 3, 4, []int{1}, nil, st)
+				sg := w.put(tl.m, OProp, gx+1, gy+4, 0, 0, single(PaintSign(), 12, 30))
+				sg.Name, sg.Town = "The court's garderobe", "latrine"
+			}
+		}
 	} else if s.Elder != "" || s.PlayerFounded {
 		tl.place("The elders' hall", BWarden, 8, 6, SignShield, "court", true)
 	} else if s.Governor != "" || s.Charter || s.Free {
@@ -1256,6 +1266,9 @@ func (w *World) UseTown(a *Actor, o *Object) string {
 		case "pit":
 			return "You use the latrine pit behind its screen, as everyone here does, and kick some earth over."
 		case "latrine":
+			if strings.Contains(o.Name, "garderobe") {
+				return "The court's garderobe: a stone seat in a little tower built out from the wall, the drop to the conduit below. The guard at its door lets townsfolk use it on market days."
+			}
 			return "The public latrines: a long stone bench over running water from the conduit, and a sponge on a stick. Nobody minds the company here."
 		}
 		return "You use the privy."

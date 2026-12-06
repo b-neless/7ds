@@ -442,6 +442,12 @@ func paintHandIcon(m *Img, id ItemID) bool {
 	fibre := e.Hex(0xc8b878)
 	stone := e.Hex(0x8a8a82)
 	switch id {
+	case IShears: // two iron blades on a sprung bow
+		iron := e.Hex(0x9a9aa6)
+		m.Line(3, 2, 9, 12, iron)
+		m.Line(6, 2, 10, 12, iron)
+		m.ThickLine(9, 12, 12, 14, 2, e.Hex(0x6a6a76))
+		m.Line(3, 2, 6, 2, iron)
 	case IHoe: // a flint blade bound across a haft
 		m.Line(4, 15, 11, 3, wood)
 		m.FillRect(8, 2, 7, 3, stone)

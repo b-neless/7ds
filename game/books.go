@@ -23,7 +23,8 @@ type Book struct {
 	Lore   []string // history texts this book teaches
 	Skill  string   // a skill it improves on first reading
 	Shelf  int
-	Season int `json:",omitempty"` // for written chronicles: when
+	Season int    `json:",omitempty"` // for written chronicles: when
+	Lang   string `json:",omitempty"` // a grammar of this tongue (languages_more.go)
 }
 
 const bookPageW = 250
@@ -201,6 +202,7 @@ func (w *World) Books() []*Book {
 			"Arrest, do not kill, unless there is no other way. A dead thief cannot be made to pay back what was stolen.",
 		})},
 	)
+	out = append(out, w.grammarBooks()...) // (languages_more.go)
 	out = append(out, w.WrittenBooks...)
 	return out
 }
@@ -353,6 +355,9 @@ func (m *LibraryMenu) Update(g *Game) bool {
 	}
 	if c >= 0 {
 		m.book, m.page, m.sub = m.books[c], 0, 0
+		if m.book.Lang != "" {
+			w.Toast(w.studyGrammar(m.book), 0xd0e0f0) // a grammar: a day's study
+		}
 		if len(m.book.Pages) == 1 {
 			w.finishBook(m.book)
 		}

@@ -797,13 +797,18 @@ func (w *World) DeliverLetter() string {
 		return "The letter's late: the court reads it coldly, and pays you nothing."
 	}
 	p.Coins += t.Pay
+	warm, how := w.envoyTongue(t.To) // in their own tongue, or through a clerk (languages_more.go)
 	if a != nil && b != nil {
-		a.Rel[b.Name] = math.Min(100, a.Rel[b.Name]+8)
-		b.Rel[a.Name] = math.Min(100, b.Rel[a.Name]+8)
+		a.Rel[b.Name] = math.Min(100, a.Rel[b.Name]+8*warm)
+		b.Rel[a.Name] = math.Min(100, b.Rel[a.Name]+8*warm)
 	}
 	w.AddFame(2)
 	w.ChronicleKind(HPlayer, 2, fmt.Sprintf("%s carried a letter from the court of %s to %s, as envoy.", p.Name, t.From, t.To), p.ID)
-	return fmt.Sprintf("You deliver the letter of %s to the court of %s. The answer is warm, and you're paid %d coins.", t.From, t.To, t.Pay)
+	answer := "warm"
+	if warm < 1 {
+		answer = "civil"
+	}
+	return fmt.Sprintf("You deliver the letter of %s to the court of %s. The answer is %s, and you're paid %d coins.%s", t.From, t.To, answer, t.Pay, how)
 }
 
 // politicsLine: for the realm map.

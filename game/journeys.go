@@ -833,7 +833,7 @@ func (w *World) townOptions(g *Game, add func(string, func(*Game) bool), m *Jour
 			if Items[id] == nil {
 				continue
 			}
-			price := max(1, int(math.Round(mk.Price[gd]/rate)))
+			price := max(1, int(math.Round(mk.Price[gd]/rate*w.tradeTongue(s)))) // a stranger without the tongue pays more
 			if m.buy {
 				if mk.Stock[gd] < 1 {
 					continue
@@ -850,7 +850,7 @@ func (w *World) townOptions(g *Game, add func(string, func(*Game) bool), m *Jour
 					return false
 				})
 			} else if p.Inv.Count(id) > 0 {
-				sell := max(1, int(math.Round(mk.Price[gd]/rate*0.8)))
+				sell := max(1, int(math.Round(mk.Price[gd]/rate*0.8/w.tradeTongue(s))))
 				add(fmt.Sprintf("Sell %s: %d (you have %d)", strings.ToLower(Items[id].Name), sell, p.Inv.Count(id)), func(g *Game) bool {
 					p.Inv.Take(id, 1)
 					p.Coins += sell
@@ -937,6 +937,9 @@ func (w *World) townOptions(g *Game, add func(string, func(*Game) bool), m *Jour
 		return false
 	})
 	w.retiredOptions(g, town, at("inn"), m) // old fighters who settled here (fighter_lives.go)
+	if l := w.tongueLine(s); l != "" && !w.interpreting(w.tongueOf(s.Kingdom)) {
+		at("inn")("Hire an interpreter for the day (3 coins). "+l, func(g *Game) bool { m.msg = w.HireInterpreter(s); return false })
+	}
 	for _, iv := range p.P.Invites {
 		if iv.Town != town || iv.Done || iv.Day < w.dayIndex() {
 			continue

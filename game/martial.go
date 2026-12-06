@@ -879,7 +879,8 @@ func (w *World) styleBlock(t *Actor) (through, stamina, knock float64) {
 	through, stamina, knock = 0.25, 12, 0.3
 	s := w.activeStyle(t)
 	if s == nil {
-		return
+		st, ss := w.shieldBlock(t) // behind a shield (shields.go)
+		return through * st, stamina * ss, knock
 	}
 	switch s.Key {
 	case "stoneroot":
@@ -896,6 +897,8 @@ func (w *World) styleBlock(t *Actor) (through, stamina, knock float64) {
 		}
 	}
 	through *= 1 - w.inventedFor(t, "guard")
+	st, ss := w.shieldBlock(t) // behind a shield (shields.go)
+	through, stamina = through*st, stamina*ss
 	return
 }
 
@@ -988,6 +991,9 @@ func (w *World) shieldWall(t *Actor) float64 {
 func (w *World) npcDefend(src, t *Actor, dmg, dx, dy float64) (float64, bool) {
 	s := w.activeStyle(t)
 	if s == nil || t.KO {
+		if d, ok := w.npcShieldTurn(t, dmg); ok {
+			return d, false // turned on a shield, style or none (shields.go)
+		}
 		return dmg, false
 	}
 	l := w.styleLevel(t, s.Key) * w.fitness(t)

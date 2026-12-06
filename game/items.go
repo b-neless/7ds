@@ -326,6 +326,7 @@ const (
 	ICarving      // a little wooden animal (prefs_more.go)
 	IQuarterstaff // for the staff bout (tourney_more.go)
 	IHoe          // weeds.go
+	IShears       // shears.go
 	NumItems
 )
 

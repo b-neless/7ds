@@ -325,6 +325,9 @@ func (w *World) petInteractLabel(a *Actor) string {
 		if p.Owner != pl.ID {
 			return w.keeperName(p) + "'s sheep"
 		}
+		if !p.Shorn && pl.Inv.Count(IShears) > 0 {
+			return "Shear " + p.PetName
+		}
 		return p.PetName + " the sheep"
 	}
 	if p.species().Livestock {

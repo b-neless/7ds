@@ -344,7 +344,7 @@ func TestWalkTheColosseum(t *testing.T) {
 	if s == nil {
 		t.Skip("no capital abroad")
 	}
-	s.Arena, s.ArenaWork = "colosseum", 0
+	s.Arena, s.ArenaWork, s.Works = "colosseum", 0, 3
 	abroadIn(t, g, s)
 	if msg := w.WalkTown(); !w.walkingTown() {
 		t.Fatal(msg)
@@ -360,6 +360,13 @@ func TestWalkTheColosseum(t *testing.T) {
 	}
 	if count[TRock] < 40 || raised < 60 || count[TSand] < 30 || count[TStairs] < 4 {
 		t.Fatalf("not a colosseum: wall %d, seating %d, sand %d, stairs %d", count[TRock], raised, count[TSand], count[TStairs])
+	}
+	gard := false
+	for _, o := range m.Objects {
+		gard = gard || o.Town == "latrine" && strings.Contains(o.Name, "garderobe")
+	}
+	if !gard {
+		t.Fatal("a capital of conduits with no garderobe at its court")
 	}
 	for _, tag := range []string{"royalbox", "cells", "arena"} {
 		if townFind(m, tag) == nil {
