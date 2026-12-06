@@ -382,6 +382,8 @@ func (w *World) npcAccident(a *Actor) {
 	n := a.NPC
 	n.Relief = 0
 	n.Emo.Embarrass = 1
+	n.Soiled = true // they'll wash their things straight away (npc_body.go)
+	n.Grime = math.Max(n.Grime, 80)
 	a.PlayAnim(AnShy, HNone, 2)
 	if b := w.BuildingAt(a.Map, a.X, a.Y); b != nil {
 		b.Dirt = math.Min(1, b.Dirt+0.3)

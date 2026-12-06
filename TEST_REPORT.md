@@ -269,6 +269,8 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | A storm wears a house; a worn roof leaks and a ruinous one loses warmth; the household buys timber from the woodcutter and mends; you mend with a hammer; saved | `TestBuildingsWeatherAndAreMended` | **Passed** |
 | A Warden's gear and spear are real: mail and a helm take some of a blow; on death they lie with the body and are no longer on them | `TestVillagersGearIsReal` | **Passed** |
 | A lost journal turns up by the tower decades on, is taken without it being theft, keeps its words, and is sold to the Archive for real coin | `TestLostJournalsFoundAndSold` | **Passed** |
+| After an accident a villager goes straight to wash their clothes and is no longer mortified once clean | `TestVillagersWashAfterAccidents` | **Passed** |
+| Every item's description says what it's for | `TestEveryItemSaysWhatItDoes` | **Passed** |
 | A hard-up villager borrows from a friend, the coins really move, it's paid back, and an unpaid debt costs trust and is remembered | `TestVillagersLendToOneAnother` | **Passed** |
 | A villager in the mine is simulated coarsely but is the same person, still getting hungry, two hours on | `TestSimulationLevels` | **Passed** |
 | An invention half worked out, a journal, needs, a meeting, honey, a death, a chronicle line, a friendship, an ambition and a tournament entry all come back from a save | `TestSavePersistsEverything` | **Passed** |

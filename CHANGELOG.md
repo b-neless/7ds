@@ -44,7 +44,10 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
-Buildings that weather, and villagers who lend (new)
+Every item says what it's for (new)
+- After an accident a villager now washes their own clothes there and then (at their washstand, or walking down to the village well), and their embarrassment eases once they're clean.
+- The last 29 items whose descriptions only said what they were (an apple, iron ore, a dagger, a helm, a wolf pelt...) now say what they're for in play: what they make, what they do worn or eaten, how they fight. A test keeps every item that way.
+
 - Every building wears a little each day, more in rain, storms, snow and hard winters, less when lived in and kept warm. Past a third worn it wants mending; past half the roof lets the rain in (muddy floors, poorer comfort); badly worn it's draughty and holds less warmth. Whoever keeps it (the owner, or the eldest of the household) buys timber from the woodcutter's crate with their own coin and spends an hour or so mending it. Use a hammer with timber in your pack at a worn building to mend it yourself; the owner is grateful. Saved with the game.
 - What villagers wear and carry is real: caps, hoods, helms, circlets, jerkins, mail, cloaks, shields and the Wardens' spears are items in their keeping. Their armour protects them as yours protects you. When someone dies they lie with what they wore; taking it moves that one item, with the same consequences as anything else taken from the dead.
 - Mira at the Archive buys journals you carry (the older and fuller, the more she pays, from her own purse). A journal nobody holds no longer vanishes: decades on it turns up in a mouldering satchel by the old watchtower, author and words intact, for whoever finds it.

@@ -32,20 +32,20 @@ func initGear() {
 		Items[id] = &ItemDef{Name: name, Cat: cat, Price: price, Slot: slot, Armour: armour, Desc: desc, Look: look}
 		mine = append(mine, id)
 	}
-	def(ILeatherCap, "Leather cap", CatMisc, 14, SlotHead, 3, "A snug leather cap.", func(l *Look) { l.Hat, l.HatC = HatCap, 0x7a5232 })
-	def(IIronHelm, "Iron helm", CatMisc, 55, SlotHead, 9, "Heavy, dented, reliable.", func(l *Look) { l.Hat, l.HatC = HatHelm, 0xb8c2cc })
+	def(ILeatherCap, "Leather cap", CatMisc, 14, SlotHead, 3, "Worn on the head: a little protection in a fight (armour 3).", func(l *Look) { l.Hat, l.HatC = HatCap, 0x7a5232 })
+	def(IIronHelm, "Iron helm", CatMisc, 55, SlotHead, 9, "Worn on the head: real protection in a fight (armour 9).", func(l *Look) { l.Hat, l.HatC = HatHelm, 0xb8c2cc })
 	def(IHoodItem, "Wool hood", CatMisc, 10, SlotHead, 1, "Wear it on your head: it keeps the rain off and a little of the cold.", func(l *Look) { l.Hat, l.HatC = HatHood, 0x4a5a3a })
 	def(ICirclet, "Silver circlet", CatMisc, 80, SlotHead, 1, "A thin band set with a blue stone. +Arcana while worn.", func(l *Look) { l.Hat, l.HatC = HatCirclet, 0x4a90e0 })
 	def(ILeatherJerkin, "Leather jerkin", CatMisc, 30, SlotBody, 6, "Boiled leather over a wool shirt.", func(l *Look) { l.Top, l.C2 = TopJerkin, 0x8a5a32 })
 	def(IChainShirt, "Chain shirt", CatMisc, 90, SlotBody, 12, "Rings of iron. Noisy but honest.", func(l *Look) { l.Top = TopArmor })
 	def(IPlateArmour, "Plate armour", CatMisc, 220, SlotBody, 20, "Full plate. Slows you a little.", func(l *Look) { l.Top = TopArmor; l.Boots = 0x6a7280 })
-	def(ITravelCloak, "Travelling cloak", CatMisc, 18, SlotCloak, 1, "Brown wool, a wide hem.", func(l *Look) { l.Cape, l.CapeC = true, 0x6a4a2e })
+	def(ITravelCloak, "Travelling cloak", CatMisc, 18, SlotCloak, 1, "Worn over your clothes: keeps off rain and cold on the road, and a little in a fight.", func(l *Look) { l.Cape, l.CapeC = true, 0x6a4a2e })
 	def(IWardenCloak, "Warden's cloak", CatMisc, 0, SlotCloak, 2, "Blue, with the Wardens' thistle. Earned, not bought.", func(l *Look) { l.Cape, l.CapeC = true, 0x2a4a8a })
 	def(IWoodShield, "Wooden shield", CatMisc, 20, SlotOff, 4, "Better blocks (less stamina, more reduction).", func(l *Look) { l.Shield, l.ShieldC = true, 0x8a5a32 })
-	def(IIronShield, "Iron shield", CatMisc, 70, SlotOff, 8, "Blocks almost anything.", func(l *Look) { l.Shield, l.ShieldC = true, 0x8a93a0 })
+	def(IIronShield, "Iron shield", CatMisc, 70, SlotOff, 8, "Carried in the off hand: blocking takes less stamina and stops more of a blow (armour 8).", func(l *Look) { l.Shield, l.ShieldC = true, 0x8a93a0 })
 	def(IBoots, "Riding boots", CatMisc, 22, SlotFeet, 2, "Good leather. +Stamina when running.", func(l *Look) { l.Boots = 0x3a2418 })
 	def(IAmulet, "Bone amulet", CatMisc, 40, SlotNeck, 0, "Carved with a ward. +Resolve while worn.", nil)
-	def(ISilverRing, "Silver ring", CatMisc, 60, SlotRing, 0, "+Mana while worn.", nil)
+	def(ISilverRing, "Silver ring", CatMisc, 60, SlotRing, 0, "Silver set with a small stone. Worn on a finger, it deepens your mana while you wear it.", nil)
 	Items[IRing].Slot = SlotRing
 	d := func(id ItemID, name string, cat ItemCat, price int, desc string) *ItemDef {
 		Items[id] = &ItemDef{Name: name, Cat: cat, Price: price, Desc: desc}
@@ -89,8 +89,8 @@ func initGear() {
 		{ILampKit, "Lamp kit", 16, "An iron lamp with a candle. Use it in your home."},
 		{IShelfKit, "Shelf kit", 12, "A wall shelf. Use it in your home."},
 		{IBookcaseKit, "Bookcase kit", 30, "A bookcase with a few books. Use it in your home; you can read from it."},
-		{IStoolKit, "Stool kit", 6, "A three-legged stool."},
-		{IPlantKit, "Potted plant", 8, "A herb in a clay pot."},
+		{IStoolKit, "Stool kit", 6, "A three-legged stool in a kit. Set it up in your home and sit on it."},
+		{IPlantKit, "Potted plant", 8, "A herb in a clay pot, in a kit. Set it out in your home as one of its furnishings."},
 	} {
 		d(k.id, k.name, CatMisc, k.price, k.desc)
 	}

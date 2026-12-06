@@ -88,6 +88,8 @@ func (w *World) bodyPlan(a *Actor, blk ActKind) *Activity {
 		return nil
 	}
 	switch {
+	case n.Soiled:
+		return w.planWash(a) // after an accident, whatever they were doing
 	case n.Thirst > 72:
 		return w.planDrink(a)
 	case n.Chill > 60 && blk != ActWork || n.Chill > 85:
@@ -166,29 +168,50 @@ func (w *World) planGetWarm(a *Actor) *Activity {
 // planWash: the washstand at home, or a wash at the well.
 func (w *World) planWash(a *Actor) *Activity {
 	n := a.NPC
+	label := "washing"
+	if n.Soiled {
+		label = "washing their clothes"
+	}
 	washed := func(w *World, a *Actor) bool {
 		n.Grime = 0
+		n.Soiled = false
+		n.Emo.Embarrass = math.Min(n.Emo.Embarrass, 0.2)
 		n.Needs[NComfort] = math.Min(100, n.Needs[NComfort]+10)
 		return true
 	}
 	if h := n.Home; h != nil {
 		for _, o := range h.Map.Objects {
 			if o.Bld == h.ID && o.Kind == OWashstand {
-				act := newAct(ActRelax, "washing", goObj(o, SpUse), use(AnDrink, HNone, 6, washed))
+				act := newAct(ActRelax, label, goObj(o, SpUse), use(AnDrink, HNone, 6, washed))
 				act.Until = w.Clock + 40
 				return act
 			}
 		}
 	}
+	if well := w.villageWell(a); well != nil {
+		act := newAct(ActRelax, label+" at the well", goObj(well, SpUse), useTick(AnDrink, HNone, 6, func(w *World, a *Actor, dm float64) {
+			if w.amb().Chance(dm * 0.4) {
+				w.EmitAmb(a.Map, PSplash, a.X, a.Y-24, 4, 3, 0xa0d0ff)
+			}
+		}, washed))
+		act.Until = w.Clock + 50
+		return act
+	}
+	return nil
+}
+
+// villageWell: the well they'd go to: the nearest, if they're out of doors
+// on the valley floor; otherwise the village well (they walk down to it).
+func (w *World) villageWell(a *Actor) *Object {
 	if a.Map == w.Over {
 		if well := w.nearestWell(a); well != nil && dist(well.X, well.Y, a.X, a.Y) < 40*TS {
-			act := newAct(ActRelax, "washing at the well", goObj(well, SpUse), useTick(AnDrink, HNone, 6, func(w *World, a *Actor, dm float64) {
-				if w.amb().Chance(dm * 0.4) {
-					w.EmitAmb(a.Map, PSplash, a.X, a.Y-24, 4, 3, 0xa0d0ff)
-				}
-			}, washed))
-			act.Until = w.Clock + 50
-			return act
+			return well
+		}
+		return nil
+	}
+	for _, o := range w.Over.Objects {
+		if o.Kind == OWell && !o.Hidden {
+			return o
 		}
 	}
 	return nil

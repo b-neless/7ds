@@ -26,7 +26,7 @@ import (
 
 func init() {
 	Items[IKeepsake] = &ItemDef{Name: "Keepsake", Cat: CatQuest, Price: 0, Desc: "Something a person kept close. It means little to anyone else; to their family, a great deal. Give it to them."}
-	Items[IGoldCoin] = &ItemDef{Name: "Coins", Cat: CatQuest, Price: 1, Desc: "A dead person's purse."}
+	Items[IGoldCoin] = &ItemDef{Name: "Coins", Cat: CatQuest, Price: 1, Desc: "A dead person's purse. It belongs to their heirs: keeping it is theft, returning it is remembered kindly."}
 	finishItems(IKeepsake, IGoldCoin)
 }
 

@@ -59,7 +59,7 @@ func init() {
 	def(ISeedBean, "Bean seeds", CatMisc, 2, 0, "Sow in spring or summer. A good crop.")
 	def(IPumpkin, "Pumpkin", CatFood, 14, 18, "A fat orange pumpkin. Bake it into a pie.")
 	def(IStrawberry, "Strawberries", CatFood, 3, 8, "Sweet and red. Eat them by the handful, or bake a tart.")
-	def(IBeans, "Beans", CatFood, 2, 6, "A handful of green beans.")
+	def(IBeans, "Beans", CatFood, 2, 6, "A handful from the bean poles. A small meal raw.")
 	def(IPumpkinPie, "Pumpkin pie", CatFood, 26, 60, "Spiced pumpkin in a short crust. An autumn favourite.")
 	def(IStrawberryTart, "Strawberry tart", CatFood, 18, 40, "Strawberries glazed with honey. Summer on a plate.")
 	def(IBeanBroth, "Bean broth", CatFood, 10, 45, "Beans, carrot and silverleaf. Plain and filling.")

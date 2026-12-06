@@ -187,3 +187,16 @@ func TestGameplayAccessibilityAudit(t *testing.T) {
 	}
 	t.Logf("%d major features audited", len(auditFeatures))
 }
+
+// LIFE §8: every item says what it's for, not just what it is.
+func TestEveryItemSaysWhatItDoes(t *testing.T) {
+	for id := ItemID(1); id < NumItems; id++ {
+		it := Items[id]
+		if it == nil {
+			continue
+		}
+		if len(it.Desc) < 30 {
+			t.Errorf("%s: %q says too little", it.Name, it.Desc)
+		}
+	}
+}

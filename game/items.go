@@ -394,43 +394,43 @@ func init() {
 	Items[IAle].Drink = 30
 	def(IFish, "River trout", CatFood, 6, "Fresh from the Wend. Better cooked.").Food = 15
 	Items[IFish].Held = HFish
-	def(IApple, "Apple", CatFood, 2, "Crisp orchard apple.").Food = 12
+	def(IApple, "Apple", CatFood, 2, "Crisp, from the orchard. Eat it for a little hunger and a little thirst; bake it into pies, or feed it to a horse to win her over.").Food = 12
 	Items[IApple].Drink = 6
-	def(ICarrot, "Carrot", CatFood, 2, "Straight from Gil's field.").Food = 10
-	def(ICabbage, "Cabbage", CatFood, 3, "A whole cabbage.").Food = 14
-	def(IWheat, "Wheat sheaf", CatMaterial, 3, "Milled into flour.")
-	def(IFlour, "Sack of flour", CatMaterial, 5, "Baker's staple.")
+	def(ICarrot, "Carrot", CatFood, 2, "From the fields or your own garden. A small meal raw; better in a stew at the stove.").Food = 10
+	def(ICabbage, "Cabbage", CatFood, 3, "A whole head. Fills you a little raw; goes into stews and soups at the stove.").Food = 14
+	def(IWheat, "Wheat sheaf", CatMaterial, 3, "Cut and bound. Twist it into rope and bandages at the workbench, feed it to a horse, or sell it.")
+	def(IFlour, "Sack of flour", CatMaterial, 5, "Ground wheat. Bake it into bread and pies at an oven; nothing to eat on its own.")
 	def(IHerb, "Silverleaf herb", CatMaterial, 4, "A medicinal herb. Heals a little when eaten.").Heal = 10
 	def(IPotion, "Healing draught", CatFood, 18, "Restores a good deal of health.").Heal = 60
 	def(IFirewood, "Firewood", CatMaterial, 2, "Split logs for hearths and forges.")
 	def(IWood, "Timber", CatMaterial, 3, "Raw timber from a felled tree.")
-	def(IStone, "Stone", CatMaterial, 1, "Rough-cut stone.")
-	def(ICopperOre, "Copper ore", CatMaterial, 5, "Greenish ore from the mine.")
-	def(IIronOre, "Iron ore", CatMaterial, 8, "Heavy, rust-flecked ore.")
+	def(IStone, "Stone", CatMaterial, 1, "Rough-cut stone. Goes into building work and hand tools like the stone hammer.")
+	def(ICopperOre, "Copper ore", CatMaterial, 5, "Greenish ore from the mine's copper seams. Worked into rings at the workbench; with a glimmer crystal, a silver ring.")
+	def(IIronOre, "Iron ore", CatMaterial, 8, "Heavy, rust-flecked ore from the mine. Smelt two with firewood at the furnace for an iron ingot.")
 	def(IIronIngot, "Iron ingot", CatMaterial, 16, "Smelted iron, ready for the anvil.")
 	def(ICrystal, "Glimmer crystal", CatMaterial, 30, "Hums faintly with stored magic. Restores mana.").Mana = 40
 	def(ISword, "Arming sword", CatWeapon, 60, "Balanced and quick. Three-hit combo.").Weapon = &Weapon{Dmg: 14, Reach: 30, Speed: 1, Knock: 120, Held: HSword, Style: "Sword"}
 	def(IAxe, "Woodsman's axe", CatTool, 35, "Fells trees. Heavy, slow swings.").Weapon = &Weapon{Dmg: 17, Reach: 26, Speed: 0.8, Knock: 160, Held: HAxe, Style: "Axe"}
-	def(IPickaxe, "Pickaxe", CatTool, 35, "Breaks rock and ore.").Weapon = &Weapon{Dmg: 12, Reach: 26, Speed: 0.85, Knock: 120, Held: HPick, Style: "Pick"}
-	def(IHammer, "Smith's hammer", CatTool, 30, "For the anvil, or for heads.").Weapon = &Weapon{Dmg: 15, Reach: 24, Speed: 0.85, Knock: 200, Held: HHammer, Style: "Hammer"}
+	def(IPickaxe, "Pickaxe", CatTool, 35, "Breaks rock and ore: mine seams in the mine, clear boulders, dig. A heavy, slow weapon in a pinch.").Weapon = &Weapon{Dmg: 12, Reach: 26, Speed: 0.85, Knock: 120, Held: HPick, Style: "Pick"}
+	def(IHammer, "Smith's hammer", CatTool, 30, "For building work on a site and for mending buildings with timber; made at the anvil. Hits hard and slowly if you must fight with it.").Weapon = &Weapon{Dmg: 15, Reach: 24, Speed: 0.85, Knock: 200, Held: HHammer, Style: "Hammer"}
 	def(IStaff, "Ashwood staff", CatWeapon, 45, "Focuses innate magic: spells cost less.").Weapon = &Weapon{Dmg: 9, Reach: 30, Speed: 1.05, Knock: 100, Held: HStaff, Style: "Staff"}
-	def(ISpear, "Warden's spear", CatWeapon, 55, "Long reach thrusts.").Weapon = &Weapon{Dmg: 13, Reach: 40, Speed: 0.95, Knock: 140, Held: HSpear, Style: "Spear"}
-	def(IGreatsword, "Greatsword", CatWeapon, 120, "Huge, slow, devastating.").Weapon = &Weapon{Dmg: 24, Reach: 36, Speed: 0.7, Knock: 240, Held: HSword, Style: "Greatsword"}
-	def(IDagger, "Dagger", CatWeapon, 25, "Very fast, short reach.").Weapon = &Weapon{Dmg: 8, Reach: 20, Speed: 1.5, Knock: 60, Held: HSword, Style: "Dagger"}
+	def(ISpear, "Warden's spear", CatWeapon, 55, "The Wardens' weapon: long reach, strong thrusts that keep an enemy at bay. Too long for close work.").Weapon = &Weapon{Dmg: 13, Reach: 40, Speed: 0.95, Knock: 140, Held: HSpear, Style: "Spear"}
+	def(IGreatsword, "Greatsword", CatWeapon, 120, "Huge and slow: each swing takes time and stamina, but lands like a falling tree and knocks people back.").Weapon = &Weapon{Dmg: 24, Reach: 36, Speed: 0.7, Knock: 240, Held: HSword, Style: "Greatsword"}
+	def(IDagger, "Dagger", CatWeapon, 25, "Very fast and short: quick cuts close in. Little use against a spear's reach.").Weapon = &Weapon{Dmg: 8, Reach: 20, Speed: 1.5, Knock: 60, Held: HSword, Style: "Dagger"}
 	def(IBook, "Old book", CatMisc, 12, "Worn pages. Reading it teaches a little.")
 	def(ILute, "Lute", CatMisc, 40, "A travelling bard's companion.")
 	def(ISeeds, "Vegetable seeds", CatMisc, 2, "Sow on the village allotment or in your own garden (use from the hotbar facing the soil). Grows carrots or cabbages.")
-	def(ITorch, "Torch", CatTool, 3, "Lights the way underground.")
-	def(IPelt, "Wolf pelt", CatMaterial, 10, "Thick grey fur.")
-	def(IFang, "Wolf fang", CatMaterial, 6, "Sharp. Some say lucky.")
+	def(ITorch, "Torch", CatTool, 3, "Carried, it lights the dark around you underground, in the mine and the barrows. Use it to hold it up.")
+	def(IPelt, "Wolf pelt", CatMaterial, 10, "Thick grey fur from a wolf. Makes leather caps, jerkins, boots and cloaks at the workbench; town markets buy furs.")
+	def(IFang, "Wolf fang", CatMaterial, 6, "Sharp, and some say lucky. Threads onto a necklace; a hunter's trophy, worth a little at the market.")
 	def(IShard, "Hollow shard", CatQuest, 0, "A splinter of violet crystal, cold and wrong.")
 	def(IFlowers, "Wildflowers", CatMisc, 2, "A small bouquet. Many people like these.")
 	def(ILetter, "Sealed letter", CatQuest, 0, "A letter of introduction to the Wardens.")
-	def(IPie, "Berry pie", CatFood, 12, "A treat.").Food = 45
-	def(IMilk, "Milk", CatFood, 3, "Fresh milk.").Food = 10
+	def(IPie, "Berry pie", CatFood, 12, "Berries baked in a crust. A good meal that fills you well, and a gift most people are glad of.").Food = 45
+	def(IMilk, "Milk", CatFood, 3, "From the goats. Drink it for thirst and a little hunger; it turns sour within days, so don't keep it.").Food = 10
 	Items[IMilk].Drink = 35
-	def(IHoney, "Honey jar", CatFood, 8, "Golden and sweet.").Food = 20
-	def(IRing, "Copper ring", CatMisc, 25, "A simple band. A fine gift.")
+	def(IHoney, "Honey jar", CatFood, 8, "From the hives. Goes into pies, hazel cakes and bramble wine, and is a gift most people love.").Food = 20
+	def(IRing, "Copper ring", CatMisc, 25, "A simple band. Wear it, or give it: a ring means a great deal between people who care for each other.")
 	for id := ItemID(1); id < NumItems; id++ {
 		if Items[id] != nil {
 			Items[id].Icon = paintIcon(id)

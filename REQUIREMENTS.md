@@ -6,9 +6,9 @@ Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in t
 
 Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
 
-Totals: Done 302, Ongoing 4, Open 2072, Partial 1566.
+Totals: Done 304, Ongoing 4, Open 2072, Partial 1564.
 
-By level: Designed 2072, Partially implemented 1570, Functional 102, Tested 200.
+By level: Designed 2072, Partially implemented 1568, Functional 102, Tested 202.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4477,7 +4477,7 @@ By level: Designed 2072, Partially implemented 1570, Functional 102, Tested 200.
 | LIFE | 5. Primitive crafting progression | Done | Tested | Materials, then cord, then primitive tools, then timber, then shelter, then a rough workbench of your own and better equipment, with no metal tool needed and no circular requirement (TestHandCraftingHasNoDeadEnds, TestFromNothingByHand, TestCampPieces) |
 | LIFE | 6. Hand crafting limitations | Done | Functional | Hand work is limited to primitive goods; tools on hand and woodcraft know-how gate some; furniture, armour, metalwork and cloth need the bench, forge, anvil or loom |
 | LIFE | 7. Crafting interface improvements | Done | Functional | Icon, name, output count, materials against what you have, tools, know-how, time, description, quality, craftable and unavailable shown differently, batches, browsing without materials, search and a what-I-can-make filter (screenshots wi2_by_hand, wi2b_tools, wi2c_cup) |
-| LIFE | 8. Recipe descriptions | Partial | Partially implemented | Every new item says what it does in play; older items' descriptions still being rewritten the same way |
+| LIFE | 8. Recipe descriptions | Done | Tested | Every item's description says what it's for in play (what it makes, what it does eaten or worn, how it fights); the crafting catalogue shows each recipe's materials, station, sources and effects (TestEveryItemSaysWhatItDoes, TestSinInspection) |
 | | **VOLUME II — COMPLETE EMOTES AND PHYSICAL EXPRESSION** | | | |
 | LIFE | 9. Dedicated Actions and Emotes menu | Done | Functional | B (rebindable in Controls) opens Actions and emotes: gestures, feelings, shared actions and dance on separate shelves; four quick slots pinned with P and used with 1-4 (emotes.go; screenshot e3_feelings_menu) |
 | LIFE | 10. Social gestures | Done | Tested | All twenty-one listed gestures, each with its own animation and effect; villagers nod, smile, salute, clap, laugh, cheer and wave back, and of their own accord cross their arms, groan into their hands, shrug or look puzzled, go shy, fidget and stand proud as they feel (TestEmotesAndTouch, TestGestures, TestFeelingsShowUnprompted) |
@@ -4497,7 +4497,7 @@ By level: Designed 2072, Partially implemented 1570, Functional 102, Tested 200.
 | LIFE | 23. NPC privacy | Partial | Partially implemented | Villagers go to the nearest privy, or out of sight in the woods, and never the street; urgency, illness and age matter; modesty and familiarity not modelled separately |
 | LIFE | 24. Biological accidents | Done | Tested | After ninety minutes at bursting point, or for the old and ill rarely; onlookers respond with help, awkwardness or distaste (TestBodilyNeeds) |
 | LIFE | 25. Hygiene consequences | Done | Functional | Personal cleanliness, soiled clothes, fouled floors and bedding, smell through hygiene, and people's reactions |
-| LIFE | 26. Cleaning after accidents | Partial | Partially implemented | Clothes washed at a well, washstand, bath or river; bedding made up fresh or washed with water; floors swept; fouled things scrubbed; villagers don't yet wash their own clothes after accidents |
+| LIFE | 26. Cleaning after accidents | Done | Tested | Clothes washed at a well, washstand, bath or river; bedding made up fresh or washed with water; floors swept; fouled things scrubbed; villagers wash their own clothes straight after an accident (TestFoulingAndMuck, TestBodilyNeeds, TestVillagersWashAfterAccidents) |
 | LIFE | 27. Animals and biological needs | Done | Tested | Horses, goats, sheep and hens leave muck that piles up (saved); the farmer mucks out and feeds his fields; the player mucks out into manure for crops (TestFoulingAndMuck) |
 | LIFE | 28. Gameplay balancing | Done | Functional | Bodily needs setting: off, gentle, normal or frequent, for player and villagers alike; warnings well ahead; accidents only after long neglect |
 | | **VOLUME IV — BODIES, LOOTING AND PERSONAL POSSESSIONS** | | | |

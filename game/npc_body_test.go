@@ -89,3 +89,26 @@ func TestVillagersThirstGrimeAndCold(t *testing.T) {
 		t.Fatalf("not kept: %.0f %.0f %.0f", b.NPC.Thirst, b.NPC.Grime, b.NPC.Chill)
 	}
 }
+
+// LIFE §26: after an accident a villager washes their own clothes, there
+// and then, and the embarrassment eases once they're clean.
+func TestVillagersWashAfterAccidents(t *testing.T) {
+	w := newTestWorld(t)
+	a := villager(w)
+	a.NPC.Act, a.Sleeping = nil, false
+	w.npcAccident(a)
+	if !a.NPC.Soiled {
+		t.Fatal("an accident left them unsoiled")
+	}
+	act := w.bodyPlan(a, ActWork)
+	if act == nil || !strings.Contains(act.Label, "clothes") {
+		t.Fatalf("not off to wash: %v", act)
+	}
+	w.SetActivity(a, act)
+	for i := 0; i < 120 && a.NPC.Soiled; i++ {
+		runMinutes(w, 1)
+	}
+	if a.NPC.Soiled || a.NPC.Emo.Embarrass > 0.2 {
+		t.Fatalf("still soiled (%v) or mortified (%.2f)", a.NPC.Soiled, a.NPC.Emo.Embarrass)
+	}
+}
