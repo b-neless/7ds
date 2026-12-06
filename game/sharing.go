@@ -30,11 +30,22 @@ func (w *World) DropItem(a *Actor, id ItemID) string {
 	if Items[id].Cat == CatQuest && id != IKeepsake {
 		return "Better keep hold of that."
 	}
+	jid := 0
+	if id == IJournal && a.P != nil {
+		w.heldJournals(a)
+		if n := len(a.P.Journals); n > 0 {
+			jid = a.P.Journals[n-1]
+		}
+		w.journalHandedTo(a, 0)
+	}
 	a.Inv.Take(id, 1)
 	if a.P != nil && a.P.Weapon == id && a.Inv.Count(id) == 0 {
 		a.P.Weapon = INone
 	}
-	w.putDown(a.Map, a.X, a.Y+6, id, 1)
+	o := w.putDown(a.Map, a.X, a.Y+6, id, 1)
+	if jid != 0 {
+		o.HP = float64(jid) // which book it is
+	}
 	return "You put the " + lower(Items[id].Name) + " down."
 }
 
@@ -42,7 +53,7 @@ func (w *World) DropItem(a *Actor, id ItemID) string {
 // already lying there.
 func (w *World) putDown(m *Map, x, y float64, id ItemID, n int) *Object {
 	for _, o := range m.Objects {
-		if o.Kind == OItem && !o.Hidden && ItemID(o.Var) == id && dist(o.X, o.Y, x, y) < 10 {
+		if o.Kind == OItem && !o.Hidden && ItemID(o.Var) == id && id != IJournal && dist(o.X, o.Y, x, y) < 10 {
 			o.Stage += n
 			return o
 		}
@@ -57,6 +68,13 @@ func (w *World) putDown(m *Map, x, y float64, id ItemID, n int) *Object {
 // PickUpItem: what was put down.
 func (w *World) PickUpItem(a *Actor, o *Object) string {
 	id := ItemID(o.Var)
+	if id == IJournal && o.HP > 0 && a.P != nil {
+		w.heldJournals(a)
+		a.P.Journals = append(a.P.Journals, int(o.HP))
+		if j := w.journalByID(int(o.HP)); j != nil {
+			j.Holder = a.ID
+		}
+	}
 	a.Inv.Add(id, o.Stage)
 	w.RemoveObject(o)
 	w.Sound("pickup", a)

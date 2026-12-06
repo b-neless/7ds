@@ -539,6 +539,7 @@ type World struct {
 	fouledWater    []FouledSpot
 	Muck           map[[2]int]float64 // droppings built up on patches of ground
 	Loans          []*Loan            // things lent and borrowed
+	Journals       []*Journal         // every written book, wherever it is
 	DayOffset      int                // calendar day the game started on
 	History        []*HistEntry
 	Realm          *Realm

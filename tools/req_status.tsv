@@ -388,6 +388,11 @@ LIFE	^152\. Avoiding unpleasant conditions	Done	Sheltering from rain, stepping o
 LIFE	^153\. Looking for shade	Done	People rest in the shade in the heat, the shade cools you, and animals now find shade near where they keep
 LIFE	^154\. Warming beside fires	Done	In the cold villagers go and warm themselves at a fire or hearth; fires warm and dry the player (TestPlacesSeasonsAndQuarrels, TestSmallThings)
 LIFE	^156\. Small disagreements	Done	Household quarrels about windows, meals, tidiness (likelier with a muddy floor), spending, noise, travel plans and chores, overheard and made up (TestPlacesSeasonsAndQuarrels)
+LIFE	^157\. Complete personal journal	Done	Seventeen journal pages including Memories, Family, People, Calendar (appointments), Places (exploration), Bestiary (wildlife), Skills (occupations, education, tongues, dances), Arts (magic and fighting styles), Money (finances), Chronicle (historical discoveries) and Notes (TestJournalsAndDiaries)
+LIFE	^158\. Personal memory boundaries	Partial	Pages show only what this character has found, been told or read; an heir inherits the family's codex and lore, which is meant as family knowledge but goes further than strict memory
+LIFE	^159\. Writing physical journals	Done	Blank journals sold by Oswin or bound at a workbench; the player writes dated entries; lettered villagers keep diaries of memorable days (TestJournalsAndDiaries)
+LIFE	^160\. Journals survive death	Partial	Journals pass to heirs, go to the Archive on a new life or when given to Mira, are found among the dead's things, keep their author and words, and are saved; selling them and discovery in ruins centuries later not yet
+LIFE	^161\. Appointments and reminders	Done	Arranged meetings on the calendar, with birthdays, ceremonies, festivals, market days and taxes; a reminder an hour before (TestJournalsAndDiaries)
 *	bestiar|encyclopa	Partial	Bestiary journal tab for wildlife; no historical encyclopaedia yet
 *	animal|wildlife|ecosystem|extinct	Partial	Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO)
 *	domestic|breeding|livestock	Partial	Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do

@@ -315,6 +315,7 @@ const (
 	IManure
 	IKeepsake
 	IGoldCoin
+	IJournal
 	NumItems
 )
 

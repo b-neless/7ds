@@ -144,6 +144,14 @@ func (w *World) calendarRows() []calEntry {
 		pd := w.Player.P
 		rows[taxDueDay-1].notes = append(rows[taxDueDay-1].notes, fmt.Sprintf("Hearth tax due (%d gold)", pd.taxOwed()))
 	}
+	for _, mt := range w.Meetings {
+		if mt.Day/DaysPerSeason == w.dayIndex()/DaysPerSeason && mt.State == meetPending {
+			if a := w.actorByID(mt.Who); a != nil {
+				d := mt.Day%DaysPerSeason + 1
+				rows[d-1].notes = append(rows[d-1].notes, fmt.Sprintf("Meet %s at %s, %s", firstName(a.Name), mt.Place, w.whenWords(mt.Day, mt.Hour)))
+			}
+		}
+	}
 	for _, a := range people {
 		s, d := birthDay(a.NPC)
 		if s == season {

@@ -184,6 +184,11 @@ func paintManureIcon(m *Img, id ItemID) bool {
 		m.Line(8, 1, 8, 5, e.Hex(0xc8b878))
 		m.FillEllipse(4, 5, 8, 9, e.Hex(0xb08a4a))
 		m.FillEllipse(6, 7, 4, 4, e.Hex(0xe0c880))
+	case IJournal: // a small bound book with a clasp
+		m.FillRect(3, 2, 10, 12, e.Hex(0x6a3a22))
+		m.FillRect(4, 3, 8, 10, e.Hex(0x8a4e2c))
+		m.FillRect(12, 3, 1, 10, e.Hex(0xe8dcc0))
+		m.FillRect(11, 7, 3, 2, e.Hex(0xc8a050))
 	case IGoldCoin:
 		m.FillEllipse(2, 5, 12, 9, e.Hex(0x7a5a3a))
 		m.FillEllipse(5, 3, 6, 4, e.Hex(0xf0d060))

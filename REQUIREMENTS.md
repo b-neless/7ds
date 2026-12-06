@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 185, Ongoing 4, Open 2172, Partial 1583.
+Totals: Done 188, Ongoing 4, Open 2170, Partial 1582.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4644,11 +4644,11 @@ Totals: Done 185, Ongoing 4, Open 2172, Partial 1583.
 | LIFE | 155. Remembering everyday preferences | Partial | Friends remember the favourite food you tell them and bring it as a gift (TestSharingThings); sleeping arrangements, animals and disliked activities not yet |
 | LIFE | 156. Small disagreements | Done | Household quarrels about windows, meals, tidiness (likelier with a muddy floor), spending, noise, travel plans and chores, overheard and made up (TestPlacesSeasonsAndQuarrels) |
 | | **VOLUME XXIII — PERSONAL JOURNAL AND LIFE RECORDS** | | |
-| LIFE | 157. Complete personal journal | Partial | Journal: quests, people, calendar, cases, codex, bestiary, chronicle, rumours, family, deeds, letters |
-| LIFE | 158. Personal memory boundaries | Open |  |
-| LIFE | 159. Writing physical journals | Partial | Journal: quests, people, calendar, cases, codex, bestiary, chronicle, rumours, family, deeds, letters |
-| LIFE | 160. Journals survive death | Partial | Journal: quests, people, calendar, cases, codex, bestiary, chronicle, rumours, family, deeds, letters |
-| LIFE | 161. Appointments and reminders | Open |  |
+| LIFE | 157. Complete personal journal | Done | Seventeen journal pages including Memories, Family, People, Calendar (appointments), Places (exploration), Bestiary (wildlife), Skills (occupations, education, tongues, dances), Arts (magic and fighting styles), Money (finances), Chronicle (historical discoveries) and Notes (TestJournalsAndDiaries) |
+| LIFE | 158. Personal memory boundaries | Partial | Pages show only what this character has found, been told or read; an heir inherits the family's codex and lore, which is meant as family knowledge but goes further than strict memory |
+| LIFE | 159. Writing physical journals | Done | Blank journals sold by Oswin or bound at a workbench; the player writes dated entries; lettered villagers keep diaries of memorable days (TestJournalsAndDiaries) |
+| LIFE | 160. Journals survive death | Partial | Journals pass to heirs, go to the Archive on a new life or when given to Mira, are found among the dead's things, keep their author and words, and are saved; selling them and discovery in ruins centuries later not yet |
+| LIFE | 161. Appointments and reminders | Done | Arranged meetings on the calendar, with birthdays, ceremonies, festivals, market days and taxes; a reminder an hour before (TestJournalsAndDiaries) |
 | | **VOLUME XXIV — DEATH AND GENERATIONAL CONTINUATION** | | |
 | LIFE | 162. Death does not end the world | Open |  |
 | LIFE | 163. Selecting a new life | Open |  |

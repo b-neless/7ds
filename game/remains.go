@@ -98,6 +98,7 @@ func (w *World) leaveRemains(t *Actor) *Object {
 	}
 	o.Stage = w.dayIndex() + 1 // the day they died (+1)
 	o.Owner = w.heirOf(t)
+	w.diaryToRemains(t, o)
 	return w.AddObject(o)
 }
 

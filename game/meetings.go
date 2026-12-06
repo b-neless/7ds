@@ -37,6 +37,7 @@ type Meeting struct {
 	State    int
 	Why      string `json:",omitempty"` // why they couldn't come
 	Answered bool   `json:",omitempty"` // they've told you about it since
+	Reminded bool   `json:",omitempty"` // you've had the hour's reminder
 }
 
 // clockOfDay: a dayIndex and hour as the world clock.
@@ -231,6 +232,10 @@ func (w *World) meetingsTick() {
 		start := w.clockOfDay(m.Day, m.Hour)
 		if a == nil || a.NPC == nil || a.NPC.Dead {
 			continue // gone
+		}
+		if m.State == meetPending && !m.Reminded && w.Clock >= start-60 && w.Clock < start {
+			m.Reminded = true
+			w.Toast(fmt.Sprintf("In an hour you're to meet %s at %s.", firstName(a.Name), m.Place), 0xf0e0a0)
 		}
 		switch m.State {
 		case meetPending:

@@ -350,6 +350,12 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	if p.Inv.Count(IBook) > 0 && n.Role != RoleChild {
 		add("Read together", func() string { return w.ReadTogether(p, npc) })
 	}
+	if npc.Name == "Mira Venn" && len(w.archiveJournals()) > 0 {
+		add("Read the journals in the Archive", func() string {
+			g.UI.open(&JournalReader{books: w.archiveJournals()})
+			return ""
+		})
+	}
 	if n.Low >= 0.3 && r.Aff >= 25 && n.Role != RoleChild {
 		add("Sit with them a while", func() string { return w.SitWith(npc) })
 	}
@@ -659,6 +665,18 @@ func (w *World) GiveGift(npc *Actor, id ItemID) string {
 	}
 	if msg, ok := w.returnedFromDead(npc, id); ok {
 		return msg
+	}
+	if id == IJournal {
+		p.Inv.Add(id, 1)
+		w.heldJournals(p)
+		p.Inv.Take(id, 1)
+		if npc.Name == "Mira Venn" {
+			w.journalHandedTo(p, -1)
+			return "A journal for the Archive? I'll keep it safe, and anyone who comes after can read it."
+		}
+		w.journalHandedTo(p, npc.ID)
+		npc.Inv.Add(id, 1)
+		return "A journal? I'll take good care of it."
 	}
 	if Items[id].Cat == CatQuest {
 		p.Inv.Add(id, 1)

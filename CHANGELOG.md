@@ -44,6 +44,19 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Journals you can hold, and a fuller journal (new)
+- The journal has new pages:
+  - Memories: your own life, as the chronicle has it.
+  - Places: everywhere you've found.
+  - Skills: your crafts, the tongues you speak, the dances you know and your Warden rank.
+  - Money: your purse, Oswin's strongbox, what you owe and are owed, your property and your room.
+  - Notes.
+  The tabs now sit in two rows.
+- A journal is now also a real book. Oswin sells blank ones, or you can bind one from a deer hide at a workbench. Write in it from the Notes page (N) and read it there (Enter).
+- What's written stays in that book. Put it down and it lies there with its words. Give it to someone and they have it. Give it to Mira and it goes into the Archive, where anyone may read it. When you die, your journals pass with your things to your heir; begin a new life instead and they go to the Archive, for whoever comes after.
+- Lettered villagers (the priest, the scholar, the elder, the curious) keep diaries of their own: a line on the days that matter. When they die, their diary is among their things.
+- Meetings you arrange show on your calendar, and you're reminded an hour before.
+
 Places, seasons and small quarrels (new)
 - Everyone has a favourite place that suits them: a bend in the river where the fish rise, a bench to watch the world from, the Kettle by the fire, the Archive, the chapel when it's quiet, the strip of sand by the water, the high ground, or a clearing nobody else goes to. They go there of their own accord, and will tell you about it if you ask.
 - Everyone loves one season and dislikes another. They're a little brighter or a little lower for it, and will tell you why (sledging, the apples, the flies, the mud).

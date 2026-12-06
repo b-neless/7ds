@@ -135,6 +135,7 @@ type SaveData struct {
 	Remains     []RemainsSave          `json:",omitempty"`
 	Dropped     []DroppedSave          `json:",omitempty"`
 	Loans       []*Loan                `json:",omitempty"`
+	Journals    []*Journal             `json:",omitempty"`
 	Carts       []CartSave             `json:",omitempty"`
 	Plots       []PlotSave             `json:",omitempty"`
 	Ceremonies  []*Ceremony            `json:",omitempty"`
@@ -263,6 +264,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Remains = w.saveRemains()
 	sd.Dropped = w.saveDropped()
 	sd.Loans = w.Loans
+	sd.Journals = w.Journals
 	for c, v := range w.Muck {
 		sd.Muck = append(sd.Muck, MuckSave{X: c[0], Y: c[1], N: v})
 	}
@@ -650,6 +652,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 		w.loadRemains(sd.Remains)
 		w.loadDropped(sd.Dropped)
 		w.Loans = sd.Loans
+		w.Journals = sd.Journals
 		w.Muck = map[[2]int]float64{}
 		for _, ms := range sd.Muck {
 			w.Muck[[2]int{ms.X, ms.Y}] = ms.N

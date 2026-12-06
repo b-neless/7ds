@@ -1959,7 +1959,7 @@ type JournalMenu struct {
 	checked   bool
 }
 
-var journalTabs = []string{"Quests", "People", "Calendar", "Cases", "Codex", "Bestiary", "Chronicle", "Rumours", "Family", "Deeds", "Letters", "Arts"}
+var journalTabs = []string{"Quests", "People", "Calendar", "Cases", "Codex", "Bestiary", "Chronicle", "Rumours", "Family", "Deeds", "Letters", "Arts", "Memories", "Places", "Skills", "Money", "Notes"}
 
 // journal tab indices
 const (
@@ -1975,9 +1975,17 @@ const (
 	jtDeeds
 	jtLetters
 	jtArts
+	jtMemories
+	jtPlaces
+	jtSkills
+	jtMoney
+	jtNotes
 )
 
-const jtabW = 47
+const jtabW = 62
+
+// jtabAt: where a journal tab sits (two rows of them).
+func jtabAt(i int) (int, int) { return 48 + (i%9)*jtabW, 44 + (i/9)*13 }
 
 func (m *JournalMenu) Name() string { return "journal" }
 func (m *JournalMenu) Update(g *Game) bool {
@@ -1999,17 +2007,27 @@ func (m *JournalMenu) Update(g *Game) bool {
 		m.l.sel = 0
 	}
 	for i := range journalTabs {
-		if mouseIn(g, 48+i*jtabW, 46, jtabW-4, 14) && in.MouseClicked(0) {
+		if tx, ty := jtabAt(i); mouseIn(g, tx, ty, jtabW-4, 12) && in.MouseClicked(0) {
 			in.ConsumeMouse(0)
 			m.tab = i
 			m.l.sel = 0
 		}
 	}
 	m.l.items = m.rows(g)
-	m.l.x, m.l.y, m.l.w, m.l.rowH, m.l.max = 50, 70, 230, 12, 20
+	m.l.x, m.l.y, m.l.w, m.l.rowH, m.l.max = 50, 74, 230, 12, 20
+	if m.tab == jtNotes {
+		for _, r := range in.Text {
+			if r == 'n' || r == 'N' {
+				g.UI.open(&NoteMenu{})
+				return false
+			}
+		}
+	}
 	switch r := m.l.update(g); {
 	case r == -2:
 		return true
+	case r >= 0 && m.tab == jtNotes:
+		g.UI.open(&JournalReader{books: g.W.heldJournals(g.W.Player)})
 	case r >= 0 && m.tab == jtArts:
 		if s := g.W.chooseStyle(r); s != "" {
 			g.W.Toast(s, 0xffe0a0)
@@ -2133,6 +2151,16 @@ func (m *JournalMenu) rows(g *Game) []string {
 		r = m.deedRows(w)
 	case jtArts:
 		r = w.artsRows()
+	case jtMemories:
+		r = w.memoryRows()
+	case jtPlaces:
+		r = w.placeRows()
+	case jtSkills:
+		r = w.skillRows()
+	case jtMoney:
+		r = w.moneyRows()
+	case jtNotes:
+		r = w.noteRows()
 	case jtLetters:
 		m.letters = m.letters[:0]
 		pd := w.Player.P
@@ -2163,11 +2191,12 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 	header(fb, 46, 22, "Journal")
 	for i, t := range journalTabs {
 		c := uiInk2
+		tx, ty := jtabAt(i)
 		if i == m.tab {
 			c = uiSel
-			fb.BlendRect(48+i*jtabW, 46, jtabW-4, 13, e.WithAlpha(0x9a3a2a, 40))
+			fb.BlendRect(tx, ty, jtabW-4, 12, e.WithAlpha(0x9a3a2a, 40))
 		}
-		fb.Text(48+i*jtabW+(jtabW-4-e.TextWidth(t))/2, 49, t, c, 1)
+		fb.Text(tx+(jtabW-4-e.TextWidth(t))/2, ty+2, t, c, 1)
 	}
 	m.l.draw(fb, uiInk)
 	dx := 300

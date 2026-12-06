@@ -106,6 +106,7 @@ type PlayerData struct {
 	FromDead                                        map[int]map[ItemID]int `json:",omitempty"` // things taken from the dead, by whose they were
 	Wet                                             float64                `json:",omitempty"` // how wet your clothes are (0..1)
 	Tastes                                          map[ItemID]int         `json:",omitempty"` // foods you\'ve found you like (1) or dislike (-1)
+	Journals                                        []int                  `json:",omitempty"` // the journals in your pack, by ID
 	hicT, bodyT                                     float64
 	hicSeen                                         bool
 	warnBowel, warnBowel2                           bool
@@ -1160,6 +1161,9 @@ func (w *World) TakeFrom(a *Actor, o *Object, id ItemID) {
 	}
 	if o.Kind == ORemains {
 		w.tookFromDead(a, o, id)
+		if id == IJournal {
+			w.tookDiary(a, o)
+		}
 	}
 	if id == IGoldCoin {
 		a.Coins += o.Items[id] // the whole purse

@@ -113,6 +113,7 @@ func (w *World) ContinueAs(heir *Actor) {
 	pd.Spouse = n.Spouse
 	pd.Children = append([]int(nil), n.Children...)
 	pd.Hotbar = op.Hotbar
+	pd.Journals = op.Journals // the books pass with the belongings
 	pd.Equip = op.Equip
 	pd.Weapon = op.Weapon
 	// the heir steps into the player's shoes, keeping their own identity
@@ -188,6 +189,8 @@ func (g *Game) NewLifeHere(name string, pd *PlayerData) {
 	w := g.W
 	w.rememberAncestor()
 	old := w.Player
+	w.heldJournals(old)
+	w.journalsToArchive(old)
 	for _, b := range w.Buildings {
 		if b.Owner == old {
 			b.Owner = nil
