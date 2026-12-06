@@ -301,6 +301,9 @@ type NPCLife struct {
 	Diary       int                `json:",omitempty"` // their own diary (a journal ID)
 	TrainUntil  int                `json:",omitempty"` // after a defeat: at the training yard until this day
 	Wins        int                `json:",omitempty"` // purses won at tournaments elsewhere
+	Hopes       string             `json:",omitempty"` // what they hope their children become (once settled or changed)
+	Leaning     string             `json:",omitempty"` // what a child's drawn to (set when they choose)
+	Savings     int                `json:",omitempty"` // put by for a child's start in life
 	Dances      map[string]float64 `json:",omitempty"` // dances they know, and how well (0..1)
 }
 

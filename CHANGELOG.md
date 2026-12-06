@@ -44,6 +44,21 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Parents, their hopes, and children who choose (new)
+- Every parent brings up children in their own way, according to their nature: warmth, strictness, patience, protectiveness, willingness to spend on schooling, and how much freedom they give.
+- Every parent hopes for something: the family trade, a Warden, a scholar, a priest, a merchant, a mage, or just a happy child.
+- Children grow leanings of their own from their own natures. Ask a child what they want to be, or a parent what they hope for; the answers can differ.
+- Keen parents spend real coin each season:
+  - a book off Oswin's shelves;
+  - lessons paid to a sword teacher;
+  - a word with Mira for a child with a gift;
+  - a little put by for the child's start in life.
+- A strict parent's hopes pull on which master a child is apprenticed to; an easy-going parent lets the child follow their own leaning.
+- When a child comes of age and chooses:
+  - A parent whose hopes came true is proud.
+  - A patient one comes round to the child's choice.
+  - Others take it badly, and the two may fall out over it. The chronicle remembers.
+
 Contests of skill, and competitions of your own (new)
 - Three more yearly competitions are run like the Bouts (announced, registered for, a real purse, a crowd), but judged instead of fought:
   - The Craft Fair in the square on the 3rd of Emberfall, judged by the smith. Show the judge something you made; it's marked on how well it's made and how hard it was.

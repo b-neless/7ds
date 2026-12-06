@@ -285,6 +285,17 @@ func (w *World) comeOfAge(a *Actor) {
 	if role == RoleWarden && w.Rng.Chance(0.5) {
 		role = RoleFarmer
 	}
+	// a child set on something the village has a trade for may follow it,
+	// if their parents give them the freedom to
+	if lean := w.leaningOf(a); n.Master == 0 && len(hopeTrade[lean]) > 0 {
+		free := 0.5
+		for _, p := range w.livingParents(a) {
+			free = math.Min(free, parentingOf(p.NPC).Freedom)
+		}
+		if hash01(fmt.Sprintf("lean-choose:%d", a.ID)) < free+0.2 {
+			role = hopeTrade[lean][0]
+		}
+	}
 	journeyman := false
 	if n.Master != 0 {
 		// an apprenticeship decides it
@@ -303,6 +314,7 @@ func (w *World) comeOfAge(a *Actor) {
 	}
 	n.Sched = schedFor(role, 0, false)
 	n.Ambition = pickAmbition(w, role)
+	w.comeOfAgeHopes(a)
 	w.ChronicleKind(HGeneral, 1, a.Name+" came of age and took up work as a "+strings.ToLower(RoleTitles[role])+".", a.ID)
 }
 

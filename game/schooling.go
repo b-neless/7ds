@@ -68,7 +68,7 @@ func (w *World) apprenticeshipsDay() {
 			if !ok {
 				continue
 			}
-			s := tradeFit(n, mn.Role) - 0.4*float64(taken[m.ID])
+			s := tradeFit(n, mn.Role) - 0.4*float64(taken[m.ID]) + w.hopeFit(a, mn.Role)
 			if m.ID == n.Parents[0] || m.ID == n.Parents[1] {
 				s += 0.35 // the family trade pulls hardest
 			}

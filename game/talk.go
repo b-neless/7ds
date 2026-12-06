@@ -45,6 +45,12 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			break
 		}
 	}
+	if s := w.hopesTalk(npc); s != "" && r.Fam > 10 {
+		add("Ask about their children's future", func() string { return w.hopesTalk(npc) })
+	}
+	if n.Role == RoleChild && w.AgeOf(npc) >= 6 {
+		add("What do you want to be?", func() string { return w.leaningTalk(npc) })
+	}
 	if s := w.tourneyTalk(npc); s != "" && n.Role != RoleChild {
 		add("Talk about "+w.tourneyAheadName(npc), func() string { return w.tourneyTalk(npc) })
 	}

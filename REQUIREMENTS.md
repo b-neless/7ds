@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 204, Ongoing 4, Open 2152, Partial 1584.
+Totals: Done 206, Ongoing 4, Open 2149, Partial 1585.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -3754,17 +3754,17 @@ Totals: Done 204, Ongoing 4, Open 2152, Partial 1584.
 | HUMAN | 83. Shared wonder | Open |  |
 | HUMAN | 84. Habituation | Open |  |
 | | **VOLUME IX — CHILDHOOD, PARENTING AND FAMILY EXPECTATIONS** | | |
-| HUMAN | 85. Parents possess ambitions for their children | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| HUMAN | 86. Different parenting approaches | Open |  |
-| HUMAN | 87. Children develop their own ambitions | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| HUMAN | 88. Parents can invest in education | Open |  |
+| HUMAN | 85. Parents possess ambitions for their children | Done | Every parent hopes for something: the family trade, farming, a Warden or knight, a scholar, a mage, a merchant, a musician, a craftsman, a priest, a healer, or just a happy child. Hopes shape what parents spend on and which apprenticeship is chosen, but don't decide the child's future (TestParentsHopesAndChildrensLeanings) |
+| HUMAN | 86. Different parenting approaches | Done | Warmth, strictness, patience, protectiveness, willingness to spend on schooling, and how much freedom they give all come from each parent's own nature, so households differ (TestParentsHopesAndChildrensLeanings) |
+| HUMAN | 87. Children develop their own ambitions | Partial | Children lean their own ways from their own natures and may follow those leanings when they come of age; a child with no gift for magic isn't pushed into it. The player's own childhood isn't playable yet |
+| HUMAN | 88. Parents can invest in education | Partial | Keen parents spend real coin each season: a book bought from the store, lessons paid to a sword teacher, Mira's help with a gift, savings put by. Travelling to schools and moving house for them aren't modelled (TestParentsHopesAndChildrensLeanings) |
 | HUMAN | 89. The travelling prodigy childhood | Partial | Villager births, naming days, children's games; no playable childhood yet |
 | HUMAN | 90. Finding the Awakening holder is not guaranteed | Open |  |
 | HUMAN | 91. Childhood on the road | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| HUMAN | 92. Family ambitions may change | Partial | Family tree page, succession, inheritance, ancestors |
+| HUMAN | 92. Family ambitions may change | Partial | A parent whose child chooses differently may come round and change their hopes; giving up a search or settling elsewhere isn't modelled (TestParentsHopesAndChildrensLeanings) |
 | HUMAN | 93. Children require care | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| HUMAN | 94. Independent adulthood | Open |  |
-| HUMAN | 95. Family disagreements | Partial | Family tree page, succession, inheritance, ancestors |
+| HUMAN | 94. Independent adulthood | Partial | Coming of age, children choose a trade, following their leaning where their parents give them the freedom to, and accepting or setting aside their parents' hopes (TestParentsHopesAndChildrensLeanings) |
+| HUMAN | 95. Family disagreements | Partial | A choice of trade against a parent's hopes can be a remembered falling-out, with resentment on both sides; disagreements over marriage, travel or belief not yet (TestParentsHopesAndChildrensLeanings) |
 | | **VOLUME X — SHARED RIDING AND PHYSICAL COMPANIONSHIP** | | |
 | HUMAN | 96. Multiple riders on suitable mounts | Partial | Horse care, trust and riding |
 | HUMAN | 97. Visible rider positioning | Open |  |
@@ -4535,7 +4535,7 @@ Totals: Done 204, Ongoing 4, Open 2152, Partial 1584.
 | LIFE | 61. Birth circumstances | Partial | Villager births, naming days, children's games; no playable childhood yet |
 | LIFE | 62. Childhood gameplay | Partial | Villager births, naming days, children's games; no playable childhood yet |
 | LIFE | 63. Growing independence | Open |  |
-| LIFE | 64. Family ambitions | Partial | Family tree page, succession, inheritance, ancestors |
+| LIFE | 64. Family ambitions | Partial | Parents' hopes, ways of bringing children up, and real spending on books, teachers and magic lessons; children's own leanings win out when their parents allow it. Playing a childhood yourself is still to come (TestParentsHopesAndChildrensLeanings) |
 | | **VOLUME VIII — TIME MANAGEMENT AND LONG-TERM LIFE** | | |
 | LIFE | 65. Normal time controls | Open |  |
 | LIFE | 66. Safe acceleration | Open |  |
