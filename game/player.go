@@ -190,6 +190,9 @@ type PlayerData struct {
 	Children                                        []int
 	LastTogether                                    int
 	ImmuneUntil                                     int
+	MarshRelapse                                    int `json:",omitempty"`
+	Patient                                         int `json:",omitempty"` // the healer looking after you
+	RawEaten                                        int `json:",omitempty"`
 	Exposure                                        float64
 	ExposureKind                                    int
 	RentDays                                        int

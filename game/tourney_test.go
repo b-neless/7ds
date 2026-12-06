@@ -250,11 +250,12 @@ func TestTournamentPlayerBouts(t *testing.T) {
 	}
 	w4.YieldBout(p4)
 	runMinutes(w4, tPause+2)
-	if t4.State != 2 || t4.Champion == p4.ID {
-		t.Fatal("yielding didn't end it")
+	hothead := len(t4.Out) > 0 && strings.Contains(strings.Join(t4.OutWhy, " "), "struck after the yield")
+	if t4.State != 2 || t4.Champion == p4.ID && !hothead {
+		t.Fatal("yielding didn't end it") // (a hot head who strikes after the yield is out, and you go through)
 	}
 	for _, m := range t4.Matches {
-		if m.Done && m.How != "yielded" && m.How != "bye" {
+		if m.Done && m.How != "yielded" && m.How != "bye" && !(hothead && m.How == "disqualified") {
 			t.Fatalf("recorded as %q", m.How)
 		}
 	}

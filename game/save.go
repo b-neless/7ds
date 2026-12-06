@@ -146,6 +146,8 @@ type SaveData struct {
 	Plots       []PlotSave             `json:",omitempty"`
 	Ceremonies  []*Ceremony            `json:",omitempty"`
 	Works       []*Work                `json:",omitempty"`
+	BoilUntil   int                    `json:",omitempty"`
+	FluxCases   []int                  `json:",omitempty"`
 	Visit       *Visit                 `json:",omitempty"`
 	Meetings    []*Meeting             `json:",omitempty"`
 	Pigeons     []*Pigeon              `json:",omitempty"`
@@ -282,6 +284,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Plots = w.savePlots()
 	sd.Ceremonies = w.Ceremonies
 	sd.Works = w.Works
+	sd.BoilUntil, sd.FluxCases = w.BoilUntil, w.FluxCases
 	sd.Visit = w.Visit
 	sd.Meetings = w.Meetings
 	sd.Pigeons, sd.PigeonMail, sd.LoftGrain = w.Pigeons, w.PigeonMail, w.LoftGrain
@@ -717,6 +720,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.restoreCaptives() // the kept animals back in their pens
 	w.Ceremonies = sd.Ceremonies
 	w.Works = sd.Works
+	w.BoilUntil, w.FluxCases = sd.BoilUntil, sd.FluxCases
 	w.Visit = sd.Visit
 	w.Meetings = sd.Meetings
 	w.Pigeons, w.PigeonMail, w.LoftGrain = sd.Pigeons, sd.PigeonMail, sd.LoftGrain

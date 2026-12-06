@@ -44,6 +44,39 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Medicine and healthcare (new)
+- People now get the ordinary troubles as well as colds and fevers. Each runs its own course:
+  - hay fever in spring;
+  - a wound that festers if it isn't cleaned;
+  - worms from raw meat or fish;
+  - toothache;
+  - the marsh fever, caught in the marsh and jungle towns, which can come back weeks later;
+  - the frost cough of the snowfields and mountain towns in winter;
+  - sun-sickness in the desert and savanna towns in summer;
+  - aching joints in old age, which can be eased but never cured;
+  - a mild sickness early in some pregnancies.
+- Healers know different amounts. Elsie knows most, Brother Aldo a good deal, the scholar what's in the books. Each gets better with every patient.
+- Ask a healer to look at you. They name what it is, or look it up in their book and know it from then on. Then ask them to treat you:
+  - cleaning and dressing a wound;
+  - a wormwood purge;
+  - willow bark for the joints;
+  - herbs for the rest.
+  Elsie charges 4 coins and uses her own herbs. A healer who has seen you looks in on you each day until you're mended. The smith pulls bad teeth for 3 coins.
+- Giving herbs to the sick trains your own healing skill, and they work better as it grows. With some skill you can look a sick villager over and tell what it is. A week at a physicians' school (20 coins) teaches a lot.
+- Village works now include sick beds at the chapel: timber, cloth, herbs and bandages. The very ill go to them and mend faster.
+- Friends visit the sick and leave food from their own pantries.
+- When a shopkeeper is too ill to stand, someone from the household minds the counter. If there's nobody at home, a neighbour is hired out of the till.
+- After the flux goes round, the elder has the village boil its water for a year.
+- Animals fall ill too: foot-rot and the scour in goats and sheep, the pip and scaly leg in hens. A sick beast gives no milk or eggs and won't breed. A hungry beast sickens more, and it spreads through the herd. A dose of herbs (from the animal's menu) mends it in a couple of days; left untreated, a young or hungry one can die.
+- Across the realm, every town keeps what care it can: a herb-wife, a herbalist's practice, an infirmary or a hospital, and a few great cities have a physicians' school.
+  - Each needs real healers to staff it, the prosperity to keep it and the crown's money to build it. A hospital also needs a physicians' school in the kingdom.
+  - Towns that have had the sickness build sooner.
+  - Better care shortens an outbreak and slows its spread.
+  - Travelling, you can see a town's physician.
+  - The realm map shows each town's care.
+- SIN's `npc sicken` now takes any illness.
+- Fixed the herdbook saying "a ewe ewe of 3".
+
 History that happened, and the records that keep it (new)
 - A new game now runs the realm itself for decades before you arrive. Choose 30, 100 or 300 years at creation; longer takes longer to set up.
   - Rulers age, die and are succeeded.

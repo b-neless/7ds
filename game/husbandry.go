@@ -133,13 +133,14 @@ func (w *World) husbandryDay() {
 				continue
 			}
 			// mating
-			if p.Sex == 0 && p.Due == 0 && w.grownStock(p) && sd.MateSeason >= 0 && w.Season() == sd.MateSeason {
+			if p.Sex == 0 && p.Due == 0 && w.grownStock(p) && !p.ill(w) && sd.MateSeason >= 0 && w.Season() == sd.MateSeason {
 				if m := w.stockMate(a, stock[kind]); m != nil && w.amb().Chance(0.3*(0.6+0.8*float64(p.Genes.Fertility))) {
 					p.Due, p.Sire = day+sd.Gestation+1, m.Pet.LID
 				}
 			}
 		}
 	}
+	w.stockIllnessDay(stock)
 	w.gilsMarket(stock)
 	w.refreshYoung()
 }
@@ -440,7 +441,7 @@ func (w *World) stockLine(a *Actor) string {
 	case age < 1.5:
 		s = "a young " + what
 	default:
-		s = fmt.Sprintf("%s %s of %d", aOrAn(what), what, int(age))
+		s = fmt.Sprintf("%s of %d", aOrAn(what), int(age))
 	}
 	var line []string
 	if h.Mother != 0 {
@@ -473,6 +474,9 @@ func (w *World) stockLine(a *Actor) string {
 	}
 	if g.Size > 0.72 {
 		line = append(line, "big-boned")
+	}
+	if p.ill(w) {
+		line = append(line, "sick with "+p.illName())
 	}
 	if p.Due != 0 {
 		if p.Kind == PetHen {

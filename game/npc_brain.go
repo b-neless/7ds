@@ -357,7 +357,9 @@ func (w *World) chooseActivity(a *Actor) {
 	case n.Injured:
 		act = w.planHeal(a)
 	case n.Sick.bedridden():
-		act = w.planSleep(a)
+		if act = w.planSickbed(a); act == nil {
+			act = w.planSleep(a)
+		}
 	case n.Needs[NEnergy] < 6 && blk != ActWork:
 		act = w.planSleep(a)
 	case n.Needs[NHunger] < 20 && blk != ActSleep:
@@ -369,6 +371,9 @@ func (w *World) chooseActivity(a *Actor) {
 		if c := w.activeCeremonyFor(a); c != nil {
 			act = w.planCeremony(a, c)
 		}
+	}
+	if act == nil && n.CoverDay == w.dayIndex() && blk != ActSleep {
+		act = w.planStandIn(a)
 	}
 	if act == nil {
 		if v := w.visitFor(a); v != nil && !v.Told || v != nil && w.playerAtHome() {
@@ -494,9 +499,17 @@ func (w *World) reconsider(a *Actor) {
 			return
 		}
 	}
+	// minding a sick neighbour's counter comes before your own work
+	if w.standInShop(a) == nil && cur.Interruptible && cur.Kind != ActSleep && cur.Kind != ActEat && blk != ActSleep && w.coverDue(a) {
+		cur.Done = true
+		return
+	}
 	// schedule changed (e.g. work hours ended)
 	switch cur.Kind {
 	case ActWork:
+		if w.standInShop(a) != nil {
+			break // the shop's hours, not theirs
+		}
 		if w.Weather.Raining() && w.outdoorsFor(a, ActWork) && !w.rainproof(a) && w.BuildingAt(a.Map, a.X, a.Y) == nil {
 			cur.Done = true
 			return
@@ -523,7 +536,7 @@ func (w *World) reconsider(a *Actor) {
 			return
 		}
 	}
-	if n.Sick.bedridden() && cur.Kind != ActSleep && cur.Kind != ActEat {
+	if n.Sick.bedridden() && cur.Kind != ActSleep && cur.Kind != ActEat && cur.Kind != ActHeal {
 		cur.Done = true // too ill to be up
 		return
 	}

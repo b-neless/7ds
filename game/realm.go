@@ -59,6 +59,11 @@ type Settlement struct {
 	ArenaWork   float64 `json:",omitempty"` // a colosseum going up (0..1)
 	ArenaBegun  int     `json:",omitempty"`
 	ArenaPaused bool    `json:",omitempty"`
+	Care        int     `json:",omitempty"` // 0 herb-wife, 1 herbalist, 2 infirmary, 3 hospital (medicine.go)
+	Healers     int     `json:",omitempty"`
+	MedSchool   bool    `json:",omitempty"`
+	PlagueSeen  int     `json:",omitempty"` // the day the last sickness passed
+	HadPlague   bool    `json:",omitempty"`
 }
 
 type War struct {
@@ -122,6 +127,7 @@ type Realm struct {
 	LastDay     int
 	Seeded      bool              `json:",omitempty"` // the companies already famous when play began
 	ArenasSet   bool              `json:",omitempty"`
+	CareSet     bool              `json:",omitempty"`
 	Econ        *Economy          `json:",omitempty"` // markets, merchants and trade runs
 	Passages    []*Passage        `json:",omitempty"` // passages between places
 	Routes      []*Route          `json:",omitempty"` // roads, and what's grown up along them
@@ -766,16 +772,21 @@ func (w *World) realmDayAt(day int) {
 		}
 		s.Prosper = e_clamp(s.Prosper+(target-s.Prosper)*0.02+rng.FRange(-0.8, 0.8), 0, 100)
 		s.worksDay(day, si)
+		w.careDay(day, si, s)
 		growth := (s.Prosper - 40) / 40 * 0.0006
 		if s.Plague > 0 {
 			s.Plague--
-			growth -= 0.008
+			if s.Care >= 2 && s.Plague > 1 && e.Rnd01(day, si, 996) < 0.25*float64(s.Care-1) {
+				s.Plague-- // the infirmary or the hospital shortens it
+			}
+			growth -= 0.008 * careEase(s)
 			if s.Plague == 0 {
+				s.PlagueSeen, s.HadPlague = day, true
 				w.realmNews(day, s, 0.4, HDisaster, fmt.Sprintf("The sickness in %s has passed.", s.Name))
 			}
 			// it spreads along the roads
 			for _, o := range r.Settlements {
-				if o != s && !o.Abandoned && o.Plague == 0 && !o.Home && math.Hypot(float64(o.X-s.X), float64(o.Y-s.Y)) < 9 && rng.Chance(0.012*worksRisk(o)) {
+				if o != s && !o.Abandoned && o.Plague == 0 && !o.Home && math.Hypot(float64(o.X-s.X), float64(o.Y-s.Y)) < 9 && rng.Chance(0.012*worksRisk(o)*careEase(o)) {
 					o.Plague = 8 + rng.Intn(14)
 					w.realmNews(day, o, 0.7, HDisaster, fmt.Sprintf("The sickness spread from %s to %s.", s.Name, o.Name))
 				}
@@ -1400,7 +1411,7 @@ func (w *World) drawRealmMap(g *Game, fb *Img) {
 	}
 	if hover != nil {
 		k := r.K(hover.Kingdom)
-		lines := []string{hover.Name, fmt.Sprintf("a %s of %s", hover.Kind, hover.Kingdom), RBiomeNames[hover.Biome], worksLine(hover)}
+		lines := []string{hover.Name, fmt.Sprintf("a %s of %s", hover.Kind, hover.Kingdom), RBiomeNames[hover.Biome], worksLine(hover), careLine(hover)}
 		if l := arenaLine(hover, k); l != "" {
 			lines = append(lines, l)
 		}

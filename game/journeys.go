@@ -778,6 +778,16 @@ func (w *World) townOptions(g *Game, add func(string, func(*Game) bool), m *Jour
 		}
 		return false
 	})
+	add(fmt.Sprintf("See a physician at the %s", careNames[min(max(s.Care, 0), 3)]), func(g *Game) bool {
+		m.msg = w.TownPhysician(s)
+		return false
+	})
+	if s.MedSchool {
+		add("A week at the school of physicians (20 coins)", func(g *Game) bool {
+			m.msg = w.StudyMedicine(g, s)
+			return false
+		})
+	}
 	add("People you know here", func(g *Game) bool { m.page = 3; return false })
 	add("Book passage on, or home", func(g *Game) bool { m.page = 2; return false })
 }

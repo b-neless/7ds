@@ -107,11 +107,24 @@ func TestLongTermRoutine(t *testing.T) {
 	}
 	for i := 0; i < 60000 && g.routine != nil; i++ {
 		g.Update()
+		if g.routine == nil && strings.HasPrefix(g.routineReport, "Stopped: Danger") && w.Day() < day+2 {
+			// a wolf or a bandit came by: deal with it (here, by fiat) and go back to it
+			for _, b := range w.Actors {
+				if !b.Removed && b.Map == p.Map && dist(p.X, p.Y, b.X, b.Y) <= 12*TS && (b.Mon != nil || b.Kind == KBandit || b.Wild != nil) {
+					b.Removed = true
+				}
+			}
+			left := day + 2 - w.Day()
+			if msg := g.StartRoutine("train", left); msg != "" {
+				t.Fatal(msg)
+			}
+		}
 	}
 	if g.routine != nil {
 		t.Fatal("the routine never finished")
 	}
 	if w.Day() < day+2 {
+		t.Logf("report %q", g.routineReport)
 		t.Fatal("the days didn't pass")
 	}
 	if p.P.Vigor <= vig {
@@ -136,11 +149,20 @@ func TestLongTermRoutine(t *testing.T) {
 		}
 	}
 	p2.Coins = 0
+	day2 := w2.Day()
 	g2.StartRoutine("train", 3)
 	for i := 0; i < 60000 && g2.routine != nil; i++ {
 		g2.Update()
+		if g2.routine == nil && strings.HasPrefix(g2.routineReport, "Stopped: Danger") {
+			for _, b := range w2.Actors {
+				if !b.Removed && b.Map == p2.Map && dist(p2.X, p2.Y, b.X, b.Y) <= 12*TS && (b.Mon != nil || b.Kind == KBandit || b.Wild != nil) {
+					b.Removed = true
+				}
+			}
+			g2.StartRoutine("train", max(1, day2+3-w2.Day()))
+		}
 	}
 	if !strings.Contains(g2.routineReport, "nothing to eat") {
-		t.Fatal("ran on with no food and no money")
+		t.Fatalf("ran on with no food and no money: %q", g2.routineReport)
 	}
 }

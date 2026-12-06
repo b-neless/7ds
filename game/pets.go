@@ -107,28 +107,31 @@ var petSpeciesList = [NumPetKinds]petSpecies{
 
 // Pet is an animal's state; Owner 0 means it is still a stray.
 type Pet struct {
-	Kind      PetKind
-	Coat      int
-	Owner     int
-	PetName   string // the name you gave it ("" until tamed)
-	Trust     float64
-	Affection float64
-	FedDay    int
-	PetDay    int
-	HurtDay   int
-	Gift      ItemID
-	Mode      PetMode
-	StayMap   *Map
-	StayX     float64
-	StayY     float64
-	HomeX     float64 // a stray's haunt
-	HomeY     float64
-	HomeMap   *Map
-	MilkDay   int     // goats: the day she was last milked
-	Loose     bool    // goats: got out and gone looking for food
-	YardX     float64 // goats: where her yard is
-	YardY     float64
-	Shorn     bool // sheep: fleece off (shearing to the autumn regrowth)
+	Kind       PetKind
+	Coat       int
+	Owner      int
+	PetName    string // the name you gave it ("" until tamed)
+	Trust      float64
+	Affection  float64
+	FedDay     int
+	PetDay     int
+	HurtDay    int
+	Gift       ItemID
+	Mode       PetMode
+	StayMap    *Map
+	StayX      float64
+	StayY      float64
+	HomeX      float64 // a stray's haunt
+	HomeY      float64
+	HomeMap    *Map
+	MilkDay    int     // goats: the day she was last milked
+	Loose      bool    // goats: got out and gone looking for food
+	YardX      float64 // goats: where her yard is
+	YardY      float64
+	Shorn      bool  // sheep: fleece off (shearing to the autumn regrowth)
+	Ill        int   // the day (index+1) an illness passes; 0 well (medicine.go)
+	IllK       uint8 // which illness
+	IllTreated bool
 	// farm animals' lines (husbandry.go)
 	Sex       uint8 // 0 female, 1 male
 	Born      int   // day index + 1 (0: grown, age unknown till the herdbook takes it)
@@ -992,6 +995,9 @@ type PetSave struct {
 	Genes     *Genes  `json:",omitempty"`
 	Due       int     `json:",omitempty"`
 	Sire      int     `json:",omitempty"`
+	Ill       int     `json:",omitempty"`
+	IllK      uint8   `json:",omitempty"`
+	IllDosed  bool    `json:",omitempty"`
 }
 
 func (w *World) savePets() []PetSave {
@@ -1002,7 +1008,7 @@ func (w *World) savePets() []PetSave {
 			FedDay: p.FedDay, PetDay: p.PetDay, HurtDay: p.HurtDay, Gift: p.Gift, Mode: p.Mode,
 			Map: a.Map.ID, X: a.X, Y: a.Y, StayX: p.StayX, StayY: p.StayY, HomeX: p.HomeX, HomeY: p.HomeY,
 			MilkDay: p.MilkDay, Loose: p.Loose, YardX: p.YardX, YardY: p.YardY, Shorn: p.Shorn,
-			Sex: p.Sex, Born: p.Born, LID: p.LID, Due: p.Due, Sire: p.Sire}
+			Sex: p.Sex, Born: p.Born, LID: p.LID, Due: p.Due, Sire: p.Sire, Ill: p.Ill, IllK: p.IllK, IllDosed: p.IllTreated}
 		if p.LID != 0 {
 			g := p.Genes
 			s.Genes = &g
@@ -1046,6 +1052,7 @@ func (w *World) loadPets(ps []PetSave) {
 		p.HomeX, p.HomeY = s.HomeX, s.HomeY
 		p.MilkDay, p.Loose, p.YardX, p.YardY, p.Shorn = s.MilkDay, s.Loose, s.YardX, s.YardY, s.Shorn
 		p.Sex, p.Born, p.LID, p.Due, p.Sire = s.Sex, s.Born, s.LID, s.Due, s.Sire
+		p.Ill, p.IllK, p.IllTreated = s.Ill, s.IllK, s.IllDosed
 		if s.Genes != nil {
 			p.Genes = *s.Genes
 		}
@@ -1066,8 +1073,8 @@ func (w *World) loadPets(ps []PetSave) {
 func (w *World) layEgg(a *Actor, since int) {
 	p := a.Pet
 	w.stockOf(a)
-	if p.Sex == 1 || !w.grownStock(p) || w.broody(a) {
-		return // a cockerel, a chick, or a hen sitting on her clutch
+	if p.Sex == 1 || !w.grownStock(p) || w.broody(a) || p.ill(w) {
+		return // a cockerel, a chick, a hen sitting on her clutch, or a sick one
 	}
 	chance := 0.0
 	switch {

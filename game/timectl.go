@@ -94,8 +94,8 @@ func (g *Game) interruptWhy() string {
 		}
 	}
 	if s.interrupts("unwell") && g.watch != nil {
-		if p.P.Sick != nil && !g.watch.sick {
-			return "You're feeling unwell."
+		if p.P.Sick != nil && !g.watch.sick && (p.P.Sick.Kind < 4 || illDef(p.P.Sick.Kind).Bed) {
+			return "You're feeling unwell." // (not for a toothache or a sneeze)
 		}
 		if p.HP < g.watch.hp-p.MaxHP*0.2 || p.P.Injury.Bleed > 0 {
 			return "You're hurt."

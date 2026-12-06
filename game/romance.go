@@ -290,6 +290,9 @@ func (w *World) romanceDay() {
 	frac := w.AgeOf(sp) / lifespan(raceOf(sp))
 	if frac < 0.55 && r.Aff > 60 && len(p.P.Children) < 4 && w.Rng.Chance(0.009) {
 		n.Expecting = 8 * 1440
+		if hash01(fmt.Sprintf("pgsick:%d:%d", sp.ID, w.dayIndex())) < 0.5 {
+			w.Sicken(sp, IllPregnancy, "carrying a child")
+		}
 		w.Toast(firstName(sp.Name)+" has news: you're going to be a parent!", 0xffe0f0)
 		w.ChronicleKind(HBirth, 1, sp.Name+" and "+p.Name+" are expecting a child.", sp.ID, p.ID)
 	}

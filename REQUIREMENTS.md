@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 229, Ongoing 4, Open 2130, Partial 1581.
+Totals: Done 233, Ongoing 4, Open 2128, Partial 1579.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4568,11 +4568,11 @@ Totals: Done 229, Ongoing 4, Open 2130, Partial 1581.
 | LIFE | 89. Lost historical knowledge | Partial | The Archive's books wear and are lost (fast without a keeper); styles and techniques die with the last who knows them; the chronicle (SIN's view) keeps what people may have lost. Libraries don't close yet (TestPrehistoryAndRecords) |
 | LIFE | 90. Historical investigation | Done | At the Archive you can look into your family name, your home, Thistledown, your fighting style, your magic, the chapel's faith and what you've inherited, from real records; some questions have no answer (TestPrehistoryAndRecords) |
 | | **VOLUME XIII — MEDICINE AND HEALTHCARE** | | |
-| LIFE | 91. Regional illness variation | Partial | Illness for people; outbreaks among animals; no contagion model between people yet |
-| LIFE | 92. Physicians | Open |  |
-| LIFE | 93. Healthcare institutions | Partial | Illness for people; outbreaks among animals; no contagion model between people yet |
-| LIFE | 94. Recovery takes time | Open |  |
-| LIFE | 95. Disease balancing | Partial | Illness for people; outbreaks among animals; no contagion model between people yet |
+| LIFE | 91. Regional illness variation | Done | Fevers (fever, wasting fever, the marsh fever caught in marsh and jungle towns and relapsing, the frost cough of the cold lands in winter, sun-sickness in the hot lands in summer), infections (festering wounds), allergies (hay fever in spring), parasites (worms from raw meat), dental problems (toothache; the smith pulls it), chronic conditions (aching joints in the old, eased never cured), injuries (wounds, bleeding, breaks), a mild sickness of early pregnancy, and animal illnesses (foot-rot, the scour, the pip, scaly leg) (TestIllnessKinds, TestLivestockIllness) |
+| LIFE | 92. Physicians | Done | Healers of differing knowledge (Elsie, Brother Aldo, the scholar; towns by their care) examine you, consult their books (and know it after), give game-defined treatments (cleaning wounds, purges, willow bark, herbs, tooth-pulling) for fees, grow with practice, and look in on you daily; you can learn healing yourself (TestHealersExamineAndTreat) |
+| LIFE | 93. Healthcare institutions | Partial | Herbalist practice (Elsie's), sick beds at the chapel as a village work (timber, cloth, herbs, bandages); across the realm herbalists' practices, infirmaries, hospitals and physicians' schools that need real healers, prosperity, a school's knowledge and the crown's money, and ease outbreaks. No hospital or school inside the valley, no recovery shelters for travellers yet (TestInfirmaryAndCare, TestRealmHealthcare) |
+| LIFE | 94. Recovery takes time | Done | Illnesses run for days to a season and festering wounds worsen untreated; the very ill lie in the chapel's sick beds; friends visit and bring food; a sick keeper's counter is minded by the household or a hired neighbour (TestInfirmaryAndCare) |
+| LIFE | 95. Disease balancing | Done | Most of the troubles are mild and curable; great fevers are rare and eased by sanitation and care; the village boils its water after the flux, towns that suffered build infirmaries sooner, and sanitation works improve with wealth (TestFluxLesson, TestRealmHealthcare) |
 | | **VOLUME XIV — LONG-TERM ENVIRONMENTAL CHANGE** | | |
 | LIFE | 96. Dynamic geography | Open |  |
 | LIFE | 97. Permanent environmental consequences | Open |  |

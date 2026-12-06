@@ -505,6 +505,9 @@ func (w *World) births(alive []*Actor, today int) {
 		}
 		if w.Rng.Chance(0.009) {
 			n.Expecting = 8 * 1440
+			if hash01(fmt.Sprintf("pgsick:%d:%d", a.ID, w.dayIndex())) < 0.5 {
+				w.Sicken(a, IllPregnancy, "carrying a child")
+			}
 		}
 	}
 }

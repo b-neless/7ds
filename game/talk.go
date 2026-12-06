@@ -48,6 +48,24 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	if s := w.hopesTalk(npc); s != "" && r.Fam > 10 {
 		add("Ask about their children's future", func() string { return w.hopesTalk(npc) })
 	}
+	if isHealer(npc) && !n.Sick.bedridden() && n.Role != RoleChild {
+		add("Ask them to look at you", func() string {
+			p.P.Patient = npc.ID
+			return w.Examine(npc)
+		})
+		if p.P.Sick != nil || p.P.Injury.Bleed > 0 {
+			add("Ask them to treat you", func() string {
+				p.P.Patient = npc.ID
+				return w.HealerTreat(npc)
+			})
+		}
+	}
+	if n.Role == RoleSmith && p.P.Sick != nil && p.P.Sick.Kind == IllTooth {
+		add("Ask them to pull your bad tooth (3 coins)", func() string { return w.PullTooth(npc) })
+	}
+	if n.Sick != nil && p.P.Skill("healing") >= 5 && !isHealer(npc) {
+		add("Look them over", func() string { return w.LookOver(npc) })
+	}
 	if n.Role == RoleChild && w.AgeOf(npc) >= 6 {
 		add("What do you want to be?", func() string { return w.leaningTalk(npc) })
 	}
@@ -837,6 +855,8 @@ func (w *World) GiveGift(npc *Actor, id ItemID) string {
 		if id == IHerb {
 			strength = 0.2
 		}
+		strength *= 1 + p.P.Skill("healing")/100 // you get better at it
+		p.P.GrowSkill("healing", 1)
 		ill := n.Sick.Name()
 		w.Treat(npc, strength)
 		r.Aff = math.Min(100, r.Aff+12)

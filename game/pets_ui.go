@@ -151,8 +151,12 @@ func (m *PetMenu) Update(g *Game) bool {
 		}
 		return s
 	}
-	m.l.items = []string{"Pet " + p.PetName, feed, mark(PetFollow, "Follow me"), mark(PetStay, "Stay here"), mark(PetHome, "Go home"), "Rename", "Throw a stick", "Done"}
-	m.l.off = []bool{false, food == INone || p.FedDay == w.Day(), false, false, w.petHome() == nil, false, pl.Map.Indoor || !fetches(p), false}
+	dose := "Dose with herbs"
+	if p.ill(w) {
+		dose = "Dose with herbs for " + p.illName()
+	}
+	m.l.items = []string{"Pet " + p.PetName, feed, mark(PetFollow, "Follow me"), mark(PetStay, "Stay here"), mark(PetHome, "Go home"), "Rename", "Throw a stick", dose, "Done"}
+	m.l.off = []bool{false, food == INone || p.FedDay == w.Day(), false, false, w.petHome() == nil, false, pl.Map.Indoor || !fetches(p), !p.ill(w) || p.IllTreated || pl.Inv.Count(IHerb) == 0, false}
 	m.l.x, m.l.y, m.l.w, m.l.rowH = ScreenW/2-112, 192, 224, 13
 	switch m.l.update(g) {
 	case 0:
@@ -173,7 +177,9 @@ func (m *PetMenu) Update(g *Game) bool {
 			return false
 		}
 		return true
-	case 7, -2:
+	case 7:
+		m.msg = w.DoseAnimal(pl, a)
+	case 8, -2:
 		return true
 	}
 	return false
@@ -218,6 +224,14 @@ func (m *PetMenu) Draw(g *Game, fb *Img) {
 	line := y0 + 52
 	if p.HurtDay == w.Day() {
 		fb.Text(tx, line, "Limping after a fight.", e.Hex(0xe09080), 1)
+		line += 12
+	}
+	if p.ill(w) {
+		s := "Sick with " + p.illName() + "."
+		if p.IllTreated {
+			s = "Dosed for " + p.illName() + "; mending."
+		}
+		fb.Text(tx, line, s, e.Hex(0xe0b070), 1)
 		line += 12
 	}
 	if p.Gift != INone {

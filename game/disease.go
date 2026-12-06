@@ -25,15 +25,18 @@ var IllnessNames = []string{"a cold", "a fever", "the wasting fever", "the flux"
 func (s *Illness) Name() string { return IllnessNames[s.Kind] }
 
 // bedridden reports whether this illness keeps someone in bed.
-func (s *Illness) bedridden() bool { return s != nil && (s.Kind > 0 && s.Sev > 0.3) }
+func (s *Illness) bedridden() bool { return s != nil && illDef(s.Kind).Bed && s.Sev > 0.3 }
 
 func (w *World) Sicken(a *Actor, kind int, from string) bool {
 	if a.NPC != nil {
 		n := a.NPC
-		if n.Dead || n.Sick != nil || (n.ImmuneUntil > w.dayIndex() && kind != 3) {
+		if n.Dead || n.Sick != nil || (n.ImmuneUntil > w.dayIndex() && kind != 3 && kind != IllMarsh && illDef(kind).Spread > 0) {
 			return false
 		}
 		n.Sick = w.newIllness(kind, from)
+		if kind == 3 {
+			w.FluxCases = append(w.FluxCases, w.dayIndex()) // the elder keeps count (medicine.go)
+		}
 		ev := w.NewEvent(EvSick, a, nil, w.placeName(a.X, a.Y), 0.35+0.2*float64(kind), false)
 		ev.Text = n.Sick.Name()
 		n.Knows[ev.ID] = true
@@ -46,7 +49,7 @@ func (w *World) Sicken(a *Actor, kind int, from string) bool {
 	}
 	if a.P != nil {
 		p := a.P
-		if p.Sick != nil || (p.ImmuneUntil > w.dayIndex() && kind != 3) {
+		if p.Sick != nil || (p.ImmuneUntil > w.dayIndex() && kind != 3 && kind != IllMarsh && illDef(kind).Spread > 0) {
 			return false
 		}
 		p.Sick = w.newIllness(kind, from)
@@ -58,16 +61,13 @@ func (w *World) Sicken(a *Actor, kind int, from string) bool {
 
 func (w *World) newIllness(kind int, from string) *Illness {
 	s := &Illness{Kind: kind, From: from}
-	switch kind {
-	case 0:
-		s.Days, s.Sev = 3+w.Rng.FRange(0, 3), w.Rng.FRange(0.15, 0.35)
-	case 1:
-		s.Days, s.Sev = 4+w.Rng.FRange(0, 4), w.Rng.FRange(0.35, 0.6)
-	case 3: // the flux: bad water
-		s.Days, s.Sev = 2+w.Rng.FRange(0, 2), w.Rng.FRange(0.3, 0.5)
-	default:
-		s.Days, s.Sev = 8+w.Rng.FRange(0, 7), w.Rng.FRange(0.55, 0.85)
+	d := illDef(kind)
+	if kind < 4 { // the old kinds draw from the shared stream, as they always have
+		s.Days, s.Sev = w.Rng.FRange(d.Days[0], d.Days[1]), w.Rng.FRange(d.Sev[0], d.Sev[1])
+		return s
 	}
+	h := hash01(fmt.Sprintf("ill:%d:%d:%s", kind, w.dayIndex(), from))
+	s.Days, s.Sev = d.Days[0]+h*(d.Days[1]-d.Days[0]), d.Sev[0]+h*(d.Sev[1]-d.Sev[0])
 	return s
 }
 
@@ -164,7 +164,10 @@ func (w *World) diseaseDay() {
 		if s == nil {
 			continue
 		}
-		inf := []float64{0.22, 0.14, 0.2, 0.04}[s.Kind]
+		inf := illDef(s.Kind).Spread
+		if inf <= 0 {
+			continue
+		}
 		for _, b := range people {
 			if b == a || b.NPC.Sick != nil {
 				continue
@@ -222,13 +225,30 @@ func (w *World) diseaseDay() {
 		if s.Treated {
 			s.Days -= 0.5
 		}
-		if !s.Treated && s.Kind > 0 && w.Rng.Chance(0.4) {
+		def := illDef(s.Kind)
+		if s.Kind >= 4 {
+			// the newer troubles run by their own nature, without the shared dice
+			switch {
+			case def.Chronic:
+				s.Days = math.Max(s.Days, 2) // eased, never gone
+				if !s.Treated {
+					s.Sev = math.Min(0.4, s.Sev+0.01)
+				}
+				s.Treated = false
+			case def.Deadly > 0 && !s.Treated && hash01(fmt.Sprintf("worse:%d:%d", a.ID, today)) < 0.4:
+				s.Sev = math.Min(1, s.Sev+0.06)
+			default:
+				s.Sev = math.Max(0, s.Sev-0.03)
+			}
+		} else if !s.Treated && s.Kind > 0 && w.Rng.Chance(0.4) {
 			s.Sev = math.Min(1, s.Sev+0.06)
 		} else {
 			s.Sev = math.Max(0, s.Sev-0.03)
 		}
-		n.Needs[NEnergy] = math.Min(n.Needs[NEnergy], 70)
-		if s.Kind > 0 && !n.Immortal {
+		if s.Kind < 4 || def.Bed || s.Sev > 0.3 {
+			n.Needs[NEnergy] = math.Min(n.Needs[NEnergy], 70)
+		}
+		if def.Deadly > 0 && !n.Immortal {
 			age := w.AgeOf(a)
 			frail := 0.3
 			if age < 8 {
@@ -236,19 +256,27 @@ func (w *World) diseaseDay() {
 			} else if age > 60 {
 				frail = 1 + (age-60)/15
 			}
-			risk := math.Max(0, s.Sev-0.55) * frail * 0.07
-			if s.Kind == 2 {
-				risk *= 1.6
+			risk := math.Max(0, s.Sev-0.55) * frail * 0.07 * def.Deadly
+			die := false
+			if s.Kind < 4 {
+				die = w.Rng.Chance(risk)
+			} else {
+				die = hash01(fmt.Sprintf("die:%d:%d", a.ID, today)) < risk
 			}
-			if w.Rng.Chance(risk) {
+			if die {
 				w.KillActor(a, "of "+s.Name(), nil)
 				w.addGrave(a)
 				continue
 			}
 		}
-		if s.Days <= 0 || s.Sev <= 0 {
+		if (s.Days <= 0 || s.Sev <= 0) && !def.Chronic {
 			n.Sick = nil
-			n.ImmuneUntil = today + 60
+			if s.Kind == IllMarsh && n.MarshRelapse == 0 && hash01(fmt.Sprintf("relapse:%d:%d", a.ID, today)) < 0.5 {
+				n.MarshRelapse = today + 20 + int(hash01(fmt.Sprintf("rl:%d", a.ID))*40)
+			}
+			if def.Spread > 0 {
+				n.ImmuneUntil = today + 60
+			}
 			n.Emo.Happy = math.Min(1, n.Emo.Happy+0.3)
 		}
 	}
@@ -269,10 +297,26 @@ func (w *World) diseaseDay() {
 			if s.Treated {
 				s.Days -= 0.5
 			}
-			if s.Days <= 0 {
+			def := illDef(s.Kind)
+			if def.Chronic {
+				s.Days = math.Max(s.Days, 2)
+				if !s.Treated {
+					s.Sev = math.Min(0.4, s.Sev+0.01)
+				}
+				s.Treated = false
+			} else if def.Deadly > 0 && !s.Treated && s.Kind >= 4 {
+				s.Sev = math.Min(1, s.Sev+0.04) // a festering wound or marsh fever untreated gets worse
+				if s.Sev >= 0.95 && p.HP > 1 {
+					p.HP = math.Max(1, p.HP-p.MaxHP*0.1)
+				}
+			}
+			if s.Days <= 0 && !def.Chronic {
 				pd.Sick = nil
-				if s.Kind != 3 { // the flux leaves no immunity: drink bad water and you'll have it again
+				if s.Kind != 3 && def.Spread > 0 { // the flux leaves no immunity: drink bad water and you'll have it again
 					pd.ImmuneUntil = today + 60
+				}
+				if s.Kind == IllMarsh && pd.MarshRelapse == 0 && hash01(fmt.Sprintf("prelapse:%d", today)) < 0.5 {
+					pd.MarshRelapse = today + 20 + int(hash01(fmt.Sprintf("prl:%d", today))*40)
 				}
 				w.Toast("You feel well again.", 0xa0ffa0)
 			}
@@ -283,12 +327,12 @@ func (w *World) diseaseDay() {
 func (w *World) sourceKind(b *Actor) int {
 	// catch what the household has, else a fever
 	for _, a := range w.Actors {
-		if a.NPC != nil && a.NPC.Sick != nil && a.NPC.Home == b.NPC.Home {
+		if a.NPC != nil && a.NPC.Sick != nil && a.NPC.Home == b.NPC.Home && illDef(a.NPC.Sick.Kind).Spread > 0 {
 			return a.NPC.Sick.Kind
 		}
 	}
 	for _, a := range w.Actors {
-		if a.NPC != nil && a.NPC.Sick != nil {
+		if a.NPC != nil && a.NPC.Sick != nil && illDef(a.NPC.Sick.Kind).Spread > 0 {
 			return a.NPC.Sick.Kind
 		}
 	}

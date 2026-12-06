@@ -1251,6 +1251,7 @@ func (g *Game) UseItem(id ItemID) {
 		w.tasteMood(a, id)
 		a.P.soothe(id)
 		w.drankFrom(a, id)
+		w.rawFoodRisk(a, id)
 		if a.P.Sick != nil && (id == IPotion || id == IHerb) {
 			if id == IPotion {
 				w.Treat(a, 0.45)

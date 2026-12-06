@@ -335,11 +335,13 @@ func (w *World) planMorning(a *Actor) *Activity {
 }
 
 func (w *World) planHeal(a *Actor) *Activity {
-	ch := w.BuildingByKind(BChapel)
-	cot := w.objNamed(ch.Map, "Healing cot")
+	cot := w.freeCot(a)
 	if cot == nil {
-		a.NPC.Injured = false
-		return nil
+		ch := w.BuildingByKind(BChapel)
+		if cot = w.objNamed(ch.Map, "Healing cot"); cot == nil {
+			a.NPC.Injured = false
+			return nil
+		}
 	}
 	return newAct(ActHeal, "seeking a healer", goObj(cot, SpSleep), useTick(AnIdle, HNone, 90, func(w *World, a *Actor, dm float64) {
 		a.Sleeping = true

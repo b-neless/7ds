@@ -39,7 +39,7 @@ func (w *World) goatMilkable(p *Pet) bool {
 	if p.Sex == 1 || p.Born != 0 && !w.grownStock(p) {
 		return false // a billy, or a kid
 	}
-	return p.Kind == PetGoat && p.FedDay > 0 && w.Day()-p.FedDay <= 1 && p.MilkDay != w.Day() && !p.Loose
+	return p.Kind == PetGoat && p.FedDay > 0 && w.Day()-p.FedDay <= 1 && p.MilkDay != w.Day() && !p.Loose && !p.ill(w)
 }
 
 // MilkGoat: a jug of milk, two in the flush of spring and summer.

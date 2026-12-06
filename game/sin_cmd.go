@@ -912,19 +912,15 @@ func init() {
 		c.w.Cure(x)
 		return x.Name + " is healed.", nil
 	})
-	npcSimple("npc sicken", "npc sicken <name> [cold|fever|wasting]", "Make someone ill (it can spread).", func(c *sinCtx, x *Actor, r []string) (string, error) {
+	npcSimple("npc sicken", "npc sicken <name> [cold|fever|wasting|flux|hayfever|wound|worms|tooth|marsh|joints|frost|sun]", "Make someone ill (some illnesses spread).", func(c *sinCtx, x *Actor, r []string) (string, error) {
 		kind := 1
 		if len(r) > 0 {
-			switch strings.ToLower(r[0]) {
-			case "cold":
-				kind = 0
-			case "fever":
-				kind = 1
-			case "wasting", "plague":
-				kind = 2
-			default:
-				return "", errors.New("illness must be cold, fever or wasting")
+			k, ok := map[string]int{"cold": 0, "fever": 1, "wasting": 2, "plague": 2, "flux": 3, "hayfever": IllHayFever, "wound": IllWound,
+				"worms": IllWorms, "tooth": IllTooth, "toothache": IllTooth, "marsh": IllMarsh, "joints": IllJoints, "frost": IllFrost, "sun": IllSun}[strings.ToLower(r[0])]
+			if !ok {
+				return "", errors.New("illness must be cold, fever, wasting, flux, hayfever, wound, worms, tooth, marsh, joints, frost or sun")
 			}
+			kind = k
 		}
 		if x.NPC != nil {
 			x.NPC.ImmuneUntil = 0

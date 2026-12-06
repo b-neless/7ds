@@ -184,7 +184,7 @@ func (w *World) ShopKeeper(b *Building) *Actor {
 		if a.NPC == nil || a.KO || a.Sleeping {
 			continue
 		}
-		if a.NPC.Work == b && a.NPC.Act != nil && a.NPC.Act.Kind == ActWork {
+		if (a.NPC.Work == b || w.standInShop(a) == b) && a.NPC.Act != nil && a.NPC.Act.Kind == ActWork {
 			ox, oy := b.Outside()
 			dx, dy := tileCenter(ox, oy)
 			if w.BuildingAt(a.Map, a.X, a.Y) == b || (a.Map == b.Map && dist(a.X, a.Y, dx, dy) < 3*TS) {
@@ -203,6 +203,9 @@ func (w *World) ShopOf(a *Actor) *Building {
 	n := a.NPC
 	if n.Role == RoleHerbalist {
 		return w.herbShop()
+	}
+	if b := w.standInShop(a); b != nil {
+		return b // minding it for someone who's ill
 	}
 	if n.Work != nil && len(n.Work.StockTarget) > 0 && n.Act != nil && n.Act.Kind == ActWork {
 		return n.Work
@@ -240,6 +243,7 @@ func (w *World) newDay() {
 	w.lifeDay()
 	w.realmDay()
 	w.diseaseDay()
+	w.medicineDay()
 	w.romanceDay()
 	w.bankDay()
 	w.checkDeeds()

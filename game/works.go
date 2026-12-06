@@ -25,6 +25,7 @@ type workDef struct {
 	Needs      map[ItemID]int
 	Anchors    [][2]int // where things go up
 	Build      func(w *World, m *Map, tx, ty int) *Object
+	Exact      bool // indoors: exactly at the anchors, if the floor's clear
 }
 
 var workDefs = []workDef{
@@ -33,28 +34,28 @@ var workDefs = []workDef{
 		func(w *World, m *Map, tx, ty int) *Object {
 			w.lamp(m, tx, ty)
 			return m.Objects[len(m.Objects)-1]
-		}},
+		}, false},
 	{"benches", "Benches by the chapel path", "the chapel-path benches", "The old folk can't manage the chapel hill without a rest on the way.",
 		map[ItemID]int{IWood: 8}, [][2]int{{53, 21}, {53, 24}},
 		func(w *World, m *Map, tx, ty int) *Object {
 			bn := w.put(m, OBench, tx, ty, 2, 1, single(PaintBench(true), 25, 26))
 			bn.addSpot(-12, -2, DirDown, SpSit).addSpot(12, -2, DirDown, SpSit)
 			return bn
-		}},
+		}, false},
 	{"well", "A well for the east lane", "the east-lane well", "The east lane carries every drop from the square. A well of its own would save a lot of backs.",
 		map[ItemID]int{IStone: 16, IWood: 4, IRope: 1}, [][2]int{{86, 47}},
 		func(w *World, m *Map, tx, ty int) *Object {
 			wl := w.put(m, OWell, tx, ty, 2, 1, single(PaintWell(), 26, 60))
 			wl.addSpot(0, 14, DirUp, SpUse)
 			return wl
-		}},
+		}, false},
 	{"shrine", "A wayside shrine", "the wayside shrine", "Travellers on the north road ask for somewhere to stop and say a word for a safe journey.",
 		map[ItemID]int{IStone: 12, ICrystal: 1, IFlowers: 3}, [][2]int{{52, 17}},
 		func(w *World, m *Map, tx, ty int) *Object {
 			o := w.put(m, OShrine, tx, ty, 1, 1, single(PaintShrine(), 12, 40))
 			o.Light, o.LightC, o.Lit = 40, 0xffd080, true
 			return o
-		}},
+		}, false},
 	{"flowers", "Flower beds for the square", "the flower beds", "The square looks bare at the market end. Beds of flowers would cheer the whole village.",
 		map[ItemID]int{IFlowers: 6, ISeeds: 4}, [][2]int{{52, 53}, {55, 53}, {65, 53}, {68, 53}, {58, 54}, {62, 54}},
 		func(w *World, m *Map, tx, ty int) *Object {
@@ -63,7 +64,10 @@ var workDefs = []workDef{
 			f := w.put(m, OFlowers, tx, ty, 0, 0, &Art{Frames: []*Img{PaintFlowers(col, uint32(tx*7+ty), 0), PaintFlowers(col, uint32(tx*7+ty), 1)}, OX: 12, OY: 16})
 			f.AnimRate, f.Flat = 1.2, true
 			return f
-		}},
+		}, false},
+	{"infirmary", "Sick beds at the chapel", "the sick beds", "When the fever comes there's one cot at the chapel and a queue for it. Two more beds would let Brother Aldo keep the very ill where he can watch them.",
+		map[ItemID]int{IWood: 6, ICloth: 4, IHerb: 6, IBandage: 2}, [][2]int{{71, 8}, {72, 10}},
+		infirmaryBuild, true},
 }
 
 // Work is a project's progress.
@@ -202,6 +206,12 @@ func (w *World) finishWork(wk *Work) bool {
 	wk.Done, wk.DoneDay = true, w.dayIndex()
 	wk.Placed = nil
 	for _, an := range d.Anchors {
+		if d.Exact {
+			if w.floorClear(w.Over, an[0], an[1]) && d.Build(w, w.Over, an[0], an[1]) != nil {
+				wk.Placed = append(wk.Placed, an)
+			}
+			continue
+		}
 		if tx, ty, ok := w.freeSpotNear(w.Over, an[0], an[1]); ok {
 			d.Build(w, w.Over, tx, ty)
 			wk.Placed = append(wk.Placed, [2]int{tx, ty})

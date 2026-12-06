@@ -434,6 +434,7 @@ type Object struct {
 	Flat      bool
 	Bld       int
 	Placed    bool   // the player's furniture
+	Infirmary bool   // a sick bed the village raised
 	hay       bool   // a tuft of the hay meadow: its state comes from the date
 	dwell     int    // part of a dwelling out in the country (rebuilt from its record)
 	site      int    // a building site's board (construct.go)
@@ -583,6 +584,8 @@ type World struct {
 	mowCalled      map[*Actor]bool
 	Ceremonies     []*Ceremony
 	Works          []*Work // the village's projects (see works.go)
+	BoilUntil      int     // the village boils its water until this day (medicine.go)
+	FluxCases      []int   // days villagers came down with the flux, this season
 	Visit          *Visit  // a friend's call on the player this evening
 	Meetings       []*Meeting
 	Pilgrim        *Actor           // a foreign pilgrim spending the day here
