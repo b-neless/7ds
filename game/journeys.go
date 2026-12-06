@@ -194,6 +194,11 @@ func (w *World) BookPassage(s *Passage) string {
 	if w.isMinor(p) && pd.Age < 14 {
 		return "Not without your mum or dad, young one."
 	}
+	for _, end := range []*Settlement{w.Realm.S(s.From), w.Realm.S(s.To)} {
+		if roadsShut(end, w.Day()+day-w.dayIndex()) {
+			return fmt.Sprintf("Nothing's going that way: the road at %s is shut (%s). Ask again in a few days.", end.Name, end.RoadsWhy)
+		}
+	}
 	price := s.Price
 	if p.Coins < price {
 		return fmt.Sprintf("It's %d for the seat. Come back when you have it.", price)
@@ -246,6 +251,13 @@ func (g *Game) departureTick() {
 	pd.Booking = nil
 	if pd.Away == "" && s.From != w.Realm.Home().Name || pd.Away != "" && pd.Away != s.From {
 		return
+	}
+	for _, end := range []*Settlement{w.Realm.S(s.From), w.Realm.S(s.To)} {
+		if roadsShut(end, w.Day()) {
+			p.Coins += b.Paid
+			w.Toast(fmt.Sprintf("The %s isn't running: the road at %s is shut (%s). Your fare is returned.", serviceKinds[s.Kind], end.Name, end.RoadsWhy), 0xffc080)
+			return
+		}
 	}
 	if pd.Away == "" {
 		// at home: you have to be at the east road, or near Corin
@@ -583,7 +595,14 @@ func (g *Game) travelDay(j *Journey) string {
 	var parts []string
 	// hold-ups
 	h := hash01(fmt.Sprintf("delay:%d:%d:%d", j.Passage, w.dayIndex(), j.Day))
+	shut := w.Realm.S(j.To)
+	if !roadsShut(shut, w.Day()) {
+		shut = w.Realm.S(j.From)
+	}
 	switch {
+	case roadsShut(shut, w.Day()):
+		j.Delay++
+		parts = append(parts, fmt.Sprintf("The road at %s is shut (%s); the drivers wait while it's cleared.", shut.Name, shut.RoadsWhy))
 	case w.Season() == 3 && h < 0.15:
 		j.Delay++
 		parts = append(parts, "Snow on the road holds you up a day.")

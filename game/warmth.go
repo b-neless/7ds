@@ -14,6 +14,9 @@ import (
 func (w *World) ambientCold(a *Actor) float64 {
 	// degrees of cold pressure per hour, 0 = comfortable
 	c := []float64{0.5, 0, 1.5, 4}[w.Season()]
+	if w.hardWinter() {
+		c += 2 // a hard winter (environment.go)
+	}
 	if w.IsNight() {
 		c += 1.5
 	}

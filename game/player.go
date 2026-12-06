@@ -616,6 +616,9 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 	if l, ok := w.campAction(a, o); ok {
 		return l
 	}
+	if o.Kind == OProp && o.Name == "Village woodshed" {
+		return "Take firewood from the woodshed"
+	}
 	switch o.Kind {
 	case OChair, OStool, OBench, OPew:
 		if o.FreeSpot(SpSit, a) >= 0 {
@@ -872,6 +875,9 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 	if o.Kind == ODig {
 		return w.dig(a, o)
 	}
+	if o.Kind == OProp && o.Name == "Village woodshed" {
+		return w.TakeFirewood(a)
+	}
 	if w.seatedOn(a, o) {
 		return "wait"
 	}
@@ -911,7 +917,9 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		if msg := w.FillFlasks(a, true); msg != "" {
 			w.Toast(msg, 0xa0d0ff)
 		}
-		if p.CanUsed > 0 {
+		if p.CanUsed > 0 && w.wellsLow(o) {
+			w.Toast("The well's low: by the elder's word it's for drinking. Fill the can at the river.", 0xffc080)
+		} else if p.CanUsed > 0 {
 			p.CanUsed = 0
 			w.Toast("You fill the watering can.", 0xa0d0ff)
 		}
@@ -1027,7 +1035,15 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 	case OCrop:
 		if o.Owner == a && o.Stage >= 3 {
 			// your own crop: lift it, and the square is free to sow again
-			msg := w.harvestCrop(a, o.Var)
+			tired := w.soilAt(o) < 0.45
+			msg := w.harvestCrop(a, o.Var, tired)
+			if tired {
+				msg += " A thin crop: the ground's tired."
+			}
+			w.workSoil(o)
+			if s := w.soilWords(o); s != "" && !tired {
+				msg += " " + s
+			}
 			w.RemoveObject(o)
 			w.Sound("pickup", a)
 			return msg

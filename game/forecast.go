@@ -36,6 +36,12 @@ func (w *World) rollOutlook() Outlook {
 	storm := []float64{0.06, 0.12, 0.10, 0.04}[s]
 	fair := []float64{0.30, 0.45, 0.24, 0.30}[s]
 	switch {
+	case s == 1 && w.droughtYear(w.Year()): // a dry summer (environment.go)
+		wet, storm, fair = 0.04, 0.02, 0.72
+	case s == 3 && w.hardWinterYear(w.Year()): // a bitter winter: more snow
+		wet, storm, fair = 0.40, 0.06, 0.2
+	}
+	switch {
 	case r < storm:
 		return OutStormy
 	case r < storm+wet:

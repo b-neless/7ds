@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 233, Ongoing 4, Open 2128, Partial 1579.
+Totals: Done 237, Ongoing 4, Open 2124, Partial 1579.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4574,10 +4574,10 @@ Totals: Done 233, Ongoing 4, Open 2128, Partial 1579.
 | LIFE | 94. Recovery takes time | Done | Illnesses run for days to a season and festering wounds worsen untreated; the very ill lie in the chapel's sick beds; friends visit and bring food; a sick keeper's counter is minded by the household or a hired neighbour (TestInfirmaryAndCare) |
 | LIFE | 95. Disease balancing | Done | Most of the troubles are mild and curable; great fevers are rare and eased by sanitation and care; the village boils its water after the flux, towns that suffered build infirmaries sooner, and sanitation works improve with wealth (TestFluxLesson, TestRealmHealthcare) |
 | | **VOLUME XIV — LONG-TERM ENVIRONMENTAL CHANGE** | | |
-| LIFE | 96. Dynamic geography | Open |  |
-| LIFE | 97. Permanent environmental consequences | Open |  |
-| LIFE | 98. Community adaptation | Open |  |
-| LIFE | 99. Natural disaster rarity | Open |  |
+| LIFE | 96. Dynamic geography | Done | In the valley: floods and great floods, a river bank that moves, droughts, regrowth over untended fields, tired soil and hard winters. Across the realm: floods, rivers changing course, coastal erosion, regional droughts, landslides, avalanches, eruptions, earthquakes, tired soil, severe winters and forest over abandoned places, each only where the land allows (TestSoilTiresAndRests, TestDroughtAndCistern, TestHardWinterAndWoodshed, TestGreatFloodMovesTheRiver, TestFieldsGoWild, TestRealmEnvironment) |
+| LIFE | 97. Permanent environmental consequences | Done | The scoured meadow stays river; scrub and young trees stay; a moved river takes the ford and shuts the roads until a bridge is built; landslides and avalanches shut roads (holding up passages, trade and travellers) until cleared; ash buries land for good; a town that loses ground moves inland; forest covers abandoned fields; nothing resets (TestGreatFloodMovesTheRiver, TestFieldsGoWild, TestRealmEnvironment, TestRoadsShut) |
+| LIFE | 98. Community adaptation | Done | Repairs after damage, then building against the next time: levees, raised houses, sea walls, cisterns, storehouses, braced timber, roads cut round slopes, resting fields, moving inland. In the valley, Gil's rotation and the cistern, woodshed and flood bank works, which hard times put first (TestSoilTiresAndRests, TestDroughtAndCistern, TestHardWinterAndWoodshed, TestGreatFloodMovesTheRiver, TestRealmEnvironment) |
+| LIFE | 99. Natural disaster rarity | Done | Every hazard has fixed odds by day, season and land, or by the year itself; nothing builds up over quiet years; most places come through a century (TestRealmEnvironment) |
 | | **VOLUME XV — POLITICS, LAND AND FOUNDING CIVILISATIONS** | | |
 | LIFE | 100. Political freedom | Open |  |
 | LIFE | 101. Government variation | Open |  |

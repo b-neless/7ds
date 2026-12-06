@@ -135,7 +135,11 @@ func (w *World) diseaseDay() {
 	// colds in the cold half of the year
 	if s := w.Season(); s == 2 || s == 3 {
 		for _, a := range people {
-			if w.Rng.Chance(0.006) {
+			cold := 0.006
+			if w.hardWinter() {
+				cold *= 1.8
+			}
+			if w.Rng.Chance(cold) {
 				w.Sicken(a, 0, "the cold weather")
 			}
 		}

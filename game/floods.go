@@ -57,6 +57,10 @@ func (w *World) floodTick() {
 	if w.Season() == 0 && w.Weather.Rain >= 0.7 {
 		w.floodRain++
 	}
+	if w.flooding() && w.greatFloodRain() && !w.env().GreatNow {
+		w.env().GreatNow = true // twice the soaking: a great flood (environment.go)
+		w.PostNotice("Day " + itoa(w.Day()) + ": The Wend is higher than anyone living has seen it.")
+	}
 	switch {
 	case !w.flooding() && w.floodRain >= floodRainNeeded && w.Season() == 0:
 		w.FloodUntil = day + floodDays
@@ -67,6 +71,10 @@ func (w *World) floodTick() {
 		if w.drain(floodRate) == 0 {
 			w.FloodUntil = 0
 			w.Toast("The Wend has gone back to its bed. The meadows are mud and drowned grass.", 0xb0c8d8)
+			if w.env().GreatNow {
+				w.env().GreatNow = false
+				w.scourBanks()
+			}
 		}
 		return
 	}

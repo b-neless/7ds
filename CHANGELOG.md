@@ -44,6 +44,31 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+The land changes, and people learn (new)
+- The soil gives with every harvest. The same crop twice running takes more out of it; beans put some back; manure and a fallow season restore it. Tired ground grows slowly and gives thin crops, and harvesting from it tells you so.
+- When Gil's fields tire, he starts resting half of them each year, turn and turn about.
+- Some summers are droughts and some winters are hard. The year decides; nothing comes because it has been quiet a while.
+  - In a drought the rain all but stops and unwatered crops stand still. The wells are kept for drinking, so fill your can at the river. Gil's field suffers unless there's a cistern.
+  - A hard winter is colder, snowier and brings more colds.
+  - People talk about both.
+- Hard times teach the village what to build, and those works come first:
+  - after a drought, a rain cistern by the square whose water is for the gardens too;
+  - after a hard winter, a woodshed by the woodcutter's that Dorrin fills each autumn, which anyone can take firewood from;
+  - after a great flood, a flood bank. A great flood is twice the soaking of an ordinary one; when it goes down the Wend keeps the lowest meadow by the shallows as river, for good. Behind the bank only the margin floods, and the river takes no more.
+- A farm nobody works goes to scrub after a year, and to young trees after a few more.
+- All of it survives a save.
+- Across the realm, the land has its own hazards:
+  - spring floods by water and rivers, and a great flood can move a river and its ford, shutting the roads until a new bridge is built;
+  - winter gales wear away the coast, and a town that loses enough moves inland;
+  - regional droughts and hard winters;
+  - landslides on hill and mountain roads, and avalanches in mountain winters;
+  - rare earthquakes in the mountains, and eruptions by the ashlands whose ash buries the land for good;
+  - soil worn out by many mouths.
+- Each town rebuilds and then builds against the next time: levees, houses on posts, a sea wall, cisterns, storehouses, braced timber, a new road round the slope, or resting fields. The next disaster of that kind does less harm.
+- A shut road holds up passages (your fare comes back), trade runs and travellers on the way.
+- Forest grows back over the fields of places long abandoned.
+- The realm map shows each town's roads, rebuilding and defences.
+
 Medicine and healthcare (new)
 - People now get the ordinary troubles as well as colds and fevers. Each runs its own course:
   - hay fever in spring;

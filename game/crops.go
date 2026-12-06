@@ -169,7 +169,7 @@ func paintNewCrop(m *Img, kind, stage int) bool {
 }
 
 // harvestCrop: what one of your crops gives.
-func (w *World) harvestCrop(a *Actor, kind int) string {
+func (w *World) harvestCrop(a *Actor, kind int, poor bool) string {
 	d, ok := cropDefs[kind]
 	if !ok {
 		d = cropDefs[1]
@@ -179,6 +179,9 @@ func (w *World) harvestCrop(a *Actor, kind int) string {
 		id = []ItemID{ICarrot, ICabbage}[w.amb().Intn(2)]
 	}
 	n := d.Min + w.amb().Intn(d.Max-d.Min+1)
+	if poor && n > 1 {
+		n-- // tired ground (environment.go)
+	}
 	a.Inv.Add(id, n)
 	if kind == 2 {
 		a.P.GrowSkill("farming", 1)

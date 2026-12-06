@@ -1199,6 +1199,15 @@ func (w *World) magicTalk(npc *Actor) string {
 }
 
 func (w *World) weatherTalk() string {
+	if w.inDrought() {
+		if w.cisternBuilt() {
+			return "Not a drop in weeks. Thank goodness for the cistern; we'd have lost the crops."
+		}
+		return "Not a drop in weeks. The wells are for drinking, and the gardens are cracking."
+	}
+	if w.hardWinter() {
+		return "A hard winter, this. The worst in years. Look in on the old folk."
+	}
 	s := SeasonNames[w.Season()]
 	k := "clear"
 	if w.Weather != nil {

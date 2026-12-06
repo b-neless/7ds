@@ -199,6 +199,7 @@ func (w *World) makes(s *Settlement, g string) float64 {
 		default:
 			base += 0.65
 		}
+		base *= w.envGrain(s, w.realmToday) // drought, tired soil (realm_env.go)
 	}
 	if g == "grain" || g == "fish" {
 		return base * float64(s.Pop) / 100 * (0.8 + 0.4*s.Prosper/100)
@@ -357,7 +358,11 @@ func (w *World) nearestThriving(s *Settlement) *Settlement {
 }
 
 func (r *Realm) roadDays(a, b *Settlement) int {
-	return max(1, int(math.Hypot(float64(a.X-b.X), float64(a.Y-b.Y))/5))
+	d := max(1, int(math.Hypot(float64(a.X-b.X), float64(a.Y-b.Y))/5))
+	if a.adapted(AdRoad) || b.adapted(AdRoad) {
+		d++ // the new road goes the long way round the slope
+	}
+	return d
 }
 
 // tradeRunsDay: runs arrive and sell; idle merchants set out.
@@ -366,6 +371,10 @@ func (w *World) tradeRunsDay(day int, rng *e.Rand) {
 	r := w.Realm
 	for _, run := range ec.Runs {
 		if run.Done || day < run.Arrive {
+			continue
+		}
+		if roadsShut(r.S(run.From), day) || roadsShut(r.S(run.To), day) {
+			run.Arrive = day + 1 // waiting for the road to open (realm_env.go)
 			continue
 		}
 		w.finishRun(run, day, rng)
@@ -427,6 +436,9 @@ func (w *World) merchantBusy(mer *Merchant) bool {
 func (w *World) startRun(mer *Merchant, from, to *Settlement, g string, day, stake int) *TradeRun {
 	ec := w.Realm.Econ
 	r := w.Realm
+	if roadsShut(from, day) || roadsShut(to, day) {
+		return nil // the roads are shut
+	}
 	m := ec.Markets[from.Name]
 	qty := math.Min(20+float64(from.Pop)/100*3, m.Stock[g]*0.5)
 	cost := qty * m.Price[g]

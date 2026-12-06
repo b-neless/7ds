@@ -64,6 +64,19 @@ type Settlement struct {
 	MedSchool   bool    `json:",omitempty"`
 	PlagueSeen  int     `json:",omitempty"` // the day the last sickness passed
 	HadPlague   bool    `json:",omitempty"`
+	Adapt       int     `json:",omitempty"` // what it has built against hazards (realm_env.go)
+	Damage      float64 `json:",omitempty"` // still to rebuild
+	Lesson      string  `json:",omitempty"` // the trouble it's rebuilding from
+	Eroded      float64 `json:",omitempty"`
+	Lost        int     `json:",omitempty"` // rows the sea has taken
+	Slides      int     `json:",omitempty"`
+	RoadsShut   int     `json:",omitempty"` // day its roads open again
+	RoadsWhy    string  `json:",omitempty"`
+	RiverMoved  int     `json:",omitempty"`
+	SoilUse     float64 `json:",omitempty"` // how tired its fields are
+	Left        bool    `json:",omitempty"` // abandoned, and since when
+	LeftDay     int     `json:",omitempty"`
+	Regrown     bool    `json:",omitempty"`
 }
 
 type War struct {
@@ -596,6 +609,7 @@ func (w *World) realmDayAt(day int) {
 		w.seedParties(day)
 	}
 	rng := w.realmRand(day)
+	w.realmToday = day
 	yearDays := float64(DaysPerYear)
 	w.arenaDay(day, w.realmRand(day*7+3))
 	w.econDay(day, w.realmRand(day*11+5))
@@ -759,6 +773,9 @@ func (w *World) realmDayAt(day int) {
 	// towns: prosperity, growth, plague, abandonment
 	home := r.Home()
 	for si, s := range r.Settlements {
+		if s.Abandoned && !s.Home {
+			w.realmEnvDay(day, si, s) // forest coming back over the fields
+		}
 		if s.Abandoned || s.Home {
 			continue
 		}
@@ -773,6 +790,7 @@ func (w *World) realmDayAt(day int) {
 		s.Prosper = e_clamp(s.Prosper+(target-s.Prosper)*0.02+rng.FRange(-0.8, 0.8), 0, 100)
 		s.worksDay(day, si)
 		w.careDay(day, si, s)
+		w.realmEnvDay(day, si, s)
 		growth := (s.Prosper - 40) / 40 * 0.0006
 		if s.Plague > 0 {
 			s.Plague--
@@ -817,6 +835,7 @@ func (w *World) realmDayAt(day int) {
 			w.realmNews(day, s, 0.5, HFounding, fmt.Sprintf("%s has become a city, with walls of its own.", s.Name))
 		case s.Pop < 12:
 			s.Abandoned = true
+			s.Left, s.LeftDay = true, day
 			w.realmNews(day, s, 0.45, HDisaster, fmt.Sprintf("The last families left %s. It stands empty.", s.Name))
 			r.computeOwners()
 		}
@@ -1412,6 +1431,9 @@ func (w *World) drawRealmMap(g *Game, fb *Img) {
 	if hover != nil {
 		k := r.K(hover.Kingdom)
 		lines := []string{hover.Name, fmt.Sprintf("a %s of %s", hover.Kind, hover.Kingdom), RBiomeNames[hover.Biome], worksLine(hover), careLine(hover)}
+		if l := envLine(hover, w.Day()); l != "" {
+			lines = append(lines, l)
+		}
 		if l := arenaLine(hover, k); l != "" {
 			lines = append(lines, l)
 		}

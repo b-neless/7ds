@@ -609,8 +609,8 @@ func (w *World) farmerLoop(_ *World, a *Actor) []*Step {
 	}
 	var crops []*Object
 	for _, o := range w.Over.Objects {
-		if o.Kind == OCrop && !o.Hidden && !o.Planted {
-			crops = append(crops, o) // Gil's field, not other folk's sowing
+		if o.Kind == OCrop && !o.Hidden && !o.Planted && !w.fallowRow(o) {
+			crops = append(crops, o) // Gil's field, not other folk's sowing (and not resting)
 		}
 	}
 	crate := w.objNamedKind(w.Over, OCrate, 32, 59)
@@ -651,11 +651,17 @@ func (w *World) farmerLoop(_ *World, a *Actor) []*Step {
 				}
 				c.Stage, c.Growth = 0, 0
 				c.Art = cropArt(c.Var, 0)
+				n := 2
+				if w.soilAt(c) < 0.45 {
+					n = 1 // tired ground
+				}
+				w.workSoil(c)
+				c.Fed = false
 				if crate != nil {
 					if c.Var == 0 {
-						crate.Items[IWheat] += 2
+						crate.Items[IWheat] += n
 					} else {
-						crate.Items[[]ItemID{ICarrot, ICabbage}[w.Rng.Intn(2)]] += 2
+						crate.Items[[]ItemID{ICarrot, ICabbage}[w.Rng.Intn(2)]] += n
 					}
 				}
 				return true

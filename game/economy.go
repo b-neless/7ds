@@ -310,16 +310,28 @@ func (w *World) newDay() {
 			a.NPC.decayMemories()
 		}
 	}
+	w.envDay()
 	for _, m := range w.MapList {
 		for _, o := range m.Objects {
 			if o.Kind == OCrop && !o.Hidden {
 				if w.Season() == 3 {
 					continue // nothing grows under the snow
 				}
+				if w.fallowRow(o) {
+					o.Lit = false
+					continue // resting this year
+				}
 				grow := 0.35
+				if w.inDrought() {
+					grow = 0.08 // nothing grows unwatered in a drought
+				}
 				if o.Lit || w.Weather.Raining() {
 					grow = 1
+					if w.inDrought() && !o.Planted && !w.cisternBuilt() {
+						grow = 0.5 // the farm well can't spare enough for the whole field
+					}
 				}
+				grow *= w.soilGrowth(o)
 				if o.Planted {
 					grow *= cropSpeed(o.Var)
 				}
