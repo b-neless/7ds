@@ -631,6 +631,57 @@ func (w *World) furnishHouse(m *Map, b *Building, beds [][3]int, sx, sy, px, py,
 	w.wallLamp(m, b.X+1, b.Y+b.H-2)
 	r := w.put(m, ORug, tx, ty-1, 0, 0, single(PaintRug(blanket, 54, 30), 27, 28))
 	r.Flat = true
+	w.furnishMore(m, b)
+}
+
+// furnishMore: the rest of a family's things, along the back wall where
+// there's room and no way is blocked: a washstand they wash at
+// (npc_body.go), a chest of linen and spare clothes, and a shelf of
+// crockery.
+func (w *World) furnishMore(m *Map, b *Building) {
+	free := func(tx, ty int) bool {
+		if !b.Inside(tx, ty) || !m.Walkable(tx, ty) || w.objAtTile(m, tx, ty) != nil {
+			return false
+		}
+		for i := range b.Doors {
+			dx, dy := b.DoorTile(i)
+			if abs(tx-dx) <= 1 && ty >= dy-2 {
+				return false // the way in stays clear
+			}
+		}
+		// never wall off a neighbour: the tiles either side stay open or wall
+		for _, d := range [][2]int{{0, 1}} {
+			if nx, ny := tx+d[0], ty+d[1]; b.Inside(nx, ny) && w.objAtTile(m, nx, ny) != nil && !w.objAtTile(m, nx, ny).Flat {
+				return false
+			}
+		}
+		return true
+	}
+	var spots [][2]int
+	ty := b.Y + 2 // the back wall's row
+	for tx := b.X + 1; tx < b.X+b.W-1; tx++ {
+		if free(tx, ty) && (len(spots) == 0 || tx-spots[len(spots)-1][0] >= 2) {
+			spots = append(spots, [2]int{tx, ty})
+		}
+	}
+	put := []func(tx, ty int){
+		func(tx, ty int) {
+			o := w.put(m, OWashstand, tx, ty, 1, 1, single(PaintWashstand(), 11, 33))
+			o.useBelow()
+		},
+		func(tx, ty int) {
+			w.container(m, OChest, tx, ty, PaintChest(), map[ItemID]int{ICloth: 2})
+		},
+		func(tx, ty int) {
+			o := w.put(m, OShelf, tx, ty, 1, 1, single(PaintShelf(0, uint32(tx*31+ty)), 17, 57))
+			o.useBelow()
+		},
+	}
+	for i, sp := range spots {
+		if i < len(put) {
+			put[i](sp[0], sp[1])
+		}
+	}
 }
 
 // ---------------------------------------------------------------------------

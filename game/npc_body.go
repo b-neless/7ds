@@ -114,6 +114,12 @@ func (w *World) planDrink(a *Actor) *Activity {
 		}
 		return true
 	}
+	if x, y, ok := w.nearBank(a, 15); ok && w.Season() != 3 {
+		// the river's nearer than any well: a drink from it
+		act := newAct(ActEat, "a drink at the river", goTo(w.Over, x, y), use(AnDrink, HNone, 3, drunk))
+		act.Until = w.Clock + 40
+		return act
+	}
 	if a.Map == w.Over {
 		if well := w.nearestWell(a); well != nil && dist(well.X, well.Y, a.X, a.Y) < 30*TS {
 			act := newAct(ActEat, "a drink at the well", goObj(well, SpUse), use(AnDrink, HNone, 3, drunk))
@@ -188,6 +194,11 @@ func (w *World) planWash(a *Actor) *Activity {
 			}
 		}
 	}
+	if x, y, ok := w.nearBank(a, 15); ok && w.Season() != 3 {
+		act := newAct(ActRelax, label+" in the river", goTo(w.Over, x, y), use(AnDrink, HNone, 8, washed))
+		act.Until = w.Clock + 50
+		return act
+	}
 	if well := w.villageWell(a); well != nil {
 		act := newAct(ActRelax, label+" at the well", goObj(well, SpUse), useTick(AnDrink, HNone, 6, func(w *World, a *Actor, dm float64) {
 			if w.amb().Chance(dm * 0.4) {
@@ -215,4 +226,31 @@ func (w *World) villageWell(a *Actor) *Object {
 		}
 	}
 	return nil
+}
+
+// nearBank: the nearest spot on the river's edge, if it's within reach
+// (tiles) and nearer than the nearest well; out of doors on the valley
+// floor only.
+func (w *World) nearBank(a *Actor, reach int) (float64, float64, bool) {
+	if a.Map != w.Over {
+		return 0, 0, false
+	}
+	m := w.Over
+	sx, sy := a.TileXY()
+	best, bd := -1, reach+1
+	banks := w.paddleBanks()
+	for k, b := range banks {
+		d := abs(b.bx-sx) + abs(b.by-sy)
+		if d < bd && m.At(b.wx, b.wy) == TWater && m.Walkable(b.bx, b.by) {
+			best, bd = k, d
+		}
+	}
+	if best < 0 {
+		return 0, 0, false
+	}
+	if well := w.nearestWell(a); well != nil && int(dist(well.X, well.Y, a.X, a.Y)/TS) <= bd {
+		return 0, 0, false // the well's as near
+	}
+	x, y := tileCenter(banks[best].bx, banks[best].by)
+	return x, y, true
 }

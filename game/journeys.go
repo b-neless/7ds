@@ -45,6 +45,7 @@ type Passage struct {
 type Booking struct {
 	Passage, Day int
 	Paid         int
+	Guardian     int `json:",omitempty"` // the parent who's taking a child along (and paid)
 }
 
 // Journey: on the road.
@@ -191,8 +192,17 @@ func (w *World) BookPassage(s *Passage) string {
 	if w.seatsLeft(s, day) <= 0 {
 		return "Full on the next one, I'm afraid. Try the one after."
 	}
+	guardian := (*Actor)(nil)
 	if w.isMinor(p) && pd.Age < 14 {
-		return "Not without your mum or dad, young one."
+		if pd.Escort != 0 {
+			guardian = w.actorByID(pd.Escort) // already with you, away from home
+		} else {
+			g, why := w.willingGuardian(p, 2*s.Price)
+			if g == nil {
+				return why
+			}
+			guardian = g
+		}
 	}
 	for _, end := range []*Settlement{w.Realm.S(s.From), w.Realm.S(s.To)} {
 		if roadsShut(end, w.Day()+day-w.dayIndex()) {
@@ -200,6 +210,21 @@ func (w *World) BookPassage(s *Passage) string {
 		}
 	}
 	price := s.Price
+	if guardian != nil {
+		// two seats, and the parent pays for both
+		if w.seatsLeft(s, day) < 2 {
+			return "There's only the one seat left, and you can't go alone."
+		}
+		if guardian.Coins < 2*price {
+			return fmt.Sprintf("%s says it's too dear just now: %d for the two seats.", firstName(guardian.Name), 2*price)
+		}
+		guardian.Coins -= 2 * price
+		if op := w.ByName[s.Operator]; op != nil {
+			op.Coins += 2 * price
+		}
+		pd.Booking = &Booking{Passage: s.ID, Day: day, Paid: 2 * price, Guardian: guardian.ID}
+		return fmt.Sprintf("%s will take you: two seats on the %s to %s, leaving %s at %s.", firstName(guardian.Name), serviceKinds[s.Kind], s.To, w.whenDay(day), clockWord(s.Hour))
+	}
 	if p.Coins < price {
 		return fmt.Sprintf("It's %d for the seat. Come back when you have it.", price)
 	}
@@ -252,9 +277,27 @@ func (g *Game) departureTick() {
 	if pd.Away == "" && s.From != w.Realm.Home().Name || pd.Away != "" && pd.Away != s.From {
 		return
 	}
+	var guardian *Actor
+	if b.Guardian != 0 && pd.Escort == 0 {
+		guardian = w.actorByID(b.Guardian)
+		if guardian == nil || guardian.NPC == nil || guardian.NPC.Dead || guardian.Removed || guardian.NPC.Sick.bedridden() {
+			if guardian != nil {
+				guardian.Coins += b.Paid
+			}
+			w.Toast("Your parent can't come after all, and you can't go alone. The fares are returned.", 0xffc080)
+			return
+		}
+	}
+	refund := func() {
+		if guardian != nil {
+			guardian.Coins += b.Paid
+		} else {
+			p.Coins += b.Paid
+		}
+	}
 	for _, end := range []*Settlement{w.Realm.S(s.From), w.Realm.S(s.To)} {
 		if roadsShut(end, w.Day()) {
-			p.Coins += b.Paid
+			refund()
 			w.Toast(fmt.Sprintf("The %s isn't running: the road at %s is shut (%s). Your fare is returned.", serviceKinds[s.Kind], end.Name, end.RoadsWhy), 0xffc080)
 			return
 		}
@@ -272,6 +315,15 @@ func (g *Game) departureTick() {
 		}
 	}
 	w.beginJourney(s)
+	if guardian != nil {
+		// they come along: out of the valley with you until you're home
+		guardian.NPC.Escorting = true
+		guardian.NPC.Act, guardian.Path = nil, nil
+		guardian.Removed = true
+		pd.Escort = guardian.ID
+		pd.Journey.Passengers = append([]int{guardian.ID}, pd.Journey.Passengers...)
+		pd.Journey.Log = append(pd.Journey.Log, firstName(guardian.Name)+" is with you.")
+	}
 	if !g.UI.TopIs("journey") {
 		g.UI.open(&JourneyMenu{})
 	}
@@ -315,6 +367,35 @@ func (w *World) homeAgain() {
 	p.Invisible = 0
 	x, y := tileCenter(OverW-6, 45)
 	w.Teleport(p, w.Over, x, y)
+	if g := w.actorByID(p.P.Escort); g != nil && g.NPC != nil {
+		// home together
+		g.NPC.Escorting = false
+		g.Removed = false
+		w.Teleport(g, w.Over, x+TS, y)
+	}
+	p.P.Escort = 0
+}
+
+// willingGuardian: a parent who'd take a young child on a journey, and
+// pay for both; or why not.
+func (w *World) willingGuardian(p *Actor, cost int) (*Actor, string) {
+	var best *Actor
+	for _, id := range p.P.Parents {
+		a := w.actorByID(id)
+		if a == nil || a.NPC == nil || a.NPC.Dead || a.Removed || a.NPC.Jailed || a.NPC.Sick.bedridden() {
+			continue
+		}
+		if best == nil || a.Coins > best.Coins {
+			best = a
+		}
+	}
+	if best == nil {
+		return nil, "Not without your mum or dad, young one."
+	}
+	if best.Coins < cost {
+		return nil, fmt.Sprintf("%s says it's too dear just now: %d for the two seats.", firstName(best.Name), cost)
+	}
+	return best, ""
 }
 
 // travellerFor: someone on this departure. Known travellers from these

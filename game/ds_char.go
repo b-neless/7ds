@@ -383,11 +383,8 @@ func chibiTorso(img *Img, l *Look, dir, cx, tw, tx0, tx1, sy, hipY, feet int, c1
 		}
 	}
 	switch l.Top {
-	case TopTunic, TopSmock:
+	case TopTunic:
 		belt := e.Hex(0x6a4428)
-		if l.Top == TopSmock {
-			belt = e.Shade(main, 0.75)
-		}
 		img.FillRect(tx0, hipY-1, tw, 1, belt)
 		if !side {
 			img.Set(cx, hipY-1, e.Hex(0xd8b048))
@@ -405,7 +402,7 @@ func chibiTorso(img *Img, l *Look, dir, cx, tw, tx0, tx1, sy, hipY, feet int, c1
 		if dir == DirUp {
 			img.FillRect(tx0, sy+1, tw, hipY-sy, vc)
 		}
-	case TopApron:
+	case TopApron, TopSmock: // (the hand-drawn standing set draws a smock as an apron too)
 		if dir != DirUp {
 			ac := c2
 			w := tw - 2

@@ -3,6 +3,7 @@ package game
 import (
 	"fmt"
 	"math"
+	"sort"
 	"strings"
 
 	e "github.com/b-neless/7ds/engine"
@@ -218,7 +219,11 @@ func (w *World) leaveDwelling(d *Dwelling, a *Actor, how string) {
 func (w *World) dwellingSite(a *Actor) (int, int, bool) {
 	m := w.Over
 	r := e.NewRand(uint64(a.ID)*0x9e3779b97f4a7c15 + uint64(w.dayIndex()))
-	bestScore, bx, by := -1.0, 0, 0
+	type site struct {
+		x, y  int
+		score float64
+	}
+	var sites []site
 	taken := w.grid().taken
 	for tries := 0; tries < 400; tries++ {
 		tx, ty := 4+r.Intn(m.W-8), 4+r.Intn(m.H-8)
@@ -250,11 +255,30 @@ func (w *World) dwellingSite(a *Actor) (int, int, bool) {
 		if w.waterWithin(tx, ty, 10) {
 			score += 8
 		}
-		if score > bestScore {
-			bestScore, bx, by = score, tx, ty
+		// apart, but not so far they can't walk in for work, market and
+		// chapel
+		if dv := math.Hypot(float64(tx)-60, float64(ty)-45.5); dv > 34 {
+			score -= (dv - 34) / 3
+		}
+		if score > 0 {
+			sites = append(sites, site{tx, ty, score})
 		}
 	}
-	return bx, by, bestScore > 0
+	sort.SliceStable(sites, func(i, j int) bool { return sites[i].score > sites[j].score })
+	// the best site they can actually walk to from the village
+	ax, ay := a.TileXY()
+	if a.Map != m {
+		ax, ay = 60, 46
+	}
+	for i, s := range sites {
+		if i >= 6 {
+			break
+		}
+		if w.FindPath(a, m, ax, ay, s.x, s.y, nil) != nil {
+			return s.x, s.y, true
+		}
+	}
+	return 0, 0, false
 }
 
 func (w *World) waterWithin(tx, ty, r int) bool {
@@ -354,14 +378,29 @@ func (w *World) planSettling(a *Actor) *Activity {
 			return true
 		}))
 	}
-	// timber: fell a tree near the site
-	var best *Object
-	bd := 1e9
+	// timber: fell a tree near the site, one they can actually get to
+	// (not across the river or up a crag)
+	var near []*Object
 	for _, o := range w.Over.Objects {
 		if o.Kind == OTree && !o.Hidden && o.Var != 3 {
-			if dd := dist(o.X, o.Y, sx, sy); dd < bd && dd > 2*TS && dd < 12*TS {
-				bd, best = dd, o
+			if dd := dist(o.X, o.Y, sx, sy); dd > 2*TS && dd < 12*TS {
+				near = append(near, o)
 			}
+		}
+	}
+	sort.Slice(near, func(i, j int) bool {
+		return dist(near[i].X, near[i].Y, sx, sy) < dist(near[j].X, near[j].Y, sx, sy)
+	})
+	var best *Object
+	ax, ay := a.TileXY()
+	for i, o := range near {
+		if i >= 8 {
+			break
+		}
+		tx, ty := int(o.X)/TS, int(o.Y+12)/TS
+		if a.Map == w.Over && w.FindPath(a, w.Over, ax, ay, tx, ty, nil) != nil {
+			best = o
+			break
 		}
 	}
 	if best == nil {

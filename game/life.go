@@ -887,6 +887,9 @@ func (w *World) restorePerson(a *Actor, as ActorSave) {
 	if n.Expedition != 0 && !n.Dead {
 		a.Removed = true // away with an expedition
 	}
+	if n.Escorting && !n.Dead {
+		a.Removed = true // on a journey with the player
+	}
 	if n.Away != "" && !n.Dead {
 		a.Removed = true
 		if n.Home != nil {

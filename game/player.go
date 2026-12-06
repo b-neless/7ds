@@ -109,6 +109,7 @@ type PlayerData struct {
 	Journals                                        []int                  `json:",omitempty"` // the journals in your pack, by ID
 	Honours                                         []string               `json:",omitempty"` // titles won
 	Parents                                         [2]int                 `json:",omitempty"` // when you're someone's child
+	Escort                                          int                    `json:",omitempty"` // the parent with you on a journey (journeys.go)
 	Chore                                           string                 `json:",omitempty"` // today's chore, as a child
 	ChoreDay, ChoreBy, ChoreN                       int                    `json:",omitempty"`
 	ChoreDone                                       bool                   `json:",omitempty"`

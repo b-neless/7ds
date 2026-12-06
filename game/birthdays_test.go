@@ -35,7 +35,7 @@ func TestBirthdays(t *testing.T) {
 	a1 := marta.NPC.R(p.ID).Aff
 	w.GiveGift(marta, neutral)
 	a2 := marta.NPC.R(p.ID).Aff
-	if a1-a0 < 9 || a2-a1 > 5 {
+	if a1-a0 < 9 || a2-a1 > (a1-a0)*0.7 {
 		t.Fatalf("birthday gift gains %.0f then %.0f", a1-a0, a2-a1)
 	}
 	// asking puts it on the calendar

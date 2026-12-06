@@ -12,25 +12,31 @@ func TestTimeSkipDevelopsAndPersists(t *testing.T) {
 	for w.Season() == 3 {
 		w.Clock += 1440 // nothing grows under the snow
 	}
+	before := map[*Object]float64{}
+	for _, o := range w.Over.Objects {
+		if o.Kind == OCrop && !o.Hidden {
+			before[o] = o.Growth
+		}
+	}
+	// (some may be harvested meanwhile: count those that grew)
 	growth := func() (float64, *Object) {
-		sum := 0.0
+		grew := 0.0
 		var any *Object
-		for _, o := range w.Over.Objects {
-			if o.Kind == OCrop && !o.Hidden {
-				sum += o.Growth
-				if any == nil && o.Growth > 0 {
+		for o, g := range before {
+			if !o.Hidden && o.Growth > g {
+				grew++
+				if any == nil {
 					any = o
 				}
 			}
 		}
-		return sum, any
+		return grew, any
 	}
 	eco0 := 0
 	if w.Eco != nil {
 		eco0 = w.Eco.Day
 	}
 	chron0 := len(w.History)
-	g0, _ := growth()
 	// wait, and keep waiting when something interrupts, for five days
 	target := w.Clock + 5*1440
 	for i := 0; i < 400000 && w.Clock < target; i++ {
@@ -45,11 +51,11 @@ func TestTimeSkipDevelopsAndPersists(t *testing.T) {
 	if w.dayIndex() < day0+5 {
 		t.Fatalf("five days' waiting reached day %d from %d", w.dayIndex(), day0)
 	}
-	g1, crop := growth()
-	if g1 <= g0 || crop == nil {
-		t.Fatalf("the fields didn't grow while you waited (%.1f to %.1f)", g0, g1)
+	grew, crop := growth()
+	if crop == nil {
+		t.Fatal("the fields didn't grow while you waited")
 	}
-	t.Logf("five days: the fields from %.1f to %.1f, %d chronicle entries", g0, g1, len(w.History)-chron0)
+	t.Logf("five days: %.0f of %d crops grew, %d chronicle entries", grew, len(before), len(w.History)-chron0)
 	if w.Eco != nil && w.Eco.Day <= eco0 {
 		t.Fatal("the animals' days didn't pass")
 	}

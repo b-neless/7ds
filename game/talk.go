@@ -490,6 +490,12 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 		return ""
 	})
 	add("Compliment", func() string { return w.compliment(npc) })
+	if w.canGuide(npc) && r.Aff > -20 && len(w.guideSpots()) > 0 {
+		add("Ask them to show you the way somewhere", func() string {
+			g.UI.open(&GuideMenu{NPC: npc})
+			return ""
+		})
+	}
 	if ballInPack(p) {
 		add("Play catch", func() string { return w.PlayCatch(npc) })
 	}

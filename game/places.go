@@ -203,8 +203,8 @@ func (w *World) ambientAvoid(a *Actor) {
 	if n == nil || a.Sleeping || a.Seat != nil || n.Conv != nil || w.Clock-n.avoidT < 40 {
 		return
 	}
-	if n.Act != nil && (n.Act.Kind == ActWork || n.Act.Kind == ActCeremony || n.Act.Kind == ActFlee || n.Act.Kind == ActRespond) {
-		return
+	if n.Act != nil && (n.Act.Kind == ActWork || n.Act.Kind == ActCeremony || n.Act.Kind == ActFlee || n.Act.Kind == ActRespond || !n.Act.Interruptible) {
+		return // (a promise kept, like guiding someone, isn't dropped for a whiff of smoke)
 	}
 	say := func(lines ...string) {
 		if a.BubbleT <= 0 {

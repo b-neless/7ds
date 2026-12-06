@@ -11,6 +11,18 @@ func TestWashingAtHome(t *testing.T) {
 	cottage := w.buildingNamed("Vacant Cottage")
 	p.Coins = cottagePrice
 	w.BuyCottage(w.ByName["Oswin Pell"])
+	washing := func(w *World, home *Building) int {
+		n := 0
+		for _, m := range w.MapList {
+			for _, o := range m.Objects {
+				if (o.Kind == OWashstand || o.Kind == OBathtub) && home != nil && w.BuildingAt(m, o.X, o.Y) == home {
+					n++
+				}
+			}
+		}
+		return n
+	}
+	had := washing(w, cottage) // it may come with a washstand already
 	stand := placeAtHome(t, w, p, cottage, IWashstandKit)
 	tub := placeAtHome(t, w, p, cottage, IBathtubKit)
 	if stand.Kind != OWashstand || tub.Kind != OBathtub {
@@ -42,23 +54,8 @@ func TestWashingAtHome(t *testing.T) {
 	if err := g.Load(0); err != nil {
 		t.Fatal(err)
 	}
-	n := 0
-	for _, o := range g.W.Over.Objects {
-		if o.Kind == OWashstand || o.Kind == OBathtub {
-			n++
-		}
-	}
-	for _, m := range g.W.MapList {
-		if m == g.W.Over {
-			continue
-		}
-		for _, o := range m.Objects {
-			if o.Kind == OWashstand || o.Kind == OBathtub {
-				n++
-			}
-		}
-	}
-	if n != 2 {
-		t.Fatalf("%d washing things after loading", n)
+	// yours, in your cottage, kept (other homes have their own washstands)
+	if n := washing(g.W, g.W.buildingNamed(cottage.Name)); n != had+2 {
+		t.Fatalf("%d washing things in your cottage after loading, not %d", n, had+2)
 	}
 }

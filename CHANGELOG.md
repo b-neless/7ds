@@ -45,6 +45,11 @@ Living waters (new)
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
 Every item says what it's for (new)
+- Ask a Warden, the woodcutter, a fisher or the farmer to show you the way to one of the valley's out-of-the-way places (the old watchtower, the mine's mouth, the barrows, the woodcutter's cabin, the farm, the chapel): they lead on foot, wait if you fall behind, and are paid a few coins when you're there together (nothing, for a friend).
+- A young child can't travel alone, but a parent will take them: they pay both fares, come along on the road and into town (out of the valley meanwhile), and come home with you.
+- Someone going to live apart picks a spot they can walk to from the village and that isn't a day's tramp from their work, and only fells trees they can reach.
+- Family homes get a washstand (the family really wash at it), a chest of linen and a shelf along the back wall where there's room and no way is blocked.
+- A smock keeps its apron in every gesture, and a coat looks the same standing or moving, so people no longer change clothes when they wave or cry.
 - After an accident a villager now washes their own clothes there and then (at their washstand, or walking down to the village well), and their embarrassment eases once they're clean.
 - The last 29 items whose descriptions only said what they were (an apple, iron ore, a dagger, a helm, a wolf pelt...) now say what they're for in play: what they make, what they do worn or eaten, how they fight. A test keeps every item that way.
 

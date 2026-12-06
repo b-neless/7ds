@@ -451,6 +451,8 @@ func bodyStyle(l *Look) string {
 		return "dress"
 	case TopApron, TopSmock:
 		return "apron"
+	case TopCoat:
+		return "" // no hand-drawn coat: the painted one, standing or moving
 	}
 	return "tunic"
 }
