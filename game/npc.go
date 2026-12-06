@@ -190,6 +190,10 @@ type NPC struct {
 	Patrol      []pt
 	PatrolI     int
 	Greeted     map[int]float64
+	spaceT      float64 // when they asked the player to leave them be
+	spacePush   int     // how often the player kept on at them since
+	workAsk     int     // idle questions while they're at work
+	workAskT    float64 // when the first of them came
 	Tipsy       float64 `json:",omitempty"` // ale in them
 	LookNoted   int     `json:",omitempty"` // the player's new look they've remarked on
 	GestureT    float64 `json:",omitempty"` // when the player's gestures last moved them
@@ -258,6 +262,15 @@ type NPCLife struct {
 	Trade       Role     `json:",omitempty"` // the trade they're learning
 	Craft       float64  `json:",omitempty"` // how far the apprenticeship has got (0..1)
 	Lessons     float64  `json:",omitempty"` // hours of lessons, in tenths
+	Low         float64  `json:",omitempty"` // a low mood that lasts days (0..1)
+	LowWhy      string   `json:",omitempty"` // what brought it on
+	Bright      float64  `json:",omitempty"` // a lasting good mood (0..1)
+	BrightWhy   string   `json:",omitempty"`
+	Uneasy      float64  `json:",omitempty"` // lasting unease after a fright (0..1)
+	UneasyWhy   string   `json:",omitempty"`
+	SatDay      int      `json:",omitempty"` // the day the player last sat with them (+1)
+	HugDay      int      `json:",omitempty"` // the day the player last offered a hug (+1)
+	HugNo       int      `json:",omitempty"` // hugs declined running
 }
 
 // Block is part of a daily schedule.
@@ -406,6 +419,7 @@ func (n *NPC) Remember(w *World, k MemKind, who int, sev float64, note string) *
 	}
 	m := &Memory{Kind: k, Who: who, Day: w.Day(), Sev: sev, Note: note, Str: 1}
 	n.Mem = append(n.Mem, m)
+	n.moodFromMemory(k, who, sev, note)
 	if len(n.Mem) > 40 {
 		sort.Slice(n.Mem, func(i, j int) bool { return n.Mem[i].Str*n.Mem[i].Sev > n.Mem[j].Str*n.Mem[j].Sev })
 		n.Mem = n.Mem[:32]

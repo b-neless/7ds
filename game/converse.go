@@ -375,7 +375,13 @@ func (w *World) converseCore(npc *Actor, said string) (string, string) {
 	// every real exchange makes you a little more familiar
 	r.Fam = math.Min(100, r.Fam+0.6)
 	n.Needs[NSocial] = math.Min(100, n.Needs[NSocial]+1.5)
-	say := func(s string) (string, string) { return w.voice(npc, s, in), "" }
+	thanks := w.spaceThanks(npc, in)
+	say := func(s string) (string, string) {
+		if thanks != "" {
+			s = thanks + " " + s
+		}
+		return w.voice(npc, s, in), ""
+	}
 	if news := w.meetingNews(npc); news != "" {
 		return say(news) // first, about the meeting
 	}
@@ -402,6 +408,16 @@ func (w *World) converseCore(npc *Actor, said string) (string, string) {
 		}
 		r.Aff = math.Max(-100, r.Aff-1)
 		return w.voice(npc, pickStr(w, "Charming. Fine.", "I'm going, I'm going."), in), "#end"
+	}
+	if l, end := w.boundary(npc, in); l != "" {
+		act := ""
+		if end {
+			act = "#end"
+		}
+		return w.voice(npc, l, in), act
+	}
+	if n.Low > 0 && r.Aff >= 30 {
+		n.Low = math.Max(0, n.Low-0.005) // someone who cares, asking
 	}
 
 	switch in {
@@ -708,6 +724,15 @@ func (w *World) moodTalk(npc *Actor) string {
 			return "I've " + s.Name() + ", but Elsie's been in to see me. I'm mending."
 		}
 		return "I've got " + s.Name() + ". Keep your distance."
+	}
+	if l := w.lowLine(npc); l != "" {
+		return l
+	}
+	if n.Uneasy > 0.3 && n.UneasyWhy != "" {
+		return "On edge, truth be told. I've not slept right since " + n.UneasyWhy + "."
+	}
+	if n.Bright > 0.35 && n.BrightWhy != "" {
+		return "Never better! " + n.BrightWhy
 	}
 	mood, _ := n.Mood()
 	why := ""

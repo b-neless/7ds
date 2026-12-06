@@ -18,9 +18,13 @@ func (w *World) planLeisure(a *Actor) *Activity {
 	tr := n.Tr
 	var opts []option
 	add := func(s float64, f func() *Activity) { opts = append(opts, option{s + w.Rng.Float()*14, f}) }
+	out := 1 - 0.7*n.Low // going out, when low, appeals less
+	if w.IsNight() {
+		out *= 1 - 0.8*n.Uneasy // and after a fright, not after dark
+	}
 	tav := w.BuildingByKind(BTavern)
 	if w.Festival {
-		add(85, func() *Activity { return w.planFestival(a) })
+		add(85*(1-0.8*n.Low)+20*n.Bright, func() *Activity { return w.planFestival(a) })
 	}
 	if tav != nil && tav.IsOpen(h) && h > 11 && n.Role != RoleChild && a.Coins >= 5 && !(n.Work == tav && n.Role != RoleBard) {
 		s := 18 + tr.Social*35 + (100-n.Needs[NFun])*0.2
@@ -30,28 +34,36 @@ func (w *World) planLeisure(a *Actor) *Activity {
 		if n.Needs[NHunger] < 50 {
 			s += 15
 		}
-		add(s, func() *Activity { return w.planTavern(a, false) })
+		add(s*out, func() *Activity { return w.planTavern(a, false) })
 	}
 	add(20+(100-n.Needs[NComfort])*0.25, func() *Activity { return w.planRelax(a) })
 	if ch := w.BuildingByKind(BChapel); ch != nil && ch.IsOpen(h) {
 		add(tr.Pious*48, func() *Activity { return w.planPray(a) })
 	}
-	add(tr.Curious*28+boolf(n.Role == RoleScholar)*30, func() *Activity { return w.planRead(a) })
-	add(16+tr.Curious*16+boolf(!w.IsNight())*8, func() *Activity { return w.planStroll(a) })
+	add((tr.Curious*28+boolf(n.Role == RoleScholar)*30)*(1-0.5*n.Low), func() *Activity { return w.planRead(a) })
+	add((16+tr.Curious*16+boolf(!w.IsNight())*8)*out, func() *Activity { return w.planStroll(a) })
 	if w.Park != nil {
 		if s := w.parkScore(a); s >= 0 {
-			add(s, func() *Activity { return w.planParkVisit(a) })
+			add(s*out, func() *Activity { return w.planParkVisit(a) })
 		}
 	}
 	if f := w.bestFriendNearby(a); f != nil {
-		add(tr.Social*40+(100-n.Needs[NSocial])*0.3, func() *Activity { return w.planVisit(a, f) })
+		add((tr.Social*40+(100-n.Needs[NSocial])*0.3)*out, func() *Activity { return w.planVisit(a, f) })
+	}
+	if f := w.lowFriend(a); f != nil && n.Low < 0.3 && n.Role != RoleChild {
+		// a friend's been low: call round
+		add(40+n.R(f.ID).Aff*0.3+tr.Social*15, func() *Activity {
+			act := w.planVisit(a, f)
+			act.Label = "calling on " + firstName(f.Name) + ", who's been low"
+			return act
+		})
 	}
 	if home := w.homeOf(a); home != nil {
 		p := w.pantryOf(home)
 		if p != nil && foodCount(p.Items) < 2 && a.Coins > 12 {
 			add(55, func() *Activity { return w.planStockUp(a, home) })
 		}
-		s := 10 + (100-n.Needs[NEnergy])*0.3
+		s := 10 + (100-n.Needs[NEnergy])*0.3 + n.Low*55 // home, when low
 		if h > 20 {
 			s += 30
 		}

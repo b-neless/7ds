@@ -101,6 +101,8 @@ func (w *World) endConv(c *Conv) {
 			x.NPC.Needs[NSocial] = math.Min(100, x.NPC.Needs[NSocial]+25)
 		}
 	}
+	w.comfortedBy(c.A, c.B)
+	w.comfortedBy(c.B, c.A)
 	if c.Effect != nil {
 		c.Effect(w)
 	}
@@ -648,4 +650,48 @@ func (w *World) smallTalk(a *Actor, b *Actor) string {
 		opts = []string{"Nice day.", "Mm.", "Can I help you?"}
 	}
 	return w.fill(opts[w.Rng.Intn(len(opts))], a, b)
+}
+
+// Not everyone talks all the time. Reserved people often just nod;
+// people who live together don't greet each other at home; and where a
+// good few are already talking, a passer-by keeps quiet. Two quiet people
+// together seldom start a conversation, and a household often eats
+// without much of one.
+
+// bubblesNear: how many people are talking near someone.
+func (w *World) bubblesNear(a *Actor) int {
+	n := 0
+	for _, b := range w.Actors {
+		if b.BubbleT > 0 && b.Map == a.Map && !b.Removed && dist(a.X, a.Y, b.X, b.Y) < 10*TS {
+			n++
+		}
+	}
+	return n
+}
+
+// quietGreeting: a nod instead of a word.
+func (w *World) quietGreeting(a, b *Actor) bool {
+	n := a.NPC
+	if b.NPC != nil && n.Home != nil && n.Home == b.NPC.Home && w.BuildingAt(a.Map, a.X, a.Y) == n.Home {
+		return true // housemates, at home
+	}
+	if w.bubblesNear(a) >= 4 {
+		return true // enough talk about already
+	}
+	return n.Tr.Social < 0.35 && w.amb().Chance(0.6)
+}
+
+// chatDamp: how much less likely a chat is between these two, now.
+func (w *World) chatDamp(a, b *Actor) float64 {
+	k := 1.0
+	if a.NPC.Tr.Social < 0.4 && b.NPC.Tr.Social < 0.4 {
+		k *= 0.4 // two quiet people
+	}
+	if a.NPC.Home != nil && a.NPC.Home == b.NPC.Home && a.Seat != nil && a.NPC.Act != nil && a.NPC.Act.Kind == ActEat {
+		k *= 0.6 // a quiet meal
+	}
+	if w.bubblesNear(a) >= 4 {
+		k *= 0.2 // enough talk about already
+	}
+	return k
 }

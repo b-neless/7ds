@@ -299,6 +299,7 @@ func (w *World) comeOfAge(a *Actor) {
 	n.Title = RoleTitles[role]
 	if journeyman {
 		n.Title = "Journeyman " + strings.ToLower(RoleTitles[role])
+		n.Remember(w, MemQuestDone, 0, 0.9, "achieved: finished my apprenticeship")
 	}
 	n.Sched = schedFor(role, 0, false)
 	n.Ambition = pickAmbition(w, role)

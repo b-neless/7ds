@@ -434,6 +434,7 @@ func (w *World) comeHome(a *Actor) {
 	}
 	a.Coins += 10 + w.Rng.Intn(30)
 	w.goalDone(a, "is back from "+g.TripTo+" with stories to tell")
+	w.reunited(a)
 }
 
 // onTrip: away travelling, coming back.

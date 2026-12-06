@@ -259,6 +259,7 @@ func (w *World) newDay() {
 	w.lettersDay()
 	w.pigeonsDay()
 	w.hawkDay()
+	w.moodDay()
 	w.casesDay()
 	w.apprenticeshipsDay()
 	w.birthdaysDay()

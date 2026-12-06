@@ -43,6 +43,7 @@ type CrimeState struct {
 	Offences   int
 	knightsLvl int
 	trespassT  float64
+	lateT      float64 // lingering in a friend's home after they've said it's late
 }
 
 func (c *CrimeState) Stars() int { return int(math.Min(5, math.Floor(c.Level+0.0001))) }
@@ -342,9 +343,10 @@ func (w *World) checkTrespass(dt float64) {
 	b := w.BuildingAt(p.Map, p.X, p.Y)
 	c := w.Crime
 	if b == nil || b.Kind == BTavern || b.Kind == BChapel || b.Kind == BWarden || (b.Public && b.IsOpen(w.Hour())) || b.Owner == p || w.homeOfSpouse(p) == b {
-		c.trespassT = 0
+		c.trespassT, c.lateT = 0, 0
 		return
 	}
+	w.lateGuest(b, dt)
 	var owner *Actor
 	for _, r := range b.Residents {
 		if !r.Sleeping && !r.KO && w.BuildingAt(r.Map, r.X, r.Y) == b && r.NPC.R(p.ID).Aff < 40 {

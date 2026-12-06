@@ -199,10 +199,10 @@ func (w *World) updateNeeds(a *Actor, dm float64) {
 	if n.Act != nil {
 		act = n.Act.Kind
 	}
-	n.Needs[NHunger] -= dm * 0.11
+	n.Needs[NHunger] -= dm * 0.11 * (1 - 0.35*n.Low) // a low mood takes the appetite
 	if asleep {
 		n.Needs[NHunger] += dm * 0.06
-		n.Needs[NEnergy] += dm * 0.22
+		n.Needs[NEnergy] += dm * 0.22 * (1 - 0.3*n.Low) // and the sleep is poorer
 		n.Needs[NComfort] += dm * 0.1
 	} else {
 		n.Needs[NEnergy] -= dm * 0.075
@@ -217,7 +217,7 @@ func (w *World) updateNeeds(a *Actor, dm float64) {
 		n.Needs[NFun] -= dm * 0.05
 		n.Needs[NComfort] -= dm * 0.03
 	case ActTavern, ActFestival, ActPlay, ActRelax, ActRead, ActStroll:
-		n.Needs[NFun] += dm * 0.25
+		n.Needs[NFun] += dm * 0.25 * (1 - 0.6*n.Low + 0.3*n.Bright) // pastimes give less when low
 		n.Needs[NComfort] += dm * 0.08
 	default:
 		n.Needs[NFun] -= dm * 0.03
@@ -235,13 +235,16 @@ func (w *World) updateNeeds(a *Actor, dm float64) {
 	e := &n.Emo
 	base := n.Tr.Cheer*0.5 + 0.1
 	needAvg := (n.Needs[NHunger] + n.Needs[NEnergy] + n.Needs[NSocial] + n.Needs[NFun] + n.Needs[NComfort]) / 500
-	target := base*0.6 + needAvg*0.5 - e.Sad*0.3
+	target := base*0.6 + needAvg*0.5 - e.Sad*0.3 - n.Low*0.3 + n.Bright*0.15
 	e.Happy += (target - e.Happy) * math.Min(1, dm*0.01)
 	k := math.Min(1, dm*0.008)
 	e.Anger -= e.Anger * k
 	e.Fear -= e.Fear * k * 1.5
 	e.Sad -= e.Sad * k * 0.5
-	e.Stress += ((1-needAvg)*0.5 - e.Stress) * k
+	if e.Sad < n.Low*0.5 {
+		e.Sad = n.Low * 0.5 // the low keeps the sadness from going far
+	}
+	e.Stress += ((1-needAvg)*0.5 + n.Uneasy*0.3 - e.Stress) * k
 	e.Suspicion -= e.Suspicion * k * 0.5
 	e.Embarrass -= e.Embarrass * k * 3
 }
@@ -786,9 +789,11 @@ func (w *World) ambientSocial(a *Actor) {
 				b.NPC.Greeted[a.ID] = w.Clock
 			}
 			if line := w.greetLine(a, b); line != "" && a.BubbleT <= 0 {
-				a.Say(line, 2.6)
+				if !w.quietGreeting(a, b) {
+					a.Say(line, 2.6)
+				}
 				if a.Seat == nil && !a.Moving && a.AnimLock <= 0 {
-					a.PlayAnim(AnWave, HNone, 0.6)
+					a.PlayAnim(AnWave, HNone, 0.6) // a nod or a wave, said or not
 				}
 				if b == w.Player {
 					r := n.R(b.ID)
@@ -800,6 +805,7 @@ func (w *World) ambientSocial(a *Actor) {
 		// a proper chat
 		if b.NPC != nil && w.canChat(a) && w.canChat(b) && d < 2.2*TS {
 			want := (100-n.Needs[NSocial])/100*0.6 + n.Tr.Social*0.4 + n.R(b.ID).Aff/200
+			want *= w.chatDamp(a, b)
 			if w.Rng.Float() < want*0.5 {
 				w.StartConv(a, b)
 				return

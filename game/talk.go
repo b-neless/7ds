@@ -325,6 +325,12 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 		return ""
 	})
 	add("Compliment", func() string { return w.compliment(npc) })
+	if n.Low >= 0.3 && r.Aff >= 25 && n.Role != RoleChild {
+		add("Sit with them a while", func() string { return w.SitWith(npc) })
+	}
+	if n.Role != RoleChild && w.AgeOf(npc) >= 18 && r.Fam >= 20 {
+		add("Offer a hug", func() string { return w.OfferHug(npc) })
+	}
 	if m := n.RecallAbout(p.ID, MemTheft, MemAssault, MemThreat, MemInsult, MemBrokenPromise); m != nil && m.Str > 0.2 {
 		add("Apologise", func() string {
 			if r.Aff < -65 {

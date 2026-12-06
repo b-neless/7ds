@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 136, Ongoing 4, Open 2080, Partial 1517.
+Totals: Done 137, Ongoing 4, Open 2076, Partial 1520.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -2880,13 +2880,13 @@ Totals: Done 136, Ongoing 4, Open 2080, Partial 1517.
 | | **VOLUME I — COMPLETE NATURAL HUMAN BEHAVIOUR** | | |
 | WORLD | 1. NPCs are inhabitants, not service terminals | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | WORLD | 2. NPCs interact without the player | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| WORLD | 3. Do not exaggerate social activity | Open |  |
+| WORLD | 3. Do not exaggerate social activity | Done | Reserved people often nod instead of speaking; housemates at home don't greet; where four are talking nearby others keep quiet and seldom start; two quiet people and households at meals chat less (TestNotEveryoneTalks) |
 | WORLD | 4. Individual communication styles | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | WORLD | 5. Natural imperfections | Open |  |
 | WORLD | 6. Individual opinions of the player | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| WORLD | 7. Emotional continuity | Open |  |
-| WORLD | 8. Depression and withdrawal | Open |  |
-| WORLD | 9. Personal boundaries | Open |  |
+| WORLD | 7. Emotional continuity | Partial | Lasting lows from loss, brightness from weddings, births, achievements, apprenticeships and homecomings, and unease after frights, each decaying over days and shaping behaviour and talk (TestLowMoodsAndBoundaries); moment-to-moment emotions still reset within hours |
+| WORLD | 8. Depression and withdrawal | Partial | Event-driven lows only (no random conditions): more time home, less from pastimes, less tavern and festivals, appetite and sleep changes, still working; friends call and conversation, sitting with them and hugs help; recovery always (TestLowMoodsAndBoundaries); no condition unrelated to an event |
+| WORLD | 9. Personal boundaries | Partial | Asking to be left be when low or exhausted, not to be interrupted at work, reserved strangers declining talk of their love life or illness, hugs declined, late guests asked to go; respect thanked, pushing resented and ends the talk (TestLowMoodsAndBoundaries); NPC-to-NPC boundaries not modelled |
 | | **VOLUME II — NATURAL TEXT CHAT AND CONVERSATION** | | |
 | WORLD | 10. Implement a proper text input system | Done | A speech bar along the bottom (Enter or /) takes typed lines; Enter says, Tab changes volume, Esc closes; while it's open nothing reaches movement, combat or the hotbar, and it won't open on the frame a window closed (speech.go); the per-person talk window remains for long conversations |
 | WORLD | 11. Local speech | Partial | Typed lines are spoken where you stand and heard by distance, walls, crowd and music noise, rain and storms, old ears, sleep and volume (TestSpeakingAloud); everyone shares one language, so comprehension isn't modelled |
