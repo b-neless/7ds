@@ -905,6 +905,9 @@ func (g *Game) actorFrame(a *Actor) *Img {
 		}
 		return mountSheet(a.Horse.Kind, a.Horse.Coat).frame(a.Dir, f)
 	}
+	if a.Riding != nil && a.Sheet != nil && a.hopDur > 0 {
+		return a.Sheet.Frame(AnJump, a.Dir, 1, HNone) // swinging up
+	}
 	if a.Riding != nil && a.Sheet != nil {
 		// in the saddle, rising and falling with her stride
 		f := 0

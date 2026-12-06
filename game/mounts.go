@@ -251,10 +251,12 @@ func (w *World) mountPace(p *Actor, running bool) float64 {
 	h := p.Riding
 	hs := h.Horse
 	mk := mkOf(hs)
+	dry, running := w.thirstPace(hs, running) // water and lameness (mount_care.go)
 	v := mk.Ride
 	if running && hs.Saddle && hs.Tire < 0.85 {
 		v = mk.Run
 	}
+	v *= dry
 	if !hs.Saddle {
 		v = math.Min(v, 1.4) // bareback: no faster than a jog you can sit
 	}
@@ -279,6 +281,7 @@ func (w *World) mountTick(p *Actor, dt float64, running bool) {
 	hs := h.Horse
 	mk := mkOf(hs)
 	dm := w.gameMinutes(dt)
+	w.lameTick(p, h, dm, running)
 	if p.Moving {
 		rate := 1 / mk.Stamina
 		if running {

@@ -115,12 +115,16 @@ func (w *World) refusesRider(h *Actor) string {
 	if w.hungryDays(hs) >= 4 && hs.Bond < 60 {
 		return h.Name + " tosses her head and sidesteps. She hasn't been fed in days."
 	}
+	if w.thirstyDays(hs) >= 3 && hs.Bond < 60 {
+		return h.Name + " won't stand for the saddle. She's had no water in days."
+	}
 	return ""
 }
 
 // horsesDay: grazing, and what neglect does.
 func (w *World) horsesDay() {
 	w.mountsDay()
+	w.mountsCareDay() // water and lameness (mount_care.go)
 	for _, h := range w.Actors {
 		hs := h.Horse
 		if hs == nil || h.Removed {
@@ -243,6 +247,12 @@ func (m *HorseMenu) Update(g *Game) bool {
 	}
 	add(feed, food == INone, func() (string, bool) { return w.FeedHorse(p, h), false })
 	add("Brush her down", false, func() (string, bool) { return w.BrushHorse(p, h), false })
+	if w.mountWater(h, 2) {
+		add("Let her drink", false, func() (string, bool) { return w.LetHerDrink(h), false })
+	}
+	if hs.Lame > 0 {
+		add("Bind a poultice on her leg (silverleaf)", p.Inv.Count(IHerb) == 0 || hs.PoulticeDay == w.today1(), func() (string, bool) { return w.PoulticeLeg(p, h), false })
+	}
 	for _, id := range []ItemID{IBridle, ISaddle, ISaddlebags, IPackSaddle} {
 		id := id
 		on := map[ItemID]bool{IBridle: hs.Bridle, ISaddle: hs.Saddle, ISaddlebags: hs.Bags, IPackSaddle: hs.Pack}[id]
@@ -338,7 +348,11 @@ func (m *HorseMenu) Draw(g *Game, fb *Img) {
 	if hs.BrushDay == w.today1() {
 		brushed = "brushed today"
 	}
-	fb.Text(tx, y0+40, w.horseFedText(hs)+", "+brushed+".", uiInk2, 1)
+	state := w.horseFedText(hs) + ", " + brushed
+	if ws := w.waterText(hs); ws != "" {
+		state += ", " + ws
+	}
+	fb.Text(tx, y0+40, state+".", uiInk2, 1)
 	tired := "fresh"
 	switch {
 	case hs.Tire > 0.85:

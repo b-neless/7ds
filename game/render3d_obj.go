@@ -339,7 +339,11 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 			img = img.Sub(0, 0, img.W, img.H-sunk)
 		}
 		if a.Riding != nil {
-			oy += int(math.Round(9 * mkOf(a.Riding.Horse).Size)) // sat on her back, however tall she is
+			seat := 9 * mkOf(a.Riding.Horse).Size // sat on her back, however tall she is
+			if a.hopDur > 0 {
+				seat *= math.Min(1, a.hopT/a.hopDur) // swinging up into the saddle
+			}
+			oy += int(math.Round(seat))
 		}
 		if a.Bug != nil {
 			up += a.Bug.alt

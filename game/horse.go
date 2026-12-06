@@ -25,15 +25,16 @@ type Horse struct {
 	TreatDay int // the day you last fed her by hand
 	calledT  float64
 	// (mounts.go)
-	Kind                       int
-	Trained, TrainDay          int
-	Saddle, Bridle, Bags, Pack bool
-	Load                       map[ItemID]int
-	Tire                       float64 // 0 fresh .. 1 blown
-	Led, Stabled               bool
-	Lent                       int // the real owner, while it's lent to Owner (lending_more.go)
-	balkT                      float64
-	blownTold                  bool
+	Kind                        int
+	Trained, TrainDay           int
+	Saddle, Bridle, Bags, Pack  bool
+	Load                        map[ItemID]int
+	Tire                        float64 // 0 fresh .. 1 blown
+	Led, Stabled                bool
+	Lent                        int // the real owner, while it's lent to Owner (lending_more.go)
+	WaterDay, Lame, PoulticeDay int // last drink (+1), days lame left, last poultice (+1) (mount_care.go)
+	balkT                       float64
+	blownTold                   bool
 }
 
 var horseCoats = []struct {
@@ -203,10 +204,21 @@ func (w *World) Mount(p, h *Actor) string {
 	}
 	p.Riding = h
 	h.Horse.Led = false
-	h.X, h.Y, h.Dir = p.X, p.Y, p.Dir
+	// a foot in the stirrup and up: a short spring from where you stand
+	// into the saddle where she stands (LIFE WORLD §109)
+	if dist(p.X, p.Y, h.X, h.Y) > 2 && w.horseCanStand(p.Map, h.X, h.Y) && h.Map == p.Map {
+		p.hopFX, p.hopFY, p.hopTX, p.hopTY = p.X, p.Y, h.X, h.Y
+		p.hopT, p.hopDur = 0, mountHop
+		p.FaceToward(h.X, h.Y)
+	} else {
+		h.X, h.Y = p.X, p.Y
+	}
+	h.Dir = p.Dir
 	w.Sound("pickup", p)
 	return ""
 }
+
+const mountHop = 0.4 // seconds to get up into the saddle, or down from it
 
 func (w *World) Dismount(p *Actor) {
 	h := p.Riding
@@ -217,6 +229,18 @@ func (w *World) Dismount(p *Actor) {
 	h.X, h.Y = p.outX, p.outY
 	if h.X == 0 && h.Y == 0 {
 		h.X, h.Y = p.X, p.Y
+	}
+	if dist(h.X, h.Y, p.X, p.Y) < 2 && p.hopDur == 0 {
+		// down from the saddle onto the ground beside her
+		dx, dy := dirVec(p.Dir)
+		for _, side := range []float64{1, -1} {
+			tx, ty := p.X-dy*20*side, p.Y+dx*14*side
+			if p.Map.Walkable(int(tx)/TS, int(ty)/TS) {
+				p.hopFX, p.hopFY, p.hopTX, p.hopTY = p.X, p.Y, tx, ty
+				p.hopT, p.hopDur = 0, mountHop
+				break
+			}
+		}
 	}
 	h.Map = w.Over
 	h.Horse.HomeX, h.Horse.HomeY = h.X, h.Y
@@ -250,6 +274,12 @@ func (w *World) updateHorses(dt float64) {
 		}
 		h.AnimT += dt
 		w.horseSounds(h, dt)
+		if p != nil && p.Riding == h && p.hopDur > 0 {
+			continue // she stands while you swing up into the saddle
+		}
+		if p != nil && p.Riding == h || h.Horse.Led {
+			w.drinkOnTheWay(h) // passing the river or a trough (mount_care.go)
+		}
 		if p != nil && p.Riding == h {
 			h.Map, h.X, h.Y, h.Dir, h.Moving = p.Map, p.X, p.Y, p.Dir, p.Moving
 			if p.Moving {
@@ -348,6 +378,7 @@ type HorseSave struct {
 	Led, Stabled               bool           `json:",omitempty"`
 	HomeX, HomeY               float64        `json:",omitempty"`
 	Lent                       int            `json:",omitempty"`
+	WaterDay, Lame, Poultice   int            `json:",omitempty"`
 }
 
 func (w *World) saveHorses() []HorseSave {
@@ -357,7 +388,8 @@ func (w *World) saveHorses() []HorseSave {
 			out = append(out, HorseSave{Name: a.Name, Coat: a.Horse.Coat, Owner: a.Horse.Owner, Map: a.Map.ID, X: a.X, Y: a.Y, Riding: w.Player != nil && w.Player.Riding == a,
 				Bond: a.Horse.Bond, FedDay: a.Horse.FedDay, BrushDay: a.Horse.BrushDay, TreatDay: a.Horse.TreatDay,
 				V: 2, Kind: a.Horse.Kind, Trained: a.Horse.Trained, TrainDay: a.Horse.TrainDay, Saddle: a.Horse.Saddle, Bridle: a.Horse.Bridle, Bags: a.Horse.Bags, Pack: a.Horse.Pack,
-				Load: a.Horse.Load, Tire: a.Horse.Tire, Led: a.Horse.Led, Stabled: a.Horse.Stabled, HomeX: a.Horse.HomeX, HomeY: a.Horse.HomeY, Lent: a.Horse.Lent})
+				Load: a.Horse.Load, Tire: a.Horse.Tire, Led: a.Horse.Led, Stabled: a.Horse.Stabled, HomeX: a.Horse.HomeX, HomeY: a.Horse.HomeY, Lent: a.Horse.Lent,
+				WaterDay: a.Horse.WaterDay, Lame: a.Horse.Lame, Poultice: a.Horse.PoulticeDay})
 		}
 	}
 	return out
@@ -379,6 +411,7 @@ func (w *World) loadHorses(hs []HorseSave) {
 			hs.Saddle, hs.Bridle, hs.Bags, hs.Pack = s.Saddle, s.Bridle, s.Bags, s.Pack
 			hs.Load, hs.Tire, hs.Led, hs.Stabled = s.Load, s.Tire, s.Led, s.Stabled
 			hs.Lent = s.Lent
+			hs.WaterDay, hs.Lame, hs.PoulticeDay = s.WaterDay, s.Lame, s.Poultice
 			if s.HomeX != 0 || s.HomeY != 0 {
 				hs.HomeX, hs.HomeY = s.HomeX, s.HomeY
 			}
