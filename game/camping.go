@@ -36,16 +36,32 @@ func paintBedrollIcon(m *Img, id ItemID) bool {
 type BedrollSpot struct {
 	Map  string
 	X, Y float64
+	Kind ItemID `json:",omitempty"` // a straw mat or leaf bedding (0: a bedroll)
+	Used bool   `json:",omitempty"` // leaf bedding slept on: crushed flat
+}
+
+// beddingName: what's laid out.
+func beddingName(id ItemID) string {
+	switch id {
+	case IStrawMat:
+		return "straw mat"
+	case ILeafBed:
+		return "bed of leaves"
+	}
+	return "bedroll"
 }
 
 // UnrollBedroll lays it out at your feet.
-func (w *World) UnrollBedroll(p *Actor) string {
+func (w *World) UnrollBedroll(p *Actor) string { return w.UnrollBedding(p, IBedroll) }
+
+// UnrollBedding lays out a bedroll, a straw mat or a heap of leaves.
+func (w *World) UnrollBedding(p *Actor, kind ItemID) string {
 	m := p.Map
 	if m == nil || m.Indoor || m.Under || w.BuildingAt(m, p.X, p.Y) != nil {
 		return "Find somewhere outdoors to unroll it."
 	}
 	if p.P.Bedroll != nil {
-		return "Your bedroll's already laid out somewhere."
+		return "Your " + beddingName(p.P.Bedroll.Kind) + "'s already laid out somewhere."
 	}
 	tx, ty := p.TileXY()
 	t := m.At(tx, ty)
@@ -57,11 +73,24 @@ func (w *World) UnrollBedroll(p *Actor) string {
 			return "There's no room to lie down here."
 		}
 	}
-	if !p.Inv.Take(IBedroll, 1) {
+	if !p.Inv.Take(kind, 1) {
 		return ""
 	}
-	w.placeBedroll(m, p.X, p.Y)
-	p.P.Bedroll = &BedrollSpot{Map: m.ID, X: p.X, Y: p.Y}
+	if kind == IBedroll {
+		kind = INone
+	}
+	o := w.placeBedroll(m, p.X, p.Y)
+	o.Var = int(kind)
+	if kind != INone {
+		o.Art = single(paintBedding(kind), 14, 9)
+	}
+	p.P.Bedroll = &BedrollSpot{Map: m.ID, X: p.X, Y: p.Y, Kind: kind}
+	switch kind {
+	case IStrawMat:
+		return "You unroll the straw mat on the ground."
+	case ILeafBed:
+		return "You heap the leaves into a bed. It'll do for a night."
+	}
 	return "You shake out the bedroll on the ground."
 }
 
@@ -91,8 +120,19 @@ func (w *World) RollUp(p *Actor, o *Object) string {
 		w.StandUp(p)
 	}
 	w.RemoveObject(o)
-	p.Inv.Add(IBedroll, 1)
+	kind := INone
+	if p.P.Bedroll != nil {
+		kind = p.P.Bedroll.Kind
+	}
 	p.P.Bedroll = nil
+	switch kind {
+	case ILeafBed:
+		return "You kick the leaves apart."
+	case IStrawMat:
+		p.Inv.Add(IStrawMat, 1)
+		return "You roll up the straw mat and tie it to your pack."
+	}
+	p.Inv.Add(IBedroll, 1)
 	return "You roll up the bedroll and strap it to your pack."
 }
 
@@ -106,11 +146,17 @@ func (w *World) restoreBedroll() {
 	m := w.Maps[b.Map]
 	if m == nil {
 		// the map's gone: hand it back rather than lose it
-		p.Inv.Add(IBedroll, 1)
+		if b.Kind != ILeafBed {
+			p.Inv.Add(map[bool]ItemID{true: IStrawMat, false: IBedroll}[b.Kind == IStrawMat], 1)
+		}
 		p.P.Bedroll = nil
 		return
 	}
-	w.placeBedroll(m, b.X, b.Y)
+	o := w.placeBedroll(m, b.X, b.Y)
+	o.Var = int(b.Kind)
+	if b.Kind != INone {
+		o.Art = single(paintBedding(b.Kind), 14, 9)
+	}
 }
 
 // campDanger: why you can't settle down here, if you can't.
@@ -157,6 +203,17 @@ func (w *World) wakeOnBedroll(p *Actor, o *Object, night bool) string {
 	if night {
 		cold += 1.5
 	}
+	switch ItemID(o.Var) {
+	case IStrawMat:
+		cold += 0.5 // no blanket
+	case ILeafBed:
+		cold += 1 // and the damp comes up through it
+		pd.Needs.Energy = math.Min(pd.Needs.Energy, 74)
+		if pd.Bedroll != nil {
+			pd.Bedroll.Used = true
+		}
+		o.Stage = 1
+	}
 	under := w.leanToNear(o.Map, o.X, o.Y)
 	if blanketNight(p) {
 		cold -= 1.5 // wrapped in good wool
@@ -192,6 +249,24 @@ func PaintBedroll() *Img {
 	m.FillEllipse(1, 4, 6, 6, e.Hex(0xe8dcc0)) // the rolled pillow end
 	for x := 8; x < 24; x += 5 {
 		m.VLine(x, 3, 10, e.Hex(0x5a3428))
+	}
+	m.Outline(cOutline)
+	return m
+}
+
+// paintBedding: a straw mat, or a heap of leaves, on the ground.
+func paintBedding(id ItemID) *Img {
+	m := e.NewImage(28, 14)
+	if id == ILeafBed {
+		m.FillEllipse(0, 2, 28, 11, e.Hex(0x6a8a3a))
+		for _, p := range [][3]int{{3, 4, 0xa87a32}, {12, 6, 0x8a6a2a}, {19, 3, 0x9a8a32}, {8, 8, 0x5a7a2a}} {
+			m.FillEllipse(p[0], p[1], 7, 4, e.Hex(uint32(p[2])))
+		}
+	} else {
+		m.FillRect(1, 2, 26, 10, e.Hex(0xd8c070))
+		for x := 3; x < 27; x += 4 {
+			m.VLine(x, 2, 11, e.Hex(0xa88a40))
+		}
 	}
 	m.Outline(cOutline)
 	return m

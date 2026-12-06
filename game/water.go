@@ -115,7 +115,7 @@ func (w *World) DrinkFromWater(a *Actor) string {
 		return ""
 	}
 	p := a.P
-	p.Needs.Thirst = math.Min(100, p.Needs.Thirst+50)
+	p.Needs.Thirst = math.Min(100, p.Needs.Thirst+50+cupBonus(a))
 	a.St = math.Min(a.MaxSt, a.St+20)
 	w.EmitAmb(a.Map, PSplash, a.X, a.Y-6, 4, 4, 0xa0d0ff)
 	if w.purifies(a) {

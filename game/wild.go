@@ -25,24 +25,24 @@ func init() {
 	Items[IReed] = &ItemDef{Name: "Reeds", Cat: CatMaterial, Price: 1, Desc: "Cut reeds from the water's edge. Woven into traps, mats and the roof of a lean-to."}
 	Items[IFibre] = &ItemDef{Name: "Nettle fibre", Cat: CatMaterial, Price: 1, Desc: "Stripped nettle stems. Twist three into a cord, or bind things with it."}
 	Items[IFlint] = &ItemDef{Name: "Flint", Cat: CatMaterial, Price: 1, Desc: "A knapped nodule from the river shingle, sharp enough to cut. Bound to a stick, it makes an axe."}
-	Items[IStoneAxe] = &ItemDef{Name: "Flint axe", Cat: CatTool, Price: 6, Desc: "A flint bound to a haft with fibre. It fells a tree, slowly, and blunts three times as fast as iron."}
+	Items[IStoneAxe] = &ItemDef{Name: "Flint axe", Cat: CatTool, Price: 6, Desc: "A flint bound to a straight branch with cord. Equip it and strike a tree to fell it for timber, slowly; it blunts three times as fast as iron. Keep it on you to shape a shovel or a club."}
 	Items[IStoneAxe].Weapon = &Weapon{Dmg: 9, Reach: 24, Speed: 0.75, Knock: 90, Held: HAxe, Style: "Axe"}
 	Items[ILeanTo] = &ItemDef{Name: "Lean-to", Cat: CatMaterial, Price: 4, Desc: "Poles and a roof of reeds to set up against the weather. Stand or sleep under it and the rain keeps off you. Put it up in build mode."}
 	finishItems(IReed, IFibre, IFlint, IStoneAxe, ILeanTo)
 	outdoorKits = append(outdoorKits, ILeanTo)
 	Recipes = append(Recipes,
 		Recipe{IRope, 1, StHand, map[ItemID]int{IFibre: 3}, 2},
-		Recipe{IStoneAxe, 1, StHand, map[ItemID]int{IFlint: 1, IFirewood: 1, IFibre: 1}, 2},
+		Recipe{IStoneAxe, 1, StHand, map[ItemID]int{IFlint: 1, IStraightBranch: 1, ICord: 1}, 2},
 		Recipe{ITorch, 2, StHand, map[ItemID]int{IReed: 2, IFirewood: 1}, 1},
 		Recipe{IFishTrap, 1, StHand, map[ItemID]int{IReed: 5, IFibre: 1}, 3},
 		Recipe{IBedroll, 1, StHand, map[ItemID]int{IReed: 6, IFibre: 2}, 3},
-		Recipe{ILeanTo, 1, StHand, map[ItemID]int{IFirewood: 4, IReed: 6, IFibre: 2}, 3},
+		Recipe{ILeanTo, 1, StHand, map[ItemID]int{IStraightBranch: 4, IReed: 6, ICord: 2}, 3},
 	)
 }
 
 // toolWear: how much faster than iron a tool blunts.
 func toolWear(id ItemID) float64 {
-	if id == IStoneAxe {
+	if id == IStoneAxe || id == IStonePick {
 		return 3
 	}
 	return 1
@@ -230,7 +230,7 @@ func paintWildFind(m *Img, id ItemID) bool {
 			m.FillEllipse(p[0]+1, p[1], p[2]-3, 2, e.Hex(0xb0b0a8))
 		}
 	default:
-		return false
+		return paintHandFind(m, id)
 	}
 	return true
 }

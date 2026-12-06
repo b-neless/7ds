@@ -135,7 +135,14 @@ func (w *World) spoilDay() {
 		for _, id := range sortedIDs(items) {
 			r := perishRate(id) * f * k
 			if liveBait(id) && k == 1 && p.Inv.Count(IBaitTin) == 0 {
-				r *= 5 // drying out in a pocket
+				if p.Inv.Count(IPouch) > 0 {
+					r *= 2 // damp moss in a pouch
+				} else {
+					r *= 5 // drying out in a pocket
+				}
+			}
+			if (id == IMushroom || id == IRamsons || id == IBerries) && k == 1 && p.Inv.Count(IPouch) > 0 {
+				r *= 0.5
 			}
 			if r <= 0 {
 				continue
@@ -145,6 +152,9 @@ func (w *World) spoilDay() {
 				if w.Rng.Chance(r) {
 					n++
 				}
+			}
+			if k == 1 {
+				n = leafSave(p, id, n) // wrapped in leaves
 			}
 			if n > 0 {
 				items[id] -= n

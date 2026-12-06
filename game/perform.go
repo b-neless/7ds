@@ -24,7 +24,7 @@ func (w *World) stageFree(o *Object) bool {
 }
 
 func (w *World) stageAction(p *Actor, o *Object) string {
-	if p.Inv.Count(ILute) == 0 {
+	if p.Inv.Count(ILute) == 0 && p.Inv.Count(IFlute) == 0 {
 		return ""
 	}
 	if !w.stageFree(o) {
@@ -32,6 +32,9 @@ func (w *World) stageAction(p *Actor, o *Object) string {
 	}
 	if p.P != nil && p.P.PlayedDay == w.Day() {
 		return "The room's heard you tonight"
+	}
+	if p.Inv.Count(ILute) == 0 {
+		return "Play the flute"
 	}
 	return "Play the lute"
 }

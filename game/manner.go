@@ -235,6 +235,8 @@ func (w *World) mannered(npc *Actor, s string, in Intent, prefixed bool) string 
 	case MWary:
 		if (in == IWherePerson || in == IAboutPerson) && n.R(w.Player.ID).Fam < 30 && rnd.Chance(0.5) {
 			s = "Why d'you want to know? ...Well. " + s
+		} else if lightIntent(in) && n.R(w.Player.ID).Fam < 40 && rnd.Chance(0.2) {
+			s += pickAmb(w, " Why do you ask?", " ...Who wants to know?")
 		}
 	case MChatty:
 		if lightIntent(in) && rnd.Chance(0.25) {

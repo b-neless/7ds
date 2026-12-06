@@ -222,6 +222,11 @@ func TestFishFromAnyBank(t *testing.T) {
 		t.Fatal("no bank in the north of the valley")
 	}
 	x, y := tileCenter(bx, by)
+	for _, o := range w.Over.Objects {
+		if isWildFind(o) && dist(o.X, o.Y, x, y) < 3*TS {
+			w.HideObject(o) // something lying on the bank would come first
+		}
+	}
 	w.Teleport(p, w.Over, x, y)
 	p.Dir = DirRight
 	if wx < bx {

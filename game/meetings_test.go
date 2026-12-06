@@ -20,7 +20,7 @@ func TestArrangingToMeet(t *testing.T) {
 	marta.Sleeping = false
 	r := marta.NPC.R(p.ID)
 	r.Aff, r.Fam = 0, 0
-	if reply, _ := w.Converse(marta, "Meet me at the well at noon tomorrow"); !strings.Contains(reply, "know you") {
+	if reply, _ := w.Converse(marta, "Meet me at the well at noon tomorrow"); len(w.Meetings) != 0 || !(strings.Contains(reply, "know you") || strings.Contains(reply, "don't think so")) {
 		t.Fatalf("a stranger agreed to meet: %q", reply)
 	}
 	r.Aff, r.Fam = 40, 40

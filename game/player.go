@@ -743,7 +743,7 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		if o.Stage > 0 {
 			return ""
 		}
-		if a.P.Weapon == IPickaxe || a.P.Weapon == IAxe {
+		if a.P.Weapon == IPickaxe || a.P.Weapon == IAxe || a.P.Weapon == IStonePick || hasDigger(a) {
 			return "Dig here"
 		}
 		return "Examine the disturbed earth"
@@ -900,6 +900,11 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 	case OShelter:
 		return w.dwellLook(o)
 	case OBedroll:
+		if o.Owner == a && ItemID(o.Var) == ILeafBed && (o.Stage > 0 || (a.P.Bedroll != nil && a.P.Bedroll.Used)) {
+			w.RemoveObject(o)
+			a.P.Bedroll = nil
+			return "The leaves are crushed flat. You scatter them; heap up fresh ones for another night."
+		}
 		if o.Owner == a {
 			return "sleep"
 		}

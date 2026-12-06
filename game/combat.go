@@ -333,6 +333,9 @@ func (w *World) hitObject(a *Actor, o *Object, wp *Weapon, heavy bool) {
 			if fire > 0 {
 				a.Inv.Add(IFirewood, fire)
 			}
+			if n > 0 && a.P != nil {
+				a.Inv.Add(IStraightBranch, 1) // a good straight limb off it
+			}
 			if o.Var == 3 {
 				a.Inv.Add(IApple, 2)
 				w.CrimeEvent(a, CrimeVandal, o, nil)
@@ -343,6 +346,12 @@ func (w *World) hitObject(a *Actor, o *Object, wp *Weapon, heavy bool) {
 		if wp.Held != HPick && !a.Big {
 			w.Sound("clink", a)
 			w.Emit(o.Map, PSpark, o.X, o.Y-10, 8, 2, 0xffffff)
+			return
+		}
+		if a.P != nil && a.P.Weapon == IStonePick && o.Kind != ORock {
+			w.Sound("clink", a)
+			w.Emit(o.Map, PSpark, o.X, o.Y-10, 8, 2, 0xffffff)
+			w.Toast("The flints won't bite on that. You need an iron pick.", 0xe0d0b0)
 			return
 		}
 		dmg := wp.Dmg * mult

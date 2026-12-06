@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 140, Ongoing 4, Open 2215, Partial 1585.
+Totals: Done 145, Ongoing 4, Open 2209, Partial 1586.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4466,14 +4466,14 @@ Totals: Done 140, Ongoing 4, Open 2215, Partial 1585.
 | LIFE | MASTER SPECIFICATION — COMPLETE LIFE PROGRESSION, HAND CRAFTING, PHYSICAL EXPRESSION, ARENAS, TOURNAMENTS, BIOLOGICAL NEEDS, COMBAT, WORLD HISTORY, CIVILISATION AND EVERYDAY INTERACTION | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |
 | | **FOUNDATIONAL DEVELOPMENT DIRECTIVE** | | |
 | | **VOLUME I — EXPANDED HAND CRAFTING** | | |
-| LIFE | 1. Improve the existing By Hand crafting menu | Partial | DS-style windows, HUD, dialogue, menus |
-| LIFE | 2. Hand crafting categories | Open |  |
-| LIFE | 3. Primitive materials | Open |  |
-| LIFE | 4. Expanded hand-crafting recipes | Open |  |
-| LIFE | 5. Primitive crafting progression | Open |  |
-| LIFE | 6. Hand crafting limitations | Open |  |
-| LIFE | 7. Crafting interface improvements | Partial | DS-style windows, HUD, dialogue, menus |
-| LIFE | 8. Recipe descriptions | Open |  |
+| LIFE | 1. Improve the existing By Hand crafting menu | Done | About sixty hand recipes on eleven shelves, from cord to a fishing rod, bedding, tools, ornaments and animal care (handcraft.go; TestHandMadeThingsWork) |
+| LIFE | 2. Hand crafting categories | Done | Survival, primitive tools, containers, food preparation, fishing, clothing, animal care, recreation, temporary construction, lighting and basic materials; paged with left/right or clicked; stations get their own shelves (TestHandMadeThingsWork) |
+| LIFE | 3. Primitive materials | Partial | Loose sticks, straight branches, withies, flint, stones, plant and nettle fibre, reeds, bark, leaves, dry grass, moss, clay, resin, feathers, shells, bone and fallen timber, each found where and when the land gives it, plus branches from felled trees and bones from deer and boar; other animal materials (sinew, horn) not yet |
+| LIFE | 4. Expanded hand-crafting recipes | Partial | Cord, rope, flint axe, stone hammer, shovel, pick, scraper, club, walking stick, rod, line, hooks, trap, bait, small and large basket, pouch, cup, bowl, leaf wrapping, tinder, torch, bedroll, straw mat, leaf bedding, lean-to, bandage, splint, cloth and woven ball, toy, flower crown, bracelet, necklace, flute, feeder, bird bath, feed bundle and brush, each working; still to do: campfire ring, tent, rain covering, cooking support, broom, drying rack, reed mat, sign, trail marker, raft, storage bundle, bark container |
+| LIFE | 5. Primitive crafting progression | Partial | Materials, then cord, then primitive tools, then timber, then shelter, with no metal tool needed and no circular requirement (TestHandCraftingHasNoDeadEnds, TestFromNothingByHand); a player-made workbench still to do |
+| LIFE | 6. Hand crafting limitations | Done | Hand work is limited to primitive goods; tools on hand and woodcraft know-how gate some; furniture, armour, metalwork and cloth need the bench, forge, anvil or loom |
+| LIFE | 7. Crafting interface improvements | Done | Icon, name, output count, materials against what you have, tools, know-how, time, description, quality, craftable and unavailable shown differently, batches, browsing without materials, search and a what-I-can-make filter (screenshots wi2_by_hand, wi2b_tools, wi2c_cup) |
+| LIFE | 8. Recipe descriptions | Partial | Every new item says what it does in play; older items' descriptions still being rewritten the same way |
 | | **VOLUME II — COMPLETE EMOTES AND PHYSICAL EXPRESSION** | | |
 | LIFE | 9. Dedicated Actions and Emotes menu | Partial | DS-style windows, HUD, dialogue, menus |
 | LIFE | 10. Social gestures | Open |  |
@@ -4678,8 +4678,8 @@ Totals: Done 140, Ongoing 4, Open 2215, Partial 1585.
 | LIFE | 184. Crafting catalogue inspection | Open |  |
 | LIFE | 185. Historical inspection | Open |  |
 | | **VOLUME XXVIII — MANDATORY END-TO-END VALIDATION** | | |
-| LIFE | 186. Hand crafting progression test | Partial | Acceptance tests in TEST_REPORT.md |
-| LIFE | 187. Crafting dependency test | Partial | Acceptance tests in TEST_REPORT.md |
+| LIFE | 186. Hand crafting progression test | Partial | TestFromNothingByHand: empty pack to tools, timber, shelter, fire and water without SIN; food acquisition by hand-made rod not yet driven through the fishing minigame in the test |
+| LIFE | 187. Crafting dependency test | Done | TestHandCraftingHasNoDeadEnds closes over what the land gives and hand recipes and fails on any unreachable essential or tool |
 | LIFE | 188. Emote test | Partial | Acceptance tests in TEST_REPORT.md |
 | LIFE | 189. Dancing test | Partial | Acceptance tests in TEST_REPORT.md |
 | LIFE | 190. Biological needs test | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |

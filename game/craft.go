@@ -111,6 +111,9 @@ func (r Recipe) canMake(a *Actor) bool {
 	if t, ok := recipeTool[r.Out]; ok && a.Inv.Count(t) == 0 {
 		return false
 	}
+	if !handToolOK(r, a) || !skillOK(r, a) {
+		return false
+	}
 	if t := stationTool(r); t != INone && a.Inv.Count(t) == 0 {
 		return false
 	}
@@ -166,6 +169,10 @@ type CraftMenu struct {
 	search    string // typed filter (I to search)
 	searching bool
 	onlyCan   bool // only what you have the makings of (K)
+	cat       int  // the shelf shown (0: everything; left and right to change)
+	cats      []string
+	qty       int // how many batches to make (- and +)
+	batch     int // the batch being made
 	l         list
 	recs      []Recipe
 	playing   bool
@@ -210,7 +217,7 @@ func (m *CraftMenu) Update(g *Game) bool {
 		if in.Pressed(e.ACancel) {
 			// set the work down: materials go back in the pack
 			for id, n := range m.rec.In {
-				a.Inv.Add(id, n)
+				a.Inv.Add(id, n*max(1, m.batch))
 			}
 			m.playing = false
 		}
@@ -244,6 +251,63 @@ func (m *CraftMenu) Update(g *Game) bool {
 			m.l.sel, m.l.top = 0, 0
 		}
 	}
+	// the shelves at this station
+	if m.cats == nil {
+		m.cats = []string{"All"}
+		seen := map[string]bool{}
+		for _, c := range append(append([]string{}, craftCats...), "Weapons", "Tools", "Clothing and armour", "Food and drink", "Materials", "Goods") {
+			for _, r := range Recipes {
+				if r.Station == m.St && recipeCategory(r) == c && !seen[c] {
+					seen[c] = true
+					m.cats = append(m.cats, c)
+				}
+			}
+		}
+		if len(m.cats) == 2 {
+			m.cats = m.cats[:1] // one shelf: no need for tabs
+		}
+	}
+	if !m.searching && len(m.cats) > 1 {
+		if in.Pressed(e.ARight) {
+			m.cat = (m.cat + 1) % len(m.cats)
+			m.l.sel, m.l.top = 0, 0
+		}
+		if in.Pressed(e.ALeft) {
+			m.cat = (m.cat - 1 + len(m.cats)) % len(m.cats)
+			m.l.sel, m.l.top = 0, 0
+		}
+		if in.MouseClicked(0) && mouseIn(g, 143, 60, 12, 12) {
+			in.ConsumeMouse(0)
+			m.cat = (m.cat - 1 + len(m.cats)) % len(m.cats)
+			m.l.sel, m.l.top = 0, 0
+		}
+		if in.MouseClicked(0) && mouseIn(g, 282, 60, 12, 12) {
+			in.ConsumeMouse(0)
+			m.cat = (m.cat + 1) % len(m.cats)
+			m.l.sel, m.l.top = 0, 0
+		}
+	}
+	if m.qty < 1 {
+		m.qty = 1
+	}
+	if !m.searching {
+		for _, r := range in.Text {
+			switch r {
+			case '+', '=':
+				m.qty++
+			case '-', '_':
+				m.qty--
+			}
+		}
+		if in.MouseClicked(0) && mouseIn(g, 486, 262, 12, 12) {
+			in.ConsumeMouse(0)
+			m.qty--
+		}
+		if in.MouseClicked(0) && mouseIn(g, 540, 262, 12, 12) {
+			in.ConsumeMouse(0)
+			m.qty++
+		}
+	}
 	q := strings.ToLower(strings.TrimSpace(m.search))
 	m.recs = m.recs[:0]
 	var items []string
@@ -253,6 +317,9 @@ func (m *CraftMenu) Update(g *Game) bool {
 			continue
 		}
 		if q != "" && !recipeMatches(r, q) {
+			continue
+		}
+		if m.cat > 0 && m.cat < len(m.cats) && q == "" && recipeCategory(r) != m.cats[m.cat] {
 			continue
 		}
 		if m.onlyCan && !r.canMake(a) && !w.Admin.On(CheatInstantCraft) {
@@ -279,7 +346,15 @@ func (m *CraftMenu) Update(g *Game) bool {
 	items = append(items, "Done")
 	off = append(off, false)
 	m.l.items, m.l.off = items, off
-	m.l.x, m.l.y, m.l.w, m.l.rowH = 60, 74, 230, 14
+	m.l.x, m.l.y, m.l.w, m.l.rowH, m.l.max = 60, 78, 230, 14, 13
+	// no more batches than you have the makings of
+	if m.l.sel < len(m.recs) {
+		most := m.recs[m.l.sel].batches(a)
+		if w.Admin.On(CheatInstantCraft) {
+			most = 20
+		}
+		m.qty = max(1, min(m.qty, max(1, most)))
+	}
 	if m.searching {
 		return false // keys go to the search while typing
 	}
@@ -302,9 +377,22 @@ func (m *CraftMenu) Update(g *Game) bool {
 			m.finish(g)
 			return false
 		}
+		if !handToolOK(r, a) {
+			w.Toast("You need one of these on you for that: "+handToolWords(r)+".", 0xffb0a0)
+			return false
+		}
+		if !skillOK(r, a) {
+			l, _ := w.knowledgeLine(r, a)
+			w.Toast("You don't know enough yet. "+l, 0xffb0a0)
+			return false
+		}
 		if !r.TakeMaterials(a) {
 			w.Toast("You don't have the materials.", 0xffb0a0)
 			return false
+		}
+		m.batch = 1
+		for m.batch < m.qty && r.TakeMaterials(a) {
+			m.batch++ // the rest of the batches, set out on the bench
 		}
 		m.rec, m.playing, m.t, m.hits, m.strikes = r, true, 0, 0, 0
 		a.PlayAnim(AnWork, HHammer, 1)
@@ -313,9 +401,34 @@ func (m *CraftMenu) Update(g *Game) bool {
 }
 
 func (m *CraftMenu) finish(g *Game) {
+	w := g.W
 	m.playing = false
-	m.result = g.W.FinishCraft(g.W.Player, m.rec, m.hits)
-	g.W.Toast(m.result, 0xa0ffa0)
+	n := max(1, m.batch)
+	m.result = w.FinishCraft(w.Player, m.rec, m.hits)
+	for i := 1; i < n; i++ {
+		w.FinishCraft(w.Player, m.rec, m.hits) // the same care in every one
+	}
+	if n > 1 {
+		m.result = fmt.Sprintf("%d batches: %s", n, m.result)
+	}
+	m.batch = 0
+	w.Toast(m.result, 0xa0ffa0)
+	// it takes as long as it takes, and the world goes on meanwhile
+	if mins := float64(recipeMinutes(m.rec) * n); mins >= 10 && !w.Admin.On(CheatInstantCraft) {
+		g.SkipTime(w.Clock+mins, "Working...", nil)
+	}
+}
+
+// batches: how many times over you have the makings of a recipe.
+func (r Recipe) batches(a *Actor) int {
+	if !r.canMake(a) {
+		return 0
+	}
+	n := 99
+	for id, k := range r.In {
+		n = min(n, a.Inv.Count(id)/max(1, k))
+	}
+	return n
 }
 
 // FinishCraft hands over the product of a recipe whose materials were
@@ -382,6 +495,15 @@ func (m *CraftMenu) Draw(g *Game, fb *Img) {
 		flt = "What I can make (K: all)"
 	}
 	fb.Text(458, 50, flt, uiInk2, 1)
+	if len(m.cats) > 1 {
+		shelf := m.cats[min(m.cat, len(m.cats)-1)]
+		if strings.TrimSpace(m.search) != "" {
+			shelf = "All (searching)"
+		}
+		fb.Text(146, 63, "<", uiSel, 1)
+		fb.TextCentered(218, 63, fmt.Sprintf("%s (%d/%d)", shelf, m.cat+1, len(m.cats)), uiInk, 1)
+		fb.Text(286, 63, ">", uiSel, 1)
+	}
 	if len(m.recs) == 0 {
 		fb.Text(60, 80, "Nothing here matches.", uiInk2, 1)
 	}
@@ -410,8 +532,35 @@ func (m *CraftMenu) Draw(g *Game, fb *Img) {
 			y += 16
 		}
 		// how long, how many, what it's for, where it was learnt
-		fb.Text(x, y+2, fmt.Sprintf("Makes %d · %d strokes of work · sells for about %d", r.N, r.Strikes, Items[r.Out].Price), uiInk2, 1)
-		y += 12
+		strokes := "strokes"
+		if r.Strikes == 1 {
+			strokes = "stroke"
+		}
+		fb.Text(x, y+2, fmt.Sprintf("Makes %d · about %d minutes · %d %s · worth about %d", r.N, recipeMinutes(r), r.Strikes, strokes, Items[r.Out].Price), uiInk2, 1)
+		y += 10
+		if r.Strikes > 1 {
+			fb.Text(x, y+2, "Quality: every stroke true makes a masterwork (one extra).", uiInk2, 1)
+			y += 10
+		}
+		if kl, ok := w.knowledgeLine(r, a); kl != "" {
+			col := uiInk2
+			if !ok {
+				col = e.Hex(0xb04030)
+			}
+			fb.Text(x, y+2, kl, col, 1)
+			y += 10
+		}
+		if tw := handToolWords(r); tw != "" {
+			col := uiInk2
+			if !handToolOK(r, a) {
+				col = e.Hex(0xb04030)
+			}
+			for _, l := range e.Wrap("Needs on hand (kept): "+tw+".", 270) {
+				fb.Text(x, y+2, l, col, 1)
+				y += 10
+			}
+		}
+		y += 2
 		if uses := recipeUses(r.Out); uses != "" {
 			for _, l := range e.Wrap("Used for: "+uses, 270) {
 				fb.Text(x, y+2, l, uiInk2, 1)
@@ -430,10 +579,11 @@ func (m *CraftMenu) Draw(g *Game, fb *Img) {
 			fb.Text(x, y+2, "Needs a "+lower(Items[t].Name)+" on hand (kept).", col, 1)
 			y += 10
 		}
-		if _, fam := familyRecipes[r.Out]; fam {
-			fb.Text(x, y+2, "A family recipe, taught you in a friend's letter.", e.Hex(0x6a5a2a), 1)
-			y += 10
-		}
+		// how many to make
+		fb.Text(440, 264, "Make:", uiInk2, 1)
+		fb.Text(488, 264, "-", uiSel, 1)
+		fb.TextCentered(516, 264, fmt.Sprintf("%d", m.qty), uiInk, 1)
+		fb.Text(542, 264, "+", uiSel, 1)
 		if fee, _, refuse := w.stationAccess(a, m.Obj); refuse != "" {
 			fb.Text(x, y+4, refuse, e.Hex(0xb04030), 1)
 		} else if fee > 0 {

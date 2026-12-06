@@ -277,6 +277,7 @@ type NPCLife struct {
 	SatDay      int      `json:",omitempty"` // the day the player last sat with them (+1)
 	HugDay      int      `json:",omitempty"` // the day the player last offered a hug (+1)
 	HugNo       int      `json:",omitempty"` // hugs declined running
+	CatchDay    int      `json:",omitempty"` // the day the player last played catch with them (+1)
 }
 
 // Block is part of a daily schedule.

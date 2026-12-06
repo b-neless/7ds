@@ -1563,14 +1563,37 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		g.Cam.init = false
 		ticks(20)
 		shot("wi1_reeds")
-		for _, id := range []ItemID{IFibre, IReed, IFirewood, IFlint} {
+		for _, id := range []ItemID{IFibre, IReed, IFirewood, IFlint, IPlantFibre, IStraightBranch, IWithy, IDryGrass} {
 			p.Inv.Add(id, 6)
 		}
 		p.Inv.Add(IEmptyFlask, 2)
+		p.Inv.Add(IScraper, 1)
+		p.Inv.Add(IWood, 2)
 		g.UI.open(&CraftMenu{St: StHand})
 		ticks(5)
 		shot("wi2_by_hand")
+		// the primitive tools shelf, a recipe that needs a tool
+		cm := g.UI.top().(*CraftMenu)
+		cm.cat = 2
+		ticks(3)
+		shot("wi2b_tools")
+		cm.cat = 0
+		cm.search = "cup"
+		ticks(3)
+		shot("wi2c_cup")
 		g.UI.reset()
+		// what the land leaves lying about, near the woods
+		for _, o := range m.Objects {
+			if o.Name == "Hazel shoots" && !o.Hidden {
+				x, y := tileCenter(o.TX, o.TY+1)
+				w.Teleport(p, m, x, y+6)
+				p.Dir = DirUp
+				g.Cam.init = false
+				ticks(20)
+				shot("wi2d_hazel")
+				break
+			}
+		}
 		if sx, sy, sd, ok := func() (float64, float64, int, bool) {
 			for dy := -6; dy <= 6; dy++ {
 				for dx := -6; dx <= 6; dx++ {

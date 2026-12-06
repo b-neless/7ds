@@ -325,6 +325,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 		return ""
 	})
 	add("Compliment", func() string { return w.compliment(npc) })
+	if ballInPack(p) {
+		add("Play catch", func() string { return w.PlayCatch(npc) })
+	}
 	if n.Low >= 0.3 && r.Aff >= 25 && n.Role != RoleChild {
 		add("Sit with them a while", func() string { return w.SitWith(npc) })
 	}
@@ -651,6 +654,24 @@ func (w *World) GiveGift(npc *Actor, id ItemID) string {
 	name := Items[id].Name
 	if (id == IHazelCake || id == ISalmonPie) && !disliked {
 		liked = true // nobody turns down a good bake
+	}
+	child := n.Role == RoleChild || w.AgeOf(npc) < 14
+	if child && (id == IWoodToy || id == IClothBall || id == IWovenBall || id == IFlowerCrown) {
+		liked = true // what child wouldn't
+		n.Needs[NFun] = 100
+	}
+	if id == IFlowerCrown && n.Tr.Cheer > 0.4 && !disliked {
+		liked = true
+	}
+	if id == IBracelet && !disliked {
+		if r.Aff >= 30 {
+			r.Aff = math.Min(100, r.Aff+w.warmth(npc, 12))
+			n.Remember(w, MemGift, p.ID, 0.8, "made me a friendship bracelet")
+			w.Emit(npc.Map, PHeart, npc.X, npc.Y-34, 0, 3, 0)
+			return pickAmb(w, "You made this? For me? I'll wear it always.", "*ties it on straight away* There. Friends, then.")
+		}
+		r.Aff = math.Min(100, r.Aff+w.warmth(npc, 2))
+		return "Oh. That's... a kind thought. Thank you."
 	}
 	if w.isBirthday(npc) && n.BdayGift != w.Day() && !disliked {
 		// the first present on a birthday counts double; a favourite, far more

@@ -221,8 +221,8 @@ func (w *World) DigPond(a *Actor, p *Pond) string {
 	if p.Built > 0 {
 		return ""
 	}
-	if a.Inv.Count(ISpade) == 0 {
-		return "You'll need a spade to dig it."
+	if !hasDigger(a) {
+		return "You'll need a spade or a shovel to dig it."
 	}
 	if a.St < 20 {
 		return "Your back won't take another spit. Rest a while."

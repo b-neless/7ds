@@ -259,6 +259,44 @@ const (
 	IBasket
 	IGauntlet
 	IMewsKit
+	IStraightBranch
+	IWithy
+	IPlantFibre
+	IBark
+	ILeaves
+	IDryGrass
+	IMoss
+	IClay
+	IResin
+	IFeather
+	IShell
+	IBone
+	ICord
+	IStoneHammer
+	IStonePick
+	IScraper
+	IClub
+	IWalkStick
+	IFishLine
+	ITinder
+	IStrawMat
+	ILeafBed
+	IClothBall
+	IWovenBall
+	IWoodToy
+	IFlowerCrown
+	IBracelet
+	INecklace
+	IFlute
+	IFeedBundle
+	IBrush
+	IWoodCup
+	IWoodBowl
+	ILeafWrap
+	ILargeBasket
+	IPouch
+	ISplint
+	IWoodShovel
 	NumItems
 )
 

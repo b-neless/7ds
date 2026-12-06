@@ -170,8 +170,8 @@ func (w *World) populateBarrows() {
 // dig: what a dig site gives up.
 func (w *World) dig(a *Actor, o *Object) string {
 	wp := a.P.Weapon
-	if wp != IPickaxe && wp != IAxe {
-		return "The earth here has been turned before. You'd need a pick to dig."
+	if wp != IPickaxe && wp != IAxe && wp != IStonePick && !hasDigger(a) {
+		return "The earth here has been turned before. You'd need a pick or a shovel to dig."
 	}
 	if o.Stage > 0 {
 		return "You've dug here already. Nothing more."

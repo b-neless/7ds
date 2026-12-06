@@ -612,7 +612,7 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		running := in.Held(e.ARun) && a.St > 1 && !a.P.Sneaking
 		if running {
 			speed *= 1.6
-			a.St = math.Max(0, a.St-dt*14)
+			a.St = math.Max(0, a.St-dt*14*stickEase(a))
 		}
 		if a.Cb.Slow > 0 {
 			speed *= 0.6
@@ -1095,8 +1095,20 @@ func (g *Game) UseItem(id ItemID) {
 	case id == ISnare || id == IBeehiveKit:
 		w.Toast(w.SetTrap(a, id), 0xd0e0c0)
 		return
-	case id == IBedroll:
-		w.Toast(w.UnrollBedroll(a), 0xd0e0c0)
+	case id == IBedroll || id == IStrawMat || id == ILeafBed:
+		w.Toast(w.UnrollBedding(a, id), 0xd0e0c0)
+		return
+	case id == IWoodShovel:
+		w.Toast(w.DigWorms(a), 0xd8c8a0)
+		return
+	case id == ISplint:
+		msg := w.Splint(a)
+		if msg == "" {
+			w.Toast("Nothing's hurt that a splint would help.", 0xe0e0e0)
+			return
+		}
+		a.Inv.Take(id, 1)
+		w.Toast(msg, 0xa0ffa0)
 		return
 	case id == IScarecrow:
 		w.Toast(w.PutUpScarecrow(a), 0xd0e0c0)

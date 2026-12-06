@@ -16,7 +16,7 @@ import (
 // her and she slows, sulks, and may not let you up at all. Talk to her (E)
 // to ride, feed, brush or rename her.
 
-var horseFoods = []ItemID{IApple, ICarrot, IWheat}
+var horseFoods = []ItemID{IApple, ICarrot, IWheat, IFeedBundle}
 
 func horseFood(inv *Inventory) ItemID {
 	for _, id := range horseFoods {
@@ -79,7 +79,7 @@ func (w *World) FeedHorse(p, h *Actor) string {
 	hs := h.Horse
 	id := horseFood(p.Inv)
 	if id == INone {
-		return "You've nothing she'll eat. (An apple, a carrot or some wheat.)"
+		return "You've nothing she'll eat. (An apple, a carrot, some wheat or a feed bundle.)"
 	}
 	p.Inv.Take(id, 1)
 	first := hs.TreatDay != w.today1()
@@ -101,6 +101,10 @@ func (w *World) BrushHorse(p, h *Actor) string {
 		return h.Name + " already shines. She leans into the brush anyway."
 	}
 	hs.BrushDay = w.today1()
+	if p.Inv.Count(IBrush) > 0 {
+		hs.Bond = math.Min(100, hs.Bond+8)
+		return "You work the brush through " + h.Name + "'s coat, knots and all. She leans into you, eyes half closed."
+	}
 	hs.Bond = math.Min(100, hs.Bond+5)
 	return pickAmb(w, h.Name+" sighs and leans into the brush.", "You brush the dust out of "+h.Name+"'s coat until it gleams.", h.Name+" stamps happily as you work the knots out of her mane.")
 }

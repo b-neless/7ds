@@ -39,6 +39,9 @@ func stationTool(r Recipe) ItemID {
 
 // basketBonus: one more of a wild gathering, with a basket on your arm.
 func basketBonus(a *Actor) int {
+	if a.Inv.Count(ILargeBasket) > 0 {
+		return 2
+	}
 	if a.Inv.Count(IBasket) > 0 {
 		return 1
 	}

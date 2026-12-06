@@ -34,7 +34,7 @@ func initGear() {
 	}
 	def(ILeatherCap, "Leather cap", CatMisc, 14, SlotHead, 3, "A snug leather cap.", func(l *Look) { l.Hat, l.HatC = HatCap, 0x7a5232 })
 	def(IIronHelm, "Iron helm", CatMisc, 55, SlotHead, 9, "Heavy, dented, reliable.", func(l *Look) { l.Hat, l.HatC = HatHelm, 0xb8c2cc })
-	def(IHoodItem, "Wool hood", CatMisc, 10, SlotHead, 1, "Keeps the rain off.", func(l *Look) { l.Hat, l.HatC = HatHood, 0x4a5a3a })
+	def(IHoodItem, "Wool hood", CatMisc, 10, SlotHead, 1, "Wear it on your head: it keeps the rain off and a little of the cold.", func(l *Look) { l.Hat, l.HatC = HatHood, 0x4a5a3a })
 	def(ICirclet, "Silver circlet", CatMisc, 80, SlotHead, 1, "A thin band set with a blue stone. +Arcana while worn.", func(l *Look) { l.Hat, l.HatC = HatCirclet, 0x4a90e0 })
 	def(ILeatherJerkin, "Leather jerkin", CatMisc, 30, SlotBody, 6, "Boiled leather over a wool shirt.", func(l *Look) { l.Top, l.C2 = TopJerkin, 0x8a5a32 })
 	def(IChainShirt, "Chain shirt", CatMisc, 90, SlotBody, 12, "Rings of iron. Noisy but honest.", func(l *Look) { l.Top = TopArmor })

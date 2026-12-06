@@ -69,7 +69,12 @@ func (w *World) BuildCampfire(p *Actor) string {
 		return "Not there. Face a clear patch of ground."
 	}
 	if w.Weather.Raining() && w.Weather.Rain > 0.7 {
-		return "It's pouring. The kindling won't catch."
+		if p.Inv.Count(ITinder) == 0 {
+			return "It's pouring. The kindling won't catch. (A dry fuel bundle would.)"
+		}
+		if p.Inv.Count(IFirewood) > 0 {
+			p.Inv.Take(ITinder, 1) // the dry twist catches under your coat
+		}
 	}
 	if !p.Inv.Take(IFirewood, 1) {
 		return ""
@@ -231,7 +236,12 @@ func (w *World) FeedFire(p *Actor, o *Object) string {
 		return "It's banked as high as it'll go."
 	}
 	if !p.Inv.Take(IFirewood, 1) {
-		return "You've no firewood. Dead sticks lie under the trees."
+		if !p.Inv.Take(ITinder, 1) {
+			return "You've no firewood. Dead sticks lie under the trees."
+		}
+		o.Life = math.Min(most, o.Life+campfireHours*15) // it flares and dies down
+		w.EmitAmb(o.Map, PSpark, o.X, o.Y-10, 8, 6, 0xffb060)
+		return "The dry bundle flares up and settles. Not long, but it'll do."
 	}
 	o.Life = math.Min(most, o.Life+campfireHours*60)
 	w.EmitAmb(o.Map, PSpark, o.X, o.Y-10, 8, 6, 0xffb060)

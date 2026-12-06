@@ -86,16 +86,23 @@ func TestMakingDoInTheWild(t *testing.T) {
 			t.Fatalf("can't make %s by hand", Items[id].Name)
 		}
 	}
-	p.Inv.Add(IFibre, 4)
+	p.Inv.Add(IFibre, 5)
 	p.Inv.Add(IFlint, 1)
+	p.Inv.Add(IStraightBranch, 1)
 	p.Inv.Add(IFirewood, 6)
 	p.Inv.Add(IReed, 6)
-	for _, r := range Recipes {
-		if r.Station == StHand && (r.Out == IRope || r.Out == IStoneAxe) {
-			if !r.TakeMaterials(p) {
-				t.Fatalf("couldn't make %s", Items[r.Out].Name)
+	for _, out := range []ItemID{ICord, IStoneAxe, IRope} {
+		made := false
+		for _, r := range Recipes {
+			if r.Station == StHand && r.Out == out && r.canMake(p) {
+				r.TakeMaterials(p)
+				w.FinishCraft(p, r, r.Strikes)
+				made = true
+				break
 			}
-			w.FinishCraft(p, r, r.Strikes)
+		}
+		if !made {
+			t.Fatalf("couldn't make %s", Items[out].Name)
 		}
 	}
 	if p.Inv.Count(IStoneAxe) == 0 || p.Inv.Count(IRope) == 0 || p.Inv.Count(IFlint) != 0 {
