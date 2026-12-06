@@ -400,6 +400,16 @@ func (w *World) converseCore(npc *Actor, said string) (string, string) {
 			return say(l)
 		}
 	}
+	if u.any("favourite animal", "favorite animal") || u.any("i love", "i adore", "my favourite", "my favorite", "soft spot for") && animalIn(u.raw) != nil {
+		if l := w.TellAnimal(npc, u.raw); l != "" {
+			return say(l)
+		}
+	}
+	if u.any("sleep", "blanket", "lie in", "early riser", "late riser", "wake me", "by the fire", "away from the fire") {
+		if l := w.TellSleep(npc, u.raw); l != "" {
+			return say(l)
+		}
+	}
 	if u.any("favourite food", "favorite food", "i love eating", "my favourite", "my favorite") {
 		if l := w.TellFavourite(npc, u); l != "" {
 			return say(l)

@@ -2746,6 +2746,10 @@ func (m *SleepMenu) Update(g *Game) bool {
 	m.l.items = []string{"Sleep until morning", "Nap for 2 hours", "Never mind"}
 	roll := m.Bed.Kind == OBedroll
 	ground := roll && m.Bed.Var == groundBedVar
+	guest := roll && m.Bed.Var == guestBedVar && g.W.Player.P.Guest != nil
+	if guest {
+		roll = false // theirs, not yours to roll up
+	}
 	if roll {
 		m.l.items = []string{"Sleep until morning", "Nap for 2 hours", "Roll up the bedroll", "Never mind"}
 	}
@@ -2777,7 +2781,11 @@ func (m *SleepMenu) Update(g *Game) bool {
 		target := w.Clock + 120
 		if c == 0 {
 			day := math.Floor(w.Clock / 1440)
-			target = day*1440 + 6*60
+			wake := 6.0
+			if guest {
+				wake = a.P.Guest.wakeHour() // when your host wakes you
+			}
+			target = day*1440 + wake*60
 			if target <= w.Clock+60 {
 				target += 1440
 			}
@@ -2817,7 +2825,9 @@ func (m *SleepMenu) Update(g *Game) bool {
 				s.Days--
 				s.Sev = math.Max(0, s.Sev-0.1)
 			}
-			if roll {
+			if guest && c == 0 {
+				w.Toast(w.wakeAsGuest(a, m.Bed)+" "+WeekDays[w.WeekDay()]+", "+w.DateString()+".", 0xffe0a0)
+			} else if roll {
 				w.Toast(w.wakeOnBedroll(a, m.Bed, c == 0)+" "+WeekDays[w.WeekDay()]+", "+w.DateString()+".", 0xffe0a0)
 				if m.Bed.Var == groundBedVar {
 					w.RollUp(a, m.Bed) // and up off the ground

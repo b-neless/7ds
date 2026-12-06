@@ -351,6 +351,7 @@ func (w *World) Step(dt float64) {
 	}
 	if int(w.Hour()) != hour {
 		w.dressForWeather()
+		w.guestDay()
 	}
 	if int(w.Hour()) != hour && int(w.Hour()) == 9 {
 		w.happeningsDay()
@@ -1130,6 +1131,9 @@ func (g *Game) UseItem(id ItemID) {
 	switch {
 	case id == ITreasureMap:
 		w.Toast(w.ReadTreasureMap(a), 0xf0e0b0)
+		return
+	case id == ICarving:
+		w.Toast(w.LookAtKeepsakes(a), 0xf0e0c0)
 		return
 	case id == IGauntlet:
 		if a.P.Hawk == nil || a.P.Hawk.Gone != "" {

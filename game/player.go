@@ -209,6 +209,10 @@ type PlayerData struct {
 	Heard                                           map[int]bool
 	Glow                                            float64
 	GlowC                                           uint32
+	FavAnimal                                       string          `json:",omitempty"` // the animal you've said you love (prefs_more.go)
+	SleepWay                                        map[string]bool `json:",omitempty"` // how you've said you like to sleep
+	Guest                                           *GuestStay      `json:",omitempty"` // stopping the night at a friend's
+	Keepsakes                                       []string        `json:",omitempty"` // carvings friends made you, and who
 	Insight                                         bool
 	Suppress                                        bool
 	Rank                                            int
@@ -719,6 +723,9 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 			return "Tend your stew pond"
 		}
 	case OBedroll:
+		if o.Var == guestBedVar {
+			return "Your bed for the night"
+		}
 		if o.Owner == a {
 			return "Your bedroll"
 		}
@@ -964,6 +971,9 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 	case OShelter:
 		return w.dwellLook(o)
 	case OBedroll:
+		if o.Var == guestBedVar && a.P.Guest != nil {
+			return "sleep"
+		}
 		if o.Owner == a && ItemID(o.Var) == ILeafBed && (o.Stage > 0 || (a.P.Bedroll != nil && a.P.Bedroll.Used)) {
 			w.RemoveObject(o)
 			a.P.Bedroll = nil

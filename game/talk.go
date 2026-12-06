@@ -513,6 +513,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 		})
 		add("Ask to borrow something", func() string { return w.BorrowFrom(p, npc, 5) })
 	}
+	if n.Home != nil && n.Role != RoleChild && (r.Aff >= 40 || r.Family) && (w.Hour() >= 17 || w.Hour() <= 4) {
+		add("Ask to stay the night", func() string { return w.StayTheNight(npc) })
+	}
 	if r.Aff >= 10 && n.Role != RoleChild && !hasCloak(p) && !n.CloakLent {
 		add("Ask to borrow their cloak", func() string { return w.BorrowCloak(p, npc) })
 	}
@@ -911,7 +914,7 @@ func (w *World) GiveGift(npc *Actor, id ItemID) string {
 		liked = true // nobody turns down a good bake
 	}
 	child := n.Role == RoleChild || w.AgeOf(npc) < 14
-	if child && (id == IWoodToy || id == IClothBall || id == IWovenBall || id == IFlowerCrown) {
+	if child && (id == IWoodToy || id == IClothBall || id == IWovenBall || id == IFlowerCrown || id == ICarving) {
 		liked = true // what child wouldn't
 		n.Needs[NFun] = 100
 	}

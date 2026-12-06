@@ -6,9 +6,9 @@ Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in t
 
 Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
 
-Totals: Done 307, Ongoing 4, Open 2072, Partial 1561.
+Totals: Done 308, Ongoing 4, Open 2072, Partial 1560.
 
-By level: Designed 2072, Partially implemented 1565, Functional 102, Tested 205.
+By level: Designed 2072, Partially implemented 1564, Functional 102, Tested 206.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4645,7 +4645,7 @@ By level: Designed 2072, Partially implemented 1565, Functional 102, Tested 205.
 | LIFE | 152. Avoiding unpleasant conditions | Done | Tested | Sheltering from rain, stepping out of smoke, away from muck and carcasses, and the shy leaving a crowded tavern (TestPlacesSeasonsAndQuarrels) |
 | LIFE | 153. Looking for shade | Done | Functional | People rest in the shade in the heat, the shade cools you, and animals now find shade near where they keep |
 | LIFE | 154. Warming beside fires | Done | Tested | In the cold villagers go and warm themselves at a fire or hearth; fires warm and dry the player (TestPlacesSeasonsAndQuarrels, TestSmallThings) |
-| LIFE | 155. Remembering everyday preferences | Partial | Partially implemented | Friends remember the favourite food you tell them and bring it, the foods you hate and never bring them, and the pastimes you don't care for and never ask you to them; they ask you to what they enjoy and come (TestSharingThings, TestRememberedDislikesAndInvitations). Sleeping arrangements and animals you like aren't remembered yet |
+| LIFE | 155. Remembering everyday preferences | Done | Tested | Friends remember the food you love and bring it (TestSharingThings), what you don't care for, never asking you to it or bringing it, and ask you to what they enjoy (TestRememberedDislikesAndInvitations); the animal you love, asking you to see it where it really is and carving you one (TestFavouriteAnimalRemembered); and how you like to sleep, putting you up that way and waking you when you like (TestStayingTheNight) |
 | LIFE | 156. Small disagreements | Done | Tested | Household quarrels about windows, meals, tidiness (likelier with a muddy floor), spending, noise, travel plans and chores, overheard and made up (TestPlacesSeasonsAndQuarrels) |
 | | **VOLUME XXIII — PERSONAL JOURNAL AND LIFE RECORDS** | | | |
 | LIFE | 157. Complete personal journal | Done | Tested | Seventeen journal pages including Memories, Family, People, Calendar (appointments), Places (exploration), Bestiary (wildlife), Skills (occupations, education, tongues, dances), Arts (magic and fighting styles), Money (finances), Chronicle (historical discoveries) and Notes (TestJournalsAndDiaries) |

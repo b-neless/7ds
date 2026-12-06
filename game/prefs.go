@@ -144,6 +144,9 @@ func (w *World) inviteFor(a *Actor) *invitation {
 		}
 		opts = append(opts, iv)
 	}
+	if iv := w.animalInvite(a); iv != nil {
+		opts = append(opts, iv, iv) // what they know you love, more often than not
+	}
 	if len(opts) == 0 {
 		return nil
 	}

@@ -321,8 +321,9 @@ const (
 	ISalt
 	ISpice
 	IIronmongery
-	ISinew  // (handcraft.go)
-	IAntler // a shed antler
+	ISinew   // (handcraft.go)
+	IAntler  // a shed antler
+	ICarving // a little wooden animal (prefs_more.go)
 	NumItems
 )
 

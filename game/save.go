@@ -775,6 +775,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 	}
 	w.restoreHappening(sd.Happening)
 	w.restoreBedroll()
+	w.restoreGuestBed()
 	w.LegendCaught, w.LegendHung = sd.Legend >= 1, sd.Legend >= 2
 	if w.LegendHung {
 		w.hangLegend()

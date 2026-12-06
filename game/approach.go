@@ -147,11 +147,13 @@ func (w *World) arriveWith(a *Actor, why approachWhy) {
 		line = pickAmb(w, "Are you the one everyone's talking about?", "Is it true you fought a wolf? Did it bite you?", "Can I see your sword? Just for a second?", "My nan says you're a hero. Are you?")
 		r.Fam = math.Min(100, r.Fam+3)
 	case whyGift:
-		id := w.giftFor(a, n.Likes[w.amb().Intn(len(n.Likes))]) // what they know you love, if they know
-		p.Inv.Add(id, 1)
 		n.GiftedDay = w.today1()
 		line = pickAmb(w, "I saw this and thought of you. Go on, take it.", "Here, I've a spare. You'd do the same for me.", "For you. No, I insist.")
-		w.Toast(firstName(a.Name)+" gives you "+aOrAn(strings.ToLower(Items[id].Name))+".", 0xffe0c0)
+		if !w.carvingGift(a) { // a little one of the animal you love, if they know it
+			id := w.giftFor(a, n.Likes[w.amb().Intn(len(n.Likes))]) // what they know you love, if they know
+			p.Inv.Add(id, 1)
+			w.Toast(firstName(a.Name)+" gives you "+aOrAn(strings.ToLower(Items[id].Name))+".", 0xffe0c0)
+		}
 		w.Emit(a.Map, PHeart, a.X, a.Y-30, 10, 3, 0xff7090)
 	default:
 		line = w.friendGreeting(a)
