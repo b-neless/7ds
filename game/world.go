@@ -591,8 +591,9 @@ type World struct {
 	Alms           int              // the chapel's alms box (religion.go)
 	DoleGiven      int
 	Myths          []*Myth
-	realmToday     int    // the realm day being run
-	Visit          *Visit // a friend's call on the player this evening
+	Small          *SmallLife // the country's small creatures (smallfauna.go)
+	realmToday     int        // the realm day being run
+	Visit          *Visit     // a friend's call on the player this evening
 	Meetings       []*Meeting
 	Pilgrim        *Actor           // a foreign pilgrim spending the day here
 	Pigeons        []*Pigeon        // the pigeon post's birds (pigeons.go)

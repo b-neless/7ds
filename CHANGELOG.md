@@ -44,6 +44,25 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+The small life of the country, and the seas (new)
+- Thirteen kinds of small life now live in the country, counted region by region rather than one by one:
+  - butterflies, wild bumblebees and moths;
+  - ants and beetles;
+  - dragonflies, frogs, toads and common lizards;
+  - aphids and caterpillars, snails and slugs;
+  - red squirrels and beavers.
+- Each grows in its seasons up to what its land holds. Insects die back to their eggs in winter, and frogs, toads, lizards, snails and ants sleep through it.
+- They eat and are eaten from the same food the birds and hedgehogs live on. Toads, hedgehogs and birds keep the pests down. A kind can die out of the valley and wander back in from the country round about.
+- They matter:
+  - the bees and butterflies set the fruit, so beans, strawberries and pumpkins grow as well as their flowers are visited, and a spring with no pollinators means no apples that year (a beehive helps);
+  - a garden overrun with caterpillars and slugs grows slowly;
+  - a felled tree's stump sprouts again only as fast as squirrels, mice and birds bring seed to it;
+  - beetles and ants help tired soil recover.
+- Animals change the land. Ants raise anthills in the meadows, and beaver families on the brooks build dams and make ponds that stay, through floods and saves.
+- You notice each kind out of doors in its season, and it goes into your bestiary with its standing in the valley.
+- The realm's seas hold herring, cod, seals, dolphins, sharks, great whales, gulls and puffins, shellfish beds, and reefs in the warm southern water that shelter the fish. Coast towns' fleets fish them, and a town's catch is only as good as its shoals. Some peoples hunt whales and seals. A kind hunted out of every sea is gone for good.
+- Expeditions on a coast record what lives off it. The Archive's expedition reports tell how the seas stand.
+
 Faiths, belief and the tales people tell (new)
 - The realm has five faiths, each grown out of its peoples' history:
   - the Dawn, Hearthmoor's, born of the long dark after the Burning;

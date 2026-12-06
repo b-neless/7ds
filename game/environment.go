@@ -151,7 +151,7 @@ func (w *World) restSoil() {
 	today := w.dayIndex()
 	for k, v := range ev.Soil {
 		if today-ev.Worked[k] >= DaysPerSeason {
-			v -= 0.2
+			v -= 0.12 + 0.1*w.soilWorkersAt(k) // beetles and ants work it back
 		}
 		if v <= 0 {
 			delete(ev.Soil, k)

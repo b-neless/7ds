@@ -286,6 +286,7 @@ func (w *World) newDay() {
 	w.spawnForage()
 	w.wildFindsDay()
 	w.ecoDay()
+	w.smallDay()
 	if w.galeDay > 0 && w.galeDay == w.today1()-1 {
 		w.windfall() // branches down all through the woods
 	}
@@ -335,6 +336,7 @@ func (w *World) newDay() {
 					}
 				}
 				grow *= w.soilGrowth(o)
+				grow *= w.cropLife(o) // pests, and the bees on the flowers (smallfauna.go)
 				if o.Planted {
 					grow *= cropSpeed(o.Var)
 				}
@@ -387,6 +389,9 @@ func (w *World) updateWorldRhythm(dm float64) {
 			for _, o := range m.Objects {
 				if o.Hidden && o.Respawn > 0 {
 					o.Respawn -= dm * 60
+					if o.Kind == OTree && o.Respawn > 0 {
+						o.Respawn += dm * 60 * (1 - w.seedRain(o)) // seed comes as fast as something carries it
+					}
 					if o.Respawn <= 0 {
 						if o.Kind == OTree {
 							w.treeRegrows(o) // a sapling where the stump was

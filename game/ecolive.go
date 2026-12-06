@@ -177,6 +177,7 @@ func (w *World) ecoTick() {
 	w.bestiarySight()
 	w.ecoNightSounds()
 	if int(w.Clock)%10 == 0 {
+		w.smallNotice()
 		w.ecoSync()
 	}
 }

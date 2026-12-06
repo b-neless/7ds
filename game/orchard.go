@@ -16,6 +16,9 @@ const appleFrom = 6 // the summer day the apples ripen
 // applesOn: apple time.
 func (w *World) applesOn() bool {
 	s := w.Season()
+	if w.Small != nil && w.Small.AppleSet < 0.15 && w.Small.AppleYear == w.Year() {
+		return false // the blossom wasn't set: too few bees in the spring (smallfauna.go)
+	}
 	return s == 2 || s == 1 && w.SeasonDay() >= appleFrom
 }
 
@@ -56,6 +59,9 @@ func (w *World) PickApples(a *Actor, o *Object) string {
 	n := 2 + w.Rng.Intn(2)
 	if w.Season() == 2 {
 		n++
+	}
+	if w.Small != nil && w.Small.AppleSet < 0.5 && w.Small.AppleYear == w.Year() && n > 1 {
+		n-- // a thin crop: the blossom was poorly set
 	}
 	if w.applePicked == nil {
 		w.applePicked = map[int]int{}

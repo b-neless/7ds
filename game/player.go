@@ -198,6 +198,7 @@ type PlayerData struct {
 	Faith                                           string          `json:",omitempty"` // (religion.go)
 	Devotion                                        float64         `json:",omitempty"`
 	PilgrimTo                                       map[string]bool `json:",omitempty"`
+	SmallSeen                                       map[string]int  `json:",omitempty"` // the small life you've noticed (smallfauna.go)
 	RawEaten                                        int             `json:",omitempty"`
 	Exposure                                        float64
 	ExposureKind                                    int

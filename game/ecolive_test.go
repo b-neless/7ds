@@ -102,8 +102,8 @@ func TestEcoCaution(t *testing.T) {
 func TestBestiary(t *testing.T) {
 	w := newTestWorld(t)
 	rows, idx := w.bestiaryRows()
-	if len(rows) != len(Species)+len(Fishes)+len(Birds) || len(idx) != len(rows) {
-		t.Fatalf("%d rows for %d species, %d fish and %d birds", len(rows), len(Species), len(Fishes), len(Birds))
+	if len(rows) != len(Species)+len(Fishes)+len(Birds)+len(smallKinds) || len(idx) != len(rows) {
+		t.Fatalf("%d rows for %d species, %d fish, %d birds and %d small kinds", len(rows), len(Species), len(Fishes), len(Birds), len(smallKinds))
 	}
 	for _, r := range rows {
 		if r != "???" && r != "~ ???" && r != "^ ???" {

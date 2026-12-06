@@ -163,6 +163,8 @@ type Realm struct {
 	Charted     []uint8           `json:",omitempty"` // what the valley has mapped
 	NextExp     int               `json:",omitempty"`
 	FaithHouses []*FaithHouse     `json:",omitempty"` // temples, monasteries, schools, almshouses (religion.go)
+	Seas        []*SeaZone        `json:",omitempty"` // the seas' life (marine.go)
+	MarineGone  []string          `json:",omitempty"`
 	owner       []int8            // derived: kingdom index per cell, -1 sea/none
 }
 

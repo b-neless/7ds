@@ -190,6 +190,9 @@ func (w *World) makes(s *Settlement, g string) float64 {
 		if hc, ok := ec.Harbour[s.Name]; ok {
 			base *= hc
 		}
+		if s.Biome == int(RBCoast) {
+			base *= w.fishFactor(s) // only as good as the shoals (marine.go)
+		}
 	}
 	if g == "grain" {
 		// every place has its fields; the cold, dry and burnt lands fewer

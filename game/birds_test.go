@@ -33,7 +33,7 @@ func TestBirdsOfTheCountry(t *testing.T) {
 	rows, idx := w.bestiaryRows()
 	n := 0
 	for i, r := range rows {
-		if idx[i] <= birdRowBase {
+		if idx[i] <= birdRowBase && idx[i] > smallRowBase {
 			n++
 			if !strings.Contains(r, "???") {
 				t.Fatal("a bird unlocked before it was seen")

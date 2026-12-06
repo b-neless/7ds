@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 247, Ongoing 4, Open 2110, Partial 1583.
+Totals: Done 252, Ongoing 4, Open 2108, Partial 1580.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4596,12 +4596,12 @@ Totals: Done 247, Ongoing 4, Open 2110, Partial 1583.
 | LIFE | 112. Myths may originate from real events | Done | Tales generated from the world's real history (relic-weavers become the Loom-Mother's children, the Burning the Long Night and the Wound, the Hollowing the Thin Place, the great lake the Mirror) that grow over generations; the chronicle is never changed and the Archive sets each tale beside the record (TestMythsFromHistory) |
 | LIFE | 113. Changing beliefs | Done | Marriage to a devout believer of another faith, devout friends, grief, doubt, and what's seen on expeditions change villagers' faith and devotion; people give up faith and find it; you can take up a faith (TestBeliefsChange) |
 | | **VOLUME XVIII — DEEPER ECOLOGICAL SYSTEMS** | | |
-| LIFE | 114. Small wildlife diversity | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| LIFE | 115. Insects | Open |  |
-| LIFE | 116. Animal engineering | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| LIFE | 117. Hibernation and seasonal behaviour | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
-| LIFE | 118. Pollination and seed dispersal | Open |  |
-| LIFE | 119. Marine ecosystems | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| LIFE | 114. Small wildlife diversity | Partial | Frogs, toads, common lizards, snails and slugs, red squirrels and beavers as counted populations by habitat and season, beside the valley's individual hedgehogs, voles and the mice of the food web; the far realm's beasts by country. No primates or far-country small life as populations yet (TestSmallLifePopulations) |
+| LIFE | 115. Insects | Done | Butterflies, wild bumblebees, moths, ants, beetles, dragonflies, aphids and caterpillars as efficient counted populations region by region, growing in season, dying back to eggs in winter, eating and eaten; the eight insects you can net besides (TestSmallLifePopulations, TestInsects) |
+| LIFE | 116. Animal engineering | Done | Beavers dam brooks into ponds that stay (and change the habitat); ants raise anthills in the meadows; birds build nests and mammals dig warrens, earths and dens (TestBeaversAndAnthills) |
+| LIFE | 117. Hibernation and seasonal behaviour | Done | Frogs, toads, lizards, snails and ants sleep through winter, insects overwinter as eggs and pupae, hedgehogs hibernate and ducks migrate in the individual ecology, and food and weather drive their numbers (TestSmallLifePopulations) |
+| LIFE | 118. Pollination and seed dispersal | Done | Pollinators set the garden fruit and the apple crop; squirrels, mice and birds carry seed to felled stumps, so regrowth follows them; feeding, predation and competition for the same insects and seeds; beetles and ants help soil recover (TestPollinationAndSeedRain) |
+| LIFE | 119. Marine ecosystems | Done | Seas in stretches with herring, cod, seals, dolphins, sharks, great whales, seabirds, shellfish beds and warm-water reefs that shelter the fish; eating and eaten, fished by coast towns whose catch follows the shoals, whaling and sealing by some peoples, roaming between stretches, and extinction for good (TestSeas) |
 | | **VOLUME XIX — JUSTICE, CONSEQUENCES AND REINTEGRATION** | | |
 | LIFE | 120. Meaningful legal institutions | Open |  |
 | LIFE | 121. Evidence and uncertainty | Open |  |

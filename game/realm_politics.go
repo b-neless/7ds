@@ -223,6 +223,8 @@ func (w *World) politicsRealmDay(day int) {
 	w.foundingsDay(day, rng)
 	// the faiths' houses
 	w.faithHousesDay(day)
+	// the seas
+	w.marineDay(day)
 }
 
 func (w *World) signPact(kind string, a, b *Kingdom, day, until int, rng *e.Rand) *Pact {

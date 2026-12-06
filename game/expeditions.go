@@ -784,6 +784,14 @@ func (w *World) explore(x *Expedition, k string) {
 			return
 		}
 	}
+	// the life of the sea, on a coast
+	if r.near(&Settlement{X: x.TX, Y: x.TY}, 2, func(c uint8) bool { return c == RBSea }) && (x.has("researcher") || x.has("guide")) {
+		if fs := w.marineFinds(x.TX, x.TY); len(fs) > 0 {
+			f := fs[int(hash01("sea:"+k)*float64(len(fs)))%len(fs)]
+			w.expFind(x, "sea life", f, "off the coast", "the sea")
+			return
+		}
+	}
 	// the beasts of the country
 	b := r.at(x.TX, x.TY)
 	if fauna := realmFauna[b]; len(fauna) > 0 && (x.has("researcher") || x.has("guide") || x.has("animal handler")) {
@@ -1104,6 +1112,9 @@ func (w *World) realmExpeditions() {
 func (w *World) expeditionLines() []string {
 	r := w.Realm
 	var l []string
+	if len(r.Seas) > 0 {
+		l = append(l, "The seas, as the fishing towns report them: "+strings.Join(w.marineLines(), " "))
+	}
 	for _, d := range r.Discoveries {
 		l = append(l, fmt.Sprintf("Day %d, %s: %s (%s).", d.Day, d.By, capFirst(d.Name), d.Text))
 	}
