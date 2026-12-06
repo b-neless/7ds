@@ -512,6 +512,11 @@ func (w *World) postMorning() {
 
 // villageVoice: who writes to everyone at the turn of the season.
 func (w *World) villageVoice() *Actor {
+	if w.Pol != nil {
+		if a := w.actorByID(w.Pol.Elder); a != nil && a.NPC != nil && !a.NPC.Dead && !a.Removed {
+			return a // whoever the moot chose
+		}
+	}
 	var priest *Actor
 	for _, a := range w.Actors {
 		if a.NPC == nil || a.Removed || a.NPC.Dead || a.Kind != KNPC {

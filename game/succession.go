@@ -167,6 +167,22 @@ func (w *World) ContinueAs(heir *Actor) {
 		}
 	}
 	delete(w.ByName, heir.Name)
+	if w.Pol != nil {
+		// land passes to the heir; offices don't (the moot chooses again)
+		for _, pl := range w.Pol.Plots {
+			if pl.Owner == oldID {
+				pl.Owner = heir.ID
+			}
+		}
+		if w.Pol.Leave[oldID] {
+			w.Pol.Leave[heir.ID] = true
+		}
+		if w.Pol.Elder == oldID && len(w.Pol.Council) > 0 {
+			w.Pol.Elder, w.Pol.Council = w.Pol.Council[0], w.Pol.Council[1:]
+		}
+		w.Pol.Council = removeInt(w.Pol.Council, oldID)
+		w.Pol.Standing = false
+	}
 	old.ID = heir.ID
 	old.Name = heir.Name
 	old.P = pd

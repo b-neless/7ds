@@ -38,45 +38,54 @@ type Kingdom struct {
 	Rel        map[string]float64
 	Fallen     bool
 	CX, CY     int
-	Arena      string `json:",omitempty"` // its custom for fighting as sport
+	Arena      string   `json:",omitempty"` // its custom for fighting as sport
+	Laws       []string `json:",omitempty"` // its laws of late (realm_politics.go)
+	GovSince   int      `json:",omitempty"`
+	United     string   `json:",omitempty"` // joined to this crown, by consent
 }
 
 type Settlement struct {
-	Name        string
-	Kingdom     string
-	Kind        string // hamlet, village, town, city
-	Pop         int
-	Prosper     float64
-	Biome       int
-	X, Y        int
-	Home        bool
-	Plague      int // days of plague left
-	Sacked      int // day it was last sacked
-	Abandoned   bool
-	Known       bool    // heard of in Thistledown
-	Works       int     `json:",omitempty"` // sanitation: 0 pits, 1 privies, 2 drains and a bathhouse, 3 conduits and garderobes
-	Arena       string  `json:",omitempty"` // its fighting ground
-	ArenaWork   float64 `json:",omitempty"` // a colosseum going up (0..1)
-	ArenaBegun  int     `json:",omitempty"`
-	ArenaPaused bool    `json:",omitempty"`
-	Care        int     `json:",omitempty"` // 0 herb-wife, 1 herbalist, 2 infirmary, 3 hospital (medicine.go)
-	Healers     int     `json:",omitempty"`
-	MedSchool   bool    `json:",omitempty"`
-	PlagueSeen  int     `json:",omitempty"` // the day the last sickness passed
-	HadPlague   bool    `json:",omitempty"`
-	Adapt       int     `json:",omitempty"` // what it has built against hazards (realm_env.go)
-	Damage      float64 `json:",omitempty"` // still to rebuild
-	Lesson      string  `json:",omitempty"` // the trouble it's rebuilding from
-	Eroded      float64 `json:",omitempty"`
-	Lost        int     `json:",omitempty"` // rows the sea has taken
-	Slides      int     `json:",omitempty"`
-	RoadsShut   int     `json:",omitempty"` // day its roads open again
-	RoadsWhy    string  `json:",omitempty"`
-	RiverMoved  int     `json:",omitempty"`
-	SoilUse     float64 `json:",omitempty"` // how tired its fields are
-	Left        bool    `json:",omitempty"` // abandoned, and since when
-	LeftDay     int     `json:",omitempty"`
-	Regrown     bool    `json:",omitempty"`
+	Name          string
+	Kingdom       string
+	Kind          string // hamlet, village, town, city
+	Pop           int
+	Prosper       float64
+	Biome         int
+	X, Y          int
+	Home          bool
+	Plague        int // days of plague left
+	Sacked        int // day it was last sacked
+	Abandoned     bool
+	Known         bool    // heard of in Thistledown
+	Works         int     `json:",omitempty"` // sanitation: 0 pits, 1 privies, 2 drains and a bathhouse, 3 conduits and garderobes
+	Arena         string  `json:",omitempty"` // its fighting ground
+	ArenaWork     float64 `json:",omitempty"` // a colosseum going up (0..1)
+	ArenaBegun    int     `json:",omitempty"`
+	ArenaPaused   bool    `json:",omitempty"`
+	Care          int     `json:",omitempty"` // 0 herb-wife, 1 herbalist, 2 infirmary, 3 hospital (medicine.go)
+	Healers       int     `json:",omitempty"`
+	MedSchool     bool    `json:",omitempty"`
+	PlagueSeen    int     `json:",omitempty"` // the day the last sickness passed
+	HadPlague     bool    `json:",omitempty"`
+	Adapt         int     `json:",omitempty"` // what it has built against hazards (realm_env.go)
+	Damage        float64 `json:",omitempty"` // still to rebuild
+	Lesson        string  `json:",omitempty"` // the trouble it's rebuilding from
+	Eroded        float64 `json:",omitempty"`
+	Lost          int     `json:",omitempty"` // rows the sea has taken
+	Slides        int     `json:",omitempty"`
+	RoadsShut     int     `json:",omitempty"` // day its roads open again
+	RoadsWhy      string  `json:",omitempty"`
+	RiverMoved    int     `json:",omitempty"`
+	SoilUse       float64 `json:",omitempty"` // how tired its fields are
+	Left          bool    `json:",omitempty"` // abandoned, and since when
+	LeftDay       int     `json:",omitempty"`
+	Regrown       bool    `json:",omitempty"`
+	Governor      string  `json:",omitempty"` // who governs it (realm_politics.go)
+	Charter       bool    `json:",omitempty"` // elects its own mayor
+	Free          bool    `json:",omitempty"` // governs itself, owing no crown
+	Founder       string  `json:",omitempty"`
+	FoundedDay    int     `json:",omitempty"`
+	PlayerFounded bool    `json:",omitempty"`
 }
 
 type War struct {
@@ -145,6 +154,8 @@ type Realm struct {
 	Passages    []*Passage        `json:",omitempty"` // passages between places
 	Routes      []*Route          `json:",omitempty"` // roads, and what's grown up along them
 	Captives    []*ArenaCaptivity `json:",omitempty"`
+	Pacts       []*Pact           `json:",omitempty"` // treaties, agreements and alliances (realm_politics.go)
+	Foundings   []*Founding       `json:",omitempty"`
 	owner       []int8            // derived: kingdom index per cell, -1 sea/none
 }
 
@@ -614,6 +625,7 @@ func (w *World) realmDayAt(day int) {
 	w.arenaDay(day, w.realmRand(day*7+3))
 	w.econDay(day, w.realmRand(day*11+5))
 	w.roadsideDay(day)
+	w.politicsRealmDay(day)
 
 	// rulers age, and die
 	for _, k := range r.Kingdoms {
@@ -633,7 +645,7 @@ func (w *World) realmDayAt(day int) {
 		k.Stability = e_clamp(k.Stability, 0, 100)
 		avg, cnt := 0.0, 0
 		for _, s := range r.Settlements {
-			if s.Kingdom == k.Name && !s.Abandoned {
+			if s.Kingdom == k.Name && !s.Abandoned && !s.Free {
 				avg += s.Prosper
 				cnt++
 			}
@@ -680,8 +692,8 @@ func (w *World) realmDayAt(day int) {
 				d := rng.FRange(8, 20)
 				a.Rel[b.Name] += d
 				b.Rel[a.Name] += d
-				if rng.Chance(0.5) {
-					w.realmNews(day, r.S(a.Capital), 0.3, HGeneral, fmt.Sprintf("%s and %s signed a trade compact.", a.Name, b.Name))
+				if rng.Chance(0.5) && !r.hasPact("trade", a.Name, b.Name, day) {
+					w.signPact("trade", a, b, day, 0, rng) // tolls lifted at their border
 				}
 			}
 		}
@@ -692,7 +704,7 @@ func (w *World) realmDayAt(day int) {
 			if a == b || a.Fallen || b.Fallen || r.InWar(a.Name) != nil || r.InWar(b.Name) != nil {
 				continue
 			}
-			if a.Rel[b.Name] < -50 && a.Strength > b.Strength*0.7 && rng.Chance(0.03) && r.neighbours(a, b) {
+			if a.Rel[b.Name] < -50 && a.Strength > (b.Strength+r.allyStrength(b, day))*0.7 && !r.hasPact("treaty", a.Name, b.Name, day) && rng.Chance(0.03) && r.neighbours(a, b) {
 				cause := pickR(rng, []string{"a disputed border ford", "a murdered envoy", "an insult at a royal wedding", "the silver roads", "raids on border farms", "a broken marriage pact", "the Hollowing refugees"})
 				wr := &War{Name: fmt.Sprintf("the War of %s", cause[strings.LastIndex(cause, " ")+1:]), A: a.Name, B: b.Name, Cause: cause, Start: day}
 				wr.Name = "the " + strings.Title(strings.TrimPrefix(cause, "a ")) + " War"
@@ -752,7 +764,7 @@ func (w *World) realmDayAt(day int) {
 			if rng.Chance(0.35) || wr.Battles == 1 {
 				w.realmNews(day, field, 0.55, HWar, fmt.Sprintf("Battle near %s in %s: %s carried the field. About %d fell.", place, wr.Name, winner, dead))
 			}
-			if field != nil && rng.Chance(0.25) {
+			if field != nil && !field.Free && rng.Chance(0.25) {
 				field.Prosper = math.Max(0, field.Prosper-20)
 				field.Pop = field.Pop * 85 / 100
 				field.Sacked = day
@@ -841,31 +853,7 @@ func (w *World) realmDayAt(day int) {
 		}
 	}
 	_ = home
-	// new hamlets in prosperous kingdoms
-	for _, k := range r.Kingdoms {
-		if !k.Fallen && k.Wealth > 55 && rng.Chance(0.003) {
-			for t := 0; t < 40; t++ {
-				x, y := k.CX+rng.Intn(23)-11, k.CY+rng.Intn(23)-11
-				if !r.land(x, y) || r.OwnerAt(x, y) != k {
-					continue
-				}
-				clash := false
-				for _, s := range r.Settlements {
-					if abs(s.X-x)+abs(s.Y-y) < 4 {
-						clash = true
-					}
-				}
-				if clash {
-					continue
-				}
-				h := &histGen{w: w, r: rng}
-				s := &Settlement{Name: h.name(2), Kingdom: k.Name, Kind: "hamlet", Pop: 20 + rng.Intn(30), Prosper: 45, X: x, Y: y, Biome: int(r.at(x, y))}
-				r.Settlements = append(r.Settlements, s)
-				w.realmNews(day, s, 0.3, HFounding, fmt.Sprintf("Settlers from %s founded the hamlet of %s.", k.Capital, s.Name))
-				break
-			}
-		}
-	}
+	// (new places are founded in stages: see foundingsDay in realm_politics.go)
 	w.guildDay(day, rng)
 	w.partyDay(day, rng)
 	w.deliverNews(day, false)
@@ -884,7 +872,7 @@ func (w *World) succession(k *Kingdom, rng *e.Rand, day int, cause string) {
 	old := k.Ruler
 	disputed := rng.Chance(0.12 + math.Max(0, 50-k.Stability)/100)
 	k.Ruler = k.Heir
-	k.RulerAge = rng.FRange(18, 46)
+	k.RulerAge = rng.FRange(14, 46)
 	h := &histGen{w: w, r: rng}
 	k.Heir = h.name(1) + " " + h.pick("the Younger", "of "+k.Capital, "the Second", "Brightblade", "the Quiet")
 	k.Stability = math.Max(0, k.Stability-10)
@@ -893,9 +881,27 @@ func (w *World) succession(k *Kingdom, rng *e.Rand, day int, cause string) {
 		text = fmt.Sprintf("%s, high priest of %s, died %s. The conclave chose %s.", old, k.Name, cause, k.Ruler)
 	} else if k.Gov == "merchant league" {
 		text = fmt.Sprintf("%s, first speaker of %s, died %s. The league elected %s.", old, k.Name, cause, k.Ruler)
+	} else if k.Gov == "council" {
+		text = fmt.Sprintf("%s, first councillor of %s, died %s. The council chose %s.", old, k.Name, cause, k.Ruler)
+	} else if k.Gov == "clanholds" {
+		text = fmt.Sprintf("%s, high chief of %s, died %s. The chiefs in council raised %s.", old, k.Name, cause, k.Ruler)
 	}
 	nw := w.realmNews(day, r.S(k.Capital), 0.95, HRuler, text)
 	nw.RulerOf, nw.NewRuler = k.Name, k.Ruler
+	// a crown sometimes divides between heirs, in peace
+	towns := 0
+	for _, s := range r.Settlements {
+		if s.Kingdom == k.Name && !s.Abandoned {
+			towns++
+		}
+	}
+	if towns >= 6 && len(r.Kingdoms) < 9 && !disputed && r.InWar(k.Name) == nil && hash01(fmt.Sprintf("divide:%s:%d", k.Name, day)) < 0.12 {
+		w.partition(k, day, w.realmRand(day*19+1))
+	}
+	if k.RulerAge < 21 && (k.Gov == "kingdom" || k.Gov == "principality") {
+		k.Gov, k.GovSince = "council", day // a regency (realm_politics.go)
+		w.realmNews(day, r.S(k.Capital), 0.6, HRuler, fmt.Sprintf("%s is too young to rule alone: a council of regency governs %s until %s comes of age.", k.Ruler, k.Name, firstName(k.Ruler)))
+	}
 	if disputed && r.InWar(k.Name) == nil {
 		k.Stability = math.Max(0, k.Stability-25)
 		pretender := h.person()
@@ -963,7 +969,7 @@ func (w *World) endWar(wr *War, day int, rng *e.Rand) {
 		var ceded *Settlement
 		bd := 1e9
 		for _, s := range r.Settlements {
-			if s.Kingdom == loser.Name && s.Name != loser.Capital && !s.Abandoned && !s.Home {
+			if s.Kingdom == loser.Name && s.Name != loser.Capital && !s.Abandoned && !s.Home && !s.Free {
 				d := math.Hypot(float64(s.X-winner.CX), float64(s.Y-winner.CY))
 				if d < bd {
 					bd, ceded = d, s
@@ -982,6 +988,9 @@ func (w *World) endWar(wr *War, day int, rng *e.Rand) {
 		a.Rel[b.Name], b.Rel[a.Name] = -20, -20
 	}
 	w.realmNews(day, nil, 0.85, HWar, text)
+	if a != nil && b != nil && !a.Fallen && !b.Fallen {
+		w.signPact("treaty", a, b, day, day+5*DaysPerYear, w.realmRand(day*17+3)) // the peace, sealed for five years
+	}
 }
 
 func (w *World) guildDay(day int, rng *e.Rand) {
@@ -1432,6 +1441,9 @@ func (w *World) drawRealmMap(g *Game, fb *Img) {
 		k := r.K(hover.Kingdom)
 		lines := []string{hover.Name, fmt.Sprintf("a %s of %s", hover.Kind, hover.Kingdom), RBiomeNames[hover.Biome], worksLine(hover), careLine(hover)}
 		if l := envLine(hover, w.Day()); l != "" {
+			lines = append(lines, l)
+		}
+		if l := r.politicsLine(hover, k); l != "" {
 			lines = append(lines, l)
 		}
 		if l := arenaLine(hover, k); l != "" {

@@ -44,6 +44,35 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+The village moot, land, and the realm's peaceful politics (new)
+- Thistledown governs itself by its moot. On the fourth day of spring at six bells, the households gather in the square, one voice each, and choose an elder and two councillors. The council then names the captain of the watch.
+  - Any grown householder of a year's standing (or born here) can put their name forward at the notice board's new "Village affairs" page, you included.
+  - Votes go by liking, respect, standing and service. Being there to speak for yourself helps.
+  - The result goes on the board and into the chronicle, and whoever is elder now speaks for the village.
+- The elder judges neighbours' quarrels: hedges, strips of field, grazing, an old apple tree. A ruling pleases one side and stings the other.
+- If you're elder or on the council, Village affairs lets you:
+  - hear the quarrels (left unheard for a week, the council settles them and folk notice);
+  - choose the next village work;
+  - put bylaws to the next moot: leave to build on the common, a weekly tithe to the works, boiling the water. They pass or fail by the households' votes, and each one does what it says.
+- Land: four surveyed plots at the village's edge can be bought outright or leased by the season (the rent falls due each season, and an unpaid lease lapses). Boundary stakes mark their corners. Plots pass to your heir.
+- Building a house on the common needs the council's leave. On your own plot, or out in the wilds, it doesn't.
+- Kingdoms are governed in different ways: a crown, a prince, a high priest, a merchant league's elected speaker, clan chiefs in council, or a council of the realm.
+  - A young heir gets a regency council until they come of age.
+  - Bankrupt leagues turn to a prince, divided priesthoods to a crown, rich clans to a king.
+  - Each kingdom holds land its own way: of the crown, as fiefs, as temple leases, as freehold, or in common.
+- Every town has someone who governs it by its kingdom's custom: a lord, a prior, a guild-master, a chief or a reeve. Prosperous towns buy charters and elect a mayor; a chartered town in a failing kingdom can be let go to govern itself, and is spared the wars.
+- Kingdoms negotiate through named envoys:
+  - trade agreements lift the tolls at their borders (trade runs pay one otherwise);
+  - alliances give an attacker pause;
+  - roads and bridges built together shorten the journey between their capitals;
+  - every war now ends in a treaty that keeps the peace for five years;
+  - standing agreements slowly warm relations.
+- Kingdoms change their laws, with real effects on their wealth, stability and neighbours. Some laws grant their towns charters.
+- A crown can divide in peace between heirs into a new principality, or two allied crowns can unite by marriage.
+- New places are founded in stages: land, tools and timber, shelters, a well and fields, organised work, agreed rules, families, a road. A founding can fail, and nothing appears complete the moment it's named.
+- From a town abroad you can take up land nearby by the local custom: bought, granted by the crown once it has heard of you, leased from the temple, or given by the clans once they know you. Fund it, recruit families, and spend weeks on the land until it's founded and on the map as yours.
+- In a capital you can offer to carry the crown's letters to a friendly court. Deliver one in time and you're paid, and relations between the two warm.
+
 The land changes, and people learn (new)
 - The soil gives with every harvest. The same crop twice running takes more out of it; beans put some back; manure and a fallow season restore it. Tired ground grows slowly and gives thin crops, and harvesting from it tells you so.
 - When Gil's fields tire, he starts resting half of them each year, turn and turn about.

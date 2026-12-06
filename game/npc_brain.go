@@ -375,6 +375,9 @@ func (w *World) chooseActivity(a *Actor) {
 	if act == nil && n.CoverDay == w.dayIndex() && blk != ActSleep {
 		act = w.planStandIn(a)
 	}
+	if act == nil && w.mootLive() {
+		act = w.planMoot(a)
+	}
 	if act == nil {
 		if v := w.visitFor(a); v != nil && !v.Told || v != nil && w.playerAtHome() {
 			act = w.planCall(a, v)

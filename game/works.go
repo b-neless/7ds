@@ -124,6 +124,23 @@ func (w *World) currentWork() *Work {
 			return wk
 		}
 	}
+	if w.Pol != nil && w.Pol.WorkFirst != "" {
+		if d := workDefFor(w.Pol.WorkFirst); d != nil && d.When == nil {
+			var wk *Work
+			for _, x := range w.Works {
+				if x.Key == d.Key {
+					wk = x
+				}
+			}
+			if wk == nil {
+				wk = &Work{Key: d.Key, Have: map[ItemID]int{}}
+				w.Works = append(w.Works, wk)
+			}
+			if !wk.Done {
+				return wk // the council's choice
+			}
+		}
+	}
 	for i := range workDefs {
 		if workDefs[i].When != nil {
 			continue

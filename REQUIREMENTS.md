@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 237, Ongoing 4, Open 2124, Partial 1579.
+Totals: Done 240, Ongoing 4, Open 2119, Partial 1581.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4579,11 +4579,11 @@ Totals: Done 237, Ongoing 4, Open 2124, Partial 1579.
 | LIFE | 98. Community adaptation | Done | Repairs after damage, then building against the next time: levees, raised houses, sea walls, cisterns, storehouses, braced timber, roads cut round slopes, resting fields, moving inland. In the valley, Gil's rotation and the cistern, woodshed and flood bank works, which hard times put first (TestSoilTiresAndRests, TestDroughtAndCistern, TestHardWinterAndWoodshed, TestGreatFloodMovesTheRiver, TestRealmEnvironment) |
 | LIFE | 99. Natural disaster rarity | Done | Every hazard has fixed odds by day, season and land, or by the year itself; nothing builds up over quiet years; most places come through a century (TestRealmEnvironment) |
 | | **VOLUME XV — POLITICS, LAND AND FOUNDING CIVILISATIONS** | | |
-| LIFE | 100. Political freedom | Open |  |
-| LIFE | 101. Government variation | Open |  |
-| LIFE | 102. Founding communities | Open |  |
-| LIFE | 103. Land ownership | Open |  |
-| LIFE | 104. Peaceful political development | Open |  |
+| LIFE | 100. Political freedom | Partial | From real systems: the village moot elects the elder and councillors (NPCs or you), the council names the captain of the watch, the elder judges quarrels; landowners by purchase, lease and inheritance; the priest leads the chapel; kingdoms' rulers by succession, election, conclave or council; governors by custom or a charter's election; envoys negotiate; founders of new places, you among them. You can't yet become a governor, ruler, military or religious leader, or judge abroad (TestVillageMoot, TestElderBusiness, TestRealmPolitics, TestPlayerFoundsAPlace) |
+| LIFE | 101. Government variation | Done | Monarchies, principalities, theocracies, merchant leagues with elected speakers, clanholds whose chiefs sit in council, councils of the realm and regencies; the village's elected moot; chartered towns electing mayors; free towns governing themselves; land held of the crown, as fiefs, leased from temples, freehold or in common; governments change with circumstances (TestRealmPolitics) |
+| LIFE | 102. Founding communities | Done | Foundings go through land, tools and timber, shelters, water and fields, organised work, agreed rules, families and a road, at a pace set by hands, means and the season, and can fail; NPC crowns send settlers, and you can found one abroad by the land's custom, funding it, recruiting families and working on site; nothing appears complete when named (TestRealmPolitics, TestPlayerFoundsAPlace) |
+| LIFE | 103. Land ownership | Partial | Surveyed plots with boundary stakes, sold or leased by the season (lapsing if unpaid) and inherited; the village common and allotment held in common; leave to build on the common; quarrels between neighbours over boundaries and grazing judged by the elder; land customs differing by kingdom. Your own land can't yet be disputed or let to others (TestLandAndLeave, TestElderBusiness) |
+| LIFE | 104. Peaceful political development | Done | Treaties after every war keeping the peace for five years, trade agreements lifting border tolls, roads and bridges built together, alliances that deter attack, law changes with effects, peaceful unions of allied crowns, and kingdoms divided between heirs, all through named envoys; agreements warm relations over time (TestRealmPolitics, TestUnionAndPartition) |
 | | **VOLUME XVI — MASSIVE EXPEDITIONS** | | |
 | LIFE | 105. Large expedition organisation | Open |  |
 | LIFE | 106. Expedition logistics | Open |  |

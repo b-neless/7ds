@@ -190,9 +190,11 @@ type PlayerData struct {
 	Children                                        []int
 	LastTogether                                    int
 	ImmuneUntil                                     int
-	MarshRelapse                                    int `json:",omitempty"`
-	Patient                                         int `json:",omitempty"` // the healer looking after you
-	RawEaten                                        int `json:",omitempty"`
+	MarshRelapse                                    int        `json:",omitempty"`
+	Patient                                         int        `json:",omitempty"` // the healer looking after you
+	ArrivedDay                                      int        `json:",omitempty"` // when you came to the valley (politics.go)
+	Envoy                                           *EnvoyTask `json:",omitempty"` // a crown's letter you carry (realm_politics.go)
+	RawEaten                                        int        `json:",omitempty"`
 	Exposure                                        float64
 	ExposureKind                                    int
 	RentDays                                        int
@@ -371,6 +373,7 @@ func (w *World) NewPlayer(name string, pd *PlayerData) *Actor {
 	if pd.Age == 0 {
 		pd.Age = 18 // every hero starts as a young adult
 	}
+	pd.ArrivedDay = w.dayIndex()
 	pd.Arcana, pd.Vigor, pd.Resolve = 14, 16, 12
 	a.MaxHP, a.MaxSt, a.MaxMP = 100, 100, 60
 	switch pd.Race {

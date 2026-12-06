@@ -251,6 +251,11 @@ func (w *World) planCheck(a *Actor, d *prefabDef, m *Map, x, y int) (bool, strin
 			if pj := w.projectAt(xx, yy); pj != nil {
 				return false, "That's another building site."
 			}
+			if !front && !d.Stall {
+				if why := w.buildLeave(xx, yy); why != "" {
+					return false, why
+				}
+			}
 		}
 	}
 	return true, ""

@@ -801,6 +801,29 @@ func (w *World) townOptions(g *Game, add func(string, func(*Game) bool), m *Jour
 		m.msg = w.TownPhysician(s)
 		return false
 	})
+	// founding a place of your own, from here
+	if f := w.playerFounding(); f != nil && f.From == town {
+		add(fmt.Sprintf("Your founding at %s: %s (%d families, %d coins put in)", f.Name, f.stageName(), f.Settlers, int(f.Funds)), func(g *Game) bool {
+			m.msg = fmt.Sprintf("%s: the settlers are %s. Next comes %s.", f.Name, f.stageName(), foundingStages[min(f.Stage+1, len(foundingStages)-1)])
+			return false
+		})
+		add("Put 20 coins into tools and timber", func(g *Game) bool { m.msg = w.FundFounding(f, 20); return false })
+		add("Find a family to settle there (10 coins)", func(g *Game) bool { m.msg = w.RecruitSettlers(f); return false })
+		add("Spend a week on the land with the settlers", func(g *Game) bool { m.msg = w.WorkAtFounding(g, f); return false })
+	} else if w.playerFounding() == nil && !s.Home {
+		cost, why := w.landTerms(s)
+		label := fmt.Sprintf("Take up land nearby to found a place (%d coins: %s)", cost, landCustom[map[bool]string{true: k.Gov, false: "kingdom"}[k != nil]])
+		if why != "" {
+			label = "Ask about land to found a place"
+		}
+		add(label, func(g *Game) bool { m.msg = w.BeginFounding(s); return false })
+	}
+	// the crown's letters
+	if t := w.Player.P.Envoy; t != nil && !t.Done && t.Court == town {
+		add("Deliver the letter from the court of "+t.From, func(g *Game) bool { m.msg = w.DeliverLetter(); return false })
+	} else if k != nil && k.Capital == town && (t == nil || t.Done) {
+		add("Offer to carry the crown's letters as an envoy", func(g *Game) bool { m.msg = w.OfferAsEnvoy(s); return false })
+	}
 	if s.MedSchool {
 		add("A week at the school of physicians (20 coins)", func(g *Game) bool {
 			m.msg = w.StudyMedicine(g, s)

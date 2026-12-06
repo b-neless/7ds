@@ -362,6 +362,9 @@ func (r *Realm) roadDays(a, b *Settlement) int {
 	if a.adapted(AdRoad) || b.adapted(AdRoad) {
 		d++ // the new road goes the long way round the slope
 	}
+	if a.Kingdom != b.Kingdom && r.hasPact("road", a.Kingdom, b.Kingdom, r.LastDay) && d > 1 {
+		d-- // the road and bridge built together
+	}
 	return d
 }
 
@@ -511,7 +514,7 @@ func (w *World) finishRun(run *TradeRun, day int, rng *e.Rand) {
 			w.realmNews(day, to, 0.2, HGeneral, fmt.Sprintf("A load of %s bound for %s was lost on the road.", run.Good, run.To))
 		}
 	} else if m := ec.Markets[run.To]; m != nil {
-		takings = run.Qty * m.Price[run.Good]
+		takings = run.Qty * m.Price[run.Good] * r.toll(from, to, day) // a border toll, unless agreed away
 		if run.Fx > 0 {
 			takings = takings / run.Fx * 0.97 // changed back at the day's rate, less the changer's cut
 		}

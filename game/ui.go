@@ -2581,6 +2581,13 @@ func (m *NoticeMenu) Update(g *Game) bool {
 		g.UI.open(&TourneyMenu{})
 		return false
 	}
+	if in.Pressed(e.ADown) || (in.MouseClicked(0) && mouseIn(g, 276, 270, 94, 16)) {
+		in.Consume(e.ADown)
+		in.ConsumeMouse(0)
+		g.UI.close(m)
+		g.UI.open(&VillageMenu{})
+		return false
+	}
 	if g.W.Realm != nil && (in.Pressed(e.ARight) || (in.MouseClicked(0) && mouseIn(g, 380, 288, 140, 16))) {
 		in.Consume(e.ARight)
 		in.ConsumeMouse(0)
@@ -2635,6 +2642,9 @@ func (m *NoticeMenu) Draw(g *Game, fb *Img) {
 	fb.FillRect(276, 288, 94, 16, uiGold)
 	fb.RectLine(276, 288, 94, 16, uiDark)
 	fb.TextCentered(323, 292, "^ Competitions", uiInk, 1)
+	fb.FillRect(276, 270, 94, 16, uiGold)
+	fb.RectLine(276, 270, 94, 16, uiDark)
+	fb.TextCentered(323, 274, "v Village affairs", uiInk, 1)
 	if w.Realm != nil {
 		fb.FillRect(380, 288, 140, 16, uiGold)
 		fb.RectLine(380, 288, 140, 16, uiDark)

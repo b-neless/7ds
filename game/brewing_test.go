@@ -192,7 +192,8 @@ func TestKettleBrewsItsAle(t *testing.T) {
 		got := false
 		for i := 0; i < 6*24 && !got; i++ {
 			runMinutes(w, 60)
-			got = pantry.Items[IWheat] > 0
+			// (Marta may have it in the mash before anyone looks in the pantry)
+			got = pantry.Items[IWheat] > 0 || crate.Items[IWheat] <= 6
 		}
 		if !got {
 			t.Fatalf("Gil never brought wheat over (doing %v)", gil.NPC.Act)

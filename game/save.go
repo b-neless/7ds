@@ -149,6 +149,7 @@ type SaveData struct {
 	BoilUntil   int                    `json:",omitempty"`
 	FluxCases   []int                  `json:",omitempty"`
 	Env         *EnvState              `json:",omitempty"`
+	Pol         *VillagePolitics       `json:",omitempty"`
 	Visit       *Visit                 `json:",omitempty"`
 	Meetings    []*Meeting             `json:",omitempty"`
 	Pigeons     []*Pigeon              `json:",omitempty"`
@@ -286,7 +287,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Ceremonies = w.Ceremonies
 	sd.Works = w.Works
 	sd.BoilUntil, sd.FluxCases = w.BoilUntil, w.FluxCases
-	sd.Env = w.Env
+	sd.Env, sd.Pol = w.Env, w.Pol
 	sd.Visit = w.Visit
 	sd.Meetings = w.Meetings
 	sd.Pigeons, sd.PigeonMail, sd.LoftGrain = w.Pigeons, w.PigeonMail, w.LoftGrain
@@ -723,7 +724,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.Ceremonies = sd.Ceremonies
 	w.Works = sd.Works
 	w.BoilUntil, w.FluxCases = sd.BoilUntil, sd.FluxCases
-	w.Env = sd.Env
+	w.Env, w.Pol = sd.Env, sd.Pol
 	w.Visit = sd.Visit
 	w.Meetings = sd.Meetings
 	w.Pigeons, w.PigeonMail, w.LoftGrain = sd.Pigeons, sd.PigeonMail, sd.LoftGrain
@@ -742,6 +743,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 	}
 	w.rebuildWorks()
 	w.rebuildWild()
+	w.rebuildStakes()
 	w.Ancestors = sd.Ancestors
 	w.restoreAncestorGraves()
 	w.FallenStars = sd.Stars
