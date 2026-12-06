@@ -91,6 +91,21 @@ func (w *World) longnightTick() {
 		return
 	}
 	a := near[w.amb().Intn(len(near))]
+	// the holy-day dance: the Lantern round, slow, about the fire
+	if s := danceByKey("lantern"); s != nil && knows(w.dancesOf(a), s.Key) && a.AnimLock <= 0 && w.amb().Chance(0.3) && w.Clock-w.lastDance > 20 {
+		w.lastDance = w.Clock
+		a.PlayAnim(s.An, HNone, 14)
+		for _, b := range near {
+			if b != a && b.AnimLock <= 0 && !isChild(b) && (knows(w.dancesOf(b), s.Key) || b.NPC.Tr.Social > 0.6) {
+				b.FaceToward(fire.X, fire.Y)
+				w.joinDance(b, s, a)
+			}
+		}
+		if a.BubbleT <= 0 {
+			a.Say(pickAmb(w, "The Lantern round, for those who've gone.", "Slowly now. For the long night.", "Round the fire, as our grandmothers did."), 3)
+		}
+		return
+	}
 	a.PlayAnim(AnWave, HNone, 1)
 	w.skyLantern(a.Map, a.X, a.Y-10)
 	if a.BubbleT <= 0 && w.amb().Chance(0.4) {

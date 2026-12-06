@@ -65,6 +65,7 @@ var Recipes = []Recipe{
 	{IHazelCake, 1, StOven, map[ItemID]int{IHazelnuts: 2, IFlour: 1, IHoney: 1}, 2},
 	{IPotion, 1, StStove, map[ItemID]int{IHerb: 2, IWater: 1}, 2},
 	{IWoodShield, 1, StBench, map[ItemID]int{IWood: 2}, 2},
+	{ILute, 1, StBench, map[ItemID]int{IWood: 3, IResin: 1, IFibre: 3}, 4}, // a bowl-backed lute with twisted strings
 	{ILeatherJerkin, 1, StBench, map[ItemID]int{IPelt: 2}, 3},
 	{ILeatherCap, 1, StBench, map[ItemID]int{IPelt: 1}, 2},
 	{IBoots, 1, StBench, map[ItemID]int{IPelt: 2}, 2},

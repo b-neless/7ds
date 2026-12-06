@@ -4,4711 +4,4715 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 283, Ongoing 4, Open 2075, Partial 1582.
+Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
+
+Totals: Done 291, Ongoing 4, Open 2072, Partial 1577.
+
+By level: Designed 2072, Partially implemented 1581, Functional 102, Tested 189.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| LEGENDS | ULTIMATE OPEN-WORLD PIXEL RPG — MASTER DEVELOPMENT DIRECTIVE | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| | **1. PRIMARY MISSION** | | |
-| | **2. NON-NEGOTIABLE REQUIREMENTS** | | |
-| | **3. GRAPHICS — POKÉMON DIAMOND AND PEARL MEETS THE ESCAPISTS 2** | | |
-| LEGENDS | 3.1 World perspective | Open |  |
-| LEGENDS | 3.2 Character sprite design | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LEGENDS | 3.3 Sprite and tile specification | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LEGENDS | 3.4 Environmental graphics | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LEGENDS | 3.5 Advanced lighting and atmosphere | Partial | Day/night lighting, lamps, fires, moon |
-| LEGENDS | 3.6 Camera | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| | **4. REVOLUTIONARY LIVING NPC SYSTEM** | | |
-| LEGENDS | 4.1 NPC identity | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LEGENDS | 4.2 Daily routines | Open |  |
-| LEGENDS | 4.3 Autonomous behaviour architecture | Open |  |
-| LEGENDS | 4.4 Smart-object interaction system | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LEGENDS | 4.5 NPC needs and emotions | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |
-| LEGENDS | 4.6 NPC-to-NPC interactions | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LEGENDS | 4.7 NPC memories | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LEGENDS | 4.8 World awareness | Open |  |
-| | **5. AUTHENTIC SEVEN DEADLY SINS CHARACTER AI** | | |
-| LEGENDS | Meliodas | Open |  |
-| LEGENDS | Ban | Open |  |
-| LEGENDS | Diane | Open |  |
-| LEGENDS | King | Open |  |
-| LEGENDS | Gowther | Open |  |
-| LEGENDS | Merlin | Open |  |
-| LEGENDS | Escanor | Open |  |
-| LEGENDS | Elizabeth | Open |  |
-| LEGENDS | Hawk | Open |  |
-| LEGENDS | Supporting cast | Open |  |
-| | **6. GTA-STYLE WORLD REACTIVITY** | | |
-| LEGENDS | 6.1 Contextual interaction wheel | Open |  |
-| LEGENDS | 6.2 Crime and Holy Knight response | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| LEGENDS | 6.3 NPC reactions to powerful players | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LEGENDS | 6.4 Random encounters | Open |  |
-| | **7. WORLD OF BRITANNIA** | | |
-| LEGENDS | 7.1 Biomes | Open |  |
-| LEGENDS | 7.2 Living environment | Open |  |
-| | **8. CHARACTER CREATION AND PLAYABLE RACES** | | |
-| LEGENDS | Human Clan | Open |  |
-| LEGENDS | Demon Clan | Open |  |
-| LEGENDS | Goddess Clan | Open |  |
-| LEGENDS | Fairy Clan | Open |  |
-| LEGENDS | Giant Clan | Open |  |
-| LEGENDS | Unlockable origins | Open |  |
-| | **9. AUTHENTIC COMBAT CLASS PROGRESSION** | | |
-| LEGENDS | Magic | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LEGENDS | Strength | Open |  |
-| LEGENDS | Spirit | Open |  |
-| LEGENDS | 9.1 Progression philosophy | Open |  |
-| LEGENDS | 9.2 Holy Knight ranks | Partial | Day/night lighting, lamps, fires, moon |
-| | **10. MAGIC AND TRANSFORMATIONS** | | |
-| LEGENDS | 10.1 Spell mastery | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LEGENDS | 10.2 Transformations | Open |  |
-| | **11. THE TEN COMMANDMENTS, GRACES AND SACRED TREASURES** | | |
-| | **12. ADVANCED REAL-TIME COMBAT** | | |
-| | **13. TERRARIA-LEVEL SANDBOX FREEDOM** | | |
-| LEGENDS | 13.1 Crafting | Open |  |
-| LEGENDS | 13.2 Materials and equipment | Open |  |
-| | **14. COMPANIONS AND RELATIONSHIPS** | | |
-| | **15. THE BOAR HAT — MOBILE LIVING HEADQUARTERS** | | |
-| | **16. STORY CAMPAIGN** | | |
-| LEGENDS | Main campaign | Open |  |
-| LEGENDS | Prologue — A Broken Kingdom | Open |  |
-| LEGENDS | Chapter I — The Search for the Sins | Open |  |
-| LEGENDS | Chapter II — The Holy Knights | Partial | Day/night lighting, lamps, fires, moon |
-| LEGENDS | Chapter III — The Vaizel Fighting Festival | Partial | Festivals, derby, midsummer fire, longnight |
-| LEGENDS | Chapter IV — The Battle for Liones | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| LEGENDS | Chapter V — Resurrection of the Commandments | Open |  |
-| LEGENDS | Chapter VI — The Path to Awakening | Open |  |
-| LEGENDS | Chapter VII — Britannia in Darkness | Open |  |
-| LEGENDS | Chapter VIII — The Ancient Holy War | Open |  |
-| LEGENDS | Chapter IX — Purgatory | Open |  |
-| LEGENDS | Chapter X — The New Holy War | Open |  |
-| LEGENDS | Chapter XI — The Demon King | Open |  |
-| LEGENDS | Chapter XII — The Age of Chaos | Open |  |
-| LEGENDS | Optional epilogue | Open |  |
-| LEGENDS | Quest system | Partial | Main questline prologue and emergent personal requests |
-| | **17. BOSSES AND ENEMIES** | | |
-| | **18. DYNAMIC WORLD EVENTS AND ECONOMY** | | |
-| | **19. ANIMATIONS AND CINEMATIC QUALITY** | | |
-| LEGENDS | Audio | Partial | Synthesised sound effects and captions, songs |
-| | **20. USER INTERFACE** | | |
-| | **21. ENDGAME AND REPLAYABILITY** | | |
-| | **22. LONG-TERM CONTENT TARGETS** | | |
-| | **23. TECHNICAL ARCHITECTURE AND NPC PERFORMANCE** | | |
-| LEGENDS | Simulation tier 1 — Nearby NPCs | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LEGENDS | Simulation tier 2 — Regional NPCs | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LEGENDS | Simulation tier 3 — Distant NPCs | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| | **24. PERSISTENT SAVE SYSTEM** | | |
-| | **25. ACCESSIBILITY AND GAME SETTINGS** | | |
-| | **26. DEVELOPMENT ROADMAP** | | |
-| LEGENDS | Milestone 1 — Native application foundation | Open |  |
-| LEGENDS | Milestone 2 — Visual identity | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LEGENDS | Milestone 3 — Living-world vertical slice | Open |  |
-| LEGENDS | Milestone 4 — Sandbox foundation | Open |  |
-| LEGENDS | Milestone 5 — Combat and magic | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LEGENDS | Milestone 6 — Seven Deadly Sins identity | Open |  |
-| LEGENDS | Milestone 7 — World expansion | Open |  |
-| LEGENDS | Milestone 8 — Story campaign | Open |  |
-| LEGENDS | Milestone 9 — Advanced supernatural progression | Open |  |
-| LEGENDS | Milestone 10 — Living-world expansion | Open |  |
-| LEGENDS | Milestone 11 — Content and endgame | Open |  |
-| LEGENDS | Milestone 12 — Final polish and release | Open |  |
-| | **27. QUALITY ASSURANCE** | | |
-| | **28. STANDALONE APP DELIVERY** | | |
-| | **29. REPOSITORY MANAGEMENT** | | |
-| | **30. INTELLECTUAL PROPERTY** | | |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| LEGENDS | ULTIMATE OPEN-WORLD PIXEL RPG — MASTER DEVELOPMENT DIRECTIVE | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| | **1. PRIMARY MISSION** | | | |
+| | **2. NON-NEGOTIABLE REQUIREMENTS** | | | |
+| | **3. GRAPHICS — POKÉMON DIAMOND AND PEARL MEETS THE ESCAPISTS 2** | | | |
+| LEGENDS | 3.1 World perspective | Open | Designed |  |
+| LEGENDS | 3.2 Character sprite design | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LEGENDS | 3.3 Sprite and tile specification | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LEGENDS | 3.4 Environmental graphics | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LEGENDS | 3.5 Advanced lighting and atmosphere | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| LEGENDS | 3.6 Camera | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| | **4. REVOLUTIONARY LIVING NPC SYSTEM** | | | |
+| LEGENDS | 4.1 NPC identity | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LEGENDS | 4.2 Daily routines | Open | Designed |  |
+| LEGENDS | 4.3 Autonomous behaviour architecture | Open | Designed |  |
+| LEGENDS | 4.4 Smart-object interaction system | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LEGENDS | 4.5 NPC needs and emotions | Partial | Partially implemented | Survival needs (hunger, thirst, energy, hygiene), heat |
+| LEGENDS | 4.6 NPC-to-NPC interactions | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LEGENDS | 4.7 NPC memories | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LEGENDS | 4.8 World awareness | Open | Designed |  |
+| | **5. AUTHENTIC SEVEN DEADLY SINS CHARACTER AI** | | | |
+| LEGENDS | Meliodas | Open | Designed |  |
+| LEGENDS | Ban | Open | Designed |  |
+| LEGENDS | Diane | Open | Designed |  |
+| LEGENDS | King | Open | Designed |  |
+| LEGENDS | Gowther | Open | Designed |  |
+| LEGENDS | Merlin | Open | Designed |  |
+| LEGENDS | Escanor | Open | Designed |  |
+| LEGENDS | Elizabeth | Open | Designed |  |
+| LEGENDS | Hawk | Open | Designed |  |
+| LEGENDS | Supporting cast | Open | Designed |  |
+| | **6. GTA-STYLE WORLD REACTIVITY** | | | |
+| LEGENDS | 6.1 Contextual interaction wheel | Open | Designed |  |
+| LEGENDS | 6.2 Crime and Holy Knight response | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| LEGENDS | 6.3 NPC reactions to powerful players | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LEGENDS | 6.4 Random encounters | Open | Designed |  |
+| | **7. WORLD OF BRITANNIA** | | | |
+| LEGENDS | 7.1 Biomes | Open | Designed |  |
+| LEGENDS | 7.2 Living environment | Open | Designed |  |
+| | **8. CHARACTER CREATION AND PLAYABLE RACES** | | | |
+| LEGENDS | Human Clan | Open | Designed |  |
+| LEGENDS | Demon Clan | Open | Designed |  |
+| LEGENDS | Goddess Clan | Open | Designed |  |
+| LEGENDS | Fairy Clan | Open | Designed |  |
+| LEGENDS | Giant Clan | Open | Designed |  |
+| LEGENDS | Unlockable origins | Open | Designed |  |
+| | **9. AUTHENTIC COMBAT CLASS PROGRESSION** | | | |
+| LEGENDS | Magic | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LEGENDS | Strength | Open | Designed |  |
+| LEGENDS | Spirit | Open | Designed |  |
+| LEGENDS | 9.1 Progression philosophy | Open | Designed |  |
+| LEGENDS | 9.2 Holy Knight ranks | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| | **10. MAGIC AND TRANSFORMATIONS** | | | |
+| LEGENDS | 10.1 Spell mastery | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LEGENDS | 10.2 Transformations | Open | Designed |  |
+| | **11. THE TEN COMMANDMENTS, GRACES AND SACRED TREASURES** | | | |
+| | **12. ADVANCED REAL-TIME COMBAT** | | | |
+| | **13. TERRARIA-LEVEL SANDBOX FREEDOM** | | | |
+| LEGENDS | 13.1 Crafting | Open | Designed |  |
+| LEGENDS | 13.2 Materials and equipment | Open | Designed |  |
+| | **14. COMPANIONS AND RELATIONSHIPS** | | | |
+| | **15. THE BOAR HAT — MOBILE LIVING HEADQUARTERS** | | | |
+| | **16. STORY CAMPAIGN** | | | |
+| LEGENDS | Main campaign | Open | Designed |  |
+| LEGENDS | Prologue — A Broken Kingdom | Open | Designed |  |
+| LEGENDS | Chapter I — The Search for the Sins | Open | Designed |  |
+| LEGENDS | Chapter II — The Holy Knights | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| LEGENDS | Chapter III — The Vaizel Fighting Festival | Partial | Partially implemented | Festivals, derby, midsummer fire, longnight |
+| LEGENDS | Chapter IV — The Battle for Liones | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LEGENDS | Chapter V — Resurrection of the Commandments | Open | Designed |  |
+| LEGENDS | Chapter VI — The Path to Awakening | Open | Designed |  |
+| LEGENDS | Chapter VII — Britannia in Darkness | Open | Designed |  |
+| LEGENDS | Chapter VIII — The Ancient Holy War | Open | Designed |  |
+| LEGENDS | Chapter IX — Purgatory | Open | Designed |  |
+| LEGENDS | Chapter X — The New Holy War | Open | Designed |  |
+| LEGENDS | Chapter XI — The Demon King | Open | Designed |  |
+| LEGENDS | Chapter XII — The Age of Chaos | Open | Designed |  |
+| LEGENDS | Optional epilogue | Open | Designed |  |
+| LEGENDS | Quest system | Partial | Partially implemented | Main questline prologue and emergent personal requests |
+| | **17. BOSSES AND ENEMIES** | | | |
+| | **18. DYNAMIC WORLD EVENTS AND ECONOMY** | | | |
+| | **19. ANIMATIONS AND CINEMATIC QUALITY** | | | |
+| LEGENDS | Audio | Partial | Partially implemented | Synthesised sound effects and captions, songs |
+| | **20. USER INTERFACE** | | | |
+| | **21. ENDGAME AND REPLAYABILITY** | | | |
+| | **22. LONG-TERM CONTENT TARGETS** | | | |
+| | **23. TECHNICAL ARCHITECTURE AND NPC PERFORMANCE** | | | |
+| LEGENDS | Simulation tier 1 — Nearby NPCs | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LEGENDS | Simulation tier 2 — Regional NPCs | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LEGENDS | Simulation tier 3 — Distant NPCs | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| | **24. PERSISTENT SAVE SYSTEM** | | | |
+| | **25. ACCESSIBILITY AND GAME SETTINGS** | | | |
+| | **26. DEVELOPMENT ROADMAP** | | | |
+| LEGENDS | Milestone 1 — Native application foundation | Open | Designed |  |
+| LEGENDS | Milestone 2 — Visual identity | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LEGENDS | Milestone 3 — Living-world vertical slice | Open | Designed |  |
+| LEGENDS | Milestone 4 — Sandbox foundation | Open | Designed |  |
+| LEGENDS | Milestone 5 — Combat and magic | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LEGENDS | Milestone 6 — Seven Deadly Sins identity | Open | Designed |  |
+| LEGENDS | Milestone 7 — World expansion | Open | Designed |  |
+| LEGENDS | Milestone 8 — Story campaign | Open | Designed |  |
+| LEGENDS | Milestone 9 — Advanced supernatural progression | Open | Designed |  |
+| LEGENDS | Milestone 10 — Living-world expansion | Open | Designed |  |
+| LEGENDS | Milestone 11 — Content and endgame | Open | Designed |  |
+| LEGENDS | Milestone 12 — Final polish and release | Open | Designed |  |
+| | **27. QUALITY ASSURANCE** | | | |
+| | **28. STANDALONE APP DELIVERY** | | | |
+| | **29. REPOSITORY MANAGEMENT** | | | |
+| | **30. INTELLECTUAL PROPERTY** | | | |
 
 ## ULTIMATE: Ultimate master game development prompt
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| | **PROJECT: THE LIVING REALMS** | | |
-| ULTIMATE | An Infinite Medieval Fantasy Life Simulator, Open-World RPG and Persistent Sandbox | Open |  |
-| | **PART 1 — FIRST, INSPECT AND UNDERSTAND THE PROJECT** | | |
-| | **PART 2 — THE FUNDAMENTAL GAME PHILOSOPHY** | | |
-| | **PART 3 — VISUAL IDENTITY AND GRAPHICAL DIRECTION** | | |
-| ULTIMATE | 3.1 The most important graphical requirement | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| ULTIMATE | 3.2 Character graphics | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| ULTIMATE | 3.3 Environmental graphics | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| ULTIMATE | 3.4 Animation and effects | Open |  |
-| | **PART 4 — WORLD SIZE, GEOGRAPHY AND EXPLORATION** | | |
-| ULTIMATE | 4.1 Major biomes | Open |  |
-| ULTIMATE | 4.2 Settlements | Open |  |
-| ULTIMATE | 4.3 Settlement popularity | Open |  |
-| ULTIMATE | 4.4 Detailed world map | Partial | World map with fog of war and minimap |
-| ULTIMATE | 4.5 Travel | Open |  |
-| | **PART 5 — COMPLETE WORLD HISTORY** | | |
-| ULTIMATE | 5.1 Ancient history | Partial | Generated history and chronicle of events |
-| ULTIMATE | 5.2 Historical chronology | Open |  |
-| | **PART 6 — RACES AND CHARACTER CREATION** | | |
-| ULTIMATE | 6.1 Character appearance | Open |  |
-| | **PART 7 — BIRTH, CHILDHOOD AND COMPLETE LIFECYCLE** | | |
-| ULTIMATE | 7.1 Family generation | Partial | Family tree page, succession, inheritance, ancestors |
-| ULTIMATE | 7.2 Childhood | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| ULTIMATE | 7.3 Growing up | Open |  |
-| ULTIMATE | 7.4 Death and legacy | Open |  |
-| | **PART 8 — NPCs: THE MOST IMPORTANT SYSTEM IN THE GAME** | | |
-| ULTIMATE | 8.1 NPC identities | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| ULTIMATE | 8.2 Autonomous daily routines | Open |  |
-| ULTIMATE | 8.3 NPC conversations | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| ULTIMATE | 8.4 Conversations with the player | Open |  |
-| ULTIMATE | 8.5 Persistent NPC simulation | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| | **PART 9 — RELATIONSHIPS, FRIENDSHIPS AND FAMILIES** | | |
-| | **PART 10 — FAME, REPUTATION AND LEGENDS** | | |
-| | **PART 11 — COMPLETE MAGIC SYSTEM** | | |
-| ULTIMATE | 11.1 Random innate magic | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| ULTIMATE | 11.2 Magic categories | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| ULTIMATE | 11.3 Magical progression | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| ULTIMATE | 11.4 Unique magical abilities | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| ULTIMATE | 11.5 Magical combat | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| ULTIMATE | 11.6 Race-specific powers | Open |  |
-| | **PART 12 — COMBAT, WEAPONS AND EQUIPMENT** | | |
-| ULTIMATE | 12.1 Legendary weapons | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| ULTIMATE | 12.2 Combat consequences | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| | **PART 13 — PHYSICAL DEVELOPMENT AND HEALTH** | | |
-| ULTIMATE | 13.1 Medical system | Open |  |
-| | **PART 14 — ECONOMY, MONEY AND TRADING** | | |
-| | **PART 15 — HUNDREDS OF PROFESSIONS AND JOBS** | | |
-| | **PART 16 — HOUSING, BUILDING AND FURNITURE** | | |
-| | **PART 17 — CRAFTING, COOKING AND PROFESSIONAL MINIGAMES** | | |
-| | **PART 18 — CRIME, LAW ENFORCEMENT AND PRISONS** | | |
-| ULTIMATE | 18.1 Wanted system | Open |  |
-| ULTIMATE | 18.2 Prison simulation | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| | **PART 19 — SOCIAL CRIME AND PHYSICAL INTERACTIONS** | | |
-| | **PART 20 — ANIMALS, PETS AND MOUNTS** | | |
-| ULTIMATE | Horses | Partial | Horse care, trust and riding |
-| | **PART 21 — ADVENTURERS, GUILDS AND RANDOM GROUPS** | | |
-| | **PART 22 — DUNGEONS, RUINS AND RARE DISCOVERIES** | | |
-| ULTIMATE | 22.1 Rare artifacts | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| | **PART 23 — LIBRARIES, BOOKS AND KNOWLEDGE** | | |
-| | **PART 24 — WEATHER, SEASONS AND ENVIRONMENTAL DESTRUCTION** | | |
-| | **PART 25 — STORYTELLING AND EMERGENT LIFE EVENTS** | | |
-| ULTIMATE | 25.1 Life events | Open |  |
-| ULTIMATE | 25.2 Character-driven stories | Open |  |
-| ULTIMATE | 25.3 Quest generation | Partial | Main questline prologue and emergent personal requests |
-| | **PART 26 — EVENTS AND DYNAMIC SETTLEMENT LIFE** | | |
-| | **PART 27 — PLAYER FREEDOM AND WORLD CONSEQUENCES** | | |
-| | **PART 28 — CHARACTER JOURNAL, FAMILY TREE AND WORLD CHRONICLE** | | |
-| | **PART 29 — USER INTERFACE AND GAMEPLAY EXPERIENCE** | | |
-| ULTIMATE | 29.1 Terraria-inspired hotbar | Open |  |
-| ULTIMATE | 29.2 HUD | Partial | DS-style windows, HUD, dialogue, menus |
-| ULTIMATE | 29.3 Menus | Partial | DS-style windows, HUD, dialogue, menus |
-| ULTIMATE | 29.4 Controls | Open |  |
-| ULTIMATE | 29.5 Accessibility | Open |  |
-| | **PART 30 — SOUND DESIGN AND ATMOSPHERE** | | |
-| | **PART 31 — ADMINISTRATION AND WORLD CONTROL** | | |
-| | **PART 32 — TECHNICAL ARCHITECTURE AND PERFORMANCE** | | |
-| ULTIMATE | 32.1 Performance | Open |  |
-| ULTIMATE | 32.2 Persistence | Open |  |
-| ULTIMATE | 32.3 Offline operation | Open |  |
-| | **PART 33 — IMPLEMENTATION STRATEGY** | | |
-| ULTIMATE | PHASE 1 — CORE GAME FOUNDATION | Open |  |
-| ULTIMATE | PHASE 2 — VISUAL OVERHAUL | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| ULTIMATE | PHASE 3 — WORLD AND EXPLORATION | Open |  |
-| ULTIMATE | PHASE 4 — LIFE SIMULATION | Open |  |
-| ULTIMATE | PHASE 5 — ADVANCED NPC SIMULATION | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| ULTIMATE | PHASE 6 — COMBAT AND MAGIC | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| ULTIMATE | PHASE 7 — ECONOMY AND PROFESSIONS | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| ULTIMATE | PHASE 8 — CRIME AND POLITICS | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| ULTIMATE | PHASE 9 — CONTENT AND EMERGENT STORYTELLING | Open |  |
-| ULTIMATE | PHASE 10 — FINAL POLISH | Open |  |
-| | **PART 34 — QUALITY ASSURANCE AND ACCEPTANCE TESTS** | | |
-| | **PART 35 — THE FINAL PRODUCT** | | |
-| | **PART 36 — ABSOLUTE DEVELOPMENT RULES** | | |
-| | **PART 37 — THE ULTIMATE VISION** | | |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| | **PROJECT: THE LIVING REALMS** | | | |
+| ULTIMATE | An Infinite Medieval Fantasy Life Simulator, Open-World RPG and Persistent Sandbox | Open | Designed |  |
+| | **PART 1 — FIRST, INSPECT AND UNDERSTAND THE PROJECT** | | | |
+| | **PART 2 — THE FUNDAMENTAL GAME PHILOSOPHY** | | | |
+| | **PART 3 — VISUAL IDENTITY AND GRAPHICAL DIRECTION** | | | |
+| ULTIMATE | 3.1 The most important graphical requirement | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| ULTIMATE | 3.2 Character graphics | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| ULTIMATE | 3.3 Environmental graphics | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| ULTIMATE | 3.4 Animation and effects | Open | Designed |  |
+| | **PART 4 — WORLD SIZE, GEOGRAPHY AND EXPLORATION** | | | |
+| ULTIMATE | 4.1 Major biomes | Open | Designed |  |
+| ULTIMATE | 4.2 Settlements | Open | Designed |  |
+| ULTIMATE | 4.3 Settlement popularity | Open | Designed |  |
+| ULTIMATE | 4.4 Detailed world map | Partial | Partially implemented | World map with fog of war and minimap |
+| ULTIMATE | 4.5 Travel | Open | Designed |  |
+| | **PART 5 — COMPLETE WORLD HISTORY** | | | |
+| ULTIMATE | 5.1 Ancient history | Partial | Partially implemented | Generated history and chronicle of events |
+| ULTIMATE | 5.2 Historical chronology | Open | Designed |  |
+| | **PART 6 — RACES AND CHARACTER CREATION** | | | |
+| ULTIMATE | 6.1 Character appearance | Open | Designed |  |
+| | **PART 7 — BIRTH, CHILDHOOD AND COMPLETE LIFECYCLE** | | | |
+| ULTIMATE | 7.1 Family generation | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| ULTIMATE | 7.2 Childhood | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| ULTIMATE | 7.3 Growing up | Open | Designed |  |
+| ULTIMATE | 7.4 Death and legacy | Open | Designed |  |
+| | **PART 8 — NPCs: THE MOST IMPORTANT SYSTEM IN THE GAME** | | | |
+| ULTIMATE | 8.1 NPC identities | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| ULTIMATE | 8.2 Autonomous daily routines | Open | Designed |  |
+| ULTIMATE | 8.3 NPC conversations | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| ULTIMATE | 8.4 Conversations with the player | Open | Designed |  |
+| ULTIMATE | 8.5 Persistent NPC simulation | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| | **PART 9 — RELATIONSHIPS, FRIENDSHIPS AND FAMILIES** | | | |
+| | **PART 10 — FAME, REPUTATION AND LEGENDS** | | | |
+| | **PART 11 — COMPLETE MAGIC SYSTEM** | | | |
+| ULTIMATE | 11.1 Random innate magic | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| ULTIMATE | 11.2 Magic categories | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| ULTIMATE | 11.3 Magical progression | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| ULTIMATE | 11.4 Unique magical abilities | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| ULTIMATE | 11.5 Magical combat | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| ULTIMATE | 11.6 Race-specific powers | Open | Designed |  |
+| | **PART 12 — COMBAT, WEAPONS AND EQUIPMENT** | | | |
+| ULTIMATE | 12.1 Legendary weapons | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| ULTIMATE | 12.2 Combat consequences | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| | **PART 13 — PHYSICAL DEVELOPMENT AND HEALTH** | | | |
+| ULTIMATE | 13.1 Medical system | Open | Designed |  |
+| | **PART 14 — ECONOMY, MONEY AND TRADING** | | | |
+| | **PART 15 — HUNDREDS OF PROFESSIONS AND JOBS** | | | |
+| | **PART 16 — HOUSING, BUILDING AND FURNITURE** | | | |
+| | **PART 17 — CRAFTING, COOKING AND PROFESSIONAL MINIGAMES** | | | |
+| | **PART 18 — CRIME, LAW ENFORCEMENT AND PRISONS** | | | |
+| ULTIMATE | 18.1 Wanted system | Open | Designed |  |
+| ULTIMATE | 18.2 Prison simulation | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| | **PART 19 — SOCIAL CRIME AND PHYSICAL INTERACTIONS** | | | |
+| | **PART 20 — ANIMALS, PETS AND MOUNTS** | | | |
+| ULTIMATE | Horses | Partial | Partially implemented | Horse care, trust and riding |
+| | **PART 21 — ADVENTURERS, GUILDS AND RANDOM GROUPS** | | | |
+| | **PART 22 — DUNGEONS, RUINS AND RARE DISCOVERIES** | | | |
+| ULTIMATE | 22.1 Rare artifacts | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| | **PART 23 — LIBRARIES, BOOKS AND KNOWLEDGE** | | | |
+| | **PART 24 — WEATHER, SEASONS AND ENVIRONMENTAL DESTRUCTION** | | | |
+| | **PART 25 — STORYTELLING AND EMERGENT LIFE EVENTS** | | | |
+| ULTIMATE | 25.1 Life events | Open | Designed |  |
+| ULTIMATE | 25.2 Character-driven stories | Open | Designed |  |
+| ULTIMATE | 25.3 Quest generation | Partial | Partially implemented | Main questline prologue and emergent personal requests |
+| | **PART 26 — EVENTS AND DYNAMIC SETTLEMENT LIFE** | | | |
+| | **PART 27 — PLAYER FREEDOM AND WORLD CONSEQUENCES** | | | |
+| | **PART 28 — CHARACTER JOURNAL, FAMILY TREE AND WORLD CHRONICLE** | | | |
+| | **PART 29 — USER INTERFACE AND GAMEPLAY EXPERIENCE** | | | |
+| ULTIMATE | 29.1 Terraria-inspired hotbar | Open | Designed |  |
+| ULTIMATE | 29.2 HUD | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| ULTIMATE | 29.3 Menus | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| ULTIMATE | 29.4 Controls | Open | Designed |  |
+| ULTIMATE | 29.5 Accessibility | Open | Designed |  |
+| | **PART 30 — SOUND DESIGN AND ATMOSPHERE** | | | |
+| | **PART 31 — ADMINISTRATION AND WORLD CONTROL** | | | |
+| | **PART 32 — TECHNICAL ARCHITECTURE AND PERFORMANCE** | | | |
+| ULTIMATE | 32.1 Performance | Open | Designed |  |
+| ULTIMATE | 32.2 Persistence | Open | Designed |  |
+| ULTIMATE | 32.3 Offline operation | Open | Designed |  |
+| | **PART 33 — IMPLEMENTATION STRATEGY** | | | |
+| ULTIMATE | PHASE 1 — CORE GAME FOUNDATION | Open | Designed |  |
+| ULTIMATE | PHASE 2 — VISUAL OVERHAUL | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| ULTIMATE | PHASE 3 — WORLD AND EXPLORATION | Open | Designed |  |
+| ULTIMATE | PHASE 4 — LIFE SIMULATION | Open | Designed |  |
+| ULTIMATE | PHASE 5 — ADVANCED NPC SIMULATION | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| ULTIMATE | PHASE 6 — COMBAT AND MAGIC | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| ULTIMATE | PHASE 7 — ECONOMY AND PROFESSIONS | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| ULTIMATE | PHASE 8 — CRIME AND POLITICS | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| ULTIMATE | PHASE 9 — CONTENT AND EMERGENT STORYTELLING | Open | Designed |  |
+| ULTIMATE | PHASE 10 — FINAL POLISH | Open | Designed |  |
+| | **PART 34 — QUALITY ASSURANCE AND ACCEPTANCE TESTS** | | | |
+| | **PART 35 — THE FINAL PRODUCT** | | | |
+| | **PART 36 — ABSOLUTE DEVELOPMENT RULES** | | | |
+| | **PART 37 — THE ULTIMATE VISION** | | | |
 
 ## ARCH: Master development requirements: architecture, simulation, quality
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| ARCH | 1. Core Gameplay | Open |  |
-| ARCH | 2. Advanced Combat | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| ARCH | 3. Death, Inheritance and Legacy | Partial | Family tree page, succession, inheritance, ancestors |
-| ARCH | 4. Living Economy | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| ARCH | 5. Reputation and Faction Systems | Open |  |
-| ARCH | 6. Advanced NPC Knowledge and Dialogue | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| ARCH | 7. Companion and Party System | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| ARCH | 8. World Generation and Exploration | Open |  |
-| ARCH | 9. NPC Simulation Architecture | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| ARCH | 10. Persistence and World Continuity | Open |  |
-| ARCH | 11. Visual, Audio and Accessibility Quality | Partial | Synthesised sound effects and captions, songs |
-| ARCH | 12. Performance and Technical Quality | Open |  |
-| ARCH | 13. Development Rules — Extremely Important | Open |  |
-| ARCH | Suggested milestones | Open |  |
-| ARCH | 14. Definition of Done | Open |  |
-| ARCH | 15. Final Development Objective | Open |  |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| ARCH | 1. Core Gameplay | Open | Designed |  |
+| ARCH | 2. Advanced Combat | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| ARCH | 3. Death, Inheritance and Legacy | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| ARCH | 4. Living Economy | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| ARCH | 5. Reputation and Faction Systems | Open | Designed |  |
+| ARCH | 6. Advanced NPC Knowledge and Dialogue | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| ARCH | 7. Companion and Party System | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| ARCH | 8. World Generation and Exploration | Open | Designed |  |
+| ARCH | 9. NPC Simulation Architecture | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| ARCH | 10. Persistence and World Continuity | Open | Designed |  |
+| ARCH | 11. Visual, Audio and Accessibility Quality | Partial | Partially implemented | Synthesised sound effects and captions, songs |
+| ARCH | 12. Performance and Technical Quality | Open | Designed |  |
+| ARCH | 13. Development Rules — Extremely Important | Open | Designed |  |
+| ARCH | Suggested milestones | Open | Designed |  |
+| ARCH | 14. Definition of Done | Open | Designed |  |
+| ARCH | 15. Final Development Objective | Open | Designed |  |
 
 ## SIN1: SIN: ultimate administration system
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| | **SIN — THE ULTIMATE ADMINISTRATION, CHEAT, CHARACTER EDITING AND WORLD CONTROL SYSTEM** | | |
-| SIN1 | CORE OBJECTIVE | Open |  |
-| | **1. ACTIVATING SIN** | | |
-| | **2. SIN ADMINISTRATION INTERFACE** | | |
-| SIN1 | Main dashboard | Open |  |
-| SIN1 | Main categories | Open |  |
-| | **3. ADVANCED COMMAND CONSOLE** | | |
-| | **4. COMPLETE PLAYER EDITOR** | | |
-| SIN1 | Character attributes | Open |  |
-| SIN1 | Physical appearance | Open |  |
-| SIN1 | Character condition | Open |  |
-| | **5. NPC MANAGER — COMPLETE CONTROL OVER EVERY NPC** | | |
-| SIN1 | NPC identity editor | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| SIN1 | NPC appearance editor | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| SIN1 | NPC personality editor | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| SIN1 | NPC memory editor | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| SIN1 | NPC relationship editor | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| SIN1 | NPC control commands | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| | **6. NPC SPAWNING AND POPULATION CONTROL** | | |
-| | **7. MAGIC AND RACE ADMINISTRATION** | | |
-| SIN1 | Race changing | Open |  |
-| SIN1 | Magic administration | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| | **8. INVENTORY AND ITEM MANAGER** | | |
-| SIN1 | Example commands | Open |  |
-| | **9. TELEPORTATION AND MOVEMENT CONTROL** | | |
-| | **10. WORLD EDITOR** | | |
-| SIN1 | World settings | Open |  |
-| SIN1 | Environmental controls | Open |  |
-| SIN1 | Time controls | Open |  |
-| | **11. VILLAGE AND KINGDOM ADMINISTRATION** | | |
-| | **12. CRIME, BOUNTIES AND PRISON ADMINISTRATION** | | |
-| | **13. RELATIONSHIPS AND FAMILY TREE ADMINISTRATION** | | |
-| | **14. QUEST AND STORY ADMINISTRATION** | | |
-| | **15. CREATURE, MONSTER AND BOSS SPAWNING** | | |
-| | **16. GOD MODE AND COMPLETE GAMEPLAY OVERRIDES** | | |
-| | **17. NPC BEHAVIOUR AND WORLD SIMULATION OVERRIDES** | | |
-| | **18. SAVE MANAGEMENT, BACKUPS AND UNDO** | | |
-| | **19. ADVANCED CUSTOM CONTENT CREATOR** | | |
-| SIN1 | Custom races | Open |  |
-| SIN1 | Custom magic | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| SIN1 | Custom weapons | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| SIN1 | Custom NPC templates | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| SIN1 | Custom events | Open |  |
-| | **20. ADVANCED ADMINISTRATOR QUALITY-OF-LIFE FEATURES** | | |
-| | **21. ADMINISTRATOR COMMAND EXAMPLES** | | |
-| | **22. PERFORMANCE AND TECHNICAL REQUIREMENTS** | | |
-| | **23. FINAL REQUIREMENT — SIN MUST FEEL LIKE REAL GOD MODE** | | |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| | **SIN — THE ULTIMATE ADMINISTRATION, CHEAT, CHARACTER EDITING AND WORLD CONTROL SYSTEM** | | | |
+| SIN1 | CORE OBJECTIVE | Open | Designed |  |
+| | **1. ACTIVATING SIN** | | | |
+| | **2. SIN ADMINISTRATION INTERFACE** | | | |
+| SIN1 | Main dashboard | Open | Designed |  |
+| SIN1 | Main categories | Open | Designed |  |
+| | **3. ADVANCED COMMAND CONSOLE** | | | |
+| | **4. COMPLETE PLAYER EDITOR** | | | |
+| SIN1 | Character attributes | Open | Designed |  |
+| SIN1 | Physical appearance | Open | Designed |  |
+| SIN1 | Character condition | Open | Designed |  |
+| | **5. NPC MANAGER — COMPLETE CONTROL OVER EVERY NPC** | | | |
+| SIN1 | NPC identity editor | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| SIN1 | NPC appearance editor | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| SIN1 | NPC personality editor | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| SIN1 | NPC memory editor | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| SIN1 | NPC relationship editor | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| SIN1 | NPC control commands | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| | **6. NPC SPAWNING AND POPULATION CONTROL** | | | |
+| | **7. MAGIC AND RACE ADMINISTRATION** | | | |
+| SIN1 | Race changing | Open | Designed |  |
+| SIN1 | Magic administration | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| | **8. INVENTORY AND ITEM MANAGER** | | | |
+| SIN1 | Example commands | Open | Designed |  |
+| | **9. TELEPORTATION AND MOVEMENT CONTROL** | | | |
+| | **10. WORLD EDITOR** | | | |
+| SIN1 | World settings | Open | Designed |  |
+| SIN1 | Environmental controls | Open | Designed |  |
+| SIN1 | Time controls | Open | Designed |  |
+| | **11. VILLAGE AND KINGDOM ADMINISTRATION** | | | |
+| | **12. CRIME, BOUNTIES AND PRISON ADMINISTRATION** | | | |
+| | **13. RELATIONSHIPS AND FAMILY TREE ADMINISTRATION** | | | |
+| | **14. QUEST AND STORY ADMINISTRATION** | | | |
+| | **15. CREATURE, MONSTER AND BOSS SPAWNING** | | | |
+| | **16. GOD MODE AND COMPLETE GAMEPLAY OVERRIDES** | | | |
+| | **17. NPC BEHAVIOUR AND WORLD SIMULATION OVERRIDES** | | | |
+| | **18. SAVE MANAGEMENT, BACKUPS AND UNDO** | | | |
+| | **19. ADVANCED CUSTOM CONTENT CREATOR** | | | |
+| SIN1 | Custom races | Open | Designed |  |
+| SIN1 | Custom magic | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| SIN1 | Custom weapons | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| SIN1 | Custom NPC templates | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| SIN1 | Custom events | Open | Designed |  |
+| | **20. ADVANCED ADMINISTRATOR QUALITY-OF-LIFE FEATURES** | | | |
+| | **21. ADMINISTRATOR COMMAND EXAMPLES** | | | |
+| | **22. PERFORMANCE AND TECHNICAL REQUIREMENTS** | | | |
+| | **23. FINAL REQUIREMENT — SIN MUST FEEL LIKE REAL GOD MODE** | | | |
 
 ## SIN2: Master prompt 2: SIN
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| SIN2 | Ultimate Admin, Cheat, God Mode & World Manipulation System | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| | **`SIN`** | | |
-| | **1. Activating SIN** | | |
-| | **2. Main Admin Dashboard** | | |
-| | **3. Advanced Command Console** | | |
-| | **4. Complete Player Editor** | | |
-| SIN2 | Identity and appearance | Open |  |
-| SIN2 | Physical condition | Open |  |
-| SIN2 | Stats and progression | Open |  |
-| | **5. NPC Manager** | | |
-| SIN2 | Identity | Open |  |
-| SIN2 | Personality | Open |  |
-| SIN2 | Life simulation | Open |  |
-| SIN2 | NPC actions | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| | **6. NPC Spawner and Population Control** | | |
-| | **7. Race, Magic and Ability Administration** | | |
-| SIN2 | Race controls | Open |  |
-| SIN2 | Magic controls | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| SIN2 | Abilities | Open |  |
-| | **8. Inventory and Item Manager** | | |
-| | **9. Teleportation and Movement Control** | | |
-| | **10. World Editor** | | |
-| | **11. Weather, Time and Disasters** | | |
-| | **12. Village and Kingdom Manager** | | |
-| | **13. Crime, Bounties and Prison Manager** | | |
-| | **14. Relationships and Family Manager** | | |
-| | **15. Quest and Story Manager** | | |
-| | **16. Creature and Boss Manager** | | |
-| | **17. God Mode** | | |
-| | **18. NPC Simulation Controls** | | |
-| | **19. SECRET POWERS — BEYOND NORMAL ADMINISTRATION** | | |
-| SIN2 | 19.1 NPC Puppet Mode | Partial | Strays and pets (dog, cat, fox), fetch, care |
-| SIN2 | 19.2 NPC Life Viewer | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| SIN2 | 19.3 World History Editor | Partial | Generated history and chronicle of events |
-| SIN2 | 19.4 Fate Editor | Open |  |
-| SIN2 | 19.5 Memory Implant | Partial | Gil's farm, player garden, seasonal crops, compost, haymaking; no plant breeding yet |
-| SIN2 | 19.6 Legend Creator | Open |  |
-| SIN2 | 19.7 Secret Identity | Open |  |
-| SIN2 | 19.8 Timeline Viewer | Open |  |
-| SIN2 | 19.9 World Observation | Open |  |
-| SIN2 | 19.10 Possession Mode | Open |  |
-| SIN2 | 19.11 Simulation Mode | Open |  |
-| SIN2 | 19.12 Alternate Reality | Open |  |
-| SIN2 | 19.13 Fate Randomizer | Open |  |
-| SIN2 | 19.14 World Rewind | Open |  |
-| | **20. Additional Secret Powers** | | |
-| SIN2 | Reality Rewrite | Open |  |
-| SIN2 | Immortal Witness | Open |  |
-| SIN2 | World Architect | Open |  |
-| SIN2 | Event Creator | Open |  |
-| SIN2 | Relationship Manipulator | Open |  |
-| SIN2 | Memory Vision | Open |  |
-| SIN2 | Soul Transfer | Open |  |
-| SIN2 | Hidden Observer | Open |  |
-| SIN2 | Probability Control | Open |  |
-| SIN2 | World Freeze | Open |  |
-| | **21. Custom Content Creator** | | |
-| | **22. Save Management and Safety** | | |
-| | **23. User Experience and Visual Design** | | |
-| | **24. Technical Requirements** | | |
-| | **25. Final Requirement** | | |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| SIN2 | Ultimate Admin, Cheat, God Mode & World Manipulation System | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| | **`SIN`** | | | |
+| | **1. Activating SIN** | | | |
+| | **2. Main Admin Dashboard** | | | |
+| | **3. Advanced Command Console** | | | |
+| | **4. Complete Player Editor** | | | |
+| SIN2 | Identity and appearance | Open | Designed |  |
+| SIN2 | Physical condition | Open | Designed |  |
+| SIN2 | Stats and progression | Open | Designed |  |
+| | **5. NPC Manager** | | | |
+| SIN2 | Identity | Open | Designed |  |
+| SIN2 | Personality | Open | Designed |  |
+| SIN2 | Life simulation | Open | Designed |  |
+| SIN2 | NPC actions | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| | **6. NPC Spawner and Population Control** | | | |
+| | **7. Race, Magic and Ability Administration** | | | |
+| SIN2 | Race controls | Open | Designed |  |
+| SIN2 | Magic controls | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| SIN2 | Abilities | Open | Designed |  |
+| | **8. Inventory and Item Manager** | | | |
+| | **9. Teleportation and Movement Control** | | | |
+| | **10. World Editor** | | | |
+| | **11. Weather, Time and Disasters** | | | |
+| | **12. Village and Kingdom Manager** | | | |
+| | **13. Crime, Bounties and Prison Manager** | | | |
+| | **14. Relationships and Family Manager** | | | |
+| | **15. Quest and Story Manager** | | | |
+| | **16. Creature and Boss Manager** | | | |
+| | **17. God Mode** | | | |
+| | **18. NPC Simulation Controls** | | | |
+| | **19. SECRET POWERS — BEYOND NORMAL ADMINISTRATION** | | | |
+| SIN2 | 19.1 NPC Puppet Mode | Partial | Partially implemented | Strays and pets (dog, cat, fox), fetch, care |
+| SIN2 | 19.2 NPC Life Viewer | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| SIN2 | 19.3 World History Editor | Partial | Partially implemented | Generated history and chronicle of events |
+| SIN2 | 19.4 Fate Editor | Open | Designed |  |
+| SIN2 | 19.5 Memory Implant | Partial | Partially implemented | Gil's farm, player garden, seasonal crops, compost, haymaking; no plant breeding yet |
+| SIN2 | 19.6 Legend Creator | Open | Designed |  |
+| SIN2 | 19.7 Secret Identity | Open | Designed |  |
+| SIN2 | 19.8 Timeline Viewer | Open | Designed |  |
+| SIN2 | 19.9 World Observation | Open | Designed |  |
+| SIN2 | 19.10 Possession Mode | Open | Designed |  |
+| SIN2 | 19.11 Simulation Mode | Open | Designed |  |
+| SIN2 | 19.12 Alternate Reality | Open | Designed |  |
+| SIN2 | 19.13 Fate Randomizer | Open | Designed |  |
+| SIN2 | 19.14 World Rewind | Open | Designed |  |
+| | **20. Additional Secret Powers** | | | |
+| SIN2 | Reality Rewrite | Open | Designed |  |
+| SIN2 | Immortal Witness | Open | Designed |  |
+| SIN2 | World Architect | Open | Designed |  |
+| SIN2 | Event Creator | Open | Designed |  |
+| SIN2 | Relationship Manipulator | Open | Designed |  |
+| SIN2 | Memory Vision | Open | Designed |  |
+| SIN2 | Soul Transfer | Open | Designed |  |
+| SIN2 | Hidden Observer | Open | Designed |  |
+| SIN2 | Probability Control | Open | Designed |  |
+| SIN2 | World Freeze | Open | Designed |  |
+| | **21. Custom Content Creator** | | | |
+| | **22. Save Management and Safety** | | | |
+| | **23. User Experience and Visual Design** | | | |
+| | **24. Technical Requirements** | | | |
+| | **25. Final Requirement** | | | |
 
 ## LR1: The Living Realms
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| | **THE ULTIMATE LIVING FANTASY WORLD** | | |
-| LR1 | EXPANDED MASTER GAME DEVELOPMENT SPECIFICATION — V2 | Open |  |
-| | **SECTION 1 — THE VISION** | | |
-| LR1 | 1.1 What the player should experience | Open |  |
-| LR1 | 1.2 The five foundational pillars | Open |  |
-| | **SECTION 2 — PROJECT INVESTIGATION AND DEVELOPMENT RULES** | | |
-| LR1 | 2.1 Development rules | Open |  |
-| | **SECTION 3 — COMPLETE ART DIRECTION** | | |
-| LR1 | 3.1 Camera and perspective | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR1 | 3.2 Pixel-art quality | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR1 | 3.3 Character sprite construction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| LR1 | 3.4 Animation library | Partial | Books and libraries |
-| LR1 | 3.5 Environmental animation | Open |  |
-| LR1 | 3.6 Lighting | Partial | Day/night lighting, lamps, fires, moon |
-| | **SECTION 4 — THE WORLD AND ITS SCALE** | | |
-| LR1 | 4.1 Hierarchical world generation | Open |  |
-| LR1 | 4.2 World regions | Open |  |
-| LR1 | 4.3 Geography and traversal | Open |  |
-| LR1 | 4.4 Hidden geography | Open |  |
-| | **SECTION 5 — SETTLEMENTS AND CIVILISATIONS** | | |
-| LR1 | 5.1 Settlement sizes | Open |  |
-| LR1 | 5.2 Settlement popularity | Open |  |
-| LR1 | 5.3 Settlement development | Open |  |
-| LR1 | 5.4 Cultural diversity | Open |  |
-| | **SECTION 6 — THE CALENDAR AND WORLD TIME** | | |
-| LR1 | 6.1 Time acceleration | Open |  |
-| LR1 | 6.2 Seasons | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
-| | **SECTION 7 — COMPLETE CHARACTER CREATION** | | |
-| LR1 | 7.1 Starting options | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR1 | 7.2 Races | Open |  |
-| LR1 | 7.3 Appearance customisation | Open |  |
-| LR1 | 7.4 Character personality | Open |  |
-| | **SECTION 8 — BIRTH AND FAMILY SIMULATION** | | |
-| LR1 | 8.1 Random origins | Open |  |
-| LR1 | 8.2 Family members | Partial | Family tree page, succession, inheritance, ancestors |
-| LR1 | 8.3 Genetics | Open |  |
-| LR1 | 8.4 Family behaviour | Partial | Family tree page, succession, inheritance, ancestors |
-| LR1 | 8.5 Childhood and education | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| | **SECTION 9 — NPC INTELLIGENCE AND AUTONOMOUS SIMULATION** | | |
-| LR1 | 9.1 NPC identity structure | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LR1 | 9.2 Needs system | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |
-| LR1 | 9.3 Decision-making | Open |  |
-| LR1 | 9.4 Daily routines | Open |  |
-| LR1 | 9.5 NPC interactions | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LR1 | 9.6 NPC memories | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LR1 | 9.7 NPC relationships | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LR1 | 9.8 NPC conversations | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LR1 | 9.9 Rumours and information networks | Partial | Gossip spreads knowledge; overheard rumours page |
-| LR1 | 9.10 NPC persistence | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| | **SECTION 10 — SOCIAL LIFE AND RELATIONSHIPS** | | |
-| LR1 | 10.1 Friendship | Open |  |
-| LR1 | 10.2 Romance | Partial | Romance (adults only), proposals, weddings |
-| LR1 | 10.3 Marriage and family | Partial | Romance (adults only), proposals, weddings |
-| LR1 | 10.4 Mentorship | Open |  |
-| | **SECTION 11 — RACES, BLOODLINES AND SUPERNATURAL DEVELOPMENT** | | |
-| LR1 | 11.1 Fairy development | Open |  |
-| LR1 | 11.2 Giant development | Open |  |
-| LR1 | 11.3 Demonic development | Open |  |
-| LR1 | 11.4 Celestial development | Open |  |
-| LR1 | 11.5 Beastfolk development | Open |  |
-| | **SECTION 12 — COMPLETE MAGIC ARCHITECTURE** | | |
-| LR1 | 12.1 Innate magic generation | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR1 | 12.2 Random magic acquisition | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR1 | 12.3 Magical disciplines | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR1 | 12.4 Spell design | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR1 | 12.5 Magic training | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR1 | 12.6 Magical schools | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR1 | 12.7 Rare magical encounters | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR1 | 12.8 Magical transformations | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR1 | 12.9 Magical environmental destruction | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| | **SECTION 13 — SKILLS, ATTRIBUTES, TRAITS AND PROGRESSION** | | |
-| LR1 | 13.1 Attributes | Open |  |
-| LR1 | 13.2 Skills | Open |  |
-| LR1 | 13.3 Progression | Open |  |
-| LR1 | 13.4 Passive abilities | Open |  |
-| LR1 | 13.5 Permanent traits | Open |  |
-| LR1 | 13.6 Reputation and infamy | Open |  |
-| | **SECTION 14 — COMBAT AND BATTLE SYSTEM** | | |
-| LR1 | 14.1 Physical combat | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| LR1 | 14.2 Weapon classes | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| LR1 | 14.3 Combat progression | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| LR1 | 14.4 Enemy intelligence | Open |  |
-| LR1 | 14.5 Damage and injury | Partial | Wounds by body part, bleeding, scars, lost limbs, prosthetics |
-| LR1 | 14.6 Legendary equipment | Open |  |
-| | **SECTION 15 — INVENTORY, ITEMS AND HOTBAR** | | |
-| LR1 | 15.1 Item categories | Open |  |
-| LR1 | 15.2 Item information | Open |  |
-| LR1 | 15.3 Terraria-inspired hotbar | Open |  |
-| LR1 | 15.4 Equipment | Open |  |
-| | **SECTION 16 — ECONOMY AND FINANCIAL SIMULATION** | | |
-| LR1 | 16.1 Currency | Open |  |
-| LR1 | 16.2 Banking | Open |  |
-| LR1 | 16.3 Prices | Open |  |
-| LR1 | 16.4 Businesses | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| LR1 | 16.5 Economic events | Open |  |
-| | **SECTION 17 — JOBS AND OCCUPATIONS** | | |
-| | **SECTION 18 — HOUSING AND PROPERTY** | | |
-| LR1 | 18.1 Building system | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| LR1 | 18.2 Functional furniture | Open |  |
-| LR1 | 18.3 Household simulation | Open |  |
-| | **SECTION 19 — CRAFTING AND RESOURCE GATHERING** | | |
-| LR1 | 19.1 Resource gathering | Open |  |
-| LR1 | 19.2 Crafting professions | Open |  |
-| LR1 | 19.3 Quality | Open |  |
-| LR1 | 19.4 Minigames | Open |  |
-| | **SECTION 20 — CRIME AND LAW** | | |
-| LR1 | 20.1 Evidence | Open |  |
-| LR1 | 20.2 Wanted levels | Open |  |
-| LR1 | 20.3 NPC crime | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| LR1 | 20.4 Prison systems | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| | **SECTION 21 — MOVEMENT, TRANSPORT AND ANIMALS** | | |
-| LR1 | 21.1 Horses | Partial | Horse care, trust and riding |
-| LR1 | 21.2 Animal taming | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| LR1 | 21.3 Animal AI | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| | **SECTION 22 — ADVENTURERS, PARTIES AND GUILDS** | | |
-| | **SECTION 23 — DUNGEONS AND EXPLORATION** | | |
-| LR1 | 23.1 Dungeon generation | Open |  |
-| LR1 | 23.2 Treasure | Open |  |
-| LR1 | 23.3 Archaeology | Open |  |
-| | **SECTION 24 — LIBRARIES AND KNOWLEDGE** | | |
-| LR1 | 24.1 Books | Partial | Books and libraries |
-| LR1 | 24.2 Research | Open |  |
-| | **SECTION 25 — QUESTS AND EMERGENT STORYTELLING** | | |
-| LR1 | 25.1 Quest categories | Partial | Main questline prologue and emergent personal requests |
-| LR1 | 25.2 Quest generation | Partial | Main questline prologue and emergent personal requests |
-| LR1 | 25.3 Quest consequences | Partial | Main questline prologue and emergent personal requests |
-| LR1 | 25.4 Personal storylines | Open |  |
-| | **SECTION 26 — FAME AND SOCIAL RECOGNITION** | | |
-| LR1 | 26.1 Famous encounters | Open |  |
-| | **SECTION 27 — POLITICS AND KINGDOMS** | | |
-| LR1 | 27.1 Leadership | Open |  |
-| LR1 | 27.2 Player influence | Open |  |
-| LR1 | 27.3 Wars | Open |  |
-| | **SECTION 28 — WEATHER AND NATURAL DISASTERS** | | |
-| | **SECTION 29 — SURVIVAL AND HEALTH** | | |
-| LR1 | 29.1 Needs | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |
-| LR1 | 29.2 Food and nutrition | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| LR1 | 29.3 Physical development | Open |  |
-| LR1 | 29.4 Diseases | Partial | Illness for people; outbreaks among animals; no contagion model between people yet |
-| LR1 | 29.5 Medicine | Open |  |
-| | **SECTION 30 — PRISON LIFE AND ESCAPE GAMEPLAY** | | |
-| | **SECTION 31 — PLAYER AND NPC INTERACTION FREEDOM** | | |
-| | **SECTION 32 — TOWN EVENTS AND RANDOM WORLD OCCURRENCES** | | |
-| | **SECTION 33 — DISCOVERY AND COLLECTION SYSTEMS** | | |
-| | **SECTION 34 — JOURNAL, FAMILY TREE AND WORLD CHRONICLE** | | |
-| | **SECTION 35 — USER INTERFACE AND PRESENTATION** | | |
-| LR1 | 35.1 Main HUD | Partial | DS-style windows, HUD, dialogue, menus |
-| LR1 | 35.2 Main hotbar | Open |  |
-| LR1 | 35.3 Character menus | Partial | DS-style windows, HUD, dialogue, menus |
-| LR1 | 35.4 World menus | Partial | DS-style windows, HUD, dialogue, menus |
-| LR1 | 35.5 Interface animation | Partial | DS-style windows, HUD, dialogue, menus |
-| LR1 | 35.6 Notifications | Open |  |
-| | **SECTION 36 — AUDIO AND MUSIC** | | |
-| | **SECTION 37 — ADMINISTRATION AND DEVELOPER TOOLS** | | |
-| | **SECTION 38 — MODDING AND EXTENSIBILITY** | | |
-| | **SECTION 39 — TECHNICAL ARCHITECTURE** | | |
-| LR1 | 39.1 Separate systems | Open |  |
-| LR1 | 39.2 Data-driven systems | Open |  |
-| LR1 | 39.3 Simulation optimisation | Open |  |
-| LR1 | 39.4 World simulation levels | Open |  |
-| | **SECTION 40 — SAVE SYSTEM AND WORLD PERSISTENCE** | | |
-| LR1 | 40.1 Save integrity | Partial | Three slots, versioned JSON, atomic writes, backup recovery |
-| LR1 | 40.2 Long-term saves | Partial | Three slots, versioned JSON, atomic writes, backup recovery |
-| | **SECTION 41 — PERFORMANCE AND QUALITY** | | |
-| | **SECTION 42 — APPLICATION REQUIREMENTS** | | |
-| | **SECTION 43 — DEVELOPMENT PHASES** | | |
-| LR1 | MILESTONE 1 — THE VISUAL FOUNDATION | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR1 | MILESTONE 2 — PLAYABLE CHARACTER | Open |  |
-| LR1 | MILESTONE 3 — A FUNCTIONING SETTLEMENT | Open |  |
-| LR1 | MILESTONE 4 — PERSISTENT NPCS | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LR1 | MILESTONE 5 — COMPLETE LIFE SYSTEM | Open |  |
-| LR1 | MILESTONE 6 — RPG PROGRESSION | Open |  |
-| LR1 | MILESTONE 7 — MASSIVE WORLD | Open |  |
-| LR1 | MILESTONE 8 — ECONOMY AND CIVILISATION | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| LR1 | MILESTONE 9 — CRIME AND SANDBOX | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| LR1 | MILESTONE 10 — EMERGENT STORYTELLING | Open |  |
-| LR1 | MILESTONE 11 — EXPANSION | Open |  |
-| LR1 | MILESTONE 12 — RELEASE QUALITY | Open |  |
-| | **SECTION 44 — ACCEPTANCE TESTS** | | |
-| LR1 | NPC tests | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LR1 | Family tests | Partial | Family tree page, succession, inheritance, ancestors |
-| LR1 | Magic tests | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR1 | Economy tests | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| LR1 | World tests | Partial | Acceptance tests in TEST_REPORT.md |
-| LR1 | Life simulation tests | Partial | Acceptance tests in TEST_REPORT.md |
-| LR1 | Visual tests | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| | **SECTION 45 — WHAT MUST NEVER HAPPEN** | | |
-| | **SECTION 46 — ADDITIONAL SYSTEMS TO EXPLORE AND IMPLEMENT** | | |
-| LR1 | 46.1 Language system | Open |  |
-| LR1 | 46.2 Religion and belief | Open |  |
-| LR1 | 46.3 Education and academia | Open |  |
-| LR1 | 46.4 Newspapers and information | Open |  |
-| LR1 | 46.5 Festivals and culture | Partial | Festivals, derby, midsummer fire, longnight |
-| LR1 | 46.6 Entertainment | Open |  |
-| LR1 | 46.7 Collecting and hobbies | Open |  |
-| LR1 | 46.8 Architecture and construction professions | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| LR1 | 46.9 Inheritance and dynasties | Partial | Family tree page, succession, inheritance, ancestors |
-| LR1 | 46.10 Rare world encounters | Open |  |
-| | **SECTION 47 — GAME MODES AND REPLAYABILITY** | | |
-| LR1 | Standard life | Open |  |
-| LR1 | Adventurer | Open |  |
-| LR1 | Orphan | Open |  |
-| LR1 | Noble | Open |  |
-| LR1 | Wanderer | Open |  |
-| LR1 | Custom | Open |  |
-| LR1 | Sandbox | Open |  |
-| LR1 | 47.1 World seeds | Open |  |
-| LR1 | 47.2 New life system | Open |  |
-| | **SECTION 48 — ACCESSIBILITY AND SETTINGS** | | |
-| | **SECTION 49 — DEFINITION OF A SUCCESSFUL GAME** | | |
-| | **SECTION 50 — FINAL INSTRUCTIONS TO THE DEVELOPMENT AGENT** | | |
-| | **THE FINAL EXPERIENCE WE ARE BUILDING** | | |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| | **THE ULTIMATE LIVING FANTASY WORLD** | | | |
+| LR1 | EXPANDED MASTER GAME DEVELOPMENT SPECIFICATION — V2 | Open | Designed |  |
+| | **SECTION 1 — THE VISION** | | | |
+| LR1 | 1.1 What the player should experience | Open | Designed |  |
+| LR1 | 1.2 The five foundational pillars | Open | Designed |  |
+| | **SECTION 2 — PROJECT INVESTIGATION AND DEVELOPMENT RULES** | | | |
+| LR1 | 2.1 Development rules | Open | Designed |  |
+| | **SECTION 3 — COMPLETE ART DIRECTION** | | | |
+| LR1 | 3.1 Camera and perspective | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR1 | 3.2 Pixel-art quality | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR1 | 3.3 Character sprite construction | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LR1 | 3.4 Animation library | Partial | Partially implemented | Books and libraries |
+| LR1 | 3.5 Environmental animation | Open | Designed |  |
+| LR1 | 3.6 Lighting | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| | **SECTION 4 — THE WORLD AND ITS SCALE** | | | |
+| LR1 | 4.1 Hierarchical world generation | Open | Designed |  |
+| LR1 | 4.2 World regions | Open | Designed |  |
+| LR1 | 4.3 Geography and traversal | Open | Designed |  |
+| LR1 | 4.4 Hidden geography | Open | Designed |  |
+| | **SECTION 5 — SETTLEMENTS AND CIVILISATIONS** | | | |
+| LR1 | 5.1 Settlement sizes | Open | Designed |  |
+| LR1 | 5.2 Settlement popularity | Open | Designed |  |
+| LR1 | 5.3 Settlement development | Open | Designed |  |
+| LR1 | 5.4 Cultural diversity | Open | Designed |  |
+| | **SECTION 6 — THE CALENDAR AND WORLD TIME** | | | |
+| LR1 | 6.1 Time acceleration | Open | Designed |  |
+| LR1 | 6.2 Seasons | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| | **SECTION 7 — COMPLETE CHARACTER CREATION** | | | |
+| LR1 | 7.1 Starting options | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR1 | 7.2 Races | Open | Designed |  |
+| LR1 | 7.3 Appearance customisation | Open | Designed |  |
+| LR1 | 7.4 Character personality | Open | Designed |  |
+| | **SECTION 8 — BIRTH AND FAMILY SIMULATION** | | | |
+| LR1 | 8.1 Random origins | Open | Designed |  |
+| LR1 | 8.2 Family members | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| LR1 | 8.3 Genetics | Open | Designed |  |
+| LR1 | 8.4 Family behaviour | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| LR1 | 8.5 Childhood and education | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| | **SECTION 9 — NPC INTELLIGENCE AND AUTONOMOUS SIMULATION** | | | |
+| LR1 | 9.1 NPC identity structure | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LR1 | 9.2 Needs system | Partial | Partially implemented | Survival needs (hunger, thirst, energy, hygiene), heat |
+| LR1 | 9.3 Decision-making | Open | Designed |  |
+| LR1 | 9.4 Daily routines | Open | Designed |  |
+| LR1 | 9.5 NPC interactions | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LR1 | 9.6 NPC memories | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LR1 | 9.7 NPC relationships | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LR1 | 9.8 NPC conversations | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LR1 | 9.9 Rumours and information networks | Partial | Partially implemented | Gossip spreads knowledge; overheard rumours page |
+| LR1 | 9.10 NPC persistence | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| | **SECTION 10 — SOCIAL LIFE AND RELATIONSHIPS** | | | |
+| LR1 | 10.1 Friendship | Open | Designed |  |
+| LR1 | 10.2 Romance | Partial | Partially implemented | Romance (adults only), proposals, weddings |
+| LR1 | 10.3 Marriage and family | Partial | Partially implemented | Romance (adults only), proposals, weddings |
+| LR1 | 10.4 Mentorship | Open | Designed |  |
+| | **SECTION 11 — RACES, BLOODLINES AND SUPERNATURAL DEVELOPMENT** | | | |
+| LR1 | 11.1 Fairy development | Open | Designed |  |
+| LR1 | 11.2 Giant development | Open | Designed |  |
+| LR1 | 11.3 Demonic development | Open | Designed |  |
+| LR1 | 11.4 Celestial development | Open | Designed |  |
+| LR1 | 11.5 Beastfolk development | Open | Designed |  |
+| | **SECTION 12 — COMPLETE MAGIC ARCHITECTURE** | | | |
+| LR1 | 12.1 Innate magic generation | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR1 | 12.2 Random magic acquisition | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR1 | 12.3 Magical disciplines | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR1 | 12.4 Spell design | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR1 | 12.5 Magic training | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR1 | 12.6 Magical schools | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR1 | 12.7 Rare magical encounters | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR1 | 12.8 Magical transformations | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR1 | 12.9 Magical environmental destruction | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| | **SECTION 13 — SKILLS, ATTRIBUTES, TRAITS AND PROGRESSION** | | | |
+| LR1 | 13.1 Attributes | Open | Designed |  |
+| LR1 | 13.2 Skills | Open | Designed |  |
+| LR1 | 13.3 Progression | Open | Designed |  |
+| LR1 | 13.4 Passive abilities | Open | Designed |  |
+| LR1 | 13.5 Permanent traits | Open | Designed |  |
+| LR1 | 13.6 Reputation and infamy | Open | Designed |  |
+| | **SECTION 14 — COMBAT AND BATTLE SYSTEM** | | | |
+| LR1 | 14.1 Physical combat | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LR1 | 14.2 Weapon classes | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LR1 | 14.3 Combat progression | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LR1 | 14.4 Enemy intelligence | Open | Designed |  |
+| LR1 | 14.5 Damage and injury | Partial | Partially implemented | Wounds by body part, bleeding, scars, lost limbs, prosthetics |
+| LR1 | 14.6 Legendary equipment | Open | Designed |  |
+| | **SECTION 15 — INVENTORY, ITEMS AND HOTBAR** | | | |
+| LR1 | 15.1 Item categories | Open | Designed |  |
+| LR1 | 15.2 Item information | Open | Designed |  |
+| LR1 | 15.3 Terraria-inspired hotbar | Open | Designed |  |
+| LR1 | 15.4 Equipment | Open | Designed |  |
+| | **SECTION 16 — ECONOMY AND FINANCIAL SIMULATION** | | | |
+| LR1 | 16.1 Currency | Open | Designed |  |
+| LR1 | 16.2 Banking | Open | Designed |  |
+| LR1 | 16.3 Prices | Open | Designed |  |
+| LR1 | 16.4 Businesses | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| LR1 | 16.5 Economic events | Open | Designed |  |
+| | **SECTION 17 — JOBS AND OCCUPATIONS** | | | |
+| | **SECTION 18 — HOUSING AND PROPERTY** | | | |
+| LR1 | 18.1 Building system | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LR1 | 18.2 Functional furniture | Open | Designed |  |
+| LR1 | 18.3 Household simulation | Open | Designed |  |
+| | **SECTION 19 — CRAFTING AND RESOURCE GATHERING** | | | |
+| LR1 | 19.1 Resource gathering | Open | Designed |  |
+| LR1 | 19.2 Crafting professions | Open | Designed |  |
+| LR1 | 19.3 Quality | Open | Designed |  |
+| LR1 | 19.4 Minigames | Open | Designed |  |
+| | **SECTION 20 — CRIME AND LAW** | | | |
+| LR1 | 20.1 Evidence | Open | Designed |  |
+| LR1 | 20.2 Wanted levels | Open | Designed |  |
+| LR1 | 20.3 NPC crime | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| LR1 | 20.4 Prison systems | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| | **SECTION 21 — MOVEMENT, TRANSPORT AND ANIMALS** | | | |
+| LR1 | 21.1 Horses | Partial | Partially implemented | Horse care, trust and riding |
+| LR1 | 21.2 Animal taming | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| LR1 | 21.3 Animal AI | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| | **SECTION 22 — ADVENTURERS, PARTIES AND GUILDS** | | | |
+| | **SECTION 23 — DUNGEONS AND EXPLORATION** | | | |
+| LR1 | 23.1 Dungeon generation | Open | Designed |  |
+| LR1 | 23.2 Treasure | Open | Designed |  |
+| LR1 | 23.3 Archaeology | Open | Designed |  |
+| | **SECTION 24 — LIBRARIES AND KNOWLEDGE** | | | |
+| LR1 | 24.1 Books | Partial | Partially implemented | Books and libraries |
+| LR1 | 24.2 Research | Open | Designed |  |
+| | **SECTION 25 — QUESTS AND EMERGENT STORYTELLING** | | | |
+| LR1 | 25.1 Quest categories | Partial | Partially implemented | Main questline prologue and emergent personal requests |
+| LR1 | 25.2 Quest generation | Partial | Partially implemented | Main questline prologue and emergent personal requests |
+| LR1 | 25.3 Quest consequences | Partial | Partially implemented | Main questline prologue and emergent personal requests |
+| LR1 | 25.4 Personal storylines | Open | Designed |  |
+| | **SECTION 26 — FAME AND SOCIAL RECOGNITION** | | | |
+| LR1 | 26.1 Famous encounters | Open | Designed |  |
+| | **SECTION 27 — POLITICS AND KINGDOMS** | | | |
+| LR1 | 27.1 Leadership | Open | Designed |  |
+| LR1 | 27.2 Player influence | Open | Designed |  |
+| LR1 | 27.3 Wars | Open | Designed |  |
+| | **SECTION 28 — WEATHER AND NATURAL DISASTERS** | | | |
+| | **SECTION 29 — SURVIVAL AND HEALTH** | | | |
+| LR1 | 29.1 Needs | Partial | Partially implemented | Survival needs (hunger, thirst, energy, hygiene), heat |
+| LR1 | 29.2 Food and nutrition | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| LR1 | 29.3 Physical development | Open | Designed |  |
+| LR1 | 29.4 Diseases | Partial | Partially implemented | Illness for people; outbreaks among animals; no contagion model between people yet |
+| LR1 | 29.5 Medicine | Open | Designed |  |
+| | **SECTION 30 — PRISON LIFE AND ESCAPE GAMEPLAY** | | | |
+| | **SECTION 31 — PLAYER AND NPC INTERACTION FREEDOM** | | | |
+| | **SECTION 32 — TOWN EVENTS AND RANDOM WORLD OCCURRENCES** | | | |
+| | **SECTION 33 — DISCOVERY AND COLLECTION SYSTEMS** | | | |
+| | **SECTION 34 — JOURNAL, FAMILY TREE AND WORLD CHRONICLE** | | | |
+| | **SECTION 35 — USER INTERFACE AND PRESENTATION** | | | |
+| LR1 | 35.1 Main HUD | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| LR1 | 35.2 Main hotbar | Open | Designed |  |
+| LR1 | 35.3 Character menus | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| LR1 | 35.4 World menus | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| LR1 | 35.5 Interface animation | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| LR1 | 35.6 Notifications | Open | Designed |  |
+| | **SECTION 36 — AUDIO AND MUSIC** | | | |
+| | **SECTION 37 — ADMINISTRATION AND DEVELOPER TOOLS** | | | |
+| | **SECTION 38 — MODDING AND EXTENSIBILITY** | | | |
+| | **SECTION 39 — TECHNICAL ARCHITECTURE** | | | |
+| LR1 | 39.1 Separate systems | Open | Designed |  |
+| LR1 | 39.2 Data-driven systems | Open | Designed |  |
+| LR1 | 39.3 Simulation optimisation | Open | Designed |  |
+| LR1 | 39.4 World simulation levels | Open | Designed |  |
+| | **SECTION 40 — SAVE SYSTEM AND WORLD PERSISTENCE** | | | |
+| LR1 | 40.1 Save integrity | Partial | Partially implemented | Three slots, versioned JSON, atomic writes, backup recovery |
+| LR1 | 40.2 Long-term saves | Partial | Partially implemented | Three slots, versioned JSON, atomic writes, backup recovery |
+| | **SECTION 41 — PERFORMANCE AND QUALITY** | | | |
+| | **SECTION 42 — APPLICATION REQUIREMENTS** | | | |
+| | **SECTION 43 — DEVELOPMENT PHASES** | | | |
+| LR1 | MILESTONE 1 — THE VISUAL FOUNDATION | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR1 | MILESTONE 2 — PLAYABLE CHARACTER | Open | Designed |  |
+| LR1 | MILESTONE 3 — A FUNCTIONING SETTLEMENT | Open | Designed |  |
+| LR1 | MILESTONE 4 — PERSISTENT NPCS | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LR1 | MILESTONE 5 — COMPLETE LIFE SYSTEM | Open | Designed |  |
+| LR1 | MILESTONE 6 — RPG PROGRESSION | Open | Designed |  |
+| LR1 | MILESTONE 7 — MASSIVE WORLD | Open | Designed |  |
+| LR1 | MILESTONE 8 — ECONOMY AND CIVILISATION | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| LR1 | MILESTONE 9 — CRIME AND SANDBOX | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| LR1 | MILESTONE 10 — EMERGENT STORYTELLING | Open | Designed |  |
+| LR1 | MILESTONE 11 — EXPANSION | Open | Designed |  |
+| LR1 | MILESTONE 12 — RELEASE QUALITY | Open | Designed |  |
+| | **SECTION 44 — ACCEPTANCE TESTS** | | | |
+| LR1 | NPC tests | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LR1 | Family tests | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| LR1 | Magic tests | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR1 | Economy tests | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| LR1 | World tests | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| LR1 | Life simulation tests | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| LR1 | Visual tests | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| | **SECTION 45 — WHAT MUST NEVER HAPPEN** | | | |
+| | **SECTION 46 — ADDITIONAL SYSTEMS TO EXPLORE AND IMPLEMENT** | | | |
+| LR1 | 46.1 Language system | Open | Designed |  |
+| LR1 | 46.2 Religion and belief | Open | Designed |  |
+| LR1 | 46.3 Education and academia | Open | Designed |  |
+| LR1 | 46.4 Newspapers and information | Open | Designed |  |
+| LR1 | 46.5 Festivals and culture | Partial | Partially implemented | Festivals, derby, midsummer fire, longnight |
+| LR1 | 46.6 Entertainment | Open | Designed |  |
+| LR1 | 46.7 Collecting and hobbies | Open | Designed |  |
+| LR1 | 46.8 Architecture and construction professions | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LR1 | 46.9 Inheritance and dynasties | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| LR1 | 46.10 Rare world encounters | Open | Designed |  |
+| | **SECTION 47 — GAME MODES AND REPLAYABILITY** | | | |
+| LR1 | Standard life | Open | Designed |  |
+| LR1 | Adventurer | Open | Designed |  |
+| LR1 | Orphan | Open | Designed |  |
+| LR1 | Noble | Open | Designed |  |
+| LR1 | Wanderer | Open | Designed |  |
+| LR1 | Custom | Open | Designed |  |
+| LR1 | Sandbox | Open | Designed |  |
+| LR1 | 47.1 World seeds | Open | Designed |  |
+| LR1 | 47.2 New life system | Open | Designed |  |
+| | **SECTION 48 — ACCESSIBILITY AND SETTINGS** | | | |
+| | **SECTION 49 — DEFINITION OF A SUCCESSFUL GAME** | | | |
+| | **SECTION 50 — FINAL INSTRUCTIONS TO THE DEVELOPMENT AGENT** | | | |
+| | **THE FINAL EXPERIENCE WE ARE BUILDING** | | | |
 
 ## LR2: The Living Realms expansion
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| | **100X EXPANSION — GRAPHICS, IMMERSION, DETAIL, GAMEPLAY & PRODUCTION QUALITY MASTER SPECIFICATION** | | |
-| LR2 | PRIMARY OBJECTIVE | Open |  |
-| | **1. DEFINITIVE GRAPHICAL DIRECTION** | | |
-| | **2. CAMERA AND RENDERING ENGINE** | | |
-| | **3. WORLD ART DIRECTION** | | |
-| | **4. CHARACTER SPRITES — COMPLETE OVERHAUL** | | |
-| | **5. CHARACTER PORTRAITS** | | |
-| | **6. CHARACTER CREATION** | | |
-| | **7. COMPLETE CHARACTER ANIMATION SYSTEM** | | |
-| | **8. MEDIEVAL ARCHITECTURE** | | |
-| | **9. THISTLEDOWN AND EXISTING LOCATIONS** | | |
-| | **10. INTERIOR DESIGN** | | |
-| | **11. THE GILDED KETTLE AND TAVERN ATMOSPHERE** | | |
-| | **12. NATURAL ENVIRONMENT ARTWORK** | | |
-| | **13. BIOME PRESENTATION** | | |
-| | **14. WORLD SCALE AND TRAVEL** | | |
-| | **15. WATER AND AQUATIC ENVIRONMENTS** | | |
-| | **16. WEATHER SYSTEM VISUALS** | | |
-| | **17. DAY, NIGHT AND LIGHTING** | | |
-| | **18. SEASONAL WORLD CHANGES** | | |
-| | **19. ENVIRONMENTAL MICRODETAILS** | | |
-| | **20. ENVIRONMENTAL STORYTELLING** | | |
-| | **21. DYNAMIC SETTLEMENT VISUAL DEVELOPMENT** | | |
-| | **22. NPC PHYSICAL PRESENCE** | | |
-| | **23. ADVANCED NPC SOCIAL INTERACTIONS** | | |
-| | **24. NPC EMOTIONS AND BODY LANGUAGE** | | |
-| | **25. NPC KNOWLEDGE AND RUMOURS** | | |
-| | **26. COMPLETE DIALOGUE INTERFACE** | | |
-| | **27. SPEECH BUBBLES AND AMBIENT CONVERSATIONS** | | |
-| | **28. NOTICE BOARDS** | | |
-| | **29. BOOKS AND READING** | | |
-| | **30. LIBRARIES AND KNOWLEDGE** | | |
-| | **31. COMPLETE HUD REDESIGN** | | |
-| | **32. HOTBAR SYSTEM** | | |
-| | **33. INVENTORY INTERFACE** | | |
-| | **34. EQUIPMENT INTERFACE** | | |
-| | **35. CHARACTER STATUS INTERFACE** | | |
-| | **36. SKILLS AND PROGRESSION** | | |
-| | **37. MAGIC INTERFACE** | | |
-| | **38. MAGIC ACQUISITION PRESENTATION** | | |
-| | **39. MAGIC VISUAL EFFECTS** | | |
-| | **40. COMBAT PRESENTATION** | | |
-| | **41. BOSS ENCOUNTERS** | | |
-| | **42. CREATURE AND WILDLIFE DESIGN** | | |
-| | **43. HORSES, WAGONS AND TRANSPORT** | | |
-| | **44. CRAFTING INTERFACE** | | |
-| | **45. BLACKSMITHING PRESENTATION** | | |
-| | **46. COOKING PRESENTATION** | | |
-| | **47. FARMING AND GARDENING** | | |
-| | **48. HOUSING AND FURNITURE** | | |
-| | **49. INTERACTION QUALITY** | | |
-| | **50. WORLD MAP** | | |
-| | **51. MINIMAP** | | |
-| | **52. EXPLORATION AND DISCOVERY PRESENTATION** | | |
-| | **53. JOURNAL AND CODEX** | | |
-| | **54. FAMILY TREE INTERFACE** | | |
-| | **55. RELATIONSHIP INTERFACE** | | |
-| | **56. HISTORICAL CHRONICLE** | | |
-| | **57. DEATH AND LEGACY INTERFACE** | | |
-| | **58. GRAVES, MEMORIALS AND LEGENDS** | | |
-| | **59. CINEMATIC PRESENTATION** | | |
-| | **60. MAIN MENU** | | |
-| | **61. LOADING AND TRANSITIONS** | | |
-| | **62. AUDIO DESIGN** | | |
-| | **63. MUSIC** | | |
-| | **64. SPATIAL AND CONTEXTUAL AUDIO** | | |
-| | **65. FESTIVALS AND CELEBRATIONS** | | |
-| | **66. CULTURE AND REGIONAL IDENTITY** | | |
-| | **67. SOCIAL CLASS AND OCCUPATION** | | |
-| | **68. DYNAMIC ECONOMY PRESENTATION** | | |
-| | **69. PLAYER BUSINESS OWNERSHIP** | | |
-| | **70. GUILDS AND FACTIONS** | | |
-| | **71. COMPANIONS AND ADVENTURING PARTIES** | | |
-| | **72. CRIME AND JUSTICE PRESENTATION** | | |
-| | **73. MEDICAL SYSTEM PRESENTATION** | | |
-| | **74. SURVIVAL SYSTEM PRESENTATION** | | |
-| | **75. ANIMALS AND PETS** | | |
-| | **76. SECRET DISCOVERIES** | | |
-| | **77. LEGENDARY ITEMS** | | |
-| | **78. DUNGEONS AND RUINS** | | |
-| | **79. DUNGEON ATMOSPHERE** | | |
-| | **80. QUEST PRESENTATION** | | |
-| | **81. DYNAMIC STORY GENERATION** | | |
-| | **82. RARE ENCOUNTERS** | | |
-| | **83. WORLD NOTIFICATIONS** | | |
-| | **84. SETTINGS INTERFACE** | | |
-| | **85. ACCESSIBILITY** | | |
-| | **86. CONTROLS AND RESPONSIVENESS** | | |
-| | **87. SIN ADMINISTRATION VISUAL OVERHAUL** | | |
-| | **88. CINEMATIC SIN ACTIVATION** | | |
-| | **89. ORIGINAL LORE AND WORLD IDENTITY** | | |
-| | **90. GENERATIONAL WORLD DEVELOPMENT** | | |
-| | **91. VISUAL WORLD HISTORY** | | |
-| | **92. MODULAR CONTENT ARCHITECTURE** | | |
-| | **93. MODDING AND CUSTOM CONTENT** | | |
-| | **94. NPC SIMULATION PERFORMANCE** | | |
-| | **95. GRAPHICS PERFORMANCE** | | |
-| | **96. PERSISTENCE AND CONTINUITY** | | |
-| | **97. DEVELOPMENT AND DEBUGGING TOOLS** | | |
-| | **98. AUTOMATED TESTING AND QUALITY ASSURANCE** | | |
-| | **99. ACTUAL IN-ENGINE VISUAL VALIDATION** | | |
-| | **100. DELIVERY AND FINAL QUALITY STANDARD** | | |
-| LR2 | THE WORLD DOESN'T WAIT FOR YOU. | Open |  |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| | **100X EXPANSION — GRAPHICS, IMMERSION, DETAIL, GAMEPLAY & PRODUCTION QUALITY MASTER SPECIFICATION** | | | |
+| LR2 | PRIMARY OBJECTIVE | Open | Designed |  |
+| | **1. DEFINITIVE GRAPHICAL DIRECTION** | | | |
+| | **2. CAMERA AND RENDERING ENGINE** | | | |
+| | **3. WORLD ART DIRECTION** | | | |
+| | **4. CHARACTER SPRITES — COMPLETE OVERHAUL** | | | |
+| | **5. CHARACTER PORTRAITS** | | | |
+| | **6. CHARACTER CREATION** | | | |
+| | **7. COMPLETE CHARACTER ANIMATION SYSTEM** | | | |
+| | **8. MEDIEVAL ARCHITECTURE** | | | |
+| | **9. THISTLEDOWN AND EXISTING LOCATIONS** | | | |
+| | **10. INTERIOR DESIGN** | | | |
+| | **11. THE GILDED KETTLE AND TAVERN ATMOSPHERE** | | | |
+| | **12. NATURAL ENVIRONMENT ARTWORK** | | | |
+| | **13. BIOME PRESENTATION** | | | |
+| | **14. WORLD SCALE AND TRAVEL** | | | |
+| | **15. WATER AND AQUATIC ENVIRONMENTS** | | | |
+| | **16. WEATHER SYSTEM VISUALS** | | | |
+| | **17. DAY, NIGHT AND LIGHTING** | | | |
+| | **18. SEASONAL WORLD CHANGES** | | | |
+| | **19. ENVIRONMENTAL MICRODETAILS** | | | |
+| | **20. ENVIRONMENTAL STORYTELLING** | | | |
+| | **21. DYNAMIC SETTLEMENT VISUAL DEVELOPMENT** | | | |
+| | **22. NPC PHYSICAL PRESENCE** | | | |
+| | **23. ADVANCED NPC SOCIAL INTERACTIONS** | | | |
+| | **24. NPC EMOTIONS AND BODY LANGUAGE** | | | |
+| | **25. NPC KNOWLEDGE AND RUMOURS** | | | |
+| | **26. COMPLETE DIALOGUE INTERFACE** | | | |
+| | **27. SPEECH BUBBLES AND AMBIENT CONVERSATIONS** | | | |
+| | **28. NOTICE BOARDS** | | | |
+| | **29. BOOKS AND READING** | | | |
+| | **30. LIBRARIES AND KNOWLEDGE** | | | |
+| | **31. COMPLETE HUD REDESIGN** | | | |
+| | **32. HOTBAR SYSTEM** | | | |
+| | **33. INVENTORY INTERFACE** | | | |
+| | **34. EQUIPMENT INTERFACE** | | | |
+| | **35. CHARACTER STATUS INTERFACE** | | | |
+| | **36. SKILLS AND PROGRESSION** | | | |
+| | **37. MAGIC INTERFACE** | | | |
+| | **38. MAGIC ACQUISITION PRESENTATION** | | | |
+| | **39. MAGIC VISUAL EFFECTS** | | | |
+| | **40. COMBAT PRESENTATION** | | | |
+| | **41. BOSS ENCOUNTERS** | | | |
+| | **42. CREATURE AND WILDLIFE DESIGN** | | | |
+| | **43. HORSES, WAGONS AND TRANSPORT** | | | |
+| | **44. CRAFTING INTERFACE** | | | |
+| | **45. BLACKSMITHING PRESENTATION** | | | |
+| | **46. COOKING PRESENTATION** | | | |
+| | **47. FARMING AND GARDENING** | | | |
+| | **48. HOUSING AND FURNITURE** | | | |
+| | **49. INTERACTION QUALITY** | | | |
+| | **50. WORLD MAP** | | | |
+| | **51. MINIMAP** | | | |
+| | **52. EXPLORATION AND DISCOVERY PRESENTATION** | | | |
+| | **53. JOURNAL AND CODEX** | | | |
+| | **54. FAMILY TREE INTERFACE** | | | |
+| | **55. RELATIONSHIP INTERFACE** | | | |
+| | **56. HISTORICAL CHRONICLE** | | | |
+| | **57. DEATH AND LEGACY INTERFACE** | | | |
+| | **58. GRAVES, MEMORIALS AND LEGENDS** | | | |
+| | **59. CINEMATIC PRESENTATION** | | | |
+| | **60. MAIN MENU** | | | |
+| | **61. LOADING AND TRANSITIONS** | | | |
+| | **62. AUDIO DESIGN** | | | |
+| | **63. MUSIC** | | | |
+| | **64. SPATIAL AND CONTEXTUAL AUDIO** | | | |
+| | **65. FESTIVALS AND CELEBRATIONS** | | | |
+| | **66. CULTURE AND REGIONAL IDENTITY** | | | |
+| | **67. SOCIAL CLASS AND OCCUPATION** | | | |
+| | **68. DYNAMIC ECONOMY PRESENTATION** | | | |
+| | **69. PLAYER BUSINESS OWNERSHIP** | | | |
+| | **70. GUILDS AND FACTIONS** | | | |
+| | **71. COMPANIONS AND ADVENTURING PARTIES** | | | |
+| | **72. CRIME AND JUSTICE PRESENTATION** | | | |
+| | **73. MEDICAL SYSTEM PRESENTATION** | | | |
+| | **74. SURVIVAL SYSTEM PRESENTATION** | | | |
+| | **75. ANIMALS AND PETS** | | | |
+| | **76. SECRET DISCOVERIES** | | | |
+| | **77. LEGENDARY ITEMS** | | | |
+| | **78. DUNGEONS AND RUINS** | | | |
+| | **79. DUNGEON ATMOSPHERE** | | | |
+| | **80. QUEST PRESENTATION** | | | |
+| | **81. DYNAMIC STORY GENERATION** | | | |
+| | **82. RARE ENCOUNTERS** | | | |
+| | **83. WORLD NOTIFICATIONS** | | | |
+| | **84. SETTINGS INTERFACE** | | | |
+| | **85. ACCESSIBILITY** | | | |
+| | **86. CONTROLS AND RESPONSIVENESS** | | | |
+| | **87. SIN ADMINISTRATION VISUAL OVERHAUL** | | | |
+| | **88. CINEMATIC SIN ACTIVATION** | | | |
+| | **89. ORIGINAL LORE AND WORLD IDENTITY** | | | |
+| | **90. GENERATIONAL WORLD DEVELOPMENT** | | | |
+| | **91. VISUAL WORLD HISTORY** | | | |
+| | **92. MODULAR CONTENT ARCHITECTURE** | | | |
+| | **93. MODDING AND CUSTOM CONTENT** | | | |
+| | **94. NPC SIMULATION PERFORMANCE** | | | |
+| | **95. GRAPHICS PERFORMANCE** | | | |
+| | **96. PERSISTENCE AND CONTINUITY** | | | |
+| | **97. DEVELOPMENT AND DEBUGGING TOOLS** | | | |
+| | **98. AUTOMATED TESTING AND QUALITY ASSURANCE** | | | |
+| | **99. ACTUAL IN-ENGINE VISUAL VALIDATION** | | | |
+| | **100. DELIVERY AND FINAL QUALITY STANDARD** | | | |
+| LR2 | THE WORLD DOESN'T WAIT FOR YOU. | Open | Designed |  |
 
 ## LR3: The Living Realms expansion
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| | **100X DEFINITIVE ARTISTIC RECONSTRUCTION, RENDERING ENGINEERING, ASSET PRODUCTION, INTERFACE DESIGN & VISUAL QUALITY MASTER SPECIFICATION** | | |
-| | **PART I — UNDERSTANDING THE PROJECT AND THE VISUAL PROBLEM** | | |
-| LR3 | 1. Complete project context | Open |  |
-| LR3 | 2. Understand why the latest build is still visually incorrect | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| LR3 | 3. Definitive visual target | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR3 | 4. Distinguish technical rendering from artistic quality | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| | **PART II — RENDERING ARCHITECTURE AND TECHNICAL INVESTIGATION** | | |
-| LR3 | 5. Inspect the actual graphical implementation | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR3 | 6. Diagnose the asset production pipeline | Open |  |
-| LR3 | 7. Choose an appropriate rendering solution | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR3 | 8. Separate rendering from simulation | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| | **PART III — CAMERA, PERSPECTIVE AND WORLD SCALE** | | |
-| LR3 | 9. Camera calibration | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR3 | 10. Perspective measurement | Open |  |
-| LR3 | 11. Camera zoom | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR3 | 12. Resolution standards | Open |  |
-| LR3 | 13. Unified scale reference sheet | Open |  |
-| | **PART IV — PROFESSIONAL ASSET PRODUCTION PIPELINE** | | |
-| LR3 | 14. Create a dedicated art pipeline | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR3 | 15. Asset authoring and runtime separation | Open |  |
-| LR3 | 16. Procedural artwork quality | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR3 | 17. Asset metadata | Open |  |
-| LR3 | 18. Asset previews | Open |  |
-| LR3 | 19. Asset quality validation | Open |  |
-| | **PART V — COMPLETE CHARACTER ART RECONSTRUCTION** | | |
-| LR3 | 20. Understand the current character problems | Open |  |
-| LR3 | 21. Character silhouette design | Open |  |
-| LR3 | 22. Character proportions | Open |  |
-| LR3 | 23. Facial detail | Open |  |
-| LR3 | 24. Hairstyles | Open |  |
-| LR3 | 25. Clothing artwork | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR3 | 26. Armour and equipment artwork | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR3 | 27. Fantasy races | Open |  |
-| LR3 | 28. Age and physical variation | Open |  |
-| LR3 | 29. Character modularity | Open |  |
-| LR3 | 30. Character identity and visual consistency | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| | **PART VI — CHARACTER ANIMATION AND MOVEMENT** | | |
-| LR3 | 31. Complete directional sprite sheets | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR3 | 32. Walking animations | Open |  |
-| LR3 | 33. Running animations | Open |  |
-| LR3 | 34. Idle animations | Open |  |
-| LR3 | 35. Occupation animations | Open |  |
-| LR3 | 36. Social animations | Open |  |
-| LR3 | 37. Object interaction animations | Open |  |
-| LR3 | 38. Character ground contact | Open |  |
-| | **PART VII — PORTRAITS AND EXPRESSIVE CHARACTER PRESENTATION** | | |
-| LR3 | 39. Replace enlarged overworld faces | Open |  |
-| LR3 | 40. Portrait detail | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR3 | 41. Portrait expression system | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR3 | 42. Modular portrait generation | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| | **PART VIII — COLOUR THEORY AND PIXEL-ART STANDARDS** | | |
-| LR3 | 43. Establish a project-wide colour system | Open |  |
-| LR3 | 44. Colour hierarchy | Open |  |
-| LR3 | 45. Pixel clusters | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR3 | 46. Outlines | Open |  |
-| LR3 | 47. Lighting direction within artwork | Partial | Day/night lighting, lamps, fires, moon |
-| LR3 | 48. Material recognition | Open |  |
-| | **PART IX — TERRAIN AND NATURAL ENVIRONMENTS** | | |
-| LR3 | 49. Reconstruct grass textures | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| LR3 | 50. Terrain transition assets | Open |  |
-| LR3 | 51. Pathway design | Open |  |
-| LR3 | 52. Cobblestone improvement | Open |  |
-| LR3 | 53. Riverbanks | Open |  |
-| LR3 | 54. Water artwork | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR3 | 55. Trees and foliage | Open |  |
-| LR3 | 56. Vegetation placement | Open |  |
-| LR3 | 57. Environmental variety | Open |  |
-| | **PART X — ARCHITECTURE AND ENVIRONMENTAL DEPTH** | | |
-| LR3 | 58. Building reconstruction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| LR3 | 59. Architectural proportions | Open |  |
-| LR3 | 60. Modular architectural components | Open |  |
-| LR3 | 61. Building texture quality | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| LR3 | 62. Architectural decoration | Open |  |
-| LR3 | 63. Regional architecture | Open |  |
-| | **PART XI — HANDCRAFTED WORLD COMPOSITION** | | |
-| LR3 | 64. Understand composition | Open |  |
-| LR3 | 65. Reconstruct Thistledown's visual identity | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| LR3 | 66. Market square | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| LR3 | 67. Residential streets | Open |  |
-| LR3 | 68. Forest composition | Open |  |
-| LR3 | 69. River crossings | Open |  |
-| | **PART XII — INTERIOR RECONSTRUCTION** | | |
-| LR3 | 70. Interior presentation | Open |  |
-| LR3 | 71. Interior and exterior transitions | Open |  |
-| LR3 | 72. The Gilded Kettle | Open |  |
-| LR3 | 73. Furniture alignment | Open |  |
-| LR3 | 74. Interior occlusion | Open |  |
-| LR3 | 75. Interior individuality | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| | **PART XIII — LIGHTING, ATMOSPHERE AND ENVIRONMENTAL EFFECTS** | | |
-| LR3 | 76. Preserve existing lighting improvements | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| LR3 | 77. Daylight | Partial | Day/night lighting, lamps, fires, moon |
-| LR3 | 78. Nighttime | Partial | Day/night lighting, lamps, fires, moon |
-| LR3 | 79. Menu independence from world lighting | Partial | Day/night lighting, lamps, fires, moon |
-| LR3 | 80. Shadows | Open |  |
-| LR3 | 81. Weather | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
-| LR3 | 82. Environmental motion | Open |  |
-| | **PART XIV — COMPLETE INTERFACE DESIGN SYSTEM** | | |
-| LR3 | 83. Preserve and refine the new interface direction | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| LR3 | 84. Interface component library | Partial | Books and libraries |
-| LR3 | 85. Colour and materials | Open |  |
-| LR3 | 86. Typography | Open |  |
-| LR3 | 87. Interface spacing | Partial | DS-style windows, HUD, dialogue, menus |
-| LR3 | 88. Interface scaling | Partial | DS-style windows, HUD, dialogue, menus |
-| | **PART XV — GAMEPLAY HUD RECONSTRUCTION** | | |
-| LR3 | 89. HUD design | Partial | DS-style windows, HUD, dialogue, menus |
-| LR3 | 90. Player status panel | Open |  |
-| LR3 | 91. Survival indicators | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |
-| LR3 | 92. Gold and wealth | Open |  |
-| LR3 | 93. Hotbar | Open |  |
-| LR3 | 94. Contextual prompts | Open |  |
-| LR3 | 95. Quest tracking | Partial | Main questline prologue and emergent personal requests |
-| | **PART XVI — INVENTORY AND EQUIPMENT DESIGN** | | |
-| LR3 | 96. Diagnose the current inventory | Open |  |
-| LR3 | 97. Inventory information architecture | Open |  |
-| LR3 | 98. Item grid | Open |  |
-| LR3 | 99. Item details | Open |  |
-| LR3 | 100. Equipment menu | Partial | DS-style windows, HUD, dialogue, menus |
-| | **PART XVII — ITEM ARTWORK** | | |
-| LR3 | 101. Establish an original item icon library | Partial | Books and libraries |
-| LR3 | 102. Food icons | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| LR3 | 103. Potion icons | Open |  |
-| LR3 | 104. Weapon icons | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| LR3 | 105. Item visual consistency | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| | **PART XVIII — DIALOGUE AND NPC INTERACTION DESIGN** | | |
-| LR3 | 106. Diagnose the current dialogue interfaces | Partial | DS-style windows, HUD, dialogue, menus |
-| LR3 | 107. Conversation window | Open |  |
-| LR3 | 108. Dialogue choices | Partial | DS-style windows, HUD, dialogue, menus |
-| LR3 | 109. Dialogue readability | Partial | DS-style windows, HUD, dialogue, menus |
-| LR3 | 110. Context-sensitive conversation presentation | Open |  |
-| LR3 | 111. Emotional dialogue | Partial | DS-style windows, HUD, dialogue, menus |
-| | **PART XIX — JOURNAL, CODEX AND CHARACTER INFORMATION** | | |
-| LR3 | 112. Journal reconstruction | Partial | Journal: quests, people, calendar, cases, codex, bestiary, chronicle, rumours, family, deeds, letters |
-| LR3 | 113. People directory | Open |  |
-| LR3 | 114. Biography presentation | Open |  |
-| LR3 | 115. Family tree | Partial | Family tree page, succession, inheritance, ancestors |
-| LR3 | 116. Chronicle | Partial | Generated history and chronicle of events |
-| LR3 | 117. Codex | Open |  |
-| | **PART XX — MAP AND MINIMAP RECONSTRUCTION** | | |
-| LR3 | 118. Current minimap problems | Partial | World map with fog of war and minimap |
-| LR3 | 119. Minimap geometry | Partial | World map with fog of war and minimap |
-| LR3 | 120. Minimap styling | Partial | World map with fog of war and minimap |
-| LR3 | 121. Full world map | Partial | World map with fog of war and minimap |
-| LR3 | 122. Map knowledge | Partial | World map with fog of war and minimap |
-| | **PART XXI — SETTINGS, ACCESSIBILITY AND INPUT** | | |
-| LR3 | 123. Preserve the new settings categories | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| LR3 | 124. Settings controls | Open |  |
-| LR3 | 125. Settings descriptions | Open |  |
-| LR3 | 126. Accessibility | Open |  |
-| LR3 | 127. Input consistency | Open |  |
-| | **PART XXII — COMBAT, MAGIC AND VISUAL EFFECTS** | | |
-| LR3 | 128. Magic visual identity | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR3 | 129. Spell animation | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR3 | 130. Combat readability | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| LR3 | 131. Weapon animation | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| LR3 | 132. Boss presentation | Open |  |
-| | **PART XXIII — AUDIO AND SMALL IMMERSIVE DETAILS** | | |
-| LR3 | 133. Environmental audio | Partial | Synthesised sound effects and captions, songs |
-| LR3 | 134. Surface-dependent footsteps | Open |  |
-| LR3 | 135. Spatial audio | Partial | Synthesised sound effects and captions, songs |
-| LR3 | 136. Interface audio | Partial | Synthesised sound effects and captions, songs |
-| LR3 | 137. Small environmental details | Open |  |
-| | **PART XXIV — SIN VISUAL AND FUNCTIONAL INTEGRATION** | | |
-| LR3 | 138. Preserve every previous SIN requirement | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| LR3 | 139. SIN artistic identity | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| LR3 | 140. SIN appearance editing | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| LR3 | 141. SIN world editing | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| LR3 | 142. SIN inspection tools | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| | **PART XXV — PERFORMANCE AND GRAPHICAL ENGINEERING** | | |
-| LR3 | 143. Rendering performance | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR3 | 144. NPC rendering levels of detail | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LR3 | 145. Efficient modular artwork | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR3 | 146. Lighting performance | Partial | Day/night lighting, lamps, fires, moon |
-| LR3 | 147. Performance measurement | Open |  |
-| | **PART XXVI — MANDATORY VISUAL COMPARISON AND TESTING** | | |
-| LR3 | 148. Reference comparison | Open |  |
-| LR3 | 149. Comparable screenshot conditions | Open |  |
-| LR3 | 150. Character artwork validation scene | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR3 | 151. Architecture validation scene | Open |  |
-| LR3 | 152. Terrain validation scene | Open |  |
-| LR3 | 153. Interior validation scene | Open |  |
-| LR3 | 154. Interface validation scene | Partial | DS-style windows, HUD, dialogue, menus |
-| LR3 | 155. Animation validation | Open |  |
-| LR3 | 156. Gameplay regression testing | Partial | Acceptance tests in TEST_REPORT.md |
-| | **PART XXVII — OBJECTIVE ACCEPTANCE CRITERIA** | | |
-| LR3 | 157. Character acceptance criteria | Open |  |
-| LR3 | 158. Environmental acceptance criteria | Open |  |
-| LR3 | 159. Interior acceptance criteria | Open |  |
-| LR3 | 160. Interface acceptance criteria | Partial | DS-style windows, HUD, dialogue, menus |
-| LR3 | 161. Camera acceptance criteria | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR3 | 162. Artistic cohesion acceptance criteria | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR3 | 163. No cosmetic completion claims | Open |  |
-| | **PART XXVIII — EVIDENCE, QUALITY CONTROL AND CONTINUED DEVELOPMENT** | | |
-| LR3 | 164. Provide actual in-engine screenshots | Open |  |
-| LR3 | 165. Visual comparison report | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR3 | 166. Development quality cycle | Open |  |
-| LR3 | 167. Maintain accurate implementation status | Open |  |
-| LR3 | 168. Preserve the entire original vision | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| LR3 | 169. Original intellectual property | Open |  |
-| LR3 | 170. Final artistic vision | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| | **100X DEFINITIVE ARTISTIC RECONSTRUCTION, RENDERING ENGINEERING, ASSET PRODUCTION, INTERFACE DESIGN & VISUAL QUALITY MASTER SPECIFICATION** | | | |
+| | **PART I — UNDERSTANDING THE PROJECT AND THE VISUAL PROBLEM** | | | |
+| LR3 | 1. Complete project context | Open | Designed |  |
+| LR3 | 2. Understand why the latest build is still visually incorrect | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LR3 | 3. Definitive visual target | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR3 | 4. Distinguish technical rendering from artistic quality | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| | **PART II — RENDERING ARCHITECTURE AND TECHNICAL INVESTIGATION** | | | |
+| LR3 | 5. Inspect the actual graphical implementation | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR3 | 6. Diagnose the asset production pipeline | Open | Designed |  |
+| LR3 | 7. Choose an appropriate rendering solution | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR3 | 8. Separate rendering from simulation | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| | **PART III — CAMERA, PERSPECTIVE AND WORLD SCALE** | | | |
+| LR3 | 9. Camera calibration | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR3 | 10. Perspective measurement | Open | Designed |  |
+| LR3 | 11. Camera zoom | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR3 | 12. Resolution standards | Open | Designed |  |
+| LR3 | 13. Unified scale reference sheet | Open | Designed |  |
+| | **PART IV — PROFESSIONAL ASSET PRODUCTION PIPELINE** | | | |
+| LR3 | 14. Create a dedicated art pipeline | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR3 | 15. Asset authoring and runtime separation | Open | Designed |  |
+| LR3 | 16. Procedural artwork quality | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR3 | 17. Asset metadata | Open | Designed |  |
+| LR3 | 18. Asset previews | Open | Designed |  |
+| LR3 | 19. Asset quality validation | Open | Designed |  |
+| | **PART V — COMPLETE CHARACTER ART RECONSTRUCTION** | | | |
+| LR3 | 20. Understand the current character problems | Open | Designed |  |
+| LR3 | 21. Character silhouette design | Open | Designed |  |
+| LR3 | 22. Character proportions | Open | Designed |  |
+| LR3 | 23. Facial detail | Open | Designed |  |
+| LR3 | 24. Hairstyles | Open | Designed |  |
+| LR3 | 25. Clothing artwork | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR3 | 26. Armour and equipment artwork | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR3 | 27. Fantasy races | Open | Designed |  |
+| LR3 | 28. Age and physical variation | Open | Designed |  |
+| LR3 | 29. Character modularity | Open | Designed |  |
+| LR3 | 30. Character identity and visual consistency | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| | **PART VI — CHARACTER ANIMATION AND MOVEMENT** | | | |
+| LR3 | 31. Complete directional sprite sheets | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR3 | 32. Walking animations | Open | Designed |  |
+| LR3 | 33. Running animations | Open | Designed |  |
+| LR3 | 34. Idle animations | Open | Designed |  |
+| LR3 | 35. Occupation animations | Open | Designed |  |
+| LR3 | 36. Social animations | Open | Designed |  |
+| LR3 | 37. Object interaction animations | Open | Designed |  |
+| LR3 | 38. Character ground contact | Open | Designed |  |
+| | **PART VII — PORTRAITS AND EXPRESSIVE CHARACTER PRESENTATION** | | | |
+| LR3 | 39. Replace enlarged overworld faces | Open | Designed |  |
+| LR3 | 40. Portrait detail | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR3 | 41. Portrait expression system | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR3 | 42. Modular portrait generation | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| | **PART VIII — COLOUR THEORY AND PIXEL-ART STANDARDS** | | | |
+| LR3 | 43. Establish a project-wide colour system | Open | Designed |  |
+| LR3 | 44. Colour hierarchy | Open | Designed |  |
+| LR3 | 45. Pixel clusters | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR3 | 46. Outlines | Open | Designed |  |
+| LR3 | 47. Lighting direction within artwork | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| LR3 | 48. Material recognition | Open | Designed |  |
+| | **PART IX — TERRAIN AND NATURAL ENVIRONMENTS** | | | |
+| LR3 | 49. Reconstruct grass textures | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LR3 | 50. Terrain transition assets | Open | Designed |  |
+| LR3 | 51. Pathway design | Open | Designed |  |
+| LR3 | 52. Cobblestone improvement | Open | Designed |  |
+| LR3 | 53. Riverbanks | Open | Designed |  |
+| LR3 | 54. Water artwork | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR3 | 55. Trees and foliage | Open | Designed |  |
+| LR3 | 56. Vegetation placement | Open | Designed |  |
+| LR3 | 57. Environmental variety | Open | Designed |  |
+| | **PART X — ARCHITECTURE AND ENVIRONMENTAL DEPTH** | | | |
+| LR3 | 58. Building reconstruction | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LR3 | 59. Architectural proportions | Open | Designed |  |
+| LR3 | 60. Modular architectural components | Open | Designed |  |
+| LR3 | 61. Building texture quality | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LR3 | 62. Architectural decoration | Open | Designed |  |
+| LR3 | 63. Regional architecture | Open | Designed |  |
+| | **PART XI — HANDCRAFTED WORLD COMPOSITION** | | | |
+| LR3 | 64. Understand composition | Open | Designed |  |
+| LR3 | 65. Reconstruct Thistledown's visual identity | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LR3 | 66. Market square | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| LR3 | 67. Residential streets | Open | Designed |  |
+| LR3 | 68. Forest composition | Open | Designed |  |
+| LR3 | 69. River crossings | Open | Designed |  |
+| | **PART XII — INTERIOR RECONSTRUCTION** | | | |
+| LR3 | 70. Interior presentation | Open | Designed |  |
+| LR3 | 71. Interior and exterior transitions | Open | Designed |  |
+| LR3 | 72. The Gilded Kettle | Open | Designed |  |
+| LR3 | 73. Furniture alignment | Open | Designed |  |
+| LR3 | 74. Interior occlusion | Open | Designed |  |
+| LR3 | 75. Interior individuality | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| | **PART XIII — LIGHTING, ATMOSPHERE AND ENVIRONMENTAL EFFECTS** | | | |
+| LR3 | 76. Preserve existing lighting improvements | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| LR3 | 77. Daylight | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| LR3 | 78. Nighttime | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| LR3 | 79. Menu independence from world lighting | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| LR3 | 80. Shadows | Open | Designed |  |
+| LR3 | 81. Weather | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| LR3 | 82. Environmental motion | Open | Designed |  |
+| | **PART XIV — COMPLETE INTERFACE DESIGN SYSTEM** | | | |
+| LR3 | 83. Preserve and refine the new interface direction | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| LR3 | 84. Interface component library | Partial | Partially implemented | Books and libraries |
+| LR3 | 85. Colour and materials | Open | Designed |  |
+| LR3 | 86. Typography | Open | Designed |  |
+| LR3 | 87. Interface spacing | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| LR3 | 88. Interface scaling | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| | **PART XV — GAMEPLAY HUD RECONSTRUCTION** | | | |
+| LR3 | 89. HUD design | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| LR3 | 90. Player status panel | Open | Designed |  |
+| LR3 | 91. Survival indicators | Partial | Partially implemented | Survival needs (hunger, thirst, energy, hygiene), heat |
+| LR3 | 92. Gold and wealth | Open | Designed |  |
+| LR3 | 93. Hotbar | Open | Designed |  |
+| LR3 | 94. Contextual prompts | Open | Designed |  |
+| LR3 | 95. Quest tracking | Partial | Partially implemented | Main questline prologue and emergent personal requests |
+| | **PART XVI — INVENTORY AND EQUIPMENT DESIGN** | | | |
+| LR3 | 96. Diagnose the current inventory | Open | Designed |  |
+| LR3 | 97. Inventory information architecture | Open | Designed |  |
+| LR3 | 98. Item grid | Open | Designed |  |
+| LR3 | 99. Item details | Open | Designed |  |
+| LR3 | 100. Equipment menu | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| | **PART XVII — ITEM ARTWORK** | | | |
+| LR3 | 101. Establish an original item icon library | Partial | Partially implemented | Books and libraries |
+| LR3 | 102. Food icons | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| LR3 | 103. Potion icons | Open | Designed |  |
+| LR3 | 104. Weapon icons | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LR3 | 105. Item visual consistency | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| | **PART XVIII — DIALOGUE AND NPC INTERACTION DESIGN** | | | |
+| LR3 | 106. Diagnose the current dialogue interfaces | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| LR3 | 107. Conversation window | Open | Designed |  |
+| LR3 | 108. Dialogue choices | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| LR3 | 109. Dialogue readability | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| LR3 | 110. Context-sensitive conversation presentation | Open | Designed |  |
+| LR3 | 111. Emotional dialogue | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| | **PART XIX — JOURNAL, CODEX AND CHARACTER INFORMATION** | | | |
+| LR3 | 112. Journal reconstruction | Partial | Partially implemented | Journal: quests, people, calendar, cases, codex, bestiary, chronicle, rumours, family, deeds, letters |
+| LR3 | 113. People directory | Open | Designed |  |
+| LR3 | 114. Biography presentation | Open | Designed |  |
+| LR3 | 115. Family tree | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| LR3 | 116. Chronicle | Partial | Partially implemented | Generated history and chronicle of events |
+| LR3 | 117. Codex | Open | Designed |  |
+| | **PART XX — MAP AND MINIMAP RECONSTRUCTION** | | | |
+| LR3 | 118. Current minimap problems | Partial | Partially implemented | World map with fog of war and minimap |
+| LR3 | 119. Minimap geometry | Partial | Partially implemented | World map with fog of war and minimap |
+| LR3 | 120. Minimap styling | Partial | Partially implemented | World map with fog of war and minimap |
+| LR3 | 121. Full world map | Partial | Partially implemented | World map with fog of war and minimap |
+| LR3 | 122. Map knowledge | Partial | Partially implemented | World map with fog of war and minimap |
+| | **PART XXI — SETTINGS, ACCESSIBILITY AND INPUT** | | | |
+| LR3 | 123. Preserve the new settings categories | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| LR3 | 124. Settings controls | Open | Designed |  |
+| LR3 | 125. Settings descriptions | Open | Designed |  |
+| LR3 | 126. Accessibility | Open | Designed |  |
+| LR3 | 127. Input consistency | Open | Designed |  |
+| | **PART XXII — COMBAT, MAGIC AND VISUAL EFFECTS** | | | |
+| LR3 | 128. Magic visual identity | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR3 | 129. Spell animation | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR3 | 130. Combat readability | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LR3 | 131. Weapon animation | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LR3 | 132. Boss presentation | Open | Designed |  |
+| | **PART XXIII — AUDIO AND SMALL IMMERSIVE DETAILS** | | | |
+| LR3 | 133. Environmental audio | Partial | Partially implemented | Synthesised sound effects and captions, songs |
+| LR3 | 134. Surface-dependent footsteps | Open | Designed |  |
+| LR3 | 135. Spatial audio | Partial | Partially implemented | Synthesised sound effects and captions, songs |
+| LR3 | 136. Interface audio | Partial | Partially implemented | Synthesised sound effects and captions, songs |
+| LR3 | 137. Small environmental details | Open | Designed |  |
+| | **PART XXIV — SIN VISUAL AND FUNCTIONAL INTEGRATION** | | | |
+| LR3 | 138. Preserve every previous SIN requirement | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| LR3 | 139. SIN artistic identity | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| LR3 | 140. SIN appearance editing | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| LR3 | 141. SIN world editing | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| LR3 | 142. SIN inspection tools | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| | **PART XXV — PERFORMANCE AND GRAPHICAL ENGINEERING** | | | |
+| LR3 | 143. Rendering performance | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR3 | 144. NPC rendering levels of detail | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LR3 | 145. Efficient modular artwork | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR3 | 146. Lighting performance | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| LR3 | 147. Performance measurement | Open | Designed |  |
+| | **PART XXVI — MANDATORY VISUAL COMPARISON AND TESTING** | | | |
+| LR3 | 148. Reference comparison | Open | Designed |  |
+| LR3 | 149. Comparable screenshot conditions | Open | Designed |  |
+| LR3 | 150. Character artwork validation scene | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR3 | 151. Architecture validation scene | Open | Designed |  |
+| LR3 | 152. Terrain validation scene | Open | Designed |  |
+| LR3 | 153. Interior validation scene | Open | Designed |  |
+| LR3 | 154. Interface validation scene | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| LR3 | 155. Animation validation | Open | Designed |  |
+| LR3 | 156. Gameplay regression testing | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| | **PART XXVII — OBJECTIVE ACCEPTANCE CRITERIA** | | | |
+| LR3 | 157. Character acceptance criteria | Open | Designed |  |
+| LR3 | 158. Environmental acceptance criteria | Open | Designed |  |
+| LR3 | 159. Interior acceptance criteria | Open | Designed |  |
+| LR3 | 160. Interface acceptance criteria | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| LR3 | 161. Camera acceptance criteria | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR3 | 162. Artistic cohesion acceptance criteria | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR3 | 163. No cosmetic completion claims | Open | Designed |  |
+| | **PART XXVIII — EVIDENCE, QUALITY CONTROL AND CONTINUED DEVELOPMENT** | | | |
+| LR3 | 164. Provide actual in-engine screenshots | Open | Designed |  |
+| LR3 | 165. Visual comparison report | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR3 | 166. Development quality cycle | Open | Designed |  |
+| LR3 | 167. Maintain accurate implementation status | Open | Designed |  |
+| LR3 | 168. Preserve the entire original vision | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| LR3 | 169. Original intellectual property | Open | Designed |  |
+| LR3 | 170. Final artistic vision | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 
 ## LR4: The Living Realms expansion
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| | **PART I — THE DEFINITIVE VISION** | | |
-| LR4 | 1. Project identity and overarching objective | Open |  |
-| LR4 | 2. Relationship to previous specifications | Open |  |
-| LR4 | 3. Core design philosophy | Open |  |
-| | **PART II — ADVANCED NPC INTELLIGENCE** | | |
-| LR4 | 4. Persistent NPC identity architecture | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LR4 | 5. Layered NPC intelligence | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LR4 | Immediate behaviour | Open |  |
-| LR4 | Short-term planning | Open |  |
-| LR4 | Medium-term planning | Open |  |
-| LR4 | Long-term planning | Open |  |
-| LR4 | 6. Utility-based decision-making | Open |  |
-| LR4 | 7. NPC personality system | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LR4 | 8. Personal values and moral boundaries | Open |  |
-| LR4 | 9. Personal ambitions | Open |  |
-| LR4 | 10. Planning and goal chains | Open |  |
-| LR4 | 11. Independent NPC progression | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LR4 | 12. Independent adventurers | Open |  |
-| LR4 | 13. NPC competition and opportunity | Partial | Festivals, derby, midsummer fire, longnight |
-| LR4 | 14. NPC failure and adaptation | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LR4 | 15. NPC emotional simulation | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LR4 | 16. NPC habits and routines | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LR4 | 17. NPC hobbies and entertainment | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LR4 | 18. NPC social networks | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LR4 | 19. Social introductions | Open |  |
-| LR4 | 20. Promises, obligations and agreements | Open |  |
-| | **PART III — MEMORY, KNOWLEDGE AND INFORMATION** | | |
-| LR4 | 21. Structured NPC memory | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LR4 | 22. Memory importance and forgetting | Open |  |
-| LR4 | 23. Knowledge boundaries | Open |  |
-| LR4 | 24. Rumour propagation | Partial | Gossip spreads knowledge; overheard rumours page |
-| LR4 | 25. Secrets | Open |  |
-| LR4 | 26. Dynamic biographies | Open |  |
-| | **PART IV — BIRTH, GENETICS, FAMILY AND GENERATIONS** | | |
-| LR4 | 27. Character birth system | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| LR4 | 28. Genetics and inherited appearance | Partial | Family tree page, succession, inheritance, ancestors |
-| LR4 | 29. Magical inheritance | Partial | Family tree page, succession, inheritance, ancestors |
-| LR4 | 30. Childhood development | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| LR4 | 31. Family households | Partial | Family tree page, succession, inheritance, ancestors |
-| LR4 | 32. Parenting and family development | Partial | Family tree page, succession, inheritance, ancestors |
-| LR4 | 33. Adult relationships and romance | Partial | Romance (adults only), proposals, weddings |
-| LR4 | 34. Family traditions | Partial | Family tree page, succession, inheritance, ancestors |
-| LR4 | 35. Family reputation and dynasties | Partial | Family tree page, succession, inheritance, ancestors |
-| LR4 | 36. Adoption and changing households | Open |  |
-| LR4 | 37. Aging and life stages | Open |  |
-| LR4 | 38. Inheritance and succession | Partial | Family tree page, succession, inheritance, ancestors |
-| LR4 | 39. Generational continuity | Open |  |
-| | **PART V — EDUCATION, OCCUPATIONS AND KNOWLEDGE PROGRESSION** | | |
-| LR4 | 40. Ordinary schools | Open |  |
-| LR4 | 41. Magical academies | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR4 | 42. Universities and scholarly institutions | Open |  |
-| LR4 | 43. Apprenticeship system | Open |  |
-| LR4 | 44. Teaching and mentorship | Open |  |
-| LR4 | 45. Qualifications and professional reputation | Open |  |
-| LR4 | 46. Occupation depth | Open |  |
-| | **PART VI — COMPLETE MAGIC RECONSTRUCTION AND EXPANSION** | | |
-| LR4 | 47. Fundamental magical philosophy | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR4 | 48. Magical affinities | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR4 | 49. Magical aptitude | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR4 | 50. Magical awakening | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR4 | 51. Dormant magic | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR4 | 52. Spell knowledge and learning | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR4 | 53. Spell mastery | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR4 | 54. Magical research | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR4 | 55. Original spell creation | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR4 | 56. Spell evolution | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR4 | 57. Magic combinations | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR4 | 58. Countermagic and anti-magic | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR4 | 59. Magical exhaustion and overexertion | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR4 | 60. Magical healing | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR4 | 61. Utility magic | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR4 | 62. Enchanting and magical equipment | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR4 | 63. Summoning | Open |  |
-| LR4 | 64. Magical contracts | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR4 | 65. Rare and unique abilities | Open |  |
-| LR4 | 66. Forbidden magical knowledge | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR4 | 67. Magical transformations | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR4 | 68. Magical environmental interaction | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR4 | 69. Magical institutions and politics | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR4 | 70. Legendary magical discoveries | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| | **PART VII — ADVANCED COMBAT AND PHYSICAL DEVELOPMENT** | | |
-| LR4 | 71. Combat philosophy | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| LR4 | 72. Weapon classes | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| LR4 | 73. Weapon mastery | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| LR4 | 74. Fighting styles | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| LR4 | 75. Defensive combat | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| LR4 | 76. Directional combat | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| LR4 | 77. Stamina and combat endurance | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| LR4 | 78. Enemy and NPC combat intelligence | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| LR4 | 79. Party combat | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| LR4 | 80. Injuries and recovery | Partial | Wounds by body part, bleeding, scars, lost limbs, prosthetics |
-| LR4 | 81. Physical training | Open |  |
-| LR4 | 82. Duels and tournaments | Open |  |
-| LR4 | 83. Legendary fighters | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| | **PART VIII — PREHISTORY, WORLD GENERATION AND CIVILISATION** | | |
-| LR4 | 84. Historical world generation | Open |  |
-| LR4 | 85. Historical simulation accuracy | Open |  |
-| LR4 | 86. Historical characters | Open |  |
-| LR4 | 87. Lost civilisations | Open |  |
-| LR4 | 88. Ancient languages | Open |  |
-| LR4 | 89. Archaeology | Open |  |
-| LR4 | 90. Historical uncertainty | Open |  |
-| LR4 | 91. World seed identity | Open |  |
-| | **PART IX — KINGDOMS, POLITICS AND DIPLOMACY** | | |
-| LR4 | 92. Political entities | Open |  |
-| LR4 | 93. Leadership and government | Open |  |
-| LR4 | 94. Royal succession | Open |  |
-| LR4 | 95. Royal courts | Open |  |
-| LR4 | 96. Political relationships | Open |  |
-| LR4 | 97. Diplomacy | Open |  |
-| LR4 | 98. Laws and regional legal differences | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| LR4 | 99. Taxation and government budgets | Open |  |
-| LR4 | 100. Public approval | Open |  |
-| LR4 | 101. Political instability | Open |  |
-| LR4 | 102. Warfare simulation | Open |  |
-| LR4 | 103. Peace and reconstruction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| LR4 | 104. Player leadership | Open |  |
-| LR4 | 105. Establishing a settlement | Open |  |
-| LR4 | 106. Political legacy | Open |  |
-| | **PART X — COMPLETE ECONOMY AND TRADE** | | |
-| LR4 | 107. Economic foundations | Open |  |
-| LR4 | 108. Supply and demand | Open |  |
-| LR4 | 109. Production chains | Open |  |
-| LR4 | 110. Merchant inventories | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| LR4 | 111. Trade routes | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| LR4 | 112. Regional specialisation | Open |  |
-| LR4 | 113. Business ownership | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| LR4 | 114. Employment contracts and wages | Open |  |
-| LR4 | 115. Banking and financial services | Open |  |
-| LR4 | 116. Multiple currencies | Open |  |
-| LR4 | 117. Poverty, prosperity and social mobility | Open |  |
-| LR4 | 118. Economic stability | Open |  |
-| | **PART XI — CRIME, INVESTIGATION AND HIDDEN IDENTITIES** | | |
-| LR4 | 119. Crime simulation | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| LR4 | 120. Witness knowledge | Open |  |
-| LR4 | 121. Investigations | Open |  |
-| LR4 | 122. Regional wanted status | Open |  |
-| LR4 | 123. Secret identities | Open |  |
-| LR4 | 124. Fame and public recognition | Open |  |
-| LR4 | 125. Criminal organisations | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| LR4 | 126. Prisons and sentences | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| LR4 | 127. Redemption and second chances | Open |  |
-| | **PART XII — EXPLORATION, MYSTERIES AND WORLD CONTENT** | | |
-| LR4 | 128. Exploration philosophy | Open |  |
-| LR4 | 129. Handcrafted and procedural world integration | Open |  |
-| LR4 | 130. Geography and natural world logic | Open |  |
-| LR4 | 131. Travel preparation | Open |  |
-| LR4 | 132. Camping | Open |  |
-| LR4 | 133. Cartography | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR4 | 134. Hidden entrances | Open |  |
-| LR4 | 135. Ancient libraries | Partial | Books and libraries |
-| LR4 | 136. Pyramids and ancient monuments | Open |  |
-| LR4 | 137. Underwater exploration | Open |  |
-| LR4 | 138. Mountains and vertical exploration | Partial | Horse care, trust and riding |
-| LR4 | 139. Volcanic environments | Open |  |
-| LR4 | 140. Jungle exploration | Open |  |
-| LR4 | 141. Rare world phenomena | Open |  |
-| LR4 | 142. Persistent mysteries | Open |  |
-| LR4 | 143. Investigation gameplay | Open |  |
-| LR4 | 144. Legendary encounters | Open |  |
-| | **PART XIII — ARTEFACTS, EQUIPMENT AND COLLECTING** | | |
-| LR4 | 145. Item identity | Open |  |
-| LR4 | 146. Legendary weapons | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| LR4 | 147. Family heirlooms | Partial | Family tree page, succession, inheritance, ancestors |
-| LR4 | 148. Equipment craftsmanship | Open |  |
-| LR4 | 149. Equipment history | Partial | Generated history and chronicle of events |
-| LR4 | 150. Collectors and museums | Open |  |
-| | **PART XIV — DYNAMIC EVENTS AND EMERGENT STORIES** | | |
-| LR4 | 151. Event generation architecture | Open |  |
-| LR4 | 152. Event chains | Open |  |
-| LR4 | 153. Personal story arcs | Open |  |
-| LR4 | 154. Dynamic quests | Partial | Main questline prologue and emergent personal requests |
-| LR4 | 155. Quest ownership and competition | Partial | Festivals, derby, midsummer fire, longnight |
-| LR4 | 156. Multiple outcomes | Open |  |
-| LR4 | 157. Consequence propagation | Open |  |
-| LR4 | 158. Natural disasters | Open |  |
-| LR4 | 159. Celebrations and positive events | Partial | Festivals, derby, midsummer fire, longnight |
-| LR4 | 160. Reunions | Open |  |
-| LR4 | 161. Life-changing coincidences | Open |  |
-| | **PART XV — CULTURE, RELIGION AND SOCIAL DEVELOPMENT** | | |
-| LR4 | 162. Distinct cultures | Open |  |
-| LR4 | 163. Cultural change | Open |  |
-| LR4 | 164. Original fictional religions | Open |  |
-| LR4 | 165. Art, literature and music within the world | Partial | Synthesised sound effects and captions, songs |
-| LR4 | 166. Dynamic written history | Partial | Generated history and chronicle of events |
-| | **PART XVI — PLAYER FREEDOM AND LIFESTYLES** | | |
-| LR4 | 167. No mandatory heroic destiny | Open |  |
-| LR4 | 168. Changing careers | Open |  |
-| LR4 | 169. Personal projects | Open |  |
-| LR4 | 170. Retirement | Open |  |
-| LR4 | 171. Travel and migration | Open |  |
-| LR4 | 172. Communication and correspondence | Open |  |
-| LR4 | 173. Gifts and meaningful possessions | Open |  |
-| LR4 | 174. Social gatherings | Open |  |
-| LR4 | 175. Player-created organisations | Open |  |
-| | **PART XVII — HEALTH, MEDICINE, ECOLOGY AND SURVIVAL** | | |
-| LR4 | 176. Health simulation | Partial | Illness for people; outbreaks among animals; no contagion model between people yet |
-| LR4 | 177. Illness and fictional diseases | Partial | Illness for people; outbreaks among animals; no contagion model between people yet |
-| LR4 | 178. Medical professions | Open |  |
-| LR4 | 179. Food and nutrition | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| LR4 | 180. Sleep and fatigue | Open |  |
-| LR4 | 181. Ecology | Open |  |
-| LR4 | 182. Creature behaviour | Open |  |
-| LR4 | 183. Animal companions and training | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| LR4 | 184. Resource sustainability | Open |  |
-| | **PART XVIII — CONTENT SCALE AND ORIGINALITY** | | |
-| LR4 | 185. Long-term content targets | Open |  |
-| LR4 | 186. Meaningful content differences | Open |  |
-| LR4 | 187. Content rarity distribution | Open |  |
-| LR4 | 188. Original naming system | Open |  |
-| LR4 | 189. Content generation validation | Open |  |
-| | **PART XIX — DIFFICULTY, PROGRESSION AND REPLAYABILITY** | | |
-| LR4 | 190. Meaningful progression | Open |  |
-| LR4 | 191. Region-based danger | Open |  |
-| LR4 | 192. Preparation and knowledge | Open |  |
-| LR4 | 193. Difficulty customisation | Open |  |
-| LR4 | 194. Peaceful lifestyles | Open |  |
-| LR4 | 195. Sandbox freedom | Open |  |
-| | **PART XX — LONG-TERM WORLD SIMULATION ENGINEERING** | | |
-| LR4 | 196. Simulation levels of detail | Open |  |
-| LR4 | Active simulation | Open |  |
-| LR4 | Regional simulation | Open |  |
-| LR4 | Distant simulation | Open |  |
-| LR4 | 197. Simulation transitions | Open |  |
-| LR4 | 198. Event-driven simulation | Open |  |
-| LR4 | 199. Deterministic randomness | Open |  |
-| LR4 | 200. Persistent data architecture | Open |  |
-| LR4 | 201. Historical data growth | Open |  |
-| LR4 | 202. Population stability | Open |  |
-| LR4 | 203. Family tree consistency | Partial | Family tree page, succession, inheritance, ancestors |
-| LR4 | 204. Economic stress testing | Partial | Acceptance tests in TEST_REPORT.md |
-| LR4 | 205. Political stability testing | Partial | Acceptance tests in TEST_REPORT.md |
-| LR4 | 206. Long-term simulation benchmarks | Open |  |
-| LR4 | 207. Simulation observability | Open |  |
-| LR4 | 208. Performance budgets | Open |  |
-| LR4 | 209. Pathfinding | Open |  |
-| LR4 | 210. Offline functionality | Open |  |
-| LR4 | 211. Optional language-model integration | Open |  |
-| | **PART XXI — SIN ADMINISTRATION EXPANSION** | | |
-| LR4 | 212. Preserve every existing SIN requirement | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| LR4 | 213. NPC intelligence inspector | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LR4 | 214. Genetics and family administration | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| LR4 | 215. Magical research administration | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| LR4 | 216. Education and occupation administration | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| LR4 | 217. Political administration | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| LR4 | 218. Economic administration | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| LR4 | 219. Historical administration | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| LR4 | 220. Event authoring | Open |  |
-| LR4 | 221. Advanced world observation | Open |  |
-| LR4 | 222. Simulation acceleration | Open |  |
-| LR4 | 223. World analytics | Open |  |
-| LR4 | 224. Reality manipulation consistency | Open |  |
-| | **PART XXII — TESTING ENTIRE PLAYSTYLES** | | |
-| LR4 | 225. Farmer playthrough | Partial | Gil's farm, player garden, seasonal crops, compost, haymaking; no plant breeding yet |
-| LR4 | 226. Mage playthrough | Open |  |
-| LR4 | 227. Merchant playthrough | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| LR4 | 228. Adventurer playthrough | Open |  |
-| LR4 | 229. Scholar playthrough | Open |  |
-| LR4 | 230. Healer playthrough | Open |  |
-| LR4 | 231. Political leader playthrough | Open |  |
-| LR4 | 232. Criminal and investigator playthroughs | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| LR4 | 233. Family-focused playthrough | Partial | Family tree page, succession, inheritance, ancestors |
-| LR4 | 234. Peaceful retirement playthrough | Open |  |
-| LR4 | 235. Immortal observer playthrough | Open |  |
-| | **PART XXIII — CROSS-SYSTEM INTEGRATION EXAMPLES** | | |
-| LR4 | 236. Example: The rise of a legendary mage | Open |  |
-| LR4 | 237. Example: The life of a merchant | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| LR4 | 238. Example: A kingdom experiencing a crisis | Open |  |
-| LR4 | 239. Example: A forgotten historical discovery | Open |  |
-| LR4 | 240. Example: The return of a childhood friend | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| LR4 | 241. Example: A legendary weapon changes history | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| LR4 | 242. Example: Founding a settlement | Open |  |
-| | **PART XXIV — FINAL QUALITY AND IMPLEMENTATION REQUIREMENTS** | | |
-| LR4 | 243. Do not fake simulation depth | Open |  |
-| LR4 | 244. Preserve interconnected architecture | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| LR4 | 245. Consistent game rules | Open |  |
-| LR4 | 246. Player-facing explanations | Open |  |
-| LR4 | 247. Visual integration | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR4 | 248. Audio integration | Partial | Synthesised sound effects and captions, songs |
-| LR4 | 249. Accessibility and player convenience | Open |  |
-| LR4 | 250. Testing and evidence | Partial | Acceptance tests in TEST_REPORT.md |
-| LR4 | 251. Development continuity | Open |  |
-| LR4 | 252. Final delivery | Open |  |
-| LR4 | 253. The ultimate EVERWOVEN experience | Open |  |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| | **PART I — THE DEFINITIVE VISION** | | | |
+| LR4 | 1. Project identity and overarching objective | Open | Designed |  |
+| LR4 | 2. Relationship to previous specifications | Open | Designed |  |
+| LR4 | 3. Core design philosophy | Open | Designed |  |
+| | **PART II — ADVANCED NPC INTELLIGENCE** | | | |
+| LR4 | 4. Persistent NPC identity architecture | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LR4 | 5. Layered NPC intelligence | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LR4 | Immediate behaviour | Open | Designed |  |
+| LR4 | Short-term planning | Open | Designed |  |
+| LR4 | Medium-term planning | Open | Designed |  |
+| LR4 | Long-term planning | Open | Designed |  |
+| LR4 | 6. Utility-based decision-making | Open | Designed |  |
+| LR4 | 7. NPC personality system | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LR4 | 8. Personal values and moral boundaries | Open | Designed |  |
+| LR4 | 9. Personal ambitions | Open | Designed |  |
+| LR4 | 10. Planning and goal chains | Open | Designed |  |
+| LR4 | 11. Independent NPC progression | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LR4 | 12. Independent adventurers | Open | Designed |  |
+| LR4 | 13. NPC competition and opportunity | Partial | Partially implemented | Festivals, derby, midsummer fire, longnight |
+| LR4 | 14. NPC failure and adaptation | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LR4 | 15. NPC emotional simulation | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LR4 | 16. NPC habits and routines | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LR4 | 17. NPC hobbies and entertainment | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LR4 | 18. NPC social networks | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LR4 | 19. Social introductions | Open | Designed |  |
+| LR4 | 20. Promises, obligations and agreements | Open | Designed |  |
+| | **PART III — MEMORY, KNOWLEDGE AND INFORMATION** | | | |
+| LR4 | 21. Structured NPC memory | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LR4 | 22. Memory importance and forgetting | Open | Designed |  |
+| LR4 | 23. Knowledge boundaries | Open | Designed |  |
+| LR4 | 24. Rumour propagation | Partial | Partially implemented | Gossip spreads knowledge; overheard rumours page |
+| LR4 | 25. Secrets | Open | Designed |  |
+| LR4 | 26. Dynamic biographies | Open | Designed |  |
+| | **PART IV — BIRTH, GENETICS, FAMILY AND GENERATIONS** | | | |
+| LR4 | 27. Character birth system | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| LR4 | 28. Genetics and inherited appearance | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| LR4 | 29. Magical inheritance | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| LR4 | 30. Childhood development | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| LR4 | 31. Family households | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| LR4 | 32. Parenting and family development | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| LR4 | 33. Adult relationships and romance | Partial | Partially implemented | Romance (adults only), proposals, weddings |
+| LR4 | 34. Family traditions | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| LR4 | 35. Family reputation and dynasties | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| LR4 | 36. Adoption and changing households | Open | Designed |  |
+| LR4 | 37. Aging and life stages | Open | Designed |  |
+| LR4 | 38. Inheritance and succession | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| LR4 | 39. Generational continuity | Open | Designed |  |
+| | **PART V — EDUCATION, OCCUPATIONS AND KNOWLEDGE PROGRESSION** | | | |
+| LR4 | 40. Ordinary schools | Open | Designed |  |
+| LR4 | 41. Magical academies | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR4 | 42. Universities and scholarly institutions | Open | Designed |  |
+| LR4 | 43. Apprenticeship system | Open | Designed |  |
+| LR4 | 44. Teaching and mentorship | Open | Designed |  |
+| LR4 | 45. Qualifications and professional reputation | Open | Designed |  |
+| LR4 | 46. Occupation depth | Open | Designed |  |
+| | **PART VI — COMPLETE MAGIC RECONSTRUCTION AND EXPANSION** | | | |
+| LR4 | 47. Fundamental magical philosophy | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR4 | 48. Magical affinities | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR4 | 49. Magical aptitude | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR4 | 50. Magical awakening | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR4 | 51. Dormant magic | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR4 | 52. Spell knowledge and learning | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR4 | 53. Spell mastery | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR4 | 54. Magical research | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR4 | 55. Original spell creation | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR4 | 56. Spell evolution | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR4 | 57. Magic combinations | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR4 | 58. Countermagic and anti-magic | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR4 | 59. Magical exhaustion and overexertion | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR4 | 60. Magical healing | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR4 | 61. Utility magic | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR4 | 62. Enchanting and magical equipment | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR4 | 63. Summoning | Open | Designed |  |
+| LR4 | 64. Magical contracts | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR4 | 65. Rare and unique abilities | Open | Designed |  |
+| LR4 | 66. Forbidden magical knowledge | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR4 | 67. Magical transformations | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR4 | 68. Magical environmental interaction | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR4 | 69. Magical institutions and politics | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR4 | 70. Legendary magical discoveries | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| | **PART VII — ADVANCED COMBAT AND PHYSICAL DEVELOPMENT** | | | |
+| LR4 | 71. Combat philosophy | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LR4 | 72. Weapon classes | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LR4 | 73. Weapon mastery | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LR4 | 74. Fighting styles | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LR4 | 75. Defensive combat | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LR4 | 76. Directional combat | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LR4 | 77. Stamina and combat endurance | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LR4 | 78. Enemy and NPC combat intelligence | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LR4 | 79. Party combat | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LR4 | 80. Injuries and recovery | Partial | Partially implemented | Wounds by body part, bleeding, scars, lost limbs, prosthetics |
+| LR4 | 81. Physical training | Open | Designed |  |
+| LR4 | 82. Duels and tournaments | Open | Designed |  |
+| LR4 | 83. Legendary fighters | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| | **PART VIII — PREHISTORY, WORLD GENERATION AND CIVILISATION** | | | |
+| LR4 | 84. Historical world generation | Open | Designed |  |
+| LR4 | 85. Historical simulation accuracy | Open | Designed |  |
+| LR4 | 86. Historical characters | Open | Designed |  |
+| LR4 | 87. Lost civilisations | Open | Designed |  |
+| LR4 | 88. Ancient languages | Open | Designed |  |
+| LR4 | 89. Archaeology | Open | Designed |  |
+| LR4 | 90. Historical uncertainty | Open | Designed |  |
+| LR4 | 91. World seed identity | Open | Designed |  |
+| | **PART IX — KINGDOMS, POLITICS AND DIPLOMACY** | | | |
+| LR4 | 92. Political entities | Open | Designed |  |
+| LR4 | 93. Leadership and government | Open | Designed |  |
+| LR4 | 94. Royal succession | Open | Designed |  |
+| LR4 | 95. Royal courts | Open | Designed |  |
+| LR4 | 96. Political relationships | Open | Designed |  |
+| LR4 | 97. Diplomacy | Open | Designed |  |
+| LR4 | 98. Laws and regional legal differences | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| LR4 | 99. Taxation and government budgets | Open | Designed |  |
+| LR4 | 100. Public approval | Open | Designed |  |
+| LR4 | 101. Political instability | Open | Designed |  |
+| LR4 | 102. Warfare simulation | Open | Designed |  |
+| LR4 | 103. Peace and reconstruction | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LR4 | 104. Player leadership | Open | Designed |  |
+| LR4 | 105. Establishing a settlement | Open | Designed |  |
+| LR4 | 106. Political legacy | Open | Designed |  |
+| | **PART X — COMPLETE ECONOMY AND TRADE** | | | |
+| LR4 | 107. Economic foundations | Open | Designed |  |
+| LR4 | 108. Supply and demand | Open | Designed |  |
+| LR4 | 109. Production chains | Open | Designed |  |
+| LR4 | 110. Merchant inventories | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| LR4 | 111. Trade routes | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| LR4 | 112. Regional specialisation | Open | Designed |  |
+| LR4 | 113. Business ownership | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| LR4 | 114. Employment contracts and wages | Open | Designed |  |
+| LR4 | 115. Banking and financial services | Open | Designed |  |
+| LR4 | 116. Multiple currencies | Open | Designed |  |
+| LR4 | 117. Poverty, prosperity and social mobility | Open | Designed |  |
+| LR4 | 118. Economic stability | Open | Designed |  |
+| | **PART XI — CRIME, INVESTIGATION AND HIDDEN IDENTITIES** | | | |
+| LR4 | 119. Crime simulation | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| LR4 | 120. Witness knowledge | Open | Designed |  |
+| LR4 | 121. Investigations | Open | Designed |  |
+| LR4 | 122. Regional wanted status | Open | Designed |  |
+| LR4 | 123. Secret identities | Open | Designed |  |
+| LR4 | 124. Fame and public recognition | Open | Designed |  |
+| LR4 | 125. Criminal organisations | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| LR4 | 126. Prisons and sentences | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| LR4 | 127. Redemption and second chances | Open | Designed |  |
+| | **PART XII — EXPLORATION, MYSTERIES AND WORLD CONTENT** | | | |
+| LR4 | 128. Exploration philosophy | Open | Designed |  |
+| LR4 | 129. Handcrafted and procedural world integration | Open | Designed |  |
+| LR4 | 130. Geography and natural world logic | Open | Designed |  |
+| LR4 | 131. Travel preparation | Open | Designed |  |
+| LR4 | 132. Camping | Open | Designed |  |
+| LR4 | 133. Cartography | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR4 | 134. Hidden entrances | Open | Designed |  |
+| LR4 | 135. Ancient libraries | Partial | Partially implemented | Books and libraries |
+| LR4 | 136. Pyramids and ancient monuments | Open | Designed |  |
+| LR4 | 137. Underwater exploration | Open | Designed |  |
+| LR4 | 138. Mountains and vertical exploration | Partial | Partially implemented | Horse care, trust and riding |
+| LR4 | 139. Volcanic environments | Open | Designed |  |
+| LR4 | 140. Jungle exploration | Open | Designed |  |
+| LR4 | 141. Rare world phenomena | Open | Designed |  |
+| LR4 | 142. Persistent mysteries | Open | Designed |  |
+| LR4 | 143. Investigation gameplay | Open | Designed |  |
+| LR4 | 144. Legendary encounters | Open | Designed |  |
+| | **PART XIII — ARTEFACTS, EQUIPMENT AND COLLECTING** | | | |
+| LR4 | 145. Item identity | Open | Designed |  |
+| LR4 | 146. Legendary weapons | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LR4 | 147. Family heirlooms | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| LR4 | 148. Equipment craftsmanship | Open | Designed |  |
+| LR4 | 149. Equipment history | Partial | Partially implemented | Generated history and chronicle of events |
+| LR4 | 150. Collectors and museums | Open | Designed |  |
+| | **PART XIV — DYNAMIC EVENTS AND EMERGENT STORIES** | | | |
+| LR4 | 151. Event generation architecture | Open | Designed |  |
+| LR4 | 152. Event chains | Open | Designed |  |
+| LR4 | 153. Personal story arcs | Open | Designed |  |
+| LR4 | 154. Dynamic quests | Partial | Partially implemented | Main questline prologue and emergent personal requests |
+| LR4 | 155. Quest ownership and competition | Partial | Partially implemented | Festivals, derby, midsummer fire, longnight |
+| LR4 | 156. Multiple outcomes | Open | Designed |  |
+| LR4 | 157. Consequence propagation | Open | Designed |  |
+| LR4 | 158. Natural disasters | Open | Designed |  |
+| LR4 | 159. Celebrations and positive events | Partial | Partially implemented | Festivals, derby, midsummer fire, longnight |
+| LR4 | 160. Reunions | Open | Designed |  |
+| LR4 | 161. Life-changing coincidences | Open | Designed |  |
+| | **PART XV — CULTURE, RELIGION AND SOCIAL DEVELOPMENT** | | | |
+| LR4 | 162. Distinct cultures | Open | Designed |  |
+| LR4 | 163. Cultural change | Open | Designed |  |
+| LR4 | 164. Original fictional religions | Open | Designed |  |
+| LR4 | 165. Art, literature and music within the world | Partial | Partially implemented | Synthesised sound effects and captions, songs |
+| LR4 | 166. Dynamic written history | Partial | Partially implemented | Generated history and chronicle of events |
+| | **PART XVI — PLAYER FREEDOM AND LIFESTYLES** | | | |
+| LR4 | 167. No mandatory heroic destiny | Open | Designed |  |
+| LR4 | 168. Changing careers | Open | Designed |  |
+| LR4 | 169. Personal projects | Open | Designed |  |
+| LR4 | 170. Retirement | Open | Designed |  |
+| LR4 | 171. Travel and migration | Open | Designed |  |
+| LR4 | 172. Communication and correspondence | Open | Designed |  |
+| LR4 | 173. Gifts and meaningful possessions | Open | Designed |  |
+| LR4 | 174. Social gatherings | Open | Designed |  |
+| LR4 | 175. Player-created organisations | Open | Designed |  |
+| | **PART XVII — HEALTH, MEDICINE, ECOLOGY AND SURVIVAL** | | | |
+| LR4 | 176. Health simulation | Partial | Partially implemented | Illness for people; outbreaks among animals; no contagion model between people yet |
+| LR4 | 177. Illness and fictional diseases | Partial | Partially implemented | Illness for people; outbreaks among animals; no contagion model between people yet |
+| LR4 | 178. Medical professions | Open | Designed |  |
+| LR4 | 179. Food and nutrition | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| LR4 | 180. Sleep and fatigue | Open | Designed |  |
+| LR4 | 181. Ecology | Open | Designed |  |
+| LR4 | 182. Creature behaviour | Open | Designed |  |
+| LR4 | 183. Animal companions and training | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| LR4 | 184. Resource sustainability | Open | Designed |  |
+| | **PART XVIII — CONTENT SCALE AND ORIGINALITY** | | | |
+| LR4 | 185. Long-term content targets | Open | Designed |  |
+| LR4 | 186. Meaningful content differences | Open | Designed |  |
+| LR4 | 187. Content rarity distribution | Open | Designed |  |
+| LR4 | 188. Original naming system | Open | Designed |  |
+| LR4 | 189. Content generation validation | Open | Designed |  |
+| | **PART XIX — DIFFICULTY, PROGRESSION AND REPLAYABILITY** | | | |
+| LR4 | 190. Meaningful progression | Open | Designed |  |
+| LR4 | 191. Region-based danger | Open | Designed |  |
+| LR4 | 192. Preparation and knowledge | Open | Designed |  |
+| LR4 | 193. Difficulty customisation | Open | Designed |  |
+| LR4 | 194. Peaceful lifestyles | Open | Designed |  |
+| LR4 | 195. Sandbox freedom | Open | Designed |  |
+| | **PART XX — LONG-TERM WORLD SIMULATION ENGINEERING** | | | |
+| LR4 | 196. Simulation levels of detail | Open | Designed |  |
+| LR4 | Active simulation | Open | Designed |  |
+| LR4 | Regional simulation | Open | Designed |  |
+| LR4 | Distant simulation | Open | Designed |  |
+| LR4 | 197. Simulation transitions | Open | Designed |  |
+| LR4 | 198. Event-driven simulation | Open | Designed |  |
+| LR4 | 199. Deterministic randomness | Open | Designed |  |
+| LR4 | 200. Persistent data architecture | Open | Designed |  |
+| LR4 | 201. Historical data growth | Open | Designed |  |
+| LR4 | 202. Population stability | Open | Designed |  |
+| LR4 | 203. Family tree consistency | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| LR4 | 204. Economic stress testing | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| LR4 | 205. Political stability testing | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| LR4 | 206. Long-term simulation benchmarks | Open | Designed |  |
+| LR4 | 207. Simulation observability | Open | Designed |  |
+| LR4 | 208. Performance budgets | Open | Designed |  |
+| LR4 | 209. Pathfinding | Open | Designed |  |
+| LR4 | 210. Offline functionality | Open | Designed |  |
+| LR4 | 211. Optional language-model integration | Open | Designed |  |
+| | **PART XXI — SIN ADMINISTRATION EXPANSION** | | | |
+| LR4 | 212. Preserve every existing SIN requirement | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| LR4 | 213. NPC intelligence inspector | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LR4 | 214. Genetics and family administration | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| LR4 | 215. Magical research administration | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| LR4 | 216. Education and occupation administration | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| LR4 | 217. Political administration | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| LR4 | 218. Economic administration | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| LR4 | 219. Historical administration | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| LR4 | 220. Event authoring | Open | Designed |  |
+| LR4 | 221. Advanced world observation | Open | Designed |  |
+| LR4 | 222. Simulation acceleration | Open | Designed |  |
+| LR4 | 223. World analytics | Open | Designed |  |
+| LR4 | 224. Reality manipulation consistency | Open | Designed |  |
+| | **PART XXII — TESTING ENTIRE PLAYSTYLES** | | | |
+| LR4 | 225. Farmer playthrough | Partial | Partially implemented | Gil's farm, player garden, seasonal crops, compost, haymaking; no plant breeding yet |
+| LR4 | 226. Mage playthrough | Open | Designed |  |
+| LR4 | 227. Merchant playthrough | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| LR4 | 228. Adventurer playthrough | Open | Designed |  |
+| LR4 | 229. Scholar playthrough | Open | Designed |  |
+| LR4 | 230. Healer playthrough | Open | Designed |  |
+| LR4 | 231. Political leader playthrough | Open | Designed |  |
+| LR4 | 232. Criminal and investigator playthroughs | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| LR4 | 233. Family-focused playthrough | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| LR4 | 234. Peaceful retirement playthrough | Open | Designed |  |
+| LR4 | 235. Immortal observer playthrough | Open | Designed |  |
+| | **PART XXIII — CROSS-SYSTEM INTEGRATION EXAMPLES** | | | |
+| LR4 | 236. Example: The rise of a legendary mage | Open | Designed |  |
+| LR4 | 237. Example: The life of a merchant | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| LR4 | 238. Example: A kingdom experiencing a crisis | Open | Designed |  |
+| LR4 | 239. Example: A forgotten historical discovery | Open | Designed |  |
+| LR4 | 240. Example: The return of a childhood friend | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| LR4 | 241. Example: A legendary weapon changes history | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LR4 | 242. Example: Founding a settlement | Open | Designed |  |
+| | **PART XXIV — FINAL QUALITY AND IMPLEMENTATION REQUIREMENTS** | | | |
+| LR4 | 243. Do not fake simulation depth | Open | Designed |  |
+| LR4 | 244. Preserve interconnected architecture | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| LR4 | 245. Consistent game rules | Open | Designed |  |
+| LR4 | 246. Player-facing explanations | Open | Designed |  |
+| LR4 | 247. Visual integration | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR4 | 248. Audio integration | Partial | Partially implemented | Synthesised sound effects and captions, songs |
+| LR4 | 249. Accessibility and player convenience | Open | Designed |  |
+| LR4 | 250. Testing and evidence | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| LR4 | 251. Development continuity | Open | Designed |  |
+| LR4 | 252. Final delivery | Open | Designed |  |
+| LR4 | 253. The ultimate EVERWOVEN experience | Open | Designed |  |
 
 ## LR5: The Living Realms expansion
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| | **DEFINITIVE VISUAL RECONSTRUCTION, RENDERING ENGINEERING & ART DIRECTION SPECIFICATION** | | |
-| LR5 | CRITICAL PROJECT CONTEXT | Open |  |
-| LR5 | 1. UNDERSTAND THE ACTUAL PROBLEM | Open |  |
-| LR5 | 2. DIRECT VISUAL REFERENCES | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR5 | 3. DIAGNOSE THE CURRENT EVERWOVEN IMPLEMENTATION | Open |  |
-| LR5 | 4. SELECT AN APPROPRIATE RENDERING ARCHITECTURE | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR5 | 5. CAMERA ENGINEERING | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR5 | 6. RESOLUTION AND PIXEL INTEGRITY | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR5 | 7. ESTABLISH A MEASURABLE VISUAL SCALE SYSTEM | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR5 | 8. COMPLETELY RECONSTRUCT CHARACTER ARTWORK | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| LR5 | 9. MODULAR CHARACTER ART PIPELINE | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR5 | 10. CHARACTER DIRECTIONAL ANIMATION | Open |  |
-| LR5 | 11. CHARACTER SHADOWS AND GROUND CONTACT | Open |  |
-| LR5 | 12. CHARACTER PORTRAIT SYSTEM | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR5 | 13. ENVIRONMENTAL GEOMETRY | Open |  |
-| LR5 | 14. MEDIEVAL BUILDING ASSET LIBRARY | Partial | Books and libraries |
-| LR5 | 15. ARCHITECTURAL TEXTURE QUALITY | Open |  |
-| LR5 | 16. GROUND TEXTURES AND TERRAIN | Open |  |
-| LR5 | 17. TERRAIN HEIGHT AND ELEVATION | Open |  |
-| LR5 | 18. VEGETATION ART DIRECTION | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR5 | 19. NATURAL ENVIRONMENT COMPOSITION | Open |  |
-| LR5 | 20. RECONSTRUCT THISTLEDOWN'S VISUAL DESIGN | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| LR5 | 21. THISTLEDOWN VISUAL COMPOSITION REQUIREMENTS | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR5 | 22. INTERIOR RENDERING ARCHITECTURE | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR5 | 23. THE GILDED KETTLE INTERIOR RECONSTRUCTION | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| LR5 | 24. INTERIOR FURNITURE ARTWORK | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR5 | 25. WATER RENDERING | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR5 | 26. LIGHTING SYSTEM | Partial | Day/night lighting, lamps, fires, moon |
-| LR5 | 27. NIGHTTIME READABILITY | Partial | Day/night lighting, lamps, fires, moon |
-| LR5 | 28. WEATHER AND ENVIRONMENTAL EFFECTS | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
-| LR5 | 29. ENVIRONMENTAL ANIMATION | Open |  |
-| LR5 | 30. DEPTH SORTING AND OCCLUSION | Open |  |
-| LR5 | 31. ORIGINAL MEDIEVAL UI DESIGN LANGUAGE | Partial | DS-style windows, HUD, dialogue, menus |
-| LR5 | 32. HUD RECONSTRUCTION | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| LR5 | 33. HOTBAR ARTWORK AND FUNCTIONALITY | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR5 | 34. TYPOGRAPHY AND READABILITY | Open |  |
-| LR5 | 35. DIALOGUE PRESENTATION | Partial | DS-style windows, HUD, dialogue, menus |
-| LR5 | 36. BOOK AND PARCHMENT INTERFACES | Partial | Books and libraries |
-| LR5 | 37. INVENTORY AND EQUIPMENT | Open |  |
-| LR5 | 38. CHARACTER, SKILLS AND MAGIC MENUS | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LR5 | 39. JOURNAL, FAMILY TREE AND WORLD HISTORY | Partial | Family tree page, succession, inheritance, ancestors |
-| LR5 | 40. MINIMAP AND WORLD MAP | Partial | World map with fog of war and minimap |
-| LR5 | 41. SETTINGS AND ACCESSIBILITY | Open |  |
-| LR5 | 42. SIN ADMINISTRATION ART DIRECTION | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| LR5 | 43. ART ASSET PRODUCTION PIPELINE | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR5 | 44. ORIGINALITY AND ASSET LICENSING | Open |  |
-| LR5 | 45. OBJECTIVE VISUAL COMPARISON METHOD | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR5 | 46. REPRESENTATIVE VISUAL DEVELOPMENT SCENES | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR5 | Scene A — Medieval residential street | Open |  |
-| LR5 | Scene B — Thistledown market | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| LR5 | Scene C — Forest pathway | Open |  |
-| LR5 | Scene D — River crossing | Open |  |
-| LR5 | Scene E — The Gilded Kettle | Open |  |
-| LR5 | Scene F — Nighttime settlement | Partial | Day/night lighting, lamps, fires, moon |
-| LR5 | Scene G — Interface demonstration | Partial | DS-style windows, HUD, dialogue, menus |
-| LR5 | 47. PERFORMANCE REQUIREMENTS | Open |  |
-| LR5 | 48. PRESERVE GAMEPLAY INTEGRATION | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| LR5 | 49. TECHNICAL VISUAL TESTS | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR5 | 50. STRICT ACCEPTANCE CRITERIA | Open |  |
-| LR5 | 51. VISUAL SCORECARD | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR5 | 52. ACTUAL SCREENSHOT EVIDENCE | Open |  |
-| LR5 | 53. SELF-CORRECTION AND ITERATION | Open |  |
-| LR5 | 54. DO NOT CONFUSE THESE CONCEPTS | Open |  |
-| LR5 | 55. CONTINUE THE COMPLETE EVERWOVEN PROJECT | Open |  |
-| LR5 | 56. FINAL ARTISTIC VISION | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| | **DEFINITIVE VISUAL RECONSTRUCTION, RENDERING ENGINEERING & ART DIRECTION SPECIFICATION** | | | |
+| LR5 | CRITICAL PROJECT CONTEXT | Open | Designed |  |
+| LR5 | 1. UNDERSTAND THE ACTUAL PROBLEM | Open | Designed |  |
+| LR5 | 2. DIRECT VISUAL REFERENCES | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR5 | 3. DIAGNOSE THE CURRENT EVERWOVEN IMPLEMENTATION | Open | Designed |  |
+| LR5 | 4. SELECT AN APPROPRIATE RENDERING ARCHITECTURE | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR5 | 5. CAMERA ENGINEERING | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR5 | 6. RESOLUTION AND PIXEL INTEGRITY | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR5 | 7. ESTABLISH A MEASURABLE VISUAL SCALE SYSTEM | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR5 | 8. COMPLETELY RECONSTRUCT CHARACTER ARTWORK | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LR5 | 9. MODULAR CHARACTER ART PIPELINE | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR5 | 10. CHARACTER DIRECTIONAL ANIMATION | Open | Designed |  |
+| LR5 | 11. CHARACTER SHADOWS AND GROUND CONTACT | Open | Designed |  |
+| LR5 | 12. CHARACTER PORTRAIT SYSTEM | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR5 | 13. ENVIRONMENTAL GEOMETRY | Open | Designed |  |
+| LR5 | 14. MEDIEVAL BUILDING ASSET LIBRARY | Partial | Partially implemented | Books and libraries |
+| LR5 | 15. ARCHITECTURAL TEXTURE QUALITY | Open | Designed |  |
+| LR5 | 16. GROUND TEXTURES AND TERRAIN | Open | Designed |  |
+| LR5 | 17. TERRAIN HEIGHT AND ELEVATION | Open | Designed |  |
+| LR5 | 18. VEGETATION ART DIRECTION | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR5 | 19. NATURAL ENVIRONMENT COMPOSITION | Open | Designed |  |
+| LR5 | 20. RECONSTRUCT THISTLEDOWN'S VISUAL DESIGN | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LR5 | 21. THISTLEDOWN VISUAL COMPOSITION REQUIREMENTS | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR5 | 22. INTERIOR RENDERING ARCHITECTURE | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR5 | 23. THE GILDED KETTLE INTERIOR RECONSTRUCTION | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LR5 | 24. INTERIOR FURNITURE ARTWORK | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR5 | 25. WATER RENDERING | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR5 | 26. LIGHTING SYSTEM | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| LR5 | 27. NIGHTTIME READABILITY | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| LR5 | 28. WEATHER AND ENVIRONMENTAL EFFECTS | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| LR5 | 29. ENVIRONMENTAL ANIMATION | Open | Designed |  |
+| LR5 | 30. DEPTH SORTING AND OCCLUSION | Open | Designed |  |
+| LR5 | 31. ORIGINAL MEDIEVAL UI DESIGN LANGUAGE | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| LR5 | 32. HUD RECONSTRUCTION | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LR5 | 33. HOTBAR ARTWORK AND FUNCTIONALITY | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR5 | 34. TYPOGRAPHY AND READABILITY | Open | Designed |  |
+| LR5 | 35. DIALOGUE PRESENTATION | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| LR5 | 36. BOOK AND PARCHMENT INTERFACES | Partial | Partially implemented | Books and libraries |
+| LR5 | 37. INVENTORY AND EQUIPMENT | Open | Designed |  |
+| LR5 | 38. CHARACTER, SKILLS AND MAGIC MENUS | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR5 | 39. JOURNAL, FAMILY TREE AND WORLD HISTORY | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| LR5 | 40. MINIMAP AND WORLD MAP | Partial | Partially implemented | World map with fog of war and minimap |
+| LR5 | 41. SETTINGS AND ACCESSIBILITY | Open | Designed |  |
+| LR5 | 42. SIN ADMINISTRATION ART DIRECTION | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| LR5 | 43. ART ASSET PRODUCTION PIPELINE | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR5 | 44. ORIGINALITY AND ASSET LICENSING | Open | Designed |  |
+| LR5 | 45. OBJECTIVE VISUAL COMPARISON METHOD | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR5 | 46. REPRESENTATIVE VISUAL DEVELOPMENT SCENES | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR5 | Scene A — Medieval residential street | Open | Designed |  |
+| LR5 | Scene B — Thistledown market | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| LR5 | Scene C — Forest pathway | Open | Designed |  |
+| LR5 | Scene D — River crossing | Open | Designed |  |
+| LR5 | Scene E — The Gilded Kettle | Open | Designed |  |
+| LR5 | Scene F — Nighttime settlement | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| LR5 | Scene G — Interface demonstration | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| LR5 | 47. PERFORMANCE REQUIREMENTS | Open | Designed |  |
+| LR5 | 48. PRESERVE GAMEPLAY INTEGRATION | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| LR5 | 49. TECHNICAL VISUAL TESTS | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR5 | 50. STRICT ACCEPTANCE CRITERIA | Open | Designed |  |
+| LR5 | 51. VISUAL SCORECARD | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR5 | 52. ACTUAL SCREENSHOT EVIDENCE | Open | Designed |  |
+| LR5 | 53. SELF-CORRECTION AND ITERATION | Open | Designed |  |
+| LR5 | 54. DO NOT CONFUSE THESE CONCEPTS | Open | Designed |  |
+| LR5 | 55. CONTINUE THE COMPLETE EVERWOVEN PROJECT | Open | Designed |  |
+| LR5 | 56. FINAL ARTISTIC VISION | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 
 ## LR6: The Living Realms expansion
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| | **DEFINITIVE NINTENDO DS DIAMOND/PEARL GRAPHICAL STUDY, PIXEL-ART RECONSTRUCTION AND MASTER ASSET PRODUCTION SPECIFICATION** | | |
-| LR6 | CRITICAL OBJECTIVE | Open |  |
-| | **PART I — THE DEFINITIVE SOURCE MATERIAL** | | |
-| LR6 | 1. Use the correct games | Open |  |
-| LR6 | 2. Primary reference material | Open |  |
-| LR6 | 3. Establish a reference laboratory | Open |  |
-| | **PART II — STUDY THE ORIGINAL PIXEL CHARACTERS** | | |
-| LR6 | 4. Do not study only enlarged screenshots | Open |  |
-| LR6 | 5. Create a sprite analysis utility | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR6 | 6. Understand canvas size versus visible character size | Open |  |
-| LR6 | 7. Analyse character anatomy in pixel units | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR6 | 8. Study silhouette construction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| LR6 | 9. Study head construction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| LR6 | 10. Study facial pixel placement | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR6 | 11. Study hairstyles | Open |  |
-| LR6 | 12. Study torso construction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| LR6 | 13. Study legs and feet | Open |  |
-| LR6 | 14. Study outlines | Open |  |
-| LR6 | 15. Study colour palettes | Open |  |
-| LR6 | 16. Study pixel clusters | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR6 | 17. Study visual simplification | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| | **PART III — MASTER CHARACTER RECONSTRUCTION** | | |
-| LR6 | 18. Establish an isolated reference comparison | Open |  |
-| LR6 | 19. Create a definitive original master character | Open |  |
-| LR6 | 20. Build the character pixel by pixel | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| LR6 | 21. Use actual pixel matrices when appropriate | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR6 | 22. Compare the master character properly | Open |  |
-| LR6 | 23. Master character refinement | Open |  |
-| | **PART IV — ANIMATION RECONSTRUCTION** | | |
-| LR6 | 24. Study original animation files | Open |  |
-| LR6 | 25. Frame difference analysis | Open |  |
-| LR6 | 26. Four-direction master character | Open |  |
-| LR6 | 27. Master walking cycle | Open |  |
-| LR6 | 28. Movement speed and animation timing | Open |  |
-| | **PART V — EXPAND THE MASTER STYLE ACROSS THE POPULATION** | | |
-| LR6 | 29. Establish a reusable artistic framework | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR6 | 30. Build multiple original body templates | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| LR6 | 31. Build modular original artwork | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| LR6 | 32. Create character variation through design | Open |  |
-| LR6 | 33. Preserve existing NPC identities | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| LR6 | 34. Apply the style everywhere | Open |  |
-| | **PART VI — STUDY THE ORIGINAL WORLD GRAPHICS** | | |
-| LR6 | 35. Analyse actual reference screenshots | Open |  |
-| LR6 | 36. Match the camera presentation | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR6 | 37. Create a Nintendo DS comparison mode | Open |  |
-| LR6 | 38. Calibrate projection using actual geometry | Open |  |
-| | **PART VII — TERRAIN ARTISTIC RECONSTRUCTION** | | |
-| LR6 | 39. Study authentic grass artwork | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR6 | 40. Correct tall grass construction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| LR6 | 41. Create a complete tall grass tileset | Open |  |
-| LR6 | 42. Flowers and small vegetation | Open |  |
-| LR6 | 43. Ground transition analysis | Open |  |
-| LR6 | 44. Terrain texture consistency | Open |  |
-| | **PART VIII — VEGETATION AND ENVIRONMENTAL OBJECTS** | | |
-| LR6 | 45. Study original tree construction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| LR6 | 46. Establish master vegetation assets | Open |  |
-| LR6 | 47. Tree placement and occlusion | Open |  |
-| | **PART IX — BUILDINGS AND ARCHITECTURAL GEOMETRY** | | |
-| LR6 | 48. Study original building presentation | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| LR6 | 49. Create a definitive original medieval cottage | Open |  |
-| LR6 | 50. Study architectural texture placement | Open |  |
-| LR6 | 51. Expand the architecture standard | Open |  |
-| | **PART X — INTERIOR GRAPHICAL STUDY** | | |
-| LR6 | 52. Do not assume every interior uses the outdoor camera | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR6 | 53. Correct the current interior problems | Open |  |
-| LR6 | 54. Reconstruct the Gilded Kettle | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| | **PART XI — PALETTE AND LIGHTING STUDY** | | |
-| LR6 | 55. Compare complete scene palettes | Open |  |
-| LR6 | 56. Understand visual hierarchy | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR6 | 57. Lighting consistency | Partial | Day/night lighting, lamps, fires, moon |
-| | **PART XII — PROFESSIONAL ARTWORK TOOLS AND PIPELINE** | | |
-| LR6 | 58. Preserve the existing Go rendering engine where suitable | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| LR6 | 59. Build useful tools with available capabilities | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| LR6 | 60. Preserve editable asset files | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| LR6 | 61. Separate references from production artwork | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| | **PART XIII — VISUAL VALIDATION SYSTEM** | | |
-| LR6 | 62. Establish comparable reference scenes | Open |  |
-| LR6 | 63. Measure differences instead of guessing | Open |  |
-| LR6 | 64. Separate technical accuracy from artistic quality | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR6 | 65. Compare actual screenshots repeatedly | Open |  |
-| LR6 | 66. Prevent false completion claims | Open |  |
-| LR6 | 67. Produce a detailed visual study report | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR6 | 68. Produce an actual master asset kit | Open |  |
-| LR6 | 69. Demonstrate the master artwork inside EVERWOVEN | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR6 | 70. Expand the quality standard throughout the entire game | Open |  |
-| | **PART XIV — FINAL ACCEPTANCE REQUIREMENTS** | | |
-| LR6 | 71. Character quality | Open |  |
-| LR6 | 72. Environmental quality | Open |  |
-| LR6 | 73. Actual artistic understanding | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LR6 | 74. Take the necessary development iterations | Open |  |
-| LR6 | 75. The definitive objective | Open |  |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| | **DEFINITIVE NINTENDO DS DIAMOND/PEARL GRAPHICAL STUDY, PIXEL-ART RECONSTRUCTION AND MASTER ASSET PRODUCTION SPECIFICATION** | | | |
+| LR6 | CRITICAL OBJECTIVE | Open | Designed |  |
+| | **PART I — THE DEFINITIVE SOURCE MATERIAL** | | | |
+| LR6 | 1. Use the correct games | Open | Designed |  |
+| LR6 | 2. Primary reference material | Open | Designed |  |
+| LR6 | 3. Establish a reference laboratory | Open | Designed |  |
+| | **PART II — STUDY THE ORIGINAL PIXEL CHARACTERS** | | | |
+| LR6 | 4. Do not study only enlarged screenshots | Open | Designed |  |
+| LR6 | 5. Create a sprite analysis utility | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR6 | 6. Understand canvas size versus visible character size | Open | Designed |  |
+| LR6 | 7. Analyse character anatomy in pixel units | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR6 | 8. Study silhouette construction | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LR6 | 9. Study head construction | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LR6 | 10. Study facial pixel placement | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR6 | 11. Study hairstyles | Open | Designed |  |
+| LR6 | 12. Study torso construction | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LR6 | 13. Study legs and feet | Open | Designed |  |
+| LR6 | 14. Study outlines | Open | Designed |  |
+| LR6 | 15. Study colour palettes | Open | Designed |  |
+| LR6 | 16. Study pixel clusters | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR6 | 17. Study visual simplification | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| | **PART III — MASTER CHARACTER RECONSTRUCTION** | | | |
+| LR6 | 18. Establish an isolated reference comparison | Open | Designed |  |
+| LR6 | 19. Create a definitive original master character | Open | Designed |  |
+| LR6 | 20. Build the character pixel by pixel | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LR6 | 21. Use actual pixel matrices when appropriate | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR6 | 22. Compare the master character properly | Open | Designed |  |
+| LR6 | 23. Master character refinement | Open | Designed |  |
+| | **PART IV — ANIMATION RECONSTRUCTION** | | | |
+| LR6 | 24. Study original animation files | Open | Designed |  |
+| LR6 | 25. Frame difference analysis | Open | Designed |  |
+| LR6 | 26. Four-direction master character | Open | Designed |  |
+| LR6 | 27. Master walking cycle | Open | Designed |  |
+| LR6 | 28. Movement speed and animation timing | Open | Designed |  |
+| | **PART V — EXPAND THE MASTER STYLE ACROSS THE POPULATION** | | | |
+| LR6 | 29. Establish a reusable artistic framework | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR6 | 30. Build multiple original body templates | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LR6 | 31. Build modular original artwork | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LR6 | 32. Create character variation through design | Open | Designed |  |
+| LR6 | 33. Preserve existing NPC identities | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| LR6 | 34. Apply the style everywhere | Open | Designed |  |
+| | **PART VI — STUDY THE ORIGINAL WORLD GRAPHICS** | | | |
+| LR6 | 35. Analyse actual reference screenshots | Open | Designed |  |
+| LR6 | 36. Match the camera presentation | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR6 | 37. Create a Nintendo DS comparison mode | Open | Designed |  |
+| LR6 | 38. Calibrate projection using actual geometry | Open | Designed |  |
+| | **PART VII — TERRAIN ARTISTIC RECONSTRUCTION** | | | |
+| LR6 | 39. Study authentic grass artwork | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR6 | 40. Correct tall grass construction | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LR6 | 41. Create a complete tall grass tileset | Open | Designed |  |
+| LR6 | 42. Flowers and small vegetation | Open | Designed |  |
+| LR6 | 43. Ground transition analysis | Open | Designed |  |
+| LR6 | 44. Terrain texture consistency | Open | Designed |  |
+| | **PART VIII — VEGETATION AND ENVIRONMENTAL OBJECTS** | | | |
+| LR6 | 45. Study original tree construction | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LR6 | 46. Establish master vegetation assets | Open | Designed |  |
+| LR6 | 47. Tree placement and occlusion | Open | Designed |  |
+| | **PART IX — BUILDINGS AND ARCHITECTURAL GEOMETRY** | | | |
+| LR6 | 48. Study original building presentation | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LR6 | 49. Create a definitive original medieval cottage | Open | Designed |  |
+| LR6 | 50. Study architectural texture placement | Open | Designed |  |
+| LR6 | 51. Expand the architecture standard | Open | Designed |  |
+| | **PART X — INTERIOR GRAPHICAL STUDY** | | | |
+| LR6 | 52. Do not assume every interior uses the outdoor camera | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR6 | 53. Correct the current interior problems | Open | Designed |  |
+| LR6 | 54. Reconstruct the Gilded Kettle | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| | **PART XI — PALETTE AND LIGHTING STUDY** | | | |
+| LR6 | 55. Compare complete scene palettes | Open | Designed |  |
+| LR6 | 56. Understand visual hierarchy | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR6 | 57. Lighting consistency | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| | **PART XII — PROFESSIONAL ARTWORK TOOLS AND PIPELINE** | | | |
+| LR6 | 58. Preserve the existing Go rendering engine where suitable | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| LR6 | 59. Build useful tools with available capabilities | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LR6 | 60. Preserve editable asset files | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| LR6 | 61. Separate references from production artwork | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| | **PART XIII — VISUAL VALIDATION SYSTEM** | | | |
+| LR6 | 62. Establish comparable reference scenes | Open | Designed |  |
+| LR6 | 63. Measure differences instead of guessing | Open | Designed |  |
+| LR6 | 64. Separate technical accuracy from artistic quality | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR6 | 65. Compare actual screenshots repeatedly | Open | Designed |  |
+| LR6 | 66. Prevent false completion claims | Open | Designed |  |
+| LR6 | 67. Produce a detailed visual study report | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR6 | 68. Produce an actual master asset kit | Open | Designed |  |
+| LR6 | 69. Demonstrate the master artwork inside EVERWOVEN | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR6 | 70. Expand the quality standard throughout the entire game | Open | Designed |  |
+| | **PART XIV — FINAL ACCEPTANCE REQUIREMENTS** | | | |
+| LR6 | 71. Character quality | Open | Designed |  |
+| LR6 | 72. Environmental quality | Open | Designed |  |
+| LR6 | 73. Actual artistic understanding | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR6 | 74. Take the necessary development iterations | Open | Designed |  |
+| LR6 | 75. The definitive objective | Open | Designed |  |
 
 ## GFX1: Complete graphical and presentation upgrade
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| GFX1 | 1. Rendering and Camera | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| GFX1 | 2. Artwork Improvements | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| GFX1 | 3. World Design | Open |  |
-| GFX1 | 4. Complete UI Redesign | Partial | DS-style windows, HUD, dialogue, menus |
-| GFX1 | 5. Lighting and Visibility | Partial | Day/night lighting, lamps, fires, moon |
-| GFX1 | 6. Animation and Audio | Partial | Synthesised sound effects and captions, songs |
-| GFX1 | 7. Quality and Consistency | Open |  |
-| GFX1 | 8. Implementation Validation | Open |  |
-| GFX1 | 9. Continue the Complete EVERWOVEN Specification | Open |  |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| GFX1 | 1. Rendering and Camera | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| GFX1 | 2. Artwork Improvements | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| GFX1 | 3. World Design | Open | Designed |  |
+| GFX1 | 4. Complete UI Redesign | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| GFX1 | 5. Lighting and Visibility | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| GFX1 | 6. Animation and Audio | Partial | Partially implemented | Synthesised sound effects and captions, songs |
+| GFX1 | 7. Quality and Consistency | Open | Designed |  |
+| GFX1 | 8. Implementation Validation | Open | Designed |  |
+| GFX1 | 9. Continue the Complete EVERWOVEN Specification | Open | Designed |  |
 
 ## GFX2: Critical graphical overhaul
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| GFX2 | 1. Rendering architecture | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| GFX2 | 2. Completely improve the character artwork | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| GFX2 | 3. Rebuild environmental artwork | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| GFX2 | 4. Redesign Thistledown | Open |  |
-| GFX2 | 5. Improve interiors | Open |  |
-| GFX2 | 6. Lighting and atmosphere | Partial | Day/night lighting, lamps, fires, moon |
-| GFX2 | 7. UI overhaul | Partial | DS-style windows, HUD, dialogue, menus |
-| GFX2 | 8. Mandatory visual prototype | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| GFX2 | 9. Preserve existing gameplay | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| GFX2 | 10. Non-negotiable visual requirement | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| GFX2 | 1. Rendering architecture | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| GFX2 | 2. Completely improve the character artwork | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| GFX2 | 3. Rebuild environmental artwork | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| GFX2 | 4. Redesign Thistledown | Open | Designed |  |
+| GFX2 | 5. Improve interiors | Open | Designed |  |
+| GFX2 | 6. Lighting and atmosphere | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| GFX2 | 7. UI overhaul | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| GFX2 | 8. Mandatory visual prototype | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| GFX2 | 9. Preserve existing gameplay | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| GFX2 | 10. Non-negotiable visual requirement | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 
 ## DPLOCK: Visual direction lock: Diamond/Pearl
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| | **VISUAL DIRECTION LOCK — ORIGINAL NINTENDO DS POKÉMON DIAMOND AND PEARL** | | |
-| DPLOCK | Absolute visual reference | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| DPLOCK | 1. Camera and perspective | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| DPLOCK | 2. Environment graphics | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| DPLOCK | 3. Character graphics | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| DPLOCK | 4. Buildings and interiors | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| DPLOCK | 5. Colour, lighting and atmosphere | Partial | Day/night lighting, lamps, fires, moon |
-| DPLOCK | 6. Interface design | Partial | DS-style windows, HUD, dialogue, menus |
-| DPLOCK | 7. Consistency requirements | Open |  |
-| DPLOCK | 8. Originality requirements | Open |  |
-| DPLOCK | 9. Final visual requirement | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| | **VISUAL DIRECTION LOCK — ORIGINAL NINTENDO DS POKÉMON DIAMOND AND PEARL** | | | |
+| DPLOCK | Absolute visual reference | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| DPLOCK | 1. Camera and perspective | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| DPLOCK | 2. Environment graphics | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| DPLOCK | 3. Character graphics | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| DPLOCK | 4. Buildings and interiors | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| DPLOCK | 5. Colour, lighting and atmosphere | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| DPLOCK | 6. Interface design | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| DPLOCK | 7. Consistency requirements | Open | Designed |  |
+| DPLOCK | 8. Originality requirements | Open | Designed |  |
+| DPLOCK | 9. Final visual requirement | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 
 ## PIXEL: Diamond/Pearl pixel art reconstruction
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| PIXEL | 1. Study the original artwork | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| PIXEL | 2. Measure it | Open |  |
-| PIXEL | 3. Understand it | Open |  |
-| PIXEL | 4. Rebuild one original EVERWOVEN master character using those rules | Open |  |
-| PIXEL | 5. Compare it directly against the reference | Open |  |
-| PIXEL | 6. Refine until it actually feels right | Open |  |
-| PIXEL | 7. Then apply that same quality and construction logic to the rest of the game | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| PIXEL | 1. Canvas size | Open |  |
-| PIXEL | 2. Visible character size | Open |  |
-| PIXEL | 3. Head width and height | Open |  |
-| PIXEL | 4. Face placement | Open |  |
-| PIXEL | 5. Eye placement | Open |  |
-| PIXEL | 6. Hair silhouette | Open |  |
-| PIXEL | 7. Hair shading | Open |  |
-| PIXEL | 8. Shoulder width | Open |  |
-| PIXEL | 9. Torso width | Open |  |
-| PIXEL | 10. Torso height | Open |  |
-| PIXEL | 11. Arm shape | Open |  |
-| PIXEL | 12. Leg shape | Open |  |
-| PIXEL | 13. Foot shape | Open |  |
-| PIXEL | 14. Clothing silhouette | Open |  |
-| PIXEL | 15. Outline logic | Open |  |
-| PIXEL | 16. Highlight logic | Partial | Day/night lighting, lamps, fires, moon |
-| PIXEL | 17. Shadow logic | Open |  |
-| PIXEL | 18. Palette count and colour ramps | Open |  |
-| PIXEL | 19. How the sprite reads at native size | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| PIXEL | 20. How much of the character identity comes from silhouette vs internal pixels | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| PIXEL | 1. ART_STUDY.md | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| PIXEL | 2. Comparison sheets | Open |  |
-| PIXEL | 3. One polished original master EVERWOVEN character | Open |  |
-| PIXEL | 4. One polished master walk cycle set | Open |  |
-| PIXEL | 5. One small polished benchmark environment set | Open |  |
-| PIXEL | 6. Real in-engine screenshots | Open |  |
-| PIXEL | 7. Honest evaluation | Open |  |
-| PIXEL | 1. Diamond/Pearl study | Open |  |
-| PIXEL | 2. Master character | Open |  |
-| PIXEL | 3. Master benchmark environment | Open |  |
-| PIXEL | 4. In-engine validation | Open |  |
-| PIXEL | 5. Expansion from that standard | Open |  |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| PIXEL | 1. Study the original artwork | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| PIXEL | 2. Measure it | Open | Designed |  |
+| PIXEL | 3. Understand it | Open | Designed |  |
+| PIXEL | 4. Rebuild one original EVERWOVEN master character using those rules | Open | Designed |  |
+| PIXEL | 5. Compare it directly against the reference | Open | Designed |  |
+| PIXEL | 6. Refine until it actually feels right | Open | Designed |  |
+| PIXEL | 7. Then apply that same quality and construction logic to the rest of the game | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| PIXEL | 1. Canvas size | Open | Designed |  |
+| PIXEL | 2. Visible character size | Open | Designed |  |
+| PIXEL | 3. Head width and height | Open | Designed |  |
+| PIXEL | 4. Face placement | Open | Designed |  |
+| PIXEL | 5. Eye placement | Open | Designed |  |
+| PIXEL | 6. Hair silhouette | Open | Designed |  |
+| PIXEL | 7. Hair shading | Open | Designed |  |
+| PIXEL | 8. Shoulder width | Open | Designed |  |
+| PIXEL | 9. Torso width | Open | Designed |  |
+| PIXEL | 10. Torso height | Open | Designed |  |
+| PIXEL | 11. Arm shape | Open | Designed |  |
+| PIXEL | 12. Leg shape | Open | Designed |  |
+| PIXEL | 13. Foot shape | Open | Designed |  |
+| PIXEL | 14. Clothing silhouette | Open | Designed |  |
+| PIXEL | 15. Outline logic | Open | Designed |  |
+| PIXEL | 16. Highlight logic | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| PIXEL | 17. Shadow logic | Open | Designed |  |
+| PIXEL | 18. Palette count and colour ramps | Open | Designed |  |
+| PIXEL | 19. How the sprite reads at native size | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| PIXEL | 20. How much of the character identity comes from silhouette vs internal pixels | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| PIXEL | 1. ART_STUDY.md | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| PIXEL | 2. Comparison sheets | Open | Designed |  |
+| PIXEL | 3. One polished original master EVERWOVEN character | Open | Designed |  |
+| PIXEL | 4. One polished master walk cycle set | Open | Designed |  |
+| PIXEL | 5. One small polished benchmark environment set | Open | Designed |  |
+| PIXEL | 6. Real in-engine screenshots | Open | Designed |  |
+| PIXEL | 7. Honest evaluation | Open | Designed |  |
+| PIXEL | 1. Diamond/Pearl study | Open | Designed |  |
+| PIXEL | 2. Master character | Open | Designed |  |
+| PIXEL | 3. Master benchmark environment | Open | Designed |  |
+| PIXEL | 4. In-engine validation | Open | Designed |  |
+| PIXEL | 5. Expansion from that standard | Open | Designed |  |
 
 ## UI: Complete UI, UX and presentation overhaul
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| UI | 1. Global interface design | Partial | DS-style windows, HUD, dialogue, menus |
-| UI | 2. Dialogue overhaul | Partial | DS-style windows, HUD, dialogue, menus |
-| UI | 3. Books and libraries | Partial | Books and libraries |
-| UI | 4. Journal and encyclopaedia | Partial | Bestiary journal tab for wildlife; no historical encyclopaedia yet |
-| UI | 5. World map and minimap | Partial | World map with fog of war and minimap |
-| UI | 6. Settings interface | Partial | DS-style windows, HUD, dialogue, menus |
-| UI | 7. Character portraits and sprites | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| UI | 8. Combat presentation | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| UI | 9. Death and legacy presentation | Open |  |
-| UI | 10. Lighting and visibility | Partial | Day/night lighting, lamps, fires, moon |
-| UI | 11. HUD overhaul | Partial | DS-style windows, HUD, dialogue, menus |
-| UI | 12. Technical requirements | Open |  |
-| UI | 13. Final quality requirement | Open |  |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| UI | 1. Global interface design | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| UI | 2. Dialogue overhaul | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| UI | 3. Books and libraries | Partial | Partially implemented | Books and libraries |
+| UI | 4. Journal and encyclopaedia | Partial | Partially implemented | Bestiary journal tab for wildlife; no historical encyclopaedia yet |
+| UI | 5. World map and minimap | Partial | Partially implemented | World map with fog of war and minimap |
+| UI | 6. Settings interface | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| UI | 7. Character portraits and sprites | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| UI | 8. Combat presentation | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| UI | 9. Death and legacy presentation | Open | Designed |  |
+| UI | 10. Lighting and visibility | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| UI | 11. HUD overhaul | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| UI | 12. Technical requirements | Open | Designed |  |
+| UI | 13. Final quality requirement | Open | Designed |  |
 
 ## ECO: Complete persistent animal life and ecosystem simulation
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| ECO | 1. Individual animal existence | Done | Every wild animal is a record: ID, species, sex, birthday, parents, home, condition, injuries, illness, caution, pack, six inherited traits (ecology.go) |
-| ECO | 2. Permanent animal homes | Done | Dens, warrens, earths, wallows, nests and duck nests are records, placed on the valley map and lookable (ecolive.go) |
-| ECO | 3. Natural reproduction | Done | Seasons, gestation, eggs and brooding, litters, weaning, maturity, crowding brake |
-| ECO | 4. Animal families | Done | Mothers raise young; orphans die without a mother (packs raise their own); kin tracked |
-| ECO | 5. Complete removal of artificial respawning | Done | No respawn anywhere; live creatures are records shown by region (TestEcoNoRespawn, TestEcoLiveCreaturesAreRecords) |
-| ECO | 6. Natural extinction | Done | Local, regional and global extinction recorded and permanent (TestEcoExtinctionIsFinal) |
-| ECO | 7. Population recovery | Done | Recovery only by births and immigration from neighbouring regions |
-| ECO | 8. Predator and prey relationships | Done | Wolves (packs), foxes; type III prey switching, carrion, nest raids, refuges |
-| ECO | 9. Territories and social structures | Partial | Packs with dens and pack room, warrens, sounders; no explicit territory boundaries within a region |
-| ECO | 10. Animal intelligence and memory | Partial | Learned caution of people, inherited from mothers, fading; no individual spatial memory yet |
-| ECO | 11. Genetics and inheritance | Done | Six traits with costs, mixing, mutation, rare markings, inbreeding effects; farm animals bred across generations |
-| ECO | 12. Domestication and ownership | Partial | Sheep, goats, hens breed across generations with a herdbook; taming wild animals of the ecology still to do |
-| ECO | 13. Entire animal kingdom | Partial | 8 land species and 19 kinds of fish (target 250) |
-| ECO | 14. Complete off-screen simulation | Done | 19 regions simulated daily; the valley shown at level of detail |
-| ECO | 15. Environmental consequences | Partial | Felled trees reduce browse (valley re-measured daily); droughts, hard winters, mast years; no fire or construction effects yet |
-| ECO | 16. Wildlife discovery and research | Done | Bestiary journal tab (TestBestiary) |
-| ECO | 17. SIN integration | Done | eco census/species/inspect/ancestry/log/fertility/accelerate/cull/introduce |
-| ECO | 18. Mandatory simulation tests | Partial | Ecology tests in TEST_REPORT.md; long runs in ECOSYSTEM_REPORT.md; not every listed scenario yet |
-| ECO | 19. Integration with existing systems | Partial | Hunting, wolves, raids, hedgehogs, ducks, fishing, traps, derby, saves and bestiary integrated; fish and land animals don't eat each other yet |
-| ECO | 20. Fundamental philosophy | Open |  |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| ECO | 1. Individual animal existence | Done | Functional | Every wild animal is a record: ID, species, sex, birthday, parents, home, condition, injuries, illness, caution, pack, six inherited traits (ecology.go) |
+| ECO | 2. Permanent animal homes | Done | Functional | Dens, warrens, earths, wallows, nests and duck nests are records, placed on the valley map and lookable (ecolive.go) |
+| ECO | 3. Natural reproduction | Done | Functional | Seasons, gestation, eggs and brooding, litters, weaning, maturity, crowding brake |
+| ECO | 4. Animal families | Done | Functional | Mothers raise young; orphans die without a mother (packs raise their own); kin tracked |
+| ECO | 5. Complete removal of artificial respawning | Done | Tested | No respawn anywhere; live creatures are records shown by region (TestEcoNoRespawn, TestEcoLiveCreaturesAreRecords) |
+| ECO | 6. Natural extinction | Done | Tested | Local, regional and global extinction recorded and permanent (TestEcoExtinctionIsFinal) |
+| ECO | 7. Population recovery | Done | Functional | Recovery only by births and immigration from neighbouring regions |
+| ECO | 8. Predator and prey relationships | Done | Functional | Wolves (packs), foxes; type III prey switching, carrion, nest raids, refuges |
+| ECO | 9. Territories and social structures | Partial | Partially implemented | Packs with dens and pack room, warrens, sounders; no explicit territory boundaries within a region |
+| ECO | 10. Animal intelligence and memory | Partial | Partially implemented | Learned caution of people, inherited from mothers, fading; no individual spatial memory yet |
+| ECO | 11. Genetics and inheritance | Done | Functional | Six traits with costs, mixing, mutation, rare markings, inbreeding effects; farm animals bred across generations |
+| ECO | 12. Domestication and ownership | Partial | Partially implemented | Sheep, goats, hens breed across generations with a herdbook; taming wild animals of the ecology still to do |
+| ECO | 13. Entire animal kingdom | Partial | Partially implemented | 8 land species and 19 kinds of fish (target 250) |
+| ECO | 14. Complete off-screen simulation | Done | Functional | 19 regions simulated daily; the valley shown at level of detail |
+| ECO | 15. Environmental consequences | Partial | Partially implemented | Felled trees reduce browse (valley re-measured daily); droughts, hard winters, mast years; no fire or construction effects yet |
+| ECO | 16. Wildlife discovery and research | Done | Tested | Bestiary journal tab (TestBestiary) |
+| ECO | 17. SIN integration | Done | Functional | eco census/species/inspect/ancestry/log/fertility/accelerate/cull/introduce |
+| ECO | 18. Mandatory simulation tests | Partial | Partially implemented | Ecology tests in TEST_REPORT.md; long runs in ECOSYSTEM_REPORT.md; not every listed scenario yet |
+| ECO | 19. Integration with existing systems | Partial | Partially implemented | Hunting, wolves, raids, hedgehogs, ducks, fishing, traps, derby, saves and bestiary integrated; fish and land animals don't eat each other yet |
+| ECO | 20. Fundamental philosophy | Open | Designed |  |
 
 ## ENV3D: Complete environmental 2.5D and 3D graphical reconstruction
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| ENV3D | 1. Extend genuine environmental geometry | Partial | Buildings, terrain, bridges, water and optional 3D trees are geometry; most props still sprites |
-| ENV3D | 2. Trees and vegetation | Partial | Optional 3D tree meshes (Trees3D setting) and see-through canopies; branch geometry still to do |
-| ENV3D | 3. Furniture | Open | Furniture is still drawn as sprites |
-| ENV3D | 4. Genuine terrain elevation | Partial | Stepped ledges, cliffs and stairs; no rolling hills yet |
-| ENV3D | 5. Consistent graphical perspective | Partial |  |
-| ENV3D | 6. Accurate physical shadows | Partial | Buildings and trees cast projected shadows; furniture contact shadows still to do |
-| ENV3D | 7. Character sprites | Done | Directional pixel sprites with upright depth occlusion against geometry |
-| ENV3D | 8. Small environmental details | Done |  |
-| ENV3D | 9. Pixel-textured models | Partial | OBJ + PNG models with nearest sampling supported; few authored |
-| ENV3D | 10. Environmental asset pipeline | Partial | OBJ importer and replaceable models exist (art kit) |
-| ENV3D | 11. Connect geometry to gameplay | Open |  |
-| ENV3D | 12. Actual visual validation | Open |  |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| ENV3D | 1. Extend genuine environmental geometry | Partial | Partially implemented | Buildings, terrain, bridges, water and optional 3D trees are geometry; most props still sprites |
+| ENV3D | 2. Trees and vegetation | Partial | Partially implemented | Optional 3D tree meshes (Trees3D setting) and see-through canopies; branch geometry still to do |
+| ENV3D | 3. Furniture | Open | Designed | Furniture is still drawn as sprites |
+| ENV3D | 4. Genuine terrain elevation | Partial | Partially implemented | Stepped ledges, cliffs and stairs; no rolling hills yet |
+| ENV3D | 5. Consistent graphical perspective | Partial | Partially implemented |  |
+| ENV3D | 6. Accurate physical shadows | Partial | Partially implemented | Buildings and trees cast projected shadows; furniture contact shadows still to do |
+| ENV3D | 7. Character sprites | Done | Functional | Directional pixel sprites with upright depth occlusion against geometry |
+| ENV3D | 8. Small environmental details | Done | Functional |  |
+| ENV3D | 9. Pixel-textured models | Partial | Partially implemented | OBJ + PNG models with nearest sampling supported; few authored |
+| ENV3D | 10. Environmental asset pipeline | Partial | Partially implemented | OBJ importer and replaceable models exist (art kit) |
+| ENV3D | 11. Connect geometry to gameplay | Open | Designed |  |
+| ENV3D | 12. Actual visual validation | Open | Designed |  |
 
 ## WWL: The World Without Limits (master expansion)
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| WWL | DEFINITIVE MASTER EXPANSION — AUTONOMOUS EXISTENCE, EMERGENT CIVILISATIONS, SECRETS, DISCOVERY, ARCHAEOLOGY, LEGENDARY CREATURES, GENERATIONAL HISTORY, MILITARY STRATEGY AND COMPLETE WORLD FREEDOM | Partial | Generated history and chronicle of events |
-| | **SUPREME DEVELOPMENT DIRECTIVE** | | |
-| | **VOLUME I — THE FUNDAMENTAL LAWS OF EVERWOVEN** | | |
-| WWL | 1. The player is not the centre of existence | Open |  |
-| WWL | 2. The universal capability principle | Open |  |
-| WWL | 3. Genuine causality | Open |  |
-| WWL | 4. Permanent consequences | Open |  |
-| WWL | 5. Genuine uncertainty | Open |  |
-| | **VOLUME II — EXTREME RARITY AND MEANINGFUL DISCOVERY** | | |
-| WWL | 6. Do not oversaturate the world with extraordinary events | Open |  |
-| WWL | 7. Establish a rarity hierarchy | Open |  |
-| WWL | 8. Allow entire worlds to lack certain discoveries | Open |  |
-| WWL | 9. No artificial excitement quotas | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| WWL | 10. Rarity must not become tedious randomness | Open |  |
-| WWL | 11. Rare discoveries can happen to NPCs | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| WWL | 12. No respawning legendary discoveries | Open |  |
-| | **VOLUME III — COMPLETE AUTONOMOUS NPC FREEDOM** | | |
-| WWL | 13. NPCs must have genuine individual ambitions | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| WWL | 14. Goals must evolve | Open |  |
-| WWL | 15. Hierarchical planning | Open |  |
-| WWL | 16. Competing priorities | Open |  |
-| WWL | 17. Individual autonomy and refusal | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| WWL | 18. Personality must influence decisions | Open |  |
-| WWL | 19. Long-term obsessions | Open |  |
-| WWL | 20. NPCs can abandon their former lives | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| | **VOLUME IV — SECRETS, PRIVACY AND HIDDEN KNOWLEDGE** | | |
-| WWL | 21. Genuine personal secrets | Open |  |
-| WWL | 22. Separate truth from individual knowledge | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| WWL | 23. Secret ownership | Open |  |
-| WWL | 24. NPCs hiding possessions | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| WWL | 25. Reasons for hiding things | Open |  |
-| WWL | 26. Forgotten stashes | Open |  |
-| WWL | 27. Secret rooms and architectural concealment | Open |  |
-| WWL | 28. Evidence-based discovery | Open |  |
-| WWL | 29. Rumours and misinformation | Partial | Gossip spreads knowledge; overheard rumours page |
-| WWL | 30. Confidential relationships | Open |  |
-| WWL | 31. Secrets that die with people | Open |  |
-| | **VOLUME V — DIGGING, EXCAVATION AND THE WORLD BENEATH YOUR FEET** | | |
-| WWL | 32. Universal excavation system | Partial | Treasure maps and digging strongboxes; no persistent underground layers yet |
-| WWL | 33. Underground spatial persistence | Open |  |
-| WWL | 34. Burial of objects | Partial | Funerals attended by villagers; graves; no wilderness burials or excavation yet |
-| WWL | 35. Ordinary digging results | Partial | Treasure maps and digging strongboxes; no persistent underground layers yet |
-| WWL | 36. Archaeological layers | Open |  |
-| WWL | 37. Fossils and ancient remains | Open |  |
-| WWL | 38. Fossils are not automatically resurrection items | Open |  |
-| WWL | 39. Archaeological professions | Open |  |
-| WWL | 40. Excavation projects | Partial | Treasure maps and digging strongboxes; no persistent underground layers yet |
-| WWL | 41. Archaeological uncertainty | Open |  |
-| WWL | 42. Conservation and fragile discoveries | Open |  |
-| WWL | 43. Digging and structural consequences | Partial | Treasure maps and digging strongboxes; no persistent underground layers yet |
-| WWL | 44. Natural environmental burial | Partial | Funerals attended by villagers; graves; no wilderness burials or excavation yet |
-| | **VOLUME VI — OBJECTS WITH REAL HISTORIES** | | |
-| WWL | 45. Persistent identity for important objects | Open |  |
-| WWL | 46. Item provenance | Open |  |
-| WWL | 47. Emergent legendary weapons | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| WWL | 48. Example of an emergent weapon history | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| WWL | 49. Personal naming of possessions | Open |  |
-| WWL | 50. Weapon condition and maintenance | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| WWL | 51. Inheritance and ownership disputes | Partial | Family tree page, succession, inheritance, ancestors |
-| WWL | 52. Counterfeits and mistaken authenticity | Open |  |
-| WWL | 53. Lost artefacts remain lost | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| WWL | 54. Destruction of unique objects | Open |  |
-| | **VOLUME VII — EXTINCT CREATURES, ANCIENT EGGS AND DRAGONS** | | |
-| WWL | 55. Legendary creatures must be genuinely rare | Open |  |
-| WWL | 56. Distinguish extinction from presumed extinction | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| WWL | 57. Ancient viable eggs | Open |  |
-| WWL | 58. The rediscovery of dragons | Open |  |
-| WWL | 59. Egg discovery and identification | Open |  |
-| WWL | 60. Hatching | Open |  |
-| WWL | 61. Dragon infancy | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| WWL | 62. Dragon growth | Open |  |
-| WWL | 63. Dragon personalities | Open |  |
-| WWL | 64. Trust and bonding | Open |  |
-| WWL | 65. Creature training | Open |  |
-| WWL | 66. Dragon riding | Partial | Horse care, trust and riding |
-| WWL | 67. Flying exploration | Open |  |
-| WWL | 68. Dragon abilities | Open |  |
-| WWL | 69. Dragons and world destruction | Open |  |
-| WWL | 70. Social reaction to a rediscovered dragon | Open |  |
-| WWL | 71. Reputation and historical significance | Open |  |
-| WWL | 72. Dragon ownership is not absolute | Open |  |
-| WWL | 73. Dragon reproduction | Open |  |
-| WWL | 74. NPC dragon riders | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| WWL | 75. Historical extinction remains possible | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| | **VOLUME VIII — UNRESTRICTED HABITATION AND WORLD CONSTRUCTION** | | |
-| WWL | 76. Homes can exist anywhere suitable | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| WWL | 77. NPC construction capability | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| WWL | 78. Treehouses and elevated settlements | Open |  |
-| WWL | 79. Underground habitation | Partial | Hermits build and live in their own homes out in the country with full histories (habitation.go); see CHAT-6 |
-| WWL | 80. Refugee settlements | Open |  |
-| WWL | 81. Isolated communities | Open |  |
-| WWL | 82. Hermits and solitary lives | Partial | Hermits build and live in their own homes out in the country with full histories (habitation.go); see CHAT-6 |
-| WWL | 83. Reclaiming abandoned places | Open |  |
-| WWL | 84. Living aboard moving structures | Open |  |
-| WWL | 85. Settlement transformation | Open |  |
-| | **VOLUME IX — COMPLETE WARFARE AND MILITARY COMMAND** | | |
-| WWL | 86. Wars must be genuine historical events | Open |  |
-| WWL | 87. Warfare at every scale | Open |  |
-| WWL | 88. Become a village leader | Open |  |
-| WWL | 89. Village warfare | Open |  |
-| WWL | 90. Army recruitment | Open |  |
-| WWL | 91. Persistent soldiers | Open |  |
-| WWL | 92. Military organisation | Open |  |
-| WWL | 93. Tactical command interface | Partial | DS-style windows, HUD, dialogue, menus |
-| WWL | 94. Tactical map | Partial | World map with fog of war and minimap |
-| WWL | 95. Formation mechanics | Open |  |
-| WWL | 96. Meaningful battlefield terrain | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| WWL | 97. No player-favoured combat outcomes | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| WWL | 98. Intelligent NPC commanders | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| WWL | 99. Military experience | Open |  |
-| WWL | 100. Equipment and military logistics | Open |  |
-| WWL | 101. Morale and willingness | Open |  |
-| WWL | 102. Magic in warfare | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| WWL | 103. Large creatures and warfare | Open |  |
-| WWL | 104. Sieges and territorial disputes | Open |  |
-| WWL | 105. Surrender and negotiation | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| WWL | 106. Prisoners and displaced populations | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| WWL | 107. War destruction must persist | Open |  |
-| WWL | 108. Post-war consequences | Partial | Post: letters, gifts, writing to villagers; no messenger birds yet |
-| WWL | 109. Historical battlefields | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| WWL | 110. Multiple simultaneous wars | Open |  |
-| | **VOLUME X — GOVERNMENT, POLITICS AND CIVILISATION** | | |
-| WWL | 111. Political freedom | Open |  |
-| WWL | 112. Found new governments | Open |  |
-| WWL | 113. Political legitimacy | Open |  |
-| WWL | 114. Leadership succession | Open |  |
-| WWL | 115. Diplomacy | Open |  |
-| WWL | 116. Political secrets | Open |  |
-| WWL | 117. Local laws | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| WWL | 118. Government accountability and instability | Open |  |
-| WWL | 119. Independent organisations | Open |  |
-| WWL | 120. Civilisations may disappear | Open |  |
-| | **VOLUME XI — HEALTH, DISABILITY AND INDIVIDUAL PHYSICAL DIFFERENCES** | | |
-| WWL | 121. Meaningful disability representation | Open |  |
-| WWL | 122. Blindness and visual impairment | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| WWL | 123. Deafness and hearing impairment | Open |  |
-| WWL | 124. Communication without speech | Open |  |
-| WWL | 125. Mobility and accessibility | Open |  |
-| WWL | 126. Injury and recovery | Partial | Wounds by body part, bleeding, scars, lost limbs, prosthetics |
-| WWL | 127. Magic and disability | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| WWL | 128. Age-related changes | Open |  |
-| WWL | 129. Medical professions | Open |  |
-| WWL | 130. Player accessibility is separate from character simulation | Open |  |
-| | **VOLUME XII — FAMILIES, CHILDHOOD AND GENERATIONAL LIVES** | | |
-| WWL | 131. Persistent family relationships | Partial | Family tree page, succession, inheritance, ancestors |
-| WWL | 132. Children as genuine growing individuals | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| WWL | 133. Abandonment and orphanhood | Open |  |
-| WWL | 134. Adoption and guardianship | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| WWL | 135. Family hardship and recovery | Partial | Family tree page, succession, inheritance, ancestors |
-| WWL | 136. Family lineage and genetics | Partial | Family tree page, succession, inheritance, ancestors |
-| WWL | 137. Ancestral estates | Partial | Family tree page, succession, inheritance, ancestors |
-| WWL | 138. Family traditions | Partial | Family tree page, succession, inheritance, ancestors |
-| WWL | 139. Missing relatives | Open |  |
-| WWL | 140. Generational gameplay | Open |  |
-| | **VOLUME XIII — KNOWLEDGE, RESEARCH AND LOST MAGIC** | | |
-| WWL | 141. Knowledge is not globally shared | Open |  |
-| WWL | 142. Independent research | Open |  |
-| WWL | 143. Emergent discoveries | Open |  |
-| WWL | 144. Research secrecy | Open |  |
-| WWL | 145. Knowledge can disappear forever | Open |  |
-| WWL | 146. Lost magical traditions | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| WWL | 147. Physical books and documents | Partial | Books and libraries |
-| WWL | 148. Conflicting historical sources | Open |  |
-| WWL | 149. Schools and academies | Open |  |
-| WWL | 150. Apprenticeships | Open |  |
-| | **VOLUME XIV — LANGUAGES, CULTURES AND BELIEFS** | | |
-| WWL | 151. Cultural development | Open |  |
-| WWL | 152. Language knowledge | Partial | People know tongues to different degrees and it governs what's understood in conversation; reading, research and diplomacy aren't affected yet |
-| WWL | 153. Dialects and language change | Open |  |
-| WWL | 154. Endangered languages | Open |  |
-| WWL | 155. Sign languages | Open |  |
-| WWL | 156. Religious and philosophical movements | Open |  |
-| WWL | 157. Legends based on real events | Open |  |
-| | **VOLUME XV — EXPLORATION WITHOUT A SCRIPTED WORLD** | | |
-| WWL | 158. Real explorers | Open |  |
-| WWL | 159. Unknown geography | Open |  |
-| WWL | 160. Personal maps | Open |  |
-| WWL | 161. Mapping discoveries | Open |  |
-| WWL | 162. Lost expeditions | Open |  |
-| WWL | 163. Hidden environmental features | Open |  |
-| | **VOLUME XVI — ANIMAL LIFE AND COMPLETE ECOSYSTEMS** | | |
-| WWL | 164. Preserve all previous animal simulation requirements | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| WWL | 165. Animal homes | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| WWL | 166. Animal families | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| WWL | 167. Natural population balancing | Open |  |
-| WWL | 168. Extinction remains possible | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| WWL | 169. Animal domestication | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| WWL | 170. Evolving ecosystems | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| WWL | 171. Wildlife research | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| | **VOLUME XVII — ECONOMY, BUSINESSES AND PERSONAL WEALTH** | | |
-| WWL | 172. Businesses belong to actual individuals | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| WWL | 173. Economic progression | Open |  |
-| WWL | 174. Physical inventories | Open |  |
-| WWL | 175. Wealth storage | Open |  |
-| WWL | 176. Economic scarcity | Open |  |
-| WWL | 177. Inheritance of businesses | Partial | Family tree page, succession, inheritance, ancestors |
-| WWL | 178. Economic histories | Open |  |
-| | **VOLUME XVIII — ADDITIONAL EMERGENT POSSIBILITIES** | | |
-| WWL | 179. Hidden identities | Open |  |
-| WWL | 180. Faked deaths and uncertain records | Open |  |
-| WWL | 181. Missing-person investigations | Open |  |
-| WWL | 182. Secret societies | Open |  |
-| WWL | 183. Remote magical laboratories | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| WWL | 184. Unfinished projects | Open |  |
-| WWL | 185. Personal collections | Open |  |
-| WWL | 186. Museums | Open |  |
-| WWL | 187. Personal memorials | Open |  |
-| WWL | 188. Historical celebrity | Open |  |
-| WWL | 189. Anonymous extraordinary individuals | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| WWL | 190. Unexpected talents | Open |  |
-| WWL | 191. World records and historical achievements | Open |  |
-| WWL | 192. Hidden underground natural wonders | Open |  |
-| WWL | 193. Environmental rediscovery | Open |  |
-| | **VOLUME XIX — IMMORTALITY AND THOUSANDS OF YEARS OF HISTORY** | | |
-| WWL | 194. Immortality must be extraordinary | Open |  |
-| WWL | 195. Immortal NPCs | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| WWL | 196. Witnessing civilisation change | Open |  |
-| WWL | 197. Memory over long lifespans | Open |  |
-| WWL | 198. Ancient personal possessions | Open |  |
-| WWL | 199. Historical inaccuracies | Open |  |
-| WWL | 200. Population changes | Open |  |
-| | **VOLUME XX — PLAYER INTERACTION WITH EMERGENT STORIES** | | |
-| WWL | 201. Natural encounters, not scripted quest factories | Partial | Main questline prologue and emergent personal requests |
-| WWL | 202. Dynamic requests for help | Partial | Main questline prologue and emergent personal requests |
-| WWL | 203. No guaranteed happy endings | Open |  |
-| WWL | 204. Multiple valid responses | Open |  |
-| WWL | 205. NPCs react to persistent consequences | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| WWL | 206. Become historically important or remain ordinary | Open |  |
-| | **VOLUME XXI — SIMULATION ENGINE ARCHITECTURE** | | |
-| WWL | 207. Build interoperable systems rather than isolated features | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| WWL | 208. Stable identifiers | Open |  |
-| WWL | 209. Action requirement system | Open |  |
-| WWL | 210. Intent, commitment and execution | Open |  |
-| WWL | 211. Time and event scheduling | Open |  |
-| WWL | 212. Local simulation | Open |  |
-| WWL | 213. Distant simulation | Open |  |
-| WWL | 214. Transition between simulation detail levels | Open |  |
-| WWL | 215. Extremely large populations | Open |  |
-| WWL | 216. Resource conservation | Open |  |
-| WWL | 217. World modifications | Open |  |
-| WWL | 218. Procedural generation versus persistent simulation | Open |  |
-| WWL | 219. Save-file architecture | Partial | Three slots, versioned JSON, atomic writes, backup recovery |
-| WWL | 220. Offline operation | Open |  |
-| WWL | 221. Maintain practical performance | Open |  |
-| WWL | 222. Do not store unnecessary historical noise | Open |  |
-| | **VOLUME XXII — WORLD GENERATION AND UNIQUE SAVES** | | |
-| WWL | 223. Independent world seeds | Open |  |
-| WWL | 224. Simulated prehistory | Partial | Generated history and chronicle of events |
-| WWL | 225. Configurable historical depth | Open |  |
-| WWL | 226. No guaranteed identical starting experiences | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| | **VOLUME XXIII — INTERFACE, ARTWORK AND PLAYER INFORMATION** | | |
-| WWL | 227. Preserve the original graphical direction | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| WWL | 228. Visual representation of individual differences | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| WWL | 229. Dragon artwork and animation | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| WWL | 230. Construction representation | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| WWL | 231. Archaeology interface | Partial | DS-style windows, HUD, dialogue, menus |
-| WWL | 232. Personal journal | Partial | Journal: quests, people, calendar, cases, codex, bestiary, chronicle, rumours, family, deeds, letters |
-| WWL | 233. Item history interface | Partial | Generated history and chronicle of events |
-| WWL | 234. Family and ancestry interface | Partial | Family tree page, succession, inheritance, ancestors |
-| WWL | 235. Military interface | Partial | DS-style windows, HUD, dialogue, menus |
-| WWL | 236. Historical and wildlife encyclopaedias | Partial | Bestiary journal tab for wildlife; no historical encyclopaedia yet |
-| | **VOLUME XXIV — SIN ADMINISTRATION EXPANSION** | | |
-| WWL | 237. Preserve all previous SIN features | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| WWL | 238. Omniscient entity inspection | Open |  |
-| WWL | 239. Hidden object inspection | Open |  |
-| WWL | 240. Historical replay | Open |  |
-| WWL | 241. Civilisation observation | Open |  |
-| WWL | 242. Military administration | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| WWL | 243. Animal and legendary creature administration | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| WWL | 244. Simulation debugging | Open |  |
-| | **VOLUME XXV — BALANCING, TESTING AND LONG-TERM VALIDATION** | | |
-| WWL | 245. Do not confuse data definitions with implemented gameplay | Open |  |
-| WWL | 246. Secret stash acceptance test | Partial | Acceptance tests in TEST_REPORT.md |
-| WWL | 247. Excavation acceptance test | Partial | Treasure maps and digging strongboxes; no persistent underground layers yet |
-| WWL | 248. Legendary weapon acceptance test | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| WWL | 249. Dragon rediscovery acceptance test | Partial | Acceptance tests in TEST_REPORT.md |
-| WWL | 250. Rarity acceptance test | Partial | Acceptance tests in TEST_REPORT.md |
-| WWL | 251. Village warfare acceptance test | Partial | Acceptance tests in TEST_REPORT.md |
-| WWL | 252. Military strategy acceptance test | Partial | Acceptance tests in TEST_REPORT.md |
-| WWL | 253. Refugee civilisation acceptance test | Partial | Acceptance tests in TEST_REPORT.md |
-| WWL | 254. Underground habitation acceptance test | Partial | Acceptance tests in TEST_REPORT.md |
-| WWL | 255. Disability acceptance test | Partial | Acceptance tests in TEST_REPORT.md |
-| WWL | 256. Knowledge secrecy acceptance test | Partial | Acceptance tests in TEST_REPORT.md |
-| WWL | 257. Animal extinction acceptance test | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| WWL | 258. Long-term civilisation tests | Partial | Acceptance tests in TEST_REPORT.md |
-| WWL | 259. No unintended resurrection | Open |  |
-| WWL | 260. Consistency across all systems | Open |  |
-| | **VOLUME XXVI — DEVELOPMENT QUALITY AND COMPLETION REQUIREMENTS** | | |
-| WWL | 261. Maintain the complete existing project | Open |  |
-| WWL | 262. Avoid disconnected placeholder systems | Open |  |
-| WWL | 263. Use complete vertical implementation chains | Open |  |
-| WWL | 264. Maintain a truthful implementation register | Open |  |
-| WWL | 265. Actual game demonstrations | Open |  |
-| WWL | 266. Maintain directly launchable gameplay | Open |  |
-| WWL | 267. Preserve reasonable player performance | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| WWL | 268. Continue extending the possibility space | Open |  |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| WWL | DEFINITIVE MASTER EXPANSION — AUTONOMOUS EXISTENCE, EMERGENT CIVILISATIONS, SECRETS, DISCOVERY, ARCHAEOLOGY, LEGENDARY CREATURES, GENERATIONAL HISTORY, MILITARY STRATEGY AND COMPLETE WORLD FREEDOM | Partial | Partially implemented | Generated history and chronicle of events |
+| | **SUPREME DEVELOPMENT DIRECTIVE** | | | |
+| | **VOLUME I — THE FUNDAMENTAL LAWS OF EVERWOVEN** | | | |
+| WWL | 1. The player is not the centre of existence | Open | Designed |  |
+| WWL | 2. The universal capability principle | Open | Designed |  |
+| WWL | 3. Genuine causality | Open | Designed |  |
+| WWL | 4. Permanent consequences | Open | Designed |  |
+| WWL | 5. Genuine uncertainty | Open | Designed |  |
+| | **VOLUME II — EXTREME RARITY AND MEANINGFUL DISCOVERY** | | | |
+| WWL | 6. Do not oversaturate the world with extraordinary events | Open | Designed |  |
+| WWL | 7. Establish a rarity hierarchy | Open | Designed |  |
+| WWL | 8. Allow entire worlds to lack certain discoveries | Open | Designed |  |
+| WWL | 9. No artificial excitement quotas | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| WWL | 10. Rarity must not become tedious randomness | Open | Designed |  |
+| WWL | 11. Rare discoveries can happen to NPCs | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| WWL | 12. No respawning legendary discoveries | Open | Designed |  |
+| | **VOLUME III — COMPLETE AUTONOMOUS NPC FREEDOM** | | | |
+| WWL | 13. NPCs must have genuine individual ambitions | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| WWL | 14. Goals must evolve | Open | Designed |  |
+| WWL | 15. Hierarchical planning | Open | Designed |  |
+| WWL | 16. Competing priorities | Open | Designed |  |
+| WWL | 17. Individual autonomy and refusal | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| WWL | 18. Personality must influence decisions | Open | Designed |  |
+| WWL | 19. Long-term obsessions | Open | Designed |  |
+| WWL | 20. NPCs can abandon their former lives | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| | **VOLUME IV — SECRETS, PRIVACY AND HIDDEN KNOWLEDGE** | | | |
+| WWL | 21. Genuine personal secrets | Open | Designed |  |
+| WWL | 22. Separate truth from individual knowledge | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| WWL | 23. Secret ownership | Open | Designed |  |
+| WWL | 24. NPCs hiding possessions | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| WWL | 25. Reasons for hiding things | Open | Designed |  |
+| WWL | 26. Forgotten stashes | Open | Designed |  |
+| WWL | 27. Secret rooms and architectural concealment | Open | Designed |  |
+| WWL | 28. Evidence-based discovery | Open | Designed |  |
+| WWL | 29. Rumours and misinformation | Partial | Partially implemented | Gossip spreads knowledge; overheard rumours page |
+| WWL | 30. Confidential relationships | Open | Designed |  |
+| WWL | 31. Secrets that die with people | Open | Designed |  |
+| | **VOLUME V — DIGGING, EXCAVATION AND THE WORLD BENEATH YOUR FEET** | | | |
+| WWL | 32. Universal excavation system | Partial | Partially implemented | Treasure maps and digging strongboxes; no persistent underground layers yet |
+| WWL | 33. Underground spatial persistence | Open | Designed |  |
+| WWL | 34. Burial of objects | Partial | Partially implemented | Funerals attended by villagers; graves; no wilderness burials or excavation yet |
+| WWL | 35. Ordinary digging results | Partial | Partially implemented | Treasure maps and digging strongboxes; no persistent underground layers yet |
+| WWL | 36. Archaeological layers | Open | Designed |  |
+| WWL | 37. Fossils and ancient remains | Open | Designed |  |
+| WWL | 38. Fossils are not automatically resurrection items | Open | Designed |  |
+| WWL | 39. Archaeological professions | Open | Designed |  |
+| WWL | 40. Excavation projects | Partial | Partially implemented | Treasure maps and digging strongboxes; no persistent underground layers yet |
+| WWL | 41. Archaeological uncertainty | Open | Designed |  |
+| WWL | 42. Conservation and fragile discoveries | Open | Designed |  |
+| WWL | 43. Digging and structural consequences | Partial | Partially implemented | Treasure maps and digging strongboxes; no persistent underground layers yet |
+| WWL | 44. Natural environmental burial | Partial | Partially implemented | Funerals attended by villagers; graves; no wilderness burials or excavation yet |
+| | **VOLUME VI — OBJECTS WITH REAL HISTORIES** | | | |
+| WWL | 45. Persistent identity for important objects | Open | Designed |  |
+| WWL | 46. Item provenance | Open | Designed |  |
+| WWL | 47. Emergent legendary weapons | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| WWL | 48. Example of an emergent weapon history | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| WWL | 49. Personal naming of possessions | Open | Designed |  |
+| WWL | 50. Weapon condition and maintenance | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| WWL | 51. Inheritance and ownership disputes | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| WWL | 52. Counterfeits and mistaken authenticity | Open | Designed |  |
+| WWL | 53. Lost artefacts remain lost | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| WWL | 54. Destruction of unique objects | Open | Designed |  |
+| | **VOLUME VII — EXTINCT CREATURES, ANCIENT EGGS AND DRAGONS** | | | |
+| WWL | 55. Legendary creatures must be genuinely rare | Open | Designed |  |
+| WWL | 56. Distinguish extinction from presumed extinction | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| WWL | 57. Ancient viable eggs | Open | Designed |  |
+| WWL | 58. The rediscovery of dragons | Open | Designed |  |
+| WWL | 59. Egg discovery and identification | Open | Designed |  |
+| WWL | 60. Hatching | Open | Designed |  |
+| WWL | 61. Dragon infancy | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| WWL | 62. Dragon growth | Open | Designed |  |
+| WWL | 63. Dragon personalities | Open | Designed |  |
+| WWL | 64. Trust and bonding | Open | Designed |  |
+| WWL | 65. Creature training | Open | Designed |  |
+| WWL | 66. Dragon riding | Partial | Partially implemented | Horse care, trust and riding |
+| WWL | 67. Flying exploration | Open | Designed |  |
+| WWL | 68. Dragon abilities | Open | Designed |  |
+| WWL | 69. Dragons and world destruction | Open | Designed |  |
+| WWL | 70. Social reaction to a rediscovered dragon | Open | Designed |  |
+| WWL | 71. Reputation and historical significance | Open | Designed |  |
+| WWL | 72. Dragon ownership is not absolute | Open | Designed |  |
+| WWL | 73. Dragon reproduction | Open | Designed |  |
+| WWL | 74. NPC dragon riders | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| WWL | 75. Historical extinction remains possible | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| | **VOLUME VIII — UNRESTRICTED HABITATION AND WORLD CONSTRUCTION** | | | |
+| WWL | 76. Homes can exist anywhere suitable | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| WWL | 77. NPC construction capability | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| WWL | 78. Treehouses and elevated settlements | Open | Designed |  |
+| WWL | 79. Underground habitation | Partial | Partially implemented | Hermits build and live in their own homes out in the country with full histories (habitation.go); see CHAT-6 |
+| WWL | 80. Refugee settlements | Open | Designed |  |
+| WWL | 81. Isolated communities | Open | Designed |  |
+| WWL | 82. Hermits and solitary lives | Partial | Partially implemented | Hermits build and live in their own homes out in the country with full histories (habitation.go); see CHAT-6 |
+| WWL | 83. Reclaiming abandoned places | Open | Designed |  |
+| WWL | 84. Living aboard moving structures | Open | Designed |  |
+| WWL | 85. Settlement transformation | Open | Designed |  |
+| | **VOLUME IX — COMPLETE WARFARE AND MILITARY COMMAND** | | | |
+| WWL | 86. Wars must be genuine historical events | Open | Designed |  |
+| WWL | 87. Warfare at every scale | Open | Designed |  |
+| WWL | 88. Become a village leader | Open | Designed |  |
+| WWL | 89. Village warfare | Open | Designed |  |
+| WWL | 90. Army recruitment | Open | Designed |  |
+| WWL | 91. Persistent soldiers | Open | Designed |  |
+| WWL | 92. Military organisation | Open | Designed |  |
+| WWL | 93. Tactical command interface | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| WWL | 94. Tactical map | Partial | Partially implemented | World map with fog of war and minimap |
+| WWL | 95. Formation mechanics | Open | Designed |  |
+| WWL | 96. Meaningful battlefield terrain | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| WWL | 97. No player-favoured combat outcomes | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| WWL | 98. Intelligent NPC commanders | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| WWL | 99. Military experience | Open | Designed |  |
+| WWL | 100. Equipment and military logistics | Open | Designed |  |
+| WWL | 101. Morale and willingness | Open | Designed |  |
+| WWL | 102. Magic in warfare | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| WWL | 103. Large creatures and warfare | Open | Designed |  |
+| WWL | 104. Sieges and territorial disputes | Open | Designed |  |
+| WWL | 105. Surrender and negotiation | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| WWL | 106. Prisoners and displaced populations | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| WWL | 107. War destruction must persist | Open | Designed |  |
+| WWL | 108. Post-war consequences | Partial | Partially implemented | Post: letters, gifts, writing to villagers; no messenger birds yet |
+| WWL | 109. Historical battlefields | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| WWL | 110. Multiple simultaneous wars | Open | Designed |  |
+| | **VOLUME X — GOVERNMENT, POLITICS AND CIVILISATION** | | | |
+| WWL | 111. Political freedom | Open | Designed |  |
+| WWL | 112. Found new governments | Open | Designed |  |
+| WWL | 113. Political legitimacy | Open | Designed |  |
+| WWL | 114. Leadership succession | Open | Designed |  |
+| WWL | 115. Diplomacy | Open | Designed |  |
+| WWL | 116. Political secrets | Open | Designed |  |
+| WWL | 117. Local laws | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| WWL | 118. Government accountability and instability | Open | Designed |  |
+| WWL | 119. Independent organisations | Open | Designed |  |
+| WWL | 120. Civilisations may disappear | Open | Designed |  |
+| | **VOLUME XI — HEALTH, DISABILITY AND INDIVIDUAL PHYSICAL DIFFERENCES** | | | |
+| WWL | 121. Meaningful disability representation | Open | Designed |  |
+| WWL | 122. Blindness and visual impairment | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| WWL | 123. Deafness and hearing impairment | Open | Designed |  |
+| WWL | 124. Communication without speech | Open | Designed |  |
+| WWL | 125. Mobility and accessibility | Open | Designed |  |
+| WWL | 126. Injury and recovery | Partial | Partially implemented | Wounds by body part, bleeding, scars, lost limbs, prosthetics |
+| WWL | 127. Magic and disability | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| WWL | 128. Age-related changes | Open | Designed |  |
+| WWL | 129. Medical professions | Open | Designed |  |
+| WWL | 130. Player accessibility is separate from character simulation | Open | Designed |  |
+| | **VOLUME XII — FAMILIES, CHILDHOOD AND GENERATIONAL LIVES** | | | |
+| WWL | 131. Persistent family relationships | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| WWL | 132. Children as genuine growing individuals | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| WWL | 133. Abandonment and orphanhood | Open | Designed |  |
+| WWL | 134. Adoption and guardianship | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| WWL | 135. Family hardship and recovery | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| WWL | 136. Family lineage and genetics | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| WWL | 137. Ancestral estates | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| WWL | 138. Family traditions | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| WWL | 139. Missing relatives | Open | Designed |  |
+| WWL | 140. Generational gameplay | Open | Designed |  |
+| | **VOLUME XIII — KNOWLEDGE, RESEARCH AND LOST MAGIC** | | | |
+| WWL | 141. Knowledge is not globally shared | Open | Designed |  |
+| WWL | 142. Independent research | Open | Designed |  |
+| WWL | 143. Emergent discoveries | Open | Designed |  |
+| WWL | 144. Research secrecy | Open | Designed |  |
+| WWL | 145. Knowledge can disappear forever | Open | Designed |  |
+| WWL | 146. Lost magical traditions | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| WWL | 147. Physical books and documents | Partial | Partially implemented | Books and libraries |
+| WWL | 148. Conflicting historical sources | Open | Designed |  |
+| WWL | 149. Schools and academies | Open | Designed |  |
+| WWL | 150. Apprenticeships | Open | Designed |  |
+| | **VOLUME XIV — LANGUAGES, CULTURES AND BELIEFS** | | | |
+| WWL | 151. Cultural development | Open | Designed |  |
+| WWL | 152. Language knowledge | Partial | Partially implemented | People know tongues to different degrees and it governs what's understood in conversation; reading, research and diplomacy aren't affected yet |
+| WWL | 153. Dialects and language change | Open | Designed |  |
+| WWL | 154. Endangered languages | Open | Designed |  |
+| WWL | 155. Sign languages | Open | Designed |  |
+| WWL | 156. Religious and philosophical movements | Open | Designed |  |
+| WWL | 157. Legends based on real events | Open | Designed |  |
+| | **VOLUME XV — EXPLORATION WITHOUT A SCRIPTED WORLD** | | | |
+| WWL | 158. Real explorers | Open | Designed |  |
+| WWL | 159. Unknown geography | Open | Designed |  |
+| WWL | 160. Personal maps | Open | Designed |  |
+| WWL | 161. Mapping discoveries | Open | Designed |  |
+| WWL | 162. Lost expeditions | Open | Designed |  |
+| WWL | 163. Hidden environmental features | Open | Designed |  |
+| | **VOLUME XVI — ANIMAL LIFE AND COMPLETE ECOSYSTEMS** | | | |
+| WWL | 164. Preserve all previous animal simulation requirements | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| WWL | 165. Animal homes | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| WWL | 166. Animal families | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| WWL | 167. Natural population balancing | Open | Designed |  |
+| WWL | 168. Extinction remains possible | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| WWL | 169. Animal domestication | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| WWL | 170. Evolving ecosystems | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| WWL | 171. Wildlife research | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| | **VOLUME XVII — ECONOMY, BUSINESSES AND PERSONAL WEALTH** | | | |
+| WWL | 172. Businesses belong to actual individuals | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| WWL | 173. Economic progression | Open | Designed |  |
+| WWL | 174. Physical inventories | Open | Designed |  |
+| WWL | 175. Wealth storage | Open | Designed |  |
+| WWL | 176. Economic scarcity | Open | Designed |  |
+| WWL | 177. Inheritance of businesses | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| WWL | 178. Economic histories | Open | Designed |  |
+| | **VOLUME XVIII — ADDITIONAL EMERGENT POSSIBILITIES** | | | |
+| WWL | 179. Hidden identities | Open | Designed |  |
+| WWL | 180. Faked deaths and uncertain records | Open | Designed |  |
+| WWL | 181. Missing-person investigations | Open | Designed |  |
+| WWL | 182. Secret societies | Open | Designed |  |
+| WWL | 183. Remote magical laboratories | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| WWL | 184. Unfinished projects | Open | Designed |  |
+| WWL | 185. Personal collections | Open | Designed |  |
+| WWL | 186. Museums | Open | Designed |  |
+| WWL | 187. Personal memorials | Open | Designed |  |
+| WWL | 188. Historical celebrity | Open | Designed |  |
+| WWL | 189. Anonymous extraordinary individuals | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| WWL | 190. Unexpected talents | Open | Designed |  |
+| WWL | 191. World records and historical achievements | Open | Designed |  |
+| WWL | 192. Hidden underground natural wonders | Open | Designed |  |
+| WWL | 193. Environmental rediscovery | Open | Designed |  |
+| | **VOLUME XIX — IMMORTALITY AND THOUSANDS OF YEARS OF HISTORY** | | | |
+| WWL | 194. Immortality must be extraordinary | Open | Designed |  |
+| WWL | 195. Immortal NPCs | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| WWL | 196. Witnessing civilisation change | Open | Designed |  |
+| WWL | 197. Memory over long lifespans | Open | Designed |  |
+| WWL | 198. Ancient personal possessions | Open | Designed |  |
+| WWL | 199. Historical inaccuracies | Open | Designed |  |
+| WWL | 200. Population changes | Open | Designed |  |
+| | **VOLUME XX — PLAYER INTERACTION WITH EMERGENT STORIES** | | | |
+| WWL | 201. Natural encounters, not scripted quest factories | Partial | Partially implemented | Main questline prologue and emergent personal requests |
+| WWL | 202. Dynamic requests for help | Partial | Partially implemented | Main questline prologue and emergent personal requests |
+| WWL | 203. No guaranteed happy endings | Open | Designed |  |
+| WWL | 204. Multiple valid responses | Open | Designed |  |
+| WWL | 205. NPCs react to persistent consequences | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| WWL | 206. Become historically important or remain ordinary | Open | Designed |  |
+| | **VOLUME XXI — SIMULATION ENGINE ARCHITECTURE** | | | |
+| WWL | 207. Build interoperable systems rather than isolated features | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| WWL | 208. Stable identifiers | Open | Designed |  |
+| WWL | 209. Action requirement system | Open | Designed |  |
+| WWL | 210. Intent, commitment and execution | Open | Designed |  |
+| WWL | 211. Time and event scheduling | Open | Designed |  |
+| WWL | 212. Local simulation | Open | Designed |  |
+| WWL | 213. Distant simulation | Open | Designed |  |
+| WWL | 214. Transition between simulation detail levels | Open | Designed |  |
+| WWL | 215. Extremely large populations | Open | Designed |  |
+| WWL | 216. Resource conservation | Open | Designed |  |
+| WWL | 217. World modifications | Open | Designed |  |
+| WWL | 218. Procedural generation versus persistent simulation | Open | Designed |  |
+| WWL | 219. Save-file architecture | Partial | Partially implemented | Three slots, versioned JSON, atomic writes, backup recovery |
+| WWL | 220. Offline operation | Open | Designed |  |
+| WWL | 221. Maintain practical performance | Open | Designed |  |
+| WWL | 222. Do not store unnecessary historical noise | Open | Designed |  |
+| | **VOLUME XXII — WORLD GENERATION AND UNIQUE SAVES** | | | |
+| WWL | 223. Independent world seeds | Open | Designed |  |
+| WWL | 224. Simulated prehistory | Partial | Partially implemented | Generated history and chronicle of events |
+| WWL | 225. Configurable historical depth | Open | Designed |  |
+| WWL | 226. No guaranteed identical starting experiences | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| | **VOLUME XXIII — INTERFACE, ARTWORK AND PLAYER INFORMATION** | | | |
+| WWL | 227. Preserve the original graphical direction | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| WWL | 228. Visual representation of individual differences | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| WWL | 229. Dragon artwork and animation | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| WWL | 230. Construction representation | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| WWL | 231. Archaeology interface | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| WWL | 232. Personal journal | Partial | Partially implemented | Journal: quests, people, calendar, cases, codex, bestiary, chronicle, rumours, family, deeds, letters |
+| WWL | 233. Item history interface | Partial | Partially implemented | Generated history and chronicle of events |
+| WWL | 234. Family and ancestry interface | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| WWL | 235. Military interface | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| WWL | 236. Historical and wildlife encyclopaedias | Partial | Partially implemented | Bestiary journal tab for wildlife; no historical encyclopaedia yet |
+| | **VOLUME XXIV — SIN ADMINISTRATION EXPANSION** | | | |
+| WWL | 237. Preserve all previous SIN features | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| WWL | 238. Omniscient entity inspection | Open | Designed |  |
+| WWL | 239. Hidden object inspection | Open | Designed |  |
+| WWL | 240. Historical replay | Open | Designed |  |
+| WWL | 241. Civilisation observation | Open | Designed |  |
+| WWL | 242. Military administration | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| WWL | 243. Animal and legendary creature administration | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| WWL | 244. Simulation debugging | Open | Designed |  |
+| | **VOLUME XXV — BALANCING, TESTING AND LONG-TERM VALIDATION** | | | |
+| WWL | 245. Do not confuse data definitions with implemented gameplay | Open | Designed |  |
+| WWL | 246. Secret stash acceptance test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| WWL | 247. Excavation acceptance test | Partial | Partially implemented | Treasure maps and digging strongboxes; no persistent underground layers yet |
+| WWL | 248. Legendary weapon acceptance test | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| WWL | 249. Dragon rediscovery acceptance test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| WWL | 250. Rarity acceptance test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| WWL | 251. Village warfare acceptance test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| WWL | 252. Military strategy acceptance test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| WWL | 253. Refugee civilisation acceptance test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| WWL | 254. Underground habitation acceptance test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| WWL | 255. Disability acceptance test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| WWL | 256. Knowledge secrecy acceptance test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| WWL | 257. Animal extinction acceptance test | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| WWL | 258. Long-term civilisation tests | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| WWL | 259. No unintended resurrection | Open | Designed |  |
+| WWL | 260. Consistency across all systems | Open | Designed |  |
+| | **VOLUME XXVI — DEVELOPMENT QUALITY AND COMPLETION REQUIREMENTS** | | | |
+| WWL | 261. Maintain the complete existing project | Open | Designed |  |
+| WWL | 262. Avoid disconnected placeholder systems | Open | Designed |  |
+| WWL | 263. Use complete vertical implementation chains | Open | Designed |  |
+| WWL | 264. Maintain a truthful implementation register | Open | Designed |  |
+| WWL | 265. Actual game demonstrations | Open | Designed |  |
+| WWL | 266. Maintain directly launchable gameplay | Open | Designed |  |
+| WWL | 267. Preserve reasonable player performance | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| WWL | 268. Continue extending the possibility space | Open | Designed |  |
 
 ## FREE: The Complete Freedom of Existence (supreme master expansion)
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| | **THE COMPLETE FREEDOM OF EXISTENCE** | | |
-| FREE | SUPREME MASTER EXPANSION — COMPLETE LIFE SIMULATION, SURVIVAL, CRIME, CAPTIVITY, CIVILISATION, ENVIRONMENTAL PHYSICS, PERSONAL LEGENDS, EXPLORATION AND UNRESTRICTED EMERGENT GAMEPLAY | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| | **FOUNDATIONAL DEVELOPMENT INSTRUCTIONS** | | |
-| | **VOLUME I — UNIVERSAL FREEDOM AND WORLD RULES** | | |
-| FREE | 1. The player and NPCs share the same world | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| FREE | 2. No artificial protagonist protection | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| FREE | 3. Everything has requirements | Open |  |
-| FREE | 4. Freedom does not guarantee success | Open |  |
-| FREE | 5. Ordinary life remains the foundation | Open |  |
-| FREE | 6. The world must not manufacture drama | Open |  |
-| FREE | 7. Persistent causality | Open |  |
-| | **VOLUME II — COMPLETE CRIMINAL UNDERWORLD** | | |
-| FREE | 8. Criminals are real individuals | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| FREE | 9. Criminal motivations | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| FREE | 10. Criminal organisations | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| FREE | 11. Bandit bases | Open |  |
-| FREE | 12. Bandit daily life | Open |  |
-| FREE | 13. Long-term notorious criminals | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| FREE | 14. Criminal groups affecting entire regions | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| FREE | 15. Recruitment and betrayal | Open |  |
-| FREE | 16. Robbery and theft | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| FREE | 17. Burglary and protected possessions | Open |  |
-| FREE | 18. Property destruction and destructive magic | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| FREE | 19. Crime without player involvement | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| | **VOLUME III — KIDNAPPING, CAPTIVITY, RANSOM AND RESCUE** | | |
-| FREE | 20. Genuine capture mechanics | Open |  |
-| FREE | 21. Captivity locations | Open |  |
-| FREE | 22. Long-term captivity | Open |  |
-| FREE | 23. Captive survival | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |
-| FREE | 24. Captivity with living conditions | Open |  |
-| FREE | 25. Abandoned captivity | Open |  |
-| FREE | 26. Ransom | Open |  |
-| FREE | 27. Missing-person recognition | Open |  |
-| FREE | 28. Rescue expeditions | Open |  |
-| FREE | 29. Life continues during captivity | Open |  |
-| FREE | 30. Returning after captivity | Open |  |
-| FREE | 31. Playable captivity | Open |  |
-| FREE | 32. Interrogation and cruel treatment | Open |  |
-| | **VOLUME IV — LAW, GUARDS, INVESTIGATIONS AND BOUNTY HUNTERS** | | |
-| FREE | 33. Laws vary by settlement | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| FREE | 34. Guards and law enforcement | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| FREE | 35. Witnesses | Open |  |
-| FREE | 36. Witness descriptions | Open |  |
-| FREE | 37. Genuine investigations | Open |  |
-| FREE | 38. False accusations and wrongful convictions | Open |  |
-| FREE | 39. Actual criminal records | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| FREE | 40. Bounty systems | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| FREE | 41. Independent bounty hunters | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| FREE | 42. Bounty hunters can fail | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| FREE | 43. Prison sentences and legal processes | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| FREE | 44. Corruption | Open |  |
-| | **VOLUME V — COERCION, HOSTAGES AND SOCIAL RESISTANCE** | | |
-| FREE | 45. Threats and intimidation | Open |  |
-| FREE | 46. Hostage mechanics | Open |  |
-| FREE | 47. Coerced movement | Open |  |
-| FREE | 48. Oppressive control of settlements | Open |  |
-| FREE | 49. Resistance and rebellion | Open |  |
-| FREE | 50. Vulnerability while resting | Open |  |
-| FREE | 51. Betrayal | Open |  |
-| | **VOLUME VI — COMBAT, PHYSICAL INTERACTIONS AND LASTING INJURIES** | | |
-| FREE | 52. Unarmed combat | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| FREE | 53. Environmental and animal combat | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FREE | 54. Extraordinary feats of bravery | Open |  |
-| FREE | 55. Surprise encounters | Open |  |
-| FREE | 56. Projectile and status-effect systems | Open |  |
-| FREE | 57. Physical pushing and displacement | Open |  |
-| FREE | 58. Cliffs, bridges and falling | Open |  |
-| FREE | 59. Persistent injuries | Partial | Wounds by body part, bleeding, scars, lost limbs, prosthetics |
-| FREE | 60. Permanent physical changes | Open |  |
-| FREE | 61. Prosthetics and adaptation | Partial | Wounds by body part, bleeding, scars, lost limbs, prosthetics |
-| FREE | 62. Injury treatment and magical healing | Partial | Wounds by body part, bleeding, scars, lost limbs, prosthetics |
-| | **VOLUME VII — DEATH, REMAINS, DECOMPOSITION AND PERSONAL HISTORY** | | |
-| FREE | 63. Bodies must not instantly despawn | Open |  |
-| FREE | 64. Decomposition | Open |  |
-| FREE | 65. Long-term skeletal persistence | Open |  |
-| FREE | 66. Moving remains | Open |  |
-| FREE | 67. Skeletal objects and identification | Open |  |
-| FREE | 68. Severed limbs and serious injury representation | Partial | Wounds by body part, bleeding, scars, lost limbs, prosthetics |
-| FREE | 69. Discovering your former character | Open |  |
-| FREE | 70. Generational revenge and recovery | Open |  |
-| FREE | 71. Funerals and memorials | Partial | Funerals attended by villagers; graves; no wilderness burials or excavation yet |
-| FREE | 72. Unidentified remains | Open |  |
-| FREE | 73. Respectful handling and disturbing themes | Open |  |
-| | **VOLUME VIII — REPUTATION, HEROISM, LEGENDS AND FAMOUS FAMILIES** | | |
-| FREE | 74. Fame is not a universal numerical score | Open |  |
-| FREE | 75. Local and global reputation | Open |  |
-| FREE | 76. Titles and nicknames | Open |  |
-| FREE | 77. Returning to tell your story | Open |  |
-| FREE | 78. Legendary disappearances and returns | Open |  |
-| FREE | 79. Famous family names | Partial | Family tree page, succession, inheritance, ancestors |
-| FREE | 80. Naming conventions | Open |  |
-| FREE | 81. Renowned houses | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| FREE | 82. Family disgrace | Partial | Family tree page, succession, inheritance, ancestors |
-| FREE | 83. Biographies and books about individuals | Partial | Books and libraries |
-| FREE | 84. Songs and stories | Open |  |
-| FREE | 85. Statues, monuments and celebrations | Partial | Festivals, derby, midsummer fire, longnight |
-| | **VOLUME IX — COMPLETE HOUSEHOLDS, FAMILY LIFE AND SOCIAL BEHAVIOUR** | | |
-| FREE | 86. Houses must contain genuine households | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| FREE | 87. Individual bedrooms | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| FREE | 88. Shared family meals | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| FREE | 89. Household responsibilities | Open |  |
-| FREE | 90. Personal privacy | Open |  |
-| FREE | 91. Changing clothes and private routines | Open |  |
-| FREE | 92. Adult romantic relationships | Open |  |
-| FREE | 93. Physical affection | Open |  |
-| FREE | 94. Marriage | Partial | Romance (adults only), proposals, weddings |
-| FREE | 95. Adult infidelity and relationship conflict | Open |  |
-| FREE | 96. Divorce and separation | Open |  |
-| FREE | 97. Social gatherings | Open |  |
-| | **VOLUME X — PREGNANCY, BIRTH, INFANCY AND CHILDHOOD** | | |
-| FREE | 98. Meaningful pregnancy duration | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| FREE | 99. Pregnancy as a changing biological state | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| FREE | 100. Fertility and infertility | Open |  |
-| FREE | 101. Birth | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| FREE | 102. Infancy | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| FREE | 103. Playing from birth | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| FREE | 104. Developmental milestones | Open |  |
-| FREE | 105. Caregiver transportation | Open |  |
-| FREE | 106. Learning from parents | Open |  |
-| FREE | 107. School availability | Open |  |
-| FREE | 108. Childhood hardship | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| FREE | 109. Displaced and adopted children | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| FREE | 110. Childhood identity and cultural discovery | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| FREE | 111. Adolescence and increasing independence | Open |  |
-| FREE | 112. Children becoming unpredictable adults | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| | **VOLUME XI — PHYSICAL VARIATION, HEALTH, ALLERGIES AND PERSONAL APPEARANCE** | | |
-| FREE | 113. Height and body variation | Open |  |
-| FREE | 114. Physical capabilities | Open |  |
-| FREE | 115. Rare appearance characteristics | Open |  |
-| FREE | 116. Hair growth | Open |  |
-| FREE | 117. Barbers and personal grooming | Open |  |
-| FREE | 118. Allergies | Open |  |
-| FREE | 119. Food intolerance and dietary variation | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| FREE | 120. Disease and foodborne illness | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| FREE | 121. Chronic health conditions | Partial | Illness for people; outbreaks among animals; no contagion model between people yet |
-| FREE | 122. Disabilities | Open |  |
-| | **VOLUME XII — HYGIENE, SANITATION AND EVERYDAY BODILY NEEDS** | | |
-| FREE | 123. Hunger and thirst | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |
-| FREE | 124. Urination and bowel needs | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |
-| FREE | 125. Loss of bladder or bowel control | Open |  |
-| FREE | 126. Potty training | Open |  |
-| FREE | 127. Bathing and washing | Partial | Hygiene, baths, washstand, laundry lines, barber |
-| FREE | 128. Body odour | Open |  |
-| FREE | 129. Laundry | Open |  |
-| FREE | 130. Clothing and public expectations | Open |  |
-| FREE | 131. Settlement sanitation | Open |  |
-| | **VOLUME XIII — TAVERNS, SOCIAL LIFE, MUSIC AND ENTERTAINMENT** | | |
-| FREE | 132. Taverns should feel alive | Partial | Tavern table service, rooms, dice, brawls, performing, overheard gossip |
-| FREE | 133. Actual tavern schedules | Partial | Tavern table service, rooms, dice, brawls, performing, overheard gossip |
-| FREE | 134. Renting rooms | Open |  |
-| FREE | 135. Room belongings | Open |  |
-| FREE | 136. Tavern friendships | Partial | Tavern table service, rooms, dice, brawls, performing, overheard gossip |
-| FREE | 137. Alcohol and impairment | Open |  |
-| FREE | 138. Tavern disputes and bar fights | Partial | Tavern table service, rooms, dice, brawls, performing, overheard gossip |
-| FREE | 139. Property damage and compensation | Open |  |
-| FREE | 140. Singing and musical skills | Partial | Synthesised sound effects and captions, songs |
-| FREE | 141. Dynamic tavern atmosphere | Partial | Tavern table service, rooms, dice, brawls, performing, overheard gossip |
-| FREE | 142. Campfire stories | Open |  |
-| | **VOLUME XIV — SURVIVAL EXPEDITIONS AND LONG-DISTANCE TRAVEL** | | |
-| FREE | 143. Travel should feel substantial | Open |  |
-| FREE | 144. Travelling groups | Open |  |
-| FREE | 145. Group leadership | Open |  |
-| FREE | 146. Expedition supplies | Open |  |
-| FREE | 147. Rest and sleeping | Open |  |
-| FREE | 148. Camp construction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| FREE | 149. Group meals | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| FREE | 150. Companion mortality | Open |  |
-| FREE | 151. Changing group membership | Open |  |
-| FREE | 152. Hiking and mountaineering | Partial | Horse care, trust and riding |
-| | **VOLUME XV — MASSIVE MOUNTAINS, MONASTERIES AND REMOTE CIVILISATIONS** | | |
-| FREE | 153. Monumental mountain ranges | Partial | Horse care, trust and riding |
-| FREE | 154. Vertical scale | Open |  |
-| FREE | 155. Remote monasteries | Open |  |
-| FREE | 156. Monastic life | Open |  |
-| FREE | 157. Secluded magical traditions | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| FREE | 158. Mountain settlements | Partial | Horse care, trust and riding |
-| FREE | 159. Getting stranded | Open |  |
-| | **VOLUME XVI — WEATHER, NATURAL DISASTERS AND ENVIRONMENTAL PHYSICS** | | |
-| FREE | 160. Weather must affect gameplay | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
-| FREE | 161. Regional weather systems | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
-| FREE | 162. Severe storms | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
-| FREE | 163. Wind physics | Open |  |
-| FREE | 164. Hats and movable belongings | Open |  |
-| FREE | 165. Trees falling | Open |  |
-| FREE | 166. Falling rocks | Open |  |
-| FREE | 167. Landslides | Open |  |
-| FREE | 168. Avalanches | Open |  |
-| FREE | 169. Cave collapses | Open |  |
-| FREE | 170. Tumbleweeds and loose environmental objects | Open |  |
-| FREE | 171. Temperature and exposure | Open |  |
-| FREE | 172. Seasonal preparation | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
-| | **VOLUME XVII — WATER, RIVERS, FLOODING AND HYDROLOGY** | | |
-| FREE | 173. Flowing rivers | Open |  |
-| FREE | 174. Strong and weak currents | Open |  |
-| FREE | 175. River crossings | Open |  |
-| FREE | 176. Dams and water obstruction | Open |  |
-| FREE | 177. Draining water | Open |  |
-| FREE | 178. Wells | Open |  |
-| FREE | 179. Drinking from natural sources | Open |  |
-| FREE | 180. Water purification | Open |  |
-| | **VOLUME XVIII — OCEANS, SAILING, SHIPS AND MARITIME LIFE** | | |
-| FREE | 181. Enormous explorable oceans | Open |  |
-| FREE | 182. Different vessel categories | Open |  |
-| FREE | 183. Real ship interiors | Partial | Rowboats on the river; no ships or sea |
-| FREE | 184. Ship ownership | Partial | Rowboats on the river; no ships or sea |
-| FREE | 185. Persistent cargo | Open |  |
-| FREE | 186. Cargo weight and stability | Open |  |
-| FREE | 187. Sailing controls | Partial | Rowboats on the river; no ships or sea |
-| FREE | 188. Crew management | Open |  |
-| FREE | 189. Long voyages | Open |  |
-| FREE | 190. Storms at sea | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
-| FREE | 191. Shipwrecks | Open |  |
-| FREE | 192. Hopeless situations | Open |  |
-| FREE | 193. Shipwreck remains | Open |  |
-| FREE | 194. Docks and harbours | Open |  |
-| FREE | 195. Docking fees and permissions | Open |  |
-| FREE | 196. Maritime trade | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| FREE | 197. Isolated island communities | Open |  |
-| | **VOLUME XIX — DEEP OCEANS AND UNDERWATER EXPLORATION** | | |
-| FREE | 198. Water depth | Open |  |
-| FREE | 199. Underwater lighting | Partial | Day/night lighting, lamps, fires, moon |
-| FREE | 200. Coral reefs | Open |  |
-| FREE | 201. Large marine animals | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FREE | 202. Deep-sea creatures | Open |  |
-| FREE | 203. Diving | Open |  |
-| FREE | 204. Underwater ruins | Open |  |
-| FREE | 205. Underwater habitation | Partial | Hermits build and live in their own homes out in the country with full histories (habitation.go); see CHAT-6 |
-| | **VOLUME XX — BUILDING, HOUSING AND COMPLETE CUSTOMISATION** | | |
-| FREE | 206. Build homes almost anywhere suitable | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| FREE | 207. Highly editable building systems | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| FREE | 208. Multiple floors | Open |  |
-| FREE | 209. Treehouses | Open |  |
-| FREE | 210. Treehouse expansion | Open |  |
-| FREE | 211. Furniture placement | Open |  |
-| FREE | 212. Persistent household storage | Open |  |
-| FREE | 213. Personal decoration | Open |  |
-| FREE | 214. Hiring builders | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| FREE | 215. Collaborative construction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| FREE | 216. Construction projects as real activities | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| FREE | 217. Repair and deterioration | Open |  |
-| | **VOLUME XXI — MINING, LOGGING, TOOLS AND NATURAL RESOURCES** | | |
-| FREE | 218. Mining | Open |  |
-| FREE | 219. Mineshafts | Open |  |
-| FREE | 220. Mineral scarcity | Open |  |
-| FREE | 221. Logging | Open |  |
-| FREE | 222. Forest regeneration | Open |  |
-| FREE | 223. Gathering sticks and stones | Open |  |
-| FREE | 224. Throwing objects | Open |  |
-| | **VOLUME XXII — FARMING, PLANT BREEDING, FORAGING AND FOOD PREPARATION** | | |
-| FREE | 225. Planting wherever appropriate | Partial | Gil's farm, player garden, seasonal crops, compost, haymaking; no plant breeding yet |
-| FREE | 226. Soil preparation | Open |  |
-| FREE | 227. Individual plant development | Partial | Gil's farm, player garden, seasonal crops, compost, haymaking; no plant breeding yet |
-| FREE | 228. Watering plants | Partial | Gil's farm, player garden, seasonal crops, compost, haymaking; no plant breeding yet |
-| FREE | 229. Plant breeding | Partial | Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do |
-| FREE | 230. Crossbreeding plants | Partial | Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do |
-| FREE | 231. Seed persistence | Open |  |
-| FREE | 232. Foraging | Open |  |
-| FREE | 233. Knowledge of wild plants | Partial | Gil's farm, player garden, seasonal crops, compost, haymaking; no plant breeding yet |
-| FREE | 234. Fictional altered-state plants | Partial | Gil's farm, player garden, seasonal crops, compost, haymaking; no plant breeding yet |
-| FREE | 235. Washing food | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| FREE | 236. Cooking | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| FREE | 237. Campfire cooking | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| FREE | 238. Food condition | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| FREE | 239. Food preservation | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| | **VOLUME XXIII — ANIMAL BREEDING, PETS AND WILDLIFE INTERACTION** | | |
-| FREE | 240. Preserve complete animal persistence | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FREE | 241. Domesticated animal breeding | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FREE | 242. Dog crossbreeding | Partial | Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do |
-| FREE | 243. Developing new domesticated lineages | Partial | Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do |
-| FREE | 244. Animal personalities | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FREE | 245. Animal attacks on settlements | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FREE | 246. Bears, boars and other dangerous wildlife | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FREE | 247. Insects and arachnids | Open |  |
-| FREE | 248. Insect-related hazards | Open |  |
-| | **VOLUME XXIV — ADAPTIVE VILLAGES, SECURITY AND COMMUNITY INTELLIGENCE** | | |
-| FREE | 249. Settlements must learn from experience | Open |  |
-| FREE | 250. Wooden and stone walls | Open |  |
-| FREE | 251. Guard recruitment | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| FREE | 252. Gate inspections | Open |  |
-| FREE | 253. Village identification systems | Open |  |
-| FREE | 254. Visitors and strangers | Open |  |
-| FREE | 255. Community emergencies | Open |  |
-| FREE | 256. Security evolution | Open |  |
-| | **VOLUME XXV — CLOTHING, WINTER PREPARATION AND PERSONAL ECONOMICS** | | |
-| FREE | 257. Functional clothing | Open |  |
-| FREE | 258. Seasonal outfits | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
-| FREE | 259. Clothing production | Open |  |
-| FREE | 260. Anticipating demand | Open |  |
-| FREE | 261. Generosity | Open |  |
-| FREE | 262. Clothing ownership and storage | Open |  |
-| FREE | 263. Clothing damage | Open |  |
-| | **VOLUME XXVI — FIRE, WETNESS AND ENVIRONMENTAL MATERIALS** | | |
-| FREE | 264. Fire as a genuine environmental system | Open |  |
-| FREE | 265. Burning characters | Open |  |
-| FREE | 266. Water and burning | Open |  |
-| FREE | 267. Hair and fire damage | Open |  |
-| FREE | 268. Wet clothing | Open |  |
-| FREE | 269. Wet footprints and dripping water | Open |  |
-| FREE | 270. Drying | Open |  |
-| FREE | 271. Firewood and fuel | Open |  |
-| | **VOLUME XXVII — PERCEPTION, SNEAKING, PRIVACY AND SOCIAL AWARENESS** | | |
-| FREE | 272. No omniscient NPCs | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| FREE | 273. Sneaking | Open |  |
-| FREE | 274. Restricted spaces and observation | Open |  |
-| FREE | 275. NPCs following other individuals | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| FREE | 276. Awareness of being watched | Open |  |
-| FREE | 277. Calling for attention | Open |  |
-| FREE | 278. Sound propagation | Partial | Synthesised sound effects and captions, songs |
-| FREE | 279. Unknown people and recognition | Open |  |
-| | **VOLUME XXVIII — LANGUAGES, ISOLATED CULTURES AND DISCOVERY** | | |
-| FREE | 280. Genuine language differences | Partial | Each kingdom has its own tongue; individuals have their own proficiency (the player, pilgrims, the scholar, the caravan master); a pilgrim arrives understanding little Common (TestTonguesAndThePilgrim) |
-| FREE | 281. Gradual language learning | Partial | Proficiency grows through conversation and lessons, a little at a time; at low levels only some words come through; no reading or study from books yet |
-| FREE | 282. Contextual translation | Done | Lines reveal the words you know, little words first and names always, with the same foreign word for the same word every time; unknown, a few words, some, conversational and fluent are distinct, and no single lesson makes you fluent (TestTonguesAndThePilgrim) |
-| FREE | 283. Interpreters | Partial | The scholar and the caravan master, knowing other tongues to different degrees, translate when close by, with gaps where their knowledge runs out; they don't yet help in trade, diplomacy or documents |
-| FREE | 284. Isolated communities discovering outsiders | Open |  |
-| | **VOLUME XXIX — RELIGION, CULTS, MONKS AND FORBIDDEN MAGIC** | | |
-| FREE | 285. Beliefs develop through history | Partial | Generated history and chronicle of events |
-| FREE | 286. Religious organisations | Open |  |
-| FREE | 287. Secret cults | Open |  |
-| FREE | 288. Dangerous cults and persecution | Open |  |
-| FREE | 289. Ritual magic | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| FREE | 290. Dangerous supernatural substances | Open |  |
-| FREE | 291. Magical sacrifice and cost | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| FREE | 292. Taboo survival practices | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |
-| | **VOLUME XXX — DREAMS, EMOTIONS, MEMORIES AND PSYCHOLOGICAL LIFE** | | |
-| FREE | 293. Emotional states | Open |  |
-| FREE | 294. Dreams | Open |  |
-| FREE | 295. Nightmares | Partial | Day/night lighting, lamps, fires, moon |
-| FREE | 296. Memories | Open |  |
-| FREE | 297. Grief and mourning | Open |  |
-| FREE | 298. Loneliness | Open |  |
-| FREE | 299. Bullying and social exclusion | Open |  |
-| FREE | 300. Personality development | Open |  |
-| | **VOLUME XXXI — HOMELESSNESS, POVERTY, CHARITY AND SOCIAL MOBILITY** | | |
-| FREE | 301. Homeless individuals | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| FREE | 302. Survival without a permanent home | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |
-| FREE | 303. Charitable organisations | Open |  |
-| FREE | 304. Generosity and gifts | Open |  |
-| FREE | 305. Social mobility | Open |  |
-| | **VOLUME XXXII — INVENTORY, WEIGHT, BAGS AND PHYSICAL POSSESSIONS** | | |
-| FREE | 306. Different carrying equipment | Open |  |
-| FREE | 307. Carrying weight | Open |  |
-| FREE | 308. Volume and object size | Open |  |
-| FREE | 309. Physical carrying | Open |  |
-| FREE | 310. Persistent dropped objects | Open |  |
-| FREE | 311. Personal item attachment | Open |  |
-| | **VOLUME XXXIII — DEEP MAGIC, SKILLS AND CHARACTER PROGRESSION** | | |
-| FREE | 312. Preserve the complete magical framework | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| FREE | 313. Magic categories and icons | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| FREE | 314. Ten-slot hotbar integration | Open |  |
-| FREE | 315. Skills learned through actual activity | Open |  |
-| FREE | 316. Skills have depth | Open |  |
-| FREE | 317. Knowledge requirements | Open |  |
-| FREE | 318. Creative use of magic | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| FREE | 319. Power has consequences | Open |  |
-| | **VOLUME XXXIV — CALENDAR, TIME, SEASONS AND DAILY ROUTINES** | | |
-| FREE | 320. Familiar real-world calendar | Partial | Birthdays and calendar in the journal |
-| FREE | 321. Existing save compatibility | Partial | Three slots, versioned JSON, atomic writes, backup recovery |
-| FREE | 322. Actual daily schedules | Open |  |
-| FREE | 323. Time-aware conversations | Open |  |
-| FREE | 324. Birthdays and anniversaries | Partial | Birthdays and calendar in the journal |
-| FREE | 325. Time acceleration | Open |  |
-| | **VOLUME XXXV — WORLD MAP, DISCOVERY AND NAVIGATION** | | |
-| FREE | 326. Initially incomplete world map | Partial | World map with fog of war and minimap |
-| FREE | 327. Greyed-out terrain | Open |  |
-| FREE | 328. Gradual map discovery | Partial | World map with fog of war and minimap |
-| FREE | 329. Settlement names | Open |  |
-| FREE | 330. Map knowledge from other people | Partial | World map with fog of war and minimap |
-| FREE | 331. Dynamic maps | Open |  |
-| | **VOLUME XXXVI — COMPLETE SIN ADMINISTRATION EXPANSION** | | |
-| FREE | 332. Preserve the existing SIN framework | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| FREE | 333. Omniscient world map | Partial | World map with fog of war and minimap |
-| FREE | 334. Reveal full map command | Partial | World map with fog of war and minimap |
-| FREE | 335. Entity overlay | Open |  |
-| FREE | 336. Hidden object ESP | Open |  |
-| FREE | 337. Legendary world census | Open |  |
-| FREE | 338. Rare occurrence history | Partial | Generated history and chronicle of events |
-| FREE | 339. Administrative navigation | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| FREE | 340. Rewind by seconds | Open |  |
-| FREE | 341. Rewind semantics | Open |  |
-| FREE | 342. Snapshot and event history | Partial | Generated history and chronicle of events |
-| FREE | 343. Rewind limits | Open |  |
-| FREE | 344. Timeline consistency | Open |  |
-| FREE | 345. Save management | Partial | Three slots, versioned JSON, atomic writes, backup recovery |
-| FREE | 346. Save after extraordinary circumstances | Partial | Three slots, versioned JSON, atomic writes, backup recovery |
-| FREE | 347. Population and lineage tools | Partial | Family tree page, succession, inheritance, ancestors |
-| FREE | 348. Environmental administration | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| FREE | 349. Goal and decision inspection | Open |  |
-| FREE | 350. Historical identity inspection | Open |  |
-| | **VOLUME XXXVII — ADDITIONAL ORIGINAL SYSTEMS** | | |
-| FREE | 351. Letters and correspondence | Partial | Post: letters, gifts, writing to villagers; no messenger birds yet |
-| FREE | 352. Postal networks | Partial | Post: letters, gifts, writing to villagers; no messenger birds yet |
-| FREE | 353. Lost letters | Partial | Post: letters, gifts, writing to villagers; no messenger birds yet |
-| FREE | 354. Scheduled meetings | Open |  |
-| FREE | 355. Personal promises | Open |  |
-| FREE | 356. Loans and debts | Open |  |
-| FREE | 357. Personal journals | Partial | Journal: quests, people, calendar, cases, codex, bestiary, chronicle, rumours, family, deeds, letters |
-| FREE | 358. Paintings and portraits | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| FREE | 359. Time capsules | Open |  |
-| FREE | 360. Abandoned villages reclaimed by nature | Open |  |
-| FREE | 361. Market days | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| FREE | 362. Wandering merchants | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| FREE | 363. Personal collections | Open |  |
-| FREE | 364. Competitions | Partial | Festivals, derby, midsummer fire, longnight |
-| FREE | 365. Gambling-like fictional games | Open |  |
-| FREE | 366. Storytelling professions | Open |  |
-| FREE | 367. Personal nicknames | Open |  |
-| FREE | 368. Recognisable voices and communication styles | Open |  |
-| FREE | 369. Lost pets | Partial | Strays and pets (dog, cat, fox), fetch, care |
-| FREE | 370. Animal companionship across generations | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FREE | 371. Abandoned projects | Open |  |
-| FREE | 372. Seasonal migration of communities | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
-| FREE | 373. Pilgrimages | Open |  |
-| FREE | 374. Discovering former homes | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| FREE | 375. Historical maps becoming obsolete | Open |  |
-| | **VOLUME XXXVIII — SIMULATION ARCHITECTURE AND SYSTEM INTEGRATION** | | |
-| FREE | 376. Universal entity model | Open |  |
-| FREE | 377. Shared action architecture | Open |  |
-| FREE | 378. Hierarchical NPC planning | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| FREE | 379. Competing objectives | Open |  |
-| FREE | 380. Interruptible actions | Open |  |
-| FREE | 381. Physical space | Open |  |
-| FREE | 382. Efficient vertical navigation | Open |  |
-| FREE | 383. Local simulation | Open |  |
-| FREE | 384. Distant simulation | Open |  |
-| FREE | 385. Preserve physical consequences off-screen | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| FREE | 386. Efficient population scaling | Open |  |
-| FREE | 387. Resource conservation | Open |  |
-| FREE | 388. Causal event records | Open |  |
-| FREE | 389. Knowledge boundaries | Open |  |
-| FREE | 390. Original artwork integration | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| | **VOLUME XXXIX — MANDATORY EMERGENT SCENARIO TESTING** | | |
-| FREE | 391. Long-term captivity test | Partial | Acceptance tests in TEST_REPORT.md |
-| FREE | 392. Abandoned prisoner test | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| FREE | 393. Criminal organisation test | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| FREE | 394. Bounty hunter test | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| FREE | 395. Witness and investigation test | Partial | Acceptance tests in TEST_REPORT.md |
-| FREE | 396. Historical remains test | Partial | Acceptance tests in TEST_REPORT.md |
-| FREE | 397. Famous family test | Partial | Family tree page, succession, inheritance, ancestors |
-| FREE | 398. Legendary return test | Partial | Acceptance tests in TEST_REPORT.md |
-| FREE | 399. Complete household test | Partial | Acceptance tests in TEST_REPORT.md |
-| FREE | 400. Childhood development test | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| FREE | 401. Expedition test | Partial | Acceptance tests in TEST_REPORT.md |
-| FREE | 402. Mountain exploration test | Partial | Horse care, trust and riding |
-| FREE | 403. Severe weather test | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
-| FREE | 404. River hydrology test | Partial | Acceptance tests in TEST_REPORT.md |
-| FREE | 405. Ship voyage test | Partial | Rowboats on the river; no ships or sea |
-| FREE | 406. Shipwreck test | Partial | Acceptance tests in TEST_REPORT.md |
-| FREE | 407. Treehouse construction test | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| FREE | 408. Farming and breeding test | Partial | Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do |
-| FREE | 409. Animal breeding test | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FREE | 410. Adaptive village test | Partial | Acceptance tests in TEST_REPORT.md |
-| FREE | 411. Winter economy test | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| FREE | 412. Language learning test | Partial | Acceptance tests in TEST_REPORT.md |
-| FREE | 413. Map discovery test | Partial | World map with fog of war and minimap |
-| FREE | 414. Rewind test | Partial | Acceptance tests in TEST_REPORT.md |
-| FREE | 415. Rarity frequency test | Partial | Acceptance tests in TEST_REPORT.md |
-| | **VOLUME XL — DEVELOPMENT QUALITY, PERFORMANCE AND COMPLETION** | | |
-| FREE | 416. Build real mechanics | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| FREE | 417. Complete vertical functionality | Open |  |
-| FREE | 418. Test interconnected systems | Partial | Acceptance tests in TEST_REPORT.md |
-| FREE | 419. Maintain practical performance | Open |  |
-| FREE | 420. Distinguish simulation fidelity levels | Open |  |
-| FREE | 421. Long-term testing | Partial | Acceptance tests in TEST_REPORT.md |
-| FREE | 422. Maintain an honest implementation register | Open |  |
-| FREE | 423. Provide genuine in-engine demonstrations | Open |  |
-| FREE | 424. Preserve every previous requirement | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| FREE | 425. Permanent development philosophy | Open |  |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| | **THE COMPLETE FREEDOM OF EXISTENCE** | | | |
+| FREE | SUPREME MASTER EXPANSION — COMPLETE LIFE SIMULATION, SURVIVAL, CRIME, CAPTIVITY, CIVILISATION, ENVIRONMENTAL PHYSICS, PERSONAL LEGENDS, EXPLORATION AND UNRESTRICTED EMERGENT GAMEPLAY | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| | **FOUNDATIONAL DEVELOPMENT INSTRUCTIONS** | | | |
+| | **VOLUME I — UNIVERSAL FREEDOM AND WORLD RULES** | | | |
+| FREE | 1. The player and NPCs share the same world | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| FREE | 2. No artificial protagonist protection | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| FREE | 3. Everything has requirements | Open | Designed |  |
+| FREE | 4. Freedom does not guarantee success | Open | Designed |  |
+| FREE | 5. Ordinary life remains the foundation | Open | Designed |  |
+| FREE | 6. The world must not manufacture drama | Open | Designed |  |
+| FREE | 7. Persistent causality | Open | Designed |  |
+| | **VOLUME II — COMPLETE CRIMINAL UNDERWORLD** | | | |
+| FREE | 8. Criminals are real individuals | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| FREE | 9. Criminal motivations | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| FREE | 10. Criminal organisations | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| FREE | 11. Bandit bases | Open | Designed |  |
+| FREE | 12. Bandit daily life | Open | Designed |  |
+| FREE | 13. Long-term notorious criminals | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| FREE | 14. Criminal groups affecting entire regions | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| FREE | 15. Recruitment and betrayal | Open | Designed |  |
+| FREE | 16. Robbery and theft | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| FREE | 17. Burglary and protected possessions | Open | Designed |  |
+| FREE | 18. Property destruction and destructive magic | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| FREE | 19. Crime without player involvement | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| | **VOLUME III — KIDNAPPING, CAPTIVITY, RANSOM AND RESCUE** | | | |
+| FREE | 20. Genuine capture mechanics | Open | Designed |  |
+| FREE | 21. Captivity locations | Open | Designed |  |
+| FREE | 22. Long-term captivity | Open | Designed |  |
+| FREE | 23. Captive survival | Partial | Partially implemented | Survival needs (hunger, thirst, energy, hygiene), heat |
+| FREE | 24. Captivity with living conditions | Open | Designed |  |
+| FREE | 25. Abandoned captivity | Open | Designed |  |
+| FREE | 26. Ransom | Open | Designed |  |
+| FREE | 27. Missing-person recognition | Open | Designed |  |
+| FREE | 28. Rescue expeditions | Open | Designed |  |
+| FREE | 29. Life continues during captivity | Open | Designed |  |
+| FREE | 30. Returning after captivity | Open | Designed |  |
+| FREE | 31. Playable captivity | Open | Designed |  |
+| FREE | 32. Interrogation and cruel treatment | Open | Designed |  |
+| | **VOLUME IV — LAW, GUARDS, INVESTIGATIONS AND BOUNTY HUNTERS** | | | |
+| FREE | 33. Laws vary by settlement | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| FREE | 34. Guards and law enforcement | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| FREE | 35. Witnesses | Open | Designed |  |
+| FREE | 36. Witness descriptions | Open | Designed |  |
+| FREE | 37. Genuine investigations | Open | Designed |  |
+| FREE | 38. False accusations and wrongful convictions | Open | Designed |  |
+| FREE | 39. Actual criminal records | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| FREE | 40. Bounty systems | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| FREE | 41. Independent bounty hunters | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| FREE | 42. Bounty hunters can fail | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| FREE | 43. Prison sentences and legal processes | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| FREE | 44. Corruption | Open | Designed |  |
+| | **VOLUME V — COERCION, HOSTAGES AND SOCIAL RESISTANCE** | | | |
+| FREE | 45. Threats and intimidation | Open | Designed |  |
+| FREE | 46. Hostage mechanics | Open | Designed |  |
+| FREE | 47. Coerced movement | Open | Designed |  |
+| FREE | 48. Oppressive control of settlements | Open | Designed |  |
+| FREE | 49. Resistance and rebellion | Open | Designed |  |
+| FREE | 50. Vulnerability while resting | Open | Designed |  |
+| FREE | 51. Betrayal | Open | Designed |  |
+| | **VOLUME VI — COMBAT, PHYSICAL INTERACTIONS AND LASTING INJURIES** | | | |
+| FREE | 52. Unarmed combat | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| FREE | 53. Environmental and animal combat | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FREE | 54. Extraordinary feats of bravery | Open | Designed |  |
+| FREE | 55. Surprise encounters | Open | Designed |  |
+| FREE | 56. Projectile and status-effect systems | Open | Designed |  |
+| FREE | 57. Physical pushing and displacement | Open | Designed |  |
+| FREE | 58. Cliffs, bridges and falling | Open | Designed |  |
+| FREE | 59. Persistent injuries | Partial | Partially implemented | Wounds by body part, bleeding, scars, lost limbs, prosthetics |
+| FREE | 60. Permanent physical changes | Open | Designed |  |
+| FREE | 61. Prosthetics and adaptation | Partial | Partially implemented | Wounds by body part, bleeding, scars, lost limbs, prosthetics |
+| FREE | 62. Injury treatment and magical healing | Partial | Partially implemented | Wounds by body part, bleeding, scars, lost limbs, prosthetics |
+| | **VOLUME VII — DEATH, REMAINS, DECOMPOSITION AND PERSONAL HISTORY** | | | |
+| FREE | 63. Bodies must not instantly despawn | Open | Designed |  |
+| FREE | 64. Decomposition | Open | Designed |  |
+| FREE | 65. Long-term skeletal persistence | Open | Designed |  |
+| FREE | 66. Moving remains | Open | Designed |  |
+| FREE | 67. Skeletal objects and identification | Open | Designed |  |
+| FREE | 68. Severed limbs and serious injury representation | Partial | Partially implemented | Wounds by body part, bleeding, scars, lost limbs, prosthetics |
+| FREE | 69. Discovering your former character | Open | Designed |  |
+| FREE | 70. Generational revenge and recovery | Open | Designed |  |
+| FREE | 71. Funerals and memorials | Partial | Partially implemented | Funerals attended by villagers; graves; no wilderness burials or excavation yet |
+| FREE | 72. Unidentified remains | Open | Designed |  |
+| FREE | 73. Respectful handling and disturbing themes | Open | Designed |  |
+| | **VOLUME VIII — REPUTATION, HEROISM, LEGENDS AND FAMOUS FAMILIES** | | | |
+| FREE | 74. Fame is not a universal numerical score | Open | Designed |  |
+| FREE | 75. Local and global reputation | Open | Designed |  |
+| FREE | 76. Titles and nicknames | Open | Designed |  |
+| FREE | 77. Returning to tell your story | Open | Designed |  |
+| FREE | 78. Legendary disappearances and returns | Open | Designed |  |
+| FREE | 79. Famous family names | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| FREE | 80. Naming conventions | Open | Designed |  |
+| FREE | 81. Renowned houses | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| FREE | 82. Family disgrace | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| FREE | 83. Biographies and books about individuals | Partial | Partially implemented | Books and libraries |
+| FREE | 84. Songs and stories | Open | Designed |  |
+| FREE | 85. Statues, monuments and celebrations | Partial | Partially implemented | Festivals, derby, midsummer fire, longnight |
+| | **VOLUME IX — COMPLETE HOUSEHOLDS, FAMILY LIFE AND SOCIAL BEHAVIOUR** | | | |
+| FREE | 86. Houses must contain genuine households | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| FREE | 87. Individual bedrooms | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| FREE | 88. Shared family meals | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| FREE | 89. Household responsibilities | Open | Designed |  |
+| FREE | 90. Personal privacy | Open | Designed |  |
+| FREE | 91. Changing clothes and private routines | Open | Designed |  |
+| FREE | 92. Adult romantic relationships | Open | Designed |  |
+| FREE | 93. Physical affection | Open | Designed |  |
+| FREE | 94. Marriage | Partial | Partially implemented | Romance (adults only), proposals, weddings |
+| FREE | 95. Adult infidelity and relationship conflict | Open | Designed |  |
+| FREE | 96. Divorce and separation | Open | Designed |  |
+| FREE | 97. Social gatherings | Open | Designed |  |
+| | **VOLUME X — PREGNANCY, BIRTH, INFANCY AND CHILDHOOD** | | | |
+| FREE | 98. Meaningful pregnancy duration | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| FREE | 99. Pregnancy as a changing biological state | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| FREE | 100. Fertility and infertility | Open | Designed |  |
+| FREE | 101. Birth | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| FREE | 102. Infancy | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| FREE | 103. Playing from birth | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| FREE | 104. Developmental milestones | Open | Designed |  |
+| FREE | 105. Caregiver transportation | Open | Designed |  |
+| FREE | 106. Learning from parents | Open | Designed |  |
+| FREE | 107. School availability | Open | Designed |  |
+| FREE | 108. Childhood hardship | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| FREE | 109. Displaced and adopted children | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| FREE | 110. Childhood identity and cultural discovery | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| FREE | 111. Adolescence and increasing independence | Open | Designed |  |
+| FREE | 112. Children becoming unpredictable adults | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| | **VOLUME XI — PHYSICAL VARIATION, HEALTH, ALLERGIES AND PERSONAL APPEARANCE** | | | |
+| FREE | 113. Height and body variation | Open | Designed |  |
+| FREE | 114. Physical capabilities | Open | Designed |  |
+| FREE | 115. Rare appearance characteristics | Open | Designed |  |
+| FREE | 116. Hair growth | Open | Designed |  |
+| FREE | 117. Barbers and personal grooming | Open | Designed |  |
+| FREE | 118. Allergies | Open | Designed |  |
+| FREE | 119. Food intolerance and dietary variation | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| FREE | 120. Disease and foodborne illness | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| FREE | 121. Chronic health conditions | Partial | Partially implemented | Illness for people; outbreaks among animals; no contagion model between people yet |
+| FREE | 122. Disabilities | Open | Designed |  |
+| | **VOLUME XII — HYGIENE, SANITATION AND EVERYDAY BODILY NEEDS** | | | |
+| FREE | 123. Hunger and thirst | Partial | Partially implemented | Survival needs (hunger, thirst, energy, hygiene), heat |
+| FREE | 124. Urination and bowel needs | Partial | Partially implemented | Survival needs (hunger, thirst, energy, hygiene), heat |
+| FREE | 125. Loss of bladder or bowel control | Open | Designed |  |
+| FREE | 126. Potty training | Open | Designed |  |
+| FREE | 127. Bathing and washing | Partial | Partially implemented | Hygiene, baths, washstand, laundry lines, barber |
+| FREE | 128. Body odour | Open | Designed |  |
+| FREE | 129. Laundry | Open | Designed |  |
+| FREE | 130. Clothing and public expectations | Open | Designed |  |
+| FREE | 131. Settlement sanitation | Open | Designed |  |
+| | **VOLUME XIII — TAVERNS, SOCIAL LIFE, MUSIC AND ENTERTAINMENT** | | | |
+| FREE | 132. Taverns should feel alive | Partial | Partially implemented | Tavern table service, rooms, dice, brawls, performing, overheard gossip |
+| FREE | 133. Actual tavern schedules | Partial | Partially implemented | Tavern table service, rooms, dice, brawls, performing, overheard gossip |
+| FREE | 134. Renting rooms | Open | Designed |  |
+| FREE | 135. Room belongings | Open | Designed |  |
+| FREE | 136. Tavern friendships | Partial | Partially implemented | Tavern table service, rooms, dice, brawls, performing, overheard gossip |
+| FREE | 137. Alcohol and impairment | Open | Designed |  |
+| FREE | 138. Tavern disputes and bar fights | Partial | Partially implemented | Tavern table service, rooms, dice, brawls, performing, overheard gossip |
+| FREE | 139. Property damage and compensation | Open | Designed |  |
+| FREE | 140. Singing and musical skills | Partial | Partially implemented | Synthesised sound effects and captions, songs |
+| FREE | 141. Dynamic tavern atmosphere | Partial | Partially implemented | Tavern table service, rooms, dice, brawls, performing, overheard gossip |
+| FREE | 142. Campfire stories | Open | Designed |  |
+| | **VOLUME XIV — SURVIVAL EXPEDITIONS AND LONG-DISTANCE TRAVEL** | | | |
+| FREE | 143. Travel should feel substantial | Open | Designed |  |
+| FREE | 144. Travelling groups | Open | Designed |  |
+| FREE | 145. Group leadership | Open | Designed |  |
+| FREE | 146. Expedition supplies | Open | Designed |  |
+| FREE | 147. Rest and sleeping | Open | Designed |  |
+| FREE | 148. Camp construction | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| FREE | 149. Group meals | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| FREE | 150. Companion mortality | Open | Designed |  |
+| FREE | 151. Changing group membership | Open | Designed |  |
+| FREE | 152. Hiking and mountaineering | Partial | Partially implemented | Horse care, trust and riding |
+| | **VOLUME XV — MASSIVE MOUNTAINS, MONASTERIES AND REMOTE CIVILISATIONS** | | | |
+| FREE | 153. Monumental mountain ranges | Partial | Partially implemented | Horse care, trust and riding |
+| FREE | 154. Vertical scale | Open | Designed |  |
+| FREE | 155. Remote monasteries | Open | Designed |  |
+| FREE | 156. Monastic life | Open | Designed |  |
+| FREE | 157. Secluded magical traditions | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| FREE | 158. Mountain settlements | Partial | Partially implemented | Horse care, trust and riding |
+| FREE | 159. Getting stranded | Open | Designed |  |
+| | **VOLUME XVI — WEATHER, NATURAL DISASTERS AND ENVIRONMENTAL PHYSICS** | | | |
+| FREE | 160. Weather must affect gameplay | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| FREE | 161. Regional weather systems | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| FREE | 162. Severe storms | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| FREE | 163. Wind physics | Open | Designed |  |
+| FREE | 164. Hats and movable belongings | Open | Designed |  |
+| FREE | 165. Trees falling | Open | Designed |  |
+| FREE | 166. Falling rocks | Open | Designed |  |
+| FREE | 167. Landslides | Open | Designed |  |
+| FREE | 168. Avalanches | Open | Designed |  |
+| FREE | 169. Cave collapses | Open | Designed |  |
+| FREE | 170. Tumbleweeds and loose environmental objects | Open | Designed |  |
+| FREE | 171. Temperature and exposure | Open | Designed |  |
+| FREE | 172. Seasonal preparation | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| | **VOLUME XVII — WATER, RIVERS, FLOODING AND HYDROLOGY** | | | |
+| FREE | 173. Flowing rivers | Open | Designed |  |
+| FREE | 174. Strong and weak currents | Open | Designed |  |
+| FREE | 175. River crossings | Open | Designed |  |
+| FREE | 176. Dams and water obstruction | Open | Designed |  |
+| FREE | 177. Draining water | Open | Designed |  |
+| FREE | 178. Wells | Open | Designed |  |
+| FREE | 179. Drinking from natural sources | Open | Designed |  |
+| FREE | 180. Water purification | Open | Designed |  |
+| | **VOLUME XVIII — OCEANS, SAILING, SHIPS AND MARITIME LIFE** | | | |
+| FREE | 181. Enormous explorable oceans | Open | Designed |  |
+| FREE | 182. Different vessel categories | Open | Designed |  |
+| FREE | 183. Real ship interiors | Partial | Partially implemented | Rowboats on the river; no ships or sea |
+| FREE | 184. Ship ownership | Partial | Partially implemented | Rowboats on the river; no ships or sea |
+| FREE | 185. Persistent cargo | Open | Designed |  |
+| FREE | 186. Cargo weight and stability | Open | Designed |  |
+| FREE | 187. Sailing controls | Partial | Partially implemented | Rowboats on the river; no ships or sea |
+| FREE | 188. Crew management | Open | Designed |  |
+| FREE | 189. Long voyages | Open | Designed |  |
+| FREE | 190. Storms at sea | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| FREE | 191. Shipwrecks | Open | Designed |  |
+| FREE | 192. Hopeless situations | Open | Designed |  |
+| FREE | 193. Shipwreck remains | Open | Designed |  |
+| FREE | 194. Docks and harbours | Open | Designed |  |
+| FREE | 195. Docking fees and permissions | Open | Designed |  |
+| FREE | 196. Maritime trade | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| FREE | 197. Isolated island communities | Open | Designed |  |
+| | **VOLUME XIX — DEEP OCEANS AND UNDERWATER EXPLORATION** | | | |
+| FREE | 198. Water depth | Open | Designed |  |
+| FREE | 199. Underwater lighting | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| FREE | 200. Coral reefs | Open | Designed |  |
+| FREE | 201. Large marine animals | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FREE | 202. Deep-sea creatures | Open | Designed |  |
+| FREE | 203. Diving | Open | Designed |  |
+| FREE | 204. Underwater ruins | Open | Designed |  |
+| FREE | 205. Underwater habitation | Partial | Partially implemented | Hermits build and live in their own homes out in the country with full histories (habitation.go); see CHAT-6 |
+| | **VOLUME XX — BUILDING, HOUSING AND COMPLETE CUSTOMISATION** | | | |
+| FREE | 206. Build homes almost anywhere suitable | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| FREE | 207. Highly editable building systems | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| FREE | 208. Multiple floors | Open | Designed |  |
+| FREE | 209. Treehouses | Open | Designed |  |
+| FREE | 210. Treehouse expansion | Open | Designed |  |
+| FREE | 211. Furniture placement | Open | Designed |  |
+| FREE | 212. Persistent household storage | Open | Designed |  |
+| FREE | 213. Personal decoration | Open | Designed |  |
+| FREE | 214. Hiring builders | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| FREE | 215. Collaborative construction | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| FREE | 216. Construction projects as real activities | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| FREE | 217. Repair and deterioration | Open | Designed |  |
+| | **VOLUME XXI — MINING, LOGGING, TOOLS AND NATURAL RESOURCES** | | | |
+| FREE | 218. Mining | Open | Designed |  |
+| FREE | 219. Mineshafts | Open | Designed |  |
+| FREE | 220. Mineral scarcity | Open | Designed |  |
+| FREE | 221. Logging | Open | Designed |  |
+| FREE | 222. Forest regeneration | Open | Designed |  |
+| FREE | 223. Gathering sticks and stones | Open | Designed |  |
+| FREE | 224. Throwing objects | Open | Designed |  |
+| | **VOLUME XXII — FARMING, PLANT BREEDING, FORAGING AND FOOD PREPARATION** | | | |
+| FREE | 225. Planting wherever appropriate | Partial | Partially implemented | Gil's farm, player garden, seasonal crops, compost, haymaking; no plant breeding yet |
+| FREE | 226. Soil preparation | Open | Designed |  |
+| FREE | 227. Individual plant development | Partial | Partially implemented | Gil's farm, player garden, seasonal crops, compost, haymaking; no plant breeding yet |
+| FREE | 228. Watering plants | Partial | Partially implemented | Gil's farm, player garden, seasonal crops, compost, haymaking; no plant breeding yet |
+| FREE | 229. Plant breeding | Partial | Partially implemented | Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do |
+| FREE | 230. Crossbreeding plants | Partial | Partially implemented | Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do |
+| FREE | 231. Seed persistence | Open | Designed |  |
+| FREE | 232. Foraging | Open | Designed |  |
+| FREE | 233. Knowledge of wild plants | Partial | Partially implemented | Gil's farm, player garden, seasonal crops, compost, haymaking; no plant breeding yet |
+| FREE | 234. Fictional altered-state plants | Partial | Partially implemented | Gil's farm, player garden, seasonal crops, compost, haymaking; no plant breeding yet |
+| FREE | 235. Washing food | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| FREE | 236. Cooking | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| FREE | 237. Campfire cooking | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| FREE | 238. Food condition | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| FREE | 239. Food preservation | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| | **VOLUME XXIII — ANIMAL BREEDING, PETS AND WILDLIFE INTERACTION** | | | |
+| FREE | 240. Preserve complete animal persistence | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FREE | 241. Domesticated animal breeding | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FREE | 242. Dog crossbreeding | Partial | Partially implemented | Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do |
+| FREE | 243. Developing new domesticated lineages | Partial | Partially implemented | Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do |
+| FREE | 244. Animal personalities | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FREE | 245. Animal attacks on settlements | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FREE | 246. Bears, boars and other dangerous wildlife | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FREE | 247. Insects and arachnids | Open | Designed |  |
+| FREE | 248. Insect-related hazards | Open | Designed |  |
+| | **VOLUME XXIV — ADAPTIVE VILLAGES, SECURITY AND COMMUNITY INTELLIGENCE** | | | |
+| FREE | 249. Settlements must learn from experience | Open | Designed |  |
+| FREE | 250. Wooden and stone walls | Open | Designed |  |
+| FREE | 251. Guard recruitment | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| FREE | 252. Gate inspections | Open | Designed |  |
+| FREE | 253. Village identification systems | Open | Designed |  |
+| FREE | 254. Visitors and strangers | Open | Designed |  |
+| FREE | 255. Community emergencies | Open | Designed |  |
+| FREE | 256. Security evolution | Open | Designed |  |
+| | **VOLUME XXV — CLOTHING, WINTER PREPARATION AND PERSONAL ECONOMICS** | | | |
+| FREE | 257. Functional clothing | Open | Designed |  |
+| FREE | 258. Seasonal outfits | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| FREE | 259. Clothing production | Open | Designed |  |
+| FREE | 260. Anticipating demand | Open | Designed |  |
+| FREE | 261. Generosity | Open | Designed |  |
+| FREE | 262. Clothing ownership and storage | Open | Designed |  |
+| FREE | 263. Clothing damage | Open | Designed |  |
+| | **VOLUME XXVI — FIRE, WETNESS AND ENVIRONMENTAL MATERIALS** | | | |
+| FREE | 264. Fire as a genuine environmental system | Open | Designed |  |
+| FREE | 265. Burning characters | Open | Designed |  |
+| FREE | 266. Water and burning | Open | Designed |  |
+| FREE | 267. Hair and fire damage | Open | Designed |  |
+| FREE | 268. Wet clothing | Open | Designed |  |
+| FREE | 269. Wet footprints and dripping water | Open | Designed |  |
+| FREE | 270. Drying | Open | Designed |  |
+| FREE | 271. Firewood and fuel | Open | Designed |  |
+| | **VOLUME XXVII — PERCEPTION, SNEAKING, PRIVACY AND SOCIAL AWARENESS** | | | |
+| FREE | 272. No omniscient NPCs | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| FREE | 273. Sneaking | Open | Designed |  |
+| FREE | 274. Restricted spaces and observation | Open | Designed |  |
+| FREE | 275. NPCs following other individuals | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| FREE | 276. Awareness of being watched | Open | Designed |  |
+| FREE | 277. Calling for attention | Open | Designed |  |
+| FREE | 278. Sound propagation | Partial | Partially implemented | Synthesised sound effects and captions, songs |
+| FREE | 279. Unknown people and recognition | Open | Designed |  |
+| | **VOLUME XXVIII — LANGUAGES, ISOLATED CULTURES AND DISCOVERY** | | | |
+| FREE | 280. Genuine language differences | Partial | Partially implemented | Each kingdom has its own tongue; individuals have their own proficiency (the player, pilgrims, the scholar, the caravan master); a pilgrim arrives understanding little Common (TestTonguesAndThePilgrim) |
+| FREE | 281. Gradual language learning | Partial | Partially implemented | Proficiency grows through conversation and lessons, a little at a time; at low levels only some words come through; no reading or study from books yet |
+| FREE | 282. Contextual translation | Done | Tested | Lines reveal the words you know, little words first and names always, with the same foreign word for the same word every time; unknown, a few words, some, conversational and fluent are distinct, and no single lesson makes you fluent (TestTonguesAndThePilgrim) |
+| FREE | 283. Interpreters | Partial | Partially implemented | The scholar and the caravan master, knowing other tongues to different degrees, translate when close by, with gaps where their knowledge runs out; they don't yet help in trade, diplomacy or documents |
+| FREE | 284. Isolated communities discovering outsiders | Open | Designed |  |
+| | **VOLUME XXIX — RELIGION, CULTS, MONKS AND FORBIDDEN MAGIC** | | | |
+| FREE | 285. Beliefs develop through history | Partial | Partially implemented | Generated history and chronicle of events |
+| FREE | 286. Religious organisations | Open | Designed |  |
+| FREE | 287. Secret cults | Open | Designed |  |
+| FREE | 288. Dangerous cults and persecution | Open | Designed |  |
+| FREE | 289. Ritual magic | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| FREE | 290. Dangerous supernatural substances | Open | Designed |  |
+| FREE | 291. Magical sacrifice and cost | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| FREE | 292. Taboo survival practices | Partial | Partially implemented | Survival needs (hunger, thirst, energy, hygiene), heat |
+| | **VOLUME XXX — DREAMS, EMOTIONS, MEMORIES AND PSYCHOLOGICAL LIFE** | | | |
+| FREE | 293. Emotional states | Open | Designed |  |
+| FREE | 294. Dreams | Open | Designed |  |
+| FREE | 295. Nightmares | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| FREE | 296. Memories | Open | Designed |  |
+| FREE | 297. Grief and mourning | Open | Designed |  |
+| FREE | 298. Loneliness | Open | Designed |  |
+| FREE | 299. Bullying and social exclusion | Open | Designed |  |
+| FREE | 300. Personality development | Open | Designed |  |
+| | **VOLUME XXXI — HOMELESSNESS, POVERTY, CHARITY AND SOCIAL MOBILITY** | | | |
+| FREE | 301. Homeless individuals | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| FREE | 302. Survival without a permanent home | Partial | Partially implemented | Survival needs (hunger, thirst, energy, hygiene), heat |
+| FREE | 303. Charitable organisations | Open | Designed |  |
+| FREE | 304. Generosity and gifts | Open | Designed |  |
+| FREE | 305. Social mobility | Open | Designed |  |
+| | **VOLUME XXXII — INVENTORY, WEIGHT, BAGS AND PHYSICAL POSSESSIONS** | | | |
+| FREE | 306. Different carrying equipment | Open | Designed |  |
+| FREE | 307. Carrying weight | Open | Designed |  |
+| FREE | 308. Volume and object size | Open | Designed |  |
+| FREE | 309. Physical carrying | Open | Designed |  |
+| FREE | 310. Persistent dropped objects | Open | Designed |  |
+| FREE | 311. Personal item attachment | Open | Designed |  |
+| | **VOLUME XXXIII — DEEP MAGIC, SKILLS AND CHARACTER PROGRESSION** | | | |
+| FREE | 312. Preserve the complete magical framework | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| FREE | 313. Magic categories and icons | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| FREE | 314. Ten-slot hotbar integration | Open | Designed |  |
+| FREE | 315. Skills learned through actual activity | Open | Designed |  |
+| FREE | 316. Skills have depth | Open | Designed |  |
+| FREE | 317. Knowledge requirements | Open | Designed |  |
+| FREE | 318. Creative use of magic | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| FREE | 319. Power has consequences | Open | Designed |  |
+| | **VOLUME XXXIV — CALENDAR, TIME, SEASONS AND DAILY ROUTINES** | | | |
+| FREE | 320. Familiar real-world calendar | Partial | Partially implemented | Birthdays and calendar in the journal |
+| FREE | 321. Existing save compatibility | Partial | Partially implemented | Three slots, versioned JSON, atomic writes, backup recovery |
+| FREE | 322. Actual daily schedules | Open | Designed |  |
+| FREE | 323. Time-aware conversations | Open | Designed |  |
+| FREE | 324. Birthdays and anniversaries | Partial | Partially implemented | Birthdays and calendar in the journal |
+| FREE | 325. Time acceleration | Open | Designed |  |
+| | **VOLUME XXXV — WORLD MAP, DISCOVERY AND NAVIGATION** | | | |
+| FREE | 326. Initially incomplete world map | Partial | Partially implemented | World map with fog of war and minimap |
+| FREE | 327. Greyed-out terrain | Open | Designed |  |
+| FREE | 328. Gradual map discovery | Partial | Partially implemented | World map with fog of war and minimap |
+| FREE | 329. Settlement names | Open | Designed |  |
+| FREE | 330. Map knowledge from other people | Partial | Partially implemented | World map with fog of war and minimap |
+| FREE | 331. Dynamic maps | Open | Designed |  |
+| | **VOLUME XXXVI — COMPLETE SIN ADMINISTRATION EXPANSION** | | | |
+| FREE | 332. Preserve the existing SIN framework | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| FREE | 333. Omniscient world map | Partial | Partially implemented | World map with fog of war and minimap |
+| FREE | 334. Reveal full map command | Partial | Partially implemented | World map with fog of war and minimap |
+| FREE | 335. Entity overlay | Open | Designed |  |
+| FREE | 336. Hidden object ESP | Open | Designed |  |
+| FREE | 337. Legendary world census | Open | Designed |  |
+| FREE | 338. Rare occurrence history | Partial | Partially implemented | Generated history and chronicle of events |
+| FREE | 339. Administrative navigation | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| FREE | 340. Rewind by seconds | Open | Designed |  |
+| FREE | 341. Rewind semantics | Open | Designed |  |
+| FREE | 342. Snapshot and event history | Partial | Partially implemented | Generated history and chronicle of events |
+| FREE | 343. Rewind limits | Open | Designed |  |
+| FREE | 344. Timeline consistency | Open | Designed |  |
+| FREE | 345. Save management | Partial | Partially implemented | Three slots, versioned JSON, atomic writes, backup recovery |
+| FREE | 346. Save after extraordinary circumstances | Partial | Partially implemented | Three slots, versioned JSON, atomic writes, backup recovery |
+| FREE | 347. Population and lineage tools | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| FREE | 348. Environmental administration | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| FREE | 349. Goal and decision inspection | Open | Designed |  |
+| FREE | 350. Historical identity inspection | Open | Designed |  |
+| | **VOLUME XXXVII — ADDITIONAL ORIGINAL SYSTEMS** | | | |
+| FREE | 351. Letters and correspondence | Partial | Partially implemented | Post: letters, gifts, writing to villagers; no messenger birds yet |
+| FREE | 352. Postal networks | Partial | Partially implemented | Post: letters, gifts, writing to villagers; no messenger birds yet |
+| FREE | 353. Lost letters | Partial | Partially implemented | Post: letters, gifts, writing to villagers; no messenger birds yet |
+| FREE | 354. Scheduled meetings | Open | Designed |  |
+| FREE | 355. Personal promises | Open | Designed |  |
+| FREE | 356. Loans and debts | Open | Designed |  |
+| FREE | 357. Personal journals | Partial | Partially implemented | Journal: quests, people, calendar, cases, codex, bestiary, chronicle, rumours, family, deeds, letters |
+| FREE | 358. Paintings and portraits | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| FREE | 359. Time capsules | Open | Designed |  |
+| FREE | 360. Abandoned villages reclaimed by nature | Open | Designed |  |
+| FREE | 361. Market days | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| FREE | 362. Wandering merchants | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| FREE | 363. Personal collections | Open | Designed |  |
+| FREE | 364. Competitions | Partial | Partially implemented | Festivals, derby, midsummer fire, longnight |
+| FREE | 365. Gambling-like fictional games | Open | Designed |  |
+| FREE | 366. Storytelling professions | Open | Designed |  |
+| FREE | 367. Personal nicknames | Open | Designed |  |
+| FREE | 368. Recognisable voices and communication styles | Open | Designed |  |
+| FREE | 369. Lost pets | Partial | Partially implemented | Strays and pets (dog, cat, fox), fetch, care |
+| FREE | 370. Animal companionship across generations | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FREE | 371. Abandoned projects | Open | Designed |  |
+| FREE | 372. Seasonal migration of communities | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| FREE | 373. Pilgrimages | Open | Designed |  |
+| FREE | 374. Discovering former homes | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| FREE | 375. Historical maps becoming obsolete | Open | Designed |  |
+| | **VOLUME XXXVIII — SIMULATION ARCHITECTURE AND SYSTEM INTEGRATION** | | | |
+| FREE | 376. Universal entity model | Open | Designed |  |
+| FREE | 377. Shared action architecture | Open | Designed |  |
+| FREE | 378. Hierarchical NPC planning | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| FREE | 379. Competing objectives | Open | Designed |  |
+| FREE | 380. Interruptible actions | Open | Designed |  |
+| FREE | 381. Physical space | Open | Designed |  |
+| FREE | 382. Efficient vertical navigation | Open | Designed |  |
+| FREE | 383. Local simulation | Open | Designed |  |
+| FREE | 384. Distant simulation | Open | Designed |  |
+| FREE | 385. Preserve physical consequences off-screen | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| FREE | 386. Efficient population scaling | Open | Designed |  |
+| FREE | 387. Resource conservation | Open | Designed |  |
+| FREE | 388. Causal event records | Open | Designed |  |
+| FREE | 389. Knowledge boundaries | Open | Designed |  |
+| FREE | 390. Original artwork integration | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| | **VOLUME XXXIX — MANDATORY EMERGENT SCENARIO TESTING** | | | |
+| FREE | 391. Long-term captivity test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| FREE | 392. Abandoned prisoner test | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| FREE | 393. Criminal organisation test | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| FREE | 394. Bounty hunter test | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| FREE | 395. Witness and investigation test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| FREE | 396. Historical remains test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| FREE | 397. Famous family test | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| FREE | 398. Legendary return test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| FREE | 399. Complete household test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| FREE | 400. Childhood development test | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| FREE | 401. Expedition test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| FREE | 402. Mountain exploration test | Partial | Partially implemented | Horse care, trust and riding |
+| FREE | 403. Severe weather test | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| FREE | 404. River hydrology test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| FREE | 405. Ship voyage test | Partial | Partially implemented | Rowboats on the river; no ships or sea |
+| FREE | 406. Shipwreck test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| FREE | 407. Treehouse construction test | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| FREE | 408. Farming and breeding test | Partial | Partially implemented | Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do |
+| FREE | 409. Animal breeding test | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FREE | 410. Adaptive village test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| FREE | 411. Winter economy test | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| FREE | 412. Language learning test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| FREE | 413. Map discovery test | Partial | Partially implemented | World map with fog of war and minimap |
+| FREE | 414. Rewind test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| FREE | 415. Rarity frequency test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| | **VOLUME XL — DEVELOPMENT QUALITY, PERFORMANCE AND COMPLETION** | | | |
+| FREE | 416. Build real mechanics | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| FREE | 417. Complete vertical functionality | Open | Designed |  |
+| FREE | 418. Test interconnected systems | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| FREE | 419. Maintain practical performance | Open | Designed |  |
+| FREE | 420. Distinguish simulation fidelity levels | Open | Designed |  |
+| FREE | 421. Long-term testing | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| FREE | 422. Maintain an honest implementation register | Open | Designed |  |
+| FREE | 423. Provide genuine in-engine demonstrations | Open | Designed |  |
+| FREE | 424. Preserve every previous requirement | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| FREE | 425. Permanent development philosophy | Open | Designed |  |
 
 ## BAL: Natural world balance, intelligent inhabitants and civilisation expansion
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| | **NATURAL WORLD BALANCE, INTELLIGENT INHABITANTS AND CIVILISATION EXPANSION** | | |
-| BAL | FOUNDATIONAL DIRECTIVE | Open |  |
-| | **PART I — THE NATURAL BALANCE OF EXISTENCE** | | |
-| BAL | 1. Peace is a valid world state | Open |  |
-| BAL | 2. Self-preservation | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| BAL | 3. Risk assessment | Open |  |
-| BAL | 4. Cooperation as a natural behaviour | Open |  |
-| BAL | 5. Crime requires sufficient motivation | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| BAL | 6. No random personality catastrophes | Open |  |
-| BAL | 7. Conflict avoidance | Open |  |
-| BAL | 8. Settlements should actively protect themselves | Open |  |
-| BAL | 9. Wildlife should prioritise survival | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| BAL | 10. Natural recovery | Open |  |
-| BAL | 11. Prevent cascading simulation errors | Open |  |
-| BAL | 12. Do not guarantee survival artificially | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |
-| | **PART II — CEMETERIES, GRAVEYARDS AND FORGOTTEN BURIALS** | | |
-| BAL | 13. Actual graveyards | Partial | Funerals attended by villagers; graves; no wilderness burials or excavation yet |
-| BAL | 14. Graveyards across generations | Partial | Funerals attended by villagers; graves; no wilderness burials or excavation yet |
-| BAL | 15. Makeshift graves in the wilderness | Partial | Funerals attended by villagers; graves; no wilderness burials or excavation yet |
-| BAL | 16. Grave excavation | Partial | Funerals attended by villagers; graves; no wilderness burials or excavation yet |
-| BAL | 17. Legal and cultural consequences | Open |  |
-| BAL | 18. Visiting graves | Partial | Funerals attended by villagers; graves; no wilderness burials or excavation yet |
-| BAL | 19. Forgotten graves | Partial | Funerals attended by villagers; graves; no wilderness burials or excavation yet |
-| BAL | 20. Diverse funerary traditions | Open |  |
-| BAL | 21. Actual funerals | Partial | Funerals attended by villagers; graves; no wilderness burials or excavation yet |
-| | **PART III — CONTAGIOUS ILLNESSES AND PUBLIC HEALTH** | | |
-| BAL | 22. Functional disease transmission | Partial | Illness for people; outbreaks among animals; no contagion model between people yet |
-| BAL | 23. Visible symptoms | Open |  |
-| BAL | 24. Gradual illness | Partial | Illness for people; outbreaks among animals; no contagion model between people yet |
-| BAL | 25. Community awareness | Open |  |
-| BAL | 26. Medical discovery | Open |  |
-| BAL | 27. Epidemics must be balanced | Partial | Illness for people; outbreaks among animals; no contagion model between people yet |
-| | **PART IV — HIDDEN CRIMINALS AND ORDINARY VILLAGE LIFE** | | |
-| BAL | 28. Criminals may live ordinary public lives | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| BAL | 29. Rare persistent murder mysteries | Open |  |
-| BAL | 30. Changing community behaviour | Open |  |
-| BAL | 31. Investigations may take years | Open |  |
-| BAL | 32. Avoid excessive crime generation | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| | **PART V — FOUNDING ISLAND CIVILISATIONS** | | |
-| BAL | 33. Discover uninhabited islands | Open |  |
-| BAL | 34. Establish settlements through exploration | Open |  |
-| BAL | 35. Transport settlers aboard ships | Partial | Rowboats on the river; no ships or sea |
-| BAL | 36. Voluntary participation | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| BAL | 37. Establish an initial community | Open |  |
-| BAL | 38. Generational development | Open |  |
-| BAL | 39. Descendants of settlers | Open |  |
-| BAL | 40. Cultural isolation | Open |  |
-| BAL | 41. Returning to your own civilisation | Open |  |
-| | **PART VI — RETURNING HOME AFTER LONG ABSENCES** | | |
-| BAL | 42. The world continues while you travel | Open |  |
-| BAL | 43. Ordinary changes | Open |  |
-| BAL | 44. Extraordinary changes | Open |  |
-| BAL | 45. Reunions | Open |  |
-| BAL | 46. Maintaining relationships from afar | Open |  |
-| | **PART VII — RAVENS, MESSENGERS AND REGIONAL NEWS** | | |
-| BAL | 47. Trained messenger birds | Partial | Post: letters, gifts, writing to villagers; no messenger birds yet |
-| BAL | 48. Message delivery | Open |  |
-| BAL | 49. Messenger facilities | Partial | Post: letters, gifts, writing to villagers; no messenger birds yet |
-| BAL | 50. Messages between leaders | Open |  |
-| BAL | 51. News arrives gradually | Open |  |
-| BAL | 52. Messenger uncertainty | Partial | Post: letters, gifts, writing to villagers; no messenger birds yet |
-| BAL | 53. News in taverns | Partial | Tavern table service, rooms, dice, brawls, performing, overheard gossip |
-| BAL | 54. Newspapers and public notices | Open |  |
-| | **PART VIII — LEADERSHIP, GOVERNMENT AND VISUAL AUTHORITY** | | |
-| BAL | 55. Recognisable leaders | Open |  |
-| BAL | 56. Humble leaders | Open |  |
-| BAL | 57. Leaderless communities | Open |  |
-| BAL | 58. Equality-based settlements | Open |  |
-| BAL | 59. Governmental evolution | Open |  |
-| | **PART IX — INTELLIGENCE, WISDOM AND INDIVIDUAL CAPABILITIES** | | |
-| BAL | 60. Meaningful intellectual variation | Open |  |
-| BAL | 61. Exceptionally intelligent individuals | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| BAL | 62. Individuals with poor judgement | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| BAL | 63. Wisdom and experience | Open |  |
-| BAL | 64. Education changes capabilities | Open |  |
-| | **PART X — HIRING GUARDS, COMPANIONS AND EXPEDITION MEMBERS** | | |
-| BAL | 65. Hire personal protection | Open |  |
-| BAL | 66. Recruit ordinary individuals | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| BAL | 67. Equip companions | Open |  |
-| BAL | 68. Companions retain independence | Open |  |
-| BAL | 69. Protection of employers | Open |  |
-| BAL | 70. Relationships beyond employment | Open |  |
-| | **PART XI — MULTIPLE ADULT PARTNERS AND MARRIAGE CUSTOMS** | | |
-| BAL | 71. Diverse marriage traditions | Partial | Romance (adults only), proposals, weddings |
-| BAL | 72. Individual preferences | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| BAL | 73. Existing relationship agreements | Open |  |
-| BAL | 74. Complex households | Open |  |
-| BAL | 75. Relationship conflict and cooperation | Open |  |
-| BAL | 76. Marriage ceremonies | Partial | Romance (adults only), proposals, weddings |
-| | **PART XII — PREVENTING A CONSTANTLY CHAOTIC WORLD** | | |
-| BAL | 77. Separate possibility from probability | Open |  |
-| BAL | 78. Measure event frequencies at different scales | Open |  |
-| BAL | 79. Population-adjusted testing | Partial | Acceptance tests in TEST_REPORT.md |
-| BAL | 80. Test ordinary lives | Partial | Acceptance tests in TEST_REPORT.md |
-| BAL | 81. Test peaceful communities | Partial | Acceptance tests in TEST_REPORT.md |
-| BAL | 82. Test unattended world stability | Partial | Acceptance tests in TEST_REPORT.md |
-| BAL | 83. Compare disaster frequency | Open |  |
-| BAL | 84. No player-centred disaster generation | Open |  |
-| BAL | 85. Preserve extraordinary possibilities | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| BAL | 86. Configurable world conditions | Open |  |
-| BAL | 87. SIN simulation analytics | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| BAL | 88. Genuine quality assurance | Open |  |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| | **NATURAL WORLD BALANCE, INTELLIGENT INHABITANTS AND CIVILISATION EXPANSION** | | | |
+| BAL | FOUNDATIONAL DIRECTIVE | Open | Designed |  |
+| | **PART I — THE NATURAL BALANCE OF EXISTENCE** | | | |
+| BAL | 1. Peace is a valid world state | Open | Designed |  |
+| BAL | 2. Self-preservation | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| BAL | 3. Risk assessment | Open | Designed |  |
+| BAL | 4. Cooperation as a natural behaviour | Open | Designed |  |
+| BAL | 5. Crime requires sufficient motivation | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| BAL | 6. No random personality catastrophes | Open | Designed |  |
+| BAL | 7. Conflict avoidance | Open | Designed |  |
+| BAL | 8. Settlements should actively protect themselves | Open | Designed |  |
+| BAL | 9. Wildlife should prioritise survival | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| BAL | 10. Natural recovery | Open | Designed |  |
+| BAL | 11. Prevent cascading simulation errors | Open | Designed |  |
+| BAL | 12. Do not guarantee survival artificially | Partial | Partially implemented | Survival needs (hunger, thirst, energy, hygiene), heat |
+| | **PART II — CEMETERIES, GRAVEYARDS AND FORGOTTEN BURIALS** | | | |
+| BAL | 13. Actual graveyards | Partial | Partially implemented | Funerals attended by villagers; graves; no wilderness burials or excavation yet |
+| BAL | 14. Graveyards across generations | Partial | Partially implemented | Funerals attended by villagers; graves; no wilderness burials or excavation yet |
+| BAL | 15. Makeshift graves in the wilderness | Partial | Partially implemented | Funerals attended by villagers; graves; no wilderness burials or excavation yet |
+| BAL | 16. Grave excavation | Partial | Partially implemented | Funerals attended by villagers; graves; no wilderness burials or excavation yet |
+| BAL | 17. Legal and cultural consequences | Open | Designed |  |
+| BAL | 18. Visiting graves | Partial | Partially implemented | Funerals attended by villagers; graves; no wilderness burials or excavation yet |
+| BAL | 19. Forgotten graves | Partial | Partially implemented | Funerals attended by villagers; graves; no wilderness burials or excavation yet |
+| BAL | 20. Diverse funerary traditions | Open | Designed |  |
+| BAL | 21. Actual funerals | Partial | Partially implemented | Funerals attended by villagers; graves; no wilderness burials or excavation yet |
+| | **PART III — CONTAGIOUS ILLNESSES AND PUBLIC HEALTH** | | | |
+| BAL | 22. Functional disease transmission | Partial | Partially implemented | Illness for people; outbreaks among animals; no contagion model between people yet |
+| BAL | 23. Visible symptoms | Open | Designed |  |
+| BAL | 24. Gradual illness | Partial | Partially implemented | Illness for people; outbreaks among animals; no contagion model between people yet |
+| BAL | 25. Community awareness | Open | Designed |  |
+| BAL | 26. Medical discovery | Open | Designed |  |
+| BAL | 27. Epidemics must be balanced | Partial | Partially implemented | Illness for people; outbreaks among animals; no contagion model between people yet |
+| | **PART IV — HIDDEN CRIMINALS AND ORDINARY VILLAGE LIFE** | | | |
+| BAL | 28. Criminals may live ordinary public lives | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| BAL | 29. Rare persistent murder mysteries | Open | Designed |  |
+| BAL | 30. Changing community behaviour | Open | Designed |  |
+| BAL | 31. Investigations may take years | Open | Designed |  |
+| BAL | 32. Avoid excessive crime generation | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| | **PART V — FOUNDING ISLAND CIVILISATIONS** | | | |
+| BAL | 33. Discover uninhabited islands | Open | Designed |  |
+| BAL | 34. Establish settlements through exploration | Open | Designed |  |
+| BAL | 35. Transport settlers aboard ships | Partial | Partially implemented | Rowboats on the river; no ships or sea |
+| BAL | 36. Voluntary participation | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| BAL | 37. Establish an initial community | Open | Designed |  |
+| BAL | 38. Generational development | Open | Designed |  |
+| BAL | 39. Descendants of settlers | Open | Designed |  |
+| BAL | 40. Cultural isolation | Open | Designed |  |
+| BAL | 41. Returning to your own civilisation | Open | Designed |  |
+| | **PART VI — RETURNING HOME AFTER LONG ABSENCES** | | | |
+| BAL | 42. The world continues while you travel | Open | Designed |  |
+| BAL | 43. Ordinary changes | Open | Designed |  |
+| BAL | 44. Extraordinary changes | Open | Designed |  |
+| BAL | 45. Reunions | Open | Designed |  |
+| BAL | 46. Maintaining relationships from afar | Open | Designed |  |
+| | **PART VII — RAVENS, MESSENGERS AND REGIONAL NEWS** | | | |
+| BAL | 47. Trained messenger birds | Partial | Partially implemented | Post: letters, gifts, writing to villagers; no messenger birds yet |
+| BAL | 48. Message delivery | Open | Designed |  |
+| BAL | 49. Messenger facilities | Partial | Partially implemented | Post: letters, gifts, writing to villagers; no messenger birds yet |
+| BAL | 50. Messages between leaders | Open | Designed |  |
+| BAL | 51. News arrives gradually | Open | Designed |  |
+| BAL | 52. Messenger uncertainty | Partial | Partially implemented | Post: letters, gifts, writing to villagers; no messenger birds yet |
+| BAL | 53. News in taverns | Partial | Partially implemented | Tavern table service, rooms, dice, brawls, performing, overheard gossip |
+| BAL | 54. Newspapers and public notices | Open | Designed |  |
+| | **PART VIII — LEADERSHIP, GOVERNMENT AND VISUAL AUTHORITY** | | | |
+| BAL | 55. Recognisable leaders | Open | Designed |  |
+| BAL | 56. Humble leaders | Open | Designed |  |
+| BAL | 57. Leaderless communities | Open | Designed |  |
+| BAL | 58. Equality-based settlements | Open | Designed |  |
+| BAL | 59. Governmental evolution | Open | Designed |  |
+| | **PART IX — INTELLIGENCE, WISDOM AND INDIVIDUAL CAPABILITIES** | | | |
+| BAL | 60. Meaningful intellectual variation | Open | Designed |  |
+| BAL | 61. Exceptionally intelligent individuals | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| BAL | 62. Individuals with poor judgement | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| BAL | 63. Wisdom and experience | Open | Designed |  |
+| BAL | 64. Education changes capabilities | Open | Designed |  |
+| | **PART X — HIRING GUARDS, COMPANIONS AND EXPEDITION MEMBERS** | | | |
+| BAL | 65. Hire personal protection | Open | Designed |  |
+| BAL | 66. Recruit ordinary individuals | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| BAL | 67. Equip companions | Open | Designed |  |
+| BAL | 68. Companions retain independence | Open | Designed |  |
+| BAL | 69. Protection of employers | Open | Designed |  |
+| BAL | 70. Relationships beyond employment | Open | Designed |  |
+| | **PART XI — MULTIPLE ADULT PARTNERS AND MARRIAGE CUSTOMS** | | | |
+| BAL | 71. Diverse marriage traditions | Partial | Partially implemented | Romance (adults only), proposals, weddings |
+| BAL | 72. Individual preferences | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| BAL | 73. Existing relationship agreements | Open | Designed |  |
+| BAL | 74. Complex households | Open | Designed |  |
+| BAL | 75. Relationship conflict and cooperation | Open | Designed |  |
+| BAL | 76. Marriage ceremonies | Partial | Partially implemented | Romance (adults only), proposals, weddings |
+| | **PART XII — PREVENTING A CONSTANTLY CHAOTIC WORLD** | | | |
+| BAL | 77. Separate possibility from probability | Open | Designed |  |
+| BAL | 78. Measure event frequencies at different scales | Open | Designed |  |
+| BAL | 79. Population-adjusted testing | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| BAL | 80. Test ordinary lives | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| BAL | 81. Test peaceful communities | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| BAL | 82. Test unattended world stability | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| BAL | 83. Compare disaster frequency | Open | Designed |  |
+| BAL | 84. No player-centred disaster generation | Open | Designed |  |
+| BAL | 85. Preserve extraordinary possibilities | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| BAL | 86. Configurable world conditions | Open | Designed |  |
+| BAL | 87. SIN simulation analytics | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| BAL | 88. Genuine quality assurance | Open | Designed |  |
 
 ## LEGACY: The Art of Living, Learning and Leaving a Legacy (martial arts, schools, hobbies, beauty, legacy)
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| | **THE ART OF LIVING, LEARNING AND LEAVING A LEGACY** | | |
-| LEGACY | MASTER EXPANSION — MARTIAL ARTS, FIGHTING STYLES, APPRENTICESHIPS, PERSONAL IDENTITY, NATURAL BEAUTY, CULTURAL DEVELOPMENT, DISCOVERY AND GENERATIONAL LEGACIES | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| | **SUPREME DEVELOPMENT DIRECTIVE** | | |
-| | **VOLUME I — PERMANENT WORLD SETTING RESTRICTIONS** | | |
-| LEGACY | 1. Strictly medieval fantasy forever | Done | Permanent constraint, enforced by TestStaysMedieval (scans every piece of in-game text for anachronisms); no technology tree exists |
-| LEGACY | 2. Prohibited technological development | Done | Permanent constraint, enforced by TestStaysMedieval (scans every piece of in-game text for anachronisms); no technology tree exists |
-| LEGACY | 3. Keep the physical world grounded | Done | Permanent constraint, enforced by TestStaysMedieval (scans every piece of in-game text for anachronisms); no technology tree exists |
-| LEGACY | 4. Administrative time controls remain separate | Done | SIN keeps time acceleration, rewind and snapshots as admin powers only |
-| LEGACY | 5. Medieval development without an industrial endpoint | Done | Permanent constraint, enforced by TestStaysMedieval (scans every piece of in-game text for anachronisms); no technology tree exists |
-| | **VOLUME II — COMPLETE FIGHTING STYLE SYSTEM** | | |
-| LEGACY | 6. Fighting styles must be genuine learnable disciplines | Partial | Five styles change real rules: roll cost, length and distance, guard leak, block cost and knockback, parry window, counters, damage dealt and taken, stamina and magic; no new stances or hotbar techniques yet |
-| LEGACY | 7. Multiple martial disciplines | Partial | Five disciplines: defensive unarmed or staff (Stone Root), agile sword (Willow Step), protective guard (Lantern Guard), magic-assisted blade (Ember Veil), fists (Hearth Brawling); no spear, archery, mounted, dual-wield or heavy-weapon schools yet |
-| LEGACY | 8. Every style has its own identity | Partial | Founder, origin, founding year, weapons, philosophy, lore, techniques, strengths, weaknesses, known practitioners, written record and lost techniques; no schools or derived styles yet |
-| LEGACY | 9. Example fighting style — Stone Root | Done | Rooted Stance, Turning Stone (longer parry), Stone's Answer (counter after a block that staggers), Deep Breath (wind returns faster standing ground), Unmoved (no knockback); short roll; fists or staff only |
-| LEGACY | 10. Example fighting style — Willow Step | Partial | Light Feet, Bending Reed, Cut from the Roll, Quick Hands, Willow's Dance; weak in heavy armour and wide open when winded; terrain doesn't restrict it yet; no distinct animations |
-| LEGACY | 11. Example fighting style — Lantern Guard | Partial | Steady Light, Shield Wall (folk beside you take less while you block), Lantern Bash (shove from the guard), Watchman's Composure, Last Light; hits lighter; there are no shields and watchmen don't coordinate yet |
-| LEGACY | 12. Example fighting style — Ember Veil | Done | Needs the ember affinity and a blade or staff; Warm Blade, Kindle (a charged strike sets the weapon burning, costs magic), Veil of Sparks, Ash Step, Heart of Coals; weak when drained of magic; affinity alone teaches nothing |
-| LEGACY | 13. Individual techniques | Partial | Techniques with prerequisites (proficiency), costs (wind, magic), reliability that grows with practice and falls with fatigue; no environmental limits or per-technique recovery |
-| LEGACY | 14. Active and passive techniques | Partial | Active: Lantern Bash (strike from the guard), Kindle (charged strike), Cut from the Roll; the rest passive; not on the hotbar |
-| LEGACY | 15. Fighting style mastery | Done | Nine ranks from aware of it to able to make it their own; a technique just reached comes off now and then, every time once practised |
-| LEGACY | 16. Skills versus physical capability | Partial | Proficiency is scaled by wind, health and age (an old master keeps the knowledge, loses the legs); strength (Vigor) and equipment count; no coordination stat |
-| LEGACY | 17. Fighting style compatibility | Partial | Several styles per person; you choose which to fight in, and it applies only with the weapon it suits; no combined styles |
-| LEGACY | 18. No universally superior fighting style | Partial | Each style has a real weakness in the rules (short roll, exposed when winded, lighter blows, magic-hungry, fists only); no balance tournament measured yet |
-| LEGACY | 19. Fighting styles influence NPC behaviour | Partial | Villagers who know a style block, step aside, counter and strike harder by their level and fitness; their tactical choices don't yet change with style |
-| LEGACY | 20. Distinctive fighting animations | Partial | Existing block, dodge and heavy animations, sparks and embers for the Ember Veil; no style-specific sprite sets yet |
-| | **VOLUME III — MASTERS, TEACHERS AND APPRENTICESHIPS** | | |
-| LEGACY | 21. Actual masters exist in the world | Done | Seeded at the start: the captain and the watch (Lantern Guard), the priest (Stone Root, from a fell monastery), a villager with a past on the high road (Willow Step, kept quiet), tavern regulars (Hearth Brawling) |
-| LEGACY | 22. Masters possess genuine histories | Done | Each has who taught them and how, in their own words; later practitioners come only from lessons, a parent or a friend who teaches them |
-| LEGACY | 23. Finding a teacher | Partial | Ask villagers who could teach you; family and close friends know the secret ones; a treatise for the art nobody here knows; no travelling teachers, schools or demonstrations yet |
-| LEGACY | 24. Teachers can refuse students | Done | Refusals for work, the hour, illness, distrust, your notoriety against their beliefs, missing affinity, no fee, unwillingness, once a day, too tired |
-| LEGACY | 25. Different teaching philosophies | Partial | Discipline, protection, coin, company and fire shape refusals, fees and how lessons begin; one philosophy per style rather than per teacher |
-| LEGACY | 26. Establishing trust | Done | Trust grows with lessons and more with lessons on consecutive days and sparring; how far a teacher will take you follows their trust |
-| LEGACY | 27. Structured training | Partial | Hour-long lessons, a buildable training post, sparring, real fights; cost time and wind; no study or meditation yet |
-| LEGACY | 28. Sparring | Done | Agreed bouts to a yield, practice for both, the teacher's comments after a bout with their own student |
-| LEGACY | 29. Teachers observe progress | Done | Feedback from the real state: your rank, wind, fatigue, how much the lesson took, idleness, aptitude, the next technique within reach, all they can show |
-| LEGACY | 30. Individual student aptitude | Done | Hidden aptitude per person and style, teacher quality, fitness and practice set the pace; a slow learner still gets there |
-| LEGACY | 31. Apprentices may surpass their masters | Done | The teacher notices once; generous or fond teachers are proud, others bristle and remember |
-| LEGACY | 32. Multiple teachers | Partial | Different teachers for different styles; one teacher per style; teachers don't argue philosophy yet |
-| LEGACY | 33. Teacher-student relationships | Partial | After six lessons the teacher calls you their student; affection and respect grow; no visits or funerals specific to it yet |
-| LEGACY | 34. Interrupted apprenticeships | Done | What you learnt stays; unpractised it fades after twenty days, never below three fifths of your best; the teacher remarks on it; you pick up where you left off |
-| LEGACY | 35. A master's death | Done | Students keep what they had; techniques nobody living knows are announced lost; a student keeps a fragment of the last thing they were shown, and a committed one makes working it out their ambition |
-| | **VOLUME IV — CREATING ORIGINAL FIGHTING STYLES** | | |
-| LEGACY | 36. Players can invent disciplines | Open |  |
-| LEGACY | 37. NPCs can invent disciplines | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LEGACY | 38. Functional technique creation | Open |  |
-| LEGACY | 39. Research and refinement | Open |  |
-| LEGACY | 40. Naming techniques | Open |  |
-| LEGACY | 41. Derived fighting styles | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| LEGACY | 42. Competing interpretations | Open |  |
-| LEGACY | 43. Personal signature techniques | Open |  |
-| LEGACY | 44. Secret techniques | Partial | A master can keep their art secret, owning up only to friends; no secret individual techniques yet |
-| LEGACY | 45. Rediscovering forgotten techniques | Done | Lost techniques are recorded; someone practising past what they were taught can work one out again, and it's posted and chronicled |
-| | **VOLUME V — FIGHTING SCHOOLS, MONASTERIES AND MARTIAL LINEAGES** | | |
-| LEGACY | 46. Found martial schools | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LEGACY | 47. School facilities | Open |  |
-| LEGACY | 48. Mountain monasteries | Partial | Horse care, trust and riding |
-| LEGACY | 49. Different school traditions | Open |  |
-| LEGACY | 50. School reputation | Open |  |
-| LEGACY | 51. Students travel to schools | Open |  |
-| LEGACY | 52. Graduates develop independent lives | Open |  |
-| LEGACY | 53. Founding a personal legacy | Open |  |
-| LEGACY | 54. Martial lineage records | Partial | Family tree page, succession, inheritance, ancestors |
-| LEGACY | 55. School decline | Open |  |
-| LEGACY | 56. Martial competitions | Partial | Festivals, derby, midsummer fire, longnight |
-| LEGACY | 57. Martial titles | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| | **VOLUME VI — KNOWLEDGE, LEARNING AND NATURAL TALENT** | | |
-| LEGACY | 58. Knowledge is individually possessed | Partial | Fighting arts are held person by person and die with them; other knowledge is still largely shared |
-| LEGACY | 59. Books provide knowledge, not instant mastery | Partial | Cinderhand's treatise teaches the Ember Veil's forms to the fire-touched as far as its pages go, and practice does the rest |
-| LEGACY | 60. Practical intelligence | Open |  |
-| LEGACY | 61. Exceptional natural aptitude | Partial | Hidden aptitude per fighting style (0.6 to 1.4) |
-| LEGACY | 62. Potential does not guarantee achievement | Partial | Aptitude only sets the pace; nothing comes without lessons and practice |
-| LEGACY | 63. Discovering talent | Partial | A teacher tells you after the first lesson, and now and then later, if it comes easily or hard |
-| LEGACY | 64. Teaching opportunities | Open |  |
-| LEGACY | 65. Forgetting and skill deterioration | Partial | Fighting arts fade unpractised to a floor; other skills don't yet |
-| LEGACY | 66. Libraries and knowledge preservation | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| | **VOLUME VII — HOBBIES, PREFERENCES AND PERSONAL HAPPINESS** | | |
-| LEGACY | 67. NPCs should seek happiness | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LEGACY | 68. Personal hobbies | Open |  |
-| LEGACY | 69. Favourite foods | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| LEGACY | 70. Favourite colours and clothing | Open |  |
-| LEGACY | 71. Favourite animals | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| LEGACY | 72. Favourite seasons | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
-| LEGACY | 73. Favourite locations | Open |  |
-| LEGACY | 74. Personal collections | Open |  |
-| LEGACY | 75. Hobbies change throughout life | Open |  |
-| LEGACY | 76. Shared hobbies | Open |  |
-| LEGACY | 77. Leisure should not always produce rewards | Open |  |
-| | **VOLUME VIII — CHILDHOOD FRIENDSHIPS AND HUMAN CONNECTION** | | |
-| LEGACY | 78. Persistent childhood friendships | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| LEGACY | 79. Growing apart | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LEGACY | 80. Unexpected reunions | Open |  |
-| LEGACY | 81. Inside jokes | Open |  |
-| LEGACY | 82. Personal nicknames | Open |  |
-| LEGACY | 83. Visiting friends | Open |  |
-| LEGACY | 84. Hospitality | Open |  |
-| LEGACY | 85. House guests | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| | **VOLUME IX — COMPLETE CONVERSATION EXPANSION** | | |
-| LEGACY | 86. Conversations based on actual lives | Open |  |
-| LEGACY | 87. Ask about fighting styles | Partial | "Who could teach me to fight?": villagers name who practises what and what they're like as teachers |
-| LEGACY | 88. Ask for instruction | Partial | Lessons in fighting arts and fishing; not other trades yet |
-| LEGACY | 89. Ask about memories | Open |  |
-| LEGACY | 90. Share personal experiences | Open |  |
-| LEGACY | 91. Conversation memory | Open |  |
-| LEGACY | 92. Knowing when not to talk | Open |  |
-| LEGACY | 93. Small talk | Open |  |
-| LEGACY | 94. Personal opinions | Open |  |
-| LEGACY | 95. Offline dialogue architecture | Partial | DS-style windows, HUD, dialogue, menus |
-| | **VOLUME X — HONESTY, DECEPTION AND IMPERFECT KNOWLEDGE** | | |
-| LEGACY | 96. NPCs can lie | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LEGACY | 97. NPCs can genuinely be mistaken | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LEGACY | 98. Outdated directions | Open |  |
-| LEGACY | 99. False claims of achievement | Open |  |
-| LEGACY | 100. Rumours and uncertainty | Partial | Gossip spreads knowledge; overheard rumours page |
-| LEGACY | 101. Investigating information | Open |  |
-| | **VOLUME XI — PERSONAL FEARS, DREAMS AND AMBITIONS** | | |
-| LEGACY | 102. Individual fears | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LEGACY | 103. Overcoming fears | Open |  |
-| LEGACY | 104. Dream destinations | Open |  |
-| LEGACY | 105. Personal achievements | Open |  |
-| LEGACY | 106. Homesickness | Partial | Illness for people; outbreaks among animals; no contagion model between people yet |
-| LEGACY | 107. Personal satisfaction | Open |  |
-| | **VOLUME XII — NATURAL BEAUTY AND ATMOSPHERE** | | |
-| LEGACY | 108. The world must be beautiful during ordinary life | Open |  |
-| LEGACY | 109. Fireflies | Partial | Firefly particles on summer nights; not yet tied to habitat |
-| LEGACY | 110. Northern lights | Partial | Day/night lighting, lamps, fires, moon |
-| LEGACY | 111. Eclipses | Open |  |
-| LEGACY | 112. Night skies | Partial | Day/night lighting, lamps, fires, moon |
-| LEGACY | 113. Stargazing | Open |  |
-| LEGACY | 114. Autumn | Open |  |
-| LEGACY | 115. Spring | Open |  |
-| LEGACY | 116. Winter | Open |  |
-| LEGACY | 117. Frozen lakes and rivers | Partial | The river freezes in winter; ice fishing; no ice crossing judgement yet |
-| LEGACY | 118. Morning fog | Done | River mist at dawn |
-| LEGACY | 119. Rainbows | Open |  |
-| LEGACY | 120. Distant thunderstorms | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
-| LEGACY | 121. Migrating birds | Done | Swallows, storks and cranes go south and come back, geese come for the winter, water birds leave frozen water; real numbers move between lands, and geese go over in spring and autumn |
-| LEGACY | 122. Dynamic flowers | Open |  |
-| LEGACY | 123. Cave acoustics | Open |  |
-| LEGACY | 124. Regional ambience | Open |  |
-| LEGACY | 125. Quiet environments | Open |  |
-| | **VOLUME XIII — BEAUTIFUL AND GROUNDED NATURAL LANDMARKS** | | |
-| LEGACY | 126. Ancient trees | Open |  |
-| LEGACY | 127. Tree growth | Open |  |
-| LEGACY | 128. Trees become cultural landmarks | Open |  |
-| LEGACY | 129. Waterfalls | Open |  |
-| LEGACY | 130. Enormous mountain views | Partial | Horse care, trust and riding |
-| LEGACY | 131. Natural bridges and arches | Open |  |
-| LEGACY | 132. Beautiful ordinary locations | Open |  |
-| | **VOLUME XIV — EXPLORATION AND THE UNDERGROUND WORLD** | | |
-| LEGACY | 133. Genuine natural cave networks | Open |  |
-| LEGACY | 134. Large underground systems | Open |  |
-| LEGACY | 135. Accidental discoveries through digging | Partial | Treasure maps and digging strongboxes; no persistent underground layers yet |
-| LEGACY | 136. Underground rivers | Open |  |
-| LEGACY | 137. Underground forests and vegetation | Open |  |
-| LEGACY | 138. Natural crystal formations | Open |  |
-| LEGACY | 139. Ancient sealed entrances | Open |  |
-| LEGACY | 140. Forgotten mines | Open |  |
-| LEGACY | 141. Uncertain underground discoveries | Open |  |
-| | **VOLUME XV — GROUNDED MAGICAL MYSTERIES** | | |
-| LEGACY | 142. Mystery without science fiction | Open |  |
-| LEGACY | 143. Magic-resistant regions | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LEGACY | 144. Ancient enchantments | Open |  |
-| LEGACY | 145. Unknown magical mechanisms | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LEGACY | 146. Gradual magical research | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LEGACY | 147. Magical rarity | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| | **VOLUME XVI — GENERATIONAL AMBITIONS AND UNFINISHED PROJECTS** | | |
-| LEGACY | 148. Ambitions can survive individuals | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LEGACY | 149. Family research projects | Partial | Family tree page, succession, inheritance, ancestors |
-| LEGACY | 150. Multi-generational expeditions | Open |  |
-| LEGACY | 151. Long construction projects | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| LEGACY | 152. Project abandonment | Open |  |
-| LEGACY | 153. Family obligations and freedom | Partial | Family tree page, succession, inheritance, ancestors |
-| | **VOLUME XVII — TRADITIONS, FESTIVALS AND CULTURAL MEMORY** | | |
-| LEGACY | 154. Traditions originate from actual history | Partial | Generated history and chronicle of events |
-| LEGACY | 155. Annual celebrations | Partial | Festivals, derby, midsummer fire, longnight |
-| LEGACY | 156. Harvest festivals | Partial | Gil's farm, player garden, seasonal crops, compost, haymaking; no plant breeding yet |
-| LEGACY | 157. Fishing competitions | Done | The Wend Derby (autumn), fair weigh-in against real entrants |
-| LEGACY | 158. Martial festivals | Partial | Festivals, derby, midsummer fire, longnight |
-| LEGACY | 159. Traditional dances | Open |  |
-| LEGACY | 160. Traditional clothing | Open |  |
-| LEGACY | 161. Traditions change | Open |  |
-| LEGACY | 162. Historical misunderstandings | Open |  |
-| | **VOLUME XVIII — PERSONAL POSSESSIONS, FAMILY HEIRLOOMS AND CRAFTSMANSHIP** | | |
-| LEGACY | 163. Sentimental value | Open |  |
-| LEGACY | 164. Preserving ordinary possessions | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| LEGACY | 165. Writing wills | Open |  |
-| LEGACY | 166. Borrowing possessions | Open |  |
-| LEGACY | 167. Recognisable craftsmanship | Open |  |
-| LEGACY | 168. Artisan marks | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LEGACY | 169. Personal diaries | Open |  |
-| LEGACY | 170. Commissioning portraits | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LEGACY | 171. Souvenirs | Open |  |
-| LEGACY | 172. Family recipes | Done | Family recipes arrive by post |
-| | **VOLUME XIX — ANIMAL COMPANIONSHIP AND MAGICAL FAMILIARS** | | |
-| LEGACY | 173. Animals possess individual relationships | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| LEGACY | 174. Remembering familiar routes | Open |  |
-| LEGACY | 175. Returning owners | Open |  |
-| LEGACY | 176. Animal preferences | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| LEGACY | 177. Animal play | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| LEGACY | 178. Magical familiars | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| LEGACY | 179. Familiar bonding | Open |  |
-| LEGACY | 180. Familiar inheritance | Partial | Family tree page, succession, inheritance, ancestors |
-| | **VOLUME XX — SMALL DETAILS THAT MAKE LIFE FEEL REAL** | | |
-| LEGACY | 181. Footprints | Done | Footprints in snow and mud |
-| LEGACY | 182. Overgrown pathways | Open |  |
-| LEGACY | 183. Door knocking | Open |  |
-| LEGACY | 184. Children playing | Done | Children's games |
-| LEGACY | 185. Seasonal homes | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
-| LEGACY | 186. Family reunions | Partial | Family tree page, succession, inheritance, ancestors |
-| LEGACY | 187. Time capsules | Open |  |
-| LEGACY | 188. Maintaining gardens | Open |  |
-| LEGACY | 189. Sitting and observing | Open |  |
-| LEGACY | 190. Small acts of kindness | Open |  |
-| | **VOLUME XXI — REPUTATION AND DIFFERENT HISTORICAL INTERPRETATIONS** | | |
-| LEGACY | 191. Reputation is personal and cultural | Open |  |
-| LEGACY | 192. Personal versus public legacy | Open |  |
-| LEGACY | 193. Conflicting biographies | Open |  |
-| LEGACY | 194. Correcting historical records | Open |  |
-| LEGACY | 195. Legends gradually develop | Open |  |
-| | **VOLUME XXII — HISTORICAL ERAS WITHOUT MODERNISATION** | | |
-| LEGACY | 196. Historical eras | Open |  |
-| LEGACY | 197. No predetermined civilisation timeline | Open |  |
-| LEGACY | 198. Knowledge development | Open |  |
-| LEGACY | 199. Cultural golden ages | Open |  |
-| LEGACY | 200. Recovering forgotten traditions | Open |  |
-| LEGACY | 201. Ordinary continuity | Open |  |
-| | **VOLUME XXIII — RARITY AND NATURAL WORLD BALANCING** | | |
-| LEGACY | 202. Ordinary inhabitants remain the majority | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LEGACY | 203. Fighting expertise distribution | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| LEGACY | 204. Rare martial schools | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LEGACY | 205. Extraordinary births remain rare | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| LEGACY | 206. Ordinary exploration remains ordinary | Open |  |
-| LEGACY | 207. Natural self-preservation | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| LEGACY | 208. Peaceful masters | Open |  |
-| LEGACY | 209. Ordinary happiness testing | Partial | Acceptance tests in TEST_REPORT.md |
-| LEGACY | 210. No guaranteed extraordinary encounters | Open |  |
-| | **VOLUME XXIV — INTERFACE, JOURNALS AND SIN ADMINISTRATION** | | |
-| LEGACY | 211. Fighting style interface | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| LEGACY | 212. Technique hotbar icons | Open |  |
-| LEGACY | 213. Training journal | Partial | Journal: quests, people, calendar, cases, codex, bestiary, chronicle, rumours, family, deeds, letters |
-| LEGACY | 214. Martial lineage viewer | Partial | Family tree page, succession, inheritance, ancestors |
-| LEGACY | 215. Personal journal expansion | Partial | Journal: quests, people, calendar, cases, codex, bestiary, chronicle, rumours, family, deeds, letters |
-| LEGACY | 216. SIN fighting style census | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| LEGACY | 217. SIN master finder | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| LEGACY | 218. SIN technique administration | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| LEGACY | 219. SIN personal preference inspection | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| LEGACY | 220. SIN rarity analytics | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| | **VOLUME XXV — TECHNICAL IMPLEMENTATION** | | |
-| LEGACY | 221. Shared persistent fighting style architecture | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| LEGACY | 222. Separate capability from knowledge | Open |  |
-| LEGACY | 223. Consistent combat resolution | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| LEGACY | 224. Goal-based training | Open |  |
-| LEGACY | 225. Persistent personal preferences | Open |  |
-| LEGACY | 226. Location attachment records | Open |  |
-| LEGACY | 227. Cultural transmission | Open |  |
-| LEGACY | 228. Historical object links | Open |  |
-| LEGACY | 229. Efficient environmental presentation | Open |  |
-| LEGACY | 230. Graphical integration | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LEGACY | 231. Save persistence | Partial | Three slots, versioned JSON, atomic writes, backup recovery |
-| | **VOLUME XXVI — MANDATORY FUNCTIONAL TESTS** | | |
-| LEGACY | 232. Master and student test | Partial | Acceptance tests in TEST_REPORT.md |
-| LEGACY | 233. Student surpasses teacher test | Partial | Acceptance tests in TEST_REPORT.md |
-| LEGACY | 234. Original fighting style creation test | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| LEGACY | 235. Martial lineage test | Partial | Family tree page, succession, inheritance, ancestors |
-| LEGACY | 236. Lost technique test | Partial | Acceptance tests in TEST_REPORT.md |
-| LEGACY | 237. Martial school persistence test | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LEGACY | 238. Unbiased combat test | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| LEGACY | 239. Ordinary hobby test | Partial | Acceptance tests in TEST_REPORT.md |
-| LEGACY | 240. Childhood friendship test | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| LEGACY | 241. Favourite location test | Partial | Acceptance tests in TEST_REPORT.md |
-| LEGACY | 242. Generational project test | Partial | Acceptance tests in TEST_REPORT.md |
-| LEGACY | 243. Historical tradition test | Partial | Acceptance tests in TEST_REPORT.md |
-| LEGACY | 244. Ancient tree test | Partial | Acceptance tests in TEST_REPORT.md |
-| LEGACY | 245. Conversation consistency test | Partial | Acceptance tests in TEST_REPORT.md |
-| LEGACY | 246. Underground discovery test | Partial | Acceptance tests in TEST_REPORT.md |
-| LEGACY | 247. Seasonal beauty test | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
-| LEGACY | 248. Medieval restriction test | Done | Permanent constraint, enforced by TestStaysMedieval (scans every piece of in-game text for anachronisms); no technology tree exists |
-| LEGACY | 249. Rarity test | Partial | Acceptance tests in TEST_REPORT.md |
-| LEGACY | 250. Peaceful lifetime test | Partial | Acceptance tests in TEST_REPORT.md |
-| LEGACY | 251. Long-term balance test | Partial | Acceptance tests in TEST_REPORT.md |
-| | **VOLUME XXVII — DEVELOPMENT QUALITY AND INTEGRATION** | | |
-| LEGACY | 252. Continue every previous system | Open |  |
-| LEGACY | 253. Avoid superficial implementations | Open |  |
-| LEGACY | 254. Demonstrate real functionality | Open |  |
-| LEGACY | 255. Preserve performance | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| LEGACY | 256. Maintain a truthful development register | Open |  |
-| LEGACY | 257. Preserve accessibility and enjoyment | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| LEGACY | 258. Permanent development philosophy | Open |  |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| | **THE ART OF LIVING, LEARNING AND LEAVING A LEGACY** | | | |
+| LEGACY | MASTER EXPANSION — MARTIAL ARTS, FIGHTING STYLES, APPRENTICESHIPS, PERSONAL IDENTITY, NATURAL BEAUTY, CULTURAL DEVELOPMENT, DISCOVERY AND GENERATIONAL LEGACIES | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| | **SUPREME DEVELOPMENT DIRECTIVE** | | | |
+| | **VOLUME I — PERMANENT WORLD SETTING RESTRICTIONS** | | | |
+| LEGACY | 1. Strictly medieval fantasy forever | Done | Tested | Permanent constraint, enforced by TestStaysMedieval (scans every piece of in-game text for anachronisms); no technology tree exists |
+| LEGACY | 2. Prohibited technological development | Done | Tested | Permanent constraint, enforced by TestStaysMedieval (scans every piece of in-game text for anachronisms); no technology tree exists |
+| LEGACY | 3. Keep the physical world grounded | Done | Tested | Permanent constraint, enforced by TestStaysMedieval (scans every piece of in-game text for anachronisms); no technology tree exists |
+| LEGACY | 4. Administrative time controls remain separate | Done | Functional | SIN keeps time acceleration, rewind and snapshots as admin powers only |
+| LEGACY | 5. Medieval development without an industrial endpoint | Done | Tested | Permanent constraint, enforced by TestStaysMedieval (scans every piece of in-game text for anachronisms); no technology tree exists |
+| | **VOLUME II — COMPLETE FIGHTING STYLE SYSTEM** | | | |
+| LEGACY | 6. Fighting styles must be genuine learnable disciplines | Partial | Partially implemented | Five styles change real rules: roll cost, length and distance, guard leak, block cost and knockback, parry window, counters, damage dealt and taken, stamina and magic; no new stances or hotbar techniques yet |
+| LEGACY | 7. Multiple martial disciplines | Partial | Partially implemented | Five disciplines: defensive unarmed or staff (Stone Root), agile sword (Willow Step), protective guard (Lantern Guard), magic-assisted blade (Ember Veil), fists (Hearth Brawling); no spear, archery, mounted, dual-wield or heavy-weapon schools yet |
+| LEGACY | 8. Every style has its own identity | Partial | Partially implemented | Founder, origin, founding year, weapons, philosophy, lore, techniques, strengths, weaknesses, known practitioners, written record and lost techniques; no schools or derived styles yet |
+| LEGACY | 9. Example fighting style — Stone Root | Done | Functional | Rooted Stance, Turning Stone (longer parry), Stone's Answer (counter after a block that staggers), Deep Breath (wind returns faster standing ground), Unmoved (no knockback); short roll; fists or staff only |
+| LEGACY | 10. Example fighting style — Willow Step | Partial | Partially implemented | Light Feet, Bending Reed, Cut from the Roll, Quick Hands, Willow's Dance; weak in heavy armour and wide open when winded; terrain doesn't restrict it yet; no distinct animations |
+| LEGACY | 11. Example fighting style — Lantern Guard | Partial | Partially implemented | Steady Light, Shield Wall (folk beside you take less while you block), Lantern Bash (shove from the guard), Watchman's Composure, Last Light; hits lighter; there are no shields and watchmen don't coordinate yet |
+| LEGACY | 12. Example fighting style — Ember Veil | Done | Functional | Needs the ember affinity and a blade or staff; Warm Blade, Kindle (a charged strike sets the weapon burning, costs magic), Veil of Sparks, Ash Step, Heart of Coals; weak when drained of magic; affinity alone teaches nothing |
+| LEGACY | 13. Individual techniques | Partial | Partially implemented | Techniques with prerequisites (proficiency), costs (wind, magic), reliability that grows with practice and falls with fatigue; no environmental limits or per-technique recovery |
+| LEGACY | 14. Active and passive techniques | Partial | Partially implemented | Active: Lantern Bash (strike from the guard), Kindle (charged strike), Cut from the Roll; the rest passive; not on the hotbar |
+| LEGACY | 15. Fighting style mastery | Done | Functional | Nine ranks from aware of it to able to make it their own; a technique just reached comes off now and then, every time once practised |
+| LEGACY | 16. Skills versus physical capability | Partial | Partially implemented | Proficiency is scaled by wind, health and age (an old master keeps the knowledge, loses the legs); strength (Vigor) and equipment count; no coordination stat |
+| LEGACY | 17. Fighting style compatibility | Partial | Partially implemented | Several styles per person; you choose which to fight in, and it applies only with the weapon it suits; no combined styles |
+| LEGACY | 18. No universally superior fighting style | Partial | Partially implemented | Each style has a real weakness in the rules (short roll, exposed when winded, lighter blows, magic-hungry, fists only); no balance tournament measured yet |
+| LEGACY | 19. Fighting styles influence NPC behaviour | Partial | Partially implemented | Villagers who know a style block, step aside, counter and strike harder by their level and fitness; their tactical choices don't yet change with style |
+| LEGACY | 20. Distinctive fighting animations | Partial | Partially implemented | Existing block, dodge and heavy animations, sparks and embers for the Ember Veil; no style-specific sprite sets yet |
+| | **VOLUME III — MASTERS, TEACHERS AND APPRENTICESHIPS** | | | |
+| LEGACY | 21. Actual masters exist in the world | Done | Functional | Seeded at the start: the captain and the watch (Lantern Guard), the priest (Stone Root, from a fell monastery), a villager with a past on the high road (Willow Step, kept quiet), tavern regulars (Hearth Brawling) |
+| LEGACY | 22. Masters possess genuine histories | Done | Functional | Each has who taught them and how, in their own words; later practitioners come only from lessons, a parent or a friend who teaches them |
+| LEGACY | 23. Finding a teacher | Partial | Partially implemented | Ask villagers who could teach you; family and close friends know the secret ones; a treatise for the art nobody here knows; no travelling teachers, schools or demonstrations yet |
+| LEGACY | 24. Teachers can refuse students | Done | Functional | Refusals for work, the hour, illness, distrust, your notoriety against their beliefs, missing affinity, no fee, unwillingness, once a day, too tired |
+| LEGACY | 25. Different teaching philosophies | Partial | Partially implemented | Discipline, protection, coin, company and fire shape refusals, fees and how lessons begin; one philosophy per style rather than per teacher |
+| LEGACY | 26. Establishing trust | Done | Functional | Trust grows with lessons and more with lessons on consecutive days and sparring; how far a teacher will take you follows their trust |
+| LEGACY | 27. Structured training | Partial | Partially implemented | Hour-long lessons, a buildable training post, sparring, real fights; cost time and wind; no study or meditation yet |
+| LEGACY | 28. Sparring | Done | Functional | Agreed bouts to a yield, practice for both, the teacher's comments after a bout with their own student |
+| LEGACY | 29. Teachers observe progress | Done | Functional | Feedback from the real state: your rank, wind, fatigue, how much the lesson took, idleness, aptitude, the next technique within reach, all they can show |
+| LEGACY | 30. Individual student aptitude | Done | Functional | Hidden aptitude per person and style, teacher quality, fitness and practice set the pace; a slow learner still gets there |
+| LEGACY | 31. Apprentices may surpass their masters | Done | Functional | The teacher notices once; generous or fond teachers are proud, others bristle and remember |
+| LEGACY | 32. Multiple teachers | Partial | Partially implemented | Different teachers for different styles; one teacher per style; teachers don't argue philosophy yet |
+| LEGACY | 33. Teacher-student relationships | Partial | Partially implemented | After six lessons the teacher calls you their student; affection and respect grow; no visits or funerals specific to it yet |
+| LEGACY | 34. Interrupted apprenticeships | Done | Functional | What you learnt stays; unpractised it fades after twenty days, never below three fifths of your best; the teacher remarks on it; you pick up where you left off |
+| LEGACY | 35. A master's death | Done | Functional | Students keep what they had; techniques nobody living knows are announced lost; a student keeps a fragment of the last thing they were shown, and a committed one makes working it out their ambition |
+| | **VOLUME IV — CREATING ORIGINAL FIGHTING STYLES** | | | |
+| LEGACY | 36. Players can invent disciplines | Open | Designed |  |
+| LEGACY | 37. NPCs can invent disciplines | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LEGACY | 38. Functional technique creation | Open | Designed |  |
+| LEGACY | 39. Research and refinement | Open | Designed |  |
+| LEGACY | 40. Naming techniques | Open | Designed |  |
+| LEGACY | 41. Derived fighting styles | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LEGACY | 42. Competing interpretations | Open | Designed |  |
+| LEGACY | 43. Personal signature techniques | Open | Designed |  |
+| LEGACY | 44. Secret techniques | Partial | Partially implemented | A master can keep their art secret, owning up only to friends; no secret individual techniques yet |
+| LEGACY | 45. Rediscovering forgotten techniques | Done | Functional | Lost techniques are recorded; someone practising past what they were taught can work one out again, and it's posted and chronicled |
+| | **VOLUME V — FIGHTING SCHOOLS, MONASTERIES AND MARTIAL LINEAGES** | | | |
+| LEGACY | 46. Found martial schools | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LEGACY | 47. School facilities | Open | Designed |  |
+| LEGACY | 48. Mountain monasteries | Partial | Partially implemented | Horse care, trust and riding |
+| LEGACY | 49. Different school traditions | Open | Designed |  |
+| LEGACY | 50. School reputation | Open | Designed |  |
+| LEGACY | 51. Students travel to schools | Open | Designed |  |
+| LEGACY | 52. Graduates develop independent lives | Open | Designed |  |
+| LEGACY | 53. Founding a personal legacy | Open | Designed |  |
+| LEGACY | 54. Martial lineage records | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| LEGACY | 55. School decline | Open | Designed |  |
+| LEGACY | 56. Martial competitions | Partial | Partially implemented | Festivals, derby, midsummer fire, longnight |
+| LEGACY | 57. Martial titles | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| | **VOLUME VI — KNOWLEDGE, LEARNING AND NATURAL TALENT** | | | |
+| LEGACY | 58. Knowledge is individually possessed | Partial | Partially implemented | Fighting arts are held person by person and die with them; other knowledge is still largely shared |
+| LEGACY | 59. Books provide knowledge, not instant mastery | Partial | Partially implemented | Cinderhand's treatise teaches the Ember Veil's forms to the fire-touched as far as its pages go, and practice does the rest |
+| LEGACY | 60. Practical intelligence | Open | Designed |  |
+| LEGACY | 61. Exceptional natural aptitude | Partial | Partially implemented | Hidden aptitude per fighting style (0.6 to 1.4) |
+| LEGACY | 62. Potential does not guarantee achievement | Partial | Partially implemented | Aptitude only sets the pace; nothing comes without lessons and practice |
+| LEGACY | 63. Discovering talent | Partial | Partially implemented | A teacher tells you after the first lesson, and now and then later, if it comes easily or hard |
+| LEGACY | 64. Teaching opportunities | Open | Designed |  |
+| LEGACY | 65. Forgetting and skill deterioration | Partial | Partially implemented | Fighting arts fade unpractised to a floor; other skills don't yet |
+| LEGACY | 66. Libraries and knowledge preservation | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| | **VOLUME VII — HOBBIES, PREFERENCES AND PERSONAL HAPPINESS** | | | |
+| LEGACY | 67. NPCs should seek happiness | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LEGACY | 68. Personal hobbies | Open | Designed |  |
+| LEGACY | 69. Favourite foods | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| LEGACY | 70. Favourite colours and clothing | Open | Designed |  |
+| LEGACY | 71. Favourite animals | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| LEGACY | 72. Favourite seasons | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| LEGACY | 73. Favourite locations | Open | Designed |  |
+| LEGACY | 74. Personal collections | Open | Designed |  |
+| LEGACY | 75. Hobbies change throughout life | Open | Designed |  |
+| LEGACY | 76. Shared hobbies | Open | Designed |  |
+| LEGACY | 77. Leisure should not always produce rewards | Open | Designed |  |
+| | **VOLUME VIII — CHILDHOOD FRIENDSHIPS AND HUMAN CONNECTION** | | | |
+| LEGACY | 78. Persistent childhood friendships | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| LEGACY | 79. Growing apart | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LEGACY | 80. Unexpected reunions | Open | Designed |  |
+| LEGACY | 81. Inside jokes | Open | Designed |  |
+| LEGACY | 82. Personal nicknames | Open | Designed |  |
+| LEGACY | 83. Visiting friends | Open | Designed |  |
+| LEGACY | 84. Hospitality | Open | Designed |  |
+| LEGACY | 85. House guests | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| | **VOLUME IX — COMPLETE CONVERSATION EXPANSION** | | | |
+| LEGACY | 86. Conversations based on actual lives | Open | Designed |  |
+| LEGACY | 87. Ask about fighting styles | Partial | Partially implemented | "Who could teach me to fight?": villagers name who practises what and what they're like as teachers |
+| LEGACY | 88. Ask for instruction | Partial | Partially implemented | Lessons in fighting arts and fishing; not other trades yet |
+| LEGACY | 89. Ask about memories | Open | Designed |  |
+| LEGACY | 90. Share personal experiences | Open | Designed |  |
+| LEGACY | 91. Conversation memory | Open | Designed |  |
+| LEGACY | 92. Knowing when not to talk | Open | Designed |  |
+| LEGACY | 93. Small talk | Open | Designed |  |
+| LEGACY | 94. Personal opinions | Open | Designed |  |
+| LEGACY | 95. Offline dialogue architecture | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| | **VOLUME X — HONESTY, DECEPTION AND IMPERFECT KNOWLEDGE** | | | |
+| LEGACY | 96. NPCs can lie | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LEGACY | 97. NPCs can genuinely be mistaken | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LEGACY | 98. Outdated directions | Open | Designed |  |
+| LEGACY | 99. False claims of achievement | Open | Designed |  |
+| LEGACY | 100. Rumours and uncertainty | Partial | Partially implemented | Gossip spreads knowledge; overheard rumours page |
+| LEGACY | 101. Investigating information | Open | Designed |  |
+| | **VOLUME XI — PERSONAL FEARS, DREAMS AND AMBITIONS** | | | |
+| LEGACY | 102. Individual fears | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LEGACY | 103. Overcoming fears | Open | Designed |  |
+| LEGACY | 104. Dream destinations | Open | Designed |  |
+| LEGACY | 105. Personal achievements | Open | Designed |  |
+| LEGACY | 106. Homesickness | Partial | Partially implemented | Illness for people; outbreaks among animals; no contagion model between people yet |
+| LEGACY | 107. Personal satisfaction | Open | Designed |  |
+| | **VOLUME XII — NATURAL BEAUTY AND ATMOSPHERE** | | | |
+| LEGACY | 108. The world must be beautiful during ordinary life | Open | Designed |  |
+| LEGACY | 109. Fireflies | Partial | Partially implemented | Firefly particles on summer nights; not yet tied to habitat |
+| LEGACY | 110. Northern lights | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| LEGACY | 111. Eclipses | Open | Designed |  |
+| LEGACY | 112. Night skies | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| LEGACY | 113. Stargazing | Open | Designed |  |
+| LEGACY | 114. Autumn | Open | Designed |  |
+| LEGACY | 115. Spring | Open | Designed |  |
+| LEGACY | 116. Winter | Open | Designed |  |
+| LEGACY | 117. Frozen lakes and rivers | Partial | Partially implemented | The river freezes in winter; ice fishing; no ice crossing judgement yet |
+| LEGACY | 118. Morning fog | Done | Functional | River mist at dawn |
+| LEGACY | 119. Rainbows | Open | Designed |  |
+| LEGACY | 120. Distant thunderstorms | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| LEGACY | 121. Migrating birds | Done | Functional | Swallows, storks and cranes go south and come back, geese come for the winter, water birds leave frozen water; real numbers move between lands, and geese go over in spring and autumn |
+| LEGACY | 122. Dynamic flowers | Open | Designed |  |
+| LEGACY | 123. Cave acoustics | Open | Designed |  |
+| LEGACY | 124. Regional ambience | Open | Designed |  |
+| LEGACY | 125. Quiet environments | Open | Designed |  |
+| | **VOLUME XIII — BEAUTIFUL AND GROUNDED NATURAL LANDMARKS** | | | |
+| LEGACY | 126. Ancient trees | Open | Designed |  |
+| LEGACY | 127. Tree growth | Open | Designed |  |
+| LEGACY | 128. Trees become cultural landmarks | Open | Designed |  |
+| LEGACY | 129. Waterfalls | Open | Designed |  |
+| LEGACY | 130. Enormous mountain views | Partial | Partially implemented | Horse care, trust and riding |
+| LEGACY | 131. Natural bridges and arches | Open | Designed |  |
+| LEGACY | 132. Beautiful ordinary locations | Open | Designed |  |
+| | **VOLUME XIV — EXPLORATION AND THE UNDERGROUND WORLD** | | | |
+| LEGACY | 133. Genuine natural cave networks | Open | Designed |  |
+| LEGACY | 134. Large underground systems | Open | Designed |  |
+| LEGACY | 135. Accidental discoveries through digging | Partial | Partially implemented | Treasure maps and digging strongboxes; no persistent underground layers yet |
+| LEGACY | 136. Underground rivers | Open | Designed |  |
+| LEGACY | 137. Underground forests and vegetation | Open | Designed |  |
+| LEGACY | 138. Natural crystal formations | Open | Designed |  |
+| LEGACY | 139. Ancient sealed entrances | Open | Designed |  |
+| LEGACY | 140. Forgotten mines | Open | Designed |  |
+| LEGACY | 141. Uncertain underground discoveries | Open | Designed |  |
+| | **VOLUME XV — GROUNDED MAGICAL MYSTERIES** | | | |
+| LEGACY | 142. Mystery without science fiction | Open | Designed |  |
+| LEGACY | 143. Magic-resistant regions | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LEGACY | 144. Ancient enchantments | Open | Designed |  |
+| LEGACY | 145. Unknown magical mechanisms | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LEGACY | 146. Gradual magical research | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LEGACY | 147. Magical rarity | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| | **VOLUME XVI — GENERATIONAL AMBITIONS AND UNFINISHED PROJECTS** | | | |
+| LEGACY | 148. Ambitions can survive individuals | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LEGACY | 149. Family research projects | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| LEGACY | 150. Multi-generational expeditions | Open | Designed |  |
+| LEGACY | 151. Long construction projects | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| LEGACY | 152. Project abandonment | Open | Designed |  |
+| LEGACY | 153. Family obligations and freedom | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| | **VOLUME XVII — TRADITIONS, FESTIVALS AND CULTURAL MEMORY** | | | |
+| LEGACY | 154. Traditions originate from actual history | Partial | Partially implemented | Generated history and chronicle of events |
+| LEGACY | 155. Annual celebrations | Partial | Partially implemented | Festivals, derby, midsummer fire, longnight |
+| LEGACY | 156. Harvest festivals | Partial | Partially implemented | Gil's farm, player garden, seasonal crops, compost, haymaking; no plant breeding yet |
+| LEGACY | 157. Fishing competitions | Done | Functional | The Wend Derby (autumn), fair weigh-in against real entrants |
+| LEGACY | 158. Martial festivals | Partial | Partially implemented | Festivals, derby, midsummer fire, longnight |
+| LEGACY | 159. Traditional dances | Open | Designed |  |
+| LEGACY | 160. Traditional clothing | Open | Designed |  |
+| LEGACY | 161. Traditions change | Open | Designed |  |
+| LEGACY | 162. Historical misunderstandings | Open | Designed |  |
+| | **VOLUME XVIII — PERSONAL POSSESSIONS, FAMILY HEIRLOOMS AND CRAFTSMANSHIP** | | | |
+| LEGACY | 163. Sentimental value | Open | Designed |  |
+| LEGACY | 164. Preserving ordinary possessions | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| LEGACY | 165. Writing wills | Open | Designed |  |
+| LEGACY | 166. Borrowing possessions | Open | Designed |  |
+| LEGACY | 167. Recognisable craftsmanship | Open | Designed |  |
+| LEGACY | 168. Artisan marks | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LEGACY | 169. Personal diaries | Open | Designed |  |
+| LEGACY | 170. Commissioning portraits | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LEGACY | 171. Souvenirs | Open | Designed |  |
+| LEGACY | 172. Family recipes | Done | Functional | Family recipes arrive by post |
+| | **VOLUME XIX — ANIMAL COMPANIONSHIP AND MAGICAL FAMILIARS** | | | |
+| LEGACY | 173. Animals possess individual relationships | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| LEGACY | 174. Remembering familiar routes | Open | Designed |  |
+| LEGACY | 175. Returning owners | Open | Designed |  |
+| LEGACY | 176. Animal preferences | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| LEGACY | 177. Animal play | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| LEGACY | 178. Magical familiars | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LEGACY | 179. Familiar bonding | Open | Designed |  |
+| LEGACY | 180. Familiar inheritance | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| | **VOLUME XX — SMALL DETAILS THAT MAKE LIFE FEEL REAL** | | | |
+| LEGACY | 181. Footprints | Done | Functional | Footprints in snow and mud |
+| LEGACY | 182. Overgrown pathways | Open | Designed |  |
+| LEGACY | 183. Door knocking | Open | Designed |  |
+| LEGACY | 184. Children playing | Done | Functional | Children's games |
+| LEGACY | 185. Seasonal homes | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| LEGACY | 186. Family reunions | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| LEGACY | 187. Time capsules | Open | Designed |  |
+| LEGACY | 188. Maintaining gardens | Open | Designed |  |
+| LEGACY | 189. Sitting and observing | Open | Designed |  |
+| LEGACY | 190. Small acts of kindness | Open | Designed |  |
+| | **VOLUME XXI — REPUTATION AND DIFFERENT HISTORICAL INTERPRETATIONS** | | | |
+| LEGACY | 191. Reputation is personal and cultural | Open | Designed |  |
+| LEGACY | 192. Personal versus public legacy | Open | Designed |  |
+| LEGACY | 193. Conflicting biographies | Open | Designed |  |
+| LEGACY | 194. Correcting historical records | Open | Designed |  |
+| LEGACY | 195. Legends gradually develop | Open | Designed |  |
+| | **VOLUME XXII — HISTORICAL ERAS WITHOUT MODERNISATION** | | | |
+| LEGACY | 196. Historical eras | Open | Designed |  |
+| LEGACY | 197. No predetermined civilisation timeline | Open | Designed |  |
+| LEGACY | 198. Knowledge development | Open | Designed |  |
+| LEGACY | 199. Cultural golden ages | Open | Designed |  |
+| LEGACY | 200. Recovering forgotten traditions | Open | Designed |  |
+| LEGACY | 201. Ordinary continuity | Open | Designed |  |
+| | **VOLUME XXIII — RARITY AND NATURAL WORLD BALANCING** | | | |
+| LEGACY | 202. Ordinary inhabitants remain the majority | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LEGACY | 203. Fighting expertise distribution | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LEGACY | 204. Rare martial schools | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LEGACY | 205. Extraordinary births remain rare | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| LEGACY | 206. Ordinary exploration remains ordinary | Open | Designed |  |
+| LEGACY | 207. Natural self-preservation | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| LEGACY | 208. Peaceful masters | Open | Designed |  |
+| LEGACY | 209. Ordinary happiness testing | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| LEGACY | 210. No guaranteed extraordinary encounters | Open | Designed |  |
+| | **VOLUME XXIV — INTERFACE, JOURNALS AND SIN ADMINISTRATION** | | | |
+| LEGACY | 211. Fighting style interface | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LEGACY | 212. Technique hotbar icons | Open | Designed |  |
+| LEGACY | 213. Training journal | Partial | Partially implemented | Journal: quests, people, calendar, cases, codex, bestiary, chronicle, rumours, family, deeds, letters |
+| LEGACY | 214. Martial lineage viewer | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| LEGACY | 215. Personal journal expansion | Partial | Partially implemented | Journal: quests, people, calendar, cases, codex, bestiary, chronicle, rumours, family, deeds, letters |
+| LEGACY | 216. SIN fighting style census | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| LEGACY | 217. SIN master finder | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| LEGACY | 218. SIN technique administration | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| LEGACY | 219. SIN personal preference inspection | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| LEGACY | 220. SIN rarity analytics | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| | **VOLUME XXV — TECHNICAL IMPLEMENTATION** | | | |
+| LEGACY | 221. Shared persistent fighting style architecture | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LEGACY | 222. Separate capability from knowledge | Open | Designed |  |
+| LEGACY | 223. Consistent combat resolution | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LEGACY | 224. Goal-based training | Open | Designed |  |
+| LEGACY | 225. Persistent personal preferences | Open | Designed |  |
+| LEGACY | 226. Location attachment records | Open | Designed |  |
+| LEGACY | 227. Cultural transmission | Open | Designed |  |
+| LEGACY | 228. Historical object links | Open | Designed |  |
+| LEGACY | 229. Efficient environmental presentation | Open | Designed |  |
+| LEGACY | 230. Graphical integration | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LEGACY | 231. Save persistence | Partial | Partially implemented | Three slots, versioned JSON, atomic writes, backup recovery |
+| | **VOLUME XXVI — MANDATORY FUNCTIONAL TESTS** | | | |
+| LEGACY | 232. Master and student test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| LEGACY | 233. Student surpasses teacher test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| LEGACY | 234. Original fighting style creation test | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LEGACY | 235. Martial lineage test | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| LEGACY | 236. Lost technique test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| LEGACY | 237. Martial school persistence test | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LEGACY | 238. Unbiased combat test | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LEGACY | 239. Ordinary hobby test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| LEGACY | 240. Childhood friendship test | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| LEGACY | 241. Favourite location test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| LEGACY | 242. Generational project test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| LEGACY | 243. Historical tradition test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| LEGACY | 244. Ancient tree test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| LEGACY | 245. Conversation consistency test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| LEGACY | 246. Underground discovery test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| LEGACY | 247. Seasonal beauty test | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| LEGACY | 248. Medieval restriction test | Done | Tested | Permanent constraint, enforced by TestStaysMedieval (scans every piece of in-game text for anachronisms); no technology tree exists |
+| LEGACY | 249. Rarity test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| LEGACY | 250. Peaceful lifetime test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| LEGACY | 251. Long-term balance test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| | **VOLUME XXVII — DEVELOPMENT QUALITY AND INTEGRATION** | | | |
+| LEGACY | 252. Continue every previous system | Open | Designed |  |
+| LEGACY | 253. Avoid superficial implementations | Open | Designed |  |
+| LEGACY | 254. Demonstrate real functionality | Open | Designed |  |
+| LEGACY | 255. Preserve performance | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| LEGACY | 256. Maintain a truthful development register | Open | Designed |  |
+| LEGACY | 257. Preserve accessibility and enjoyment | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| LEGACY | 258. Permanent development philosophy | Open | Designed |  |
 
 ## FISH: Complete fishing, aquatic ecosystems, animal interaction and companionship
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| | **COMPLETE FISHING, AQUATIC ECOSYSTEMS, ANIMAL INTERACTION AND COMPANIONSHIP EXPANSION** | | |
-| | **PART I — COMPLETE FISHING SYSTEM** | | |
-| FISH | 1. Fishing anywhere suitable | Partial | Any bank of the Wend, boats over deep water, holes in the ice; marsh, fen, brook and tarn waters are simulated but beyond the map; the moor's peat pools hold no fish; no sea coast in this world yet |
-| FISH | 2. Actual fish populations | Done | 19 kinds of fish live as stocks in every water (fry, young, grown, mean age, condition); rods, traps, ice holes and derby pegs take from them (fish.go) |
-| FISH | 3. Extensive fish species | Partial | 19 kinds (trout, perch, eel, salmon, pike, burbot, roach, bream, tench, carp, chub, gudgeon, minnow, grayling, sturgeon, crayfish, char, and the original glimmerdace and bogjaw); freshwater only so far |
-| FISH | 4. Species-specific characteristics | Done | Each kind: waters, temperature, depth, diet, average and greatest size, lifespan, maturity, spawning season and grounds, migration, baits, feeding hours, food value and price |
-| FISH | 5. Fishing equipment | Partial | Hand line, hazel and ash rods (reach, strain, reel speed, wear), hooks, landing net, keepnet, fish traps, a hand net for the shallows, bait tins; no floats/sinkers as separate parts, spears, crab pots or commercial nets yet |
-| FISH | 6. Crafting fishing equipment | Partial | Hand line, hazel and ash rods (reach, strain, reel speed, wear), hooks, landing net, keepnet, fish traps, a hand net for the shallows, bait tins; no floats/sinkers as separate parts, spears, crab pots or commercial nets yet |
-| FISH | 7. Fishing bait | Done | Worms, grubs, bread paste, hackled flies, minnows, gudgeon, roach, crayfish and berries; each kind of fish takes its own; consumed on the hook (a fly lasts a fish or two); chosen in the bag |
-| FISH | 8. Gathering bait naturally | Partial | Worms after rain and dug with a spade (more when wet, none when frozen), grubs from rotten bark on the woodpiles (not in winter), paste from bread, flies from fleece, little fish netted from the shallows out of the real stock; no bait sellers yet |
-| FISH | 9. Bait condition | Partial | Live bait keeps in a bait tin and holds 60; loose, a pocketful of 10 that dries out and dies within days; paste sours in a day or two; spoiled bait turns to spoiled food; no bait merchants yet |
-| FISH | 10. Actual casting | Partial | The float lands where your cast reaches: further out (into the deep) with practice, from any bank, a boat or a hole in the ice; line and float drawn on the water. No current, snags or tackle quality yet |
-| FISH | 11. Waiting for fish | Partial | A cast waits; some bite fast, some never: nothing is guaranteed |
-| FISH | 12. Fish behaviour | Partial | Takes depend on numbers, condition, light, season, rain, bright days, depth, ice and bait; no reaction to disturbance yet |
-| FISH | 13. Bites and reeling | Done | Float dips: strike within a moment; then reel against line tension while the fish runs and tires, by its kind and size; lines snap (sooner on a worn rod or a hand line), hooks are thrown, runs break free, big fish flap off without a landing net; your stamina; a Simple option plays it for you |
-| FISH | 14. Fish sizes | Done | Weights come from the stock's mean age and condition: hard-fished water gives younger, smaller fish; bests recorded in the bestiary |
-| FISH | 15. Legendary fish | Done | The Old King of the Wend: one persistent fish, gone once caught |
-| FISH | 16. Fishing skill | Partial | Fishing skill grows by practice: longer casts, more bites, fewer lost fish; NPC fishers learn from their own catches by reach, not a shared skill yet |
-| FISH | 17. Fishing teachers | Partial | The village fisher, once a friend, teaches a little each day: practice, and tips on the kinds they've landed often enough (their knowledge comes from their own catches); parents don't teach children yet |
-| FISH | 18. Weather and seasonal effects | Partial | Per kind: season, dawn and dusk, rain, bright summer days, ice; no wind, clarity, water level or tides yet |
-| FISH | 19. Visible aquatic activity | Partial | Fish shadows in clear shallows by day, as many as the water holds (none in the deep, at night or in rain); rises follow the surface-feeders; glimmerdace glow at night by their numbers; no jumping or chasing yet |
-| FISH | 20. Fishing from boats | Partial | Rowboats reach the deep water and its fish; no ships or expeditions |
-| FISH | 21. Commercial fishing | Partial | The village fisher sells real catches to the tavern; no boats, crews, markets or exports yet |
-| FISH | 22. Overfishing | Partial | Catches thin the stocks; fishers track catches by reach, move to better water, put small fish back, and close the worst-fished reach for the spawning with a notice; no fish farms yet |
-| FISH | 23. Fish reproduction | Done | Spawning seasons and grounds, fry and young, maturity, mortality; salmon and sturgeon run from the sea, eels go down to it; felled banks and hard winters spoil spawning |
-| FISH | 24. Fish farming | Partial | Stew ponds the player digs near the river and stocks from the keepnet: natural spawning, feeding, crowding and foul water with sickness, predation within the pond, harvesting by rod or net; limited by what the pond can raise. NPCs don't keep ponds yet |
-| FISH | 25. Keeping fish at home | Done | A fish tub at home keeps up to four small fish as individuals (kind, weight, day in); they need feeding every day or two and big fish pine and die; take one out to let it go; the stew pond for bigger fish |
-| FISH | 26. Live capture and release | Done | Fish stay alive in the keepnet for a while and can be let go at the water; derby anglers put back all but their best; released fish rejoin that reach |
-| FISH | 27. Preparing caught fish | Partial | Eaten raw or cooked at a campfire (grilled trout, fried fish, crayfish tails, smoked eel), sold, kept in a pantry, spoiling by season; not yet used as bait |
-| FISH | 28. Fishing competitions | Done | The Wend Derby |
-| FISH | 29. Fishing journals | Done | Bestiary fish pages: landed, released and lost, best weight with where and when, baits and hours that worked; unknown kinds stay locked |
-| FISH | 30. Unusual catches | Done | A handful of real things lie on each world's riverbed (and only those); a cast near one may snag it once, then it's gone; nearly every cast is fish or nothing |
-| | **PART II — COMPLETE ANIMAL INTERACTION** | | |
-| FISH | 31. Animals are individuals | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 32. Petting animals | Partial | Pets and strays can be petted; trust gates it; no defensive reactions yet |
-| FISH | 33. Animals can refuse affection | Partial | Pets and strays can be petted; trust gates it; no defensive reactions yet |
-| FISH | 34. Animal body language | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 35. Friendly animals | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 36. Hostile and fearful animals | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 37. Individual relationships | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| FISH | 38. Building trust | Partial | Pets and strays can be petted; trust gates it; no defensive reactions yet |
-| FISH | 39. Animal memory | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 40. Feeding animals | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 41. Playing with animals | Partial | Fetch with dogs |
-| FISH | 42. Grooming animals | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 43. Animals seeking attention | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 44. Animal sleeping behaviour | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 45. Stray animals | Done | Strays (dog, cat, fox) earn trust with feeding and can be adopted |
-| FISH | 46. Lost pets | Partial | Strays and pets (dog, cat, fox), fetch, care |
-| FISH | 47. Animal adoption | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 48. Animal training | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 49. Naming animals | Done | Tamed pets are named; farm animals have names on the herdbook |
-| FISH | 50. Animal independence | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| | **PART III — WILD ANIMALS AND HUMAN RELATIONSHIPS** | | |
-| FISH | 51. Wild animals remain wild | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 52. Habituation versus domestication | Partial | Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do |
-| FISH | 53. Respecting animal territory | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 54. Animal parents | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 55. Injured animals | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 56. Wildlife rehabilitation | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 57. Rare animal friendships | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 58. Dragons and legendary creatures | Open |  |
-| | **PART IV — ANIMAL OWNERSHIP, BREEDING AND PROFESSIONS** | | |
-| FISH | 59. Animal breeders | Partial | Farm animal lines with inherited traits; no breeds or crossbreeds yet |
-| FISH | 60. Mixed-breed animals | Partial | Farm animal lines with inherited traits; no breeds or crossbreeds yet |
-| FISH | 61. Animal shops and markets | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 62. Veterinary professions | Open |  |
-| FISH | 63. Animal handlers | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 64. Animals and families | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 65. Animal inheritance | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 66. Animal grief and separation | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| | **PART V — GRAPHICS, SOUND AND ATMOSPHERE** | | |
-| FISH | 67. Original animal artwork | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 68. Fishing animations | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
-| FISH | 69. Petting animations | Open |  |
-| FISH | 70. Natural sounds | Partial | Synthesised sound effects and captions, songs |
-| FISH | 71. Peaceful fishing atmosphere | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
-| | **PART VI — BALANCING AND SIMULATION TESTING** | | |
-| FISH | 72. Normal animal behaviour | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 73. Sustainable fish populations | Done | 100- and 1,000-year runs with and without fishing pressure (TestFishStocksPersist, TestOverfishingAndRecovery, ECOSYSTEM_REPORT.md) |
-| FISH | 74. Meaningful fishing difficulty | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
-| FISH | 75. Animal relationship test | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 76. Hostile animal interaction test | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 77. Fishing persistence test | Done | TestCatchTakesFromWater, TestFishSaveLoad, TestSturgeonCanBeLost |
-| FISH | 78. Animal lifetime test | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FISH | 79. NPC fishing test | Done | Fishers, derby anglers, ice holes and traps fish the same stocks (TestWendDerby, TestFishersRestAPoorReach, TestFishTrap) |
-| FISH | 80. SIN administration | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| FISH | 81. Full integration | Open |  |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| | **COMPLETE FISHING, AQUATIC ECOSYSTEMS, ANIMAL INTERACTION AND COMPANIONSHIP EXPANSION** | | | |
+| | **PART I — COMPLETE FISHING SYSTEM** | | | |
+| FISH | 1. Fishing anywhere suitable | Partial | Partially implemented | Any bank of the Wend, boats over deep water, holes in the ice; marsh, fen, brook and tarn waters are simulated but beyond the map; the moor's peat pools hold no fish; no sea coast in this world yet |
+| FISH | 2. Actual fish populations | Done | Functional | 19 kinds of fish live as stocks in every water (fry, young, grown, mean age, condition); rods, traps, ice holes and derby pegs take from them (fish.go) |
+| FISH | 3. Extensive fish species | Partial | Partially implemented | 19 kinds (trout, perch, eel, salmon, pike, burbot, roach, bream, tench, carp, chub, gudgeon, minnow, grayling, sturgeon, crayfish, char, and the original glimmerdace and bogjaw); freshwater only so far |
+| FISH | 4. Species-specific characteristics | Done | Functional | Each kind: waters, temperature, depth, diet, average and greatest size, lifespan, maturity, spawning season and grounds, migration, baits, feeding hours, food value and price |
+| FISH | 5. Fishing equipment | Partial | Partially implemented | Hand line, hazel and ash rods (reach, strain, reel speed, wear), hooks, landing net, keepnet, fish traps, a hand net for the shallows, bait tins; no floats/sinkers as separate parts, spears, crab pots or commercial nets yet |
+| FISH | 6. Crafting fishing equipment | Partial | Partially implemented | Hand line, hazel and ash rods (reach, strain, reel speed, wear), hooks, landing net, keepnet, fish traps, a hand net for the shallows, bait tins; no floats/sinkers as separate parts, spears, crab pots or commercial nets yet |
+| FISH | 7. Fishing bait | Done | Functional | Worms, grubs, bread paste, hackled flies, minnows, gudgeon, roach, crayfish and berries; each kind of fish takes its own; consumed on the hook (a fly lasts a fish or two); chosen in the bag |
+| FISH | 8. Gathering bait naturally | Partial | Partially implemented | Worms after rain and dug with a spade (more when wet, none when frozen), grubs from rotten bark on the woodpiles (not in winter), paste from bread, flies from fleece, little fish netted from the shallows out of the real stock; no bait sellers yet |
+| FISH | 9. Bait condition | Partial | Partially implemented | Live bait keeps in a bait tin and holds 60; loose, a pocketful of 10 that dries out and dies within days; paste sours in a day or two; spoiled bait turns to spoiled food; no bait merchants yet |
+| FISH | 10. Actual casting | Partial | Partially implemented | The float lands where your cast reaches: further out (into the deep) with practice, from any bank, a boat or a hole in the ice; line and float drawn on the water. No current, snags or tackle quality yet |
+| FISH | 11. Waiting for fish | Partial | Partially implemented | A cast waits; some bite fast, some never: nothing is guaranteed |
+| FISH | 12. Fish behaviour | Partial | Partially implemented | Takes depend on numbers, condition, light, season, rain, bright days, depth, ice and bait; no reaction to disturbance yet |
+| FISH | 13. Bites and reeling | Done | Functional | Float dips: strike within a moment; then reel against line tension while the fish runs and tires, by its kind and size; lines snap (sooner on a worn rod or a hand line), hooks are thrown, runs break free, big fish flap off without a landing net; your stamina; a Simple option plays it for you |
+| FISH | 14. Fish sizes | Done | Functional | Weights come from the stock's mean age and condition: hard-fished water gives younger, smaller fish; bests recorded in the bestiary |
+| FISH | 15. Legendary fish | Done | Functional | The Old King of the Wend: one persistent fish, gone once caught |
+| FISH | 16. Fishing skill | Partial | Partially implemented | Fishing skill grows by practice: longer casts, more bites, fewer lost fish; NPC fishers learn from their own catches by reach, not a shared skill yet |
+| FISH | 17. Fishing teachers | Partial | Partially implemented | The village fisher, once a friend, teaches a little each day: practice, and tips on the kinds they've landed often enough (their knowledge comes from their own catches); parents don't teach children yet |
+| FISH | 18. Weather and seasonal effects | Partial | Partially implemented | Per kind: season, dawn and dusk, rain, bright summer days, ice; no wind, clarity, water level or tides yet |
+| FISH | 19. Visible aquatic activity | Partial | Partially implemented | Fish shadows in clear shallows by day, as many as the water holds (none in the deep, at night or in rain); rises follow the surface-feeders; glimmerdace glow at night by their numbers; no jumping or chasing yet |
+| FISH | 20. Fishing from boats | Partial | Partially implemented | Rowboats reach the deep water and its fish; no ships or expeditions |
+| FISH | 21. Commercial fishing | Partial | Partially implemented | The village fisher sells real catches to the tavern; no boats, crews, markets or exports yet |
+| FISH | 22. Overfishing | Partial | Partially implemented | Catches thin the stocks; fishers track catches by reach, move to better water, put small fish back, and close the worst-fished reach for the spawning with a notice; no fish farms yet |
+| FISH | 23. Fish reproduction | Done | Functional | Spawning seasons and grounds, fry and young, maturity, mortality; salmon and sturgeon run from the sea, eels go down to it; felled banks and hard winters spoil spawning |
+| FISH | 24. Fish farming | Partial | Partially implemented | Stew ponds the player digs near the river and stocks from the keepnet: natural spawning, feeding, crowding and foul water with sickness, predation within the pond, harvesting by rod or net; limited by what the pond can raise. NPCs don't keep ponds yet |
+| FISH | 25. Keeping fish at home | Done | Functional | A fish tub at home keeps up to four small fish as individuals (kind, weight, day in); they need feeding every day or two and big fish pine and die; take one out to let it go; the stew pond for bigger fish |
+| FISH | 26. Live capture and release | Done | Functional | Fish stay alive in the keepnet for a while and can be let go at the water; derby anglers put back all but their best; released fish rejoin that reach |
+| FISH | 27. Preparing caught fish | Partial | Partially implemented | Eaten raw or cooked at a campfire (grilled trout, fried fish, crayfish tails, smoked eel), sold, kept in a pantry, spoiling by season; not yet used as bait |
+| FISH | 28. Fishing competitions | Done | Functional | The Wend Derby |
+| FISH | 29. Fishing journals | Done | Functional | Bestiary fish pages: landed, released and lost, best weight with where and when, baits and hours that worked; unknown kinds stay locked |
+| FISH | 30. Unusual catches | Done | Functional | A handful of real things lie on each world's riverbed (and only those); a cast near one may snag it once, then it's gone; nearly every cast is fish or nothing |
+| | **PART II — COMPLETE ANIMAL INTERACTION** | | | |
+| FISH | 31. Animals are individuals | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 32. Petting animals | Partial | Partially implemented | Pets and strays can be petted; trust gates it; no defensive reactions yet |
+| FISH | 33. Animals can refuse affection | Partial | Partially implemented | Pets and strays can be petted; trust gates it; no defensive reactions yet |
+| FISH | 34. Animal body language | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 35. Friendly animals | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 36. Hostile and fearful animals | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 37. Individual relationships | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| FISH | 38. Building trust | Partial | Partially implemented | Pets and strays can be petted; trust gates it; no defensive reactions yet |
+| FISH | 39. Animal memory | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 40. Feeding animals | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 41. Playing with animals | Partial | Partially implemented | Fetch with dogs |
+| FISH | 42. Grooming animals | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 43. Animals seeking attention | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 44. Animal sleeping behaviour | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 45. Stray animals | Done | Functional | Strays (dog, cat, fox) earn trust with feeding and can be adopted |
+| FISH | 46. Lost pets | Partial | Partially implemented | Strays and pets (dog, cat, fox), fetch, care |
+| FISH | 47. Animal adoption | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 48. Animal training | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 49. Naming animals | Done | Functional | Tamed pets are named; farm animals have names on the herdbook |
+| FISH | 50. Animal independence | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| | **PART III — WILD ANIMALS AND HUMAN RELATIONSHIPS** | | | |
+| FISH | 51. Wild animals remain wild | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 52. Habituation versus domestication | Partial | Partially implemented | Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do |
+| FISH | 53. Respecting animal territory | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 54. Animal parents | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 55. Injured animals | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 56. Wildlife rehabilitation | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 57. Rare animal friendships | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 58. Dragons and legendary creatures | Open | Designed |  |
+| | **PART IV — ANIMAL OWNERSHIP, BREEDING AND PROFESSIONS** | | | |
+| FISH | 59. Animal breeders | Partial | Partially implemented | Farm animal lines with inherited traits; no breeds or crossbreeds yet |
+| FISH | 60. Mixed-breed animals | Partial | Partially implemented | Farm animal lines with inherited traits; no breeds or crossbreeds yet |
+| FISH | 61. Animal shops and markets | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 62. Veterinary professions | Open | Designed |  |
+| FISH | 63. Animal handlers | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 64. Animals and families | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 65. Animal inheritance | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 66. Animal grief and separation | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| | **PART V — GRAPHICS, SOUND AND ATMOSPHERE** | | | |
+| FISH | 67. Original animal artwork | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 68. Fishing animations | Partial | Partially implemented | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 69. Petting animations | Open | Designed |  |
+| FISH | 70. Natural sounds | Partial | Partially implemented | Synthesised sound effects and captions, songs |
+| FISH | 71. Peaceful fishing atmosphere | Partial | Partially implemented | Fishing, species, traps, ice fishing, derby, legendary fish |
+| | **PART VI — BALANCING AND SIMULATION TESTING** | | | |
+| FISH | 72. Normal animal behaviour | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 73. Sustainable fish populations | Done | Tested | 100- and 1,000-year runs with and without fishing pressure (TestFishStocksPersist, TestOverfishingAndRecovery, ECOSYSTEM_REPORT.md) |
+| FISH | 74. Meaningful fishing difficulty | Partial | Partially implemented | Fishing, species, traps, ice fishing, derby, legendary fish |
+| FISH | 75. Animal relationship test | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 76. Hostile animal interaction test | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 77. Fishing persistence test | Done | Tested | TestCatchTakesFromWater, TestFishSaveLoad, TestSturgeonCanBeLost |
+| FISH | 78. Animal lifetime test | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FISH | 79. NPC fishing test | Done | Tested | Fishers, derby anglers, ice holes and traps fish the same stocks (TestWendDerby, TestFishersRestAPoorReach, TestFishTrap) |
+| FISH | 80. SIN administration | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| FISH | 81. Full integration | Open | Designed |  |
 
 ## ZOO: Animal enclosures, zoos, wildlife parks, capture and animal management
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| | **ANIMAL ENCLOSURES, ZOOS, WILDLIFE PARKS, CAPTURE AND ANIMAL MANAGEMENT MASTER EXPANSION** | | |
-| | **PART I — COMPLETE ANIMAL ENCLOSURE CONSTRUCTION** | | |
-| ZOO | 1. Freely placeable fences | Done | Hurdles and palisades on any open outdoor tile, a panel per tile |
-| ZOO | 2. Different fence heights | Done | Low wattle hurdles (dug under, jumped) and high palisades sunk deep |
-| ZOO | 3. Enclosure gates | Done | Field gates that open and shut; an open gate opens the pen and animals walk out |
-| ZOO | 4. Enclosure damage and deterioration | Partial | Wood rots by the day, faster when wet; rotten panels show and give way; mended with wood. Animals don't break fences yet |
-| ZOO | 5. Roofed enclosures | Open |  |
-| ZOO | 6. Underground enclosures | Open |  |
-| ZOO | 7. Custom enclosure shapes | Done | Any shape closed in by fences, gates, walls, water or buildings |
-| ZOO | 8. Enclosure recognition | Done | Flood-fill from the pen: closed in on every side, under 500 tiles; open pens let animals out |
-| | **PART II — ANIMAL CAPTURE AND TRANSPORTATION** | | |
-| ZOO | 9. Bringing animals into enclosures | Done | Box traps take rabbits and hedgehogs; haye nets take deer and boar, led on a rope; let out over the fence into a pen |
-| ZOO | 10. Captured animals retain their identities | Done | The very record from the wild: parents, age, sex, traits; kept, it stays in the country's count as kept |
-| ZOO | 11. Animal families | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 12. Animal transport | Partial | Small animals carried in the box trap, big ones led on a rope; held too long they die; no carts or cages yet |
-| ZOO | 13. Transportation risks | Partial | Death from being too long shut in a box; no injuries in transit yet |
-| ZOO | 14. Purchasing animals | Partial | Hens, cockerels, nanny and billy goats bought from Gil with lines on the herdbook |
-| | **PART III — FOUNDING A MEDIEVAL ZOO** | | |
-| ZOO | 15. Establish wildlife parks | Partial | A park sign puts the pens near it on show; the player's own park only so far |
-| ZOO | 16. Genuine zoo construction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| ZOO | 17. Zoo ownership | Partial | The player's park: its sign, fee, box and takings; no deeds, sale or inheritance yet |
-| ZOO | 18. Starting small | Done | A park can be one pen of rabbits by a sign; it grows with what you keep |
-| ZOO | 19. NPC-created zoos | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| ZOO | 20. Different reasons for establishing zoos | Open |  |
-| | **PART IV — ACTUAL ANIMAL HABITATS AND WELFARE** | | |
-| ZOO | 21. Species-specific habitats | Open |  |
-| ZOO | 22. Natural habitat construction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| ZOO | 23. Animal happiness and stress | Partial | Stress from crowding, no shelter, hunger and thirst; it eases when settled; frantic animals can die; stress stops breeding |
-| ZOO | 24. Feeding schedules | Partial | Troughs with the right food for the kind; grazing in grassy pens; hunger tracked daily; no set feeding times yet |
-| ZOO | 25. Drinking water | Done | A trough filled from a nearby well or river, or water at the pen's edge; thirst kills in days |
-| ZOO | 26. Animal shelters | Done | Hutches; without one small animals fret |
-| ZOO | 27. Animal privacy | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 28. Animal enrichment | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 29. Cleaning enclosures | Open |  |
-| ZOO | 30. Animal healthcare | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| | **PART V — ANIMAL ESCAPES AND EMERGENCY SITUATIONS** | | |
-| ZOO | 31. Animals may attempt to escape | Done | Rabbits dig under hurdles; anything through an open gate or a rotten panel; more when stressed |
-| ZOO | 32. Different animal capabilities | Done | Rabbits dig under hurdles, deer jump them, boar break them; palisades hold all three |
-| ZOO | 33. Individual escape behaviour | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| ZOO | 34. Accidental escapes | Open |  |
-| ZOO | 35. Escaped animals remain persistent | Done | An escaped animal is the same record back in the wild count, where it escaped |
-| ZOO | 36. Dangerous escaped animals | Partial | A boar breaks hurdles and gets out; led boars may break free and charge |
-| ZOO | 37. Community response | Partial | A dangerous animal loose from a pen goes on the notice board and costs the owner standing; no organised hunt for it yet |
-| ZOO | 38. Recovering escaped animals | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 39. Extraordinary zoo disasters | Open |  |
-| ZOO | 40. Prevent unnecessary catastrophes | Open |  |
-| | **PART VI — VISITORS, STAFF AND ECONOMICS** | | |
-| ZOO | 41. Genuine zoo visitors | Done | Villagers choose a park visit for their leisure by its appeal, their curiosity and the fee; they walk there, pay, watch at a fence and leave |
-| ZOO | 42. Admission fees | Done | Free, 1, 2 or 5 coins, set at the sign; paid into its box; a stiff fee puts people off and colours what they say |
-| ZOO | 43. Free wildlife parks | Done | Admission can be free |
-| ZOO | 44. Zoo workers | Partial | A keeper, hired at the park sign, does a morning round of water, feed and mending; no other staff yet |
-| ZOO | 45. Animal keepers | Done | The keeper waters, feeds from the park's feed bin and mends rotten panels each morning, paid daily; unpaid three days, they quit |
-| ZOO | 46. Keeper relationships | Partial | Animals fed by a keeper they know fret less; the keeper holds unpaid wages against you; no named bonds yet |
-| ZOO | 47. Visitor experiences | Partial | Visitors watch from the fence and talk about young animals, rare kinds and neglect; no guided paths or attractions yet |
-| ZOO | 48. Rare animal attractions | Done | Scarce and endangered kinds, and kinds gone from the wild, draw visitors most |
-| ZOO | 49. Visitor reviews and reputation | Done | Each visit leaves a remark and moves the park's standing; a bad name keeps people away |
-| ZOO | 50. Zoo businesses | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| ZOO | 51. Financial failure | Open |  |
-| | **PART VII — BREEDING, CONSERVATION AND EXTINCTION** | | |
-| ZOO | 52. Natural breeding in captivity | Done | Kept pairs breed in season like wild ones, if settled and fed; young are records with both parents, kept with their mother |
-| ZOO | 53. Raising young animals | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 54. Animal genetics | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 55. Protecting endangered species | Open |  |
-| ZOO | 56. Reintroducing wildlife | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 57. Last surviving individuals | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| ZOO | 58. Legendary species conservation | Open |  |
-| ZOO | 59. Extinct animals remain extinct | Done | Extinction only when none live wild or kept; a kind alive only in keeping is noted as gone from the wild |
-| ZOO | 60. Wild population consequences | Open |  |
-| | **PART VIII — AQUARIUMS, AVIARIES AND SPECIALISED EXHIBITS** | | |
-| ZOO | 61. Medieval aquatic exhibits | Open |  |
-| ZOO | 62. Aviaries | Open |  |
-| ZOO | 63. Butterfly gardens | Open |  |
-| ZOO | 64. Reptile habitats | Open |  |
-| ZOO | 65. nocturnal animal habitats | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 66. Large wildlife reserves | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 67. Magical creature sanctuaries | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| | **PART IX — EDUCATION, RESEARCH AND HISTORICAL LEGACIES** | | |
-| ZOO | 68. Animal research | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 69. Animal encyclopaedias | Partial | Bestiary journal tab for wildlife; no historical encyclopaedia yet |
-| ZOO | 70. School visits | Open |  |
-| ZOO | 71. Famous animals | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 72. Animal memorials | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 73. Generational zoo ownership | Partial | The player's park: its sign, fee, box and takings; no deeds, sale or inheritance yet |
-| ZOO | 74. Abandoned zoos | Open |  |
-| | **PART X — SIN ADMINISTRATION AND ANIMAL MANAGEMENT** | | |
-| ZOO | 75. Animal location inspection | Partial | SIN eco inspect and zoo census list where each kept animal is |
-| ZOO | 76. Enclosure inspection | Done | Looking over a fence or hutch, the trough, or SIN zoo inspect: size, grass, water, shelter, failing panels, each animal's state |
-| ZOO | 77. Zoo census | Done | SIN zoo census: every kept animal and the kinds alive only in captivity |
-| ZOO | 78. Extinction monitoring | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 79. Administrative emergency testing | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| | **PART XI — GRAPHICS AND PRESENTATION** | | |
-| ZOO | 80. Genuine three-dimensional enclosure geometry | Open |  |
-| ZOO | 81. Animal animations | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 82. Visitors and workers | Open |  |
-| ZOO | 83. Natural zoo ambience | Open |  |
-| | **PART XII — BALANCING AND FUNCTIONAL VALIDATION** | | |
-| ZOO | 84. Zoos should generally function normally | Open |  |
-| ZOO | 85. Animal autonomy | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 86. Construction test | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| ZOO | 87. Animal escape test | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| ZOO | 88. Zoo economy test | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| ZOO | 89. Breeding test | Partial | Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do |
-| ZOO | 90. Conservation test | Partial | Acceptance tests in TEST_REPORT.md |
-| ZOO | 91. NPC zoo creation test | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| ZOO | 92. Long-term historical test | Partial | Acceptance tests in TEST_REPORT.md |
-| ZOO | 93. Save and reload test | Partial | Three slots, versioned JSON, atomic writes, backup recovery |
-| ZOO | 94. Complete integration | Open |  |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| | **ANIMAL ENCLOSURES, ZOOS, WILDLIFE PARKS, CAPTURE AND ANIMAL MANAGEMENT MASTER EXPANSION** | | | |
+| | **PART I — COMPLETE ANIMAL ENCLOSURE CONSTRUCTION** | | | |
+| ZOO | 1. Freely placeable fences | Done | Functional | Hurdles and palisades on any open outdoor tile, a panel per tile |
+| ZOO | 2. Different fence heights | Done | Functional | Low wattle hurdles (dug under, jumped) and high palisades sunk deep |
+| ZOO | 3. Enclosure gates | Done | Functional | Field gates that open and shut; an open gate opens the pen and animals walk out |
+| ZOO | 4. Enclosure damage and deterioration | Partial | Partially implemented | Wood rots by the day, faster when wet; rotten panels show and give way; mended with wood. Animals don't break fences yet |
+| ZOO | 5. Roofed enclosures | Open | Designed |  |
+| ZOO | 6. Underground enclosures | Open | Designed |  |
+| ZOO | 7. Custom enclosure shapes | Done | Functional | Any shape closed in by fences, gates, walls, water or buildings |
+| ZOO | 8. Enclosure recognition | Done | Functional | Flood-fill from the pen: closed in on every side, under 500 tiles; open pens let animals out |
+| | **PART II — ANIMAL CAPTURE AND TRANSPORTATION** | | | |
+| ZOO | 9. Bringing animals into enclosures | Done | Functional | Box traps take rabbits and hedgehogs; haye nets take deer and boar, led on a rope; let out over the fence into a pen |
+| ZOO | 10. Captured animals retain their identities | Done | Functional | The very record from the wild: parents, age, sex, traits; kept, it stays in the country's count as kept |
+| ZOO | 11. Animal families | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 12. Animal transport | Partial | Partially implemented | Small animals carried in the box trap, big ones led on a rope; held too long they die; no carts or cages yet |
+| ZOO | 13. Transportation risks | Partial | Partially implemented | Death from being too long shut in a box; no injuries in transit yet |
+| ZOO | 14. Purchasing animals | Partial | Partially implemented | Hens, cockerels, nanny and billy goats bought from Gil with lines on the herdbook |
+| | **PART III — FOUNDING A MEDIEVAL ZOO** | | | |
+| ZOO | 15. Establish wildlife parks | Partial | Partially implemented | A park sign puts the pens near it on show; the player's own park only so far |
+| ZOO | 16. Genuine zoo construction | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| ZOO | 17. Zoo ownership | Partial | Partially implemented | The player's park: its sign, fee, box and takings; no deeds, sale or inheritance yet |
+| ZOO | 18. Starting small | Done | Functional | A park can be one pen of rabbits by a sign; it grows with what you keep |
+| ZOO | 19. NPC-created zoos | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| ZOO | 20. Different reasons for establishing zoos | Open | Designed |  |
+| | **PART IV — ACTUAL ANIMAL HABITATS AND WELFARE** | | | |
+| ZOO | 21. Species-specific habitats | Open | Designed |  |
+| ZOO | 22. Natural habitat construction | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| ZOO | 23. Animal happiness and stress | Partial | Partially implemented | Stress from crowding, no shelter, hunger and thirst; it eases when settled; frantic animals can die; stress stops breeding |
+| ZOO | 24. Feeding schedules | Partial | Partially implemented | Troughs with the right food for the kind; grazing in grassy pens; hunger tracked daily; no set feeding times yet |
+| ZOO | 25. Drinking water | Done | Functional | A trough filled from a nearby well or river, or water at the pen's edge; thirst kills in days |
+| ZOO | 26. Animal shelters | Done | Functional | Hutches; without one small animals fret |
+| ZOO | 27. Animal privacy | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 28. Animal enrichment | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 29. Cleaning enclosures | Open | Designed |  |
+| ZOO | 30. Animal healthcare | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| | **PART V — ANIMAL ESCAPES AND EMERGENCY SITUATIONS** | | | |
+| ZOO | 31. Animals may attempt to escape | Done | Functional | Rabbits dig under hurdles; anything through an open gate or a rotten panel; more when stressed |
+| ZOO | 32. Different animal capabilities | Done | Functional | Rabbits dig under hurdles, deer jump them, boar break them; palisades hold all three |
+| ZOO | 33. Individual escape behaviour | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| ZOO | 34. Accidental escapes | Open | Designed |  |
+| ZOO | 35. Escaped animals remain persistent | Done | Functional | An escaped animal is the same record back in the wild count, where it escaped |
+| ZOO | 36. Dangerous escaped animals | Partial | Partially implemented | A boar breaks hurdles and gets out; led boars may break free and charge |
+| ZOO | 37. Community response | Partial | Partially implemented | A dangerous animal loose from a pen goes on the notice board and costs the owner standing; no organised hunt for it yet |
+| ZOO | 38. Recovering escaped animals | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 39. Extraordinary zoo disasters | Open | Designed |  |
+| ZOO | 40. Prevent unnecessary catastrophes | Open | Designed |  |
+| | **PART VI — VISITORS, STAFF AND ECONOMICS** | | | |
+| ZOO | 41. Genuine zoo visitors | Done | Functional | Villagers choose a park visit for their leisure by its appeal, their curiosity and the fee; they walk there, pay, watch at a fence and leave |
+| ZOO | 42. Admission fees | Done | Functional | Free, 1, 2 or 5 coins, set at the sign; paid into its box; a stiff fee puts people off and colours what they say |
+| ZOO | 43. Free wildlife parks | Done | Functional | Admission can be free |
+| ZOO | 44. Zoo workers | Partial | Partially implemented | A keeper, hired at the park sign, does a morning round of water, feed and mending; no other staff yet |
+| ZOO | 45. Animal keepers | Done | Functional | The keeper waters, feeds from the park's feed bin and mends rotten panels each morning, paid daily; unpaid three days, they quit |
+| ZOO | 46. Keeper relationships | Partial | Partially implemented | Animals fed by a keeper they know fret less; the keeper holds unpaid wages against you; no named bonds yet |
+| ZOO | 47. Visitor experiences | Partial | Partially implemented | Visitors watch from the fence and talk about young animals, rare kinds and neglect; no guided paths or attractions yet |
+| ZOO | 48. Rare animal attractions | Done | Functional | Scarce and endangered kinds, and kinds gone from the wild, draw visitors most |
+| ZOO | 49. Visitor reviews and reputation | Done | Functional | Each visit leaves a remark and moves the park's standing; a bad name keeps people away |
+| ZOO | 50. Zoo businesses | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| ZOO | 51. Financial failure | Open | Designed |  |
+| | **PART VII — BREEDING, CONSERVATION AND EXTINCTION** | | | |
+| ZOO | 52. Natural breeding in captivity | Done | Functional | Kept pairs breed in season like wild ones, if settled and fed; young are records with both parents, kept with their mother |
+| ZOO | 53. Raising young animals | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 54. Animal genetics | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 55. Protecting endangered species | Open | Designed |  |
+| ZOO | 56. Reintroducing wildlife | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 57. Last surviving individuals | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| ZOO | 58. Legendary species conservation | Open | Designed |  |
+| ZOO | 59. Extinct animals remain extinct | Done | Functional | Extinction only when none live wild or kept; a kind alive only in keeping is noted as gone from the wild |
+| ZOO | 60. Wild population consequences | Open | Designed |  |
+| | **PART VIII — AQUARIUMS, AVIARIES AND SPECIALISED EXHIBITS** | | | |
+| ZOO | 61. Medieval aquatic exhibits | Open | Designed |  |
+| ZOO | 62. Aviaries | Open | Designed |  |
+| ZOO | 63. Butterfly gardens | Open | Designed |  |
+| ZOO | 64. Reptile habitats | Open | Designed |  |
+| ZOO | 65. nocturnal animal habitats | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 66. Large wildlife reserves | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 67. Magical creature sanctuaries | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| | **PART IX — EDUCATION, RESEARCH AND HISTORICAL LEGACIES** | | | |
+| ZOO | 68. Animal research | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 69. Animal encyclopaedias | Partial | Partially implemented | Bestiary journal tab for wildlife; no historical encyclopaedia yet |
+| ZOO | 70. School visits | Open | Designed |  |
+| ZOO | 71. Famous animals | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 72. Animal memorials | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 73. Generational zoo ownership | Partial | Partially implemented | The player's park: its sign, fee, box and takings; no deeds, sale or inheritance yet |
+| ZOO | 74. Abandoned zoos | Open | Designed |  |
+| | **PART X — SIN ADMINISTRATION AND ANIMAL MANAGEMENT** | | | |
+| ZOO | 75. Animal location inspection | Partial | Partially implemented | SIN eco inspect and zoo census list where each kept animal is |
+| ZOO | 76. Enclosure inspection | Done | Functional | Looking over a fence or hutch, the trough, or SIN zoo inspect: size, grass, water, shelter, failing panels, each animal's state |
+| ZOO | 77. Zoo census | Done | Functional | SIN zoo census: every kept animal and the kinds alive only in captivity |
+| ZOO | 78. Extinction monitoring | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 79. Administrative emergency testing | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| | **PART XI — GRAPHICS AND PRESENTATION** | | | |
+| ZOO | 80. Genuine three-dimensional enclosure geometry | Open | Designed |  |
+| ZOO | 81. Animal animations | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 82. Visitors and workers | Open | Designed |  |
+| ZOO | 83. Natural zoo ambience | Open | Designed |  |
+| | **PART XII — BALANCING AND FUNCTIONAL VALIDATION** | | | |
+| ZOO | 84. Zoos should generally function normally | Open | Designed |  |
+| ZOO | 85. Animal autonomy | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 86. Construction test | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| ZOO | 87. Animal escape test | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| ZOO | 88. Zoo economy test | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| ZOO | 89. Breeding test | Partial | Partially implemented | Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do |
+| ZOO | 90. Conservation test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| ZOO | 91. NPC zoo creation test | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| ZOO | 92. Long-term historical test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| ZOO | 93. Save and reload test | Partial | Partially implemented | Three slots, versioned JSON, atomic writes, backup recovery |
+| ZOO | 94. Complete integration | Open | Designed |  |
 
 ## WORLD: The Complete Living World (conversation, individual magic, birds, carrying, building mode, survival, guilds, academies, continents)
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| | **THE COMPLETE LIVING WORLD** | | |
-| WORLD | SUPREME MASTER EXPANSION — NATURAL CONVERSATIONS, INDIVIDUAL MAGIC, BIRDS, PHYSICAL INTERACTION, CONSTRUCTION, WILDERNESS SURVIVAL, ADVENTURER GUILDS, MAGICAL ACADEMIES AND CONTINENTAL EXPLORATION | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |
-| | **FOUNDATIONAL DEVELOPMENT DIRECTIVE** | | |
-| | **VOLUME I — COMPLETE NATURAL HUMAN BEHAVIOUR** | | |
-| WORLD | 1. NPCs are inhabitants, not service terminals | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| WORLD | 2. NPCs interact without the player | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| WORLD | 3. Do not exaggerate social activity | Done | Reserved people often nod instead of speaking; housemates at home don't greet; where four are talking nearby others keep quiet and seldom start; two quiet people and households at meals chat less (TestNotEveryoneTalks) |
-| WORLD | 4. Individual communication styles | Done | Thirteen manners (reserved, warm, blunt, sarcastic, humorous, formal, hesitant, enthusiastic, impatient, thoughtful, suspicious, talkative, distracted) from traits, role and upbringing; formal register for clergy, scholars, elders and the titled; rustic register for fishers, farmers and woodcutters (TestMannersOfSpeech) |
-| WORLD | 5. Natural imperfections | Done | Occasional misunderstanding (never twice running), self-correction, cutting in, changing the subject, hesitation, distraction, repeating directions, declining (boundaries), jokes and half answers completed on asking again; all occasional (TestMannersOfSpeech) |
-| WORLD | 6. Individual opinions of the player | Done | Chemistry from the player's shown nature against each person's traits plus individual chemistry scales gifts and compliments; talk builds familiarity not affection; chatter tires the reserved and short-tempered; people say whether they admire, fear, distrust, feel kinship with or have little in common with you (TestOpinionsDiffer) |
-| WORLD | 7. Emotional continuity | Partial | Lasting lows from loss, brightness from weddings, births, achievements, apprenticeships and homecomings, and unease after frights, each decaying over days and shaping behaviour and talk (TestLowMoodsAndBoundaries); moment-to-moment emotions still reset within hours |
-| WORLD | 8. Depression and withdrawal | Partial | Event-driven lows only (no random conditions): more time home, less from pastimes, less tavern and festivals, appetite and sleep changes, still working; friends call and conversation, sitting with them and hugs help; recovery always (TestLowMoodsAndBoundaries); no condition unrelated to an event |
-| WORLD | 9. Personal boundaries | Partial | Asking to be left be when low or exhausted, not to be interrupted at work, reserved strangers declining talk of their love life or illness, hugs declined, late guests asked to go; respect thanked, pushing resented and ends the talk (TestLowMoodsAndBoundaries); NPC-to-NPC boundaries not modelled |
-| | **VOLUME II — NATURAL TEXT CHAT AND CONVERSATION** | | |
-| WORLD | 10. Implement a proper text input system | Done | A speech bar along the bottom (Enter or /) takes typed lines; Enter says, Tab changes volume, Esc closes; while it's open nothing reaches movement, combat or the hotbar, and it won't open on the frame a window closed (speech.go); the per-person talk window remains for long conversations |
-| WORLD | 11. Local speech | Partial | Typed lines are spoken where you stand and heard by distance, walls, crowd and music noise, rain and storms, old ears, sleep and volume (TestSpeakingAloud); everyone shares one language, so comprehension isn't modelled |
-| WORLD | 12. Addressing individuals by name | Done | First name, full name, surname, nickname (Old Nan), trade or title, and spouse terms at a line's start or end address that person, who answers if they heard; others stay quiet (TestSpeakingAloud) |
-| WORLD | 13. Contextual group conversations | Partial | Questions to anyone or everyone get one answer, from whoever is best placed by knowledge, availability and liking; no further turns from the rest of the group yet |
-| WORLD | 14. Different speech volumes | Done | Whisper, say, call out and shout carry 2, 7, 16 and 30 steps (less through walls and noise); whispers aren't heard beyond; shouts turn heads and at night wake and annoy people; calling in empty woods gets no answer (TestSpeakingAloud) |
-| WORLD | 15. Genuine conversation context | Partial | Villagers keep who you were just discussing for a quarter of an hour, so he, she and they in a follow-up mean that person (TestSpeakingAloud); places and topics aren't carried over yet |
-| WORLD | 16. Talking about actual events | Open |  |
-| WORLD | 17. Natural conversational actions | Partial | In words: arrange a meeting (they really come), ask round for supper, offer a gift, ask to buy, ask the way, ask for work, ask someone to follow or to go, apologise, ask someone to leave (from your house they go home) (TestArrangingToMeet); training, building help and expeditions aren't asked for in words yet |
-| WORLD | 18. Conversations may fail | Done | Requests are refused for strangers, missing where or when, unreasonable hours, working hours, far dates and double bookings; agreed meetings fall through when people fall ill, storms blow up or they're caught up, and they say why; half-heard lines are asked again (TestArrangingToMeet, TestSpeakingAloud) |
-| WORLD | 19. Natural conversation interface | Partial | A bottom-screen speech bar with recent lines and speakers named, speech bubbles in the world, the talk window for long conversations, text size settings; no separate unread marker or scrolling history yet |
-| WORLD | 20. Nearby conversations between NPCs | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| WORLD | 21. Language comprehension | Partial | Typed and spoken lines are understood by how much tongue you share: with little, only greetings and simple questions get across, and replies come in their tongue as far as you know it (TestTonguesAndThePilgrim); every villager speaks Common, so only visitors are affected |
-| WORLD | 22. Smart offline dialogue architecture | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| WORLD | 23. Dialogue cannot override simulation rules | Partial | DS-style windows, HUD, dialogue, menus |
-| WORLD | 24. NPC dialogue quality testing | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| | **VOLUME III — DECEPTION, HONESTY AND TRUTHSENSE** | | |
-| WORLD | 25. NPCs can knowingly lie | Partial | Lies arise only from motives: thieves deny the theft and lie about last night; hidden dislike behind fear or politeness; a practitioner denies the gift to acquaintances; most talk stays honest (TestTruthAndTruthsense); no lies about possessions, jobs or relationships yet |
-| WORLD | 26. Distinguish belief from objective truth | Partial | Each answer is marked against what's true and what the speaker believes (honest, lie, sincere mistake, guess, holding back, refusal, misunderstanding); out-of-sight whereabouts come from belief and can be wrong without being lies (TestTruthAndTruthsense); most other answers still draw on true state |
-| WORLD | 27. Truthsense magical ability | Done | Truthsense senses deliberate dishonesty in what you can understand, integrated with conversation, the speech bar and case questioning (truthsense.go, TestTruthAndTruthsense) |
-| WORLD | 28. Truthsense limitations | Done | It tells lies apart from sincere mistakes, guesses, holding back, refusals and misunderstandings, never reveals the truth, costs mana and fails without it (TestTruthAndTruthsense) |
-| WORLD | 29. Partial truth and ambiguity | Partial | Holding back and refusal are distinct from lies; mastery decides what is told apart, by fixed rules; few answers yet hold back without refusing |
-| WORLD | 30. Truthsense presentation | Done | A violet shimmer at the speaker and a note in the talk log; no list of secrets |
-| WORLD | 31. Truthsense rarity | Done | One in fifty born with it; a hidden practitioner in about two valleys in five who teaches only a very close friend; never given automatically (TestTruthAndTruthsense) |
-| WORLD | 32. NPC Truthsense practitioners | Partial | A villager may have it and keep it quiet, deny it to acquaintances and own to it to friends; no rulers' advisers or researchers, and nobody reacts to learning of it yet |
-| | **VOLUME IV — RARE MAGIC AND INDIVIDUAL SUPERNATURAL ABILITIES** | | |
-| WORLD | 33. Magic must remain uncommon | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| WORLD | 34. Magical potential versus magical proficiency | Partial | Potential (the gift's strength), awakening, reserve (mana), control and mastery are separate for the player; villagers carry potential, capacity, control and affinity; a gifted person may never wake it (TestMagicalGift) |
-| WORLD | 35. Magical awakening | Done | Modest and faint gifts sleep until woken by days of instruction (three or five of Mira's lessons); a strong gift is the rare one awake from childhood (TestMagicalGift) |
-| WORLD | 36. Magic among knights | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| WORLD | 37. Different regional magical cultures | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| WORLD | 38. Preserve the Seven Threads | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| WORLD | 39. Individual magical expressions | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| WORLD | 40. Special supernatural abilities | Partial | Truthsense, Night Sight, Earthsense, Presence, Appraisal, Beastspeech and Second Breath (regeneration) work, rare and not guaranteed (TestRareGifts, TestTruthAndTruthsense); Far Hearing, Concealment, Binding, enhanced movement and advanced healing don't yet |
-| WORLD | 41. Creature communication | Done | Beastspeech reads fear, hunger, wariness, fondness and weariness from an animal's actual state, through Insight, and never controls it (TestRareGifts) |
-| WORLD | 42. Magical Appraisal | Done | Appraisal shows an item's thread, strength and enchantment in your bag, and says when there's no magic; it never gives history (TestRareGifts) |
-| WORLD | 43. Magical sensory enhancement | Partial | Night Sight lifts the dark; Earthsense and Presence work within short distances while Insight is held, Presence at a mana cost (TestRareGifts); no time limits or weather effects on them yet |
-| WORLD | 44. Magic does not guarantee supremacy | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| WORLD | 45. Magical exhaustion | Done | Spells cost mana, weaker gifts more; spending it to nothing leaves you spent for a minute: no casting, short breath, and running hurts (TestMagicalGift) |
-| WORLD | 46. Rare individual powers | Partial | Rare gifts are born to one in forty and held by the odd villager, who can hand them on to a close friend; no famous practitioners or lost knowledge yet |
-| WORLD | 47. No guaranteed player potential | Done | Character creation offers strong, modest, faint or no gift, and no gift gives other strengths; SIN can still set stats (TestMagicalGift) |
-| | **VOLUME V — PHYSICAL PICKING UP, CARRYING AND TRANSPORTATION** | | |
-| WORLD | 48. Universal carrying interactions | Partial | Small animals, young livestock, babies and small children, props, your furniture and downed people can be picked up; logs, stones and belongings carry in the bag (TestPickingUpLittleOnes) |
-| WORLD | 49. Visible carrying | Partial | Little ones are held at the chest, people over the shoulder, props in both arms, all drawn; no carrying on the back or in baskets yet |
-| WORLD | 50. Picking up small animals | Done | Answers by trust, ownership and kind: your own cat settles, a stray claws and bolts, a stray dog growls, a hen flaps free, a wild rabbit kicks free, a duck won't be caught, a hedgehog curls up (TestPickingUpLittleOnes) |
-| WORLD | 51. Animal offspring | Partial | Lambs and kids can be lifted; their mothers bleat and follow; they stay on the herdbook with their parents and needs; set down, they carry on |
-| WORLD | 52. Carrying infants and toddlers | Partial | Babies and children under six keep their identity, needs and family while carried; familiar arms comfort and a tired one sleeps; strangers' arms make them fret; parents carry their babies (TestPickingUpLittleOnes) |
-| WORLD | 53. Caregiver recognition | Partial | Children answer to parents and familiar people differently from strangers, comforted or fretting; no separation distress when apart without being carried |
-| WORLD | 54. Unauthorised removal | Partial | A child carried out of their parents' sight brings them after you; carried off further, it's a child taken: the family raise the alarm, it goes to the crime system, and they remember (abstract, TestPickingUpLittleOnes); no searches or rescue parties yet |
-| WORLD | 55. Carrying restrictions | Done | Carrying slows you by what it is, takes both hands (no weapon, block or casting), and stops jumping, climbing and swimming; one at a time (TestPickingUpLittleOnes) |
-| WORLD | 56. Putting entities down | Partial | Set down in front of you, animals and children carry on from there (a pet starts again from the new spot); positions of children and wild animals aren't kept across a save |
-| WORLD | 57. Carrying by NPCs | Partial | Parents carry their babies about and set them down to sleep or work; villagers carry goods and materials in deliveries; no pets or injured companions carried by NPCs yet |
-| | **VOLUME VI — COMPLETE BIRD ECOSYSTEMS** | | |
-| WORLD | 58. Substantial bird diversity | Partial | 31 kinds with their own food, habitat, nest, clutch, sitting time, broods, travels and enemies: sparrow, chaffinch, goldfinch, robin, blackbird, swallow, starling, woodpecker, blue tit, wood pigeon, dove, pheasant, partridge, quail, crow, raven, magpie, jay, kestrel, buzzard, falcon, eagle, tawny and barn owl, heron, kingfisher, goose, swan, gull, stork, crane (birds.go); no vultures, terns, pelicans, peacocks or parrots yet, as the realm has no coast, desert or jungle to hold them |
-| WORLD | 59. Bird habitats | Partial | Each kind's numbers in a land follow that land's woods, meadow, gardens, water and crags (the valley's cliffs measured from its tiles); there's no coast, desert or jungle in the realm yet |
-| WORLD | 60. Actual bird flight | Partial | Birds in sight take off, fly, land, flap, glide, soar, hover, stoop on prey, flock and flee, drawn from the country's real numbers by the habitat in view (birdlife.go); migration moves the counts but isn't seen as flocks travelling, and birds aren't individual records |
-| WORLD | 61. Perching | Partial | Perches are the real crowns of trees, roof ridges, fence and gate posts, signs, lamps, wells, bushes and boulders, at their true heights; no statues, towers or bridges yet |
-| WORLD | 62. Nest construction | Partial | Valley nests on real trees (branches and holes), eaves, reeds, banks, meadow grass, crags and nest boxes, kept in the save and running on their own; elsewhere nesting is counted, not placed; no nests in abandoned buildings yet; nests aren't drawn |
-| WORLD | 63. Eggs | Partial | Each nest holds its clutch with species, laying day and how many are good; bad eggs never hatch; eggs aren't individual records with parents yet, and you can't take or hold one |
-| WORLD | 64. Incubation | Partial | The kind's own sitting time before hatching; frost and lost parents end a sitting; parents' trips for food aren't seen |
-| WORLD | 65. Chicks | Partial | Chicks are fed from what the parents find, starve when it's short, and fledge after the kind's own time into the region's young, who grow up the next year |
-| WORLD | 66. Birds feeding their young | Partial | Chicks live on the parents' real food intake that day (no nest food from nowhere); the trips to and from the nest aren't visible |
-| WORLD | 67. Bird predation | Done | Kestrels, buzzards, owls, falcons, eagles, herons and kingfishers take real voles, mice, small birds, pigeons, fish, young rabbits and ducks from the counts and the animal records, with prey switching and limits on what the prey can spare (TestBirdsEatTheCountry) |
-| WORLD | 68. Scavenging birds | Partial | Ravens, crows and eagles take the scraps the wolves leave at their kills and a little of any carcass; carrion birds aren't seen gathering over a carcass yet |
-| WORLD | 69. Bird feeding by players and NPCs | Partial | Bird seed scattered from the bag is a real pile eaten a peck at a time by seed-eaters that live there; Nanette scatters crumbs from her bench; no fruit, insects or scraps put out yet |
-| WORLD | 70. Attracting birds | Done | Food draws only kinds that eat it and live there (crows, magpies and jays find it soonest, a hanging feeder only the small birds, a table pigeons too); nothing is spawned for it (TestBirdFeeding, TestFeedersAndBath) |
-| WORLD | 71. Bird feeders | Done | Bird tables, hanging seed feeders and bird baths from the workbench, filled with real seed or carried water, used up by the birds and drying out (TestFeedersAndBath) |
-| WORLD | 72. Bird nesting boxes | Partial | Nest boxes from the workbench, put up in build mode; blue tits, starlings and sparrows that live there take them in spring only when short of holes; look in to see who is there or why not (TestNestBox); villagers don't put boxes up yet |
-| WORLD | 73. Cutting down occupied trees | Done | Felling a tree with a nest destroys the nest and its eggs or chicks, told plainly; woodcutters who know a tree is in use often spare it for now (TestTreeNests) |
-| WORLD | 74. Finding nests | Partial | Look up into a tree with a nest, climb the tree to see it close, or look in a nest box; found nests go in the bird book; no abandoned-building or fallen-branch finds yet |
-| WORLD | 75. Bird cages and aviaries | Open |  |
-| WORLD | 76. Falconry | Partial | A named hawk (kestrel or goshawk) with her own needs: manning, lure training, free flight, entering, recall shaped by training and hunger, hunting rabbits and giving up the kill, daily feeding or she leaves, a mews to rest in, a falconry skill (TestFalconry); no NPC falconers or other quarry yet |
-| WORLD | 77. Messenger birds | Partial | Named homing pigeons with home lofts in Thistledown and Kingsbridge carry letters along a real network (bird, courier by road, bird back), are swapped by the caravan, fed from a grain bin, weaken when hungry and can be lost in storms (TestPigeonPost); no training of young birds or ravens yet |
-| WORLD | 78. Bird migration | Done | Swallows, storks and cranes leave in autumn and return in spring, geese come for the winter, water birds leave frozen water for open water; the numbers really move between lands (TestBirdsKeepGoing) |
-| WORLD | 79. Bird calls | Partial | Ten new calls besides the blackbird, robin and owl; songs and calls come from the kinds really living where you stand, from the very bird in sight where there is one, by time of day and season (TestBirdsong); mountains and coasts have no birds of their own to hear yet |
-| WORLD | 80. Birdwatching | Partial | Every bird you see in the world, hear or find the nest of goes in the bestiary's bird book: first meeting, sightings and where, nests and their fates, food and this year's numbers; NPC birdwatchers and books still to do |
-| | **VOLUME VII — TREES, FORESTS AND VEGETATION VARIATION** | | |
-| WORLD | 81. Trees must not all look identical | Partial | Each tree has its own size, girth, crown spread, lean, limbs and age, a few ancient giants and a few ailing with a dead limb, on top of its species; growing conditions don't shape them yet (treegrow.go) |
-| WORLD | 82. Small, medium and enormous trees | Done | Sizes follow species, each tree's own build and its age: saplings grow up over a year and a half, ancient trees have great trunks and crowns; all are built as models, not scaled pictures (TestTreesDifferAndRegrow) |
-| WORLD | 83. Genuine tree geometry | Partial | Low-poly trunks, limbs into the crown and leafy puffed crowns with pixel textures; pines are still stacked cones |
-| WORLD | 84. Forest density | Open |  |
-| WORLD | 85. Tree climbing | Partial | Grown trees are climbable (not saplings or slight birches), by climbing skill, arm and leg wounds, wet bark and tiredness; slips fall from height into the injury system; nests and birds seen from the branches; no treehouses yet (TestClimbingTrees) |
-| WORLD | 86. Tree resources | Partial | Felling gives timber by the tree's size and firewood from its branches, saplings only sticks; apples from grown apple trees; a felled tree is gone till it regrows; no bark, resin, nuts, seeds or leaves yet |
-| WORLD | 87. Trees as wildlife habitats | Partial | Grown trees hold bird nests in their branches and holes; felled and young trees count for less woodland, so the birds of a felled wood fall; no squirrels or insect colonies in trees yet |
-| | **VOLUME VIII — JUMPING, CLIMBING AND PHYSICAL MOVEMENT** | | |
-| WORLD | 88. Functional jumping | Done | A jump key with standing and running jumps over low fences, gates, troughs, ditches and narrow streams, off ledges, against the real tiles, objects and heights (TestJumping, TestJumpOffACrag) |
-| WORLD | 89. Physical limitations | Partial | Reach depends on breath, armour, leg wounds, people, size, athletics practice and Gale magic; age and strength don't count yet |
-| WORLD | 90. Climbing | Partial | Trees; no ladders, ropes, rock faces, walls or rigging yet |
-| WORLD | 91. Climbing skill | Partial | Climbing grows with practice and makes you surer; rain, tiredness and wounds count against you; no climbing gear yet |
-| WORLD | 92. Height and falling | Partial | Drops from crags and trees hurt by height and can hurt a leg; small drops don't; ice can take your feet; the valley has no great heights to fall from yet |
-| WORLD | 93. Magical movement | Partial | A Gale-born's gust lengthens a jump for mana; no controlled descent yet |
-| WORLD | 94. NPC movement capabilities | Partial | Villagers leap the Midsummer fire and jump in the hay; they don't yet jump fences or climb on their own routes |
-| | **VOLUME IX — SMELL AND ENVIRONMENTAL PERCEPTION** | | |
-| WORLD | 95. Sense of smell | Partial | Smells from real states: the bakery baking, the Kettle's cooking and ale, lit fires, burning fields, flowers in bloom, animals, damp, spoiled food in stores or bags, the unwashed, drink on the breath, carcasses; carried by a wind that shifts, kept in by walls (smell.go); no magical materials yet |
-| WORLD | 96. NPC reactions to smells | Partial | Hungry villagers notice the bread and cooking, wrinkle their noses at the unwashed and at drink, remark on something dead, and anyone who smells a fire too far off to see raises the alarm and the village comes; they don't yet go to investigate a smell themselves |
-| WORLD | 97. Smell is not omniscience | Done | A smell tells you what and roughly which way (on the wind, a quarter of the compass, close by), never where; wood smoke might be a chimney or a fire; wind and walls change what reaches you (TestSmellOfBread, TestNoticingSmells) |
-| WORLD | 98. Decomposition odour | Partial | A carcass smells, worse with the days, villagers remark on it, and the carrion birds that live there gather at it and pick it over; wolves and foxes don't follow the smell yet |
-| WORLD | 99. Animal scent capabilities | Partial | Deer, boar, rabbits, hedgehogs and ducks smell you from downwind, each by its own nose, from further off than they'd see you (TestDeerSmellYou); dogs don't track by scent yet |
-| WORLD | 100. Food and atmosphere | Done | Bread from the bakery of a morning, cooking and ale at the Kettle, flowers, smoke and damp, told as a line now and then, each kind at most once an hour and one line every twenty minutes |
-| | **VOLUME X — QUICKSAND AND NATURAL ENVIRONMENTAL HAZARDS** | | |
-| WORLD | 101. Quicksand | Done | A few patches of sinking mud only on soft banks where the river cuts in, away from paths, bridges and houses, the same for a given map (hazards.go, TestSinkingMud) |
-| WORLD | 102. Physical interaction with unstable ground | Done | You sink slower going carefully, faster struggling or running, deeper in armour; it slows you and takes your breath; stuck past the waist; keeping still floats you up (not in mail or plate); a villager comes when you call and hauls you out; a rope round a post or tree lets you haul yourself out (TestSinkingMud) |
-| WORLD | 103. NPC risk awareness | Done | Villagers' paths go round the mud, a villager who sees you about to step in shouts a warning, and each patch has a post: SINKING MUD. KEEP OFF. |
-| WORLD | 104. Additional terrain variation | Partial | Paths and fields turn to slow mud after heavy rain, the river meadows flood in spring, rivers freeze; no scree, slippery rocks, thin ice, steep slopes or dense undergrowth yet |
-| | **VOLUME XI — RIDING AND MOUNTABLE ANIMALS** | | |
-| WORLD | 105. Expanded mount system | Partial | Horses, ponies, donkeys and mules from Gil (mounts.go); deer and boar are not rideable; no camels, elephants or fantasy mounts in this country |
-| WORLD | 106. Species-specific riding | Done | Each kind has its own walking and galloping pace, load, stamina, fright at wolves, stubbornness, footing in mud, keep in winter and training needs (TestMountKinds, TestMountFrightAndMud) |
-| WORLD | 107. Riding equipment | Partial | Saddle, bridle, saddlebags and pack saddle, made at the bench or bought from Gil, put on and taken off, each changing what the mount can do; no cart harness yet |
-| WORLD | 108. Mount training | Done | Gil's donkeys and mules come halter-broken only and need three days' work on the lead rein before they take a rider, whatever their trust (TestMountKinds) |
-| WORLD | 109. Riding animations | Partial | The rider sits on the mount's back at its height, on the same spot; mounting and dismounting are immediate, without animation |
-| WORLD | 110. Mount autonomy | Partial | Mounts tire (galloping most, more when laden) and recover at rest, rear and throw you at wolves by their nerve and trust, plant their feet when they've a mind to, and need feeding and brushing or they slow and refuse; no injuries or water yet |
-| WORLD | 111. Pack animals | Partial | Saddlebags and pack saddles carry real items up to each kind's load; a packed animal is led, not ridden; the Kingsbridge caravan comes with a pack mule; no explorers or families travelling with pack animals yet |
-| WORLD | 112. Stables | Partial | Gil's stable takes mounts for two coins a day, fed, watered and brushed, and turns them out unpaid; the caravan master stables his mule there while he trades (TestStablesAndTheCaravanMule) |
-| | **VOLUME XII — COMPLETE BUILDING MODE** | | |
-| WORLD | 113. Dedicated construction control | Done | Build mode on K (rebindable) and a hammer button by the hotbar; the world keeps running and stays in view |
-| WORLD | 114. Left-side construction panel | Done | The panel runs down the left with icons, names, counts and kinds; the cursor, the character and the ground stay visible |
-| WORLD | 115. Building categories | Partial | Recent, favourites, fences, gates, animal pieces, yard, furniture, storage, lighting, small building plans, all; no separate walls, floors, roofs, doors, windows, stairs or bridges yet |
-| WORLD | 116. Transparent placement previews | Partial | A see-through preview at the cursor tile, joined to the fences around it, with a footprint and a facing arrow; no height readout |
-| WORLD | 117. Valid and invalid placement | Done | Green or red with the reason: missing materials or tools, something or someone in the way, someone else's land, water, the road, tilled field, a doorway, too far, indoors or outdoors |
-| WORLD | 118. Rotation | Partial | R turns a piece: furniture faces that way, a lone fence panel or gate runs north-south when turned side-on; fences joined to others follow their neighbours |
-| WORLD | 119. Construction snapping | Partial | Everything snaps to the tile grid and fences join automatically; no free placement for decorations |
-| WORLD | 120. Resource requirements | Done | Kits in the bag, where it's made and from what (with what you have), the tool and time to build it on the spot; building uses up real materials |
-| WORLD | 121. Construction planning | Done | Plans marked out in build mode become sites with stakes, string and a board, visibly different from a finished building; materials are delivered over time and the work is done hour by hour by you or hired builders |
-| WORLD | 122. Small building prefabs | Done | One-room cottage, small wooden cabin, storage shed, simple workshop, basic stable, small animal shelter, small watch hut and basic market stall, each previewed whole before the plan goes down |
-| WORLD | 123. Prefabs are plans, not free buildings | Done | A plan is free to mark out and nothing more: every timber, stone and sheaf and every hour of work must go into it, through footing, walls and roof |
-| WORLD | 124. Editable prefabs | Partial | Finished buildings are homes of yours to furnish and rearrange in build mode, with storage; rooms, walls, windows, doors and roofs can't be changed yet |
-| WORLD | 125. No instant castle prefabs | Partial | Nothing bigger than a workshop is on offer and nothing goes up without materials and hours; no modular construction of large buildings yet |
-| WORLD | 126. Demolition and modification | Partial | Pieces of yours come down to their kit (never more than went in); full chests and bins refuse; a pen's panel asks twice; no building demolition yet |
-| WORLD | 127. Hiring builders | Partial | Builders are taken on at the site, come in the mornings, walk there, work a shift with a hammer while there's material, are paid daily from the site or your purse, rest and keep their own lives, and quit after three unpaid days; they don't fetch materials themselves yet |
-| WORLD | 128. Building interface usability | Partial | Search, a can-build filter, recent pieces, favourites, icons, number keys, the wheel and the mouse; no material variants or progress bars yet |
-| | **VOLUME XIII — FENCING AND ENVIRONMENTAL ART RECONSTRUCTION** | | |
-| WORLD | 129. Correct the current fence artwork | Done | Fences are connected low-poly geometry with pixel textures, not a flat picture per tile (fence3d.go) |
-| WORLD | 130. Connected fence topology | Partial | Straight runs, corners, end posts, T-junctions, crossings and gates join automatically with no gaps; different kinds meet at the shared edge but heights don't step between them |
-| WORLD | 131. Correct perspective | Done | North-south and east-west runs are the same 3D construction: one height, thickness, post spacing, texture scale and sun |
-| WORLD | 132. Actual fence geometry | Done | Posts, rails, boards, wattle panels, sharpened stakes, coping stones and bars with tops and sides |
-| WORLD | 133. Fence variation | Done | Garden paling, post and rail, plank, wattle, palisade, dry-stone, wrought iron and the village's rail fences, each with its own escape rules, rot and mending |
-| WORLD | 134. Terrain adaptation | Partial | Each rail end and post sits on the ground where it is; the valley's ground steps at cliffs rather than sloping, and fences can't cross a step |
-| WORLD | 135. Gate integration | Done | A gate hangs between its own posts in the line of its fence and visibly swings open a quarter turn; opening changes what can pass |
-| WORLD | 136. Shared rendering quality | Partial | Fences and gates rebuilt; troughs, hutches, signs and stalls are still sprites |
-| WORLD | 137. Asset quality benchmark | Partial | `-script fences` builds two pens sharing a wall, every kind, gates shut and open, a paling crossing, kept animals, by the cottages and trees, in summer and winter; no stable or market stall in that frame yet |
-| | **VOLUME XIV — WILDERNESS SURVIVAL FROM NOTHING** | | |
-| WORLD | 138. Surviving without civilisation | Partial | With nothing bought you can gather firewood, flint, stone, reeds and fibre, make cord, an axe, torches, a trap, a bedroll and a shelter by hand, fish, forage, drink from the river, boil water and camp; NPCs don't yet live off the land |
-| WORLD | 139. Primitive resource gathering | Partial | Dead sticks under trees, flints on the shingle, loose stones below crags, reeds at the margins, nettles at wood edges, each placed only where it would be and capped per place (wild.go); food from foraging; no clay or bark yet |
-| WORLD | 140. Basic tool progression | Partial | A flint axe made by hand fells trees but blunts three times as fast as the iron axe; tools wear and need mending; no stone pick, spade or hoe yet |
-| WORLD | 141. Crafting without a workbench | Done | Make by hand anywhere from the bag (K): cord, flint axe, rush torches, reed trap, rush-mat bedroll, lean-to; bigger work still needs the bench, stove, anvil and the rest |
-| WORLD | 142. Crafting benches | Partial | Workbench, anvil, furnace, oven, stove and campfire each with their own recipes and skill; no bench quality tiers |
-| WORLD | 143. Establishing a wilderness workshop | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| WORLD | 144. Campfires | Partial | Built from firewood outdoors, won't light in a downpour, burns faster in rain, warms, lights, cooks, and is a place to sit and sleep beside |
-| WORLD | 145. Maintaining fires | Done | Put more wood on your fire to keep it going, up to twice a fresh fire; it burns down (faster in rain) and goes out (TestMakingDoInTheWild) |
-| WORLD | 146. Cooking over fires | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| WORLD | 147. Water containers | Partial | Flasks hold one drink each and are kept when empty, made from deer hide or bought; a watering can of twelve; the bird bath must be filled; no buckets, barrels or clay pots carrying water yet |
-| WORLD | 148. Water collection | Partial | Fill flasks and the can at wells, the river, streams and ponds; drink at the water's edge; no rain catching yet |
-| WORLD | 149. Water quality and purification | Done | Open river, the village reach, pools and foul ponds carry different risks; bad water brings the flux hours later; boiling over a fire or on a stove and Radiance purify (TestWaterAndTheFlux) |
-| WORLD | 150. Wilderness shelters | Partial | A lean-to made by hand and put up in build mode keeps rain and wind off you and your bedroll; bedrolls; no tents, cabins or treehouses in the wild yet |
-| | **VOLUME XV — EXTENSIVE CRAFTING AND USEFUL ITEMS** | | |
-| WORLD | 151. Crafting must support the entire simulation | Open |  |
-| WORLD | 152. Tool categories | Partial | Axes (iron and flint), pickaxe, hammer, spade, fishing rods, nets, bug net, lockpick, watering can, flasks and a bone needle kept for sewing; materials matter (flint blunts fast); no saws, chisels, shears, tongs, brooms |
-| WORLD | 153. Construction components | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| WORLD | 154. Household furniture | Partial | Beds, tables, chairs, benches, stools, writing desks (letters), wardrobes (change your look), chests and crates (storage), shelves, bookcases, lamps, washstands, bathtubs, stoves, crocks, brewing barrels, looms, each with a use (TestHouseholdThings); no cabinets or mirrors |
-| WORLD | 155. Household utensils | Partial | A cooking pot needed to boil over a campfire, a rush basket that brings more home from the wild, flasks, preserving crocks and barrels (TestHouseholdThings, TestHomeBrewing); no plates, bowls, cups, jugs or ladles |
-| WORLD | 156. Animal equipment | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| WORLD | 157. Clothing and textiles | Partial | Fleece spun into yarn, woven on a loom into cloth and blankets, sewn with a needle into wool tunics, cloaks and hoods; clothes change your look and your warmth (woollens warmest), a blanket for nights out (TestWoolToClothes); no trousers, dresses, gloves, bags, curtains or dyeing yet |
-| WORLD | 158. Crafting stations | Partial | Anvil, furnace, oven, stove, workbench, campfire, loom and by hand, each with its own skill and recipes; no potter's wheel or leatherworking bench |
-| WORLD | 159. Recipe discovery | Open |  |
-| WORLD | 160. Crafting quality | Partial | The timing game and your skill give masterworks (an extra one) or rough work; no material grades yet |
-| WORLD | 161. Crafting catalogue usability | Done | Stations and by-hand lists; search by product or ingredient; a can-make filter; required and owned materials; the station; family-recipe knowledge; yield, strokes of work and value; product picture and description; what it's used for (TestCraftCatalogue) |
-| WORLD | 162. NPC crafting | Partial | Bram forges tools and weapons from ingots, Hettie bakes from flour, the Kettle cooks stew from its pantry and brews ale from grain, and the store's shelves fill only from goods the caravan brings (TestStoreStockedByTrade, TestKettleBrewsItsAle); no carpenter or tailor making furniture or clothes yet |
-| | **VOLUME XVI — BEVERAGES, BREWING AND TAVERNS** | | |
-| WORLD | 163. Beverage categories | Done | Water (clean and river), milk, apple juice, herb tea, cider, ale, Kingsbridge hopped beer, mead, bramble wine, Southern red, and the valley's own gruit (herb ale), each its own item with its own strength |
-| WORLD | 164. Brewing and fermentation | Done | Everything alcoholic is brewed over days in a barrel or cask from real ingredients; barrels must be scrubbed with water between brews; nothing alcoholic comes from a crafting button (TestHomeBrewing) |
-| WORLD | 165. Beverage quality | Partial | Strength per drink; freshness (ale, gruit and cider turn to vinegar if left; juice spoils); aging (mead and bramble wine become fine, worth over twice as much); a regional gruit; prices by kind; no per-batch flavour notes |
-| WORLD | 166. Brewing professions | Partial | Marta brews the Kettle's ale in her casks from grain Gil delivers and the caravan brings, and it runs out without grain (TestKettleBrewsItsAle); the caravan trades wine and beer; you can brew and sell; no separate brewer, winemaker or cider-maker NPCs yet |
-| WORLD | 167. Build your own tavern | Partial | Tavern table service, rooms, dice, brawls, performing, overheard gossip |
-| WORLD | 168. Tavern operation | Partial | Tavern table service, rooms, dice, brawls, performing, overheard gossip |
-| WORLD | 169. Tavern reputation | Partial | Tavern table service, rooms, dice, brawls, performing, overheard gossip |
-| WORLD | 170. Market stalls | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| | **VOLUME XVII — MEDIEVAL SANITATION AND REGIONAL INFRASTRUCTURE** | | |
-| WORLD | 171. Different levels of sanitation | Done | Realm places have works by size and wealth (pits and the woods, privies, drains and a bathhouse, conduits and castle garderobes) that change with prosperity; Thistledown has privies; the wilds have none (TestRealmSanitation) |
-| WORLD | 172. Appropriate medieval facilities | Partial | Privies by the houses and the Kettle, chamber pots by beds, washstands and bathtubs, and in the realm drains, bathhouses and garderobes as each place's works; no bathhouse you can visit yet |
-| WORLD | 173. Wilderness sanitation | Done | A discreet need; out in the wilds you step behind the trees only with cover, nobody in sight and no water close, never among the houses; a little hygiene lost; nothing graphic (TestPriviesAndTheWilds) |
-| WORLD | 174. Unequal infrastructure | Partial | Sanitation varies with size and wealth and rises and falls with prosperity, and the poorly kept places take the fevers worse; roads, water supply and other works don't vary yet |
-| | **VOLUME XVIII — AN ENORMOUS GROUNDED FANTASY WORLD** | | |
-| WORLD | 175. Preserve continental scale | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| WORLD | 176. Actual world size | Open |  |
-| WORLD | 177. Regional identity | Open |  |
-| WORLD | 178. Original geographical design | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| WORLD | 179. Rugged frontier continents | Open |  |
-| WORLD | 180. Do not make every region equally wealthy | Open |  |
-| | **VOLUME XIX — EXTRAORDINARY NATURAL LANDMARKS** | | |
-| WORLD | 181. Memorable geographical landmarks | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| WORLD | 182. Colossal skeletal landmarks | Open |  |
-| WORLD | 183. Finger-like stone formations | Open |  |
-| WORLD | 184. No guaranteed treasure | Open |  |
-| WORLD | 185. Landmark discovery | Open |  |
-| WORLD | 186. Rare landmarks remain rare | Open |  |
-| | **VOLUME XX — MOUNTAIN CIVILISATIONS ABOVE THE CLOUDS** | | |
-| WORLD | 187. Truly immense mountains | Partial | Horse care, trust and riding |
-| WORLD | 188. Above-cloud settlements | Open |  |
-| WORLD | 189. Cloud layers | Open |  |
-| WORLD | 190. Mountain architecture | Partial | Horse care, trust and riding |
-| WORLD | 191. Reaching mountain settlements | Partial | Horse care, trust and riding |
-| WORLD | 192. Mountain inhabitants | Partial | Horse care, trust and riding |
-| WORLD | 193. Rare magical monasteries | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| | **VOLUME XXI — CASTLES, FORTIFIED CITIES AND ADVANCED KINGDOMS** | | |
-| WORLD | 194. Significant castle architecture | Open |  |
-| WORLD | 195. Castles reflect wealth | Open |  |
-| WORLD | 196. Castle construction history | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| WORLD | 197. Castle inhabitants | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| WORLD | 198. Political centres | Open |  |
-| | **VOLUME XXII — LARGE MAGICAL ACADEMIES** | | |
-| WORLD | 199. Prestigious magical universities | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| WORLD | 200. Large academy campuses | Open |  |
-| WORLD | 201. Academy rarity | Open |  |
-| WORLD | 202. Students from different races | Open |  |
-| WORLD | 203. Actual student lives | Open |  |
-| WORLD | 204. Dormitories | Open |  |
-| WORLD | 205. Admission | Open |  |
-| WORLD | 206. Scholarships and sponsorship | Open |  |
-| WORLD | 207. Meaningful lessons | Open |  |
-| WORLD | 208. Magical failure | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| WORLD | 209. Academy friendships | Open |  |
-| WORLD | 210. Life after graduation | Open |  |
-| WORLD | 211. Academy history | Partial | Generated history and chronicle of events |
-| | **VOLUME XXIII — ADVENTURER GUILDS AND INDEPENDENT EXPEDITIONS** | | |
-| WORLD | 212. Functional adventurer guilds | Open |  |
-| WORLD | 213. Guild buildings | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| WORLD | 214. Genuine guild contracts | Open |  |
-| WORLD | 215. Contracts require actual funding | Open |  |
-| WORLD | 216. Adventurer ranks | Open |  |
-| WORLD | 217. NPC adventurers | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| WORLD | 218. Adventuring parties | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| WORLD | 219. Actual party relationships | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| WORLD | 220. Invitations from NPCs | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| WORLD | 221. Expedition planning | Open |  |
-| WORLD | 222. Sharing rewards | Open |  |
-| WORLD | 223. Quiet journeys | Open |  |
-| WORLD | 224. Returning from adventures | Open |  |
-| WORLD | 225. Visiting former companions | Open |  |
-| WORLD | 226. Long-term adventurer reunions | Open |  |
-| WORLD | 227. Adventurer biographies | Open |  |
-| WORLD | 228. Guild competition and cooperation | Partial | Festivals, derby, midsummer fire, longnight |
-| | **VOLUME XXIV — SIN ADMINISTRATION EXPANSION** | | |
-| WORLD | 229. Magic census | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| WORLD | 230. Rare power finder | Open |  |
-| WORLD | 231. Bird population overlay | Partial | SIN `eco birds`, `eco nests`, `eco insight` (birds in sight and food put out) and `eco birdset`; no map overlay of birds yet |
-| WORLD | 232. Conversation inspection | Open |  |
-| WORLD | 233. Construction inspection | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| WORLD | 234. Institution census | Open |  |
-| WORLD | 235. Administrative building permissions | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| | **VOLUME XXV — BALANCE, PERFORMANCE AND WORLD CONSISTENCY** | | |
-| WORLD | 236. Magic rarity must be measured | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| WORLD | 237. Bird ecosystems must remain sustainable | Partial | Six seeds for 1,000 years with no restocking: five lose nothing, one loses its golden eagles in year 450, and no animal or fish is lost in any; over 10,000 years 30 of 31 birds last in both runs, the golden eagle is lost in both and seed 2's wolves in year 9,549 (ECOSYSTEM_REPORT.md) |
-| WORLD | 238. Sensible social behaviour | Open |  |
-| WORLD | 239. Build Mode must remain practical | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| WORLD | 240. Wilderness survival should be achievable | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |
-| WORLD | 241. Shared world architecture | Open |  |
-| WORLD | 242. Appropriate simulation detail | Open |  |
-| WORLD | 243. No fake human-level intelligence claims | Open |  |
-| WORLD | 244. No artificial drama generation | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| | **VOLUME XXVI — MANDATORY FUNCTIONAL TESTING** | | |
-| WORLD | 245. Natural conversation test | Partial | Acceptance tests in TEST_REPORT.md |
-| WORLD | 246. Autonomous conversation test | Partial | Acceptance tests in TEST_REPORT.md |
-| WORLD | 247. Truthsense test | Partial | Acceptance tests in TEST_REPORT.md |
-| WORLD | 248. Rare magic test | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| WORLD | 249. Bird family test | Partial | TestBirdFamily follows nests from building through laying, sitting, hatching and feeding to fledging into the count, and TestBirdsSave keeps them through a load; birds aren't individual records to follow one by one |
-| WORLD | 250. Bird feeding test | Done | TestBirdFeeding: seed scattered near birds that live there is found and eaten by seed-eaters only, untouched where none live, and no bird numbers rise |
-| WORLD | 251. Tree and nest interaction test | Done | TestTreeNests: an occupied tree, a real felling, the nest and eggs lost |
-| WORLD | 252. Carrying test | Partial | Acceptance tests in TEST_REPORT.md |
-| WORLD | 253. Child caregiving test | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| WORLD | 254. Construction interface test | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| WORLD | 255. Connected fence test | Partial | Acceptance tests in TEST_REPORT.md |
-| WORLD | 256. Wilderness progression test | Partial | Acceptance tests in TEST_REPORT.md |
-| WORLD | 257. Mountain settlement test | Partial | Horse care, trust and riding |
-| WORLD | 258. Academy test | Partial | Acceptance tests in TEST_REPORT.md |
-| WORLD | 259. Adventurer guild test | Partial | Acceptance tests in TEST_REPORT.md |
-| WORLD | 260. Former companion test | Partial | Acceptance tests in TEST_REPORT.md |
-| WORLD | 261. World scale test | Partial | Acceptance tests in TEST_REPORT.md |
-| WORLD | 262. Graphical quality test | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| WORLD | 263. Long-term integration test | Partial | Acceptance tests in TEST_REPORT.md |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| | **THE COMPLETE LIVING WORLD** | | | |
+| WORLD | SUPREME MASTER EXPANSION — NATURAL CONVERSATIONS, INDIVIDUAL MAGIC, BIRDS, PHYSICAL INTERACTION, CONSTRUCTION, WILDERNESS SURVIVAL, ADVENTURER GUILDS, MAGICAL ACADEMIES AND CONTINENTAL EXPLORATION | Partial | Partially implemented | Survival needs (hunger, thirst, energy, hygiene), heat |
+| | **FOUNDATIONAL DEVELOPMENT DIRECTIVE** | | | |
+| | **VOLUME I — COMPLETE NATURAL HUMAN BEHAVIOUR** | | | |
+| WORLD | 1. NPCs are inhabitants, not service terminals | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| WORLD | 2. NPCs interact without the player | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| WORLD | 3. Do not exaggerate social activity | Done | Tested | Reserved people often nod instead of speaking; housemates at home don't greet; where four are talking nearby others keep quiet and seldom start; two quiet people and households at meals chat less (TestNotEveryoneTalks) |
+| WORLD | 4. Individual communication styles | Done | Tested | Thirteen manners (reserved, warm, blunt, sarcastic, humorous, formal, hesitant, enthusiastic, impatient, thoughtful, suspicious, talkative, distracted) from traits, role and upbringing; formal register for clergy, scholars, elders and the titled; rustic register for fishers, farmers and woodcutters (TestMannersOfSpeech) |
+| WORLD | 5. Natural imperfections | Done | Tested | Occasional misunderstanding (never twice running), self-correction, cutting in, changing the subject, hesitation, distraction, repeating directions, declining (boundaries), jokes and half answers completed on asking again; all occasional (TestMannersOfSpeech) |
+| WORLD | 6. Individual opinions of the player | Done | Tested | Chemistry from the player's shown nature against each person's traits plus individual chemistry scales gifts and compliments; talk builds familiarity not affection; chatter tires the reserved and short-tempered; people say whether they admire, fear, distrust, feel kinship with or have little in common with you (TestOpinionsDiffer) |
+| WORLD | 7. Emotional continuity | Partial | Partially implemented | Lasting lows from loss, brightness from weddings, births, achievements, apprenticeships and homecomings, and unease after frights, each decaying over days and shaping behaviour and talk (TestLowMoodsAndBoundaries); moment-to-moment emotions still reset within hours |
+| WORLD | 8. Depression and withdrawal | Partial | Partially implemented | Event-driven lows only (no random conditions): more time home, less from pastimes, less tavern and festivals, appetite and sleep changes, still working; friends call and conversation, sitting with them and hugs help; recovery always (TestLowMoodsAndBoundaries); no condition unrelated to an event |
+| WORLD | 9. Personal boundaries | Partial | Partially implemented | Asking to be left be when low or exhausted, not to be interrupted at work, reserved strangers declining talk of their love life or illness, hugs declined, late guests asked to go; respect thanked, pushing resented and ends the talk (TestLowMoodsAndBoundaries); NPC-to-NPC boundaries not modelled |
+| | **VOLUME II — NATURAL TEXT CHAT AND CONVERSATION** | | | |
+| WORLD | 10. Implement a proper text input system | Done | Functional | A speech bar along the bottom (Enter or /) takes typed lines; Enter says, Tab changes volume, Esc closes; while it's open nothing reaches movement, combat or the hotbar, and it won't open on the frame a window closed (speech.go); the per-person talk window remains for long conversations |
+| WORLD | 11. Local speech | Partial | Partially implemented | Typed lines are spoken where you stand and heard by distance, walls, crowd and music noise, rain and storms, old ears, sleep and volume (TestSpeakingAloud); everyone shares one language, so comprehension isn't modelled |
+| WORLD | 12. Addressing individuals by name | Done | Tested | First name, full name, surname, nickname (Old Nan), trade or title, and spouse terms at a line's start or end address that person, who answers if they heard; others stay quiet (TestSpeakingAloud) |
+| WORLD | 13. Contextual group conversations | Partial | Partially implemented | Questions to anyone or everyone get one answer, from whoever is best placed by knowledge, availability and liking; no further turns from the rest of the group yet |
+| WORLD | 14. Different speech volumes | Done | Tested | Whisper, say, call out and shout carry 2, 7, 16 and 30 steps (less through walls and noise); whispers aren't heard beyond; shouts turn heads and at night wake and annoy people; calling in empty woods gets no answer (TestSpeakingAloud) |
+| WORLD | 15. Genuine conversation context | Partial | Partially implemented | Villagers keep who you were just discussing for a quarter of an hour, so he, she and they in a follow-up mean that person (TestSpeakingAloud); places and topics aren't carried over yet |
+| WORLD | 16. Talking about actual events | Open | Designed |  |
+| WORLD | 17. Natural conversational actions | Partial | Partially implemented | In words: arrange a meeting (they really come), ask round for supper, offer a gift, ask to buy, ask the way, ask for work, ask someone to follow or to go, apologise, ask someone to leave (from your house they go home) (TestArrangingToMeet); training, building help and expeditions aren't asked for in words yet |
+| WORLD | 18. Conversations may fail | Done | Tested | Requests are refused for strangers, missing where or when, unreasonable hours, working hours, far dates and double bookings; agreed meetings fall through when people fall ill, storms blow up or they're caught up, and they say why; half-heard lines are asked again (TestArrangingToMeet, TestSpeakingAloud) |
+| WORLD | 19. Natural conversation interface | Partial | Partially implemented | A bottom-screen speech bar with recent lines and speakers named, speech bubbles in the world, the talk window for long conversations, text size settings; no separate unread marker or scrolling history yet |
+| WORLD | 20. Nearby conversations between NPCs | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| WORLD | 21. Language comprehension | Partial | Partially implemented | Typed and spoken lines are understood by how much tongue you share: with little, only greetings and simple questions get across, and replies come in their tongue as far as you know it (TestTonguesAndThePilgrim); every villager speaks Common, so only visitors are affected |
+| WORLD | 22. Smart offline dialogue architecture | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| WORLD | 23. Dialogue cannot override simulation rules | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| WORLD | 24. NPC dialogue quality testing | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| | **VOLUME III — DECEPTION, HONESTY AND TRUTHSENSE** | | | |
+| WORLD | 25. NPCs can knowingly lie | Partial | Partially implemented | Lies arise only from motives: thieves deny the theft and lie about last night; hidden dislike behind fear or politeness; a practitioner denies the gift to acquaintances; most talk stays honest (TestTruthAndTruthsense); no lies about possessions, jobs or relationships yet |
+| WORLD | 26. Distinguish belief from objective truth | Partial | Partially implemented | Each answer is marked against what's true and what the speaker believes (honest, lie, sincere mistake, guess, holding back, refusal, misunderstanding); out-of-sight whereabouts come from belief and can be wrong without being lies (TestTruthAndTruthsense); most other answers still draw on true state |
+| WORLD | 27. Truthsense magical ability | Done | Tested | Truthsense senses deliberate dishonesty in what you can understand, integrated with conversation, the speech bar and case questioning (truthsense.go, TestTruthAndTruthsense) |
+| WORLD | 28. Truthsense limitations | Done | Tested | It tells lies apart from sincere mistakes, guesses, holding back, refusals and misunderstandings, never reveals the truth, costs mana and fails without it (TestTruthAndTruthsense) |
+| WORLD | 29. Partial truth and ambiguity | Partial | Partially implemented | Holding back and refusal are distinct from lies; mastery decides what is told apart, by fixed rules; few answers yet hold back without refusing |
+| WORLD | 30. Truthsense presentation | Done | Functional | A violet shimmer at the speaker and a note in the talk log; no list of secrets |
+| WORLD | 31. Truthsense rarity | Done | Tested | One in fifty born with it; a hidden practitioner in about two valleys in five who teaches only a very close friend; never given automatically (TestTruthAndTruthsense) |
+| WORLD | 32. NPC Truthsense practitioners | Partial | Partially implemented | A villager may have it and keep it quiet, deny it to acquaintances and own to it to friends; no rulers' advisers or researchers, and nobody reacts to learning of it yet |
+| | **VOLUME IV — RARE MAGIC AND INDIVIDUAL SUPERNATURAL ABILITIES** | | | |
+| WORLD | 33. Magic must remain uncommon | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| WORLD | 34. Magical potential versus magical proficiency | Partial | Partially implemented | Potential (the gift's strength), awakening, reserve (mana), control and mastery are separate for the player; villagers carry potential, capacity, control and affinity; a gifted person may never wake it (TestMagicalGift) |
+| WORLD | 35. Magical awakening | Done | Tested | Modest and faint gifts sleep until woken by days of instruction (three or five of Mira's lessons); a strong gift is the rare one awake from childhood (TestMagicalGift) |
+| WORLD | 36. Magic among knights | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| WORLD | 37. Different regional magical cultures | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| WORLD | 38. Preserve the Seven Threads | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| WORLD | 39. Individual magical expressions | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| WORLD | 40. Special supernatural abilities | Partial | Partially implemented | Truthsense, Night Sight, Earthsense, Presence, Appraisal, Beastspeech and Second Breath (regeneration) work, rare and not guaranteed (TestRareGifts, TestTruthAndTruthsense); Far Hearing, Concealment, Binding, enhanced movement and advanced healing don't yet |
+| WORLD | 41. Creature communication | Done | Tested | Beastspeech reads fear, hunger, wariness, fondness and weariness from an animal's actual state, through Insight, and never controls it (TestRareGifts) |
+| WORLD | 42. Magical Appraisal | Done | Tested | Appraisal shows an item's thread, strength and enchantment in your bag, and says when there's no magic; it never gives history (TestRareGifts) |
+| WORLD | 43. Magical sensory enhancement | Partial | Partially implemented | Night Sight lifts the dark; Earthsense and Presence work within short distances while Insight is held, Presence at a mana cost (TestRareGifts); no time limits or weather effects on them yet |
+| WORLD | 44. Magic does not guarantee supremacy | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| WORLD | 45. Magical exhaustion | Done | Tested | Spells cost mana, weaker gifts more; spending it to nothing leaves you spent for a minute: no casting, short breath, and running hurts (TestMagicalGift) |
+| WORLD | 46. Rare individual powers | Partial | Partially implemented | Rare gifts are born to one in forty and held by the odd villager, who can hand them on to a close friend; no famous practitioners or lost knowledge yet |
+| WORLD | 47. No guaranteed player potential | Done | Tested | Character creation offers strong, modest, faint or no gift, and no gift gives other strengths; SIN can still set stats (TestMagicalGift) |
+| | **VOLUME V — PHYSICAL PICKING UP, CARRYING AND TRANSPORTATION** | | | |
+| WORLD | 48. Universal carrying interactions | Partial | Partially implemented | Small animals, young livestock, babies and small children, props, your furniture and downed people can be picked up; logs, stones and belongings carry in the bag (TestPickingUpLittleOnes) |
+| WORLD | 49. Visible carrying | Partial | Partially implemented | Little ones are held at the chest, people over the shoulder, props in both arms, all drawn; no carrying on the back or in baskets yet |
+| WORLD | 50. Picking up small animals | Done | Tested | Answers by trust, ownership and kind: your own cat settles, a stray claws and bolts, a stray dog growls, a hen flaps free, a wild rabbit kicks free, a duck won't be caught, a hedgehog curls up (TestPickingUpLittleOnes) |
+| WORLD | 51. Animal offspring | Partial | Partially implemented | Lambs and kids can be lifted; their mothers bleat and follow; they stay on the herdbook with their parents and needs; set down, they carry on |
+| WORLD | 52. Carrying infants and toddlers | Partial | Partially implemented | Babies and children under six keep their identity, needs and family while carried; familiar arms comfort and a tired one sleeps; strangers' arms make them fret; parents carry their babies (TestPickingUpLittleOnes) |
+| WORLD | 53. Caregiver recognition | Partial | Partially implemented | Children answer to parents and familiar people differently from strangers, comforted or fretting; no separation distress when apart without being carried |
+| WORLD | 54. Unauthorised removal | Partial | Partially implemented | A child carried out of their parents' sight brings them after you; carried off further, it's a child taken: the family raise the alarm, it goes to the crime system, and they remember (abstract, TestPickingUpLittleOnes); no searches or rescue parties yet |
+| WORLD | 55. Carrying restrictions | Done | Tested | Carrying slows you by what it is, takes both hands (no weapon, block or casting), and stops jumping, climbing and swimming; one at a time (TestPickingUpLittleOnes) |
+| WORLD | 56. Putting entities down | Partial | Partially implemented | Set down in front of you, animals and children carry on from there (a pet starts again from the new spot); positions of children and wild animals aren't kept across a save |
+| WORLD | 57. Carrying by NPCs | Partial | Partially implemented | Parents carry their babies about and set them down to sleep or work; villagers carry goods and materials in deliveries; no pets or injured companions carried by NPCs yet |
+| | **VOLUME VI — COMPLETE BIRD ECOSYSTEMS** | | | |
+| WORLD | 58. Substantial bird diversity | Partial | Partially implemented | 31 kinds with their own food, habitat, nest, clutch, sitting time, broods, travels and enemies: sparrow, chaffinch, goldfinch, robin, blackbird, swallow, starling, woodpecker, blue tit, wood pigeon, dove, pheasant, partridge, quail, crow, raven, magpie, jay, kestrel, buzzard, falcon, eagle, tawny and barn owl, heron, kingfisher, goose, swan, gull, stork, crane (birds.go); no vultures, terns, pelicans, peacocks or parrots yet, as the realm has no coast, desert or jungle to hold them |
+| WORLD | 59. Bird habitats | Partial | Partially implemented | Each kind's numbers in a land follow that land's woods, meadow, gardens, water and crags (the valley's cliffs measured from its tiles); there's no coast, desert or jungle in the realm yet |
+| WORLD | 60. Actual bird flight | Partial | Partially implemented | Birds in sight take off, fly, land, flap, glide, soar, hover, stoop on prey, flock and flee, drawn from the country's real numbers by the habitat in view (birdlife.go); migration moves the counts but isn't seen as flocks travelling, and birds aren't individual records |
+| WORLD | 61. Perching | Partial | Partially implemented | Perches are the real crowns of trees, roof ridges, fence and gate posts, signs, lamps, wells, bushes and boulders, at their true heights; no statues, towers or bridges yet |
+| WORLD | 62. Nest construction | Partial | Partially implemented | Valley nests on real trees (branches and holes), eaves, reeds, banks, meadow grass, crags and nest boxes, kept in the save and running on their own; elsewhere nesting is counted, not placed; no nests in abandoned buildings yet; nests aren't drawn |
+| WORLD | 63. Eggs | Partial | Partially implemented | Each nest holds its clutch with species, laying day and how many are good; bad eggs never hatch; eggs aren't individual records with parents yet, and you can't take or hold one |
+| WORLD | 64. Incubation | Partial | Partially implemented | The kind's own sitting time before hatching; frost and lost parents end a sitting; parents' trips for food aren't seen |
+| WORLD | 65. Chicks | Partial | Partially implemented | Chicks are fed from what the parents find, starve when it's short, and fledge after the kind's own time into the region's young, who grow up the next year |
+| WORLD | 66. Birds feeding their young | Partial | Partially implemented | Chicks live on the parents' real food intake that day (no nest food from nowhere); the trips to and from the nest aren't visible |
+| WORLD | 67. Bird predation | Done | Tested | Kestrels, buzzards, owls, falcons, eagles, herons and kingfishers take real voles, mice, small birds, pigeons, fish, young rabbits and ducks from the counts and the animal records, with prey switching and limits on what the prey can spare (TestBirdsEatTheCountry) |
+| WORLD | 68. Scavenging birds | Partial | Partially implemented | Ravens, crows and eagles take the scraps the wolves leave at their kills and a little of any carcass; carrion birds aren't seen gathering over a carcass yet |
+| WORLD | 69. Bird feeding by players and NPCs | Partial | Partially implemented | Bird seed scattered from the bag is a real pile eaten a peck at a time by seed-eaters that live there; Nanette scatters crumbs from her bench; no fruit, insects or scraps put out yet |
+| WORLD | 70. Attracting birds | Done | Tested | Food draws only kinds that eat it and live there (crows, magpies and jays find it soonest, a hanging feeder only the small birds, a table pigeons too); nothing is spawned for it (TestBirdFeeding, TestFeedersAndBath) |
+| WORLD | 71. Bird feeders | Done | Tested | Bird tables, hanging seed feeders and bird baths from the workbench, filled with real seed or carried water, used up by the birds and drying out (TestFeedersAndBath) |
+| WORLD | 72. Bird nesting boxes | Partial | Partially implemented | Nest boxes from the workbench, put up in build mode; blue tits, starlings and sparrows that live there take them in spring only when short of holes; look in to see who is there or why not (TestNestBox); villagers don't put boxes up yet |
+| WORLD | 73. Cutting down occupied trees | Done | Tested | Felling a tree with a nest destroys the nest and its eggs or chicks, told plainly; woodcutters who know a tree is in use often spare it for now (TestTreeNests) |
+| WORLD | 74. Finding nests | Partial | Partially implemented | Look up into a tree with a nest, climb the tree to see it close, or look in a nest box; found nests go in the bird book; no abandoned-building or fallen-branch finds yet |
+| WORLD | 75. Bird cages and aviaries | Open | Designed |  |
+| WORLD | 76. Falconry | Partial | Partially implemented | A named hawk (kestrel or goshawk) with her own needs: manning, lure training, free flight, entering, recall shaped by training and hunger, hunting rabbits and giving up the kill, daily feeding or she leaves, a mews to rest in, a falconry skill (TestFalconry); no NPC falconers or other quarry yet |
+| WORLD | 77. Messenger birds | Partial | Partially implemented | Named homing pigeons with home lofts in Thistledown and Kingsbridge carry letters along a real network (bird, courier by road, bird back), are swapped by the caravan, fed from a grain bin, weaken when hungry and can be lost in storms (TestPigeonPost); no training of young birds or ravens yet |
+| WORLD | 78. Bird migration | Done | Tested | Swallows, storks and cranes leave in autumn and return in spring, geese come for the winter, water birds leave frozen water for open water; the numbers really move between lands (TestBirdsKeepGoing) |
+| WORLD | 79. Bird calls | Partial | Partially implemented | Ten new calls besides the blackbird, robin and owl; songs and calls come from the kinds really living where you stand, from the very bird in sight where there is one, by time of day and season (TestBirdsong); mountains and coasts have no birds of their own to hear yet |
+| WORLD | 80. Birdwatching | Partial | Partially implemented | Every bird you see in the world, hear or find the nest of goes in the bestiary's bird book: first meeting, sightings and where, nests and their fates, food and this year's numbers; NPC birdwatchers and books still to do |
+| | **VOLUME VII — TREES, FORESTS AND VEGETATION VARIATION** | | | |
+| WORLD | 81. Trees must not all look identical | Partial | Partially implemented | Each tree has its own size, girth, crown spread, lean, limbs and age, a few ancient giants and a few ailing with a dead limb, on top of its species; growing conditions don't shape them yet (treegrow.go) |
+| WORLD | 82. Small, medium and enormous trees | Done | Tested | Sizes follow species, each tree's own build and its age: saplings grow up over a year and a half, ancient trees have great trunks and crowns; all are built as models, not scaled pictures (TestTreesDifferAndRegrow) |
+| WORLD | 83. Genuine tree geometry | Partial | Partially implemented | Low-poly trunks, limbs into the crown and leafy puffed crowns with pixel textures; pines are still stacked cones |
+| WORLD | 84. Forest density | Open | Designed |  |
+| WORLD | 85. Tree climbing | Partial | Partially implemented | Grown trees are climbable (not saplings or slight birches), by climbing skill, arm and leg wounds, wet bark and tiredness; slips fall from height into the injury system; nests and birds seen from the branches; no treehouses yet (TestClimbingTrees) |
+| WORLD | 86. Tree resources | Partial | Partially implemented | Felling gives timber by the tree's size and firewood from its branches, saplings only sticks; apples from grown apple trees; a felled tree is gone till it regrows; no bark, resin, nuts, seeds or leaves yet |
+| WORLD | 87. Trees as wildlife habitats | Partial | Partially implemented | Grown trees hold bird nests in their branches and holes; felled and young trees count for less woodland, so the birds of a felled wood fall; no squirrels or insect colonies in trees yet |
+| | **VOLUME VIII — JUMPING, CLIMBING AND PHYSICAL MOVEMENT** | | | |
+| WORLD | 88. Functional jumping | Done | Tested | A jump key with standing and running jumps over low fences, gates, troughs, ditches and narrow streams, off ledges, against the real tiles, objects and heights (TestJumping, TestJumpOffACrag) |
+| WORLD | 89. Physical limitations | Partial | Partially implemented | Reach depends on breath, armour, leg wounds, people, size, athletics practice and Gale magic; age and strength don't count yet |
+| WORLD | 90. Climbing | Partial | Partially implemented | Trees; no ladders, ropes, rock faces, walls or rigging yet |
+| WORLD | 91. Climbing skill | Partial | Partially implemented | Climbing grows with practice and makes you surer; rain, tiredness and wounds count against you; no climbing gear yet |
+| WORLD | 92. Height and falling | Partial | Partially implemented | Drops from crags and trees hurt by height and can hurt a leg; small drops don't; ice can take your feet; the valley has no great heights to fall from yet |
+| WORLD | 93. Magical movement | Partial | Partially implemented | A Gale-born's gust lengthens a jump for mana; no controlled descent yet |
+| WORLD | 94. NPC movement capabilities | Partial | Partially implemented | Villagers leap the Midsummer fire and jump in the hay; they don't yet jump fences or climb on their own routes |
+| | **VOLUME IX — SMELL AND ENVIRONMENTAL PERCEPTION** | | | |
+| WORLD | 95. Sense of smell | Partial | Partially implemented | Smells from real states: the bakery baking, the Kettle's cooking and ale, lit fires, burning fields, flowers in bloom, animals, damp, spoiled food in stores or bags, the unwashed, drink on the breath, carcasses; carried by a wind that shifts, kept in by walls (smell.go); no magical materials yet |
+| WORLD | 96. NPC reactions to smells | Partial | Partially implemented | Hungry villagers notice the bread and cooking, wrinkle their noses at the unwashed and at drink, remark on something dead, and anyone who smells a fire too far off to see raises the alarm and the village comes; they don't yet go to investigate a smell themselves |
+| WORLD | 97. Smell is not omniscience | Done | Tested | A smell tells you what and roughly which way (on the wind, a quarter of the compass, close by), never where; wood smoke might be a chimney or a fire; wind and walls change what reaches you (TestSmellOfBread, TestNoticingSmells) |
+| WORLD | 98. Decomposition odour | Partial | Partially implemented | A carcass smells, worse with the days, villagers remark on it, and the carrion birds that live there gather at it and pick it over; wolves and foxes don't follow the smell yet |
+| WORLD | 99. Animal scent capabilities | Partial | Partially implemented | Deer, boar, rabbits, hedgehogs and ducks smell you from downwind, each by its own nose, from further off than they'd see you (TestDeerSmellYou); dogs don't track by scent yet |
+| WORLD | 100. Food and atmosphere | Done | Functional | Bread from the bakery of a morning, cooking and ale at the Kettle, flowers, smoke and damp, told as a line now and then, each kind at most once an hour and one line every twenty minutes |
+| | **VOLUME X — QUICKSAND AND NATURAL ENVIRONMENTAL HAZARDS** | | | |
+| WORLD | 101. Quicksand | Done | Tested | A few patches of sinking mud only on soft banks where the river cuts in, away from paths, bridges and houses, the same for a given map (hazards.go, TestSinkingMud) |
+| WORLD | 102. Physical interaction with unstable ground | Done | Tested | You sink slower going carefully, faster struggling or running, deeper in armour; it slows you and takes your breath; stuck past the waist; keeping still floats you up (not in mail or plate); a villager comes when you call and hauls you out; a rope round a post or tree lets you haul yourself out (TestSinkingMud) |
+| WORLD | 103. NPC risk awareness | Done | Functional | Villagers' paths go round the mud, a villager who sees you about to step in shouts a warning, and each patch has a post: SINKING MUD. KEEP OFF. |
+| WORLD | 104. Additional terrain variation | Partial | Partially implemented | Paths and fields turn to slow mud after heavy rain, the river meadows flood in spring, rivers freeze; no scree, slippery rocks, thin ice, steep slopes or dense undergrowth yet |
+| | **VOLUME XI — RIDING AND MOUNTABLE ANIMALS** | | | |
+| WORLD | 105. Expanded mount system | Partial | Partially implemented | Horses, ponies, donkeys and mules from Gil (mounts.go); deer and boar are not rideable; no camels, elephants or fantasy mounts in this country |
+| WORLD | 106. Species-specific riding | Done | Tested | Each kind has its own walking and galloping pace, load, stamina, fright at wolves, stubbornness, footing in mud, keep in winter and training needs (TestMountKinds, TestMountFrightAndMud) |
+| WORLD | 107. Riding equipment | Partial | Partially implemented | Saddle, bridle, saddlebags and pack saddle, made at the bench or bought from Gil, put on and taken off, each changing what the mount can do; no cart harness yet |
+| WORLD | 108. Mount training | Done | Tested | Gil's donkeys and mules come halter-broken only and need three days' work on the lead rein before they take a rider, whatever their trust (TestMountKinds) |
+| WORLD | 109. Riding animations | Partial | Partially implemented | The rider sits on the mount's back at its height, on the same spot; mounting and dismounting are immediate, without animation |
+| WORLD | 110. Mount autonomy | Partial | Partially implemented | Mounts tire (galloping most, more when laden) and recover at rest, rear and throw you at wolves by their nerve and trust, plant their feet when they've a mind to, and need feeding and brushing or they slow and refuse; no injuries or water yet |
+| WORLD | 111. Pack animals | Partial | Partially implemented | Saddlebags and pack saddles carry real items up to each kind's load; a packed animal is led, not ridden; the Kingsbridge caravan comes with a pack mule; no explorers or families travelling with pack animals yet |
+| WORLD | 112. Stables | Partial | Partially implemented | Gil's stable takes mounts for two coins a day, fed, watered and brushed, and turns them out unpaid; the caravan master stables his mule there while he trades (TestStablesAndTheCaravanMule) |
+| | **VOLUME XII — COMPLETE BUILDING MODE** | | | |
+| WORLD | 113. Dedicated construction control | Done | Functional | Build mode on K (rebindable) and a hammer button by the hotbar; the world keeps running and stays in view |
+| WORLD | 114. Left-side construction panel | Done | Functional | The panel runs down the left with icons, names, counts and kinds; the cursor, the character and the ground stay visible |
+| WORLD | 115. Building categories | Partial | Partially implemented | Recent, favourites, fences, gates, animal pieces, yard, furniture, storage, lighting, small building plans, all; no separate walls, floors, roofs, doors, windows, stairs or bridges yet |
+| WORLD | 116. Transparent placement previews | Partial | Partially implemented | A see-through preview at the cursor tile, joined to the fences around it, with a footprint and a facing arrow; no height readout |
+| WORLD | 117. Valid and invalid placement | Done | Functional | Green or red with the reason: missing materials or tools, something or someone in the way, someone else's land, water, the road, tilled field, a doorway, too far, indoors or outdoors |
+| WORLD | 118. Rotation | Partial | Partially implemented | R turns a piece: furniture faces that way, a lone fence panel or gate runs north-south when turned side-on; fences joined to others follow their neighbours |
+| WORLD | 119. Construction snapping | Partial | Partially implemented | Everything snaps to the tile grid and fences join automatically; no free placement for decorations |
+| WORLD | 120. Resource requirements | Done | Functional | Kits in the bag, where it's made and from what (with what you have), the tool and time to build it on the spot; building uses up real materials |
+| WORLD | 121. Construction planning | Done | Functional | Plans marked out in build mode become sites with stakes, string and a board, visibly different from a finished building; materials are delivered over time and the work is done hour by hour by you or hired builders |
+| WORLD | 122. Small building prefabs | Done | Functional | One-room cottage, small wooden cabin, storage shed, simple workshop, basic stable, small animal shelter, small watch hut and basic market stall, each previewed whole before the plan goes down |
+| WORLD | 123. Prefabs are plans, not free buildings | Done | Functional | A plan is free to mark out and nothing more: every timber, stone and sheaf and every hour of work must go into it, through footing, walls and roof |
+| WORLD | 124. Editable prefabs | Partial | Partially implemented | Finished buildings are homes of yours to furnish and rearrange in build mode, with storage; rooms, walls, windows, doors and roofs can't be changed yet |
+| WORLD | 125. No instant castle prefabs | Partial | Partially implemented | Nothing bigger than a workshop is on offer and nothing goes up without materials and hours; no modular construction of large buildings yet |
+| WORLD | 126. Demolition and modification | Partial | Partially implemented | Pieces of yours come down to their kit (never more than went in); full chests and bins refuse; a pen's panel asks twice; no building demolition yet |
+| WORLD | 127. Hiring builders | Partial | Partially implemented | Builders are taken on at the site, come in the mornings, walk there, work a shift with a hammer while there's material, are paid daily from the site or your purse, rest and keep their own lives, and quit after three unpaid days; they don't fetch materials themselves yet |
+| WORLD | 128. Building interface usability | Partial | Partially implemented | Search, a can-build filter, recent pieces, favourites, icons, number keys, the wheel and the mouse; no material variants or progress bars yet |
+| | **VOLUME XIII — FENCING AND ENVIRONMENTAL ART RECONSTRUCTION** | | | |
+| WORLD | 129. Correct the current fence artwork | Done | Functional | Fences are connected low-poly geometry with pixel textures, not a flat picture per tile (fence3d.go) |
+| WORLD | 130. Connected fence topology | Partial | Partially implemented | Straight runs, corners, end posts, T-junctions, crossings and gates join automatically with no gaps; different kinds meet at the shared edge but heights don't step between them |
+| WORLD | 131. Correct perspective | Done | Functional | North-south and east-west runs are the same 3D construction: one height, thickness, post spacing, texture scale and sun |
+| WORLD | 132. Actual fence geometry | Done | Functional | Posts, rails, boards, wattle panels, sharpened stakes, coping stones and bars with tops and sides |
+| WORLD | 133. Fence variation | Done | Functional | Garden paling, post and rail, plank, wattle, palisade, dry-stone, wrought iron and the village's rail fences, each with its own escape rules, rot and mending |
+| WORLD | 134. Terrain adaptation | Partial | Partially implemented | Each rail end and post sits on the ground where it is; the valley's ground steps at cliffs rather than sloping, and fences can't cross a step |
+| WORLD | 135. Gate integration | Done | Functional | A gate hangs between its own posts in the line of its fence and visibly swings open a quarter turn; opening changes what can pass |
+| WORLD | 136. Shared rendering quality | Partial | Partially implemented | Fences and gates rebuilt; troughs, hutches, signs and stalls are still sprites |
+| WORLD | 137. Asset quality benchmark | Partial | Partially implemented | `-script fences` builds two pens sharing a wall, every kind, gates shut and open, a paling crossing, kept animals, by the cottages and trees, in summer and winter; no stable or market stall in that frame yet |
+| | **VOLUME XIV — WILDERNESS SURVIVAL FROM NOTHING** | | | |
+| WORLD | 138. Surviving without civilisation | Partial | Partially implemented | With nothing bought you can gather firewood, flint, stone, reeds and fibre, make cord, an axe, torches, a trap, a bedroll and a shelter by hand, fish, forage, drink from the river, boil water and camp; NPCs don't yet live off the land |
+| WORLD | 139. Primitive resource gathering | Partial | Partially implemented | Dead sticks under trees, flints on the shingle, loose stones below crags, reeds at the margins, nettles at wood edges, each placed only where it would be and capped per place (wild.go); food from foraging; no clay or bark yet |
+| WORLD | 140. Basic tool progression | Partial | Partially implemented | A flint axe made by hand fells trees but blunts three times as fast as the iron axe; tools wear and need mending; no stone pick, spade or hoe yet |
+| WORLD | 141. Crafting without a workbench | Done | Functional | Make by hand anywhere from the bag (K): cord, flint axe, rush torches, reed trap, rush-mat bedroll, lean-to; bigger work still needs the bench, stove, anvil and the rest |
+| WORLD | 142. Crafting benches | Partial | Partially implemented | Workbench, anvil, furnace, oven, stove and campfire each with their own recipes and skill; no bench quality tiers |
+| WORLD | 143. Establishing a wilderness workshop | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| WORLD | 144. Campfires | Partial | Partially implemented | Built from firewood outdoors, won't light in a downpour, burns faster in rain, warms, lights, cooks, and is a place to sit and sleep beside |
+| WORLD | 145. Maintaining fires | Done | Tested | Put more wood on your fire to keep it going, up to twice a fresh fire; it burns down (faster in rain) and goes out (TestMakingDoInTheWild) |
+| WORLD | 146. Cooking over fires | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| WORLD | 147. Water containers | Partial | Partially implemented | Flasks hold one drink each and are kept when empty, made from deer hide or bought; a watering can of twelve; the bird bath must be filled; no buckets, barrels or clay pots carrying water yet |
+| WORLD | 148. Water collection | Partial | Partially implemented | Fill flasks and the can at wells, the river, streams and ponds; drink at the water's edge; no rain catching yet |
+| WORLD | 149. Water quality and purification | Done | Tested | Open river, the village reach, pools and foul ponds carry different risks; bad water brings the flux hours later; boiling over a fire or on a stove and Radiance purify (TestWaterAndTheFlux) |
+| WORLD | 150. Wilderness shelters | Partial | Partially implemented | A lean-to made by hand and put up in build mode keeps rain and wind off you and your bedroll; bedrolls; no tents, cabins or treehouses in the wild yet |
+| | **VOLUME XV — EXTENSIVE CRAFTING AND USEFUL ITEMS** | | | |
+| WORLD | 151. Crafting must support the entire simulation | Open | Designed |  |
+| WORLD | 152. Tool categories | Partial | Partially implemented | Axes (iron and flint), pickaxe, hammer, spade, fishing rods, nets, bug net, lockpick, watering can, flasks and a bone needle kept for sewing; materials matter (flint blunts fast); no saws, chisels, shears, tongs, brooms |
+| WORLD | 153. Construction components | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| WORLD | 154. Household furniture | Partial | Partially implemented | Beds, tables, chairs, benches, stools, writing desks (letters), wardrobes (change your look), chests and crates (storage), shelves, bookcases, lamps, washstands, bathtubs, stoves, crocks, brewing barrels, looms, each with a use (TestHouseholdThings); no cabinets or mirrors |
+| WORLD | 155. Household utensils | Partial | Partially implemented | A cooking pot needed to boil over a campfire, a rush basket that brings more home from the wild, flasks, preserving crocks and barrels (TestHouseholdThings, TestHomeBrewing); no plates, bowls, cups, jugs or ladles |
+| WORLD | 156. Animal equipment | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| WORLD | 157. Clothing and textiles | Partial | Partially implemented | Fleece spun into yarn, woven on a loom into cloth and blankets, sewn with a needle into wool tunics, cloaks and hoods; clothes change your look and your warmth (woollens warmest), a blanket for nights out (TestWoolToClothes); no trousers, dresses, gloves, bags, curtains or dyeing yet |
+| WORLD | 158. Crafting stations | Partial | Partially implemented | Anvil, furnace, oven, stove, workbench, campfire, loom and by hand, each with its own skill and recipes; no potter's wheel or leatherworking bench |
+| WORLD | 159. Recipe discovery | Open | Designed |  |
+| WORLD | 160. Crafting quality | Partial | Partially implemented | The timing game and your skill give masterworks (an extra one) or rough work; no material grades yet |
+| WORLD | 161. Crafting catalogue usability | Done | Tested | Stations and by-hand lists; search by product or ingredient; a can-make filter; required and owned materials; the station; family-recipe knowledge; yield, strokes of work and value; product picture and description; what it's used for (TestCraftCatalogue) |
+| WORLD | 162. NPC crafting | Partial | Partially implemented | Bram forges tools and weapons from ingots, Hettie bakes from flour, the Kettle cooks stew from its pantry and brews ale from grain, and the store's shelves fill only from goods the caravan brings (TestStoreStockedByTrade, TestKettleBrewsItsAle); no carpenter or tailor making furniture or clothes yet |
+| | **VOLUME XVI — BEVERAGES, BREWING AND TAVERNS** | | | |
+| WORLD | 163. Beverage categories | Done | Functional | Water (clean and river), milk, apple juice, herb tea, cider, ale, Kingsbridge hopped beer, mead, bramble wine, Southern red, and the valley's own gruit (herb ale), each its own item with its own strength |
+| WORLD | 164. Brewing and fermentation | Done | Tested | Everything alcoholic is brewed over days in a barrel or cask from real ingredients; barrels must be scrubbed with water between brews; nothing alcoholic comes from a crafting button (TestHomeBrewing) |
+| WORLD | 165. Beverage quality | Partial | Partially implemented | Strength per drink; freshness (ale, gruit and cider turn to vinegar if left; juice spoils); aging (mead and bramble wine become fine, worth over twice as much); a regional gruit; prices by kind; no per-batch flavour notes |
+| WORLD | 166. Brewing professions | Partial | Partially implemented | Marta brews the Kettle's ale in her casks from grain Gil delivers and the caravan brings, and it runs out without grain (TestKettleBrewsItsAle); the caravan trades wine and beer; you can brew and sell; no separate brewer, winemaker or cider-maker NPCs yet |
+| WORLD | 167. Build your own tavern | Partial | Partially implemented | Tavern table service, rooms, dice, brawls, performing, overheard gossip |
+| WORLD | 168. Tavern operation | Partial | Partially implemented | Tavern table service, rooms, dice, brawls, performing, overheard gossip |
+| WORLD | 169. Tavern reputation | Partial | Partially implemented | Tavern table service, rooms, dice, brawls, performing, overheard gossip |
+| WORLD | 170. Market stalls | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| | **VOLUME XVII — MEDIEVAL SANITATION AND REGIONAL INFRASTRUCTURE** | | | |
+| WORLD | 171. Different levels of sanitation | Done | Tested | Realm places have works by size and wealth (pits and the woods, privies, drains and a bathhouse, conduits and castle garderobes) that change with prosperity; Thistledown has privies; the wilds have none (TestRealmSanitation) |
+| WORLD | 172. Appropriate medieval facilities | Partial | Partially implemented | Privies by the houses and the Kettle, chamber pots by beds, washstands and bathtubs, and in the realm drains, bathhouses and garderobes as each place's works; no bathhouse you can visit yet |
+| WORLD | 173. Wilderness sanitation | Done | Tested | A discreet need; out in the wilds you step behind the trees only with cover, nobody in sight and no water close, never among the houses; a little hygiene lost; nothing graphic (TestPriviesAndTheWilds) |
+| WORLD | 174. Unequal infrastructure | Partial | Partially implemented | Sanitation varies with size and wealth and rises and falls with prosperity, and the poorly kept places take the fevers worse; roads, water supply and other works don't vary yet |
+| | **VOLUME XVIII — AN ENORMOUS GROUNDED FANTASY WORLD** | | | |
+| WORLD | 175. Preserve continental scale | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| WORLD | 176. Actual world size | Open | Designed |  |
+| WORLD | 177. Regional identity | Open | Designed |  |
+| WORLD | 178. Original geographical design | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| WORLD | 179. Rugged frontier continents | Open | Designed |  |
+| WORLD | 180. Do not make every region equally wealthy | Open | Designed |  |
+| | **VOLUME XIX — EXTRAORDINARY NATURAL LANDMARKS** | | | |
+| WORLD | 181. Memorable geographical landmarks | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| WORLD | 182. Colossal skeletal landmarks | Open | Designed |  |
+| WORLD | 183. Finger-like stone formations | Open | Designed |  |
+| WORLD | 184. No guaranteed treasure | Open | Designed |  |
+| WORLD | 185. Landmark discovery | Open | Designed |  |
+| WORLD | 186. Rare landmarks remain rare | Open | Designed |  |
+| | **VOLUME XX — MOUNTAIN CIVILISATIONS ABOVE THE CLOUDS** | | | |
+| WORLD | 187. Truly immense mountains | Partial | Partially implemented | Horse care, trust and riding |
+| WORLD | 188. Above-cloud settlements | Open | Designed |  |
+| WORLD | 189. Cloud layers | Open | Designed |  |
+| WORLD | 190. Mountain architecture | Partial | Partially implemented | Horse care, trust and riding |
+| WORLD | 191. Reaching mountain settlements | Partial | Partially implemented | Horse care, trust and riding |
+| WORLD | 192. Mountain inhabitants | Partial | Partially implemented | Horse care, trust and riding |
+| WORLD | 193. Rare magical monasteries | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| | **VOLUME XXI — CASTLES, FORTIFIED CITIES AND ADVANCED KINGDOMS** | | | |
+| WORLD | 194. Significant castle architecture | Open | Designed |  |
+| WORLD | 195. Castles reflect wealth | Open | Designed |  |
+| WORLD | 196. Castle construction history | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| WORLD | 197. Castle inhabitants | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| WORLD | 198. Political centres | Open | Designed |  |
+| | **VOLUME XXII — LARGE MAGICAL ACADEMIES** | | | |
+| WORLD | 199. Prestigious magical universities | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| WORLD | 200. Large academy campuses | Open | Designed |  |
+| WORLD | 201. Academy rarity | Open | Designed |  |
+| WORLD | 202. Students from different races | Open | Designed |  |
+| WORLD | 203. Actual student lives | Open | Designed |  |
+| WORLD | 204. Dormitories | Open | Designed |  |
+| WORLD | 205. Admission | Open | Designed |  |
+| WORLD | 206. Scholarships and sponsorship | Open | Designed |  |
+| WORLD | 207. Meaningful lessons | Open | Designed |  |
+| WORLD | 208. Magical failure | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| WORLD | 209. Academy friendships | Open | Designed |  |
+| WORLD | 210. Life after graduation | Open | Designed |  |
+| WORLD | 211. Academy history | Partial | Partially implemented | Generated history and chronicle of events |
+| | **VOLUME XXIII — ADVENTURER GUILDS AND INDEPENDENT EXPEDITIONS** | | | |
+| WORLD | 212. Functional adventurer guilds | Open | Designed |  |
+| WORLD | 213. Guild buildings | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| WORLD | 214. Genuine guild contracts | Open | Designed |  |
+| WORLD | 215. Contracts require actual funding | Open | Designed |  |
+| WORLD | 216. Adventurer ranks | Open | Designed |  |
+| WORLD | 217. NPC adventurers | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| WORLD | 218. Adventuring parties | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| WORLD | 219. Actual party relationships | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| WORLD | 220. Invitations from NPCs | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| WORLD | 221. Expedition planning | Open | Designed |  |
+| WORLD | 222. Sharing rewards | Open | Designed |  |
+| WORLD | 223. Quiet journeys | Open | Designed |  |
+| WORLD | 224. Returning from adventures | Open | Designed |  |
+| WORLD | 225. Visiting former companions | Open | Designed |  |
+| WORLD | 226. Long-term adventurer reunions | Open | Designed |  |
+| WORLD | 227. Adventurer biographies | Open | Designed |  |
+| WORLD | 228. Guild competition and cooperation | Partial | Partially implemented | Festivals, derby, midsummer fire, longnight |
+| | **VOLUME XXIV — SIN ADMINISTRATION EXPANSION** | | | |
+| WORLD | 229. Magic census | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| WORLD | 230. Rare power finder | Open | Designed |  |
+| WORLD | 231. Bird population overlay | Partial | Partially implemented | SIN `eco birds`, `eco nests`, `eco insight` (birds in sight and food put out) and `eco birdset`; no map overlay of birds yet |
+| WORLD | 232. Conversation inspection | Open | Designed |  |
+| WORLD | 233. Construction inspection | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| WORLD | 234. Institution census | Open | Designed |  |
+| WORLD | 235. Administrative building permissions | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| | **VOLUME XXV — BALANCE, PERFORMANCE AND WORLD CONSISTENCY** | | | |
+| WORLD | 236. Magic rarity must be measured | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| WORLD | 237. Bird ecosystems must remain sustainable | Partial | Partially implemented | Six seeds for 1,000 years with no restocking: five lose nothing, one loses its golden eagles in year 450, and no animal or fish is lost in any; over 10,000 years 30 of 31 birds last in both runs, the golden eagle is lost in both and seed 2's wolves in year 9,549 (ECOSYSTEM_REPORT.md) |
+| WORLD | 238. Sensible social behaviour | Open | Designed |  |
+| WORLD | 239. Build Mode must remain practical | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| WORLD | 240. Wilderness survival should be achievable | Partial | Partially implemented | Survival needs (hunger, thirst, energy, hygiene), heat |
+| WORLD | 241. Shared world architecture | Open | Designed |  |
+| WORLD | 242. Appropriate simulation detail | Open | Designed |  |
+| WORLD | 243. No fake human-level intelligence claims | Open | Designed |  |
+| WORLD | 244. No artificial drama generation | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| | **VOLUME XXVI — MANDATORY FUNCTIONAL TESTING** | | | |
+| WORLD | 245. Natural conversation test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| WORLD | 246. Autonomous conversation test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| WORLD | 247. Truthsense test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| WORLD | 248. Rare magic test | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| WORLD | 249. Bird family test | Partial | Partially implemented | TestBirdFamily follows nests from building through laying, sitting, hatching and feeding to fledging into the count, and TestBirdsSave keeps them through a load; birds aren't individual records to follow one by one |
+| WORLD | 250. Bird feeding test | Done | Tested | TestBirdFeeding: seed scattered near birds that live there is found and eaten by seed-eaters only, untouched where none live, and no bird numbers rise |
+| WORLD | 251. Tree and nest interaction test | Done | Tested | TestTreeNests: an occupied tree, a real felling, the nest and eggs lost |
+| WORLD | 252. Carrying test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| WORLD | 253. Child caregiving test | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| WORLD | 254. Construction interface test | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| WORLD | 255. Connected fence test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| WORLD | 256. Wilderness progression test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| WORLD | 257. Mountain settlement test | Partial | Partially implemented | Horse care, trust and riding |
+| WORLD | 258. Academy test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| WORLD | 259. Adventurer guild test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| WORLD | 260. Former companion test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| WORLD | 261. World scale test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| WORLD | 262. Graphical quality test | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| WORLD | 263. Long-term integration test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
 
 ## THREADS: The Seven Threads: the complete magic expansion (powers, moves, Legendary Laws and abilities)
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| THREADS | SUPREME MASTER SPECIFICATION | Open |  |
-| THREADS | 69 MAGICAL POWERS • 207 MAGICAL MOVES • 10 LEGENDARY LAWS • 30 LEGENDARY ABILITIES | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| | **FOUNDATIONAL DEVELOPMENT DIRECTIVE** | | |
-| | **VOLUME I — THE FUNDAMENTAL MAGICAL RULES** | | |
-| THREADS | 1. Preserve the Seven Threads | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| THREADS | 2. Separate magical affinity from personal power | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 3. Personal magical expressions | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 4. Exactly three core moves per power | Open |  |
-| THREADS | 5. Three stages of magical development | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 6. No artificial combat-only restrictions | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| THREADS | 7. Ordinary physical life remains essential | Open |  |
-| | **VOLUME II — MAGICAL RARITY AND DISTRIBUTION** | | |
-| THREADS | 8. Default population balancing | Open |  |
-| THREADS | 9. Ordinary villages | Open |  |
-| THREADS | 10. Kingdoms and magical knights | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 11. Magical academies | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 12. Regional variation | Open |  |
-| THREADS | 13. Legendary power rarity | Open |  |
-| THREADS | 14. No automatic magical respawning | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| | **VOLUME III — MAGICAL AWAKENING, TRAINING AND MASTERY** | | |
-| THREADS | 15. Natural potential | Open |  |
-| THREADS | 16. Intense magical training | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 17. Different awakening circumstances | Open |  |
-| THREADS | 18. Training progression | Open |  |
-| THREADS | 19. Instructors | Open |  |
-| THREADS | 20. Practice must affect actual performance | Open |  |
-| THREADS | 21. Magical inheritance | Partial | Family tree page, succession, inheritance, ancestors |
-| THREADS | 22. Magical knowledge can disappear | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| | **VOLUME IV — COMPLETE MAGIC RESOURCE AND EFFECT ARCHITECTURE** | | |
-| THREADS | 23. Magical reserves | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 24. Magical output | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 25. Casting efficiency | Open |  |
-| THREADS | 26. Initial casting balance | Open |  |
-| THREADS | 27. Magical recovery | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 28. Magical exhaustion | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 29. Casting interruption | Open |  |
-| THREADS | 30. Target validation | Open |  |
-| THREADS | 31. Environmental integration | Open |  |
-| THREADS | 32. Friendly fire and collateral consequences | Open |  |
-| THREADS | 33. Magical interactions | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| | **VOLUME V — THE COMPLETE 69-POWER CATALOGUE** | | |
-| THREADS | POWER 1 — BLAZE | Open |  |
-| THREADS | Move I — Flame Touch | Open |  |
-| THREADS | Move II — Blazing Burst | Open |  |
-| THREADS | Move III — Inferno | Open |  |
-| THREADS | POWER 3 — FROST FANG | Open |  |
-| THREADS | Move I — Freeze Touch | Open |  |
-| THREADS | Move II — Ice Fang | Open |  |
-| THREADS | Move III — Frozen Domain | Open |  |
-| THREADS | POWER 4 — BLIZZARD | Open |  |
-| THREADS | Move I — Snowfall | Open |  |
-| THREADS | Move II — Whiteout | Open |  |
-| THREADS | Move III — Winter Dominion | Open |  |
-| THREADS | POWER 5 — THUNDERBOLT | Open |  |
-| THREADS | Move I — Arc Spark | Open |  |
-| THREADS | Move II — Thunderbolt | Open |  |
-| THREADS | Move III — Chain Thunder | Open |  |
-| THREADS | POWER 6 — GREAT THUNDER | Open |  |
-| THREADS | Move I — Thunder Pulse | Open |  |
-| THREADS | Move II — Heaven's Spear | Open |  |
-| THREADS | Move III — Thunderfall | Open |  |
-| THREADS | POWER 7 — TEMPEST | Open |  |
-| THREADS | Move I — Gale Push | Open |  |
-| THREADS | Move II — Cyclone | Open |  |
-| THREADS | Move III — Great Tempest | Open |  |
-| THREADS | POWER 8 — MIRACLE WIND | Open |  |
-| THREADS | Move I — Gentle Current | Open |  |
-| THREADS | Move II — Air Weave | Open |  |
-| THREADS | Move III — Wind Shepherd | Open |  |
-| THREADS | POWER 9 — OCEAN | Open |  |
-| THREADS | Move I — Water Bend | Open |  |
-| THREADS | Move II — Tidal Current | Open |  |
-| THREADS | Move III — Ocean Form | Open |  |
-| THREADS | POWER 10 — EARTH CREATION | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| THREADS | Move I — Earth Lift | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| THREADS | Move II — Stone Shaping | Open |  |
-| THREADS | Move III — Mountain Forge | Partial | Horse care, trust and riding |
-| THREADS | POWER 11 — CALAMITY | Open |  |
-| THREADS | Move I — Cloud Calling | Open |  |
-| THREADS | Move II — Storm Command | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
-| THREADS | Move III — Calamity Dominion | Open |  |
-| THREADS | POWER 12 — DETONATION | Open |  |
-| THREADS | Move I — Force Pop | Open |  |
-| THREADS | Move II — Detonation Burst | Open |  |
-| THREADS | Move III — Rupture | Open |  |
-| THREADS | POWER 13 — PYRE | Open |  |
-| THREADS | Move I — Ember Orb | Open |  |
-| THREADS | Move II — Wandering Pyre | Open |  |
-| THREADS | Move III — Pyre Crown | Open |  |
-| THREADS | POWER 14 — ACID | Open |  |
-| THREADS | Move I — Corrode Touch | Open |  |
-| THREADS | Move II — Corrosive Orb | Open |  |
-| THREADS | Move III — Dissolution Field | Open |  |
-| THREADS | POWER 15 — IMPACT | Open |  |
-| THREADS | Move I — Pulse | Open |  |
-| THREADS | Move II — Shockwave | Open |  |
-| THREADS | Move III — Great Impact | Open |  |
-| THREADS | POWER 18 — DEATHMIST | Open |  |
-| THREADS | Move I — Dark Veil | Open |  |
-| THREADS | Move II — Dreadmist | Open |  |
-| THREADS | Move III — Withering Domain | Open |  |
-| THREADS | POWER 20 — MOON HAZE | Open |  |
-| THREADS | Move I — Lunar Pulse | Open |  |
-| THREADS | Move II — Crescent Haze | Open |  |
-| THREADS | Move III — Lunar Consumption | Open |  |
-| THREADS | POWER 21 — SOLAR DAWN | Open |  |
-| THREADS | Move I — Sunbeam | Open |  |
-| THREADS | Move II — Solar Mantle | Open |  |
-| THREADS | Move III — Dawn Star | Open |  |
-| | **VOLUME VI — PHYSICAL AND COMBAT POWERS** | | |
-| THREADS | POWER 23 — FULL REVERSAL | Open |  |
-| THREADS | Move I — Reversal Guard | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| THREADS | Move II — Amplified Reversal | Open |  |
-| THREADS | Move III — Perfect Reversal | Open |  |
-| THREADS | POWER 24 — PHYSICAL COUNTER | Open |  |
-| THREADS | Move I — Return Force | Open |  |
-| THREADS | Move II — Counterstrike | Open |  |
-| THREADS | Move III — Absolute Counter | Open |  |
-| THREADS | POWER 25 — SNATCH | Open |  |
-| THREADS | Move I — Object Snatch | Open |  |
-| THREADS | Move II — Strength Snatch | Open |  |
-| THREADS | Move III — Great Snatch | Open |  |
-| THREADS | POWER 26 — COMBO STAR | Open |  |
-| THREADS | Move I — Rising Rhythm | Open |  |
-| THREADS | Move II — Star Chain | Open |  |
-| THREADS | Move III — Grand Combo | Open |  |
-| THREADS | POWER 27 — CRITICAL OVERDRIVE | Open |  |
-| THREADS | Move I — Overdrive | Open |  |
-| THREADS | Move II — Critical Release | Open |  |
-| THREADS | Move III — Maximum Drive | Open |  |
-| THREADS | POWER 28 — CRISIS | Open |  |
-| THREADS | Move I — Crisis Instinct | Open |  |
-| THREADS | Move II — Rising Crisis | Open |  |
-| THREADS | Move III — Final Crisis | Open |  |
-| THREADS | POWER 29 — BREAK | Open |  |
-| THREADS | Move I — Resolve | Open |  |
-| THREADS | Move II — Breakthrough | Open |  |
-| THREADS | Move III — Unbroken Will | Open |  |
-| THREADS | POWER 30 — BOOST | Open |  |
-| THREADS | Move I — Quickstep | Open |  |
-| THREADS | Move II — Rush | Open |  |
-| THREADS | Move III — Burst Chain | Open |  |
-| THREADS | POWER 31 — HASTE | Open |  |
-| THREADS | Move I — Swift Pace | Open |  |
-| THREADS | Move II — Rapid Motion | Open |  |
-| THREADS | Move III — Greater Haste | Open |  |
-| THREADS | POWER 32 — FLASH | Open |  |
-| THREADS | Move I — Flicker Step | Open |  |
-| THREADS | Move II — Flash Crossing | Open |  |
-| THREADS | Move III — Vanishing Motion | Open |  |
-| THREADS | POWER 33 — GODSPEED | Open |  |
-| THREADS | Move I — Swift Draw | Open |  |
-| THREADS | Move II — Silver Flurry | Open |  |
-| THREADS | Move III — Godspeed Form | Open |  |
-| THREADS | POWER 35 — STRENGTHEN | Open |  |
-| THREADS | Move I — Reinforce | Open |  |
-| THREADS | Move II — Greater Strength | Open |  |
-| THREADS | Move III — Mighty Form | Open |  |
-| THREADS | POWER 36 — HEAVY METAL | Open |  |
-| THREADS | Move I — Iron Guard | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| THREADS | Move II — Metal Form | Open |  |
-| THREADS | Move III — Adamant State | Open |  |
-| THREADS | POWER 37 — SUNSHINE | Open |  |
-| THREADS | Move I — Rising Sun | Open |  |
-| THREADS | Move II — Solar Sovereignty | Open |  |
-| THREADS | Move III — High Noon | Open |  |
-| THREADS | POWER 38 — OMINOUS VORTEX | Open |  |
-| THREADS | Move I — Vortex Pull | Open |  |
-| THREADS | Move II — Spiral Guard | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| THREADS | Move III — Ominous Maelstrom | Open |  |
-| THREADS | POWER 39 — DESPAIR | Open |  |
-| THREADS | Move I — Dark Reprisal | Open |  |
-| THREADS | Move II — Despair Mantle | Open |  |
-| THREADS | Move III — Essence Claim | Open |  |
-| THREADS | POWER 40 — INVINCIBLE | Open |  |
-| THREADS | Move I — Physical Aegis | Open |  |
-| THREADS | Move II — Magical Aegis | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | Move III — Perfect Aegis | Open |  |
-| THREADS | POWER 41 — BLADE SEVERANCE | Open |  |
-| THREADS | Move I — Edge Infusion | Open |  |
-| THREADS | Move II — Severing Arc | Open |  |
-| THREADS | Move III — Great Severance | Open |  |
-| THREADS | POWER 42 — HOMING | Open |  |
-| THREADS | Move I — Guided Mark | Open |  |
-| THREADS | Move II — Seeking Projectile | Open |  |
-| THREADS | Move III — Guidance Web | Open |  |
-| THREADS | POWER 45 — GRAVITY | Open |  |
-| THREADS | Move I — Weight Alteration | Open |  |
-| THREADS | Move II — Gravity Bind | Open |  |
-| THREADS | Move III — Gravity Dominion | Open |  |
-| | **VOLUME VII — MENTAL, SENSORY AND PERCEPTION MAGIC** | | |
-| THREADS | POWER 46 — TRUTHSENSE | Open |  |
-| THREADS | Move I — Lie Sense | Open |  |
-| THREADS | Move II — Clear Discernment | Open |  |
-| THREADS | Move III — Truth Binding | Open |  |
-| THREADS | POWER 48 — MEMORY REWRITE | Open |  |
-| THREADS | Move I — Memory Veil | Open |  |
-| THREADS | Move II — Memory Alteration | Open |  |
-| THREADS | Move III — Deep Restoration | Open |  |
-| THREADS | POWER 49 — DISCRIMINATION | Open |  |
-| THREADS | Move I — Presence Assessment | Open |  |
-| THREADS | Move II — Ability Reading | Open |  |
-| THREADS | Move III — Deep Discernment | Open |  |
-| THREADS | POWER 51 — OVERPOWER | Open |  |
-| THREADS | Move I — Presence | Open |  |
-| THREADS | Move II — Pressure | Open |  |
-| THREADS | Move III — Sovereign Pressure | Open |  |
-| THREADS | POWER 61 — HOLLOW SOUND | Partial | Synthesised sound effects and captions, songs |
-| THREADS | Move I — Echo Call | Open |  |
-| THREADS | Move II — Sound Weave | Partial | Synthesised sound effects and captions, songs |
-| THREADS | Move III — Phantom Chorus | Open |  |
-| | **VOLUME VIII — CONCEALMENT AND ENVIRONMENTAL PERCEPTION** | | |
-| THREADS | POWER 62 — TRANSPARENCY | Open |  |
-| THREADS | Move I — Fade | Open |  |
-| THREADS | Move II — True Transparency | Open |  |
-| THREADS | Move III — Extended Transparency | Open |  |
-| THREADS | POWER 68 — MONOCHROME | Open |  |
-| THREADS | Move I — Dim | Open |  |
-| THREADS | Move II — Illuminate | Open |  |
-| THREADS | Move III — Lightless Domain | Partial | Day/night lighting, lamps, fires, moon |
-| THREADS | POWER 69 — SERENITY | Open |  |
-| THREADS | Move I — Hush | Open |  |
-| THREADS | Move II — Silent Field | Open |  |
-| THREADS | Move III — Absolute Silence | Open |  |
-| | **VOLUME IX — NATURE, CREATURE AND LIFE MAGIC** | | |
-| THREADS | POWER 73 — HOPE | Open |  |
-| THREADS | Move I — Hope Light | Partial | Day/night lighting, lamps, fires, moon |
-| THREADS | Move II — Hope Shield | Open |  |
-| THREADS | Move III — Radiant Hope | Open |  |
-| THREADS | POWER 74 — VENOM SYNTHESIS | Open |  |
-| THREADS | Move I — Venom Sense | Open |  |
-| THREADS | Move II — Venom Imprint | Open |  |
-| THREADS | Move III — Venom Mastery | Open |  |
-| THREADS | POWER 78 — CREATURE COMMAND | Open |  |
-| THREADS | Move I — Gentle Command | Open |  |
-| THREADS | Move II — Creature Direction | Open |  |
-| THREADS | Move III — Master Command | Open |  |
-| THREADS | POWER 79 — SWARM CONTROL | Open |  |
-| THREADS | Move I — Swarm Call | Open |  |
-| THREADS | Move II — Swarm Direction | Open |  |
-| THREADS | Move III — Swarm Dominion | Open |  |
-| THREADS | POWER 85 — PLANT WHIP | Partial | Gil's farm, player garden, seasonal crops, compost, haymaking; no plant breeding yet |
-| THREADS | Move I — Vine Reach | Open |  |
-| THREADS | Move II — Verdant Lash | Open |  |
-| THREADS | Move III — Living Grove | Open |  |
-| THREADS | POWER 86 — ASH MANIPULATION | Open |  |
-| THREADS | Move I — Ash Drift | Open |  |
-| THREADS | Move II — Cinder Veil | Open |  |
-| THREADS | Move III — Ashstorm | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
-| | **VOLUME X — ADVANCED MAGIC AND ANTI-MAGIC** | | |
-| THREADS | POWER 89 — INFINITY | Open |  |
-| THREADS | Move I — Endless Duration | Open |  |
-| THREADS | Move II — Eternal Imprint | Open |  |
-| THREADS | Move III — Infinite Continuance | Open |  |
-| THREADS | POWER 91 — MAGIC NULLIFICATION | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | Move I — Dispel Touch | Open |  |
-| THREADS | Move II — Null Guard | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| THREADS | Move III — Null Dominion | Open |  |
-| THREADS | POWER 104 — MAGIC MELODY | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | Move I — Discord Note | Open |  |
-| THREADS | Move II — Counter Melody | Open |  |
-| THREADS | Move III — Grand Discord | Open |  |
-| THREADS | POWER 105 — CURSE | Open |  |
-| THREADS | Move I — Lesser Hex | Open |  |
-| THREADS | Move II — Binding Curse | Open |  |
-| THREADS | Move III — Great Malediction | Open |  |
-| | **VOLUME XI — HEALING AND TRANSPORTATION** | | |
-| THREADS | POWER 109 — HEALING STAR | Open |  |
-| THREADS | Move I — Healing Touch | Open |  |
-| THREADS | Move II — Healing Star | Open |  |
-| THREADS | Move III — Greater Restoration | Open |  |
-| THREADS | POWER 113 — TELEPORTATION | Open |  |
-| THREADS | Move I — Blink | Open |  |
-| THREADS | Move II — Passage | Open |  |
-| THREADS | Move III — Mass Passage | Open |  |
-| THREADS | Important teleportation persistence | Open |  |
-| | **VOLUME XII — ADDITIONAL SELECTED MAGICAL POWERS** | | |
-| THREADS | POWER 133 — SHAPESHIFT | Open |  |
-| THREADS | Move I — Minor Transformation | Open |  |
-| THREADS | Move II — Beast Form | Open |  |
-| THREADS | Move III — Greater Shapeshift | Open |  |
-| THREADS | POWER 132 — UNDYING | Open |  |
-| THREADS | Move I — Rapid Renewal | Open |  |
-| THREADS | Move II — Flesh Restoration | Open |  |
-| THREADS | Move III — Undying State | Open |  |
-| THREADS | POWER 140 — WATER BREATHING | Open |  |
-| THREADS | Move I — Deep Breath | Open |  |
-| THREADS | Move II — Water Breathing | Open |  |
-| THREADS | Move III — Shared Breath | Open |  |
-| THREADS | POWER 141 — WINDWALK | Open |  |
-| THREADS | Move I — Featherstep | Open |  |
-| THREADS | Move II — Wind Leap | Open |  |
-| THREADS | Move III — Skywalk | Open |  |
-| THREADS | POWER 147 — AWAKENING | Open |  |
-| THREADS | PERMANENT RULE | Open |  |
-| THREADS | Move I — Potential Sight | Open |  |
-| THREADS | Move II — Awaken | Open |  |
-| THREADS | Move III — Greater Awakening | Open |  |
-| THREADS | Unique holder's life | Open |  |
-| THREADS | World generation | Open |  |
-| THREADS | NPC autonomy | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| THREADS | POWER 148 — LIFE DETECTION | Open |  |
-| THREADS | Move I — Life Pulse | Open |  |
-| THREADS | Move II — Living Trace | Open |  |
-| THREADS | Move III — Great Life Survey | Open |  |
-| THREADS | POWER 150 — HEALING RAIN | Open |  |
-| THREADS | Move I — Restorative Mist | Open |  |
-| THREADS | Move II — Healing Rain | Open |  |
-| THREADS | Move III — Sanctuary Rain | Open |  |
-| THREADS | POWER 151 — FERTILE EARTH | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| THREADS | Move I — Nourish | Open |  |
-| THREADS | Move II — Flourish | Open |  |
-| THREADS | Move III — Bountiful Field | Open |  |
-| THREADS | POWER 152 — WATER CREATION | Open |  |
-| THREADS | Move I — Water Vessel | Open |  |
-| THREADS | Move II — Fresh Spring | Open |  |
-| THREADS | Move III — Great Wellspring | Open |  |
-| THREADS | POWER 153 — STONE SKIN | Open |  |
-| THREADS | Move I — Stone Touch | Open |  |
-| THREADS | Move II — Stone Skin | Open |  |
-| THREADS | Move III — Mountain Body | Partial | Horse care, trust and riding |
-| THREADS | POWER 154 — MAGICAL CHAINS | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | Move I — Binding Link | Open |  |
-| THREADS | Move II — Chain Binding | Open |  |
-| THREADS | Move III — Grand Binding | Open |  |
-| THREADS | POWER 157 — ENCHANTMENT | Open |  |
-| THREADS | Move I — Lesser Imbuement | Open |  |
-| THREADS | Move II — Greater Enchantment | Open |  |
-| THREADS | Move III — Master Imprint | Open |  |
-| | **VOLUME XIII — THE TEN LEGENDARY LAWS** | | |
-| THREADS | 34. SIN-exclusive supernatural authority | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| THREADS | 35. Legendary Laws must be recognised as extraordinary | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| THREADS | 36. Law implementation architecture | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| THREADS | LEGENDARY LAW 121 — LAW OF TRUTH | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| THREADS | Ability I — Truthmark | Open |  |
-| THREADS | Ability II — Stone Judgement | Open |  |
-| THREADS | Ability III — Dominion of Truth | Open |  |
-| THREADS | LEGENDARY LAW 122 — LAW OF PEACE | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| THREADS | Ability I — Peace Mark | Open |  |
-| THREADS | Ability II — Peace's Judgement | Open |  |
-| THREADS | Ability III — Dominion of Peace | Open |  |
-| THREADS | LEGENDARY LAW 123 — LAW OF COMPASSION | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| THREADS | Ability I — Compassion Mark | Open |  |
-| THREADS | Ability II — Hostility Suppression | Open |  |
-| THREADS | Ability III — Dominion of Compassion | Open |  |
-| THREADS | LEGENDARY LAW 124 — LAW OF FAITH | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| THREADS | Ability I — Sacred Oath | Open |  |
-| THREADS | Ability II — Oath Judgement | Open |  |
-| THREADS | Ability III — Dominion of Faith | Open |  |
-| THREADS | LEGENDARY LAW 125 — LAW OF REST | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| THREADS | Ability I — Rest Mark | Open |  |
-| THREADS | Ability II — Sealed Exhaustion | Open |  |
-| THREADS | Ability III — Dominion of Rest | Open |  |
-| THREADS | LEGENDARY LAW 126 — LAW OF SILENCE | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| THREADS | Ability I — Silence Mark | Open |  |
-| THREADS | Ability II — Stolen Voice | Open |  |
-| THREADS | Ability III — Dominion of Silence | Open |  |
-| THREADS | LEGENDARY LAW 127 — LAW OF ALLEGIANCE | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| THREADS | Ability I — Allegiance Mark | Open |  |
-| THREADS | Ability II — Allegiance Judgement | Open |  |
-| THREADS | Ability III — Dominion of Allegiance | Open |  |
-| THREADS | LEGENDARY LAW 128 — LAW OF PATIENCE | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| THREADS | Ability I — Patience Mark | Open |  |
-| THREADS | Ability II — Agony Judgement | Open |  |
-| THREADS | Ability III — Dominion of Patience | Open |  |
-| THREADS | LEGENDARY LAW 129 — LAW OF PURITY | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| THREADS | Ability I — Purity Mark | Open |  |
-| THREADS | Ability II — Affliction | Open |  |
-| THREADS | Ability III — Dominion of Purity | Open |  |
-| THREADS | LEGENDARY LAW 130 — LAW OF SELFLESSNESS | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| THREADS | Ability I — Desire Mark | Open |  |
-| THREADS | Ability II — Desire Suppression | Open |  |
-| THREADS | Ability III — Dominion of Selflessness | Open |  |
-| THREADS | 37. Legendary Law administration | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| THREADS | 38. Legendary Law conflicts | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| | **VOLUME XIV — AUTONOMOUS NPC MAGIC** | | |
-| THREADS | 39. NPCs must understand their powers | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| THREADS | 40. Shared magic execution | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 41. Goal-oriented magical reasoning | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 42. Utility scoring | Open |  |
-| THREADS | 43. Magic in ordinary work | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | Agricultural mage | Open |  |
-| THREADS | Magical builder | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | Healer | Open |  |
-| THREADS | Magical sailor | Partial | Rowboats on the river; no ships or sea |
-| THREADS | Teleporter | Open |  |
-| THREADS | Frost practitioner | Open |  |
-| THREADS | Animal specialist | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| THREADS | Enchanter | Open |  |
-| THREADS | 44. Magical self-interest | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 45. Magical exhaustion awareness | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 46. Magical practice outside combat | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 47. No magical visual spam | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| | **VOLUME XV — REQUESTING MAGIC THROUGH NATURAL CONVERSATION** | | |
-| THREADS | 48. Free-form magical requests | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 49. Conversation-to-action pipeline | Open |  |
-| THREADS | 50. Teleportation conversation example | Open |  |
-| THREADS | 51. Refusals | Open |  |
-| THREADS | 52. Negotiation | Open |  |
-| THREADS | 53. Favours | Open |  |
-| THREADS | 54. Scheduled services | Open |  |
-| THREADS | 55. Magic users approaching the player | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| | **VOLUME XVI — MAGIC, ECONOMY AND MEDIEVAL SOCIETY** | | |
-| THREADS | 56. Magical occupations | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 57. Rare services affect prices | Open |  |
-| THREADS | 58. Kingdom recruitment | Open |  |
-| THREADS | 59. Regional magical development | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 60. Magical knowledge and trade | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| THREADS | 61. Magical inequality | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 62. Magic never causes modernisation | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| | **VOLUME XVII — MAGIC IN COMBAT AND WARFARE** | | |
-| THREADS | 63. Fair combat rules | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| THREADS | 64. NPC spell selection | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 65. Magical knights | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 66. Magical teamwork | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 67. Magical self-preservation | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| | **VOLUME XVIII — MAGIC INTERFACE AND HOTBAR** | | |
-| THREADS | 68. Dedicated magic interface | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 69. Three-move presentation | Open |  |
-| THREADS | 70. Ten-slot hotbar | Open |  |
-| THREADS | 71. Original magical icons | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 72. Targeting interface | Partial | DS-style windows, HUD, dialogue, menus |
-| THREADS | 73. Controlled output | Open |  |
-| THREADS | 74. Active magical effects | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| | **VOLUME XIX — GRAPHICS, ANIMATIONS AND SOUND** | | |
-| THREADS | 75. Preserve the original visual direction | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| THREADS | 76. Distinct magical visual identity | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 77. Character animations | Open |  |
-| THREADS | 78. Environmental lighting | Partial | Day/night lighting, lamps, fires, moon |
-| THREADS | 79. Magical sound | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 80. Rare magic should look impressive | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| | **VOLUME XX — MAGICAL HISTORY, KNOWLEDGE AND REPUTATION** | | |
-| THREADS | 81. Personal magical history | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 82. Famous magical individuals | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 83. Concealed abilities | Open |  |
-| THREADS | 84. Magic discoveries and legends | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 85. Magical institutions | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| | **VOLUME XXI — COMPLETE SIN MAGIC ADMINISTRATION** | | |
-| THREADS | 86. Magic catalogue | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 87. Grant magical powers | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 88. Unique Awakening registry | Open |  |
-| THREADS | 89. Legendary Law controls | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| THREADS | 90. Magic ESP | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 91. Energy administration | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| THREADS | 92. Magic decision debugging | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| | **VOLUME XXII — TECHNICAL IMPLEMENTATION REQUIREMENTS** | | |
-| THREADS | 93. Shared power definitions | Open |  |
-| THREADS | 94. Shared move definitions | Open |  |
-| THREADS | 95. Validated magic actions | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 96. Atomic resource transactions | Open |  |
-| THREADS | 97. Persistent status effects | Open |  |
-| THREADS | 98. Effect stacking | Open |  |
-| THREADS | 99. Reflection and absorption loops | Open |  |
-| THREADS | 100. Environment persistence | Open |  |
-| THREADS | 101. Information integrity | Open |  |
-| THREADS | 102. Local and distant magic simulation | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 103. Save compatibility | Partial | Three slots, versioned JSON, atomic writes, backup recovery |
-| THREADS | 104. Rewind compatibility | Open |  |
-| | **VOLUME XXIII — MANDATORY FUNCTIONAL VALIDATION** | | |
-| THREADS | 105. Complete catalogue verification | Open |  |
-| THREADS | 106. Individual move tests | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| THREADS | 107. Real player functionality | Open |  |
-| THREADS | 108. Real NPC functionality | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| THREADS | 109. Conversation magic test | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 110. Truthsense test | Partial | Acceptance tests in TEST_REPORT.md |
-| THREADS | 111. Awakening uniqueness test | Partial | Acceptance tests in TEST_REPORT.md |
-| THREADS | 112. Legendary Law exclusivity test | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| THREADS | 113. Magical rarity testing | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 114. Long-term magical stability | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 115. Ordinary village experience test | Partial | Acceptance tests in TEST_REPORT.md |
-| THREADS | 116. Academy experience test | Partial | Acceptance tests in TEST_REPORT.md |
-| THREADS | 117. Magical economy test | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| THREADS | 118. Combat fairness test | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| THREADS | 119. Strict medieval setting validation | Open |  |
-| THREADS | 120. Performance validation | Open |  |
-| THREADS | 121. Actual development evidence | Open |  |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| THREADS | SUPREME MASTER SPECIFICATION | Open | Designed |  |
+| THREADS | 69 MAGICAL POWERS • 207 MAGICAL MOVES • 10 LEGENDARY LAWS • 30 LEGENDARY ABILITIES | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| | **FOUNDATIONAL DEVELOPMENT DIRECTIVE** | | | |
+| | **VOLUME I — THE FUNDAMENTAL MAGICAL RULES** | | | |
+| THREADS | 1. Preserve the Seven Threads | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| THREADS | 2. Separate magical affinity from personal power | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 3. Personal magical expressions | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 4. Exactly three core moves per power | Open | Designed |  |
+| THREADS | 5. Three stages of magical development | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 6. No artificial combat-only restrictions | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| THREADS | 7. Ordinary physical life remains essential | Open | Designed |  |
+| | **VOLUME II — MAGICAL RARITY AND DISTRIBUTION** | | | |
+| THREADS | 8. Default population balancing | Open | Designed |  |
+| THREADS | 9. Ordinary villages | Open | Designed |  |
+| THREADS | 10. Kingdoms and magical knights | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 11. Magical academies | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 12. Regional variation | Open | Designed |  |
+| THREADS | 13. Legendary power rarity | Open | Designed |  |
+| THREADS | 14. No automatic magical respawning | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| | **VOLUME III — MAGICAL AWAKENING, TRAINING AND MASTERY** | | | |
+| THREADS | 15. Natural potential | Open | Designed |  |
+| THREADS | 16. Intense magical training | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 17. Different awakening circumstances | Open | Designed |  |
+| THREADS | 18. Training progression | Open | Designed |  |
+| THREADS | 19. Instructors | Open | Designed |  |
+| THREADS | 20. Practice must affect actual performance | Open | Designed |  |
+| THREADS | 21. Magical inheritance | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| THREADS | 22. Magical knowledge can disappear | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| | **VOLUME IV — COMPLETE MAGIC RESOURCE AND EFFECT ARCHITECTURE** | | | |
+| THREADS | 23. Magical reserves | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 24. Magical output | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 25. Casting efficiency | Open | Designed |  |
+| THREADS | 26. Initial casting balance | Open | Designed |  |
+| THREADS | 27. Magical recovery | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 28. Magical exhaustion | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 29. Casting interruption | Open | Designed |  |
+| THREADS | 30. Target validation | Open | Designed |  |
+| THREADS | 31. Environmental integration | Open | Designed |  |
+| THREADS | 32. Friendly fire and collateral consequences | Open | Designed |  |
+| THREADS | 33. Magical interactions | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| | **VOLUME V — THE COMPLETE 69-POWER CATALOGUE** | | | |
+| THREADS | POWER 1 — BLAZE | Open | Designed |  |
+| THREADS | Move I — Flame Touch | Open | Designed |  |
+| THREADS | Move II — Blazing Burst | Open | Designed |  |
+| THREADS | Move III — Inferno | Open | Designed |  |
+| THREADS | POWER 3 — FROST FANG | Open | Designed |  |
+| THREADS | Move I — Freeze Touch | Open | Designed |  |
+| THREADS | Move II — Ice Fang | Open | Designed |  |
+| THREADS | Move III — Frozen Domain | Open | Designed |  |
+| THREADS | POWER 4 — BLIZZARD | Open | Designed |  |
+| THREADS | Move I — Snowfall | Open | Designed |  |
+| THREADS | Move II — Whiteout | Open | Designed |  |
+| THREADS | Move III — Winter Dominion | Open | Designed |  |
+| THREADS | POWER 5 — THUNDERBOLT | Open | Designed |  |
+| THREADS | Move I — Arc Spark | Open | Designed |  |
+| THREADS | Move II — Thunderbolt | Open | Designed |  |
+| THREADS | Move III — Chain Thunder | Open | Designed |  |
+| THREADS | POWER 6 — GREAT THUNDER | Open | Designed |  |
+| THREADS | Move I — Thunder Pulse | Open | Designed |  |
+| THREADS | Move II — Heaven's Spear | Open | Designed |  |
+| THREADS | Move III — Thunderfall | Open | Designed |  |
+| THREADS | POWER 7 — TEMPEST | Open | Designed |  |
+| THREADS | Move I — Gale Push | Open | Designed |  |
+| THREADS | Move II — Cyclone | Open | Designed |  |
+| THREADS | Move III — Great Tempest | Open | Designed |  |
+| THREADS | POWER 8 — MIRACLE WIND | Open | Designed |  |
+| THREADS | Move I — Gentle Current | Open | Designed |  |
+| THREADS | Move II — Air Weave | Open | Designed |  |
+| THREADS | Move III — Wind Shepherd | Open | Designed |  |
+| THREADS | POWER 9 — OCEAN | Open | Designed |  |
+| THREADS | Move I — Water Bend | Open | Designed |  |
+| THREADS | Move II — Tidal Current | Open | Designed |  |
+| THREADS | Move III — Ocean Form | Open | Designed |  |
+| THREADS | POWER 10 — EARTH CREATION | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| THREADS | Move I — Earth Lift | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| THREADS | Move II — Stone Shaping | Open | Designed |  |
+| THREADS | Move III — Mountain Forge | Partial | Partially implemented | Horse care, trust and riding |
+| THREADS | POWER 11 — CALAMITY | Open | Designed |  |
+| THREADS | Move I — Cloud Calling | Open | Designed |  |
+| THREADS | Move II — Storm Command | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| THREADS | Move III — Calamity Dominion | Open | Designed |  |
+| THREADS | POWER 12 — DETONATION | Open | Designed |  |
+| THREADS | Move I — Force Pop | Open | Designed |  |
+| THREADS | Move II — Detonation Burst | Open | Designed |  |
+| THREADS | Move III — Rupture | Open | Designed |  |
+| THREADS | POWER 13 — PYRE | Open | Designed |  |
+| THREADS | Move I — Ember Orb | Open | Designed |  |
+| THREADS | Move II — Wandering Pyre | Open | Designed |  |
+| THREADS | Move III — Pyre Crown | Open | Designed |  |
+| THREADS | POWER 14 — ACID | Open | Designed |  |
+| THREADS | Move I — Corrode Touch | Open | Designed |  |
+| THREADS | Move II — Corrosive Orb | Open | Designed |  |
+| THREADS | Move III — Dissolution Field | Open | Designed |  |
+| THREADS | POWER 15 — IMPACT | Open | Designed |  |
+| THREADS | Move I — Pulse | Open | Designed |  |
+| THREADS | Move II — Shockwave | Open | Designed |  |
+| THREADS | Move III — Great Impact | Open | Designed |  |
+| THREADS | POWER 18 — DEATHMIST | Open | Designed |  |
+| THREADS | Move I — Dark Veil | Open | Designed |  |
+| THREADS | Move II — Dreadmist | Open | Designed |  |
+| THREADS | Move III — Withering Domain | Open | Designed |  |
+| THREADS | POWER 20 — MOON HAZE | Open | Designed |  |
+| THREADS | Move I — Lunar Pulse | Open | Designed |  |
+| THREADS | Move II — Crescent Haze | Open | Designed |  |
+| THREADS | Move III — Lunar Consumption | Open | Designed |  |
+| THREADS | POWER 21 — SOLAR DAWN | Open | Designed |  |
+| THREADS | Move I — Sunbeam | Open | Designed |  |
+| THREADS | Move II — Solar Mantle | Open | Designed |  |
+| THREADS | Move III — Dawn Star | Open | Designed |  |
+| | **VOLUME VI — PHYSICAL AND COMBAT POWERS** | | | |
+| THREADS | POWER 23 — FULL REVERSAL | Open | Designed |  |
+| THREADS | Move I — Reversal Guard | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | Move II — Amplified Reversal | Open | Designed |  |
+| THREADS | Move III — Perfect Reversal | Open | Designed |  |
+| THREADS | POWER 24 — PHYSICAL COUNTER | Open | Designed |  |
+| THREADS | Move I — Return Force | Open | Designed |  |
+| THREADS | Move II — Counterstrike | Open | Designed |  |
+| THREADS | Move III — Absolute Counter | Open | Designed |  |
+| THREADS | POWER 25 — SNATCH | Open | Designed |  |
+| THREADS | Move I — Object Snatch | Open | Designed |  |
+| THREADS | Move II — Strength Snatch | Open | Designed |  |
+| THREADS | Move III — Great Snatch | Open | Designed |  |
+| THREADS | POWER 26 — COMBO STAR | Open | Designed |  |
+| THREADS | Move I — Rising Rhythm | Open | Designed |  |
+| THREADS | Move II — Star Chain | Open | Designed |  |
+| THREADS | Move III — Grand Combo | Open | Designed |  |
+| THREADS | POWER 27 — CRITICAL OVERDRIVE | Open | Designed |  |
+| THREADS | Move I — Overdrive | Open | Designed |  |
+| THREADS | Move II — Critical Release | Open | Designed |  |
+| THREADS | Move III — Maximum Drive | Open | Designed |  |
+| THREADS | POWER 28 — CRISIS | Open | Designed |  |
+| THREADS | Move I — Crisis Instinct | Open | Designed |  |
+| THREADS | Move II — Rising Crisis | Open | Designed |  |
+| THREADS | Move III — Final Crisis | Open | Designed |  |
+| THREADS | POWER 29 — BREAK | Open | Designed |  |
+| THREADS | Move I — Resolve | Open | Designed |  |
+| THREADS | Move II — Breakthrough | Open | Designed |  |
+| THREADS | Move III — Unbroken Will | Open | Designed |  |
+| THREADS | POWER 30 — BOOST | Open | Designed |  |
+| THREADS | Move I — Quickstep | Open | Designed |  |
+| THREADS | Move II — Rush | Open | Designed |  |
+| THREADS | Move III — Burst Chain | Open | Designed |  |
+| THREADS | POWER 31 — HASTE | Open | Designed |  |
+| THREADS | Move I — Swift Pace | Open | Designed |  |
+| THREADS | Move II — Rapid Motion | Open | Designed |  |
+| THREADS | Move III — Greater Haste | Open | Designed |  |
+| THREADS | POWER 32 — FLASH | Open | Designed |  |
+| THREADS | Move I — Flicker Step | Open | Designed |  |
+| THREADS | Move II — Flash Crossing | Open | Designed |  |
+| THREADS | Move III — Vanishing Motion | Open | Designed |  |
+| THREADS | POWER 33 — GODSPEED | Open | Designed |  |
+| THREADS | Move I — Swift Draw | Open | Designed |  |
+| THREADS | Move II — Silver Flurry | Open | Designed |  |
+| THREADS | Move III — Godspeed Form | Open | Designed |  |
+| THREADS | POWER 35 — STRENGTHEN | Open | Designed |  |
+| THREADS | Move I — Reinforce | Open | Designed |  |
+| THREADS | Move II — Greater Strength | Open | Designed |  |
+| THREADS | Move III — Mighty Form | Open | Designed |  |
+| THREADS | POWER 36 — HEAVY METAL | Open | Designed |  |
+| THREADS | Move I — Iron Guard | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | Move II — Metal Form | Open | Designed |  |
+| THREADS | Move III — Adamant State | Open | Designed |  |
+| THREADS | POWER 37 — SUNSHINE | Open | Designed |  |
+| THREADS | Move I — Rising Sun | Open | Designed |  |
+| THREADS | Move II — Solar Sovereignty | Open | Designed |  |
+| THREADS | Move III — High Noon | Open | Designed |  |
+| THREADS | POWER 38 — OMINOUS VORTEX | Open | Designed |  |
+| THREADS | Move I — Vortex Pull | Open | Designed |  |
+| THREADS | Move II — Spiral Guard | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | Move III — Ominous Maelstrom | Open | Designed |  |
+| THREADS | POWER 39 — DESPAIR | Open | Designed |  |
+| THREADS | Move I — Dark Reprisal | Open | Designed |  |
+| THREADS | Move II — Despair Mantle | Open | Designed |  |
+| THREADS | Move III — Essence Claim | Open | Designed |  |
+| THREADS | POWER 40 — INVINCIBLE | Open | Designed |  |
+| THREADS | Move I — Physical Aegis | Open | Designed |  |
+| THREADS | Move II — Magical Aegis | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | Move III — Perfect Aegis | Open | Designed |  |
+| THREADS | POWER 41 — BLADE SEVERANCE | Open | Designed |  |
+| THREADS | Move I — Edge Infusion | Open | Designed |  |
+| THREADS | Move II — Severing Arc | Open | Designed |  |
+| THREADS | Move III — Great Severance | Open | Designed |  |
+| THREADS | POWER 42 — HOMING | Open | Designed |  |
+| THREADS | Move I — Guided Mark | Open | Designed |  |
+| THREADS | Move II — Seeking Projectile | Open | Designed |  |
+| THREADS | Move III — Guidance Web | Open | Designed |  |
+| THREADS | POWER 45 — GRAVITY | Open | Designed |  |
+| THREADS | Move I — Weight Alteration | Open | Designed |  |
+| THREADS | Move II — Gravity Bind | Open | Designed |  |
+| THREADS | Move III — Gravity Dominion | Open | Designed |  |
+| | **VOLUME VII — MENTAL, SENSORY AND PERCEPTION MAGIC** | | | |
+| THREADS | POWER 46 — TRUTHSENSE | Open | Designed |  |
+| THREADS | Move I — Lie Sense | Open | Designed |  |
+| THREADS | Move II — Clear Discernment | Open | Designed |  |
+| THREADS | Move III — Truth Binding | Open | Designed |  |
+| THREADS | POWER 48 — MEMORY REWRITE | Open | Designed |  |
+| THREADS | Move I — Memory Veil | Open | Designed |  |
+| THREADS | Move II — Memory Alteration | Open | Designed |  |
+| THREADS | Move III — Deep Restoration | Open | Designed |  |
+| THREADS | POWER 49 — DISCRIMINATION | Open | Designed |  |
+| THREADS | Move I — Presence Assessment | Open | Designed |  |
+| THREADS | Move II — Ability Reading | Open | Designed |  |
+| THREADS | Move III — Deep Discernment | Open | Designed |  |
+| THREADS | POWER 51 — OVERPOWER | Open | Designed |  |
+| THREADS | Move I — Presence | Open | Designed |  |
+| THREADS | Move II — Pressure | Open | Designed |  |
+| THREADS | Move III — Sovereign Pressure | Open | Designed |  |
+| THREADS | POWER 61 — HOLLOW SOUND | Partial | Partially implemented | Synthesised sound effects and captions, songs |
+| THREADS | Move I — Echo Call | Open | Designed |  |
+| THREADS | Move II — Sound Weave | Partial | Partially implemented | Synthesised sound effects and captions, songs |
+| THREADS | Move III — Phantom Chorus | Open | Designed |  |
+| | **VOLUME VIII — CONCEALMENT AND ENVIRONMENTAL PERCEPTION** | | | |
+| THREADS | POWER 62 — TRANSPARENCY | Open | Designed |  |
+| THREADS | Move I — Fade | Open | Designed |  |
+| THREADS | Move II — True Transparency | Open | Designed |  |
+| THREADS | Move III — Extended Transparency | Open | Designed |  |
+| THREADS | POWER 68 — MONOCHROME | Open | Designed |  |
+| THREADS | Move I — Dim | Open | Designed |  |
+| THREADS | Move II — Illuminate | Open | Designed |  |
+| THREADS | Move III — Lightless Domain | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| THREADS | POWER 69 — SERENITY | Open | Designed |  |
+| THREADS | Move I — Hush | Open | Designed |  |
+| THREADS | Move II — Silent Field | Open | Designed |  |
+| THREADS | Move III — Absolute Silence | Open | Designed |  |
+| | **VOLUME IX — NATURE, CREATURE AND LIFE MAGIC** | | | |
+| THREADS | POWER 73 — HOPE | Open | Designed |  |
+| THREADS | Move I — Hope Light | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| THREADS | Move II — Hope Shield | Open | Designed |  |
+| THREADS | Move III — Radiant Hope | Open | Designed |  |
+| THREADS | POWER 74 — VENOM SYNTHESIS | Open | Designed |  |
+| THREADS | Move I — Venom Sense | Open | Designed |  |
+| THREADS | Move II — Venom Imprint | Open | Designed |  |
+| THREADS | Move III — Venom Mastery | Open | Designed |  |
+| THREADS | POWER 78 — CREATURE COMMAND | Open | Designed |  |
+| THREADS | Move I — Gentle Command | Open | Designed |  |
+| THREADS | Move II — Creature Direction | Open | Designed |  |
+| THREADS | Move III — Master Command | Open | Designed |  |
+| THREADS | POWER 79 — SWARM CONTROL | Open | Designed |  |
+| THREADS | Move I — Swarm Call | Open | Designed |  |
+| THREADS | Move II — Swarm Direction | Open | Designed |  |
+| THREADS | Move III — Swarm Dominion | Open | Designed |  |
+| THREADS | POWER 85 — PLANT WHIP | Partial | Partially implemented | Gil's farm, player garden, seasonal crops, compost, haymaking; no plant breeding yet |
+| THREADS | Move I — Vine Reach | Open | Designed |  |
+| THREADS | Move II — Verdant Lash | Open | Designed |  |
+| THREADS | Move III — Living Grove | Open | Designed |  |
+| THREADS | POWER 86 — ASH MANIPULATION | Open | Designed |  |
+| THREADS | Move I — Ash Drift | Open | Designed |  |
+| THREADS | Move II — Cinder Veil | Open | Designed |  |
+| THREADS | Move III — Ashstorm | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| | **VOLUME X — ADVANCED MAGIC AND ANTI-MAGIC** | | | |
+| THREADS | POWER 89 — INFINITY | Open | Designed |  |
+| THREADS | Move I — Endless Duration | Open | Designed |  |
+| THREADS | Move II — Eternal Imprint | Open | Designed |  |
+| THREADS | Move III — Infinite Continuance | Open | Designed |  |
+| THREADS | POWER 91 — MAGIC NULLIFICATION | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | Move I — Dispel Touch | Open | Designed |  |
+| THREADS | Move II — Null Guard | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | Move III — Null Dominion | Open | Designed |  |
+| THREADS | POWER 104 — MAGIC MELODY | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | Move I — Discord Note | Open | Designed |  |
+| THREADS | Move II — Counter Melody | Open | Designed |  |
+| THREADS | Move III — Grand Discord | Open | Designed |  |
+| THREADS | POWER 105 — CURSE | Open | Designed |  |
+| THREADS | Move I — Lesser Hex | Open | Designed |  |
+| THREADS | Move II — Binding Curse | Open | Designed |  |
+| THREADS | Move III — Great Malediction | Open | Designed |  |
+| | **VOLUME XI — HEALING AND TRANSPORTATION** | | | |
+| THREADS | POWER 109 — HEALING STAR | Open | Designed |  |
+| THREADS | Move I — Healing Touch | Open | Designed |  |
+| THREADS | Move II — Healing Star | Open | Designed |  |
+| THREADS | Move III — Greater Restoration | Open | Designed |  |
+| THREADS | POWER 113 — TELEPORTATION | Open | Designed |  |
+| THREADS | Move I — Blink | Open | Designed |  |
+| THREADS | Move II — Passage | Open | Designed |  |
+| THREADS | Move III — Mass Passage | Open | Designed |  |
+| THREADS | Important teleportation persistence | Open | Designed |  |
+| | **VOLUME XII — ADDITIONAL SELECTED MAGICAL POWERS** | | | |
+| THREADS | POWER 133 — SHAPESHIFT | Open | Designed |  |
+| THREADS | Move I — Minor Transformation | Open | Designed |  |
+| THREADS | Move II — Beast Form | Open | Designed |  |
+| THREADS | Move III — Greater Shapeshift | Open | Designed |  |
+| THREADS | POWER 132 — UNDYING | Open | Designed |  |
+| THREADS | Move I — Rapid Renewal | Open | Designed |  |
+| THREADS | Move II — Flesh Restoration | Open | Designed |  |
+| THREADS | Move III — Undying State | Open | Designed |  |
+| THREADS | POWER 140 — WATER BREATHING | Open | Designed |  |
+| THREADS | Move I — Deep Breath | Open | Designed |  |
+| THREADS | Move II — Water Breathing | Open | Designed |  |
+| THREADS | Move III — Shared Breath | Open | Designed |  |
+| THREADS | POWER 141 — WINDWALK | Open | Designed |  |
+| THREADS | Move I — Featherstep | Open | Designed |  |
+| THREADS | Move II — Wind Leap | Open | Designed |  |
+| THREADS | Move III — Skywalk | Open | Designed |  |
+| THREADS | POWER 147 — AWAKENING | Open | Designed |  |
+| THREADS | PERMANENT RULE | Open | Designed |  |
+| THREADS | Move I — Potential Sight | Open | Designed |  |
+| THREADS | Move II — Awaken | Open | Designed |  |
+| THREADS | Move III — Greater Awakening | Open | Designed |  |
+| THREADS | Unique holder's life | Open | Designed |  |
+| THREADS | World generation | Open | Designed |  |
+| THREADS | NPC autonomy | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| THREADS | POWER 148 — LIFE DETECTION | Open | Designed |  |
+| THREADS | Move I — Life Pulse | Open | Designed |  |
+| THREADS | Move II — Living Trace | Open | Designed |  |
+| THREADS | Move III — Great Life Survey | Open | Designed |  |
+| THREADS | POWER 150 — HEALING RAIN | Open | Designed |  |
+| THREADS | Move I — Restorative Mist | Open | Designed |  |
+| THREADS | Move II — Healing Rain | Open | Designed |  |
+| THREADS | Move III — Sanctuary Rain | Open | Designed |  |
+| THREADS | POWER 151 — FERTILE EARTH | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| THREADS | Move I — Nourish | Open | Designed |  |
+| THREADS | Move II — Flourish | Open | Designed |  |
+| THREADS | Move III — Bountiful Field | Open | Designed |  |
+| THREADS | POWER 152 — WATER CREATION | Open | Designed |  |
+| THREADS | Move I — Water Vessel | Open | Designed |  |
+| THREADS | Move II — Fresh Spring | Open | Designed |  |
+| THREADS | Move III — Great Wellspring | Open | Designed |  |
+| THREADS | POWER 153 — STONE SKIN | Open | Designed |  |
+| THREADS | Move I — Stone Touch | Open | Designed |  |
+| THREADS | Move II — Stone Skin | Open | Designed |  |
+| THREADS | Move III — Mountain Body | Partial | Partially implemented | Horse care, trust and riding |
+| THREADS | POWER 154 — MAGICAL CHAINS | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | Move I — Binding Link | Open | Designed |  |
+| THREADS | Move II — Chain Binding | Open | Designed |  |
+| THREADS | Move III — Grand Binding | Open | Designed |  |
+| THREADS | POWER 157 — ENCHANTMENT | Open | Designed |  |
+| THREADS | Move I — Lesser Imbuement | Open | Designed |  |
+| THREADS | Move II — Greater Enchantment | Open | Designed |  |
+| THREADS | Move III — Master Imprint | Open | Designed |  |
+| | **VOLUME XIII — THE TEN LEGENDARY LAWS** | | | |
+| THREADS | 34. SIN-exclusive supernatural authority | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| THREADS | 35. Legendary Laws must be recognised as extraordinary | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | 36. Law implementation architecture | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | LEGENDARY LAW 121 — LAW OF TRUTH | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | Ability I — Truthmark | Open | Designed |  |
+| THREADS | Ability II — Stone Judgement | Open | Designed |  |
+| THREADS | Ability III — Dominion of Truth | Open | Designed |  |
+| THREADS | LEGENDARY LAW 122 — LAW OF PEACE | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | Ability I — Peace Mark | Open | Designed |  |
+| THREADS | Ability II — Peace's Judgement | Open | Designed |  |
+| THREADS | Ability III — Dominion of Peace | Open | Designed |  |
+| THREADS | LEGENDARY LAW 123 — LAW OF COMPASSION | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | Ability I — Compassion Mark | Open | Designed |  |
+| THREADS | Ability II — Hostility Suppression | Open | Designed |  |
+| THREADS | Ability III — Dominion of Compassion | Open | Designed |  |
+| THREADS | LEGENDARY LAW 124 — LAW OF FAITH | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | Ability I — Sacred Oath | Open | Designed |  |
+| THREADS | Ability II — Oath Judgement | Open | Designed |  |
+| THREADS | Ability III — Dominion of Faith | Open | Designed |  |
+| THREADS | LEGENDARY LAW 125 — LAW OF REST | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | Ability I — Rest Mark | Open | Designed |  |
+| THREADS | Ability II — Sealed Exhaustion | Open | Designed |  |
+| THREADS | Ability III — Dominion of Rest | Open | Designed |  |
+| THREADS | LEGENDARY LAW 126 — LAW OF SILENCE | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | Ability I — Silence Mark | Open | Designed |  |
+| THREADS | Ability II — Stolen Voice | Open | Designed |  |
+| THREADS | Ability III — Dominion of Silence | Open | Designed |  |
+| THREADS | LEGENDARY LAW 127 — LAW OF ALLEGIANCE | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | Ability I — Allegiance Mark | Open | Designed |  |
+| THREADS | Ability II — Allegiance Judgement | Open | Designed |  |
+| THREADS | Ability III — Dominion of Allegiance | Open | Designed |  |
+| THREADS | LEGENDARY LAW 128 — LAW OF PATIENCE | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | Ability I — Patience Mark | Open | Designed |  |
+| THREADS | Ability II — Agony Judgement | Open | Designed |  |
+| THREADS | Ability III — Dominion of Patience | Open | Designed |  |
+| THREADS | LEGENDARY LAW 129 — LAW OF PURITY | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | Ability I — Purity Mark | Open | Designed |  |
+| THREADS | Ability II — Affliction | Open | Designed |  |
+| THREADS | Ability III — Dominion of Purity | Open | Designed |  |
+| THREADS | LEGENDARY LAW 130 — LAW OF SELFLESSNESS | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | Ability I — Desire Mark | Open | Designed |  |
+| THREADS | Ability II — Desire Suppression | Open | Designed |  |
+| THREADS | Ability III — Dominion of Selflessness | Open | Designed |  |
+| THREADS | 37. Legendary Law administration | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| THREADS | 38. Legendary Law conflicts | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| | **VOLUME XIV — AUTONOMOUS NPC MAGIC** | | | |
+| THREADS | 39. NPCs must understand their powers | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| THREADS | 40. Shared magic execution | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 41. Goal-oriented magical reasoning | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 42. Utility scoring | Open | Designed |  |
+| THREADS | 43. Magic in ordinary work | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | Agricultural mage | Open | Designed |  |
+| THREADS | Magical builder | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | Healer | Open | Designed |  |
+| THREADS | Magical sailor | Partial | Partially implemented | Rowboats on the river; no ships or sea |
+| THREADS | Teleporter | Open | Designed |  |
+| THREADS | Frost practitioner | Open | Designed |  |
+| THREADS | Animal specialist | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| THREADS | Enchanter | Open | Designed |  |
+| THREADS | 44. Magical self-interest | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 45. Magical exhaustion awareness | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 46. Magical practice outside combat | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 47. No magical visual spam | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| | **VOLUME XV — REQUESTING MAGIC THROUGH NATURAL CONVERSATION** | | | |
+| THREADS | 48. Free-form magical requests | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 49. Conversation-to-action pipeline | Open | Designed |  |
+| THREADS | 50. Teleportation conversation example | Open | Designed |  |
+| THREADS | 51. Refusals | Open | Designed |  |
+| THREADS | 52. Negotiation | Open | Designed |  |
+| THREADS | 53. Favours | Open | Designed |  |
+| THREADS | 54. Scheduled services | Open | Designed |  |
+| THREADS | 55. Magic users approaching the player | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| | **VOLUME XVI — MAGIC, ECONOMY AND MEDIEVAL SOCIETY** | | | |
+| THREADS | 56. Magical occupations | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 57. Rare services affect prices | Open | Designed |  |
+| THREADS | 58. Kingdom recruitment | Open | Designed |  |
+| THREADS | 59. Regional magical development | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 60. Magical knowledge and trade | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| THREADS | 61. Magical inequality | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 62. Magic never causes modernisation | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| | **VOLUME XVII — MAGIC IN COMBAT AND WARFARE** | | | |
+| THREADS | 63. Fair combat rules | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| THREADS | 64. NPC spell selection | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 65. Magical knights | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 66. Magical teamwork | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 67. Magical self-preservation | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| | **VOLUME XVIII — MAGIC INTERFACE AND HOTBAR** | | | |
+| THREADS | 68. Dedicated magic interface | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 69. Three-move presentation | Open | Designed |  |
+| THREADS | 70. Ten-slot hotbar | Open | Designed |  |
+| THREADS | 71. Original magical icons | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 72. Targeting interface | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| THREADS | 73. Controlled output | Open | Designed |  |
+| THREADS | 74. Active magical effects | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| | **VOLUME XIX — GRAPHICS, ANIMATIONS AND SOUND** | | | |
+| THREADS | 75. Preserve the original visual direction | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| THREADS | 76. Distinct magical visual identity | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 77. Character animations | Open | Designed |  |
+| THREADS | 78. Environmental lighting | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| THREADS | 79. Magical sound | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 80. Rare magic should look impressive | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| | **VOLUME XX — MAGICAL HISTORY, KNOWLEDGE AND REPUTATION** | | | |
+| THREADS | 81. Personal magical history | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 82. Famous magical individuals | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 83. Concealed abilities | Open | Designed |  |
+| THREADS | 84. Magic discoveries and legends | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 85. Magical institutions | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| | **VOLUME XXI — COMPLETE SIN MAGIC ADMINISTRATION** | | | |
+| THREADS | 86. Magic catalogue | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 87. Grant magical powers | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 88. Unique Awakening registry | Open | Designed |  |
+| THREADS | 89. Legendary Law controls | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | 90. Magic ESP | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 91. Energy administration | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| THREADS | 92. Magic decision debugging | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| | **VOLUME XXII — TECHNICAL IMPLEMENTATION REQUIREMENTS** | | | |
+| THREADS | 93. Shared power definitions | Open | Designed |  |
+| THREADS | 94. Shared move definitions | Open | Designed |  |
+| THREADS | 95. Validated magic actions | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 96. Atomic resource transactions | Open | Designed |  |
+| THREADS | 97. Persistent status effects | Open | Designed |  |
+| THREADS | 98. Effect stacking | Open | Designed |  |
+| THREADS | 99. Reflection and absorption loops | Open | Designed |  |
+| THREADS | 100. Environment persistence | Open | Designed |  |
+| THREADS | 101. Information integrity | Open | Designed |  |
+| THREADS | 102. Local and distant magic simulation | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 103. Save compatibility | Partial | Partially implemented | Three slots, versioned JSON, atomic writes, backup recovery |
+| THREADS | 104. Rewind compatibility | Open | Designed |  |
+| | **VOLUME XXIII — MANDATORY FUNCTIONAL VALIDATION** | | | |
+| THREADS | 105. Complete catalogue verification | Open | Designed |  |
+| THREADS | 106. Individual move tests | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| THREADS | 107. Real player functionality | Open | Designed |  |
+| THREADS | 108. Real NPC functionality | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| THREADS | 109. Conversation magic test | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 110. Truthsense test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| THREADS | 111. Awakening uniqueness test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| THREADS | 112. Legendary Law exclusivity test | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | 113. Magical rarity testing | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 114. Long-term magical stability | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 115. Ordinary village experience test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| THREADS | 116. Academy experience test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| THREADS | 117. Magical economy test | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| THREADS | 118. Combat fairness test | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| THREADS | 119. Strict medieval setting validation | Open | Designed |  |
+| THREADS | 120. Performance validation | Open | Designed |  |
+| THREADS | 121. Actual development evidence | Open | Designed |  |
 
 ## HUMAN: The Human Experience (individual simulation, emotion, memory, knowledge, conversation, persuasion, family, play)
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| | **THE HUMAN EXPERIENCE** | | |
-| HUMAN | SUPREME MASTER EXPANSION — HUMAN BEHAVIOUR, NATURAL CONVERSATIONS, PERSUASION, PERSONAL MEMORY, EMOTIONAL INTELLIGENCE, INDEPENDENT LIVES, SHARED EXPERIENCES AND LIMITLESS EMERGENT POSSIBILITIES | Open |  |
-| | **FOUNDATIONAL DEVELOPMENT DIRECTIVE** | | |
-| | **VOLUME I — COMPLETE INDIVIDUAL HUMAN SIMULATION** | | |
-| HUMAN | 1. Persistent personal identity | Open |  |
-| HUMAN | 2. Personality must influence actual decisions | Open |  |
-| HUMAN | 3. Personality is not destiny | Open |  |
-| HUMAN | 4. Personality development | Open |  |
-| HUMAN | 5. Personal values | Open |  |
-| HUMAN | 6. Internal contradictions | Open |  |
-| | **VOLUME II — EMOTIONAL INTELLIGENCE** | | |
-| HUMAN | 7. Multiple simultaneous emotions | Open |  |
-| HUMAN | 8. Emotional causes | Open |  |
-| HUMAN | 9. Emotional duration | Open |  |
-| HUMAN | 10. Emotional expression | Open |  |
-| HUMAN | 11. Recognising other people's emotions | Open |  |
-| HUMAN | 12. Comfort and emotional support | Open |  |
-| HUMAN | 13. Depression, grief and withdrawal | Open |  |
-| HUMAN | 14. Genuine happiness | Open |  |
-| | **VOLUME III — COMPLETE PERSONAL MEMORY ARCHITECTURE** | | |
-| HUMAN | 15. Memory must be a fundamental system | Open |  |
-| HUMAN | 16. Different memory categories | Open |  |
-| HUMAN | Episodic memory | Open |  |
-| HUMAN | Semantic memory | Open |  |
-| HUMAN | Procedural memory | Open |  |
-| HUMAN | Social memory | Open |  |
-| HUMAN | Emotional memory | Open |  |
-| HUMAN | Spatial memory | Open |  |
-| HUMAN | 17. Structured memory records | Open |  |
-| HUMAN | 18. Memory significance | Open |  |
-| HUMAN | 19. Shared memories | Open |  |
-| HUMAN | 20. Remembering the player | Open |  |
-| HUMAN | 21. Childhood memories | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| HUMAN | 22. Memories can influence preferences | Open |  |
-| HUMAN | 23. Forgetting | Open |  |
-| HUMAN | 24. Uncertain recollections | Open |  |
-| HUMAN | 25. Memories are not objective truth | Open |  |
-| HUMAN | 26. Recognition | Open |  |
-| | **VOLUME IV — PERSONAL KNOWLEDGE AND THE ABSENCE OF OMNISCIENCE** | | |
-| HUMAN | 27. Never give NPCs unrestricted access to world truth | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| HUMAN | 28. Knowledge sources | Open |  |
-| HUMAN | 29. Personally explored geography | Open |  |
-| HUMAN | 30. Personal map knowledge | Partial | World map with fog of war and minimap |
-| HUMAN | 31. Unfamiliar destinations | Open |  |
-| HUMAN | 32. Maps as actual information sources | Open |  |
-| HUMAN | 33. Books and education | Partial | Books and libraries |
-| HUMAN | 34. Unknown subjects | Open |  |
-| HUMAN | 35. Knowledge transmission | Open |  |
-| HUMAN | 36. Knowledge of magic users | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| | **VOLUME V — PERFECTING NATURAL CONVERSATION** | | |
-| HUMAN | 37. Natural text input remains fundamental | Open |  |
-| HUMAN | 38. Understand meaning rather than exact keywords | Open |  |
-| HUMAN | 39. Conversation topics | Open |  |
-| HUMAN | 40. Multiple intents in one message | Open |  |
-| HUMAN | 41. Names and references | Open |  |
-| HUMAN | 42. Maintain conversational context | Open |  |
-| HUMAN | 43. Long-term conversational continuity | Open |  |
-| HUMAN | 44. Conversations should sound natural | Partial | Synthesised sound effects and captions, songs |
-| HUMAN | 45. Distinct individual speaking styles | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| HUMAN | 46. Appropriate dialogue length | Partial | DS-style windows, HUD, dialogue, menus |
-| HUMAN | 47. Conversation pacing | Open |  |
-| HUMAN | 48. Silence is normal | Open |  |
-| HUMAN | 49. NPCs can initiate conversations | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| HUMAN | 50. NPCs may approach the player for ordinary reasons | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| HUMAN | 51. NPCs can ignore the player | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| HUMAN | 52. NPCs may end conversations | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| HUMAN | 53. NPCs can ask follow-up questions | Partial | Main questline prologue and emergent personal requests |
-| HUMAN | 54. Genuine personal conversation | Open |  |
-| | **VOLUME VI — GROUP CONVERSATIONS AND SOCIAL ATMOSPHERE** | | |
-| HUMAN | 55. Conversations between several people | Open |  |
-| HUMAN | 56. Conversation turn-taking | Open |  |
-| HUMAN | 57. NPCs talk to one another | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| HUMAN | 58. Appropriate interruptions | Open |  |
-| HUMAN | 59. Local auditory perception | Open |  |
-| HUMAN | 60. Conversation interface | Partial | DS-style windows, HUD, dialogue, menus |
-| HUMAN | 61. Conversation density | Open |  |
-| HUMAN | 62. Private discussions | Open |  |
-| HUMAN | 63. Ambient conversations have consequences | Open |  |
-| | **VOLUME VII — PERSUASION, NEGOTIATION AND CHANGING MINDS** | | |
-| HUMAN | 64. Persuasion must be substantive | Open |  |
-| HUMAN | 65. Requests are proposed actions | Partial | Main questline prologue and emergent personal requests |
-| HUMAN | 66. Reasons for refusal | Open |  |
-| HUMAN | 67. Addressing concerns | Open |  |
-| HUMAN | 68. Compromise | Open |  |
-| HUMAN | 69. Promises | Open |  |
-| HUMAN | 70. Negotiation | Open |  |
-| HUMAN | 71. Persuasion changes beliefs gradually | Open |  |
-| HUMAN | 72. Trust matters | Open |  |
-| HUMAN | 73. Repeated requests | Partial | Main questline prologue and emergent personal requests |
-| HUMAN | 74. Independent boundaries | Open |  |
-| HUMAN | 75. NPCs can persuade NPCs | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| HUMAN | 76. NPCs may persuade the player | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| | **VOLUME VIII — EXPERIENCE, WONDER AND DISCOVERING THE WORLD** | | |
-| HUMAN | 77. Personal experiences are individually tracked | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| HUMAN | 78. Reactions to unfamiliar places | Open |  |
-| HUMAN | 79. Reactions to unfamiliar wildlife | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| HUMAN | 80. The first ocean voyage | Open |  |
-| HUMAN | 81. Discovering cultural differences | Open |  |
-| HUMAN | 82. Admiring scenery | Open |  |
-| HUMAN | 83. Shared wonder | Open |  |
-| HUMAN | 84. Habituation | Open |  |
-| | **VOLUME IX — CHILDHOOD, PARENTING AND FAMILY EXPECTATIONS** | | |
-| HUMAN | 85. Parents possess ambitions for their children | Done | Every parent hopes for something: the family trade, farming, a Warden or knight, a scholar, a mage, a merchant, a musician, a craftsman, a priest, a healer, or just a happy child. Hopes shape what parents spend on and which apprenticeship is chosen, but don't decide the child's future (TestParentsHopesAndChildrensLeanings) |
-| HUMAN | 86. Different parenting approaches | Done | Warmth, strictness, patience, protectiveness, willingness to spend on schooling, and how much freedom they give all come from each parent's own nature, so households differ (TestParentsHopesAndChildrensLeanings) |
-| HUMAN | 87. Children develop their own ambitions | Done | Villagers' children lean their own ways and may follow them; a player child's hobbies become their ambition at coming of age, whatever their parents hoped (TestParentsHopesAndChildrensLeanings, TestGrowingUp) |
-| HUMAN | 88. Parents can invest in education | Partial | Keen parents spend real coin each season: a book bought from the store, lessons paid to a sword teacher, Mira's help with a gift, savings put by. Travelling to schools and moving house for them aren't modelled (TestParentsHopesAndChildrensLeanings) |
-| HUMAN | 89. The travelling prodigy childhood | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| HUMAN | 90. Finding the Awakening holder is not guaranteed | Open |  |
-| HUMAN | 91. Childhood on the road | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| HUMAN | 92. Family ambitions may change | Partial | A parent whose child chooses differently may come round and change their hopes; giving up a search or settling elsewhere isn't modelled (TestParentsHopesAndChildrensLeanings) |
-| HUMAN | 93. Children require care | Partial | A child player is fed from the pantry (or bought food when it's bare), has a bed, lessons, chores and protection after dark, and is loved in the parent's own way; planning journeys around a child isn't modelled (TestChildhoodStart, TestChildDays, TestGrowingUp, TestBecomeAVillager) |
-| HUMAN | 94. Independent adulthood | Done | Coming of age, villagers' children and you choose your own path; parents accept, come round to, or resent the choice (TestParentsHopesAndChildrensLeanings, TestGrowingUp) |
-| HUMAN | 95. Family disagreements | Partial | A choice of trade against a parent's hopes can be a remembered falling-out, with resentment on both sides; disagreements over marriage, travel or belief not yet (TestParentsHopesAndChildrensLeanings) |
-| | **VOLUME X — SHARED RIDING AND PHYSICAL COMPANIONSHIP** | | |
-| HUMAN | 96. Multiple riders on suitable mounts | Partial | Horse care, trust and riding |
-| HUMAN | 97. Visible rider positioning | Open |  |
-| HUMAN | 98. Physical load | Partial | Three slots, versioned JSON, atomic writes, backup recovery |
-| HUMAN | 99. Riding conversations | Partial | Horse care, trust and riding |
-| HUMAN | 100. Offering someone a ride | Open |  |
-| HUMAN | 101. Group movement | Open |  |
-| HUMAN | 102. Waiting for companions | Open |  |
-| HUMAN | 103. Shared resting | Open |  |
-| | **VOLUME XI — GAMES, PLAY AND ENTERTAINMENT** | | |
-| HUMAN | 104. Recreation is a genuine system | Open |  |
-| HUMAN | 105. Playing catch | Open |  |
-| HUMAN | 106. Solo catch practice | Open |  |
-| HUMAN | 107. Hide and seek | Open |  |
-| HUMAN | 108. Tag | Open |  |
-| HUMAN | 109. Wooden sword sparring | Open |  |
-| HUMAN | 110. Training equipment | Open |  |
-| HUMAN | 111. Stone skipping | Open |  |
-| HUMAN | 112. Wrestling competitions | Partial | Festivals, derby, midsummer fire, longnight |
-| HUMAN | 113. Horse racing | Partial | Horse care, trust and riding |
-| HUMAN | 114. Swimming competitions | Partial | Festivals, derby, midsummer fire, longnight |
-| HUMAN | 115. Fishing competitions | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
-| HUMAN | 116. Board games | Open |  |
-| HUMAN | 117. Dice games | Open |  |
-| HUMAN | 118. Treasure hunts | Open |  |
-| HUMAN | 119. Dancing | Open |  |
-| HUMAN | 120. Music sessions | Partial | Synthesised sound effects and captions, songs |
-| HUMAN | 121. Snowball fights | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| HUMAN | 122. Sledging | Open |  |
-| HUMAN | 123. Kite flying | Open |  |
-| HUMAN | 124. Tug of war | Open |  |
-| HUMAN | 125. Picnics | Open |  |
-| HUMAN | 126. Storytelling competitions | Partial | Festivals, derby, midsummer fire, longnight |
-| HUMAN | 127. Independent play | Open |  |
-| | **VOLUME XII — KINDNESS, ASSISTANCE AND ORDINARY HUMAN CONNECTION** | | |
-| HUMAN | 128. Assistance must not always become a quest | Partial | Main questline prologue and emergent personal requests |
-| HUMAN | 129. Helping repair homes | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| HUMAN | 130. Offering assistance | Open |  |
-| HUMAN | 131. NPCs help NPCs | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| HUMAN | 132. Gratitude | Open |  |
-| HUMAN | 133. Helping with ordinary tasks | Open |  |
-| HUMAN | 134. Mutual aid | Open |  |
-| HUMAN | 135. Receiving kindness | Open |  |
-| HUMAN | 136. Long-term kindness memories | Open |  |
-| | **VOLUME XIII — INDEPENDENT PLANNING AND REAL ARRANGEMENTS** | | |
-| HUMAN | 137. Desires must create plans, not instant outcomes | Open |  |
-| HUMAN | 138. Repairing a house | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| HUMAN | 139. Hiring workers | Open |  |
-| HUMAN | 140. Opening a business | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| HUMAN | 141. Purchasing goods | Open |  |
-| HUMAN | 142. Arranging travel | Open |  |
-| HUMAN | 143. Independent appointments | Open |  |
-| HUMAN | 144. Plans may fail | Open |  |
-| HUMAN | 145. Alternative solutions | Open |  |
-| HUMAN | 146. Autonomous opportunities | Open |  |
-| | **VOLUME XIV — PRIVATE POSSESSIONS AND HIDDEN SECRETS** | | |
-| HUMAN | 147. Physical hidden storage | Open |  |
-| HUMAN | 148. Hidden compartments are constructed or discovered | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| HUMAN | 149. Actual hidden items | Open |  |
-| HUMAN | 150. Ordinary secrets are meaningful | Open |  |
-| HUMAN | 151. Privacy and knowledge | Open |  |
-| HUMAN | 152. Physical discovery | Open |  |
-| HUMAN | 153. Hidden storage persists across generations | Open |  |
-| HUMAN | 154. Secrets remain uncommon | Open |  |
-| HUMAN | 155. Consequences of discovery | Open |  |
-| HUMAN | 156. Historical secret discovery | Open |  |
-| | **VOLUME XV — CLEANLINESS, WASTE AND HOUSEHOLD MAINTENANCE** | | |
-| HUMAN | 157. Persistent household condition | Open |  |
-| HUMAN | 158. Cleaning floors | Open |  |
-| HUMAN | 159. Clutter | Open |  |
-| HUMAN | 160. Washing dishes | Partial | Hygiene, baths, washstand, laundry lines, barber |
-| HUMAN | 161. Laundry | Open |  |
-| HUMAN | 162. Drying clothes | Open |  |
-| HUMAN | 163. Waste containers | Open |  |
-| HUMAN | 164. Disposing of waste | Open |  |
-| HUMAN | 165. Cleaning professions | Open |  |
-| HUMAN | 166. Individual cleanliness preferences | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| HUMAN | 167. Odours | Open |  |
-| HUMAN | 168. Chimney smoke | Open |  |
-| HUMAN | 169. Shutters and windows | Open |  |
-| HUMAN | 170. Abandoned homes | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| | **VOLUME XVI — SMALL DETAILS THAT MAKE LIFE BELIEVABLE** | | |
-| HUMAN | 171. Doors, locks and keys | Open |  |
-| HUMAN | 172. Lending money | Open |  |
-| HUMAN | 173. Sharing shelter | Open |  |
-| HUMAN | 174. Seating preferences | Open |  |
-| HUMAN | 175. Personal daily habits | Open |  |
-| HUMAN | 176. Sleep behaviour | Open |  |
-| HUMAN | 177. Handwriting | Open |  |
-| HUMAN | 178. Signatures | Open |  |
-| HUMAN | 179. Lost belongings | Open |  |
-| HUMAN | 180. Looking through windows | Open |  |
-| HUMAN | 181. Street performers | Open |  |
-| HUMAN | 182. Flowers as gifts | Open |  |
-| HUMAN | 183. Gardening together | Open |  |
-| HUMAN | 184. Starlit walks | Open |  |
-| HUMAN | 185. Whistling | Open |  |
-| HUMAN | 186. Writing mistakes | Open |  |
-| HUMAN | 187. Family portraits | Partial | Family tree page, succession, inheritance, ancestors |
-| HUMAN | 188. Birthmarks and distinctive features | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| HUMAN | 189. Bedtime stories | Open |  |
-| HUMAN | 190. Children learn through observation | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| HUMAN | 191. Unexpected visits | Open |  |
-| HUMAN | 192. Broken possessions | Open |  |
-| HUMAN | 193. Personal collections | Open |  |
-| HUMAN | 194. Lost money | Open |  |
-| HUMAN | 195. Animal footprints | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| HUMAN | 196. Garden ponds | Open |  |
-| HUMAN | 197. Beekeeping | Open |  |
-| HUMAN | 198. Candle making | Open |  |
-| HUMAN | 199. Pottery | Open |  |
-| HUMAN | 200. Basket weaving | Open |  |
-| HUMAN | 201. Soap making | Open |  |
-| HUMAN | 202. Leatherworking | Open |  |
-| HUMAN | 203. Shipbuilding | Open |  |
-| | **VOLUME XVII — COMPLEX RELATIONSHIPS AND SOCIAL DEVELOPMENT** | | |
-| HUMAN | 204. Relationships are multidimensional | Open |  |
-| HUMAN | 205. Relationships may be asymmetric | Open |  |
-| HUMAN | 206. Friend groups | Open |  |
-| HUMAN | 207. Friends may dislike other friends | Open |  |
-| HUMAN | 208. Apologies | Open |  |
-| HUMAN | 209. Forgiveness | Open |  |
-| HUMAN | 210. Grudges | Open |  |
-| HUMAN | 211. Changing opinions | Open |  |
-| HUMAN | 212. Emotional attachments to neighbours | Open |  |
-| HUMAN | 213. Mentor relationships | Open |  |
-| HUMAN | 214. Adventurer relationships | Open |  |
-| HUMAN | 215. Relationship conflicts remain balanced | Open |  |
-| | **VOLUME XVIII — THE PLAYER IS ANOTHER INHABITANT** | | |
-| HUMAN | 216. No artificial protagonist priority | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| HUMAN | 217. Shared action systems | Open |  |
-| HUMAN | 218. Independent opportunity selection | Open |  |
-| HUMAN | 219. Other people may be more successful | Open |  |
-| HUMAN | 220. Ordinary lives remain possible | Open |  |
-| | **VOLUME XIX — COMPLETE SIN WORLD DIRECTORY** | | |
-| HUMAN | 221. Global NPC directory | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| HUMAN | 222. Search and filtering | Open |  |
-| HUMAN | 223. Dedicated magic user directory | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| HUMAN | 224. Power-specific search | Open |  |
-| HUMAN | 225. Unique Awakening holder | Open |  |
-| HUMAN | 226. Teleport to any NPC | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| HUMAN | 227. Teleport NPC to the player | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| HUMAN | 228. Teleport NPC to a selected location | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| HUMAN | 229. Observe and spectate | Open |  |
-| HUMAN | 230. NPC possession | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| HUMAN | 231. NPC profile inspector | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| HUMAN | 232. Personal knowledge inspector | Open |  |
-| HUMAN | 233. Memory inspector | Open |  |
-| HUMAN | 234. Decision inspector | Open |  |
-| HUMAN | 235. Conversation inspector | Open |  |
-| HUMAN | 236. Deceased individuals | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| HUMAN | 237. SIN map overlays | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| HUMAN | 238. Administrative interface quality | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| | **VOLUME XX — EMERGENT SCENARIOS** | | |
-| HUMAN | 239. The travelling childhood | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| HUMAN | 240. The elderly carpenter | Open |  |
-| HUMAN | 241. The first voyage | Open |  |
-| HUMAN | 242. The abandoned secret | Open |  |
-| HUMAN | 243. The retired magical knight | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| HUMAN | 244. The childhood promise | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| HUMAN | 245. The accidental founder | Open |  |
-| HUMAN | 246. The generous stranger | Open |  |
-| HUMAN | 247. The scholar's first elephant | Open |  |
-| HUMAN | 248. The unexpected teacher | Open |  |
-| HUMAN | 249. The family business disagreement | Partial | Family tree page, succession, inheritance, ancestors |
-| HUMAN | 250. The forgotten favourite place | Open |  |
-| HUMAN | 251. The missing possession | Open |  |
-| HUMAN | 252. The lifelong friendship | Open |  |
-| HUMAN | 253. The friend's invitation | Open |  |
-| HUMAN | 254. The reluctant traveller | Open |  |
-| HUMAN | 255. The unsuccessful magical ambition | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| HUMAN | 256. The generous mage | Open |  |
-| HUMAN | 257. The hidden talent | Open |  |
-| HUMAN | 258. The former adventuring party | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| HUMAN | 259. The ordinary afternoon | Open |  |
-| | **VOLUME XXI — THE TECHNICAL ARCHITECTURE OF HUMANISM** | | |
-| HUMAN | 260. Build reusable human action primitives | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| HUMAN | 261. Action definitions | Open |  |
-| HUMAN | 262. Layered NPC architecture | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| HUMAN | 263. Hierarchical goals | Open |  |
-| HUMAN | 264. Goal decomposition | Open |  |
-| HUMAN | 265. Planning alternatives | Open |  |
-| HUMAN | 266. Intentions and commitments | Open |  |
-| HUMAN | 267. Avoid repetitive decision loops | Open |  |
-| HUMAN | 268. Planning horizons | Open |  |
-| HUMAN | 269. Shared resource transactions | Open |  |
-| HUMAN | 270. Event-driven consequences | Open |  |
-| HUMAN | 271. Separate physical reality from beliefs | Open |  |
-| HUMAN | 272. Localised information access | Open |  |
-| HUMAN | 273. Deterministic and reproducible tests | Partial | Acceptance tests in TEST_REPORT.md |
-| | **VOLUME XXII — ADVANCED OFFLINE NATURAL-LANGUAGE IMPLEMENTATION** | | |
-| HUMAN | 274. Offline-first operation | Open |  |
-| HUMAN | 275. Structured conversation foundation | Open |  |
-| HUMAN | 276. Optional local language-model enhancement | Open |  |
-| HUMAN | 277. Grounding dialogue | Partial | DS-style windows, HUD, dialogue, menus |
-| HUMAN | 278. Bounded contextual retrieval | Open |  |
-| HUMAN | 279. Language model action proposals | Open |  |
-| HUMAN | 280. No invented actions | Open |  |
-| HUMAN | 281. No accidental administrative access | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| HUMAN | 282. Dialogue validation | Partial | DS-style windows, HUD, dialogue, menus |
-| HUMAN | 283. Natural uncertainty | Open |  |
-| HUMAN | 284. Repetition prevention | Open |  |
-| HUMAN | 285. Performance-aware conversation scheduling | Open |  |
-| HUMAN | 286. Preserve meaningful distant conversations | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| HUMAN | 287. Do not claim human consciousness | Open |  |
-| | **VOLUME XXIII — SCALE, PERFORMANCE AND HISTORICAL PERSISTENCE** | | |
-| HUMAN | 288. Appropriate levels of simulation detail | Open |  |
-| HUMAN | 289. Distant individuals continue living | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| HUMAN | 290. Memory compression | Open |  |
-| HUMAN | 291. Efficient relationship storage | Open |  |
-| HUMAN | 292. Efficient knowledge storage | Open |  |
-| HUMAN | 293. Efficient event scheduling | Open |  |
-| HUMAN | 294. Historical persistence | Open |  |
-| HUMAN | 295. Saving and loading | Partial | Three slots, versioned JSON, atomic writes, backup recovery |
-| HUMAN | 296. SIN rewind compatibility | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| | **VOLUME XXIV — NATURAL RARITY AND BELIEVABLE ORDINARY LIFE** | | |
-| HUMAN | 297. Do not force drama | Open |  |
-| HUMAN | 298. Meaningful novelty | Open |  |
-| HUMAN | 299. Natural distribution of ambitions | Open |  |
-| HUMAN | 300. Preserve magical rarity | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| HUMAN | 301. Avoid event spam | Open |  |
-| HUMAN | 302. Peaceful lifetimes | Open |  |
-| | **VOLUME XXV — MANDATORY HUMAN BEHAVIOUR TESTING** | | |
-| HUMAN | 303. Conversation understanding benchmark | Open |  |
-| HUMAN | 304. Personal history consistency test | Partial | Generated history and chronicle of events |
-| HUMAN | 305. Unknown knowledge test | Partial | Acceptance tests in TEST_REPORT.md |
-| HUMAN | 306. Knowledge acquisition test | Partial | Acceptance tests in TEST_REPORT.md |
-| HUMAN | 307. First-experience test | Partial | Acceptance tests in TEST_REPORT.md |
-| HUMAN | 308. Wildlife discovery test | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| HUMAN | 309. Persuasion test | Partial | Acceptance tests in TEST_REPORT.md |
-| HUMAN | 310. Firm refusal test | Partial | Acceptance tests in TEST_REPORT.md |
-| HUMAN | 311. Promise persistence test | Partial | Acceptance tests in TEST_REPORT.md |
-| HUMAN | 312. Group conversation test | Partial | Acceptance tests in TEST_REPORT.md |
-| HUMAN | 313. NPC-only social test | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| HUMAN | 314. Player absence comparison | Open |  |
-| HUMAN | 315. Long-term memory test | Partial | Acceptance tests in TEST_REPORT.md |
-| HUMAN | 316. House repair test | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| HUMAN | 317. Kindness without reward test | Partial | Acceptance tests in TEST_REPORT.md |
-| HUMAN | 318. Travelling family test | Partial | Family tree page, succession, inheritance, ancestors |
-| HUMAN | 319. Shared mount test | Partial | Horse care, trust and riding |
-| HUMAN | 320. Recreational game tests | Partial | Acceptance tests in TEST_REPORT.md |
-| HUMAN | 321. Hidden compartment test | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| HUMAN | 322. Household maintenance test | Partial | Acceptance tests in TEST_REPORT.md |
-| HUMAN | 323. NPC construction test | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| HUMAN | 324. Former companion test | Partial | Acceptance tests in TEST_REPORT.md |
-| HUMAN | 325. SIN directory completeness test | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| HUMAN | 326. SIN teleport test | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| HUMAN | 327. Magic census test | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| HUMAN | 328. Offline dialogue test | Partial | DS-style windows, HUD, dialogue, menus |
-| HUMAN | 329. Conversation performance test | Partial | Acceptance tests in TEST_REPORT.md |
-| HUMAN | 330. Long-term simulation test | Partial | Acceptance tests in TEST_REPORT.md |
-| HUMAN | 331. Scenario diversity test | Partial | Acceptance tests in TEST_REPORT.md |
-| HUMAN | 332. Graphical validation | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| HUMAN | 333. Truthful implementation register | Open |  |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| | **THE HUMAN EXPERIENCE** | | | |
+| HUMAN | SUPREME MASTER EXPANSION — HUMAN BEHAVIOUR, NATURAL CONVERSATIONS, PERSUASION, PERSONAL MEMORY, EMOTIONAL INTELLIGENCE, INDEPENDENT LIVES, SHARED EXPERIENCES AND LIMITLESS EMERGENT POSSIBILITIES | Open | Designed |  |
+| | **FOUNDATIONAL DEVELOPMENT DIRECTIVE** | | | |
+| | **VOLUME I — COMPLETE INDIVIDUAL HUMAN SIMULATION** | | | |
+| HUMAN | 1. Persistent personal identity | Open | Designed |  |
+| HUMAN | 2. Personality must influence actual decisions | Open | Designed |  |
+| HUMAN | 3. Personality is not destiny | Open | Designed |  |
+| HUMAN | 4. Personality development | Open | Designed |  |
+| HUMAN | 5. Personal values | Open | Designed |  |
+| HUMAN | 6. Internal contradictions | Open | Designed |  |
+| | **VOLUME II — EMOTIONAL INTELLIGENCE** | | | |
+| HUMAN | 7. Multiple simultaneous emotions | Open | Designed |  |
+| HUMAN | 8. Emotional causes | Open | Designed |  |
+| HUMAN | 9. Emotional duration | Open | Designed |  |
+| HUMAN | 10. Emotional expression | Open | Designed |  |
+| HUMAN | 11. Recognising other people's emotions | Open | Designed |  |
+| HUMAN | 12. Comfort and emotional support | Open | Designed |  |
+| HUMAN | 13. Depression, grief and withdrawal | Open | Designed |  |
+| HUMAN | 14. Genuine happiness | Open | Designed |  |
+| | **VOLUME III — COMPLETE PERSONAL MEMORY ARCHITECTURE** | | | |
+| HUMAN | 15. Memory must be a fundamental system | Open | Designed |  |
+| HUMAN | 16. Different memory categories | Open | Designed |  |
+| HUMAN | Episodic memory | Open | Designed |  |
+| HUMAN | Semantic memory | Open | Designed |  |
+| HUMAN | Procedural memory | Open | Designed |  |
+| HUMAN | Social memory | Open | Designed |  |
+| HUMAN | Emotional memory | Open | Designed |  |
+| HUMAN | Spatial memory | Open | Designed |  |
+| HUMAN | 17. Structured memory records | Open | Designed |  |
+| HUMAN | 18. Memory significance | Open | Designed |  |
+| HUMAN | 19. Shared memories | Open | Designed |  |
+| HUMAN | 20. Remembering the player | Open | Designed |  |
+| HUMAN | 21. Childhood memories | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| HUMAN | 22. Memories can influence preferences | Open | Designed |  |
+| HUMAN | 23. Forgetting | Open | Designed |  |
+| HUMAN | 24. Uncertain recollections | Open | Designed |  |
+| HUMAN | 25. Memories are not objective truth | Open | Designed |  |
+| HUMAN | 26. Recognition | Open | Designed |  |
+| | **VOLUME IV — PERSONAL KNOWLEDGE AND THE ABSENCE OF OMNISCIENCE** | | | |
+| HUMAN | 27. Never give NPCs unrestricted access to world truth | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| HUMAN | 28. Knowledge sources | Open | Designed |  |
+| HUMAN | 29. Personally explored geography | Open | Designed |  |
+| HUMAN | 30. Personal map knowledge | Partial | Partially implemented | World map with fog of war and minimap |
+| HUMAN | 31. Unfamiliar destinations | Open | Designed |  |
+| HUMAN | 32. Maps as actual information sources | Open | Designed |  |
+| HUMAN | 33. Books and education | Partial | Partially implemented | Books and libraries |
+| HUMAN | 34. Unknown subjects | Open | Designed |  |
+| HUMAN | 35. Knowledge transmission | Open | Designed |  |
+| HUMAN | 36. Knowledge of magic users | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| | **VOLUME V — PERFECTING NATURAL CONVERSATION** | | | |
+| HUMAN | 37. Natural text input remains fundamental | Open | Designed |  |
+| HUMAN | 38. Understand meaning rather than exact keywords | Open | Designed |  |
+| HUMAN | 39. Conversation topics | Open | Designed |  |
+| HUMAN | 40. Multiple intents in one message | Open | Designed |  |
+| HUMAN | 41. Names and references | Open | Designed |  |
+| HUMAN | 42. Maintain conversational context | Open | Designed |  |
+| HUMAN | 43. Long-term conversational continuity | Open | Designed |  |
+| HUMAN | 44. Conversations should sound natural | Partial | Partially implemented | Synthesised sound effects and captions, songs |
+| HUMAN | 45. Distinct individual speaking styles | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| HUMAN | 46. Appropriate dialogue length | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| HUMAN | 47. Conversation pacing | Open | Designed |  |
+| HUMAN | 48. Silence is normal | Open | Designed |  |
+| HUMAN | 49. NPCs can initiate conversations | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| HUMAN | 50. NPCs may approach the player for ordinary reasons | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| HUMAN | 51. NPCs can ignore the player | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| HUMAN | 52. NPCs may end conversations | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| HUMAN | 53. NPCs can ask follow-up questions | Partial | Partially implemented | Main questline prologue and emergent personal requests |
+| HUMAN | 54. Genuine personal conversation | Open | Designed |  |
+| | **VOLUME VI — GROUP CONVERSATIONS AND SOCIAL ATMOSPHERE** | | | |
+| HUMAN | 55. Conversations between several people | Open | Designed |  |
+| HUMAN | 56. Conversation turn-taking | Open | Designed |  |
+| HUMAN | 57. NPCs talk to one another | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| HUMAN | 58. Appropriate interruptions | Open | Designed |  |
+| HUMAN | 59. Local auditory perception | Open | Designed |  |
+| HUMAN | 60. Conversation interface | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| HUMAN | 61. Conversation density | Open | Designed |  |
+| HUMAN | 62. Private discussions | Open | Designed |  |
+| HUMAN | 63. Ambient conversations have consequences | Open | Designed |  |
+| | **VOLUME VII — PERSUASION, NEGOTIATION AND CHANGING MINDS** | | | |
+| HUMAN | 64. Persuasion must be substantive | Open | Designed |  |
+| HUMAN | 65. Requests are proposed actions | Partial | Partially implemented | Main questline prologue and emergent personal requests |
+| HUMAN | 66. Reasons for refusal | Open | Designed |  |
+| HUMAN | 67. Addressing concerns | Open | Designed |  |
+| HUMAN | 68. Compromise | Open | Designed |  |
+| HUMAN | 69. Promises | Open | Designed |  |
+| HUMAN | 70. Negotiation | Open | Designed |  |
+| HUMAN | 71. Persuasion changes beliefs gradually | Open | Designed |  |
+| HUMAN | 72. Trust matters | Open | Designed |  |
+| HUMAN | 73. Repeated requests | Partial | Partially implemented | Main questline prologue and emergent personal requests |
+| HUMAN | 74. Independent boundaries | Open | Designed |  |
+| HUMAN | 75. NPCs can persuade NPCs | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| HUMAN | 76. NPCs may persuade the player | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| | **VOLUME VIII — EXPERIENCE, WONDER AND DISCOVERING THE WORLD** | | | |
+| HUMAN | 77. Personal experiences are individually tracked | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| HUMAN | 78. Reactions to unfamiliar places | Open | Designed |  |
+| HUMAN | 79. Reactions to unfamiliar wildlife | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| HUMAN | 80. The first ocean voyage | Open | Designed |  |
+| HUMAN | 81. Discovering cultural differences | Open | Designed |  |
+| HUMAN | 82. Admiring scenery | Open | Designed |  |
+| HUMAN | 83. Shared wonder | Open | Designed |  |
+| HUMAN | 84. Habituation | Open | Designed |  |
+| | **VOLUME IX — CHILDHOOD, PARENTING AND FAMILY EXPECTATIONS** | | | |
+| HUMAN | 85. Parents possess ambitions for their children | Done | Tested | Every parent hopes for something: the family trade, farming, a Warden or knight, a scholar, a mage, a merchant, a musician, a craftsman, a priest, a healer, or just a happy child. Hopes shape what parents spend on and which apprenticeship is chosen, but don't decide the child's future (TestParentsHopesAndChildrensLeanings) |
+| HUMAN | 86. Different parenting approaches | Done | Tested | Warmth, strictness, patience, protectiveness, willingness to spend on schooling, and how much freedom they give all come from each parent's own nature, so households differ (TestParentsHopesAndChildrensLeanings) |
+| HUMAN | 87. Children develop their own ambitions | Done | Tested | Villagers' children lean their own ways and may follow them; a player child's hobbies become their ambition at coming of age, whatever their parents hoped (TestParentsHopesAndChildrensLeanings, TestGrowingUp) |
+| HUMAN | 88. Parents can invest in education | Partial | Partially implemented | Keen parents spend real coin each season: a book bought from the store, lessons paid to a sword teacher, Mira's help with a gift, savings put by. Travelling to schools and moving house for them aren't modelled (TestParentsHopesAndChildrensLeanings) |
+| HUMAN | 89. The travelling prodigy childhood | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| HUMAN | 90. Finding the Awakening holder is not guaranteed | Open | Designed |  |
+| HUMAN | 91. Childhood on the road | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| HUMAN | 92. Family ambitions may change | Partial | Partially implemented | A parent whose child chooses differently may come round and change their hopes; giving up a search or settling elsewhere isn't modelled (TestParentsHopesAndChildrensLeanings) |
+| HUMAN | 93. Children require care | Partial | Partially implemented | A child player is fed from the pantry (or bought food when it's bare), has a bed, lessons, chores and protection after dark, and is loved in the parent's own way; planning journeys around a child isn't modelled (TestChildhoodStart, TestChildDays, TestGrowingUp, TestBecomeAVillager) |
+| HUMAN | 94. Independent adulthood | Done | Tested | Coming of age, villagers' children and you choose your own path; parents accept, come round to, or resent the choice (TestParentsHopesAndChildrensLeanings, TestGrowingUp) |
+| HUMAN | 95. Family disagreements | Partial | Partially implemented | A choice of trade against a parent's hopes can be a remembered falling-out, with resentment on both sides; disagreements over marriage, travel or belief not yet (TestParentsHopesAndChildrensLeanings) |
+| | **VOLUME X — SHARED RIDING AND PHYSICAL COMPANIONSHIP** | | | |
+| HUMAN | 96. Multiple riders on suitable mounts | Partial | Partially implemented | Horse care, trust and riding |
+| HUMAN | 97. Visible rider positioning | Open | Designed |  |
+| HUMAN | 98. Physical load | Partial | Partially implemented | Three slots, versioned JSON, atomic writes, backup recovery |
+| HUMAN | 99. Riding conversations | Partial | Partially implemented | Horse care, trust and riding |
+| HUMAN | 100. Offering someone a ride | Open | Designed |  |
+| HUMAN | 101. Group movement | Open | Designed |  |
+| HUMAN | 102. Waiting for companions | Open | Designed |  |
+| HUMAN | 103. Shared resting | Open | Designed |  |
+| | **VOLUME XI — GAMES, PLAY AND ENTERTAINMENT** | | | |
+| HUMAN | 104. Recreation is a genuine system | Open | Designed |  |
+| HUMAN | 105. Playing catch | Open | Designed |  |
+| HUMAN | 106. Solo catch practice | Open | Designed |  |
+| HUMAN | 107. Hide and seek | Open | Designed |  |
+| HUMAN | 108. Tag | Open | Designed |  |
+| HUMAN | 109. Wooden sword sparring | Open | Designed |  |
+| HUMAN | 110. Training equipment | Open | Designed |  |
+| HUMAN | 111. Stone skipping | Open | Designed |  |
+| HUMAN | 112. Wrestling competitions | Partial | Partially implemented | Festivals, derby, midsummer fire, longnight |
+| HUMAN | 113. Horse racing | Partial | Partially implemented | Horse care, trust and riding |
+| HUMAN | 114. Swimming competitions | Partial | Partially implemented | Festivals, derby, midsummer fire, longnight |
+| HUMAN | 115. Fishing competitions | Partial | Partially implemented | Fishing, species, traps, ice fishing, derby, legendary fish |
+| HUMAN | 116. Board games | Open | Designed |  |
+| HUMAN | 117. Dice games | Open | Designed |  |
+| HUMAN | 118. Treasure hunts | Open | Designed |  |
+| HUMAN | 119. Dancing | Open | Designed |  |
+| HUMAN | 120. Music sessions | Partial | Partially implemented | Synthesised sound effects and captions, songs |
+| HUMAN | 121. Snowball fights | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| HUMAN | 122. Sledging | Open | Designed |  |
+| HUMAN | 123. Kite flying | Open | Designed |  |
+| HUMAN | 124. Tug of war | Open | Designed |  |
+| HUMAN | 125. Picnics | Open | Designed |  |
+| HUMAN | 126. Storytelling competitions | Partial | Partially implemented | Festivals, derby, midsummer fire, longnight |
+| HUMAN | 127. Independent play | Open | Designed |  |
+| | **VOLUME XII — KINDNESS, ASSISTANCE AND ORDINARY HUMAN CONNECTION** | | | |
+| HUMAN | 128. Assistance must not always become a quest | Partial | Partially implemented | Main questline prologue and emergent personal requests |
+| HUMAN | 129. Helping repair homes | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| HUMAN | 130. Offering assistance | Open | Designed |  |
+| HUMAN | 131. NPCs help NPCs | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| HUMAN | 132. Gratitude | Open | Designed |  |
+| HUMAN | 133. Helping with ordinary tasks | Open | Designed |  |
+| HUMAN | 134. Mutual aid | Open | Designed |  |
+| HUMAN | 135. Receiving kindness | Open | Designed |  |
+| HUMAN | 136. Long-term kindness memories | Open | Designed |  |
+| | **VOLUME XIII — INDEPENDENT PLANNING AND REAL ARRANGEMENTS** | | | |
+| HUMAN | 137. Desires must create plans, not instant outcomes | Open | Designed |  |
+| HUMAN | 138. Repairing a house | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| HUMAN | 139. Hiring workers | Open | Designed |  |
+| HUMAN | 140. Opening a business | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| HUMAN | 141. Purchasing goods | Open | Designed |  |
+| HUMAN | 142. Arranging travel | Open | Designed |  |
+| HUMAN | 143. Independent appointments | Open | Designed |  |
+| HUMAN | 144. Plans may fail | Open | Designed |  |
+| HUMAN | 145. Alternative solutions | Open | Designed |  |
+| HUMAN | 146. Autonomous opportunities | Open | Designed |  |
+| | **VOLUME XIV — PRIVATE POSSESSIONS AND HIDDEN SECRETS** | | | |
+| HUMAN | 147. Physical hidden storage | Open | Designed |  |
+| HUMAN | 148. Hidden compartments are constructed or discovered | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| HUMAN | 149. Actual hidden items | Open | Designed |  |
+| HUMAN | 150. Ordinary secrets are meaningful | Open | Designed |  |
+| HUMAN | 151. Privacy and knowledge | Open | Designed |  |
+| HUMAN | 152. Physical discovery | Open | Designed |  |
+| HUMAN | 153. Hidden storage persists across generations | Open | Designed |  |
+| HUMAN | 154. Secrets remain uncommon | Open | Designed |  |
+| HUMAN | 155. Consequences of discovery | Open | Designed |  |
+| HUMAN | 156. Historical secret discovery | Open | Designed |  |
+| | **VOLUME XV — CLEANLINESS, WASTE AND HOUSEHOLD MAINTENANCE** | | | |
+| HUMAN | 157. Persistent household condition | Open | Designed |  |
+| HUMAN | 158. Cleaning floors | Open | Designed |  |
+| HUMAN | 159. Clutter | Open | Designed |  |
+| HUMAN | 160. Washing dishes | Partial | Partially implemented | Hygiene, baths, washstand, laundry lines, barber |
+| HUMAN | 161. Laundry | Open | Designed |  |
+| HUMAN | 162. Drying clothes | Open | Designed |  |
+| HUMAN | 163. Waste containers | Open | Designed |  |
+| HUMAN | 164. Disposing of waste | Open | Designed |  |
+| HUMAN | 165. Cleaning professions | Open | Designed |  |
+| HUMAN | 166. Individual cleanliness preferences | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| HUMAN | 167. Odours | Open | Designed |  |
+| HUMAN | 168. Chimney smoke | Open | Designed |  |
+| HUMAN | 169. Shutters and windows | Open | Designed |  |
+| HUMAN | 170. Abandoned homes | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| | **VOLUME XVI — SMALL DETAILS THAT MAKE LIFE BELIEVABLE** | | | |
+| HUMAN | 171. Doors, locks and keys | Open | Designed |  |
+| HUMAN | 172. Lending money | Open | Designed |  |
+| HUMAN | 173. Sharing shelter | Open | Designed |  |
+| HUMAN | 174. Seating preferences | Open | Designed |  |
+| HUMAN | 175. Personal daily habits | Open | Designed |  |
+| HUMAN | 176. Sleep behaviour | Open | Designed |  |
+| HUMAN | 177. Handwriting | Open | Designed |  |
+| HUMAN | 178. Signatures | Open | Designed |  |
+| HUMAN | 179. Lost belongings | Open | Designed |  |
+| HUMAN | 180. Looking through windows | Open | Designed |  |
+| HUMAN | 181. Street performers | Open | Designed |  |
+| HUMAN | 182. Flowers as gifts | Open | Designed |  |
+| HUMAN | 183. Gardening together | Open | Designed |  |
+| HUMAN | 184. Starlit walks | Open | Designed |  |
+| HUMAN | 185. Whistling | Open | Designed |  |
+| HUMAN | 186. Writing mistakes | Open | Designed |  |
+| HUMAN | 187. Family portraits | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| HUMAN | 188. Birthmarks and distinctive features | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| HUMAN | 189. Bedtime stories | Open | Designed |  |
+| HUMAN | 190. Children learn through observation | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| HUMAN | 191. Unexpected visits | Open | Designed |  |
+| HUMAN | 192. Broken possessions | Open | Designed |  |
+| HUMAN | 193. Personal collections | Open | Designed |  |
+| HUMAN | 194. Lost money | Open | Designed |  |
+| HUMAN | 195. Animal footprints | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| HUMAN | 196. Garden ponds | Open | Designed |  |
+| HUMAN | 197. Beekeeping | Open | Designed |  |
+| HUMAN | 198. Candle making | Open | Designed |  |
+| HUMAN | 199. Pottery | Open | Designed |  |
+| HUMAN | 200. Basket weaving | Open | Designed |  |
+| HUMAN | 201. Soap making | Open | Designed |  |
+| HUMAN | 202. Leatherworking | Open | Designed |  |
+| HUMAN | 203. Shipbuilding | Open | Designed |  |
+| | **VOLUME XVII — COMPLEX RELATIONSHIPS AND SOCIAL DEVELOPMENT** | | | |
+| HUMAN | 204. Relationships are multidimensional | Open | Designed |  |
+| HUMAN | 205. Relationships may be asymmetric | Open | Designed |  |
+| HUMAN | 206. Friend groups | Open | Designed |  |
+| HUMAN | 207. Friends may dislike other friends | Open | Designed |  |
+| HUMAN | 208. Apologies | Open | Designed |  |
+| HUMAN | 209. Forgiveness | Open | Designed |  |
+| HUMAN | 210. Grudges | Open | Designed |  |
+| HUMAN | 211. Changing opinions | Open | Designed |  |
+| HUMAN | 212. Emotional attachments to neighbours | Open | Designed |  |
+| HUMAN | 213. Mentor relationships | Open | Designed |  |
+| HUMAN | 214. Adventurer relationships | Open | Designed |  |
+| HUMAN | 215. Relationship conflicts remain balanced | Open | Designed |  |
+| | **VOLUME XVIII — THE PLAYER IS ANOTHER INHABITANT** | | | |
+| HUMAN | 216. No artificial protagonist priority | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| HUMAN | 217. Shared action systems | Open | Designed |  |
+| HUMAN | 218. Independent opportunity selection | Open | Designed |  |
+| HUMAN | 219. Other people may be more successful | Open | Designed |  |
+| HUMAN | 220. Ordinary lives remain possible | Open | Designed |  |
+| | **VOLUME XIX — COMPLETE SIN WORLD DIRECTORY** | | | |
+| HUMAN | 221. Global NPC directory | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| HUMAN | 222. Search and filtering | Open | Designed |  |
+| HUMAN | 223. Dedicated magic user directory | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| HUMAN | 224. Power-specific search | Open | Designed |  |
+| HUMAN | 225. Unique Awakening holder | Open | Designed |  |
+| HUMAN | 226. Teleport to any NPC | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| HUMAN | 227. Teleport NPC to the player | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| HUMAN | 228. Teleport NPC to a selected location | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| HUMAN | 229. Observe and spectate | Open | Designed |  |
+| HUMAN | 230. NPC possession | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| HUMAN | 231. NPC profile inspector | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| HUMAN | 232. Personal knowledge inspector | Open | Designed |  |
+| HUMAN | 233. Memory inspector | Open | Designed |  |
+| HUMAN | 234. Decision inspector | Open | Designed |  |
+| HUMAN | 235. Conversation inspector | Open | Designed |  |
+| HUMAN | 236. Deceased individuals | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| HUMAN | 237. SIN map overlays | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| HUMAN | 238. Administrative interface quality | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| | **VOLUME XX — EMERGENT SCENARIOS** | | | |
+| HUMAN | 239. The travelling childhood | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| HUMAN | 240. The elderly carpenter | Open | Designed |  |
+| HUMAN | 241. The first voyage | Open | Designed |  |
+| HUMAN | 242. The abandoned secret | Open | Designed |  |
+| HUMAN | 243. The retired magical knight | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| HUMAN | 244. The childhood promise | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| HUMAN | 245. The accidental founder | Open | Designed |  |
+| HUMAN | 246. The generous stranger | Open | Designed |  |
+| HUMAN | 247. The scholar's first elephant | Open | Designed |  |
+| HUMAN | 248. The unexpected teacher | Open | Designed |  |
+| HUMAN | 249. The family business disagreement | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| HUMAN | 250. The forgotten favourite place | Open | Designed |  |
+| HUMAN | 251. The missing possession | Open | Designed |  |
+| HUMAN | 252. The lifelong friendship | Open | Designed |  |
+| HUMAN | 253. The friend's invitation | Open | Designed |  |
+| HUMAN | 254. The reluctant traveller | Open | Designed |  |
+| HUMAN | 255. The unsuccessful magical ambition | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| HUMAN | 256. The generous mage | Open | Designed |  |
+| HUMAN | 257. The hidden talent | Open | Designed |  |
+| HUMAN | 258. The former adventuring party | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| HUMAN | 259. The ordinary afternoon | Open | Designed |  |
+| | **VOLUME XXI — THE TECHNICAL ARCHITECTURE OF HUMANISM** | | | |
+| HUMAN | 260. Build reusable human action primitives | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| HUMAN | 261. Action definitions | Open | Designed |  |
+| HUMAN | 262. Layered NPC architecture | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| HUMAN | 263. Hierarchical goals | Open | Designed |  |
+| HUMAN | 264. Goal decomposition | Open | Designed |  |
+| HUMAN | 265. Planning alternatives | Open | Designed |  |
+| HUMAN | 266. Intentions and commitments | Open | Designed |  |
+| HUMAN | 267. Avoid repetitive decision loops | Open | Designed |  |
+| HUMAN | 268. Planning horizons | Open | Designed |  |
+| HUMAN | 269. Shared resource transactions | Open | Designed |  |
+| HUMAN | 270. Event-driven consequences | Open | Designed |  |
+| HUMAN | 271. Separate physical reality from beliefs | Open | Designed |  |
+| HUMAN | 272. Localised information access | Open | Designed |  |
+| HUMAN | 273. Deterministic and reproducible tests | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| | **VOLUME XXII — ADVANCED OFFLINE NATURAL-LANGUAGE IMPLEMENTATION** | | | |
+| HUMAN | 274. Offline-first operation | Open | Designed |  |
+| HUMAN | 275. Structured conversation foundation | Open | Designed |  |
+| HUMAN | 276. Optional local language-model enhancement | Open | Designed |  |
+| HUMAN | 277. Grounding dialogue | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| HUMAN | 278. Bounded contextual retrieval | Open | Designed |  |
+| HUMAN | 279. Language model action proposals | Open | Designed |  |
+| HUMAN | 280. No invented actions | Open | Designed |  |
+| HUMAN | 281. No accidental administrative access | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| HUMAN | 282. Dialogue validation | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| HUMAN | 283. Natural uncertainty | Open | Designed |  |
+| HUMAN | 284. Repetition prevention | Open | Designed |  |
+| HUMAN | 285. Performance-aware conversation scheduling | Open | Designed |  |
+| HUMAN | 286. Preserve meaningful distant conversations | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| HUMAN | 287. Do not claim human consciousness | Open | Designed |  |
+| | **VOLUME XXIII — SCALE, PERFORMANCE AND HISTORICAL PERSISTENCE** | | | |
+| HUMAN | 288. Appropriate levels of simulation detail | Open | Designed |  |
+| HUMAN | 289. Distant individuals continue living | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| HUMAN | 290. Memory compression | Open | Designed |  |
+| HUMAN | 291. Efficient relationship storage | Open | Designed |  |
+| HUMAN | 292. Efficient knowledge storage | Open | Designed |  |
+| HUMAN | 293. Efficient event scheduling | Open | Designed |  |
+| HUMAN | 294. Historical persistence | Open | Designed |  |
+| HUMAN | 295. Saving and loading | Partial | Partially implemented | Three slots, versioned JSON, atomic writes, backup recovery |
+| HUMAN | 296. SIN rewind compatibility | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| | **VOLUME XXIV — NATURAL RARITY AND BELIEVABLE ORDINARY LIFE** | | | |
+| HUMAN | 297. Do not force drama | Open | Designed |  |
+| HUMAN | 298. Meaningful novelty | Open | Designed |  |
+| HUMAN | 299. Natural distribution of ambitions | Open | Designed |  |
+| HUMAN | 300. Preserve magical rarity | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| HUMAN | 301. Avoid event spam | Open | Designed |  |
+| HUMAN | 302. Peaceful lifetimes | Open | Designed |  |
+| | **VOLUME XXV — MANDATORY HUMAN BEHAVIOUR TESTING** | | | |
+| HUMAN | 303. Conversation understanding benchmark | Open | Designed |  |
+| HUMAN | 304. Personal history consistency test | Partial | Partially implemented | Generated history and chronicle of events |
+| HUMAN | 305. Unknown knowledge test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| HUMAN | 306. Knowledge acquisition test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| HUMAN | 307. First-experience test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| HUMAN | 308. Wildlife discovery test | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| HUMAN | 309. Persuasion test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| HUMAN | 310. Firm refusal test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| HUMAN | 311. Promise persistence test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| HUMAN | 312. Group conversation test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| HUMAN | 313. NPC-only social test | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| HUMAN | 314. Player absence comparison | Open | Designed |  |
+| HUMAN | 315. Long-term memory test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| HUMAN | 316. House repair test | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| HUMAN | 317. Kindness without reward test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| HUMAN | 318. Travelling family test | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| HUMAN | 319. Shared mount test | Partial | Partially implemented | Horse care, trust and riding |
+| HUMAN | 320. Recreational game tests | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| HUMAN | 321. Hidden compartment test | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| HUMAN | 322. Household maintenance test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| HUMAN | 323. NPC construction test | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| HUMAN | 324. Former companion test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| HUMAN | 325. SIN directory completeness test | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| HUMAN | 326. SIN teleport test | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| HUMAN | 327. Magic census test | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| HUMAN | 328. Offline dialogue test | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| HUMAN | 329. Conversation performance test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| HUMAN | 330. Long-term simulation test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| HUMAN | 331. Scenario diversity test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| HUMAN | 332. Graphical validation | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| HUMAN | 333. Truthful implementation register | Open | Designed |  |
 
 ## INTERACT: The Complete Interactive World (accessibility loops, grief, gatherings, attention, romance, traps, cultures, caves, food, crafting)
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| | **THE COMPLETE INTERACTIVE WORLD** | | |
-| INTERACT | SUPREME MASTER EXPANSION — EMOTIONAL REALISM, CULTURAL DIVERSITY, SURVIVAL, CONSTRUCTION, FURNITURE, CRAFTING, FOOD, CRIME, PHYSICAL INTERACTION AND COMPLETE GAMEPLAY ACCESSIBILITY | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| | **FOUNDATIONAL DEVELOPMENT DIRECTIVE** | | |
-| | **VOLUME I — THE COMPLETE GAMEPLAY ACCESSIBILITY ARCHITECTURE** | | |
-| INTERACT | 1. Every mechanic needs an entry point | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |
-| INTERACT | 2. Shared interaction architecture | Open |  |
-| INTERACT | 3. Suggested default control scheme | Open |  |
-| INTERACT | 4. Contextual interaction prompts | Open |  |
-| INTERACT | 5. NPC interaction menu | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| INTERACT | 6. Animal interaction menu | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| INTERACT | 7. Environmental interaction menus | Partial | DS-style windows, HUD, dialogue, menus |
-| INTERACT | 8. Contextual action availability | Open |  |
-| INTERACT | 9. Target selection | Open |  |
-| INTERACT | 10. Action progress | Open |  |
-| INTERACT | 11. Physical animation | Open |  |
-| INTERACT | 12. In-game world guide | Open |  |
-| INTERACT | 13. Contextual learning | Open |  |
-| INTERACT | 14. Recipe discovery versus interface accessibility | Partial | DS-style windows, HUD, dialogue, menus |
-| INTERACT | 15. No inaccessible decorative mechanics | Open |  |
-| | **VOLUME II — PRACTICAL GAMEPLAY LOOPS** | | |
-| INTERACT | 16. Complete fishing accessibility | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
-| INTERACT | Purchase | Open |  |
-| INTERACT | Craft | Open |  |
-| INTERACT | Receive | Open |  |
-| INTERACT | Discover | Open |  |
-| INTERACT | 17. Obtaining fishing bait | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
-| INTERACT | 18. Using the fishing rod | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
-| INTERACT | 19. Wood gathering accessibility | Open |  |
-| INTERACT | 20. Mining accessibility | Open |  |
-| INTERACT | 21. Campfire accessibility | Open |  |
-| INTERACT | 22. Cooking accessibility | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| INTERACT | 23. Obtaining water | Open |  |
-| INTERACT | 24. Riding accessibility | Partial | Horse care, trust and riding |
-| INTERACT | 25. Building accessibility | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 26. Magical accessibility | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| INTERACT | 27. Finding instructors | Open |  |
-| INTERACT | 28. Fictional pickpocketing interaction | Open |  |
-| INTERACT | 29. Other fictional crime interactions | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| INTERACT | 30. Making friends and forming parties | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| | **VOLUME III — GRIEF, LOSS AND HUMAN EMOTIONAL REALISM** | | |
-| INTERACT | 31. Death must have meaningful social consequences | Open |  |
-| INTERACT | 32. Learning about a death | Open |  |
-| INTERACT | 33. Losing a child | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| INTERACT | 34. Individual grief responses | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| INTERACT | 35. Grief changes over time | Open |  |
-| INTERACT | 36. Remembering anniversaries | Open |  |
-| INTERACT | 37. Preserving belongings | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| INTERACT | 38. Community support | Open |  |
-| INTERACT | 39. Funeral arrangements | Partial | Funerals attended by villagers; graves; no wilderness burials or excavation yet |
-| INTERACT | 40. Last wishes | Open |  |
-| INTERACT | 41. Grief and future relationships | Open |  |
-| INTERACT | 42. Animal bereavement | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| | **VOLUME IV — PUBLIC ANNOUNCEMENTS, GATHERINGS AND SPEECHES** | | |
-| INTERACT | 43. Gathering people | Open |  |
-| INTERACT | 44. Ways of announcing gatherings | Open |  |
-| INTERACT | 45. Attendance decisions | Open |  |
-| INTERACT | 46. Making announcements | Open |  |
-| INTERACT | 47. The ambitious adventurer scenario | Open |  |
-| INTERACT | 48. Actual departure | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| INTERACT | 49. Following autonomous individuals | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| INTERACT | 50. Expedition uncertainty | Open |  |
-| INTERACT | 51. Audience participation | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| INTERACT | 52. Returning explorers | Open |  |
-| | **VOLUME V — NATURAL ATTENTION, BODY LANGUAGE AND CONVERSATION** | | |
-| INTERACT | 53. Recognising the intended conversation recipient | Open |  |
-| INTERACT | 54. Ambiguous recipients | Open |  |
-| INTERACT | 55. Looking at people | Open |  |
-| INTERACT | 56. Noticing attention | Open |  |
-| INTERACT | 57. Physical gestures | Open |  |
-| INTERACT | 58. Gesture comprehension | Open |  |
-| INTERACT | 59. Natural conversation during activities | Open |  |
-| INTERACT | 60. Private behaviour | Open |  |
-| INTERACT | 61. Personal worldviews | Open |  |
-| INTERACT | 62. Experiences change future decisions | Open |  |
-| | **VOLUME VI — ROMANCE, FLIRTING AND RELATIONSHIPS** | | |
-| INTERACT | 63. Independent romantic interests | Open |  |
-| INTERACT | 64. Flirting | Open |  |
-| INTERACT | 65. Individual reactions | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| INTERACT | 66. Crushes | Open |  |
-| INTERACT | 67. Courtship | Open |  |
-| INTERACT | 68. Rejection and consent | Open |  |
-| INTERACT | 69. Romantic letters | Partial | Post: letters, gifts, writing to villagers; no messenger birds yet |
-| INTERACT | 70. Marriage and long-term relationships | Partial | Romance (adults only), proposals, weddings |
-| | **VOLUME VII — ANIMAL ATTRACTION AND FOOD INTERACTION** | | |
-| INTERACT | 71. Food can be visibly held | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| INTERACT | 72. Animals perceive food | Partial | Birds find food put out in time, sooner where there are more of them and soonest for crows, magpies and jays, never where no seed-eaters live, and at once at a spot where food is regularly put; land animals don't notice dropped food yet |
-| INTERACT | 73. Approaching food | Partial | Birds come to food only by kind and diet and won't come down near you; hunger, trust and past experience aren't weighed yet |
-| INTERACT | 74. Dropping food | Partial | Seed and crumbs on the ground are real piles eaten a peck at a time and gone when eaten; other foods can't be put down for animals yet |
-| INTERACT | 75. Scattering seeds | Done | Bird seed scattered from the bag lies where it fell, shown as so much seed, and the birds that live there come to it by kind (TestBirdFeeding) |
-| INTERACT | 76. Habitual feeding | Partial | Birds come to expect food at a spot where it's put out day after day (TestFeedingHabit); no animal recognises the person who feeds it yet |
-| INTERACT | 77. Food theft by animals | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| INTERACT | 78. Animal preferences | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| INTERACT | 79. Feeding animations | Partial | You scatter seed with a sweep of the arm; birds approach, peck, and fly off when you come near; no holding out food to an animal yet |
-| INTERACT | 80. No artificial animal spawning | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| | **VOLUME VIII — TRAPS, CAPTURE AND ENVIRONMENTAL DEVICES** | | |
-| INTERACT | 81. Shared fictional trap framework | Open |  |
-| INTERACT | 82. Trap categories | Open |  |
-| INTERACT | 83. Obtaining traps | Open |  |
-| INTERACT | 84. Placement interface | Partial | DS-style windows, HUD, dialogue, menus |
-| INTERACT | 85. Capture persistence | Open |  |
-| INTERACT | 86. Fictional restraint of intelligent characters | Open |  |
-| INTERACT | 87. Trap failures | Open |  |
-| INTERACT | 88. Trap inspection and recovery | Open |  |
-| INTERACT | 89. NPC use | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| | **VOLUME IX — CULTURAL DIVERSITY AND INDEPENDENT CIVILISATIONS** | | |
-| INTERACT | 90. Civilisations must feel fundamentally different | Open |  |
-| INTERACT | 91. Isolated tropical forest societies | Open |  |
-| INTERACT | 92. Local expertise | Open |  |
-| INTERACT | 93. Desert nomads | Open |  |
-| INTERACT | 94. Mountain cultures | Partial | Horse care, trust and riding |
-| INTERACT | 95. Maritime cultures | Open |  |
-| INTERACT | 96. Northern cultures | Open |  |
-| INTERACT | 97. Underground cultures | Open |  |
-| INTERACT | 98. Wealthy developed kingdoms | Open |  |
-| INTERACT | 99. Monastic societies | Open |  |
-| INTERACT | 100. Nomadic families | Open |  |
-| INTERACT | 101. First contact | Open |  |
-| INTERACT | 102. Learning languages naturally | Open |  |
-| INTERACT | 103. Cultural misunderstanding | Open |  |
-| INTERACT | 104. Cultural divergence | Open |  |
-| INTERACT | 105. Oral histories | Open |  |
-| INTERACT | 106. Cultural development remains autonomous | Open |  |
-| | **VOLUME X — CAVE COLLAPSES AND LONG-TERM UNDERGROUND SURVIVAL** | | |
-| INTERACT | 107. Actual structural cave stability | Open |  |
-| INTERACT | 108. Genuine collapse events | Open |  |
-| INTERACT | 109. Being trapped underground | Open |  |
-| INTERACT | 110. Group reactions | Open |  |
-| INTERACT | 111. Survival requirements | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |
-| INTERACT | 112. Seeking an exit | Open |  |
-| INTERACT | 113. Surface awareness | Open |  |
-| INTERACT | 114. Rescue is not guaranteed | Open |  |
-| INTERACT | 115. Long-term adaptation | Open |  |
-| INTERACT | 116. Founding an underground settlement | Open |  |
-| INTERACT | 117. Generational underground life | Open |  |
-| INTERACT | 118. Rediscovering the surface | Open |  |
-| INTERACT | 119. Historical continuity | Open |  |
-| INTERACT | 120. Failure remains possible | Open |  |
-| | **VOLUME XI — COMPLETE FOOD AND COOKING EXPANSION** | | |
-| INTERACT | 121. Extensive food diversity | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| INTERACT | 122. Fruits | Open |  |
-| INTERACT | 123. Vegetables and roots | Open |  |
-| INTERACT | 124. Grains and seeds | Open |  |
-| INTERACT | 125. Nuts and forage | Open |  |
-| INTERACT | 126. Meat and animal products | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| INTERACT | 127. Fish and seafood | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
-| INTERACT | 128. Basic cooking ingredients | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| INTERACT | 129. Baked foods | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| INTERACT | 130. Cooked meals | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| INTERACT | 131. Preserved foods | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| INTERACT | 132. Beverages | Open |  |
-| INTERACT | 133. Regional cuisine | Open |  |
-| INTERACT | 134. Food preparation stages | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| INTERACT | 135. Food quality | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| INTERACT | 136. Nutrition | Open |  |
-| INTERACT | 137. Portion sizes | Open |  |
-| INTERACT | 138. Family meals | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| INTERACT | 139. Favourite foods | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| INTERACT | 140. Trying new food | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| INTERACT | 141. Food allergies | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| INTERACT | 142. Food deterioration | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| INTERACT | 143. Bread becoming stale | Open |  |
-| INTERACT | 144. Fruit and vegetable deterioration | Open |  |
-| INTERACT | 145. Meat and dairy deterioration | Open |  |
-| INTERACT | 146. Cooking does not reset all spoilage | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| INTERACT | 147. Storage conditions | Open |  |
-| INTERACT | 148. Magical food preservation | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| INTERACT | 149. Food waste | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| INTERACT | 150. Food economy | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| | **VOLUME XII — GAMBLING, GAMES AND ENTERTAINMENT BUSINESSES** | | |
-| INTERACT | 151. Medieval recreational games | Open |  |
-| INTERACT | 152. Accessible game interactions | Open |  |
-| INTERACT | 153. Fictional wagering | Open |  |
-| INTERACT | 154. NPC gambling preferences | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| INTERACT | 155. Financial consequences | Open |  |
-| INTERACT | 156. Gambling businesses | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| INTERACT | 157. Non-wagering alternatives | Open |  |
-| | **VOLUME XIII — CRIME, OWNERSHIP AND JUSTICE** | | |
-| INTERACT | 158. Persistent ownership | Open |  |
-| INTERACT | 159. NPCs notice missing possessions | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| INTERACT | 160. Abstract criminal actions | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| INTERACT | 161. Witnesses | Open |  |
-| INTERACT | 162. Investigations | Open |  |
-| INTERACT | 163. Reporting crime | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| INTERACT | 164. Stolen items continue existing | Open |  |
-| INTERACT | 165. Legal variation | Open |  |
-| INTERACT | 166. Crime rarity | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| | **VOLUME XIV — INJURY, DISABILITY AND ADAPTING TO LIFE** | | |
-| INTERACT | 167. Persistent physical changes | Open |  |
-| INTERACT | 168. Assistive equipment | Open |  |
-| INTERACT | 169. Blind individuals | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| INTERACT | 170. Deaf individuals | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| INTERACT | 171. Changing occupations | Open |  |
-| INTERACT | 172. Assistance from others | Open |  |
-| INTERACT | 173. Rare magical healing | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| | **VOLUME XV — MISSING PEOPLE, DISAPPEARANCES AND REUNIONS** | | |
-| INTERACT | 174. Persistent missing individuals | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| INTERACT | 175. Reasons for disappearance | Open |  |
-| INTERACT | 176. Family awareness | Partial | Family tree page, succession, inheritance, ancestors |
-| INTERACT | 177. Organising searches | Open |  |
-| INTERACT | 178. Returning after decades | Open |  |
-| INTERACT | 179. Independent lives during absence | Open |  |
-| | **VOLUME XVI — THE COMPLETE BUILDING CATALOGUE** | | |
-| INTERACT | 180. Buildings must serve real purposes | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 181. Residential buildings | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 182. Agricultural buildings | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 183. Food production buildings | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| INTERACT | 184. Commercial buildings | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 185. Hospitality buildings | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 186. Educational buildings | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 187. Religious and ceremonial buildings | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 188. Government buildings | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 189. Military and defensive buildings | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 190. Law and public safety buildings | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| INTERACT | 191. Medical and care buildings | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 192. Maritime buildings and structures | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 193. Mining and industrial craft buildings | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 194. Wildlife and animal buildings | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| INTERACT | 195. Cultural and recreational buildings | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 196. Adventurer infrastructure | Open |  |
-| INTERACT | 197. Ancient structures and ruins | Open |  |
-| INTERACT | 198. Small building prefabs | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| | **VOLUME XVII — COMPLETE MODULAR BUILDING COMPONENT CATALOGUE** | | |
-| INTERACT | 199. Foundations | Open |  |
-| INTERACT | 200. Floors | Open |  |
-| INTERACT | 201. Walls | Open |  |
-| INTERACT | 202. Wall connection variants | Open |  |
-| INTERACT | 203. Roofs | Open |  |
-| INTERACT | 204. Doors | Open |  |
-| INTERACT | 205. Windows | Open |  |
-| INTERACT | 206. Structural supports | Open |  |
-| INTERACT | 207. Vertical movement components | Open |  |
-| INTERACT | 208. Fences and gates | Open |  |
-| INTERACT | 209. Fence geometry quality | Open |  |
-| INTERACT | 210. Bridges and crossings | Open |  |
-| INTERACT | 211. Outdoor infrastructure | Open |  |
-| INTERACT | 212. Decorative architectural components | Open |  |
-| | **VOLUME XVIII — COMPLETE FURNITURE AND HOUSEHOLD OBJECT CATALOGUE** | | |
-| INTERACT | 213. Seating | Open |  |
-| INTERACT | 214. Tables and work surfaces | Open |  |
-| INTERACT | 215. Sleeping furniture | Open |  |
-| INTERACT | 216. Storage furniture | Open |  |
-| INTERACT | 217. Containers | Open |  |
-| INTERACT | 218. Cooking equipment | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| INTERACT | 219. Kitchen utensils | Open |  |
-| INTERACT | 220. Lighting | Partial | Day/night lighting, lamps, fires, moon |
-| INTERACT | 221. Cleaning equipment | Open |  |
-| INTERACT | 222. Sanitation and bathing | Partial | Hygiene, baths, washstand, laundry lines, barber |
-| INTERACT | 223. Decorative household objects | Open |  |
-| INTERACT | 224. Educational objects | Open |  |
-| INTERACT | 225. Recreational objects | Open |  |
-| INTERACT | 226. Animal equipment | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| INTERACT | 227. Garden objects | Open |  |
-| INTERACT | 228. Commercial equipment | Open |  |
-| INTERACT | 229. Training and magical equipment | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| | **VOLUME XIX — EXTENSIVE CRAFTING AND TOOL PROGRESSION** | | |
-| INTERACT | 230. Recipe architecture | Open |  |
-| INTERACT | 231. Starting from nothing | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| INTERACT | 232. Example early crafting progression | Open |  |
-| INTERACT | 233. Primitive tools | Open |  |
-| INTERACT | 234. Carpentry | Open |  |
-| INTERACT | 235. Blacksmithing | Open |  |
-| INTERACT | 236. Masonry | Open |  |
-| INTERACT | 237. Pottery | Open |  |
-| INTERACT | 238. Textile production | Open |  |
-| INTERACT | 239. Leatherworking | Open |  |
-| INTERACT | 240. Glassmaking | Open |  |
-| INTERACT | 241. Candle making | Open |  |
-| INTERACT | 242. Soap making | Open |  |
-| INTERACT | 243. Basket weaving | Open |  |
-| INTERACT | 244. Jewellery | Open |  |
-| INTERACT | 245. Book production | Partial | Books and libraries |
-| INTERACT | 246. Shipbuilding | Open |  |
-| INTERACT | 247. Furniture crafting | Open |  |
-| INTERACT | 248. Repairing equipment | Open |  |
-| INTERACT | 249. Commissioning work | Open |  |
-| INTERACT | 250. Crafting interface | Partial | DS-style windows, HUD, dialogue, menus |
-| | **VOLUME XX — BUILD MODE IMPLEMENTATION AND USER EXPERIENCE** | | |
-| INTERACT | 251. Dedicated left-side panel | Open |  |
-| INTERACT | 252. Main category tabs | Open |  |
-| INTERACT | 253. Search and filters | Open |  |
-| INTERACT | 254. Ghost placement previews | Open |  |
-| INTERACT | 255. Validity feedback | Open |  |
-| INTERACT | 256. Rotation and orientation | Open |  |
-| INTERACT | 257. Grid snapping | Open |  |
-| INTERACT | 258. Building multiple segments | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 259. Building heights and levels | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 260. Construction materials | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 261. Construction stages | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 262. Construction progress | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 263. Prefab planning | Open |  |
-| INTERACT | 264. Room recognition | Open |  |
-| INTERACT | 265. Assigning building functions | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 266. Building your own tavern | Partial | Tavern table service, rooms, dice, brawls, performing, overheard gossip |
-| INTERACT | 267. Building your own shop | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| INTERACT | 268. Building a treehouse | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 269. Building underground | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 270. Deconstruction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 271. Construction blueprints | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 272. Saving personal designs | Open |  |
-| | **VOLUME XXI — ENVIRONMENTAL ART AND GRAPHICAL QUALITY** | | |
-| INTERACT | 273. Maintain one coherent graphical world | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| INTERACT | 274. Every substantial object needs physical volume | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |
-| INTERACT | 275. Furniture geometry | Open |  |
-| INTERACT | 276. Texture quality | Open |  |
-| INTERACT | 277. Material differences | Open |  |
-| INTERACT | 278. Building architectural variety | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 279. Wear and deterioration | Open |  |
-| INTERACT | 280. Interior presentation | Open |  |
-| INTERACT | 281. Tree variety | Open |  |
-| INTERACT | 282. Campfire presentation | Open |  |
-| INTERACT | 283. Fencing benchmark | Open |  |
-| INTERACT | 284. Furniture benchmark | Open |  |
-| INTERACT | 285. Construction asset acceptance standard | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| | **VOLUME XXII — EXPANDED PHYSICAL INTERACTION** | | |
-| INTERACT | 286. Resting and leaning | Open |  |
-| INTERACT | 287. Climbing | Partial | Wounds by body part, bleeding, scars, lost limbs, prosthetics |
-| INTERACT | 288. Hanging and falling | Open |  |
-| INTERACT | 289. Carrying companions | Open |  |
-| INTERACT | 290. Sharing clothing and blankets | Open |  |
-| INTERACT | 291. Knocking and ringing | Open |  |
-| INTERACT | 292. Curtains and shutters | Open |  |
-| INTERACT | 293. Rafts | Open |  |
-| INTERACT | 294. River movement | Open |  |
-| INTERACT | 295. Cultural carrying methods | Open |  |
-| INTERACT | 296. Washing in natural water | Partial | Hygiene, baths, washstand, laundry lines, barber |
-| | **VOLUME XXIII — ARCHAEOLOGY, HISTORY AND NATURAL DISCOVERY** | | |
-| INTERACT | 297. Actual archaeological evidence | Open |  |
-| INTERACT | 298. Digging and discovery | Partial | Treasure maps and digging strongboxes; no persistent underground layers yet |
-| INTERACT | 299. Fossils | Open |  |
-| INTERACT | 300. Research | Open |  |
-| INTERACT | 301. Museums | Open |  |
-| INTERACT | 302. Hidden historical information | Open |  |
-| | **VOLUME XXIV — NEW AND EXPANDED PROFESSIONS** | | |
-| INTERACT | 303. Every profession performs genuine work | Open |  |
-| INTERACT | 304. Additional profession catalogue | Open |  |
-| INTERACT | Food and agriculture | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| INTERACT | Construction and craftsmanship | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | Education and knowledge | Open |  |
-| INTERACT | Health and care | Partial | Illness for people; outbreaks among animals; no contagion model between people yet |
-| INTERACT | Travel and trade | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| INTERACT | Culture and government | Open |  |
-| INTERACT | Hospitality and maintenance | Open |  |
-| INTERACT | 305. Career discovery | Open |  |
-| INTERACT | 306. Employment accessibility | Open |  |
-| INTERACT | 307. Occupational changes | Open |  |
-| | **VOLUME XXV — SMALL DETAILS AND ORDINARY LIFE** | | |
-| INTERACT | 308. Personal celebrations | Partial | Festivals, derby, midsummer fire, longnight |
-| INTERACT | 309. Sentimental gifts | Open |  |
-| INTERACT | 310. Hand-me-down possessions | Open |  |
-| INTERACT | 311. Appearance development | Open |  |
-| INTERACT | 312. Scar memories | Open |  |
-| INTERACT | 313. Reading aloud | Open |  |
-| INTERACT | 314. Learning songs | Open |  |
-| INTERACT | 315. Table manners | Open |  |
-| INTERACT | 316. Supervised childhood visits | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| INTERACT | 317. Collecting natural objects | Open |  |
-| INTERACT | 318. Preserving flowers | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| INTERACT | 319. Personal markings | Open |  |
-| INTERACT | 320. Snowmen | Open |  |
-| INTERACT | 321. Bird baths and scarecrows | Partial | Hygiene, baths, washstand, laundry lines, barber |
-| INTERACT | 322. Water wheels | Open |  |
-| INTERACT | 323. Toll bridges | Open |  |
-| INTERACT | 324. Temporary street markets | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| INTERACT | 325. Travelling performers | Open |  |
-| INTERACT | 326. Public notices | Open |  |
-| INTERACT | 327. Memorial statues | Open |  |
-| INTERACT | 328. Natural hot springs | Open |  |
-| INTERACT | 329. Desert mirages | Open |  |
-| INTERACT | 330. Maritime hazards | Open |  |
-| INTERACT | 331. Seasonal waterfalls | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
-| INTERACT | 332. Private homes feel inhabited | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| | **VOLUME XXVI — SIN ADMINISTRATION AND COMPLETE WORLD INSPECTION** | | |
-| INTERACT | 333. Preserve the complete global NPC directory | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| INTERACT | 334. Magic users | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| INTERACT | 335. Teleportation | Open |  |
-| INTERACT | 336. Emotional inspection | Open |  |
-| INTERACT | 337. Public gathering inspection | Open |  |
-| INTERACT | 338. Expedition tracking | Open |  |
-| INTERACT | 339. Cultural inspection | Open |  |
-| INTERACT | 340. Underground population inspection | Open |  |
-| INTERACT | 341. Hidden object overlays | Open |  |
-| INTERACT | 342. Item catalogue | Open |  |
-| INTERACT | 343. Construction tools | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| | **VOLUME XXVII — TECHNICAL INTEGRATION** | | |
-| INTERACT | 344. Shared item definitions | Open |  |
-| INTERACT | 345. Shared construction definitions | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 346. Shared physical interactions | Open |  |
-| INTERACT | 347. Shared NPC action execution | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| INTERACT | 348. Reliable state transitions | Open |  |
-| INTERACT | 349. Inventory and ownership integrity | Open |  |
-| INTERACT | 350. Physical object persistence | Open |  |
-| INTERACT | 351. Appropriate simulation detail | Open |  |
-| INTERACT | 352. Efficient building simulation | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 353. Efficient food simulation | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| INTERACT | 354. Efficient emotional simulation | Open |  |
-| INTERACT | 355. Dialogue integration | Partial | DS-style windows, HUD, dialogue, menus |
-| INTERACT | 356. Accessible failure states | Open |  |
-| | **VOLUME XXVIII — NATURAL BALANCE AND ORDINARY WORLD STABILITY** | | |
-| INTERACT | 357. Possibility is not frequency | Open |  |
-| INTERACT | 358. Grief should arise from actual losses | Open |  |
-| INTERACT | 359. Cave collapses remain uncommon | Open |  |
-| INTERACT | 360. Crime remains balanced | Partial | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| INTERACT | 361. Cultural diversity without constant conflict | Open |  |
-| INTERACT | 362. Magic remains rare | Partial | Innate magic: 6 affinities with environmental effects and mastery |
-| INTERACT | 363. Ordinary discoveries remain ordinary | Open |  |
-| INTERACT | 364. A peaceful world remains interesting | Open |  |
-| | **VOLUME XXIX — MANDATORY ACCESSIBILITY AND FUNCTIONAL TESTING** | | |
-| INTERACT | 365. Complete feature accessibility register | Open |  |
-| INTERACT | 366. New character accessibility test | Partial | Acceptance tests in TEST_REPORT.md |
-| INTERACT | 367. Fishing end-to-end test | Partial | Fishing, species, traps, ice fishing, derby, legendary fish |
-| INTERACT | 368. Wilderness progression test | Partial | Acceptance tests in TEST_REPORT.md |
-| INTERACT | 369. Construction end-to-end test | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| INTERACT | 370. Furniture accessibility test | Partial | Acceptance tests in TEST_REPORT.md |
-| INTERACT | 371. Tavern functionality test | Partial | Tavern table service, rooms, dice, brawls, performing, overheard gossip |
-| INTERACT | 372. Food deterioration test | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| INTERACT | 373. Meal preparation test | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| INTERACT | 374. Animal feeding test | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| INTERACT | 375. Fictional capture test | Partial | Acceptance tests in TEST_REPORT.md |
-| INTERACT | 376. Fictional pickpocket interaction test | Partial | Acceptance tests in TEST_REPORT.md |
-| INTERACT | 377. Grief test | Partial | Acceptance tests in TEST_REPORT.md |
-| INTERACT | 378. Public announcement test | Partial | Acceptance tests in TEST_REPORT.md |
-| INTERACT | 379. Attention recognition test | Partial | Acceptance tests in TEST_REPORT.md |
-| INTERACT | 380. Natural romance test | Partial | Romance (adults only), proposals, weddings |
-| INTERACT | 381. Cultural first-contact test | Partial | Acceptance tests in TEST_REPORT.md |
-| INTERACT | 382. Cave collapse test | Partial | Acceptance tests in TEST_REPORT.md |
-| INTERACT | 383. Underground survival test | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |
-| INTERACT | 384. Profession test | Partial | Acceptance tests in TEST_REPORT.md |
-| INTERACT | 385. Hidden history test | Partial | Generated history and chronicle of events |
-| INTERACT | 386. Graphical acceptance test | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| INTERACT | 387. Input and interface test | Partial | DS-style windows, HUD, dialogue, menus |
-| INTERACT | 388. Catalogue completeness test | Partial | Acceptance tests in TEST_REPORT.md |
-| INTERACT | 389. Long-term balance testing | Partial | Acceptance tests in TEST_REPORT.md |
-| INTERACT | 390. Truthful implementation reporting | Open |  |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| | **THE COMPLETE INTERACTIVE WORLD** | | | |
+| INTERACT | SUPREME MASTER EXPANSION — EMOTIONAL REALISM, CULTURAL DIVERSITY, SURVIVAL, CONSTRUCTION, FURNITURE, CRAFTING, FOOD, CRIME, PHYSICAL INTERACTION AND COMPLETE GAMEPLAY ACCESSIBILITY | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| | **FOUNDATIONAL DEVELOPMENT DIRECTIVE** | | | |
+| | **VOLUME I — THE COMPLETE GAMEPLAY ACCESSIBILITY ARCHITECTURE** | | | |
+| INTERACT | 1. Every mechanic needs an entry point | Partial | Partially implemented | Survival needs (hunger, thirst, energy, hygiene), heat |
+| INTERACT | 2. Shared interaction architecture | Open | Designed |  |
+| INTERACT | 3. Suggested default control scheme | Open | Designed |  |
+| INTERACT | 4. Contextual interaction prompts | Open | Designed |  |
+| INTERACT | 5. NPC interaction menu | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| INTERACT | 6. Animal interaction menu | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| INTERACT | 7. Environmental interaction menus | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| INTERACT | 8. Contextual action availability | Open | Designed |  |
+| INTERACT | 9. Target selection | Open | Designed |  |
+| INTERACT | 10. Action progress | Open | Designed |  |
+| INTERACT | 11. Physical animation | Open | Designed |  |
+| INTERACT | 12. In-game world guide | Open | Designed |  |
+| INTERACT | 13. Contextual learning | Open | Designed |  |
+| INTERACT | 14. Recipe discovery versus interface accessibility | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| INTERACT | 15. No inaccessible decorative mechanics | Open | Designed |  |
+| | **VOLUME II — PRACTICAL GAMEPLAY LOOPS** | | | |
+| INTERACT | 16. Complete fishing accessibility | Partial | Partially implemented | Fishing, species, traps, ice fishing, derby, legendary fish |
+| INTERACT | Purchase | Open | Designed |  |
+| INTERACT | Craft | Open | Designed |  |
+| INTERACT | Receive | Open | Designed |  |
+| INTERACT | Discover | Open | Designed |  |
+| INTERACT | 17. Obtaining fishing bait | Partial | Partially implemented | Fishing, species, traps, ice fishing, derby, legendary fish |
+| INTERACT | 18. Using the fishing rod | Partial | Partially implemented | Fishing, species, traps, ice fishing, derby, legendary fish |
+| INTERACT | 19. Wood gathering accessibility | Open | Designed |  |
+| INTERACT | 20. Mining accessibility | Open | Designed |  |
+| INTERACT | 21. Campfire accessibility | Open | Designed |  |
+| INTERACT | 22. Cooking accessibility | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| INTERACT | 23. Obtaining water | Open | Designed |  |
+| INTERACT | 24. Riding accessibility | Partial | Partially implemented | Horse care, trust and riding |
+| INTERACT | 25. Building accessibility | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 26. Magical accessibility | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| INTERACT | 27. Finding instructors | Open | Designed |  |
+| INTERACT | 28. Fictional pickpocketing interaction | Open | Designed |  |
+| INTERACT | 29. Other fictional crime interactions | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| INTERACT | 30. Making friends and forming parties | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| | **VOLUME III — GRIEF, LOSS AND HUMAN EMOTIONAL REALISM** | | | |
+| INTERACT | 31. Death must have meaningful social consequences | Open | Designed |  |
+| INTERACT | 32. Learning about a death | Open | Designed |  |
+| INTERACT | 33. Losing a child | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| INTERACT | 34. Individual grief responses | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| INTERACT | 35. Grief changes over time | Open | Designed |  |
+| INTERACT | 36. Remembering anniversaries | Open | Designed |  |
+| INTERACT | 37. Preserving belongings | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| INTERACT | 38. Community support | Open | Designed |  |
+| INTERACT | 39. Funeral arrangements | Partial | Partially implemented | Funerals attended by villagers; graves; no wilderness burials or excavation yet |
+| INTERACT | 40. Last wishes | Open | Designed |  |
+| INTERACT | 41. Grief and future relationships | Open | Designed |  |
+| INTERACT | 42. Animal bereavement | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| | **VOLUME IV — PUBLIC ANNOUNCEMENTS, GATHERINGS AND SPEECHES** | | | |
+| INTERACT | 43. Gathering people | Open | Designed |  |
+| INTERACT | 44. Ways of announcing gatherings | Open | Designed |  |
+| INTERACT | 45. Attendance decisions | Open | Designed |  |
+| INTERACT | 46. Making announcements | Open | Designed |  |
+| INTERACT | 47. The ambitious adventurer scenario | Open | Designed |  |
+| INTERACT | 48. Actual departure | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| INTERACT | 49. Following autonomous individuals | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| INTERACT | 50. Expedition uncertainty | Open | Designed |  |
+| INTERACT | 51. Audience participation | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| INTERACT | 52. Returning explorers | Open | Designed |  |
+| | **VOLUME V — NATURAL ATTENTION, BODY LANGUAGE AND CONVERSATION** | | | |
+| INTERACT | 53. Recognising the intended conversation recipient | Open | Designed |  |
+| INTERACT | 54. Ambiguous recipients | Open | Designed |  |
+| INTERACT | 55. Looking at people | Open | Designed |  |
+| INTERACT | 56. Noticing attention | Open | Designed |  |
+| INTERACT | 57. Physical gestures | Open | Designed |  |
+| INTERACT | 58. Gesture comprehension | Open | Designed |  |
+| INTERACT | 59. Natural conversation during activities | Open | Designed |  |
+| INTERACT | 60. Private behaviour | Open | Designed |  |
+| INTERACT | 61. Personal worldviews | Open | Designed |  |
+| INTERACT | 62. Experiences change future decisions | Open | Designed |  |
+| | **VOLUME VI — ROMANCE, FLIRTING AND RELATIONSHIPS** | | | |
+| INTERACT | 63. Independent romantic interests | Open | Designed |  |
+| INTERACT | 64. Flirting | Open | Designed |  |
+| INTERACT | 65. Individual reactions | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| INTERACT | 66. Crushes | Open | Designed |  |
+| INTERACT | 67. Courtship | Open | Designed |  |
+| INTERACT | 68. Rejection and consent | Open | Designed |  |
+| INTERACT | 69. Romantic letters | Partial | Partially implemented | Post: letters, gifts, writing to villagers; no messenger birds yet |
+| INTERACT | 70. Marriage and long-term relationships | Partial | Partially implemented | Romance (adults only), proposals, weddings |
+| | **VOLUME VII — ANIMAL ATTRACTION AND FOOD INTERACTION** | | | |
+| INTERACT | 71. Food can be visibly held | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| INTERACT | 72. Animals perceive food | Partial | Partially implemented | Birds find food put out in time, sooner where there are more of them and soonest for crows, magpies and jays, never where no seed-eaters live, and at once at a spot where food is regularly put; land animals don't notice dropped food yet |
+| INTERACT | 73. Approaching food | Partial | Partially implemented | Birds come to food only by kind and diet and won't come down near you; hunger, trust and past experience aren't weighed yet |
+| INTERACT | 74. Dropping food | Partial | Partially implemented | Seed and crumbs on the ground are real piles eaten a peck at a time and gone when eaten; other foods can't be put down for animals yet |
+| INTERACT | 75. Scattering seeds | Done | Tested | Bird seed scattered from the bag lies where it fell, shown as so much seed, and the birds that live there come to it by kind (TestBirdFeeding) |
+| INTERACT | 76. Habitual feeding | Partial | Partially implemented | Birds come to expect food at a spot where it's put out day after day (TestFeedingHabit); no animal recognises the person who feeds it yet |
+| INTERACT | 77. Food theft by animals | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| INTERACT | 78. Animal preferences | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| INTERACT | 79. Feeding animations | Partial | Partially implemented | You scatter seed with a sweep of the arm; birds approach, peck, and fly off when you come near; no holding out food to an animal yet |
+| INTERACT | 80. No artificial animal spawning | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| | **VOLUME VIII — TRAPS, CAPTURE AND ENVIRONMENTAL DEVICES** | | | |
+| INTERACT | 81. Shared fictional trap framework | Open | Designed |  |
+| INTERACT | 82. Trap categories | Open | Designed |  |
+| INTERACT | 83. Obtaining traps | Open | Designed |  |
+| INTERACT | 84. Placement interface | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| INTERACT | 85. Capture persistence | Open | Designed |  |
+| INTERACT | 86. Fictional restraint of intelligent characters | Open | Designed |  |
+| INTERACT | 87. Trap failures | Open | Designed |  |
+| INTERACT | 88. Trap inspection and recovery | Open | Designed |  |
+| INTERACT | 89. NPC use | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| | **VOLUME IX — CULTURAL DIVERSITY AND INDEPENDENT CIVILISATIONS** | | | |
+| INTERACT | 90. Civilisations must feel fundamentally different | Open | Designed |  |
+| INTERACT | 91. Isolated tropical forest societies | Open | Designed |  |
+| INTERACT | 92. Local expertise | Open | Designed |  |
+| INTERACT | 93. Desert nomads | Open | Designed |  |
+| INTERACT | 94. Mountain cultures | Partial | Partially implemented | Horse care, trust and riding |
+| INTERACT | 95. Maritime cultures | Open | Designed |  |
+| INTERACT | 96. Northern cultures | Open | Designed |  |
+| INTERACT | 97. Underground cultures | Open | Designed |  |
+| INTERACT | 98. Wealthy developed kingdoms | Open | Designed |  |
+| INTERACT | 99. Monastic societies | Open | Designed |  |
+| INTERACT | 100. Nomadic families | Open | Designed |  |
+| INTERACT | 101. First contact | Open | Designed |  |
+| INTERACT | 102. Learning languages naturally | Open | Designed |  |
+| INTERACT | 103. Cultural misunderstanding | Open | Designed |  |
+| INTERACT | 104. Cultural divergence | Open | Designed |  |
+| INTERACT | 105. Oral histories | Open | Designed |  |
+| INTERACT | 106. Cultural development remains autonomous | Open | Designed |  |
+| | **VOLUME X — CAVE COLLAPSES AND LONG-TERM UNDERGROUND SURVIVAL** | | | |
+| INTERACT | 107. Actual structural cave stability | Open | Designed |  |
+| INTERACT | 108. Genuine collapse events | Open | Designed |  |
+| INTERACT | 109. Being trapped underground | Open | Designed |  |
+| INTERACT | 110. Group reactions | Open | Designed |  |
+| INTERACT | 111. Survival requirements | Partial | Partially implemented | Survival needs (hunger, thirst, energy, hygiene), heat |
+| INTERACT | 112. Seeking an exit | Open | Designed |  |
+| INTERACT | 113. Surface awareness | Open | Designed |  |
+| INTERACT | 114. Rescue is not guaranteed | Open | Designed |  |
+| INTERACT | 115. Long-term adaptation | Open | Designed |  |
+| INTERACT | 116. Founding an underground settlement | Open | Designed |  |
+| INTERACT | 117. Generational underground life | Open | Designed |  |
+| INTERACT | 118. Rediscovering the surface | Open | Designed |  |
+| INTERACT | 119. Historical continuity | Open | Designed |  |
+| INTERACT | 120. Failure remains possible | Open | Designed |  |
+| | **VOLUME XI — COMPLETE FOOD AND COOKING EXPANSION** | | | |
+| INTERACT | 121. Extensive food diversity | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| INTERACT | 122. Fruits | Open | Designed |  |
+| INTERACT | 123. Vegetables and roots | Open | Designed |  |
+| INTERACT | 124. Grains and seeds | Open | Designed |  |
+| INTERACT | 125. Nuts and forage | Open | Designed |  |
+| INTERACT | 126. Meat and animal products | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| INTERACT | 127. Fish and seafood | Partial | Partially implemented | Fishing, species, traps, ice fishing, derby, legendary fish |
+| INTERACT | 128. Basic cooking ingredients | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| INTERACT | 129. Baked foods | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| INTERACT | 130. Cooked meals | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| INTERACT | 131. Preserved foods | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| INTERACT | 132. Beverages | Open | Designed |  |
+| INTERACT | 133. Regional cuisine | Open | Designed |  |
+| INTERACT | 134. Food preparation stages | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| INTERACT | 135. Food quality | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| INTERACT | 136. Nutrition | Open | Designed |  |
+| INTERACT | 137. Portion sizes | Open | Designed |  |
+| INTERACT | 138. Family meals | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| INTERACT | 139. Favourite foods | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| INTERACT | 140. Trying new food | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| INTERACT | 141. Food allergies | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| INTERACT | 142. Food deterioration | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| INTERACT | 143. Bread becoming stale | Open | Designed |  |
+| INTERACT | 144. Fruit and vegetable deterioration | Open | Designed |  |
+| INTERACT | 145. Meat and dairy deterioration | Open | Designed |  |
+| INTERACT | 146. Cooking does not reset all spoilage | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| INTERACT | 147. Storage conditions | Open | Designed |  |
+| INTERACT | 148. Magical food preservation | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| INTERACT | 149. Food waste | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| INTERACT | 150. Food economy | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| | **VOLUME XII — GAMBLING, GAMES AND ENTERTAINMENT BUSINESSES** | | | |
+| INTERACT | 151. Medieval recreational games | Open | Designed |  |
+| INTERACT | 152. Accessible game interactions | Open | Designed |  |
+| INTERACT | 153. Fictional wagering | Open | Designed |  |
+| INTERACT | 154. NPC gambling preferences | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| INTERACT | 155. Financial consequences | Open | Designed |  |
+| INTERACT | 156. Gambling businesses | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| INTERACT | 157. Non-wagering alternatives | Open | Designed |  |
+| | **VOLUME XIII — CRIME, OWNERSHIP AND JUSTICE** | | | |
+| INTERACT | 158. Persistent ownership | Open | Designed |  |
+| INTERACT | 159. NPCs notice missing possessions | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| INTERACT | 160. Abstract criminal actions | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| INTERACT | 161. Witnesses | Open | Designed |  |
+| INTERACT | 162. Investigations | Open | Designed |  |
+| INTERACT | 163. Reporting crime | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| INTERACT | 164. Stolen items continue existing | Open | Designed |  |
+| INTERACT | 165. Legal variation | Open | Designed |  |
+| INTERACT | 166. Crime rarity | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| | **VOLUME XIV — INJURY, DISABILITY AND ADAPTING TO LIFE** | | | |
+| INTERACT | 167. Persistent physical changes | Open | Designed |  |
+| INTERACT | 168. Assistive equipment | Open | Designed |  |
+| INTERACT | 169. Blind individuals | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| INTERACT | 170. Deaf individuals | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| INTERACT | 171. Changing occupations | Open | Designed |  |
+| INTERACT | 172. Assistance from others | Open | Designed |  |
+| INTERACT | 173. Rare magical healing | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| | **VOLUME XV — MISSING PEOPLE, DISAPPEARANCES AND REUNIONS** | | | |
+| INTERACT | 174. Persistent missing individuals | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| INTERACT | 175. Reasons for disappearance | Open | Designed |  |
+| INTERACT | 176. Family awareness | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| INTERACT | 177. Organising searches | Open | Designed |  |
+| INTERACT | 178. Returning after decades | Open | Designed |  |
+| INTERACT | 179. Independent lives during absence | Open | Designed |  |
+| | **VOLUME XVI — THE COMPLETE BUILDING CATALOGUE** | | | |
+| INTERACT | 180. Buildings must serve real purposes | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 181. Residential buildings | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 182. Agricultural buildings | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 183. Food production buildings | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| INTERACT | 184. Commercial buildings | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 185. Hospitality buildings | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 186. Educational buildings | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 187. Religious and ceremonial buildings | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 188. Government buildings | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 189. Military and defensive buildings | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 190. Law and public safety buildings | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| INTERACT | 191. Medical and care buildings | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 192. Maritime buildings and structures | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 193. Mining and industrial craft buildings | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 194. Wildlife and animal buildings | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| INTERACT | 195. Cultural and recreational buildings | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 196. Adventurer infrastructure | Open | Designed |  |
+| INTERACT | 197. Ancient structures and ruins | Open | Designed |  |
+| INTERACT | 198. Small building prefabs | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| | **VOLUME XVII — COMPLETE MODULAR BUILDING COMPONENT CATALOGUE** | | | |
+| INTERACT | 199. Foundations | Open | Designed |  |
+| INTERACT | 200. Floors | Open | Designed |  |
+| INTERACT | 201. Walls | Open | Designed |  |
+| INTERACT | 202. Wall connection variants | Open | Designed |  |
+| INTERACT | 203. Roofs | Open | Designed |  |
+| INTERACT | 204. Doors | Open | Designed |  |
+| INTERACT | 205. Windows | Open | Designed |  |
+| INTERACT | 206. Structural supports | Open | Designed |  |
+| INTERACT | 207. Vertical movement components | Open | Designed |  |
+| INTERACT | 208. Fences and gates | Open | Designed |  |
+| INTERACT | 209. Fence geometry quality | Open | Designed |  |
+| INTERACT | 210. Bridges and crossings | Open | Designed |  |
+| INTERACT | 211. Outdoor infrastructure | Open | Designed |  |
+| INTERACT | 212. Decorative architectural components | Open | Designed |  |
+| | **VOLUME XVIII — COMPLETE FURNITURE AND HOUSEHOLD OBJECT CATALOGUE** | | | |
+| INTERACT | 213. Seating | Open | Designed |  |
+| INTERACT | 214. Tables and work surfaces | Open | Designed |  |
+| INTERACT | 215. Sleeping furniture | Open | Designed |  |
+| INTERACT | 216. Storage furniture | Open | Designed |  |
+| INTERACT | 217. Containers | Open | Designed |  |
+| INTERACT | 218. Cooking equipment | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| INTERACT | 219. Kitchen utensils | Open | Designed |  |
+| INTERACT | 220. Lighting | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| INTERACT | 221. Cleaning equipment | Open | Designed |  |
+| INTERACT | 222. Sanitation and bathing | Partial | Partially implemented | Hygiene, baths, washstand, laundry lines, barber |
+| INTERACT | 223. Decorative household objects | Open | Designed |  |
+| INTERACT | 224. Educational objects | Open | Designed |  |
+| INTERACT | 225. Recreational objects | Open | Designed |  |
+| INTERACT | 226. Animal equipment | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| INTERACT | 227. Garden objects | Open | Designed |  |
+| INTERACT | 228. Commercial equipment | Open | Designed |  |
+| INTERACT | 229. Training and magical equipment | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| | **VOLUME XIX — EXTENSIVE CRAFTING AND TOOL PROGRESSION** | | | |
+| INTERACT | 230. Recipe architecture | Open | Designed |  |
+| INTERACT | 231. Starting from nothing | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| INTERACT | 232. Example early crafting progression | Open | Designed |  |
+| INTERACT | 233. Primitive tools | Open | Designed |  |
+| INTERACT | 234. Carpentry | Open | Designed |  |
+| INTERACT | 235. Blacksmithing | Open | Designed |  |
+| INTERACT | 236. Masonry | Open | Designed |  |
+| INTERACT | 237. Pottery | Open | Designed |  |
+| INTERACT | 238. Textile production | Open | Designed |  |
+| INTERACT | 239. Leatherworking | Open | Designed |  |
+| INTERACT | 240. Glassmaking | Open | Designed |  |
+| INTERACT | 241. Candle making | Open | Designed |  |
+| INTERACT | 242. Soap making | Open | Designed |  |
+| INTERACT | 243. Basket weaving | Open | Designed |  |
+| INTERACT | 244. Jewellery | Open | Designed |  |
+| INTERACT | 245. Book production | Partial | Partially implemented | Books and libraries |
+| INTERACT | 246. Shipbuilding | Open | Designed |  |
+| INTERACT | 247. Furniture crafting | Open | Designed |  |
+| INTERACT | 248. Repairing equipment | Open | Designed |  |
+| INTERACT | 249. Commissioning work | Open | Designed |  |
+| INTERACT | 250. Crafting interface | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| | **VOLUME XX — BUILD MODE IMPLEMENTATION AND USER EXPERIENCE** | | | |
+| INTERACT | 251. Dedicated left-side panel | Open | Designed |  |
+| INTERACT | 252. Main category tabs | Open | Designed |  |
+| INTERACT | 253. Search and filters | Open | Designed |  |
+| INTERACT | 254. Ghost placement previews | Open | Designed |  |
+| INTERACT | 255. Validity feedback | Open | Designed |  |
+| INTERACT | 256. Rotation and orientation | Open | Designed |  |
+| INTERACT | 257. Grid snapping | Open | Designed |  |
+| INTERACT | 258. Building multiple segments | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 259. Building heights and levels | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 260. Construction materials | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 261. Construction stages | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 262. Construction progress | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 263. Prefab planning | Open | Designed |  |
+| INTERACT | 264. Room recognition | Open | Designed |  |
+| INTERACT | 265. Assigning building functions | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 266. Building your own tavern | Partial | Partially implemented | Tavern table service, rooms, dice, brawls, performing, overheard gossip |
+| INTERACT | 267. Building your own shop | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| INTERACT | 268. Building a treehouse | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 269. Building underground | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 270. Deconstruction | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 271. Construction blueprints | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 272. Saving personal designs | Open | Designed |  |
+| | **VOLUME XXI — ENVIRONMENTAL ART AND GRAPHICAL QUALITY** | | | |
+| INTERACT | 273. Maintain one coherent graphical world | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| INTERACT | 274. Every substantial object needs physical volume | Partial | Partially implemented | Survival needs (hunger, thirst, energy, hygiene), heat |
+| INTERACT | 275. Furniture geometry | Open | Designed |  |
+| INTERACT | 276. Texture quality | Open | Designed |  |
+| INTERACT | 277. Material differences | Open | Designed |  |
+| INTERACT | 278. Building architectural variety | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 279. Wear and deterioration | Open | Designed |  |
+| INTERACT | 280. Interior presentation | Open | Designed |  |
+| INTERACT | 281. Tree variety | Open | Designed |  |
+| INTERACT | 282. Campfire presentation | Open | Designed |  |
+| INTERACT | 283. Fencing benchmark | Open | Designed |  |
+| INTERACT | 284. Furniture benchmark | Open | Designed |  |
+| INTERACT | 285. Construction asset acceptance standard | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| | **VOLUME XXII — EXPANDED PHYSICAL INTERACTION** | | | |
+| INTERACT | 286. Resting and leaning | Open | Designed |  |
+| INTERACT | 287. Climbing | Partial | Partially implemented | Wounds by body part, bleeding, scars, lost limbs, prosthetics |
+| INTERACT | 288. Hanging and falling | Open | Designed |  |
+| INTERACT | 289. Carrying companions | Open | Designed |  |
+| INTERACT | 290. Sharing clothing and blankets | Open | Designed |  |
+| INTERACT | 291. Knocking and ringing | Open | Designed |  |
+| INTERACT | 292. Curtains and shutters | Open | Designed |  |
+| INTERACT | 293. Rafts | Open | Designed |  |
+| INTERACT | 294. River movement | Open | Designed |  |
+| INTERACT | 295. Cultural carrying methods | Open | Designed |  |
+| INTERACT | 296. Washing in natural water | Partial | Partially implemented | Hygiene, baths, washstand, laundry lines, barber |
+| | **VOLUME XXIII — ARCHAEOLOGY, HISTORY AND NATURAL DISCOVERY** | | | |
+| INTERACT | 297. Actual archaeological evidence | Open | Designed |  |
+| INTERACT | 298. Digging and discovery | Partial | Partially implemented | Treasure maps and digging strongboxes; no persistent underground layers yet |
+| INTERACT | 299. Fossils | Open | Designed |  |
+| INTERACT | 300. Research | Open | Designed |  |
+| INTERACT | 301. Museums | Open | Designed |  |
+| INTERACT | 302. Hidden historical information | Open | Designed |  |
+| | **VOLUME XXIV — NEW AND EXPANDED PROFESSIONS** | | | |
+| INTERACT | 303. Every profession performs genuine work | Open | Designed |  |
+| INTERACT | 304. Additional profession catalogue | Open | Designed |  |
+| INTERACT | Food and agriculture | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| INTERACT | Construction and craftsmanship | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | Education and knowledge | Open | Designed |  |
+| INTERACT | Health and care | Partial | Partially implemented | Illness for people; outbreaks among animals; no contagion model between people yet |
+| INTERACT | Travel and trade | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| INTERACT | Culture and government | Open | Designed |  |
+| INTERACT | Hospitality and maintenance | Open | Designed |  |
+| INTERACT | 305. Career discovery | Open | Designed |  |
+| INTERACT | 306. Employment accessibility | Open | Designed |  |
+| INTERACT | 307. Occupational changes | Open | Designed |  |
+| | **VOLUME XXV — SMALL DETAILS AND ORDINARY LIFE** | | | |
+| INTERACT | 308. Personal celebrations | Partial | Partially implemented | Festivals, derby, midsummer fire, longnight |
+| INTERACT | 309. Sentimental gifts | Open | Designed |  |
+| INTERACT | 310. Hand-me-down possessions | Open | Designed |  |
+| INTERACT | 311. Appearance development | Open | Designed |  |
+| INTERACT | 312. Scar memories | Open | Designed |  |
+| INTERACT | 313. Reading aloud | Open | Designed |  |
+| INTERACT | 314. Learning songs | Open | Designed |  |
+| INTERACT | 315. Table manners | Open | Designed |  |
+| INTERACT | 316. Supervised childhood visits | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| INTERACT | 317. Collecting natural objects | Open | Designed |  |
+| INTERACT | 318. Preserving flowers | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| INTERACT | 319. Personal markings | Open | Designed |  |
+| INTERACT | 320. Snowmen | Open | Designed |  |
+| INTERACT | 321. Bird baths and scarecrows | Partial | Partially implemented | Hygiene, baths, washstand, laundry lines, barber |
+| INTERACT | 322. Water wheels | Open | Designed |  |
+| INTERACT | 323. Toll bridges | Open | Designed |  |
+| INTERACT | 324. Temporary street markets | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| INTERACT | 325. Travelling performers | Open | Designed |  |
+| INTERACT | 326. Public notices | Open | Designed |  |
+| INTERACT | 327. Memorial statues | Open | Designed |  |
+| INTERACT | 328. Natural hot springs | Open | Designed |  |
+| INTERACT | 329. Desert mirages | Open | Designed |  |
+| INTERACT | 330. Maritime hazards | Open | Designed |  |
+| INTERACT | 331. Seasonal waterfalls | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| INTERACT | 332. Private homes feel inhabited | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| | **VOLUME XXVI — SIN ADMINISTRATION AND COMPLETE WORLD INSPECTION** | | | |
+| INTERACT | 333. Preserve the complete global NPC directory | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| INTERACT | 334. Magic users | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| INTERACT | 335. Teleportation | Open | Designed |  |
+| INTERACT | 336. Emotional inspection | Open | Designed |  |
+| INTERACT | 337. Public gathering inspection | Open | Designed |  |
+| INTERACT | 338. Expedition tracking | Open | Designed |  |
+| INTERACT | 339. Cultural inspection | Open | Designed |  |
+| INTERACT | 340. Underground population inspection | Open | Designed |  |
+| INTERACT | 341. Hidden object overlays | Open | Designed |  |
+| INTERACT | 342. Item catalogue | Open | Designed |  |
+| INTERACT | 343. Construction tools | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| | **VOLUME XXVII — TECHNICAL INTEGRATION** | | | |
+| INTERACT | 344. Shared item definitions | Open | Designed |  |
+| INTERACT | 345. Shared construction definitions | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 346. Shared physical interactions | Open | Designed |  |
+| INTERACT | 347. Shared NPC action execution | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| INTERACT | 348. Reliable state transitions | Open | Designed |  |
+| INTERACT | 349. Inventory and ownership integrity | Open | Designed |  |
+| INTERACT | 350. Physical object persistence | Open | Designed |  |
+| INTERACT | 351. Appropriate simulation detail | Open | Designed |  |
+| INTERACT | 352. Efficient building simulation | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 353. Efficient food simulation | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| INTERACT | 354. Efficient emotional simulation | Open | Designed |  |
+| INTERACT | 355. Dialogue integration | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| INTERACT | 356. Accessible failure states | Open | Designed |  |
+| | **VOLUME XXVIII — NATURAL BALANCE AND ORDINARY WORLD STABILITY** | | | |
+| INTERACT | 357. Possibility is not frequency | Open | Designed |  |
+| INTERACT | 358. Grief should arise from actual losses | Open | Designed |  |
+| INTERACT | 359. Cave collapses remain uncommon | Open | Designed |  |
+| INTERACT | 360. Crime remains balanced | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| INTERACT | 361. Cultural diversity without constant conflict | Open | Designed |  |
+| INTERACT | 362. Magic remains rare | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| INTERACT | 363. Ordinary discoveries remain ordinary | Open | Designed |  |
+| INTERACT | 364. A peaceful world remains interesting | Open | Designed |  |
+| | **VOLUME XXIX — MANDATORY ACCESSIBILITY AND FUNCTIONAL TESTING** | | | |
+| INTERACT | 365. Complete feature accessibility register | Open | Designed |  |
+| INTERACT | 366. New character accessibility test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| INTERACT | 367. Fishing end-to-end test | Partial | Partially implemented | Fishing, species, traps, ice fishing, derby, legendary fish |
+| INTERACT | 368. Wilderness progression test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| INTERACT | 369. Construction end-to-end test | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| INTERACT | 370. Furniture accessibility test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| INTERACT | 371. Tavern functionality test | Partial | Partially implemented | Tavern table service, rooms, dice, brawls, performing, overheard gossip |
+| INTERACT | 372. Food deterioration test | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| INTERACT | 373. Meal preparation test | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| INTERACT | 374. Animal feeding test | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| INTERACT | 375. Fictional capture test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| INTERACT | 376. Fictional pickpocket interaction test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| INTERACT | 377. Grief test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| INTERACT | 378. Public announcement test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| INTERACT | 379. Attention recognition test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| INTERACT | 380. Natural romance test | Partial | Partially implemented | Romance (adults only), proposals, weddings |
+| INTERACT | 381. Cultural first-contact test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| INTERACT | 382. Cave collapse test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| INTERACT | 383. Underground survival test | Partial | Partially implemented | Survival needs (hunger, thirst, energy, hygiene), heat |
+| INTERACT | 384. Profession test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| INTERACT | 385. Hidden history test | Partial | Partially implemented | Generated history and chronicle of events |
+| INTERACT | 386. Graphical acceptance test | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| INTERACT | 387. Input and interface test | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| INTERACT | 388. Catalogue completeness test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| INTERACT | 389. Long-term balance testing | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| INTERACT | 390. Truthful implementation reporting | Open | Designed |  |
 
 ## LIFE: The Ultimate Life and Immersion Expansion (hand crafting, emotes, dancing, bodily needs, looting, arenas, tournaments, childhood, time, journals, generations)
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| | **THE ULTIMATE LIFE AND IMMERSION EXPANSION** | | |
-| LIFE | MASTER SPECIFICATION — COMPLETE LIFE PROGRESSION, HAND CRAFTING, PHYSICAL EXPRESSION, ARENAS, TOURNAMENTS, BIOLOGICAL NEEDS, COMBAT, WORLD HISTORY, CIVILISATION AND EVERYDAY INTERACTION | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |
-| | **FOUNDATIONAL DEVELOPMENT DIRECTIVE** | | |
-| | **VOLUME I — EXPANDED HAND CRAFTING** | | |
-| LIFE | 1. Improve the existing By Hand crafting menu | Done | About sixty hand recipes on eleven shelves, from cord to a fishing rod, bedding, tools, ornaments and animal care (handcraft.go; TestHandMadeThingsWork) |
-| LIFE | 2. Hand crafting categories | Done | Survival, primitive tools, containers, food preparation, fishing, clothing, animal care, recreation, temporary construction, lighting and basic materials; paged with left/right or clicked; stations get their own shelves (TestHandMadeThingsWork) |
-| LIFE | 3. Primitive materials | Partial | Loose sticks, straight branches, withies, flint, stones, plant and nettle fibre, reeds, bark, leaves, dry grass, moss, clay, resin, feathers, shells, bone and fallen timber, each found where and when the land gives it, plus branches from felled trees and bones from deer and boar; other animal materials (sinew, horn) not yet |
-| LIFE | 4. Expanded hand-crafting recipes | Done | Every recipe in the table is made by hand and works in play, including the broom (TestCampPieces, TestHandMadeThingsWork, TestMudAndBrooms) |
-| LIFE | 5. Primitive crafting progression | Done | Materials, then cord, then primitive tools, then timber, then shelter, then a rough workbench of your own and better equipment, with no metal tool needed and no circular requirement (TestHandCraftingHasNoDeadEnds, TestFromNothingByHand, TestCampPieces) |
-| LIFE | 6. Hand crafting limitations | Done | Hand work is limited to primitive goods; tools on hand and woodcraft know-how gate some; furniture, armour, metalwork and cloth need the bench, forge, anvil or loom |
-| LIFE | 7. Crafting interface improvements | Done | Icon, name, output count, materials against what you have, tools, know-how, time, description, quality, craftable and unavailable shown differently, batches, browsing without materials, search and a what-I-can-make filter (screenshots wi2_by_hand, wi2b_tools, wi2c_cup) |
-| LIFE | 8. Recipe descriptions | Partial | Every new item says what it does in play; older items' descriptions still being rewritten the same way |
-| | **VOLUME II — COMPLETE EMOTES AND PHYSICAL EXPRESSION** | | |
-| LIFE | 9. Dedicated Actions and Emotes menu | Done | B (rebindable in Controls) opens Actions and emotes: gestures, feelings, shared actions and dance on separate shelves; four quick slots pinned with P and used with 1-4 (emotes.go; screenshot e3_feelings_menu) |
-| LIFE | 10. Social gestures | Partial | All twenty-one listed gestures, each with its own animation and effect; NPCs nod, smile, salute, clap, laugh, cheer and wave back of their own accord, but don't yet choose facepalms, shrugs and the like unprompted (TestEmotesAndTouch) |
-| LIFE | 11. Emotional expression | Partial | Crying, sadness, anger, frustration, fear, nervousness, embarrassment, relief, pride, happiness, affection and grief as restrained poses with small touches (tears, a blush, a breath); villagers cry in grief, start in fear and cheer achievements on their own; other feelings not yet shown by NPCs unprompted |
-| LIFE | 12. Physical social interactions | Done | Handshakes, high fives, embraces, holding hands, a pat on the shoulder, sitting beside someone, comforting, a kiss between willing courting or married adults, celebrating together, each with the other person's own rules and both performing it; nothing romantic with a child (TestEmotesAndTouch) |
-| LIFE | 13. Dancing | Partial | Five original dances with their own movements (reel, jig, step, lantern round, drovers' stamp); dancing alone, with a willing partner and in groups at the tavern and festivals; still to do: dances woven into weddings and holy-day ceremonies themselves (TestDancing) |
-| LIFE | 14. NPC reactions to dancing | Done | Onlookers join, smile, clap, laugh, watch, ignore, look embarrassed or ask what you're doing, by personality, knowledge, skill and setting; a free musician strikes up; not everyone reacts (TestDancing) |
-| LIFE | 15. Dancing as a learnable cultural activity | Done | Per-person dance knowledge learnt by watching, instruction (by partner or in words), festivals and practice; travellers bring the drovers' stamp and it spreads among those who dance it (TestDancing) |
-| LIFE | 16. Emotes affect real social state | Done | A nod acknowledges, a beckon brings friends, pointing directs attention to what's there, comfort eases a low, rude gestures and unwanted touches are remembered, funeral etiquette (TestEmotesAndTouch, TestGestures) |
-| LIFE | 17. Natural autonomous gestures | Done | Yawning when tired, stretching on waking, waving to acquaintances, smiling in good conversation, crying in grief, shivering in winter nights, wiping brows in the heat, starting at wolves, cheering achievements, each rate-limited (TestEmotesAndTouch) |
-| | **VOLUME III — BIOLOGICAL NEEDS AND BODILY FREEDOM** | | |
-| LIFE | 18. Complete biological needs | Partial | Hunger, thirst, fatigue, bladder, bowels, hygiene, warmth and comfort for the player; villagers have hunger, energy, comfort and the privy, but not thirst, hygiene or temperature of their own yet |
-| LIFE | 19. Voluntary biological actions | Done | Relieve yourself where you choose (Body shelf): privies, chamber pots in your own room or house, the wild, or anywhere else with consequences (TestBodilyNeeds) |
-| LIFE | 20. Inappropriate locations | Done | Streets, gardens, homes, shops and the tavern are judged by onlookers in sight, by personality and role: looking away, disgust, anger, children, householders demanding an apology, Wardens charging a public nuisance; water and floors fouled (TestBodilyNeeds) |
-| LIFE | 21. Inappropriate targeting | Done | Abstract, unshown fouling of people (assault, trust lost, remembered, they go to wash), animals (kicks, bites, fear, trust lost) and things (scrubbing needed, food spoilt, wells unfit); never humorous (TestFoulingAndMuck) |
-| LIFE | 22. Different cultural expectations | Partial | Realm settlements' sanitation follows their size and wealth (pits, privies, drains, bathhouses); the valley's customs are kept by its people; visited towns' customs aren't yet enforced on the player |
-| LIFE | 23. NPC privacy | Partial | Villagers go to the nearest privy, or out of sight in the woods, and never the street; urgency, illness and age matter; modesty and familiarity not modelled separately |
-| LIFE | 24. Biological accidents | Done | After ninety minutes at bursting point, or for the old and ill rarely; onlookers respond with help, awkwardness or distaste (TestBodilyNeeds) |
-| LIFE | 25. Hygiene consequences | Done | Personal cleanliness, soiled clothes, fouled floors and bedding, smell through hygiene, and people's reactions |
-| LIFE | 26. Cleaning after accidents | Partial | Clothes washed at a well, washstand, bath or river; bedding made up fresh or washed with water; floors swept; fouled things scrubbed; villagers don't yet wash their own clothes after accidents |
-| LIFE | 27. Animals and biological needs | Done | Horses, goats, sheep and hens leave muck that piles up (saved); the farmer mucks out and feeds his fields; the player mucks out into manure for crops (TestFoulingAndMuck) |
-| LIFE | 28. Gameplay balancing | Done | Bodily needs setting: off, gentle, normal or frequent, for player and villagers alike; warnings well ahead; accidents only after long neglect |
-| | **VOLUME IV — BODIES, LOOTING AND PERSONAL POSSESSIONS** | | |
-| LIFE | 29. Persistent deceased individuals | Done | A body lies where someone died, tied to them, with their actual purse, pack and a keepsake; never a random loot bag (TestRemainsAndBelongings) |
-| LIFE | 30. Inspecting bodies | Done | Examine: identity if you knew them, clothing otherwise, what they had openly, roughly how they died, and nothing private |
-| LIFE | 31. Searching possessions | Partial | Search their belongings: their actual items, coins and keepsake; worn clothing and equipment aren't yet separate items on NPCs |
-| LIFE | 32. Physical equipment | Partial | Taking moves the item from their belongings to your pack, never duplicated; NPC worn equipment isn't modelled as items yet |
-| LIFE | 33. Loot ownership | Partial | Belongings are owed to the heir (spouse, child or parent) or kept by the chapel; kin may recover them, anyone else commits theft; guilds, armies and governments as owners not yet |
-| LIFE | 34. NPC reactions to looting | Partial | Family who see it are angry and grieved and remember it; Wardens treat it as theft; companions recovering a friend's gear for the family not yet |
-| LIFE | 35. Returning possessions | Done | Giving the dead person's things to their kin earns thanks, trust and a memory; their keepsake most of all (TestRemainsAndBelongings) |
-| LIFE | 36. NPC looting | Partial | Villagers don't strip the dead; the funeral passes belongings to the heir or the chapel and the Wardens bury strangers; battle or disaster salvage not yet |
-| LIFE | 37. Bodies and decomposition | Partial | Non-graphic: a cloaked form, buried at the funeral or by the Wardens; food left with them spoils; nothing invented; unclaimed things go to the chapel rather than being buried for later discovery |
-| | **VOLUME V — COLOSSEUMS, ARENAS AND GLADIATORIAL SOCIETIES** | | |
-| LIFE | 38. Genuine arena buildings | Partial | The Warden Post yard is a real ring, with sawdust and stakes on competition days and a Roll of champions; realm towns have sparring grounds, wooden rings, tourney fields, pits, small arenas, royal tourney grounds and colosseums by custom and size, but those places can't be walked to yet (TestRealmArenas) |
-| LIFE | 39. Large colosseum construction | Partial | A rich, settled kingdom raises a colosseum in its capital over three to five years, paid for out of its wealth, and stops for war or an empty treasury; its rooms (seating, gates, cells, stalls) are described but not walkable (TestRealmArenas) |
-| LIFE | 40. Different arena cultures | Done | Kingdoms keep friendly, knightly, forbidden or (at most one) cruel customs; grounds and tournaments abroad follow them; the valley's own kingdom allows its Bouts (TestRealmArenas) |
-| LIFE | 41. Voluntary arena participation | Done | Optional registration with fee, age (16+), health and arrest checks; invitation letters for proven fighters and the defending champion; withdrawal with refund before the day (TestTournamentRunsForReal, TestTournamentPlayerBouts, TestTournamentVillagersAndCrowd) |
-| LIFE | 42. Forced fictional arena participation | Partial | Exceedingly rare at realm level: war captives held for a cruel kingdom's pits, told only as news, ending in a ransom, a rescue by a company, or a new ruler ending the custom; never the player or a villager yet (TestRealmArenas, TestArenaSIN) |
-| LIFE | 43. Arena opponents | Done | Opponents are real villagers with their own valour, training and temper, plus travelling fighters created once, with a home town, history and motive, who come back in later years; no endless spawning (TestTravellingFighter) |
-| LIFE | 44. Opponent relationships | Done | Bouts build respect and familiarity, or grudges and rivalries; entrants practise together, talk about the opposition before and speak after (TestTournamentRunsForReal, TestTournamentPlayerBouts, TestTournamentVillagersAndCrowd) |
-| LIFE | 45. Arena match types | Partial | Wooden-sword duels and unarmed wrestling, each with clear rules and nonlethal; jousts, archery, staff and pit fights abroad as news only |
-| LIFE | 46. Surrender | Done | NPCs judge whether going on is worth it (their health against their opponent's, bravery, temper); the player yields from the Actions menu; friendly spars allow it too (TestTournamentRunsForReal, TestTournamentPlayerBouts, TestTournamentVillagersAndCrowd) |
-| LIFE | 47. Arena audiences | Done | Real villagers watch for their own reasons; they cheer, applaud, boo fouls, flinch at hard falls and leave, talk about the fighters, buy pies from the baker and grumble about fighting for sport (TestTournamentVillagersAndCrowd) |
-| LIFE | 48. Audience behaviour | Done | Parents worry when theirs goes down; teachers judge form; the elder notes fighters who could serve; children are inspired (it becomes their ambition); others react as things happen |
-| LIFE | 49. Arena finances | Partial | The purse is the entry fees plus the organiser's own coins; the prize comes from a shop's stock; the baker's pie sales are real; no admission, wagering or staff wages |
-| LIFE | 50. Arena fame | Partial | Witnesses and gossip carry the news, so people greet the champion as one; the chronicle and notices record it; travelling fighters' wins abroad add to their name; invitations to compete elsewhere not yet |
-| LIFE | 51. Long-term gladiator lives | Partial | Fighters go back to their lives; the defeated train at the yard for days; champions are proud; travelling fighters go home, win purses elsewhere and grow seasoned; retiring, teaching or opening businesses not tied to it yet |
-| | **VOLUME VI — TOURNAMENTS, PRIZES AND COMPETITIONS** | | |
-| LIFE | 52. Organised tournaments | Partial | Organised by the Wardens (the Bouts), the Kettle (wrestling, the Minstrels' Contest), the smith (the Craft Fair), the elder (the Dancing Contest), Wen (the Wend Derby, for fishing) and the festival judge (cooking and others), and by you with your own purse. Sword, unarmed, craft, music, dancing, fishing and cooking contests all run. Horse racing, mounted events, magical duels, archery and board games aren't there yet, and guilds and schools don't organise any (TestCraftFair, TestDancingContest, TestMinstrelsContest, TestOrganiseYourOwn) |
-| LIFE | 53. Tournament announcements | Done | Notice board, town crier, letters of invitation, the calendar; a travelling fighter writes in and travels to attend (TestTournamentRunsForReal, TestTournamentPlayerBouts, TestTournamentVillagersAndCrowd) |
-| LIFE | 54. Tournament registration | Done | From the organiser or the notice board's Competitions page: date, place, eligibility, fee, rules, prize, places taken, your status; withdrawal (TestTournamentRunsForReal, TestTournamentPlayerBouts, TestTournamentVillagersAndCrowd) |
-| LIFE | 55. Genuine tournament brackets | Done | Real drawn brackets with byes, called matches, results and how they ended, injuries, withdrawals, walkovers, forfeits and disqualifications; nobody's predetermined (TestTournamentRunsForReal, TestTournamentPlayerBouts, TestTournamentVillagersAndCrowd) |
-| LIFE | 56. Prize funding | Done | Every purse is the fees actually paid plus the organiser's own coins: the Bouts, the contests, your own competitions, the derby (Wen's purse) and the festival contests (a morning collection in the judge's hat). Prize items come off shop shelves, there are titles, and the Bouts bring the offer of a place in the Wardens; nothing comes from nowhere (TestTournamentRunsForReal, TestOrganiseYourOwn) |
-| LIFE | 57. Winning and losing | Done | Champions are proud; losers are disappointed, congratulate the winner graciously or hold a grudge; the determined train afterwards; defeat doesn't make anyone hostile |
-| LIFE | 58. Recurring tournaments | Done | Annual competitions; the Roll of champions in the yard lists every year's winners; the chronicle remembers; older villagers have heard; past entrants come back |
-| LIFE | 59. Tournament social life | Partial | Entrants practise together and pass techniques on, eat together at the Kettle on the eve, lodge together there if from away, talk about the opposition, and become friends or rivals; planning journeys together not yet |
-| | **VOLUME VII — COMPLETE CHARACTER CREATION AND CHILDHOOD** | | |
-| LIFE | 60. Starting circumstances | Partial | Child, youth, a small child (about four, with infancy already behind them), adult, one of the existing villagers, a custom character, and Randomise across them all; age-dependent play. A literal newborn start isn't offered (TestChildhoodStart, TestChildDays, TestGrowingUp, TestBecomeAVillager) |
-| LIFE | 61. Birth circumstances | Partial | Born into one of the valley's real households: farming, smithing, fishing, the inn and so on, whichever couples live there; royal, underground, caravan and island births need places that can't be walked to yet |
-| LIFE | 62. Childhood gameplay | Partial | Play with other children, lessons at the Archive, chores and meals with your family, hobbies that add up, friends, and exploring the village; travelling with caregivers not yet (TestChildhoodStart, TestChildDays, TestGrowingUp, TestBecomeAVillager) |
-| LIFE | 63. Growing independence | Done | Capabilities come gradually: steel weapons at twelve (ten for a strong child), ale, a rented room, the Wardens and the Bouts at sixteen, property once grown, courting at eighteen; a child's look changes when they come of age (TestChildhoodStart, TestChildDays, TestGrowingUp, TestBecomeAVillager) |
-| LIFE | 64. Family ambitions | Done | Parents' hopes and ways of bringing up children; real spending on books, sword teachers and Mira's lessons, for villagers' children and for you; children (you included) form their own ambitions and may choose against their parents' hopes (TestParentsHopesAndChildrensLeanings, TestGrowingUp) |
-| | **VOLUME VIII — TIME MANAGEMENT AND LONG-TERM LIFE** | | |
-| LIFE | 65. Normal time controls | Done | Normal time, the pause menu, sleep, waiting (on a seat or standing), double and four-times speed, and extended training, study, fishing, gardening and lessons over days; all of it separate from SIN's simulation speed (TestFastForward, TestPassTimeInterruptions, TestLongTermRoutine) |
-| LIFE | 66. Safe acceleration | Done | Speeding up and passing time both run the full world simulation step by step, so people work, travel, learn, age and form relationships, and nothing is skipped (TestFastForward, TestPassTimeInterruptions, TestLongTermRoutine) |
-| LIFE | 67. Interrupt conditions | Done | Danger; appointments, competitions you're in and the tax falling due; visitors; falling ill or getting hurt; births, deaths and weddings in the family; running out of food and money; the routine finishing. Each can be turned off in the Time menu (TestFastForward, TestPassTimeInterruptions, TestLongTermRoutine) |
-| LIFE | 68. Long-term routines | Partial | Practising at the yard, studying a tongue at the Archive, fishing, tending your garden and going to lessons, with meals (your own or bought), drink, washing, the privy and sleep all kept up, and obligations interrupting; working a trade or running a tavern not yet (TestLongTermRoutine) |
-| LIFE | 69. Calendar accessibility | Done | The calendar shows the day, month, weekday, year and season, with birthdays, meetings, festivals, competitions, market days and the tax; month and weekday names are the valley's own |
-| | **VOLUME IX — COMPLETE COMBAT AND MARTIAL DISCIPLINES** | | |
-| LIFE | 70. Ordinary combat must feel satisfying | Done | Combos and heavy charged blows, blocking and timed parries, dodge rolls with invulnerable frames, switching weapons from the hotbar, stamina, weapon-dependent movement, hit-stop, shake, sparks, knockback and staggers; timing and style matter as well as numbers (TestArchery) |
-| LIFE | 71. Weapon categories | Done | Swords, greatswords, spears, staffs, shields, daggers, axes, war hammers, clubs, bows and crossbows (now with real arrows), practice swords and fists, each with its own reach, speed, knockback and handling on the move; unarmed styles (TestArchery) |
-| LIFE | 72. Learnable martial styles | Done | Original styles with founders, masters, techniques learned by level, teaching and trust, students surpassing teachers, styles lost when no one knows them, treatises, and techniques of one's own passed on (TestInventedTechniques) |
-| LIFE | 73. Practice and sparring | Done | Practice swords, training posts and the yard's dummies, sparring to a yield, the Bouts with wooden swords, and the Time menu's days at the yard (TestTournamentPlayerBouts, TestLongTermRoutine) |
-| LIFE | 74. Inventing martial techniques | Done | Advanced practitioners (you and the valley's masters) make named techniques from real combat effects only (a guard, a step, a cut, a heavy blow, a turn); they're taught, written in journals, learned from the page, passed down, and lost with the last who knows them unless written (TestInventedTechniques) |
-| LIFE | 75. Combat self-preservation | Done | Victims run unless brave and whole; villagers fighting you yield when badly hurt; anyone hurt by a beast backs off; Wardens fall back near the end; striking the yielded is cruelty; brawls come only from drink and grudges, and quarrels stay words (TestCombatSelfPreservation) |
-| | **VOLUME X — ECONOMIC DEVELOPMENT** | | |
-| LIFE | 76. Regional resources | Done | Each town's land gives its own goods (timber, ore, fish, grain, furs, salt, wine, spice); towns make cloth and tools; what's made, used and stored sets prices and shapes prosperity (TestRealmTrade, TestRealmEconomyHoldsUp) |
-| LIFE | 77. Trade routes | Done | Merchants with their own coin buy real loads where goods are cheap, pay the road's costs for every day, cross borders at the exchange, risk wars and bandits, and sell where goods are dear; supplies really move (TestRealmTrade, TestRealmEconomyHoldsUp) |
-| LIFE | 78. Medieval finance | Partial | Loans and deposits with Oswin; city banks lending to merchants, with bankruptcy for those who can't pay; your stake in a trade run as a partnership; each kingdom's coin and its exchange rate; inheritance. Auctions and buying land on credit aren't there yet (TestRealmTrade, TestRealmEconomyHoldsUp) |
-| LIFE | 79. Economic opportunities | Done | Where a good stays dear for long, people set up to make it if the land or the town allows; shut trades in the valley are taken on by people with savings; mining towns draw food in by trade (TestRealmTrade, TestRealmEconomyHoldsUp) |
-| LIFE | 80. Economic decline and recovery | Done | Mines run out and their towns turn to other work or lose people to thriving towns; storms wreck harbours, which are mended; wars drain kingdoms and peace mends them; tested over thirty years in two worlds without collapse (TestRealmTrade, TestRealmEconomyHoldsUp) |
-| | **VOLUME XI — CONTINENTAL TRANSPORTATION** | | |
-| LIFE | 81. Paid transportation | Partial | Merchant caravans, carriers' wagons, coaches and passenger ships with operators, fares and schedules; your own horse and pack mule in the valley. Ferries, guides and magical passage aren't there yet (TestJourneyToKingsbridgeAndBack) |
-| LIFE | 82. Purchasing passage | Done | Operators tell you the destinations, departure day and hour, fares, seats left and how long it takes; a booking holds a real seat and pays the operator; the other passengers are real people (TestJourneyToKingsbridgeAndBack) |
-| LIFE | 83. Life during journeys | Done | Days on the road, with the world going on: talking with fellow travellers (who remember you and can be visited at home later), eating, reading, watching the country, dice, fishing by the water, and sleeping at inns or camps (TestJourneyToKingsbridgeAndBack) |
-| LIFE | 84. Roadside infrastructure | Partial | Campsites, wells, guide posts, inns, stables and roadside markets grow along roads as the traffic of journeys and trade runs builds up; you stop at them on the road. They can't be walked yet, and there are no ferry stations (TestRoadsideGrows) |
-| LIFE | 85. Travel disruptions | Done | Snow in winter, gales for ships, broken wheels and roads closed by war hold journeys up by days; most arrive (TestJourneyToKingsbridgeAndBack) |
-| | **VOLUME XII — ACTUAL WORLD HISTORY AND RECORD KEEPING** | | |
-| LIFE | 86. Pre-existing simulated history | Partial | Before play the realm is really simulated for 30, 100 or 300 years (your choice, by how long you'll wait): successions, wars, plagues, sackings, abandonments, new hamlets, guilds, companies, colosseums, markets and bankruptcies, all dated and in the chronicle; deep history before that is generated. The village's own families, buildings, knowledge, wildlife and environment aren't simulated in advance yet (TestPrehistoryAndRecords) |
-| LIFE | 87. Historical records | Partial | Journals, the family page, the chronicle, the parish register of births, marriages and deaths, maps every ten years, war musters, the roll of champions, the census, the companies' deeds, the bestiary and wildlife log, all from real events; no academy or magical-research records (TestPrehistoryAndRecords) |
-| LIFE | 88. Historical maps | Done | Mapmakers record the realm every ten years, as far as their knowledge reaches; any two can be compared for kingdoms, towns, abandonments, changes of hands and roads with inns (TestPrehistoryAndRecords) |
-| LIFE | 89. Lost historical knowledge | Partial | The Archive's books wear and are lost (fast without a keeper); styles and techniques die with the last who knows them; the chronicle (SIN's view) keeps what people may have lost. Libraries don't close yet (TestPrehistoryAndRecords) |
-| LIFE | 90. Historical investigation | Done | At the Archive you can look into your family name, your home, Thistledown, your fighting style, your magic, the chapel's faith and what you've inherited, from real records; some questions have no answer (TestPrehistoryAndRecords) |
-| | **VOLUME XIII — MEDICINE AND HEALTHCARE** | | |
-| LIFE | 91. Regional illness variation | Done | Fevers (fever, wasting fever, the marsh fever caught in marsh and jungle towns and relapsing, the frost cough of the cold lands in winter, sun-sickness in the hot lands in summer), infections (festering wounds), allergies (hay fever in spring), parasites (worms from raw meat), dental problems (toothache; the smith pulls it), chronic conditions (aching joints in the old, eased never cured), injuries (wounds, bleeding, breaks), a mild sickness of early pregnancy, and animal illnesses (foot-rot, the scour, the pip, scaly leg) (TestIllnessKinds, TestLivestockIllness) |
-| LIFE | 92. Physicians | Done | Healers of differing knowledge (Elsie, Brother Aldo, the scholar; towns by their care) examine you, consult their books (and know it after), give game-defined treatments (cleaning wounds, purges, willow bark, herbs, tooth-pulling) for fees, grow with practice, and look in on you daily; you can learn healing yourself (TestHealersExamineAndTreat) |
-| LIFE | 93. Healthcare institutions | Partial | Herbalist practice (Elsie's), sick beds at the chapel as a village work (timber, cloth, herbs, bandages); across the realm herbalists' practices, infirmaries, hospitals and physicians' schools that need real healers, prosperity, a school's knowledge and the crown's money, and ease outbreaks. No hospital or school inside the valley, no recovery shelters for travellers yet (TestInfirmaryAndCare, TestRealmHealthcare) |
-| LIFE | 94. Recovery takes time | Done | Illnesses run for days to a season and festering wounds worsen untreated; the very ill lie in the chapel's sick beds; friends visit and bring food; a sick keeper's counter is minded by the household or a hired neighbour (TestInfirmaryAndCare) |
-| LIFE | 95. Disease balancing | Done | Most of the troubles are mild and curable; great fevers are rare and eased by sanitation and care; the village boils its water after the flux, towns that suffered build infirmaries sooner, and sanitation works improve with wealth (TestFluxLesson, TestRealmHealthcare) |
-| | **VOLUME XIV — LONG-TERM ENVIRONMENTAL CHANGE** | | |
-| LIFE | 96. Dynamic geography | Done | In the valley: floods and great floods, a river bank that moves, droughts, regrowth over untended fields, tired soil and hard winters. Across the realm: floods, rivers changing course, coastal erosion, regional droughts, landslides, avalanches, eruptions, earthquakes, tired soil, severe winters and forest over abandoned places, each only where the land allows (TestSoilTiresAndRests, TestDroughtAndCistern, TestHardWinterAndWoodshed, TestGreatFloodMovesTheRiver, TestFieldsGoWild, TestRealmEnvironment) |
-| LIFE | 97. Permanent environmental consequences | Done | The scoured meadow stays river; scrub and young trees stay; a moved river takes the ford and shuts the roads until a bridge is built; landslides and avalanches shut roads (holding up passages, trade and travellers) until cleared; ash buries land for good; a town that loses ground moves inland; forest covers abandoned fields; nothing resets (TestGreatFloodMovesTheRiver, TestFieldsGoWild, TestRealmEnvironment, TestRoadsShut) |
-| LIFE | 98. Community adaptation | Done | Repairs after damage, then building against the next time: levees, raised houses, sea walls, cisterns, storehouses, braced timber, roads cut round slopes, resting fields, moving inland. In the valley, Gil's rotation and the cistern, woodshed and flood bank works, which hard times put first (TestSoilTiresAndRests, TestDroughtAndCistern, TestHardWinterAndWoodshed, TestGreatFloodMovesTheRiver, TestRealmEnvironment) |
-| LIFE | 99. Natural disaster rarity | Done | Every hazard has fixed odds by day, season and land, or by the year itself; nothing builds up over quiet years; most places come through a century (TestRealmEnvironment) |
-| | **VOLUME XV — POLITICS, LAND AND FOUNDING CIVILISATIONS** | | |
-| LIFE | 100. Political freedom | Partial | From real systems: the village moot elects the elder and councillors (NPCs or you), the council names the captain of the watch, the elder judges quarrels; landowners by purchase, lease and inheritance; the priest leads the chapel; kingdoms' rulers by succession, election, conclave or council; governors by custom or a charter's election; envoys negotiate; founders of new places, you among them. You can't yet become a governor, ruler, military or religious leader, or judge abroad (TestVillageMoot, TestElderBusiness, TestRealmPolitics, TestPlayerFoundsAPlace) |
-| LIFE | 101. Government variation | Done | Monarchies, principalities, theocracies, merchant leagues with elected speakers, clanholds whose chiefs sit in council, councils of the realm and regencies; the village's elected moot; chartered towns electing mayors; free towns governing themselves; land held of the crown, as fiefs, leased from temples, freehold or in common; governments change with circumstances (TestRealmPolitics) |
-| LIFE | 102. Founding communities | Done | Foundings go through land, tools and timber, shelters, water and fields, organised work, agreed rules, families and a road, at a pace set by hands, means and the season, and can fail; NPC crowns send settlers, and you can found one abroad by the land's custom, funding it, recruiting families and working on site; nothing appears complete when named (TestRealmPolitics, TestPlayerFoundsAPlace) |
-| LIFE | 103. Land ownership | Partial | Surveyed plots with boundary stakes, sold or leased by the season (lapsing if unpaid) and inherited; the village common and allotment held in common; leave to build on the common; quarrels between neighbours over boundaries and grazing judged by the elder; land customs differing by kingdom. Your own land can't yet be disputed or let to others (TestLandAndLeave, TestElderBusiness) |
-| LIFE | 104. Peaceful political development | Done | Treaties after every war keeping the peace for five years, trade agreements lifting border tolls, roads and bridges built together, alliances that deter attack, law changes with effects, peaceful unions of allied crowns, and kingdoms divided between heirs, all through named envoys; agreements warm relations over time (TestRealmPolitics, TestUnionAndPartition) |
-| | **VOLUME XVI — MASSIVE EXPEDITIONS** | | |
-| LIFE | 105. Large expedition organisation | Done | Adventurers, warriors, researchers, cartographers, physicians, cooks, guides, interpreters, labourers, animal handlers and merchants, each doing real work (fighting, route-finding, charting, understanding ruins, healing, stretching food, speaking to strangers, building camp, keeping animals, trading); cities' colleges send full companies (TestExpeditionGoesAndReturns, TestExpeditionRolesMatter, TestCampsAndRealmExpeditions, TestExpeditionAlong) |
-| LIFE | 106. Expedition logistics | Done | Food and water per person per day (water refilled in wet country), tents, tools, medicine, pack animals for the load, wages paid up front, a guide or map for long roads, carrier pigeons for letters; the planner refuses a small or ill-found company, far beyond a passage booking (TestExpeditionGoesAndReturns, TestExpeditionRolesMatter, TestCampsAndRealmExpeditions, TestExpeditionAlong) |
-| LIFE | 107. Base camps | Done | Camps raised at the goal grow shelters, a store, an animal pen and a workshop by labourers' work, persist on the map for later companies, and with keepers become foundings that grow into settlements (TestExpeditionGoesAndReturns, TestExpeditionRolesMatter, TestCampsAndRealmExpeditions, TestExpeditionAlong) |
-| LIFE | 108. Expedition discoveries | Done | Uncharted land charted, unknown settlements (through their tongue), the beasts of each country, Dominion ruins and their inscriptions' forgotten history, the great lake, the high peaks, the ash-cone and the Hollowed land, all from the generated world and its history (TestExpeditionGoesAndReturns, TestExpeditionRolesMatter, TestCampsAndRealmExpeditions, TestExpeditionAlong) |
-| LIFE | 109. Independent expedition lives | Partial | Members come home, settle in a town they found (where you can meet them), stay to keep a camp, join an adventuring company, or die and are mourned; their lives go on in the realm. Changing trade or marrying abroad isn't modelled yet (TestExpeditionGoesAndReturns, TestExpeditionRolesMatter, TestCampsAndRealmExpeditions, TestExpeditionAlong) |
-| | **VOLUME XVII — RELIGION, MYTHOLOGY AND WORLDVIEWS** | | |
-| LIFE | 110. Religious diversity | Done | Five original faiths (the Dawn, the Seven Threads, the Ancestor-fires, the Quiet Way, the Ember Penance) grown from the world's history and peoples, kept by different kingdoms and races; individuals devout, observant, uncertain, sceptical or uninterested (TestFaithsAndBelievers) |
-| LIFE | 111. Religious institutions | Partial | The Chapel of the Dawn with its services, ceremonies (weddings, funerals, namings), alms box and dole for the hungry; the wayside shrine; pilgrimages by villagers and you to holy cities; five scriptures in the Archive; temples, monasteries, schools and almshouses across the realm founded by members' gifts and closed when they fail. The other faiths have no houses or ceremonies inside the valley yet (TestReligiousInstitutions, TestRestdayService) |
-| LIFE | 112. Myths may originate from real events | Done | Tales generated from the world's real history (relic-weavers become the Loom-Mother's children, the Burning the Long Night and the Wound, the Hollowing the Thin Place, the great lake the Mirror) that grow over generations; the chronicle is never changed and the Archive sets each tale beside the record (TestMythsFromHistory) |
-| LIFE | 113. Changing beliefs | Done | Marriage to a devout believer of another faith, devout friends, grief, doubt, and what's seen on expeditions change villagers' faith and devotion; people give up faith and find it; you can take up a faith (TestBeliefsChange) |
-| | **VOLUME XVIII — DEEPER ECOLOGICAL SYSTEMS** | | |
-| LIFE | 114. Small wildlife diversity | Partial | Frogs, toads, common lizards, snails and slugs, red squirrels and beavers as counted populations by habitat and season, beside the valley's individual hedgehogs, voles and the mice of the food web; the far realm's beasts by country. No primates or far-country small life as populations yet (TestSmallLifePopulations) |
-| LIFE | 115. Insects | Done | Butterflies, wild bumblebees, moths, ants, beetles, dragonflies, aphids and caterpillars as efficient counted populations region by region, growing in season, dying back to eggs in winter, eating and eaten; the eight insects you can net besides (TestSmallLifePopulations, TestInsects) |
-| LIFE | 116. Animal engineering | Done | Beavers dam brooks into ponds that stay (and change the habitat); ants raise anthills in the meadows; birds build nests and mammals dig warrens, earths and dens (TestBeaversAndAnthills) |
-| LIFE | 117. Hibernation and seasonal behaviour | Done | Frogs, toads, lizards, snails and ants sleep through winter, insects overwinter as eggs and pupae, hedgehogs hibernate and ducks migrate in the individual ecology, and food and weather drive their numbers (TestSmallLifePopulations) |
-| LIFE | 118. Pollination and seed dispersal | Done | Pollinators set the garden fruit and the apple crop; squirrels, mice and birds carry seed to felled stumps, so regrowth follows them; feeding, predation and competition for the same insects and seeds; beetles and ants help soil recover (TestPollinationAndSeedRain) |
-| LIFE | 119. Marine ecosystems | Done | Seas in stretches with herring, cod, seals, dolphins, sharks, great whales, seabirds, shellfish beds and warm-water reefs that shelter the fish; eating and eaten, fished by coast towns whose catch follows the shoals, whaling and sealing by some peoples, roaming between stretches, and extinction for good (TestSeas) |
-| | **VOLUME XIX — JUSTICE, CONSEQUENCES AND REINTEGRATION** | | |
-| LIFE | 120. Meaningful legal institutions | Done | Wardens as guards and investigators, the elder and the crown's magistrate as judges, advocates (a respected friend, or you), the gaoler who keeps the cells, bounty hunters at the worst notoriety, and governors and officials in the realm (TestWardensBringCaseToHearing, TestEvidenceAndAdvocates) |
-| LIFE | 121. Evidence and uncertainty | Done | Cases are built from the clues the Wardens actually gather from witnesses and traces; they bring a case only when it fits one person, otherwise it goes cold; judges weigh evidence, confession, record and advocacy, and dismiss weak cases (TestWardensBringCaseToHearing, TestEvidenceAndAdvocates) |
-| LIFE | 122. Legal outcomes | Done | Dismissal, fines, compensation as a debt, days in the cells with release, pardons (by the judge, by you as elder, at the spring moot, and on petition), apology before the village as reconciliation, and banishment over the hills as the valley's custom for the thrice-caught (TestElderRulesAndPardons, TestLifeAfterPunishment) |
-| LIFE | 123. Life after punishment | Done | Paid work in the fields for those who stole from hunger, debts repaid and forgiven, trust recovering day by day, moving away when shunned, records spent after two years so they can stand at the moot, and villagers saying it's behind them; the same for you through amends, making good and pardons (TestLifeAfterPunishment, TestElderRulesAndPardons) |
-| | **VOLUME XX — INVENTION AND CREATIVE FREEDOM** | | |
-| LIFE | 124. Supported original inventions | Done | Recipes (bakes), meals (dishes), beverages, clothing, furniture, building plans, martial techniques, compatible weaves of the inventor's own magic, medicines, songs, board games, dances and tools, each built from existing mechanics (craft recipes, items, looks, weapons, prefabs, spell cost and power, the synth, a real rules engine), by you and by the valley's cooks, bakers, herbalists, smiths, woodcutters, bards, children, scholars and farmers (TestInventADish, TestInventionsSaveAndUse, TestSongsAndBoardGames, TestWeaveOfYourOwn, TestNPCInventorsDemonstrate, TestInventADance) |
-| LIFE | 125. Personal authorship | Done | Every invention and technique records its inventor, date, place, required knowledge, development history session by session, original name, later modifications and everyone who learnt it, when and how; shown in the journal's Inventions page (TestInventADish) |
-| LIFE | 126. Sharing inventions | Done | Teachers (both ways in talk), journals and the Archive's books, apprenticeship, family and workmates, trade along the realm's passages, travel and moving away, demonstrations (yours, and announced showings by the valley's inventors), bards playing and games played; significance once eight know it or three places do (TestSharingInventions, TestNPCInventorsDemonstrate) |
-| LIFE | 127. Invented traditions | Done | A season after reaching a place, recipes, dances, songs, games, designs and fighting techniques may become that place's own version, with Parent and Region kept and the lineage shown; versions return with the caravan master; you can make your own version of anything you know (TestSharingInventions, TestInventADance) |
-| LIFE | 128. Permanent setting restrictions | Done | Inventions can only recombine existing medieval mechanics within bounds (fixed ingredient, dye, finish, head, weave, plan, dance and rule choices); names containing anything out of its time are refused (TestInventADish) |
-| | **VOLUME XXI — SOUND, MOVEMENT AND VISUAL IMMERSION** | | |
-| LIFE | 129. Actual environmental sound | Done | Positional sounds from real activity: footsteps by surface (you and villagers), rain, wind and leaves, river and water, birds and wildlife calls, hooves and whinnies, fires, doors, the anvil, saw and plane, music from whoever's playing, bells, market talk, builders' hammering, the stove's sizzle, ship creaks and waves (TestSoundsFromActivity) |
-| LIFE | 130. Environmental acoustics | Done | Open fields, forests, houses, taverns, caves, stone halls, ships and rocky passes shape every positional sound (echo, room ring, distance dulling); caves and crags echo; sound from beyond a wall is low-passed and quietened (TestPlacesSoundLikeThemselves) |
-| LIFE | 131. Quiet environments | Done | Music only from someone actually playing; the score plays in sessions with long rests; silence in a sleeping house at night and deep in the woods away from people; just the room's talk at the Kettle when no one plays (TestMusicAndQuiet) |
-| LIFE | 132. Movement animations | Partial | Walking and running frames follow distance; anyone moving is shown walking (no sliding); new swimming, riding (with the horse's gait), jumping, climbing and cooking animations; station-appropriate work; existing sitting, sleeping, eating, drinking, fishing, sweeping, building, dancing, combat and emotes. Further refinement of each motion remains (TestMovementShowsAsItHappens) |
-| LIFE | 133. Physical interaction alignment | Partial | Every seat and bed puts its sitter at the spot, facing its way, drawn seated; riders sit by the horse's size; carried things drawn in hand; you face the station you work at. Ladders and doors aren't animated (TestSeatsAreOccupied) |
-| LIFE | 134. Environmental quality | Partial | Replaced crude art: wheat (was a dark block), cabbages, bean poles, round tables, crates, hay bales, and the charcoal heap (was a hay bale). Replacing remaining simple props is ongoing (TestBetterPropArt) |
-| | **VOLUME XXII — ADDITIONAL SMALL IMMERSIVE MECHANICS** | | |
-| LIFE | 135. Getting wet | Partial | Rain and swimming soak your clothes (a hood and cloak help, shelter keeps it off); wet makes the cold worse; drying is slow outside, quicker indoors and in sun, fastest by a fire (TestSmallThings); tools and villagers don't get wet yet |
-| LIFE | 136. Mud and dirt | Done | Mud on boots after rain, lower hygiene, muddy prints outdoors and on floors, lasting floor dirt (saved) that householders object to and sweep, and a broom (TestMudAndBrooms) |
-| LIFE | 137. Sneezing and coughing | Done | From smoke, sweeping dust, spring pollen for the allergic, and illness; others bless you; rate-limited (TestSmallThings) |
-| LIFE | 138. Hiccups | Done | Sometimes after a drink, for player and tipsy villagers; people are amused or annoyed (TestSmallThings) |
-| LIFE | 139. Stomach sounds | Done | Hungry people's stomachs growl; a generous neighbour with food shares it (TestSmallThings) |
-| LIFE | 140. Fatigue expressions | Done | Yawning, stretching, slower walking when worn out, ending conversations when exhausted |
-| LIFE | 141. Sitting anywhere appropriate | Done | Sit on grass, sand, stumps, rocks, steps or floors from the Body shelf; it goes when you stand (TestSmallThings) |
-| LIFE | 142. Lying down | Done | Lie down outdoors to rest or sleep rough, colder and harder than bedding, weather and danger mattering (TestSmallThings) |
-| LIFE | 143. Looking at the sky | Done | The hour, sunrise and sunset, cloud, rain, snow and storms, the moon's phase, stars and original constellations; no meteorites or anything from beyond (TestSmallThings) |
-| LIFE | 144. Personal humming and whistling | Done | Cheerful villagers hum or whistle their own favourite tune from the valley's songs as they walk or work (TestSmallThings) |
-| LIFE | 145. Dropping held possessions | Done | Put things down from the pack (X); they lie as themselves where left, saved, until picked up; a knock-down may make you drop your weapon (TestSharingThings) |
-| LIFE | 146. Lending possessions | Partial | Tools, books, instruments, toys and coins lent and borrowed with a due day, returns, lateness by character, and broken promises remembered (saved; TestSharingThings); horses, clothing and villager-to-villager lending not yet |
-| LIFE | 147. Sharing meals | Done | Share a meal: the food is split, both are fed, they may decline if full or it's a food they dislike (TestSharingThings) |
-| LIFE | 148. Tasting food | Done | The first taste of each food tells you whether you love it, dislike it or don't mind; loved food goes down better (TestSharingThings) |
-| LIFE | 149. Looking through books together | Done | Read a book with someone learned, who explains an unfamiliar word and teaches you a little lore (TestSharingThings) |
-| LIFE | 150. Personal favourite places | Done | Fishing spots, benches, the tavern, the archive, the chapel, beaches, viewpoints and clearings, chosen by role and nature, visited of their own accord and talked about (TestPlacesSeasonsAndQuarrels) |
-| LIFE | 151. Seasonal habits | Done | A loved and a disliked season per person, with reasons, shaping mood and conversation (TestPlacesSeasonsAndQuarrels) |
-| LIFE | 152. Avoiding unpleasant conditions | Done | Sheltering from rain, stepping out of smoke, away from muck and carcasses, and the shy leaving a crowded tavern (TestPlacesSeasonsAndQuarrels) |
-| LIFE | 153. Looking for shade | Done | People rest in the shade in the heat, the shade cools you, and animals now find shade near where they keep |
-| LIFE | 154. Warming beside fires | Done | In the cold villagers go and warm themselves at a fire or hearth; fires warm and dry the player (TestPlacesSeasonsAndQuarrels, TestSmallThings) |
-| LIFE | 155. Remembering everyday preferences | Partial | Friends remember the favourite food you tell them and bring it as a gift (TestSharingThings); sleeping arrangements, animals and disliked activities not yet |
-| LIFE | 156. Small disagreements | Done | Household quarrels about windows, meals, tidiness (likelier with a muddy floor), spending, noise, travel plans and chores, overheard and made up (TestPlacesSeasonsAndQuarrels) |
-| | **VOLUME XXIII — PERSONAL JOURNAL AND LIFE RECORDS** | | |
-| LIFE | 157. Complete personal journal | Done | Seventeen journal pages including Memories, Family, People, Calendar (appointments), Places (exploration), Bestiary (wildlife), Skills (occupations, education, tongues, dances), Arts (magic and fighting styles), Money (finances), Chronicle (historical discoveries) and Notes (TestJournalsAndDiaries) |
-| LIFE | 158. Personal memory boundaries | Partial | Pages show only what this character has found, been told or read; an heir inherits the family's codex and lore, which is meant as family knowledge but goes further than strict memory |
-| LIFE | 159. Writing physical journals | Done | Blank journals sold by Oswin or bound at a workbench; the player writes dated entries; lettered villagers keep diaries of memorable days (TestJournalsAndDiaries) |
-| LIFE | 160. Journals survive death | Partial | Journals pass to heirs, go to the Archive on a new life or when given to Mira, are found among the dead's things, keep their author and words, and are saved; selling them and discovery in ruins centuries later not yet |
-| LIFE | 161. Appointments and reminders | Done | Arranged meetings on the calendar, with birthdays, ceremonies, festivals, market days and taxes; a reminder an hour before (TestJournalsAndDiaries) |
-| | **VOLUME XXIV — DEATH AND GENERATIONAL CONTINUATION** | | |
-| LIFE | 162. Death does not end the world | Done | Death keeps the world whole: grave, chronicle, a legacy record, the estate settled by custom, and everything the life touched left in place (TestBecomeAnyone, TestDeathAndSuccession) |
-| LIFE | 163. Selecting a new life | Done | Go on as a grown child (with the estate), any descendant, family (spouse, siblings, parents, kin), a companion or close friend, anyone in the valley, a child born into a household after its first years, or a newcomer; or after 30 to 1000 years (TestBecomeAnyone, TestBornIntoTheValley, TestReturningCenturiesLater) |
-| LIFE | 164. Independent knowledge | Done | The new life has its own skills (from its trade and years), gift and magic, family, friends and memories (everyone's relationships with them are theirs), and knows only the people they know; nothing learned before carries over (TestBecomeAnyone) |
-| LIFE | 165. Legacy | Done | Buildings and land, family, trade shares, journals, techniques and inventions with their records, the moot's bylaws and founded towns, the legacy's reputation as remembered or legend, and belongings to the heir; found again by visiting, reading, asking villagers about the past and the grave (TestBecomeAnyone, TestReturningCenturiesLater) |
-| LIFE | 166. Returning centuries later | Done | Come back after a generation, a century, three or a thousand years: the valley's people live, marry, have children and die; newcomers settle; the realm runs; knowledge passes or is lost; your home stands with whoever lives there; a founded town may have grown or become a kingdom; you're remembered, told of wrongly, or forgotten (TestReturningCenturiesLater) |
-| | **VOLUME XXV — WORLD GENERATION SETTINGS** | | |
-| LIFE | 167. World creation interface | Done | Creation offers seed, realm size (compact, standard, vast), history length, peoples, population, general difficulty (survival), magic, disasters, temper and simulation detail, besides the beginning; all change the world and are saved with it (TestWorldConditions) |
-| LIFE | 168. Default balanced world | Done | The default is peaceful-leaning, ordinary lives, sustaining ecology, rare magic, many peoples, sensible self-preservation, uncommon disasters and history that makes itself; every default is the setting the rest of the tests run under (TestWorldConditions) |
-| LIFE | 169. Alternative world conditions | Done | Peaceful and harsh temper, rare and frequent disasters, common magic; a harsh world's villagers still flee danger as before (TestWorldConditions) |
-| LIFE | 170. Unique worlds | Partial | Seeds give different realm geography, settlements, rulers and dynasties, political history, mine reserves, guilds, chronicle, relic hiding places and gifted villagers. The valley's founding households are the same authored cast in every world, so its families differ only by what happens to them (TestUniqueWorlds) |
-| LIFE | 171. Actual supported scale | Done | SCALE.md: measured valley and realm sizes for each option, populations, history generation times (30, 100, 300 years), the cost of a game day, a century passing and save sizes, on a stated machine, with what isn't claimed (TestMeasuredScale) |
-| | **VOLUME XXVI — PERFORMANCE AND TECHNICAL INTEGRITY** | | |
-| LIFE | 172. Simulation levels | Done | Near you: every tick, full movement, physics, animation, talk and interaction; elsewhere on your map: every tick or every second (light detail); other maps: every fourth or eighth tick in coarse steps; the realm by events (trade runs, works, wars, births, deaths, news) day by day; the far country's ecology as records (TestSimulationLevels) |
-| LIFE | 173. Distant simulation remains genuine | Done | Distant villagers are the same actors with their memories, needs and work, never respawned; realm settlements keep their state; vanished wildlife leaves only when it has really gone (TestSimulationLevels) |
-| LIFE | 174. Shared action architecture | Partial | Villagers act through one shared activity and step system (go, use, wait, with effects), and you and they share the same world functions for eating, crafting recipes, teaching and learning (inventions and techniques share one record and spread code), trading, travel and building. There's no single registry that every action passes through |
-| LIFE | 175. Efficient environmental simulation | Partial | Weather per valley and per realm region, water as a flood plain, soil per field tile, crops and regrowth daily, small life as regional counts, food spoilage by store, household dirt per building, fences weathering; distant people coarse. Buildings themselves don't deteriorate yet |
-| LIFE | 176. Save persistence | Done | Ideas under way and building sites, tournaments, journals, needs, meetings, possessions, the dead, the chronicle, relationships, ambitions, inventions, hearings, debts, records, legacies and the world's conditions all saved and restored (TestSavePersistsEverything and the per-system save tests) |
-| LIFE | 177. Reliable controls | Done | Every new system has a way in: talk options (teach, learn, play, speak for, make amends, ask about the past), the journal's Inventions page, station menus, Village affairs, the death menu, world creation; tested (TestNewSystemsHaveEntryPoints) |
-| LIFE | 178. Accessibility | Done | Key rebinding, text size, high contrast, volumes, captions, colour-blind markers, reduced flashing and shaking, forgiving timing games, simple fishing, bodily-need frequency, optional first-time tips and a description of every setting (TestAccessibilityOptions) |
-| LIFE | 179. Keep development cohesive | Done | New work extends what exists (techniques share the inventions' record; justice builds on cases, crime and the cells; generations on succession and childhood; conditions on the existing settings), saves stay compatible (new fields optional, item slots outside the built-in range), and the full test suite runs before every commit |
-| | **VOLUME XXVII — SIN EXPANSION** | | |
-| LIFE | 180. Preserve all previous SIN functions | Done | Every earlier SIN command is kept: the searchable people directory and /search, the new /magic users directory, teleport and reveal, possession and release, observation, history and the realm, rewind and realities, and administrative overlays (/overlay people, animals, owners, soil) (TestSinInspection, TestSinPossessionAndLifeViewer and the other SIN tests) |
-| LIFE | 181. Arena inspection | Done | /arena inspect (the ring, organisers, purses, entrants, the bracket, spectators and why they came, travelling fighters, the roll) and /arena realm (customs, grounds, colosseums, captives) (TestArenaSIN) |
-| LIFE | 182. Tournament administration | Done | /tourney create, enter, fund, start and foul, each marked as a SIN test wherever it shows (TestArenaSIN) |
-| LIFE | 183. Biological state inspection | Done | /body reads and sets anyone's needs, hygiene, bladder, bowels, wetness, warmth, health and illness; godmode and the other overrides unchanged (TestSinInspection) |
-| LIFE | 184. Crafting catalogue inspection | Done | /recipes: every recipe (with the world's inventions), materials, station, acquisition routes for each material (made, sold by, gathered, fished), what it really does, and known issues; the test requires none (TestSinInspection) |
-| LIFE | 185. Historical inspection | Done | /history search over people (living, dead, moved), past lives, governments, institutions, wars, buildings and owners, competitions, inventions, discoveries, disasters and environmental changes; /family for family lines (TestSinInspection) |
-| | **VOLUME XXVIII — MANDATORY END-TO-END VALIDATION** | | |
-| LIFE | 186. Hand crafting progression test | Partial | TestFromNothingByHand: empty pack to tools, timber, shelter, fire and water without SIN; food acquisition by hand-made rod not yet driven through the fishing minigame in the test |
-| LIFE | 187. Crafting dependency test | Done | TestHandCraftingHasNoDeadEnds closes over what the land gives and hand recipes and fails on any unreachable essential or tool |
-| LIFE | 188. Emote test | Partial | Acceptance tests in TEST_REPORT.md |
-| LIFE | 189. Dancing test | Done | TestDancing: a villager starts a dance unprompted, willing people join, watchers learn, a partner teaches and remembers, a traveller's dance catches on, knowledge saved |
-| LIFE | 190. Biological needs test | Done | TestBodilyNeeds and TestFoulingAndMuck: privies, chamber pots, the wild, wrong places with real reactions, accidents and cleaning, fouling, muck |
-| LIFE | 191. Body looting test | Done | TestRemainsAndBelongings: a controlled death, real items, identities and quantities, ownership, theft and family reactions, return, burial and save |
-| LIFE | 192. Tournament test | Done | A real tournament from announcement to the roll: registration, scheduling, audience, results, legitimate prizes and records, with no SIN in it (TestTournamentRunsForReal, TestTournamentVillagersAndCrowd) |
-| LIFE | 193. Colosseum test | Partial | The yard's ring is tested end to end, with competitors, an organiser, spectators, the purse and real bouts, and the fighters go back to their lives; a realm colosseum is tested being built, but it can't be visited |
-| LIFE | 194. Forced arena scenario test | Partial | A controlled SIN captivity is held as news and freed by the realm's own workings; no imprisoned villager or player is put through it (TestArenaSIN) |
-| LIFE | 195. Childhood test | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| LIFE | 196. Time acceleration test | Partial | Acceptance tests in TEST_REPORT.md |
-| LIFE | 197. Transportation test | Partial | Acceptance tests in TEST_REPORT.md |
-| LIFE | 198. Economic test | Partial | Acceptance tests in TEST_REPORT.md |
-| LIFE | 199. Historical generation test | Partial | Acceptance tests in TEST_REPORT.md |
-| LIFE | 200. Settlement founding test | Partial | Acceptance tests in TEST_REPORT.md |
-| LIFE | 201. Ecological test | Partial | Acceptance tests in TEST_REPORT.md |
-| LIFE | 202. Generational continuation test | Partial | Acceptance tests in TEST_REPORT.md |
-| LIFE | 203. Gameplay accessibility audit | Open |  |
-| LIFE | 204. Graphical and audio acceptance | Partial | Synthesised sound effects and captions, songs |
-| LIFE | 205. Long-term stability | Open |  |
-| LIFE | 206. Truthful completion register | Open |  |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| | **THE ULTIMATE LIFE AND IMMERSION EXPANSION** | | | |
+| LIFE | MASTER SPECIFICATION — COMPLETE LIFE PROGRESSION, HAND CRAFTING, PHYSICAL EXPRESSION, ARENAS, TOURNAMENTS, BIOLOGICAL NEEDS, COMBAT, WORLD HISTORY, CIVILISATION AND EVERYDAY INTERACTION | Partial | Partially implemented | Survival needs (hunger, thirst, energy, hygiene), heat |
+| | **FOUNDATIONAL DEVELOPMENT DIRECTIVE** | | | |
+| | **VOLUME I — EXPANDED HAND CRAFTING** | | | |
+| LIFE | 1. Improve the existing By Hand crafting menu | Done | Tested | About sixty hand recipes on eleven shelves, from cord to a fishing rod, bedding, tools, ornaments and animal care (handcraft.go; TestHandMadeThingsWork) |
+| LIFE | 2. Hand crafting categories | Done | Tested | Survival, primitive tools, containers, food preparation, fishing, clothing, animal care, recreation, temporary construction, lighting and basic materials; paged with left/right or clicked; stations get their own shelves (TestHandMadeThingsWork) |
+| LIFE | 3. Primitive materials | Partial | Partially implemented | Loose sticks, straight branches, withies, flint, stones, plant and nettle fibre, reeds, bark, leaves, dry grass, moss, clay, resin, feathers, shells, bone and fallen timber, each found where and when the land gives it, plus branches from felled trees and bones from deer and boar; other animal materials (sinew, horn) not yet |
+| LIFE | 4. Expanded hand-crafting recipes | Done | Tested | Every recipe in the table is made by hand and works in play, including the broom (TestCampPieces, TestHandMadeThingsWork, TestMudAndBrooms) |
+| LIFE | 5. Primitive crafting progression | Done | Tested | Materials, then cord, then primitive tools, then timber, then shelter, then a rough workbench of your own and better equipment, with no metal tool needed and no circular requirement (TestHandCraftingHasNoDeadEnds, TestFromNothingByHand, TestCampPieces) |
+| LIFE | 6. Hand crafting limitations | Done | Functional | Hand work is limited to primitive goods; tools on hand and woodcraft know-how gate some; furniture, armour, metalwork and cloth need the bench, forge, anvil or loom |
+| LIFE | 7. Crafting interface improvements | Done | Functional | Icon, name, output count, materials against what you have, tools, know-how, time, description, quality, craftable and unavailable shown differently, batches, browsing without materials, search and a what-I-can-make filter (screenshots wi2_by_hand, wi2b_tools, wi2c_cup) |
+| LIFE | 8. Recipe descriptions | Partial | Partially implemented | Every new item says what it does in play; older items' descriptions still being rewritten the same way |
+| | **VOLUME II — COMPLETE EMOTES AND PHYSICAL EXPRESSION** | | | |
+| LIFE | 9. Dedicated Actions and Emotes menu | Done | Functional | B (rebindable in Controls) opens Actions and emotes: gestures, feelings, shared actions and dance on separate shelves; four quick slots pinned with P and used with 1-4 (emotes.go; screenshot e3_feelings_menu) |
+| LIFE | 10. Social gestures | Partial | Partially implemented | All twenty-one listed gestures, each with its own animation and effect; NPCs nod, smile, salute, clap, laugh, cheer and wave back of their own accord, but don't yet choose facepalms, shrugs and the like unprompted (TestEmotesAndTouch) |
+| LIFE | 11. Emotional expression | Partial | Partially implemented | Crying, sadness, anger, frustration, fear, nervousness, embarrassment, relief, pride, happiness, affection and grief as restrained poses with small touches (tears, a blush, a breath); villagers cry in grief, start in fear and cheer achievements on their own; other feelings not yet shown by NPCs unprompted |
+| LIFE | 12. Physical social interactions | Done | Tested | Handshakes, high fives, embraces, holding hands, a pat on the shoulder, sitting beside someone, comforting, a kiss between willing courting or married adults, celebrating together, each with the other person's own rules and both performing it; nothing romantic with a child (TestEmotesAndTouch) |
+| LIFE | 13. Dancing | Partial | Partially implemented | Five original dances with their own movements (reel, jig, step, lantern round, drovers' stamp); dancing alone, with a willing partner and in groups at the tavern and festivals; still to do: dances woven into weddings and holy-day ceremonies themselves (TestDancing) |
+| LIFE | 14. NPC reactions to dancing | Done | Tested | Onlookers join, smile, clap, laugh, watch, ignore, look embarrassed or ask what you're doing, by personality, knowledge, skill and setting; a free musician strikes up; not everyone reacts (TestDancing) |
+| LIFE | 15. Dancing as a learnable cultural activity | Done | Tested | Per-person dance knowledge learnt by watching, instruction (by partner or in words), festivals and practice; travellers bring the drovers' stamp and it spreads among those who dance it (TestDancing) |
+| LIFE | 16. Emotes affect real social state | Done | Tested | A nod acknowledges, a beckon brings friends, pointing directs attention to what's there, comfort eases a low, rude gestures and unwanted touches are remembered, funeral etiquette (TestEmotesAndTouch, TestGestures) |
+| LIFE | 17. Natural autonomous gestures | Done | Tested | Yawning when tired, stretching on waking, waving to acquaintances, smiling in good conversation, crying in grief, shivering in winter nights, wiping brows in the heat, starting at wolves, cheering achievements, each rate-limited (TestEmotesAndTouch) |
+| | **VOLUME III — BIOLOGICAL NEEDS AND BODILY FREEDOM** | | | |
+| LIFE | 18. Complete biological needs | Partial | Partially implemented | Hunger, thirst, fatigue, bladder, bowels, hygiene, warmth and comfort for the player; villagers have hunger, energy, comfort and the privy, but not thirst, hygiene or temperature of their own yet |
+| LIFE | 19. Voluntary biological actions | Done | Tested | Relieve yourself where you choose (Body shelf): privies, chamber pots in your own room or house, the wild, or anywhere else with consequences (TestBodilyNeeds) |
+| LIFE | 20. Inappropriate locations | Done | Tested | Streets, gardens, homes, shops and the tavern are judged by onlookers in sight, by personality and role: looking away, disgust, anger, children, householders demanding an apology, Wardens charging a public nuisance; water and floors fouled (TestBodilyNeeds) |
+| LIFE | 21. Inappropriate targeting | Done | Tested | Abstract, unshown fouling of people (assault, trust lost, remembered, they go to wash), animals (kicks, bites, fear, trust lost) and things (scrubbing needed, food spoilt, wells unfit); never humorous (TestFoulingAndMuck) |
+| LIFE | 22. Different cultural expectations | Partial | Partially implemented | Realm settlements' sanitation follows their size and wealth (pits, privies, drains, bathhouses); the valley's customs are kept by its people; visited towns' customs aren't yet enforced on the player |
+| LIFE | 23. NPC privacy | Partial | Partially implemented | Villagers go to the nearest privy, or out of sight in the woods, and never the street; urgency, illness and age matter; modesty and familiarity not modelled separately |
+| LIFE | 24. Biological accidents | Done | Tested | After ninety minutes at bursting point, or for the old and ill rarely; onlookers respond with help, awkwardness or distaste (TestBodilyNeeds) |
+| LIFE | 25. Hygiene consequences | Done | Functional | Personal cleanliness, soiled clothes, fouled floors and bedding, smell through hygiene, and people's reactions |
+| LIFE | 26. Cleaning after accidents | Partial | Partially implemented | Clothes washed at a well, washstand, bath or river; bedding made up fresh or washed with water; floors swept; fouled things scrubbed; villagers don't yet wash their own clothes after accidents |
+| LIFE | 27. Animals and biological needs | Done | Tested | Horses, goats, sheep and hens leave muck that piles up (saved); the farmer mucks out and feeds his fields; the player mucks out into manure for crops (TestFoulingAndMuck) |
+| LIFE | 28. Gameplay balancing | Done | Functional | Bodily needs setting: off, gentle, normal or frequent, for player and villagers alike; warnings well ahead; accidents only after long neglect |
+| | **VOLUME IV — BODIES, LOOTING AND PERSONAL POSSESSIONS** | | | |
+| LIFE | 29. Persistent deceased individuals | Done | Tested | A body lies where someone died, tied to them, with their actual purse, pack and a keepsake; never a random loot bag (TestRemainsAndBelongings) |
+| LIFE | 30. Inspecting bodies | Done | Functional | Examine: identity if you knew them, clothing otherwise, what they had openly, roughly how they died, and nothing private |
+| LIFE | 31. Searching possessions | Partial | Partially implemented | Search their belongings: their actual items, coins and keepsake; worn clothing and equipment aren't yet separate items on NPCs |
+| LIFE | 32. Physical equipment | Partial | Partially implemented | Taking moves the item from their belongings to your pack, never duplicated; NPC worn equipment isn't modelled as items yet |
+| LIFE | 33. Loot ownership | Partial | Partially implemented | Belongings are owed to the heir (spouse, child or parent) or kept by the chapel; kin may recover them, anyone else commits theft; guilds, armies and governments as owners not yet |
+| LIFE | 34. NPC reactions to looting | Partial | Partially implemented | Family who see it are angry and grieved and remember it; Wardens treat it as theft; companions recovering a friend's gear for the family not yet |
+| LIFE | 35. Returning possessions | Done | Tested | Giving the dead person's things to their kin earns thanks, trust and a memory; their keepsake most of all (TestRemainsAndBelongings) |
+| LIFE | 36. NPC looting | Partial | Partially implemented | Villagers don't strip the dead; the funeral passes belongings to the heir or the chapel and the Wardens bury strangers; battle or disaster salvage not yet |
+| LIFE | 37. Bodies and decomposition | Partial | Partially implemented | Non-graphic: a cloaked form, buried at the funeral or by the Wardens; food left with them spoils; nothing invented; unclaimed things go to the chapel rather than being buried for later discovery |
+| | **VOLUME V — COLOSSEUMS, ARENAS AND GLADIATORIAL SOCIETIES** | | | |
+| LIFE | 38. Genuine arena buildings | Partial | Partially implemented | The Warden Post yard is a real ring, with sawdust and stakes on competition days and a Roll of champions; realm towns have sparring grounds, wooden rings, tourney fields, pits, small arenas, royal tourney grounds and colosseums by custom and size, but those places can't be walked to yet (TestRealmArenas) |
+| LIFE | 39. Large colosseum construction | Partial | Partially implemented | A rich, settled kingdom raises a colosseum in its capital over three to five years, paid for out of its wealth, and stops for war or an empty treasury; its rooms (seating, gates, cells, stalls) are described but not walkable (TestRealmArenas) |
+| LIFE | 40. Different arena cultures | Done | Tested | Kingdoms keep friendly, knightly, forbidden or (at most one) cruel customs; grounds and tournaments abroad follow them; the valley's own kingdom allows its Bouts (TestRealmArenas) |
+| LIFE | 41. Voluntary arena participation | Done | Tested | Optional registration with fee, age (16+), health and arrest checks; invitation letters for proven fighters and the defending champion; withdrawal with refund before the day (TestTournamentRunsForReal, TestTournamentPlayerBouts, TestTournamentVillagersAndCrowd) |
+| LIFE | 42. Forced fictional arena participation | Partial | Partially implemented | Exceedingly rare at realm level: war captives held for a cruel kingdom's pits, told only as news, ending in a ransom, a rescue by a company, or a new ruler ending the custom; never the player or a villager yet (TestRealmArenas, TestArenaSIN) |
+| LIFE | 43. Arena opponents | Done | Tested | Opponents are real villagers with their own valour, training and temper, plus travelling fighters created once, with a home town, history and motive, who come back in later years; no endless spawning (TestTravellingFighter) |
+| LIFE | 44. Opponent relationships | Done | Tested | Bouts build respect and familiarity, or grudges and rivalries; entrants practise together, talk about the opposition before and speak after (TestTournamentRunsForReal, TestTournamentPlayerBouts, TestTournamentVillagersAndCrowd) |
+| LIFE | 45. Arena match types | Partial | Partially implemented | Wooden-sword duels and unarmed wrestling, each with clear rules and nonlethal; jousts, archery, staff and pit fights abroad as news only |
+| LIFE | 46. Surrender | Done | Tested | NPCs judge whether going on is worth it (their health against their opponent's, bravery, temper); the player yields from the Actions menu; friendly spars allow it too (TestTournamentRunsForReal, TestTournamentPlayerBouts, TestTournamentVillagersAndCrowd) |
+| LIFE | 47. Arena audiences | Done | Tested | Real villagers watch for their own reasons; they cheer, applaud, boo fouls, flinch at hard falls and leave, talk about the fighters, buy pies from the baker and grumble about fighting for sport (TestTournamentVillagersAndCrowd) |
+| LIFE | 48. Audience behaviour | Done | Functional | Parents worry when theirs goes down; teachers judge form; the elder notes fighters who could serve; children are inspired (it becomes their ambition); others react as things happen |
+| LIFE | 49. Arena finances | Partial | Partially implemented | The purse is the entry fees plus the organiser's own coins; the prize comes from a shop's stock; the baker's pie sales are real; no admission, wagering or staff wages |
+| LIFE | 50. Arena fame | Partial | Partially implemented | Witnesses and gossip carry the news, so people greet the champion as one; the chronicle and notices record it; travelling fighters' wins abroad add to their name; invitations to compete elsewhere not yet |
+| LIFE | 51. Long-term gladiator lives | Partial | Partially implemented | Fighters go back to their lives; the defeated train at the yard for days; champions are proud; travelling fighters go home, win purses elsewhere and grow seasoned; retiring, teaching or opening businesses not tied to it yet |
+| | **VOLUME VI — TOURNAMENTS, PRIZES AND COMPETITIONS** | | | |
+| LIFE | 52. Organised tournaments | Partial | Partially implemented | Organised by the Wardens (the Bouts), the Kettle (wrestling, the Minstrels' Contest), the smith (the Craft Fair), the elder (the Dancing Contest), Wen (the Wend Derby, for fishing) and the festival judge (cooking and others), and by you with your own purse. Sword, unarmed, craft, music, dancing, fishing and cooking contests all run. Horse racing, mounted events, magical duels, archery and board games aren't there yet, and guilds and schools don't organise any (TestCraftFair, TestDancingContest, TestMinstrelsContest, TestOrganiseYourOwn) |
+| LIFE | 53. Tournament announcements | Done | Tested | Notice board, town crier, letters of invitation, the calendar; a travelling fighter writes in and travels to attend (TestTournamentRunsForReal, TestTournamentPlayerBouts, TestTournamentVillagersAndCrowd) |
+| LIFE | 54. Tournament registration | Done | Tested | From the organiser or the notice board's Competitions page: date, place, eligibility, fee, rules, prize, places taken, your status; withdrawal (TestTournamentRunsForReal, TestTournamentPlayerBouts, TestTournamentVillagersAndCrowd) |
+| LIFE | 55. Genuine tournament brackets | Done | Tested | Real drawn brackets with byes, called matches, results and how they ended, injuries, withdrawals, walkovers, forfeits and disqualifications; nobody's predetermined (TestTournamentRunsForReal, TestTournamentPlayerBouts, TestTournamentVillagersAndCrowd) |
+| LIFE | 56. Prize funding | Done | Tested | Every purse is the fees actually paid plus the organiser's own coins: the Bouts, the contests, your own competitions, the derby (Wen's purse) and the festival contests (a morning collection in the judge's hat). Prize items come off shop shelves, there are titles, and the Bouts bring the offer of a place in the Wardens; nothing comes from nowhere (TestTournamentRunsForReal, TestOrganiseYourOwn) |
+| LIFE | 57. Winning and losing | Done | Functional | Champions are proud; losers are disappointed, congratulate the winner graciously or hold a grudge; the determined train afterwards; defeat doesn't make anyone hostile |
+| LIFE | 58. Recurring tournaments | Done | Functional | Annual competitions; the Roll of champions in the yard lists every year's winners; the chronicle remembers; older villagers have heard; past entrants come back |
+| LIFE | 59. Tournament social life | Partial | Partially implemented | Entrants practise together and pass techniques on, eat together at the Kettle on the eve, lodge together there if from away, talk about the opposition, and become friends or rivals; planning journeys together not yet |
+| | **VOLUME VII — COMPLETE CHARACTER CREATION AND CHILDHOOD** | | | |
+| LIFE | 60. Starting circumstances | Partial | Partially implemented | Child, youth, a small child (about four, with infancy already behind them), adult, one of the existing villagers, a custom character, and Randomise across them all; age-dependent play. A literal newborn start isn't offered (TestChildhoodStart, TestChildDays, TestGrowingUp, TestBecomeAVillager) |
+| LIFE | 61. Birth circumstances | Partial | Partially implemented | Born into one of the valley's real households: farming, smithing, fishing, the inn and so on, whichever couples live there; royal, underground, caravan and island births need places that can't be walked to yet |
+| LIFE | 62. Childhood gameplay | Partial | Partially implemented | Play with other children, lessons at the Archive, chores and meals with your family, hobbies that add up, friends, and exploring the village; travelling with caregivers not yet (TestChildhoodStart, TestChildDays, TestGrowingUp, TestBecomeAVillager) |
+| LIFE | 63. Growing independence | Done | Tested | Capabilities come gradually: steel weapons at twelve (ten for a strong child), ale, a rented room, the Wardens and the Bouts at sixteen, property once grown, courting at eighteen; a child's look changes when they come of age (TestChildhoodStart, TestChildDays, TestGrowingUp, TestBecomeAVillager) |
+| LIFE | 64. Family ambitions | Done | Tested | Parents' hopes and ways of bringing up children; real spending on books, sword teachers and Mira's lessons, for villagers' children and for you; children (you included) form their own ambitions and may choose against their parents' hopes (TestParentsHopesAndChildrensLeanings, TestGrowingUp) |
+| | **VOLUME VIII — TIME MANAGEMENT AND LONG-TERM LIFE** | | | |
+| LIFE | 65. Normal time controls | Done | Tested | Normal time, the pause menu, sleep, waiting (on a seat or standing), double and four-times speed, and extended training, study, fishing, gardening and lessons over days; all of it separate from SIN's simulation speed (TestFastForward, TestPassTimeInterruptions, TestLongTermRoutine) |
+| LIFE | 66. Safe acceleration | Done | Tested | Speeding up and passing time both run the full world simulation step by step, so people work, travel, learn, age and form relationships, and nothing is skipped (TestFastForward, TestPassTimeInterruptions, TestLongTermRoutine) |
+| LIFE | 67. Interrupt conditions | Done | Tested | Danger; appointments, competitions you're in and the tax falling due; visitors; falling ill or getting hurt; births, deaths and weddings in the family; running out of food and money; the routine finishing. Each can be turned off in the Time menu (TestFastForward, TestPassTimeInterruptions, TestLongTermRoutine) |
+| LIFE | 68. Long-term routines | Partial | Partially implemented | Practising at the yard, studying a tongue at the Archive, fishing, tending your garden and going to lessons, with meals (your own or bought), drink, washing, the privy and sleep all kept up, and obligations interrupting; working a trade or running a tavern not yet (TestLongTermRoutine) |
+| LIFE | 69. Calendar accessibility | Done | Functional | The calendar shows the day, month, weekday, year and season, with birthdays, meetings, festivals, competitions, market days and the tax; month and weekday names are the valley's own |
+| | **VOLUME IX — COMPLETE COMBAT AND MARTIAL DISCIPLINES** | | | |
+| LIFE | 70. Ordinary combat must feel satisfying | Done | Tested | Combos and heavy charged blows, blocking and timed parries, dodge rolls with invulnerable frames, switching weapons from the hotbar, stamina, weapon-dependent movement, hit-stop, shake, sparks, knockback and staggers; timing and style matter as well as numbers (TestArchery) |
+| LIFE | 71. Weapon categories | Done | Tested | Swords, greatswords, spears, staffs, shields, daggers, axes, war hammers, clubs, bows and crossbows (now with real arrows), practice swords and fists, each with its own reach, speed, knockback and handling on the move; unarmed styles (TestArchery) |
+| LIFE | 72. Learnable martial styles | Done | Tested | Original styles with founders, masters, techniques learned by level, teaching and trust, students surpassing teachers, styles lost when no one knows them, treatises, and techniques of one's own passed on (TestInventedTechniques) |
+| LIFE | 73. Practice and sparring | Done | Tested | Practice swords, training posts and the yard's dummies, sparring to a yield, the Bouts with wooden swords, and the Time menu's days at the yard (TestTournamentPlayerBouts, TestLongTermRoutine) |
+| LIFE | 74. Inventing martial techniques | Done | Tested | Advanced practitioners (you and the valley's masters) make named techniques from real combat effects only (a guard, a step, a cut, a heavy blow, a turn); they're taught, written in journals, learned from the page, passed down, and lost with the last who knows them unless written (TestInventedTechniques) |
+| LIFE | 75. Combat self-preservation | Done | Tested | Victims run unless brave and whole; villagers fighting you yield when badly hurt; anyone hurt by a beast backs off; Wardens fall back near the end; striking the yielded is cruelty; brawls come only from drink and grudges, and quarrels stay words (TestCombatSelfPreservation) |
+| | **VOLUME X — ECONOMIC DEVELOPMENT** | | | |
+| LIFE | 76. Regional resources | Done | Tested | Each town's land gives its own goods (timber, ore, fish, grain, furs, salt, wine, spice); towns make cloth and tools; what's made, used and stored sets prices and shapes prosperity (TestRealmTrade, TestRealmEconomyHoldsUp) |
+| LIFE | 77. Trade routes | Done | Tested | Merchants with their own coin buy real loads where goods are cheap, pay the road's costs for every day, cross borders at the exchange, risk wars and bandits, and sell where goods are dear; supplies really move (TestRealmTrade, TestRealmEconomyHoldsUp) |
+| LIFE | 78. Medieval finance | Partial | Partially implemented | Loans and deposits with Oswin; city banks lending to merchants, with bankruptcy for those who can't pay; your stake in a trade run as a partnership; each kingdom's coin and its exchange rate; inheritance. Auctions and buying land on credit aren't there yet (TestRealmTrade, TestRealmEconomyHoldsUp) |
+| LIFE | 79. Economic opportunities | Done | Tested | Where a good stays dear for long, people set up to make it if the land or the town allows; shut trades in the valley are taken on by people with savings; mining towns draw food in by trade (TestRealmTrade, TestRealmEconomyHoldsUp) |
+| LIFE | 80. Economic decline and recovery | Done | Tested | Mines run out and their towns turn to other work or lose people to thriving towns; storms wreck harbours, which are mended; wars drain kingdoms and peace mends them; tested over thirty years in two worlds without collapse (TestRealmTrade, TestRealmEconomyHoldsUp) |
+| | **VOLUME XI — CONTINENTAL TRANSPORTATION** | | | |
+| LIFE | 81. Paid transportation | Partial | Partially implemented | Merchant caravans, carriers' wagons, coaches and passenger ships with operators, fares and schedules; your own horse and pack mule in the valley. Ferries, guides and magical passage aren't there yet (TestJourneyToKingsbridgeAndBack) |
+| LIFE | 82. Purchasing passage | Done | Tested | Operators tell you the destinations, departure day and hour, fares, seats left and how long it takes; a booking holds a real seat and pays the operator; the other passengers are real people (TestJourneyToKingsbridgeAndBack) |
+| LIFE | 83. Life during journeys | Done | Tested | Days on the road, with the world going on: talking with fellow travellers (who remember you and can be visited at home later), eating, reading, watching the country, dice, fishing by the water, and sleeping at inns or camps (TestJourneyToKingsbridgeAndBack) |
+| LIFE | 84. Roadside infrastructure | Partial | Partially implemented | Campsites, wells, guide posts, inns, stables and roadside markets grow along roads as the traffic of journeys and trade runs builds up; you stop at them on the road. They can't be walked yet, and there are no ferry stations (TestRoadsideGrows) |
+| LIFE | 85. Travel disruptions | Done | Tested | Snow in winter, gales for ships, broken wheels and roads closed by war hold journeys up by days; most arrive (TestJourneyToKingsbridgeAndBack) |
+| | **VOLUME XII — ACTUAL WORLD HISTORY AND RECORD KEEPING** | | | |
+| LIFE | 86. Pre-existing simulated history | Partial | Partially implemented | Before play the realm is really simulated for 30, 100 or 300 years (your choice, by how long you'll wait): successions, wars, plagues, sackings, abandonments, new hamlets, guilds, companies, colosseums, markets and bankruptcies, all dated and in the chronicle; deep history before that is generated. The village's own families, buildings, knowledge, wildlife and environment aren't simulated in advance yet (TestPrehistoryAndRecords) |
+| LIFE | 87. Historical records | Partial | Partially implemented | Journals, the family page, the chronicle, the parish register of births, marriages and deaths, maps every ten years, war musters, the roll of champions, the census, the companies' deeds, the bestiary and wildlife log, all from real events; no academy or magical-research records (TestPrehistoryAndRecords) |
+| LIFE | 88. Historical maps | Done | Tested | Mapmakers record the realm every ten years, as far as their knowledge reaches; any two can be compared for kingdoms, towns, abandonments, changes of hands and roads with inns (TestPrehistoryAndRecords) |
+| LIFE | 89. Lost historical knowledge | Partial | Partially implemented | The Archive's books wear and are lost (fast without a keeper); styles and techniques die with the last who knows them; the chronicle (SIN's view) keeps what people may have lost. Libraries don't close yet (TestPrehistoryAndRecords) |
+| LIFE | 90. Historical investigation | Done | Tested | At the Archive you can look into your family name, your home, Thistledown, your fighting style, your magic, the chapel's faith and what you've inherited, from real records; some questions have no answer (TestPrehistoryAndRecords) |
+| | **VOLUME XIII — MEDICINE AND HEALTHCARE** | | | |
+| LIFE | 91. Regional illness variation | Done | Tested | Fevers (fever, wasting fever, the marsh fever caught in marsh and jungle towns and relapsing, the frost cough of the cold lands in winter, sun-sickness in the hot lands in summer), infections (festering wounds), allergies (hay fever in spring), parasites (worms from raw meat), dental problems (toothache; the smith pulls it), chronic conditions (aching joints in the old, eased never cured), injuries (wounds, bleeding, breaks), a mild sickness of early pregnancy, and animal illnesses (foot-rot, the scour, the pip, scaly leg) (TestIllnessKinds, TestLivestockIllness) |
+| LIFE | 92. Physicians | Done | Tested | Healers of differing knowledge (Elsie, Brother Aldo, the scholar; towns by their care) examine you, consult their books (and know it after), give game-defined treatments (cleaning wounds, purges, willow bark, herbs, tooth-pulling) for fees, grow with practice, and look in on you daily; you can learn healing yourself (TestHealersExamineAndTreat) |
+| LIFE | 93. Healthcare institutions | Partial | Partially implemented | Herbalist practice (Elsie's), sick beds at the chapel as a village work (timber, cloth, herbs, bandages); across the realm herbalists' practices, infirmaries, hospitals and physicians' schools that need real healers, prosperity, a school's knowledge and the crown's money, and ease outbreaks. No hospital or school inside the valley, no recovery shelters for travellers yet (TestInfirmaryAndCare, TestRealmHealthcare) |
+| LIFE | 94. Recovery takes time | Done | Tested | Illnesses run for days to a season and festering wounds worsen untreated; the very ill lie in the chapel's sick beds; friends visit and bring food; a sick keeper's counter is minded by the household or a hired neighbour (TestInfirmaryAndCare) |
+| LIFE | 95. Disease balancing | Done | Tested | Most of the troubles are mild and curable; great fevers are rare and eased by sanitation and care; the village boils its water after the flux, towns that suffered build infirmaries sooner, and sanitation works improve with wealth (TestFluxLesson, TestRealmHealthcare) |
+| | **VOLUME XIV — LONG-TERM ENVIRONMENTAL CHANGE** | | | |
+| LIFE | 96. Dynamic geography | Done | Tested | In the valley: floods and great floods, a river bank that moves, droughts, regrowth over untended fields, tired soil and hard winters. Across the realm: floods, rivers changing course, coastal erosion, regional droughts, landslides, avalanches, eruptions, earthquakes, tired soil, severe winters and forest over abandoned places, each only where the land allows (TestSoilTiresAndRests, TestDroughtAndCistern, TestHardWinterAndWoodshed, TestGreatFloodMovesTheRiver, TestFieldsGoWild, TestRealmEnvironment) |
+| LIFE | 97. Permanent environmental consequences | Done | Tested | The scoured meadow stays river; scrub and young trees stay; a moved river takes the ford and shuts the roads until a bridge is built; landslides and avalanches shut roads (holding up passages, trade and travellers) until cleared; ash buries land for good; a town that loses ground moves inland; forest covers abandoned fields; nothing resets (TestGreatFloodMovesTheRiver, TestFieldsGoWild, TestRealmEnvironment, TestRoadsShut) |
+| LIFE | 98. Community adaptation | Done | Tested | Repairs after damage, then building against the next time: levees, raised houses, sea walls, cisterns, storehouses, braced timber, roads cut round slopes, resting fields, moving inland. In the valley, Gil's rotation and the cistern, woodshed and flood bank works, which hard times put first (TestSoilTiresAndRests, TestDroughtAndCistern, TestHardWinterAndWoodshed, TestGreatFloodMovesTheRiver, TestRealmEnvironment) |
+| LIFE | 99. Natural disaster rarity | Done | Tested | Every hazard has fixed odds by day, season and land, or by the year itself; nothing builds up over quiet years; most places come through a century (TestRealmEnvironment) |
+| | **VOLUME XV — POLITICS, LAND AND FOUNDING CIVILISATIONS** | | | |
+| LIFE | 100. Political freedom | Partial | Partially implemented | From real systems: the village moot elects the elder and councillors (NPCs or you), the council names the captain of the watch, the elder judges quarrels; landowners by purchase, lease and inheritance; the priest leads the chapel; kingdoms' rulers by succession, election, conclave or council; governors by custom or a charter's election; envoys negotiate; founders of new places, you among them. You can't yet become a governor, ruler, military or religious leader, or judge abroad (TestVillageMoot, TestElderBusiness, TestRealmPolitics, TestPlayerFoundsAPlace) |
+| LIFE | 101. Government variation | Done | Tested | Monarchies, principalities, theocracies, merchant leagues with elected speakers, clanholds whose chiefs sit in council, councils of the realm and regencies; the village's elected moot; chartered towns electing mayors; free towns governing themselves; land held of the crown, as fiefs, leased from temples, freehold or in common; governments change with circumstances (TestRealmPolitics) |
+| LIFE | 102. Founding communities | Done | Tested | Foundings go through land, tools and timber, shelters, water and fields, organised work, agreed rules, families and a road, at a pace set by hands, means and the season, and can fail; NPC crowns send settlers, and you can found one abroad by the land's custom, funding it, recruiting families and working on site; nothing appears complete when named (TestRealmPolitics, TestPlayerFoundsAPlace) |
+| LIFE | 103. Land ownership | Partial | Partially implemented | Surveyed plots with boundary stakes, sold or leased by the season (lapsing if unpaid) and inherited; the village common and allotment held in common; leave to build on the common; quarrels between neighbours over boundaries and grazing judged by the elder; land customs differing by kingdom. Your own land can't yet be disputed or let to others (TestLandAndLeave, TestElderBusiness) |
+| LIFE | 104. Peaceful political development | Done | Tested | Treaties after every war keeping the peace for five years, trade agreements lifting border tolls, roads and bridges built together, alliances that deter attack, law changes with effects, peaceful unions of allied crowns, and kingdoms divided between heirs, all through named envoys; agreements warm relations over time (TestRealmPolitics, TestUnionAndPartition) |
+| | **VOLUME XVI — MASSIVE EXPEDITIONS** | | | |
+| LIFE | 105. Large expedition organisation | Done | Tested | Adventurers, warriors, researchers, cartographers, physicians, cooks, guides, interpreters, labourers, animal handlers and merchants, each doing real work (fighting, route-finding, charting, understanding ruins, healing, stretching food, speaking to strangers, building camp, keeping animals, trading); cities' colleges send full companies (TestExpeditionGoesAndReturns, TestExpeditionRolesMatter, TestCampsAndRealmExpeditions, TestExpeditionAlong) |
+| LIFE | 106. Expedition logistics | Done | Tested | Food and water per person per day (water refilled in wet country), tents, tools, medicine, pack animals for the load, wages paid up front, a guide or map for long roads, carrier pigeons for letters; the planner refuses a small or ill-found company, far beyond a passage booking (TestExpeditionGoesAndReturns, TestExpeditionRolesMatter, TestCampsAndRealmExpeditions, TestExpeditionAlong) |
+| LIFE | 107. Base camps | Done | Tested | Camps raised at the goal grow shelters, a store, an animal pen and a workshop by labourers' work, persist on the map for later companies, and with keepers become foundings that grow into settlements (TestExpeditionGoesAndReturns, TestExpeditionRolesMatter, TestCampsAndRealmExpeditions, TestExpeditionAlong) |
+| LIFE | 108. Expedition discoveries | Done | Tested | Uncharted land charted, unknown settlements (through their tongue), the beasts of each country, Dominion ruins and their inscriptions' forgotten history, the great lake, the high peaks, the ash-cone and the Hollowed land, all from the generated world and its history (TestExpeditionGoesAndReturns, TestExpeditionRolesMatter, TestCampsAndRealmExpeditions, TestExpeditionAlong) |
+| LIFE | 109. Independent expedition lives | Partial | Partially implemented | Members come home, settle in a town they found (where you can meet them), stay to keep a camp, join an adventuring company, or die and are mourned; their lives go on in the realm. Changing trade or marrying abroad isn't modelled yet (TestExpeditionGoesAndReturns, TestExpeditionRolesMatter, TestCampsAndRealmExpeditions, TestExpeditionAlong) |
+| | **VOLUME XVII — RELIGION, MYTHOLOGY AND WORLDVIEWS** | | | |
+| LIFE | 110. Religious diversity | Done | Tested | Five original faiths (the Dawn, the Seven Threads, the Ancestor-fires, the Quiet Way, the Ember Penance) grown from the world's history and peoples, kept by different kingdoms and races; individuals devout, observant, uncertain, sceptical or uninterested (TestFaithsAndBelievers) |
+| LIFE | 111. Religious institutions | Partial | Partially implemented | The Chapel of the Dawn with its services, ceremonies (weddings, funerals, namings), alms box and dole for the hungry; the wayside shrine; pilgrimages by villagers and you to holy cities; five scriptures in the Archive; temples, monasteries, schools and almshouses across the realm founded by members' gifts and closed when they fail. The other faiths have no houses or ceremonies inside the valley yet (TestReligiousInstitutions, TestRestdayService) |
+| LIFE | 112. Myths may originate from real events | Done | Tested | Tales generated from the world's real history (relic-weavers become the Loom-Mother's children, the Burning the Long Night and the Wound, the Hollowing the Thin Place, the great lake the Mirror) that grow over generations; the chronicle is never changed and the Archive sets each tale beside the record (TestMythsFromHistory) |
+| LIFE | 113. Changing beliefs | Done | Tested | Marriage to a devout believer of another faith, devout friends, grief, doubt, and what's seen on expeditions change villagers' faith and devotion; people give up faith and find it; you can take up a faith (TestBeliefsChange) |
+| | **VOLUME XVIII — DEEPER ECOLOGICAL SYSTEMS** | | | |
+| LIFE | 114. Small wildlife diversity | Partial | Partially implemented | Frogs, toads, common lizards, snails and slugs, red squirrels and beavers as counted populations by habitat and season, beside the valley's individual hedgehogs, voles and the mice of the food web; the far realm's beasts by country. No primates or far-country small life as populations yet (TestSmallLifePopulations) |
+| LIFE | 115. Insects | Done | Tested | Butterflies, wild bumblebees, moths, ants, beetles, dragonflies, aphids and caterpillars as efficient counted populations region by region, growing in season, dying back to eggs in winter, eating and eaten; the eight insects you can net besides (TestSmallLifePopulations, TestInsects) |
+| LIFE | 116. Animal engineering | Done | Tested | Beavers dam brooks into ponds that stay (and change the habitat); ants raise anthills in the meadows; birds build nests and mammals dig warrens, earths and dens (TestBeaversAndAnthills) |
+| LIFE | 117. Hibernation and seasonal behaviour | Done | Tested | Frogs, toads, lizards, snails and ants sleep through winter, insects overwinter as eggs and pupae, hedgehogs hibernate and ducks migrate in the individual ecology, and food and weather drive their numbers (TestSmallLifePopulations) |
+| LIFE | 118. Pollination and seed dispersal | Done | Tested | Pollinators set the garden fruit and the apple crop; squirrels, mice and birds carry seed to felled stumps, so regrowth follows them; feeding, predation and competition for the same insects and seeds; beetles and ants help soil recover (TestPollinationAndSeedRain) |
+| LIFE | 119. Marine ecosystems | Done | Tested | Seas in stretches with herring, cod, seals, dolphins, sharks, great whales, seabirds, shellfish beds and warm-water reefs that shelter the fish; eating and eaten, fished by coast towns whose catch follows the shoals, whaling and sealing by some peoples, roaming between stretches, and extinction for good (TestSeas) |
+| | **VOLUME XIX — JUSTICE, CONSEQUENCES AND REINTEGRATION** | | | |
+| LIFE | 120. Meaningful legal institutions | Done | Tested | Wardens as guards and investigators, the elder and the crown's magistrate as judges, advocates (a respected friend, or you), the gaoler who keeps the cells, bounty hunters at the worst notoriety, and governors and officials in the realm (TestWardensBringCaseToHearing, TestEvidenceAndAdvocates) |
+| LIFE | 121. Evidence and uncertainty | Done | Tested | Cases are built from the clues the Wardens actually gather from witnesses and traces; they bring a case only when it fits one person, otherwise it goes cold; judges weigh evidence, confession, record and advocacy, and dismiss weak cases (TestWardensBringCaseToHearing, TestEvidenceAndAdvocates) |
+| LIFE | 122. Legal outcomes | Done | Tested | Dismissal, fines, compensation as a debt, days in the cells with release, pardons (by the judge, by you as elder, at the spring moot, and on petition), apology before the village as reconciliation, and banishment over the hills as the valley's custom for the thrice-caught (TestElderRulesAndPardons, TestLifeAfterPunishment) |
+| LIFE | 123. Life after punishment | Done | Tested | Paid work in the fields for those who stole from hunger, debts repaid and forgiven, trust recovering day by day, moving away when shunned, records spent after two years so they can stand at the moot, and villagers saying it's behind them; the same for you through amends, making good and pardons (TestLifeAfterPunishment, TestElderRulesAndPardons) |
+| | **VOLUME XX — INVENTION AND CREATIVE FREEDOM** | | | |
+| LIFE | 124. Supported original inventions | Done | Tested | Recipes (bakes), meals (dishes), beverages, clothing, furniture, building plans, martial techniques, compatible weaves of the inventor's own magic, medicines, songs, board games, dances and tools, each built from existing mechanics (craft recipes, items, looks, weapons, prefabs, spell cost and power, the synth, a real rules engine), by you and by the valley's cooks, bakers, herbalists, smiths, woodcutters, bards, children, scholars and farmers (TestInventADish, TestInventionsSaveAndUse, TestSongsAndBoardGames, TestWeaveOfYourOwn, TestNPCInventorsDemonstrate, TestInventADance) |
+| LIFE | 125. Personal authorship | Done | Tested | Every invention and technique records its inventor, date, place, required knowledge, development history session by session, original name, later modifications and everyone who learnt it, when and how; shown in the journal's Inventions page (TestInventADish) |
+| LIFE | 126. Sharing inventions | Done | Tested | Teachers (both ways in talk), journals and the Archive's books, apprenticeship, family and workmates, trade along the realm's passages, travel and moving away, demonstrations (yours, and announced showings by the valley's inventors), bards playing and games played; significance once eight know it or three places do (TestSharingInventions, TestNPCInventorsDemonstrate) |
+| LIFE | 127. Invented traditions | Done | Tested | A season after reaching a place, recipes, dances, songs, games, designs and fighting techniques may become that place's own version, with Parent and Region kept and the lineage shown; versions return with the caravan master; you can make your own version of anything you know (TestSharingInventions, TestInventADance) |
+| LIFE | 128. Permanent setting restrictions | Done | Tested | Inventions can only recombine existing medieval mechanics within bounds (fixed ingredient, dye, finish, head, weave, plan, dance and rule choices); names containing anything out of its time are refused (TestInventADish) |
+| | **VOLUME XXI — SOUND, MOVEMENT AND VISUAL IMMERSION** | | | |
+| LIFE | 129. Actual environmental sound | Done | Tested | Positional sounds from real activity: footsteps by surface (you and villagers), rain, wind and leaves, river and water, birds and wildlife calls, hooves and whinnies, fires, doors, the anvil, saw and plane, music from whoever's playing, bells, market talk, builders' hammering, the stove's sizzle, ship creaks and waves (TestSoundsFromActivity) |
+| LIFE | 130. Environmental acoustics | Done | Tested | Open fields, forests, houses, taverns, caves, stone halls, ships and rocky passes shape every positional sound (echo, room ring, distance dulling); caves and crags echo; sound from beyond a wall is low-passed and quietened (TestPlacesSoundLikeThemselves) |
+| LIFE | 131. Quiet environments | Done | Tested | Music only from someone actually playing; the score plays in sessions with long rests; silence in a sleeping house at night and deep in the woods away from people; just the room's talk at the Kettle when no one plays (TestMusicAndQuiet) |
+| LIFE | 132. Movement animations | Partial | Partially implemented | Walking and running frames follow distance; anyone moving is shown walking (no sliding); new swimming, riding (with the horse's gait), jumping, climbing and cooking animations; station-appropriate work; existing sitting, sleeping, eating, drinking, fishing, sweeping, building, dancing, combat and emotes. Further refinement of each motion remains (TestMovementShowsAsItHappens) |
+| LIFE | 133. Physical interaction alignment | Partial | Partially implemented | Every seat and bed puts its sitter at the spot, facing its way, drawn seated; riders sit by the horse's size; carried things drawn in hand; you face the station you work at. Ladders and doors aren't animated (TestSeatsAreOccupied) |
+| LIFE | 134. Environmental quality | Partial | Partially implemented | Replaced crude art: wheat (was a dark block), cabbages, bean poles, round tables, crates, hay bales, and the charcoal heap (was a hay bale). Replacing remaining simple props is ongoing (TestBetterPropArt) |
+| | **VOLUME XXII — ADDITIONAL SMALL IMMERSIVE MECHANICS** | | | |
+| LIFE | 135. Getting wet | Partial | Partially implemented | Rain and swimming soak your clothes (a hood and cloak help, shelter keeps it off); wet makes the cold worse; drying is slow outside, quicker indoors and in sun, fastest by a fire (TestSmallThings); tools and villagers don't get wet yet |
+| LIFE | 136. Mud and dirt | Done | Tested | Mud on boots after rain, lower hygiene, muddy prints outdoors and on floors, lasting floor dirt (saved) that householders object to and sweep, and a broom (TestMudAndBrooms) |
+| LIFE | 137. Sneezing and coughing | Done | Tested | From smoke, sweeping dust, spring pollen for the allergic, and illness; others bless you; rate-limited (TestSmallThings) |
+| LIFE | 138. Hiccups | Done | Tested | Sometimes after a drink, for player and tipsy villagers; people are amused or annoyed (TestSmallThings) |
+| LIFE | 139. Stomach sounds | Done | Tested | Hungry people's stomachs growl; a generous neighbour with food shares it (TestSmallThings) |
+| LIFE | 140. Fatigue expressions | Done | Functional | Yawning, stretching, slower walking when worn out, ending conversations when exhausted |
+| LIFE | 141. Sitting anywhere appropriate | Done | Tested | Sit on grass, sand, stumps, rocks, steps or floors from the Body shelf; it goes when you stand (TestSmallThings) |
+| LIFE | 142. Lying down | Done | Tested | Lie down outdoors to rest or sleep rough, colder and harder than bedding, weather and danger mattering (TestSmallThings) |
+| LIFE | 143. Looking at the sky | Done | Tested | The hour, sunrise and sunset, cloud, rain, snow and storms, the moon's phase, stars and original constellations; no meteorites or anything from beyond (TestSmallThings) |
+| LIFE | 144. Personal humming and whistling | Done | Tested | Cheerful villagers hum or whistle their own favourite tune from the valley's songs as they walk or work (TestSmallThings) |
+| LIFE | 145. Dropping held possessions | Done | Tested | Put things down from the pack (X); they lie as themselves where left, saved, until picked up; a knock-down may make you drop your weapon (TestSharingThings) |
+| LIFE | 146. Lending possessions | Partial | Partially implemented | Tools, books, instruments, toys and coins lent and borrowed with a due day, returns, lateness by character, and broken promises remembered (saved; TestSharingThings); horses, clothing and villager-to-villager lending not yet |
+| LIFE | 147. Sharing meals | Done | Tested | Share a meal: the food is split, both are fed, they may decline if full or it's a food they dislike (TestSharingThings) |
+| LIFE | 148. Tasting food | Done | Tested | The first taste of each food tells you whether you love it, dislike it or don't mind; loved food goes down better (TestSharingThings) |
+| LIFE | 149. Looking through books together | Done | Tested | Read a book with someone learned, who explains an unfamiliar word and teaches you a little lore (TestSharingThings) |
+| LIFE | 150. Personal favourite places | Done | Tested | Fishing spots, benches, the tavern, the archive, the chapel, beaches, viewpoints and clearings, chosen by role and nature, visited of their own accord and talked about (TestPlacesSeasonsAndQuarrels) |
+| LIFE | 151. Seasonal habits | Done | Tested | A loved and a disliked season per person, with reasons, shaping mood and conversation (TestPlacesSeasonsAndQuarrels) |
+| LIFE | 152. Avoiding unpleasant conditions | Done | Tested | Sheltering from rain, stepping out of smoke, away from muck and carcasses, and the shy leaving a crowded tavern (TestPlacesSeasonsAndQuarrels) |
+| LIFE | 153. Looking for shade | Done | Functional | People rest in the shade in the heat, the shade cools you, and animals now find shade near where they keep |
+| LIFE | 154. Warming beside fires | Done | Tested | In the cold villagers go and warm themselves at a fire or hearth; fires warm and dry the player (TestPlacesSeasonsAndQuarrels, TestSmallThings) |
+| LIFE | 155. Remembering everyday preferences | Partial | Partially implemented | Friends remember the favourite food you tell them and bring it as a gift (TestSharingThings); sleeping arrangements, animals and disliked activities not yet |
+| LIFE | 156. Small disagreements | Done | Tested | Household quarrels about windows, meals, tidiness (likelier with a muddy floor), spending, noise, travel plans and chores, overheard and made up (TestPlacesSeasonsAndQuarrels) |
+| | **VOLUME XXIII — PERSONAL JOURNAL AND LIFE RECORDS** | | | |
+| LIFE | 157. Complete personal journal | Done | Tested | Seventeen journal pages including Memories, Family, People, Calendar (appointments), Places (exploration), Bestiary (wildlife), Skills (occupations, education, tongues, dances), Arts (magic and fighting styles), Money (finances), Chronicle (historical discoveries) and Notes (TestJournalsAndDiaries) |
+| LIFE | 158. Personal memory boundaries | Partial | Partially implemented | Pages show only what this character has found, been told or read; an heir inherits the family's codex and lore, which is meant as family knowledge but goes further than strict memory |
+| LIFE | 159. Writing physical journals | Done | Tested | Blank journals sold by Oswin or bound at a workbench; the player writes dated entries; lettered villagers keep diaries of memorable days (TestJournalsAndDiaries) |
+| LIFE | 160. Journals survive death | Partial | Partially implemented | Journals pass to heirs, go to the Archive on a new life or when given to Mira, are found among the dead's things, keep their author and words, and are saved; selling them and discovery in ruins centuries later not yet |
+| LIFE | 161. Appointments and reminders | Done | Tested | Arranged meetings on the calendar, with birthdays, ceremonies, festivals, market days and taxes; a reminder an hour before (TestJournalsAndDiaries) |
+| | **VOLUME XXIV — DEATH AND GENERATIONAL CONTINUATION** | | | |
+| LIFE | 162. Death does not end the world | Done | Tested | Death keeps the world whole: grave, chronicle, a legacy record, the estate settled by custom, and everything the life touched left in place (TestBecomeAnyone, TestDeathAndSuccession) |
+| LIFE | 163. Selecting a new life | Done | Tested | Go on as a grown child (with the estate), any descendant, family (spouse, siblings, parents, kin), a companion or close friend, anyone in the valley, a child born into a household after its first years, or a newcomer; or after 30 to 1000 years (TestBecomeAnyone, TestBornIntoTheValley, TestReturningCenturiesLater) |
+| LIFE | 164. Independent knowledge | Done | Tested | The new life has its own skills (from its trade and years), gift and magic, family, friends and memories (everyone's relationships with them are theirs), and knows only the people they know; nothing learned before carries over (TestBecomeAnyone) |
+| LIFE | 165. Legacy | Done | Tested | Buildings and land, family, trade shares, journals, techniques and inventions with their records, the moot's bylaws and founded towns, the legacy's reputation as remembered or legend, and belongings to the heir; found again by visiting, reading, asking villagers about the past and the grave (TestBecomeAnyone, TestReturningCenturiesLater) |
+| LIFE | 166. Returning centuries later | Done | Tested | Come back after a generation, a century, three or a thousand years: the valley's people live, marry, have children and die; newcomers settle; the realm runs; knowledge passes or is lost; your home stands with whoever lives there; a founded town may have grown or become a kingdom; you're remembered, told of wrongly, or forgotten (TestReturningCenturiesLater) |
+| | **VOLUME XXV — WORLD GENERATION SETTINGS** | | | |
+| LIFE | 167. World creation interface | Done | Tested | Creation offers seed, realm size (compact, standard, vast), history length, peoples, population, general difficulty (survival), magic, disasters, temper and simulation detail, besides the beginning; all change the world and are saved with it (TestWorldConditions) |
+| LIFE | 168. Default balanced world | Done | Tested | The default is peaceful-leaning, ordinary lives, sustaining ecology, rare magic, many peoples, sensible self-preservation, uncommon disasters and history that makes itself; every default is the setting the rest of the tests run under (TestWorldConditions) |
+| LIFE | 169. Alternative world conditions | Done | Tested | Peaceful and harsh temper, rare and frequent disasters, common magic; a harsh world's villagers still flee danger as before (TestWorldConditions) |
+| LIFE | 170. Unique worlds | Partial | Partially implemented | Seeds give different realm geography, settlements, rulers and dynasties, political history, mine reserves, guilds, chronicle, relic hiding places and gifted villagers. The valley's founding households are the same authored cast in every world, so its families differ only by what happens to them (TestUniqueWorlds) |
+| LIFE | 171. Actual supported scale | Done | Tested | SCALE.md: measured valley and realm sizes for each option, populations, history generation times (30, 100, 300 years), the cost of a game day, a century passing and save sizes, on a stated machine, with what isn't claimed (TestMeasuredScale) |
+| | **VOLUME XXVI — PERFORMANCE AND TECHNICAL INTEGRITY** | | | |
+| LIFE | 172. Simulation levels | Done | Tested | Near you: every tick, full movement, physics, animation, talk and interaction; elsewhere on your map: every tick or every second (light detail); other maps: every fourth or eighth tick in coarse steps; the realm by events (trade runs, works, wars, births, deaths, news) day by day; the far country's ecology as records (TestSimulationLevels) |
+| LIFE | 173. Distant simulation remains genuine | Done | Tested | Distant villagers are the same actors with their memories, needs and work, never respawned; realm settlements keep their state; vanished wildlife leaves only when it has really gone (TestSimulationLevels) |
+| LIFE | 174. Shared action architecture | Partial | Partially implemented | Villagers act through one shared activity and step system (go, use, wait, with effects), and you and they share the same world functions for eating, crafting recipes, teaching and learning (inventions and techniques share one record and spread code), trading, travel and building. There's no single registry that every action passes through |
+| LIFE | 175. Efficient environmental simulation | Partial | Partially implemented | Weather per valley and per realm region, water as a flood plain, soil per field tile, crops and regrowth daily, small life as regional counts, food spoilage by store, household dirt per building, fences weathering; distant people coarse. Buildings themselves don't deteriorate yet |
+| LIFE | 176. Save persistence | Done | Tested | Ideas under way and building sites, tournaments, journals, needs, meetings, possessions, the dead, the chronicle, relationships, ambitions, inventions, hearings, debts, records, legacies and the world's conditions all saved and restored (TestSavePersistsEverything and the per-system save tests) |
+| LIFE | 177. Reliable controls | Done | Tested | Every new system has a way in: talk options (teach, learn, play, speak for, make amends, ask about the past), the journal's Inventions page, station menus, Village affairs, the death menu, world creation; tested (TestNewSystemsHaveEntryPoints) |
+| LIFE | 178. Accessibility | Done | Tested | Key rebinding, text size, high contrast, volumes, captions, colour-blind markers, reduced flashing and shaking, forgiving timing games, simple fishing, bodily-need frequency, optional first-time tips and a description of every setting (TestAccessibilityOptions) |
+| LIFE | 179. Keep development cohesive | Done | Functional | New work extends what exists (techniques share the inventions' record; justice builds on cases, crime and the cells; generations on succession and childhood; conditions on the existing settings), saves stay compatible (new fields optional, item slots outside the built-in range), and the full test suite runs before every commit |
+| | **VOLUME XXVII — SIN EXPANSION** | | | |
+| LIFE | 180. Preserve all previous SIN functions | Done | Tested | Every earlier SIN command is kept: the searchable people directory and /search, the new /magic users directory, teleport and reveal, possession and release, observation, history and the realm, rewind and realities, and administrative overlays (/overlay people, animals, owners, soil) (TestSinInspection, TestSinPossessionAndLifeViewer and the other SIN tests) |
+| LIFE | 181. Arena inspection | Done | Tested | /arena inspect (the ring, organisers, purses, entrants, the bracket, spectators and why they came, travelling fighters, the roll) and /arena realm (customs, grounds, colosseums, captives) (TestArenaSIN) |
+| LIFE | 182. Tournament administration | Done | Tested | /tourney create, enter, fund, start and foul, each marked as a SIN test wherever it shows (TestArenaSIN) |
+| LIFE | 183. Biological state inspection | Done | Tested | /body reads and sets anyone's needs, hygiene, bladder, bowels, wetness, warmth, health and illness; godmode and the other overrides unchanged (TestSinInspection) |
+| LIFE | 184. Crafting catalogue inspection | Done | Tested | /recipes: every recipe (with the world's inventions), materials, station, acquisition routes for each material (made, sold by, gathered, fished), what it really does, and known issues; the test requires none (TestSinInspection) |
+| LIFE | 185. Historical inspection | Done | Tested | /history search over people (living, dead, moved), past lives, governments, institutions, wars, buildings and owners, competitions, inventions, discoveries, disasters and environmental changes; /family for family lines (TestSinInspection) |
+| | **VOLUME XXVIII — MANDATORY END-TO-END VALIDATION** | | | |
+| LIFE | 186. Hand crafting progression test | Partial | Partially implemented | TestFromNothingByHand: empty pack to tools, timber, shelter, fire and water without SIN; food acquisition by hand-made rod not yet driven through the fishing minigame in the test |
+| LIFE | 187. Crafting dependency test | Done | Tested | TestHandCraftingHasNoDeadEnds closes over what the land gives and hand recipes and fails on any unreachable essential or tool |
+| LIFE | 188. Emote test | Done | Tested | Emotes have their own animations and, now, faces (tears, frowns, flushes, smiles, wide eyes); villagers react by who you are to them and what you did; a beckon brings a friend over, a handshake or a dance invitation is taken up or refused by real people (TestGestures, TestEmotesAndTouch, TestDancing; see docs/acceptance/04_emotions.png) |
+| LIFE | 189. Dancing test | Done | Tested | TestDancing: a villager starts a dance unprompted, willing people join, watchers learn, a partner teaches and remembers, a traveller's dance catches on, knowledge saved |
+| LIFE | 190. Biological needs test | Done | Tested | TestBodilyNeeds and TestFoulingAndMuck: privies, chamber pots, the wild, wrong places with real reactions, accidents and cleaning, fouling, muck |
+| LIFE | 191. Body looting test | Done | Tested | TestRemainsAndBelongings: a controlled death, real items, identities and quantities, ownership, theft and family reactions, return, burial and save |
+| LIFE | 192. Tournament test | Done | Tested | A real tournament from announcement to the roll: registration, scheduling, audience, results, legitimate prizes and records, with no SIN in it (TestTournamentRunsForReal, TestTournamentVillagersAndCrowd) |
+| LIFE | 193. Colosseum test | Partial | Partially implemented | The yard's ring is tested end to end, with competitors, an organiser, spectators, the purse and real bouts, and the fighters go back to their lives; a realm colosseum is tested being built, but it can't be visited |
+| LIFE | 194. Forced arena scenario test | Partial | Partially implemented | A controlled SIN captivity is held as news and freed by the realm's own workings; no imprisoned villager or player is put through it (TestArenaSIN) |
+| LIFE | 195. Childhood test | Done | Tested | A child's chores, meals, lessons, play, parents' ways and hopes, coming of age with their own ambitions, and a body that grows through three stages (TestChildDays, TestGrowingUp, TestParentsHopesAndChildrensLeanings, TestLessonsAndApprenticeships, TestChildrenGrowYearByYear) |
+| LIFE | 196. Time acceleration test | Done | Tested | Faster speeds, waiting and days-long routines through the ordinary time control; danger, meetings and family news interrupt; crops, animals and the chronicle go on; kept through save and load (TestFastForward, TestPassTimeInterruptions, TestLongTermRoutine, TestTimeSkipDevelopsAndPersists) |
+| LIFE | 197. Transportation test | Done | Tested | A seat bought and held on a real passage, departure on its day, real fellow passengers, days on the road that make you hungry and food eaten from your pack, arrival, and back; the rowboat on the river (TestJourneyToKingsbridgeAndBack, TestRowboat) |
+| LIFE | 198. Economic test | Partial | Partially implemented | Eight realm years with every market's goods accounted for exactly each day (made, used, sent, received), trade runs, dear goods and new workshops; mines run out and miners move (TestRegionalEconomyOverYears, TestRealmEconomyHoldsUp, TestStoreStockedByTrade). Money is not yet fully accounted: townsfolk pay merchants out of an abstract purse, and banks lend |
+| LIFE | 199. Historical generation test | Partial | Partially implemented | Worlds are made with a chosen number of years of realm history (rulers, wars, plague, foundings, guilds, maps every ten years) and a deep generated past; long runs keep family lines through the parish register (TestPrehistoryAndRecords, TestWorldHasADeepAndDifferentHistory). The valley's own founding families are still authored, not generated by the history |
+| LIFE | 200. Settlement founding test | Partial | Partially implemented | A crown's real families leave the capital, build in stages with its means, found a place with rules, a road and its crown over it, and it grows for decades; the player can do the same (TestNPCsFoundASettlement, TestPlayerFoundsAPlace). Realm towns are counted, not built house by house, so housing is a stage of the founding rather than buildings you can walk into |
+| LIFE | 201. Ecological test | Done | Tested | Every animal a record with parents and no respawning; predation, pollination and seed rain, migration, beavers and anthills changing the land, breeding, extinction that stays (TestEcoEveryAnimalHasParents, TestEcoNoRespawn, TestEcoExtinctionIsFinal, TestWolvesHunt, TestDeerRunFromWolves, TestPollinationAndSeedRain, TestGeeseMigrate, TestBeaversAndAnthills, TestEcoCenturyBalance) |
+| LIFE | 202. Generational continuation test | Done | Tested | A life lived and ended; going on as anyone, a child, a newcomer or someone born later; the estate, deeds, family, graves and the chronicle stay in the world (TestBecomeAnyone, TestDeathAndSuccession, TestReturningCenturiesLater, TestBornIntoTheValley) |
+| LIFE | 203. Gameplay accessibility audit | Done | Tested | 25 major features checked against the game itself: discovery, control, where every item comes from, a SIN-free test of the player and of the villagers, saving, and a real failure message (TestGameplayAccessibilityAudit). It found the lute couldn't be come by; it's now made at the workbench |
+| LIFE | 204. Graphical and audio acceptance | Partial | Partially implemented | Eleven scenes rendered in the engine and inspected (docs/acceptance, TestAcceptanceScenes); it found faces that showed no feeling (fixed). Still open from the inspection: sparsely furnished homes, a dance that's hard to read at the default zoom, emotion bodies that don't match the standing ones, a thin tournament crowd. No audio captured |
+| LIFE | 205. Long-term stability | Partial | Partially implemented | Multi-seed runs measured (TestLongTermStability, SCALE.md); they found and fixed a hang naming children, no courting in passed years, unburied dead, an unbounded learners' list, chronicle flooding and runaway realm growth. 10,000 years has not been run end to end |
+| LIFE | 206. Truthful completion register | Done | Functional | Every row of REQUIREMENTS.md has a level, Designed to Graphically complete, worked out cautiously from its status and test unless a row claims more |
 
 ## Requests sent in chat
 
-| § | Requirement | Status | Notes |
-|---|---|---|---|
-| CHAT-1 | Run for hours perfecting all prompts to the detail; add extra things the world needs; research similar games for missing mechanics | Ongoing | Continuous; this register is the checklist |
-| CHAT-2 | Never stop until everything is done | Ongoing |  |
-| CHAT-3 | Add a bestiary: see whether species are extinct; unlock entries when you discover them | Done | Bestiary journal tab: locked until seen, hunted, heard or a home found; standing from the real census including extinct (TestBestiary) |
-| CHAT-4 | Ecosystem naturally sustainable and balanced; extinction possible but healthy ecosystems don't routinely collapse; common species very hard to eliminate, rare and isolated ones vulnerable; run 100/500/1,000/10,000-year simulations over several seeds recording fluctuations, births, deaths, extinctions, food and recovery; fix unintended mass extinctions; no respawning, minimum populations, immortal pairs or secret regeneration | Done | ECOSYSTEM_REPORT.md: 6 seeds × 1,000 years and 2 seeds × 10,000 years, no extinctions, every crash recovered, no safeguards; six real flaws found and fixed in the biology; century check in the test suite |
-| CHAT-5 | Do everything in all the prompts; nothing ever sent may go unimplemented | Ongoing | This register |
-| CHAT-6 | Unrestricted emergent world habitation: NPCs settle anywhere (hermits, wanderers, refugees, nomads, settlers), build, dig shelters, treehouses, occupy caves, reclaim ruins; survivors of destroyed villages found new and underground communities; isolated families over generations, orphans, adoption, consanguinity with its consequences (non-graphic); every dwelling has a real history; nothing spawned on entry; persistent and simulated off-screen; possible without SIN; no two worlds alike | Partial | Hermits and the homeless leave to live apart (rare, from personality and circumstance), choose a woodland site near water, fell real trees, build camp, lean-to, hut and cabin, sleep there; every dwelling keeps its history; empty ones fall to ruin and can be taken on again; persistent, nothing spawned on approach. Still to do: treehouses, caves, underground homes, refugees and new villages, families living apart over generations |
-| CHAT-7 | Do literally everything said before; never skip anything; all prompts complete | Ongoing | This register |
-| CHAT-8 | Permanent world setting restriction, strict medieval fantasy: no industrial, modern, steampunk or futuristic age however many years pass; no electrical technology, firearms, engines, vehicles, electronics; lightning stays magic; magic never disguises modern technology; applies to generation, NPC research, history and all future content | Done | Permanent constraint, enforced by TestStaysMedieval; recorded in GAME_DESIGN.md |
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| CHAT-1 | Run for hours perfecting all prompts to the detail; add extra things the world needs; research similar games for missing mechanics | Ongoing | Partially implemented | Continuous; this register is the checklist |
+| CHAT-2 | Never stop until everything is done | Ongoing | Partially implemented |  |
+| CHAT-3 | Add a bestiary: see whether species are extinct; unlock entries when you discover them | Done | Tested | Bestiary journal tab: locked until seen, hunted, heard or a home found; standing from the real census including extinct (TestBestiary) |
+| CHAT-4 | Ecosystem naturally sustainable and balanced; extinction possible but healthy ecosystems don't routinely collapse; common species very hard to eliminate, rare and isolated ones vulnerable; run 100/500/1,000/10,000-year simulations over several seeds recording fluctuations, births, deaths, extinctions, food and recovery; fix unintended mass extinctions; no respawning, minimum populations, immortal pairs or secret regeneration | Done | Functional | ECOSYSTEM_REPORT.md: 6 seeds × 1,000 years and 2 seeds × 10,000 years, no extinctions, every crash recovered, no safeguards; six real flaws found and fixed in the biology; century check in the test suite |
+| CHAT-5 | Do everything in all the prompts; nothing ever sent may go unimplemented | Ongoing | Partially implemented | This register |
+| CHAT-6 | Unrestricted emergent world habitation: NPCs settle anywhere (hermits, wanderers, refugees, nomads, settlers), build, dig shelters, treehouses, occupy caves, reclaim ruins; survivors of destroyed villages found new and underground communities; isolated families over generations, orphans, adoption, consanguinity with its consequences (non-graphic); every dwelling has a real history; nothing spawned on entry; persistent and simulated off-screen; possible without SIN; no two worlds alike | Partial | Partially implemented | Hermits and the homeless leave to live apart (rare, from personality and circumstance), choose a woodland site near water, fell real trees, build camp, lean-to, hut and cabin, sleep there; every dwelling keeps its history; empty ones fall to ruin and can be taken on again; persistent, nothing spawned on approach. Still to do: treehouses, caves, underground homes, refugees and new villages, families living apart over generations |
+| CHAT-7 | Do literally everything said before; never skip anything; all prompts complete | Ongoing | Partially implemented | This register |
+| CHAT-8 | Permanent world setting restriction, strict medieval fantasy: no industrial, modern, steampunk or futuristic age however many years pass; no electrical technology, firearms, engines, vehicles, electronics; lightning stays magic; magic never disguises modern technology; applies to generation, NPC research, history and all future content | Done | Tested | Permanent constraint, enforced by TestStaysMedieval; recorded in GAME_DESIGN.md |

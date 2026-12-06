@@ -40,7 +40,14 @@ func chibiMetrics(l *Look) cmetrics {
 		m.torsoH = 7
 	}
 	if l.Child {
-		m.headW, m.headH, m.torsoW, m.torsoH, m.legH = 14, 13, 8, 6, 3
+		switch l.Grow {
+		case 1: // little: a big head on a small body
+			m.headW, m.headH, m.torsoW, m.torsoH, m.legH = 13, 12, 7, 5, 2
+		case 3: // nearly grown: longer in the leg, broader
+			m.headW, m.headH, m.torsoW, m.torsoH, m.legH = 14, 13, 9, 6, 4
+		default:
+			m.headW, m.headH, m.torsoW, m.torsoH, m.legH = 14, 13, 8, 6, 3
+		}
 	}
 	if raceBig(l.Race) {
 		m.fw, m.fh = 40, 40
@@ -242,6 +249,7 @@ func paintChibi(l *Look, dir int, p Pose) *Img {
 	if authHead {
 		hd := e.NewImage(m.fw, m.fh)
 		drawAuthoredHead(hd, l, dir, shoulderY-1+p.Bow, p.Eyes == 1)
+		drawAuthoredExpression(hd, l, dir, shoulderY-1+p.Bow, p)
 		img.Draw(hd, cx-16, 0)
 	}
 	if p.Glow || l.Race == Lumen {

@@ -42,6 +42,17 @@ var raceAdult = [NumRaces]float64{Human: 16, Sylph: 20, Stoneborn: 40, Duskborn:
 func lifespan(r Race) float64 { return raceLifespan[r] }
 func adultAge(r Race) float64 { return raceAdult[r] }
 
+// childGrowth: how grown a child's body is, by how far they are to grown.
+func childGrowth(age, adult float64) int {
+	switch f := age / math.Max(1, adult); {
+	case f < 0.4:
+		return 1
+	case f < 0.75:
+		return 2
+	}
+	return 3
+}
+
 // AgeOf returns a person's age in years.
 func (w *World) AgeOf(a *Actor) float64 {
 	if a.NPC != nil {
@@ -226,9 +237,15 @@ func (w *World) lifeDay() {
 				a.Say("It's my birthday today!", 4)
 			}
 		}
-		// growing up
+		// growing up: taller year by year, then grown
 		if a.Sheet != nil && a.Sheet.Look.Child && age >= adultAge(r) {
 			w.comeOfAge(a)
+		} else if a.Sheet != nil && a.Sheet.Look.Child {
+			if gr := childGrowth(age, adultAge(r)); gr != a.Sheet.Look.Grow {
+				l := a.Sheet.Look
+				l.Grow = gr
+				a.Sheet = NewSheet(l)
+			}
 		}
 		// greying
 		if a.Sheet != nil && !a.Sheet.Look.Elder && age >= lifespan(r)*0.72 {
@@ -254,6 +271,12 @@ func (w *World) lifeDay() {
 	}
 	if p := w.Player; p != nil && p.P != nil && !w.Admin.On(CheatNoAging) {
 		p.P.Age += 1.0 / DaysPerYear
+		if pd := p.P; pd.Look.Child {
+			if gr := childGrowth(pd.Age, adultAge(pd.Look.Race)); gr != pd.Look.Grow {
+				pd.Look.Grow = gr
+				p.Sheet = NewSheet(pd.Look)
+			}
+		}
 		if w.playerAging() {
 			w.PlayerJustDied = true
 		}
@@ -560,10 +583,7 @@ func (w *World) Birth(mother, father *Actor) *Actor {
 	if sur == "" {
 		sur = surnames[w.Rng.Intn(len(surnames))]
 	}
-	name := givenNames[w.Rng.Intn(len(givenNames))] + " " + sur
-	for w.ByName[name] != nil {
-		name = givenNames[w.Rng.Intn(len(givenNames))] + " " + sur
-	}
+	name := w.freeName(func() string { return givenNames[w.Rng.Intn(len(givenNames))] + " " + sur })
 	c := w.SpawnPerson(PersonSpec{Name: name, Look: l, Role: RoleChild, Home: mother.NPC.Home, Born: w.dayIndex(), Surname: sur})
 	cn := c.NPC
 	cn.Parents[0] = mother.ID
@@ -893,4 +913,33 @@ func (w *World) restorePerson(a *Actor, as ActorSave) {
 			}
 		}
 	}
+}
+
+// freeName: a name no one living or remembered in the valley has. A family
+// that has used every given name in the book over the centuries names the
+// next after a forebear, numbered as the old houses do ("Fen Ashdown the
+// Second"). Never loops forever, however long the family's line.
+func (w *World) freeName(pick func() string) string {
+	name := pick()
+	for i := 0; i < 80 && w.ByName[name] != nil; i++ {
+		name = pick()
+	}
+	if w.ByName[name] == nil {
+		return name
+	}
+	base := name
+	for k := 2; ; k++ {
+		name = base + " the " + ordinalWord(k)
+		if w.ByName[name] == nil {
+			return name
+		}
+	}
+}
+
+func ordinalWord(k int) string {
+	words := []string{"", "", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth", "Ninth", "Tenth", "Eleventh", "Twelfth"}
+	if k < len(words) {
+		return words[k]
+	}
+	return fmt.Sprintf("%dth", k)
 }

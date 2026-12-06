@@ -385,11 +385,11 @@ func (w *World) tradeRunsDay(day int, rng *e.Rand) {
 		}
 		w.finishRun(run, day, rng)
 	}
-	// keep the ledger short
+	// keep the ledger short (today's arrivals stay on it till tomorrow)
 	if len(ec.Runs) > 60 {
 		var keep []*TradeRun
 		for i, run := range ec.Runs {
-			if !run.Done || i >= len(ec.Runs)-40 || run.Stake > 0 && run.Return == 0 {
+			if !run.Done || i >= len(ec.Runs)-40 || run.Stake > 0 && run.Return == 0 || run.Arrive >= day {
 				keep = append(keep, run)
 			}
 		}

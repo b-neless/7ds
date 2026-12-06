@@ -854,6 +854,7 @@ func (w *World) realmDayAt(day int) {
 			}
 		}
 		old := s.Pop
+		growth = landPressure(float64(s.Pop), w.landCapacity(s), growth) // what its country can feed (realm_land.go)
 		s.Pop = max(0, int(math.Round(float64(s.Pop)*(1+growth)+rng.FRange(-0.4, 0.6))))
 		switch {
 		case s.Kind == "hamlet" && s.Pop > 120:

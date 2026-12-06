@@ -929,3 +929,150 @@ func resetArt() {
 	propArtCache = map[string]*Art{}
 	modelCache = map[string]*mesh3{}
 }
+
+// drawAuthoredExpression: the hand-drawn heads have one face; the feelings
+// are painted onto it, found from the head's own eyes and mouth: brows
+// drawn down in anger or up in worry, eyes creased in a smile or wide in
+// fright, a smile, an open mouth or a frown, tears, a flush.
+func drawAuthoredExpression(img *Img, l *Look, dir, chinY int, p Pose) {
+	if dir == DirUp || p.Eyes == 0 && p.Mouth == 0 && p.Brow == 0 && !p.Blush && !p.Tears {
+		return
+	}
+	sp := pxl("head_" + headStyle(l) + "_" + dirName(dir))
+	flip := false
+	if sp == nil && dir == DirRight {
+		sp, flip = pxl("head_"+headStyle(l)+"_left"), true
+	}
+	if sp == nil {
+		sp, flip = pxl("head_short_"+dirName(dir)), false
+	}
+	if sp == nil {
+		sp, flip = pxl("head_short_left"), dir == DirRight
+	}
+	if sp == nil {
+		return
+	}
+	ox, oy := 16-sp.w/2, chinY-sp.lastRow()
+	pos := func(x, y int) (int, int) {
+		if flip {
+			x = sp.w - 1 - x
+		}
+		return ox + x, oy + y
+	}
+	// the eyes ('e') and the mouth (the 'r' nearest the middle, below the eyes)
+	type box struct{ x0, y0, x1, y1 int }
+	var eyes []box
+	mid := sp.w / 2
+	for y := 0; y < sp.h; y++ {
+		for x := 0; x < sp.w; x++ {
+			if sp.px[y*sp.w+x] != 'e' {
+				continue
+			}
+			placed := false
+			for i := range eyes {
+				b := &eyes[i]
+				if x >= b.x0-1 && x <= b.x1+1 && y <= b.y1+1 {
+					b.x0, b.x1, b.y1 = min(b.x0, x), max(b.x1, x), max(b.y1, y)
+					placed = true
+				}
+			}
+			if !placed {
+				eyes = append(eyes, box{x, y, x, y})
+			}
+		}
+	}
+	if len(eyes) == 0 {
+		return
+	}
+	eyeBot := 0
+	for _, b := range eyes {
+		eyeBot = max(eyeBot, b.y1)
+	}
+	mx, my, best := -1, -1, 99
+	for y := eyeBot + 1; y < sp.h; y++ {
+		for x := 0; x < sp.w; x++ {
+			if sp.px[y*sp.w+x] == 'r' {
+				if d := abs(x - mid); d < best || d == best && y > my {
+					mx, my, best = x, y, d
+				}
+			}
+		}
+	}
+	pal := lookPalette(l)
+	skin := pal['s']
+	ink := e.Hex(0x2a1c24)
+	lip := e.Mix(skin, e.Hex(0x8a2a2a), 0.55)
+	set := func(x, y int, c uint32) {
+		if x < 0 || y < 0 || x >= sp.w || y >= sp.h || sp.px[y*sp.w+x] == '.' || sp.px[y*sp.w+x] == 'k' {
+			return // only on the face itself
+		}
+		ix, iy := pos(x, y)
+		img.Set(ix, iy, c|0xff000000)
+	}
+	for _, b := range eyes {
+		inner := b.x1 // the side toward the nose
+		outer := b.x0
+		if b.x0 >= mid {
+			inner, outer = b.x0, b.x1
+		}
+		switch p.Brow {
+		case 1: // drawn down to the nose: anger
+			set(outer, b.y0-2, ink)
+			set(inner, b.y0-1, ink)
+		case 2: // raised in the middle: worry, grief, fear
+			set(inner, b.y0-2, ink)
+			set(outer, b.y0-1, ink)
+		}
+		switch p.Eyes {
+		case 2: // creased in a smile
+			for y := b.y0; y <= b.y1; y++ {
+				for x := b.x0; x <= b.x1; x++ {
+					set(x, y, skin)
+				}
+			}
+			for x := b.x0; x <= b.x1; x++ {
+				set(x, b.y1-1, ink)
+			}
+			set(b.x0-1, b.y1, ink)
+			set(b.x1+1, b.y1, ink)
+		case 3: // wide
+			set(outer, b.y0-1, pal['w'])
+		}
+		if p.Tears {
+			set(outer, b.y1+1, e.Hex(0x8cc8ff))
+			set(outer, b.y1+2, e.Hex(0x6aa8e8))
+		}
+	}
+	if p.Blush || p.Brow == 1 {
+		flush := e.Mix(skin, e.Hex(0xd84a4a), 0.45)
+		for _, b := range eyes {
+			set(b.x0, b.y1+1, flush)
+			set(b.x1, b.y1+1, flush)
+		}
+	}
+	if mx >= 0 {
+		l0, l1 := mx, mx
+		if mx+1 < sp.w && sp.px[my*sp.w+mx+1] == 'r' {
+			l1 = mx + 1
+		} else if mx > 0 && sp.px[my*sp.w+mx-1] == 'r' {
+			l0 = mx - 1
+		}
+		switch p.Mouth {
+		case 1: // a smile: the corners up
+			set(l0-1, my-1, lip)
+			set(l1+1, my-1, lip)
+		case 2: // open
+			for x := l0; x <= l1; x++ {
+				set(x, my, e.Hex(0x5a1820))
+				set(x, my-1, lip)
+			}
+		case 3: // a frown: the corners down
+			for x := l0; x <= l1; x++ {
+				set(x, my, skin)
+				set(x, my-1, lip)
+			}
+			set(l0-1, my, lip)
+			set(l1+1, my, lip)
+		}
+	}
+}

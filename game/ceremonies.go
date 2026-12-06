@@ -163,7 +163,11 @@ func (w *World) planCeremony(a *Actor, c *Ceremony) *Activity {
 			} else {
 				x += 10
 			}
-			act := newAct(ActCeremony, "at the wedding", goTo(ch.Map, x, y), useTick(AnIdle, HNone, 80, func(w *World, a *Actor, dm float64) {
+			service := 80.0
+			if n.Role != RolePriest {
+				service = 50 // then the dancing
+			}
+			act := newAct(ActCeremony, "at the wedding", goTo(ch.Map, x, y), useTick(AnIdle, HNone, service, func(w *World, a *Actor, dm float64) {
 				a.Dir = DirDown
 				if n.Role != RolePriest {
 					a.Dir = DirUp
@@ -175,6 +179,10 @@ func (w *World) planCeremony(a *Actor, c *Ceremony) *Activity {
 					a.Say(pickAmb(w, "We gather in the light of the Dawn...", "Two threads, woven into one.", "Will you stand by one another, in harvest and in frost?", "You may kiss!"), 3.5)
 				}
 			}, nil))
+			if n.Role != RolePriest {
+				act.Steps = append(act.Steps, w.weddingDanceSteps(a, c, ch, true)...)
+				until += 45
+			}
 			act.Until = until
 			return act
 		}
@@ -189,14 +197,15 @@ func (w *World) planCeremony(a *Actor, c *Ceremony) *Activity {
 			x, y := ch.Center()
 			steps = append(steps, goTo(ch.Map, x+w.amb().FRange(-30, 30), y+w.amb().FRange(10, 30)))
 		}
-		steps = append(steps, useTick(AnSit, HNone, 80, func(w *World, a *Actor, dm float64) {
+		steps = append(steps, useTick(AnSit, HNone, 50, func(w *World, a *Actor, dm float64) {
 			n.Needs[NFun] = math.Min(100, n.Needs[NFun]+dm*0.2)
 			if a.BubbleT <= 0 && w.amb().Chance(dm*0.01) {
 				a.Say(pickAmb(w, "Don't they look happy?", "*sniff* I always cry at weddings.", "About time!"), 2.5)
 			}
 		}, nil))
+		steps = append(steps, w.weddingDanceSteps(a, c, ch, false)...)
 		act := newAct(ActCeremony, "at the wedding", steps...)
-		act.Until = until
+		act.Until = until + 45
 		return act
 	}
 	// funeral: round the grave
@@ -363,4 +372,70 @@ func ceremonyLabel(c *Ceremony) string {
 		return "the wedding of " + c.Names
 	}
 	return strings.TrimSpace(c.Names) + "'s funeral"
+}
+
+// ceremoniesHeld: while years pass unseen, a ceremony is simply held on its
+// day (the minute-by-minute gathering is ceremoniesTick's) and is over the
+// day after, as it would have been.
+func (w *World) ceremoniesHeld() {
+	today := w.dayIndex()
+	keep := w.Ceremonies[:0]
+	for _, c := range w.Ceremonies {
+		if today > c.Day+1 && !c.Player {
+			continue
+		}
+		keep = append(keep, c)
+	}
+	w.Ceremonies = keep
+}
+
+// weddingDanceSteps: after the vows, out into the chapel yard, where the
+// couple lead the wedding dance (the one they'd choose for a wedding,
+// usually the Kingsbridge step) and the guests join in a ring round them.
+// Those who don't know it pick it up as they go; the old free dance does
+// for anyone who can't.
+func (w *World) weddingDanceSteps(a *Actor, c *Ceremony, ch *Building, couple bool) []*Step {
+	if len(ch.Doors) == 0 {
+		return nil
+	}
+	dx, dy := ch.DoorTile(0)
+	yx, yy := tileCenter(dx, dy+3)
+	x, y := yx, yy
+	if couple {
+		if c.Who[0] == a.ID {
+			x -= 10
+		} else {
+			x += 10
+		}
+	} else {
+		ang := float64(a.ID%14) / 14 * math.Pi * 2
+		x, y = yx+math.Cos(ang)*46, yy+math.Sin(ang)*28
+	}
+	style := func() *danceStyle {
+		for _, id := range c.Who {
+			if b := w.actorByID(id); b != nil && b.NPC != nil {
+				if s := w.favouriteDance(b, "wedding"); s != nil {
+					return s
+				}
+			}
+		}
+		return danceByKey("step")
+	}
+	return []*Step{goTo(ch.Map, x, y), useTick(AnIdle, HNone, 40, func(w *World, a *Actor, dm float64) {
+		s := style()
+		if a.AnimLock <= 0 {
+			a.PlayAnim(s.An, HNone, 6)
+			a.FaceToward(yx, yy)
+		}
+		w.learnDance(a, s.Key, dm*0.002)
+		a.NPC.Needs[NFun] = math.Min(100, a.NPC.Needs[NFun]+dm*0.3)
+		a.NPC.Emo.Happy = math.Min(1, a.NPC.Emo.Happy+dm*0.005)
+		if a.BubbleT <= 0 && w.amb().Chance(dm*0.01) {
+			if couple {
+				a.Say(pickAmb(w, "Come on, everyone!", "I've waited years for this dance.", "Don't tread on my feet!"), 2.5)
+			} else {
+				a.Say(pickAmb(w, "To the happy couple!", "Round we go!", "I haven't danced the "+s.Name+" in years."), 2.5)
+			}
+		}
+	}, nil)}
 }

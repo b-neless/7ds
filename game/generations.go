@@ -591,7 +591,10 @@ func (w *World) passYear() {
 	for d := 0; d < DaysPerYear; d++ {
 		w.DayOffset++
 		today := w.dayIndex()
+		w.villageLifeDay()
 		w.lifeDay()
+		w.ceremoniesHeld() // weddings and funerals happen on their day, unseen
+		w.remainsDay()     // the dead are laid to rest and their things go to their kin
 		if w.Realm != nil {
 			w.realmDayAt(today)
 		}
@@ -631,6 +634,7 @@ func (w *World) yearGoesBy() {
 	}
 	w.legendsDrift()
 	w.cityStates()
+	w.thinChronicle()
 }
 
 // legendsDrift: how each past life is remembered, a year further on.
@@ -778,6 +782,16 @@ func (w *World) pruneLongDead() {
 	if len(gone) == 0 {
 		return
 	}
+	// the parish keeps their names and their family, if nothing else
+	if w.Lineage == nil {
+		w.Lineage = map[int]*LineRec{}
+	}
+	for _, a := range w.Actors {
+		if gone[a.ID] {
+			n := a.NPC
+			w.Lineage[a.ID] = &LineRec{Name: a.Name, Parents: n.Parents, Children: append([]int(nil), n.Children...), Spouse: n.Spouse, Born: n.Born, Died: n.DeathDay, Role: RoleTitles[n.Role]}
+		}
+	}
 	w.Actors = keep
 	for _, a := range w.Actors {
 		if a.NPC != nil {
@@ -891,4 +905,161 @@ func (w *World) legacyFact(lg *Legacy) string {
 		return "Lived at " + lg.Home
 	}
 	return capFirst(deathPhrase(lg.Cause))
+}
+
+// villageLifeDay: while years go by unseen, the valley's ordinary days are
+// kept in summary. The minute-by-minute life (chats at work, at the well,
+// over the fence, in the Kettle) is what makes acquaintances friends and
+// friends sweethearts; without it no one would court and no children would
+// come. Each grown-up meets a few of the people they'd really run into that
+// day: workmates and housemates most, neighbours, then anyone in the
+// village. A meeting goes as a chat would: familiarity grows; liking grows
+// between those who get on and sours between those who don't.
+func (w *World) villageLifeDay() {
+	var grown []*Actor
+	for _, a := range w.Actors {
+		if a.NPC != nil && !a.NPC.Dead && !a.Removed && !a.NPC.Jailed && a.NPC.Away == "" && a.Sheet != nil && !a.Sheet.Look.Child {
+			grown = append(grown, a)
+		}
+	}
+	if len(grown) < 2 {
+		return
+	}
+	for _, a := range grown {
+		n := a.NPC
+		meets := 1
+		if n.Tr.Social > 0.6 {
+			meets = 2
+		}
+		for k := 0; k < meets; k++ {
+			b := w.daysMeeting(a, grown)
+			if b == nil {
+				continue
+			}
+			w.summaryChat(a, b)
+		}
+	}
+}
+
+// daysMeeting: who someone runs into today.
+func (w *World) daysMeeting(a *Actor, grown []*Actor) *Actor {
+	n := a.NPC
+	var pool []*Actor
+	var wt []float64
+	total := 0.0
+	for _, b := range grown {
+		if b == a {
+			continue
+		}
+		m := b.NPC
+		x := 1.0
+		switch {
+		case n.Work != nil && m.Work == n.Work, n.Home != nil && m.Home == n.Home:
+			x = 6
+		case n.Home != nil && m.Home != nil && n.Home.Map == m.Home.Map:
+			ax, ay := n.Home.Center()
+			bx, by := m.Home.Center()
+			if dist(ax, ay, bx, by) < 20*TS {
+				x = 3
+			}
+		}
+		if r := n.Rel[b.ID]; r != nil && r.Aff > 40 {
+			x *= 1.5 // friends seek each other out
+		}
+		pool = append(pool, b)
+		wt = append(wt, x)
+		total += x
+	}
+	v := w.Rng.Float() * total
+	for i, b := range pool {
+		v -= wt[i]
+		if v <= 0 {
+			return b
+		}
+	}
+	return nil
+}
+
+// summaryChat: a day's chat between two villagers, in summary.
+func (w *World) summaryChat(a, b *Actor) {
+	ra, rb := a.NPC.R(b.ID), b.NPC.R(a.ID)
+	ra.Fam = math.Min(100, ra.Fam+1)
+	rb.Fam = math.Min(100, rb.Fam+1)
+	ta, tb := a.NPC.Tr, b.NPC.Tr
+	// tempers clash; cheer and generosity smooth things; like minds get on
+	get := 0.5 - 0.6*math.Max(ta.Temper, tb.Temper) + 0.25*(ta.Cheer+tb.Cheer) + 0.15*(ta.Generous+tb.Generous) - 0.3*math.Abs(ta.Pious-tb.Pious) - 0.2*math.Abs(ta.Curious-tb.Curious)
+	if ra.Tag == "rival" || ra.Resent > 20 {
+		get -= 0.6
+	}
+	d := 0.5
+	if get < 0 || w.Rng.Chance(0.15) {
+		d = -0.5 // a sharp word
+	}
+	ra.Aff = math.Max(-100, math.Min(100, ra.Aff+d))
+	rb.Aff = math.Max(-100, math.Min(100, rb.Aff+d))
+	// between unattached grown-ups who get on, a spark can grow
+	if d > 0 && w.unmarriedAdult(a) && w.unmarriedAdult(b) && !related(a, b) && ra.Aff > 20 && w.Rng.Chance(0.1) {
+		ra.Attract = math.Min(100, ra.Attract+2)
+		rb.Attract = math.Min(100, rb.Attract+2)
+	}
+}
+
+// LineRec: someone long dead, as the parish register keeps them once
+// they've passed out of living memory: enough to trace a family line.
+type LineRec struct {
+	Name     string
+	Parents  [2]int `json:",omitempty"`
+	Children []int  `json:",omitempty"`
+	Spouse   int    `json:",omitempty"`
+	Born     int
+	Died     int
+	Role     string `json:",omitempty"`
+}
+
+// personRec: anyone, living, dead or long dead, as far as the records go.
+func (w *World) personRec(id int) (name string, parents [2]int, children []int, ok bool) {
+	if a := w.actorByID(id); a != nil && a.NPC != nil {
+		return a.Name, a.NPC.Parents, a.NPC.Children, true
+	}
+	if r := w.Lineage[id]; r != nil {
+		return r.Name, r.Parents, r.Children, true
+	}
+	return "", [2]int{}, nil, false
+}
+
+// thinChronicle: the chronicle's lesser entries wear out of the record
+// after a century, as the Archive's books do. Births, marriages and
+// deaths are the parish register and stay; so do discoveries, anything of
+// weight (importance two and up) and anything about the lives you've lived.
+// What's lost is counted by century, so the record says how much is gone.
+func (w *World) thinChronicle() {
+	year := w.Year()
+	mine := map[int]bool{}
+	for _, lg := range w.Legacies {
+		mine[lg.ID] = true
+	}
+	if w.Player != nil {
+		mine[w.Player.ID] = true
+	}
+	keep := w.History[:0]
+	for _, h := range w.History {
+		old := year-h.Year > 100 && !h.Ancient
+		lesser := h.Importance <= 1 && h.Kind != HBirth && h.Kind != HDeath && h.Kind != HMarriage && h.Kind != HDiscovery
+		about := false
+		for _, id := range h.Who {
+			about = about || mine[id]
+		}
+		if old && lesser && !about {
+			if w.ChronicleLost == nil {
+				w.ChronicleLost = map[int]int{}
+			}
+			w.ChronicleLost[floorDiv(h.Year, 100)]++
+			continue
+		}
+		keep = append(keep, h)
+	}
+	for i := len(keep); i < len(w.History); i++ {
+		w.History[i] = nil
+	}
+	w.History = keep
 }

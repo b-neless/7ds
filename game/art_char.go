@@ -118,6 +118,7 @@ type Look struct {
 	Build  int
 	Height int
 	Child  bool
+	Grow   int `json:",omitempty"` // a child's growth: 1 little, 2 middling, 3 nearly grown (0: middling)
 	Elder  bool
 	Skin   uint32
 	Hair   int
@@ -234,6 +235,7 @@ type Pose struct {
 	Bow        int
 	Blush      bool
 	Glow       bool
+	Tears      bool
 }
 
 const (

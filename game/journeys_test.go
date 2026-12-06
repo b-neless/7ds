@@ -67,13 +67,33 @@ func TestJourneyToKingsbridgeAndBack(t *testing.T) {
 			t.Fatal("a passenger with nothing to say")
 		}
 	}
-	// travel: the days pass
+	// travel: the days pass, and a body needs feeding on the road (LIFE §197)
 	d0 := w.Day()
+	p.Inv.Add(IBread, 3)
+	p.P.Needs.Hunger = 50
+	var eat func(*Game) bool
+	w.journeyOptions(g, p.P.Journey, func(s string, f func(*Game) bool) {
+		if strings.HasPrefix(s, "Eat something") {
+			eat = f
+		}
+	}, &JourneyMenu{})
+	if eat == nil {
+		t.Fatal("no eating from your pack on the road")
+	}
+	h1, bread := p.P.Needs.Hunger, p.Inv.Count(IBread)
+	eat(g)
+	if p.Inv.Count(IBread) != bread-1 || p.P.Needs.Hunger <= h1 {
+		t.Fatal("eating on the road ate nothing")
+	}
+	fed := p.P.Needs.Hunger
 	for i := 0; i < 10 && p.P.Journey != nil; i++ {
 		g.travelDay(p.P.Journey)
 		for k := 0; k < 100000 && g.skipTo != 0; k++ {
 			g.Update()
 		}
+	}
+	if p.P.Needs.Hunger >= fed {
+		t.Fatalf("the road and no hungrier (%.0f to %.0f)", fed, p.P.Needs.Hunger)
 	}
 	if p.P.Away != "Kingsbridge" || w.Day() <= d0 {
 		t.Fatalf("didn't arrive in Kingsbridge (away %q)", p.P.Away)

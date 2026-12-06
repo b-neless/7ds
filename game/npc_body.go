@@ -1,0 +1,188 @@
+package game
+
+import "math"
+
+// Villagers' own thirst, cleanliness and cold (LIFE §18). Alongside their
+// hunger, sleep and the privy, every villager now gets thirsty (faster in
+// the heat and at hard work; a meal or the Kettle slakes it, or a drink at
+// the well or from the water butt at home), gets grimy (from work, mud and
+// rain; washed off at their washstand, at the well or in the river of a
+// morning or evening), and gets cold (from the season, the night, rain and
+// wet, as you do, against the warmth of walls, a fire or a stove; they go
+// home to the fire, or to the Kettle's hearth). Each is counted up from
+// nothing, so a villager from an older save starts slaked, clean and warm.
+// They weigh on comfort and mood, and past a point they'll stop what
+// they're doing and see to it.
+
+// bodyTick: thirst, grime and cold, minute by minute.
+func (w *World) bodyTick(a *Actor, dm float64) {
+	n := a.NPC
+	act := ActIdle
+	if n.Act != nil {
+		act = n.Act.Kind
+	}
+	outdoors := a.Map == w.Over && w.BuildingAt(a.Map, a.X, a.Y) == nil
+	// thirst
+	th := 0.07
+	if a.Sleeping {
+		th *= 0.3
+	}
+	if outdoors && w.hot() && !w.shaded(a) {
+		th *= 1 + 2*w.heat()
+	}
+	if act == ActWork {
+		th *= 1.4
+	}
+	switch act {
+	case ActEat, ActTavern:
+		n.Thirst -= dm * 3 // a meal comes with a drink
+	default:
+		n.Thirst += dm * th
+	}
+	// grime
+	gr := 0.004
+	switch {
+	case a.Sleeping:
+		gr = 0
+	case act == ActWork:
+		gr = 0.016
+	}
+	if outdoors && w.Weather.Raining() {
+		gr += 0.01 // mud
+	}
+	n.Grime += dm * gr
+	// cold, as it is for you, against what's warming them
+	cold := w.ambientCold(a) - w.shelterWarmth(a)
+	if cold > 0 {
+		n.Chill += dm * cold * 0.02
+	} else {
+		n.Chill -= dm * 0.4
+	}
+	n.Thirst = math.Max(0, math.Min(100, n.Thirst))
+	n.Grime = math.Max(0, math.Min(100, n.Grime))
+	n.Chill = math.Max(0, math.Min(100, n.Chill))
+	// what it costs them
+	if n.Thirst > 60 {
+		n.Needs[NComfort] -= dm * 0.05
+	}
+	if n.Grime > 70 {
+		n.Needs[NComfort] -= dm * 0.03
+	}
+	if n.Chill > 40 {
+		n.Needs[NComfort] -= dm * 0.06
+		n.Emo.Stress = math.Min(1, n.Emo.Stress+dm*0.001)
+	}
+}
+
+// bodyPlan: whether thirst, grime or cold should stop what they're doing.
+func (w *World) bodyPlan(a *Actor, blk ActKind) *Activity {
+	n := a.NPC
+	if blk == ActSleep || a.Sleeping {
+		return nil
+	}
+	switch {
+	case n.Thirst > 72:
+		return w.planDrink(a)
+	case n.Chill > 60 && blk != ActWork || n.Chill > 85:
+		if act := w.planWarmUp(a); act != nil {
+			return act // a fire close by
+		}
+		return w.planGetWarm(a)
+	case n.Grime > 75 && blk != ActWork && (w.Hour() < 9 || w.Hour() > 18):
+		return w.planWash(a)
+	}
+	return nil
+}
+
+// planDrink: the well, if it's handy; the Kettle if they've the coin and
+// it's nearer to hand; or the water butt at home.
+func (w *World) planDrink(a *Actor) *Activity {
+	n := a.NPC
+	drunk := func(w *World, a *Actor) bool {
+		n.Thirst = 0
+		if a.BubbleT <= 0 && w.amb().Chance(0.3) {
+			a.Say(pickAmb(w, "Ahh. That's better.", "I was parched.", "Cold as winter, that water."), 2)
+		}
+		return true
+	}
+	if a.Map == w.Over {
+		if well := w.nearestWell(a); well != nil && dist(well.X, well.Y, a.X, a.Y) < 30*TS {
+			act := newAct(ActEat, "a drink at the well", goObj(well, SpUse), use(AnDrink, HNone, 3, drunk))
+			act.Until = w.Clock + 40
+			return act
+		}
+	}
+	if h := n.Home; h != nil {
+		cx, cy := h.Center()
+		act := newAct(ActEat, "a drink at home", goTo(h.Map, cx, cy), use(AnDrink, HNone, 3, drunk))
+		act.Until = w.Clock + 60
+		return act
+	}
+	return nil
+}
+
+// planGetWarm: home to the fire, or to the Kettle's hearth.
+func (w *World) planGetWarm(a *Actor) *Activity {
+	n := a.NPC
+	var fire *Object
+	for _, b := range []*Building{n.Home, w.BuildingByKind(BTavern)} {
+		if b == nil {
+			continue
+		}
+		for _, o := range b.Map.Objects {
+			if o.Bld == b.ID && (o.Kind == OHearth || o.Kind == OStove) && w.heatOn(o) {
+				fire = o
+				break
+			}
+		}
+		if fire != nil {
+			break
+		}
+	}
+	if fire == nil {
+		if n.Home == nil {
+			return nil
+		}
+		cx, cy := n.Home.Center()
+		return newAct(ActRelax, "getting out of the cold", goTo(n.Home.Map, cx, cy), useTick(AnIdle, HNone, 30, func(w *World, a *Actor, dm float64) {}, nil))
+	}
+	act := newAct(ActRelax, "warming up by the fire", goTo(fire.Map, fire.X, fire.Y+TS), useTick(AnIdle, HNone, 40, func(w *World, a *Actor, dm float64) {
+		a.FaceToward(fire.X, fire.Y)
+		if n.Chill <= 5 && a.BubbleT <= 0 && w.amb().Chance(dm*0.05) {
+			a.Say(pickAmb(w, "That's my fingers back.", "Nothing like a fire on a cold day.", "Brr. Better."), 2)
+		}
+	}, nil))
+	act.Until = w.Clock + 60
+	return act
+}
+
+// planWash: the washstand at home, or a wash at the well.
+func (w *World) planWash(a *Actor) *Activity {
+	n := a.NPC
+	washed := func(w *World, a *Actor) bool {
+		n.Grime = 0
+		n.Needs[NComfort] = math.Min(100, n.Needs[NComfort]+10)
+		return true
+	}
+	if h := n.Home; h != nil {
+		for _, o := range h.Map.Objects {
+			if o.Bld == h.ID && o.Kind == OWashstand {
+				act := newAct(ActRelax, "washing", goObj(o, SpUse), use(AnDrink, HNone, 6, washed))
+				act.Until = w.Clock + 40
+				return act
+			}
+		}
+	}
+	if a.Map == w.Over {
+		if well := w.nearestWell(a); well != nil && dist(well.X, well.Y, a.X, a.Y) < 40*TS {
+			act := newAct(ActRelax, "washing at the well", goObj(well, SpUse), useTick(AnDrink, HNone, 6, func(w *World, a *Actor, dm float64) {
+				if w.amb().Chance(dm * 0.4) {
+					w.EmitAmb(a.Map, PSplash, a.X, a.Y-24, 4, 3, 0xa0d0ff)
+				}
+			}, washed))
+			act.Until = w.Clock + 50
+			return act
+		}
+	}
+	return nil
+}

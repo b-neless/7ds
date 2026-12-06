@@ -228,7 +228,7 @@ func emotePose(a Anim, f, dir int) (Pose, bool) {
 		p.Brow, p.Mouth = 2, 3
 		p.HandR = [2]int{3 * fwd, -14 - f}
 	case AnCry:
-		p.Eyes, p.Mouth, p.Brow, p.Bow = 1, 3, 2, 1
+		p.Eyes, p.Mouth, p.Brow, p.Bow, p.Tears = 1, 3, 2, 1, true
 		p.HandL, p.HandR = [2]int{-2, -10}, [2]int{2, -10}
 		p.BodyDY = f
 	case AnSad:
@@ -237,7 +237,7 @@ func emotePose(a Anim, f, dir int) (Pose, bool) {
 			p.Eyes = 0
 		}
 	case AnGrieve:
-		p.Eyes, p.Mouth, p.Brow, p.Bow = 1, 3, 2, 2
+		p.Eyes, p.Mouth, p.Brow, p.Bow, p.Tears = 1, 3, 2, 2, true
 		p.HandL, p.HandR = [2]int{-1, -4}, [2]int{1, -4}
 		p.BodyDY = 1
 	case AnAngry:
@@ -926,6 +926,41 @@ func (w *World) ambientGesture(a *Actor) {
 		play(AnWipeBrow, 1.2)
 	case n.Conv != nil && n.Emo.Happy > 0.5 && r.Chance(0.2):
 		play(AnSmile, 1.2)
+	// what they feel shows, of its own accord
+	case w.Clock-n.misT < 3 && n.misT > 0:
+		if r.Chance(0.5) {
+			play(AnConfused, 1.4)
+		} else {
+			play(AnShrug, 1.2)
+		}
+	case n.Emo.Anger > 0.55 && r.Chance(0.3):
+		if r.Chance(0.5) {
+			play(AnAngry, 1.4)
+		} else {
+			play(AnCrossArms, 2)
+		}
+		if a.BubbleT <= 0 && r.Chance(0.3) {
+			a.Say(pickAmb(w, "Hmph.", "Of all the...", "*mutters*"), 1.8)
+		}
+	case n.Emo.Stress > 0.8 && n.Act != nil && n.Act.Kind == ActWork && r.Chance(0.2):
+		play(AnFacepalm, 1.4)
+		if a.BubbleT <= 0 && r.Chance(0.4) {
+			a.Say("*groans*", 1.5)
+		}
+	case n.Emo.Embarrass > 0.4 && r.Chance(0.3):
+		play(AnShy, 1.6)
+	case (n.Emo.Fear > 0.5 || n.Emo.Stress > 0.6) && r.Chance(0.2):
+		play(AnNervous, 1.6)
+	case n.Emo.Sad > 0.55 && r.Chance(0.15):
+		if r.Chance(0.5) {
+			play(AnSad, 2)
+		} else {
+			play(AnSigh, 1.4)
+		}
+	case n.Emo.Suspicion > 0.6 && r.Chance(0.15):
+		play(AnCrossArms, 2)
+	case n.Emo.Confidence > 0.75 && n.Emo.Happy > 0.6 && r.Chance(0.1):
+		play(AnProud, 1.6)
 	}
 }
 

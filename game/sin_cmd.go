@@ -2102,10 +2102,7 @@ func (w *World) randomPerson(race Race, role Role, m *Map, x, y float64) *Actor 
 		l.Child = true
 	}
 	sur := surnames[r.Intn(len(surnames))]
-	name := givenNames[r.Intn(len(givenNames))] + " " + sur
-	for w.ByName[name] != nil {
-		name = givenNames[r.Intn(len(givenNames))] + " " + surnames[r.Intn(len(surnames))]
-	}
+	name := w.freeName(func() string { return givenNames[r.Intn(len(givenNames))] + " " + sur })
 	age := 18 + r.Intn(40)
 	if role == RoleChild {
 		age = 6 + r.Intn(8)

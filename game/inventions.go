@@ -52,6 +52,7 @@ type Authorship struct {
 	History     []string `json:",omitempty"` // how it came about
 	Mods        []string `json:",omitempty"` // changes made since
 	Learned     []Learnt `json:",omitempty"`
+	LearnedMore int      `json:",omitempty"` // learners past the first two hundred, counted
 	Known       []int
 	Places      []string `json:",omitempty"` // the realm's settlements where it's known
 	PlaceDay    []int    `json:",omitempty"` // when it reached each
@@ -438,11 +439,23 @@ func hasIt(c creation, a *Actor) bool { return a != nil && hasInt(c.au().Known, 
 
 // learnt: someone has it now, and it's written down how.
 func (w *World) learnt(au *Authorship, a *Actor, how string) bool {
-	if a == nil || hasInt(au.Known, a.ID) {
-		return false
+	if a == nil || hasInt(au.Known, a.ID) || a.Removed || a.NPC != nil && a.NPC.Dead || a.P != nil && a.P.Dead && a.NPC == nil {
+		return false // the dead learn nothing
 	}
 	au.Known = append(au.Known, a.ID)
-	au.Learned = append(au.Learned, Learnt{ID: a.ID, Who: a.Name, Day: w.dayIndex(), How: how})
+	// how it spread is written down once a person, and the first two
+	// hundred in full; after that, only counted
+	seen := false
+	for _, l := range au.Learned {
+		seen = seen || l.ID == a.ID
+	}
+	switch {
+	case seen:
+	case len(au.Learned) < 200:
+		au.Learned = append(au.Learned, Learnt{ID: a.ID, Who: a.Name, Day: w.dayIndex(), How: how})
+	default:
+		au.LearnedMore++
+	}
 	au.Lost = false
 	if a == w.Player {
 		w.notePlace(au, w.homeName())
@@ -506,7 +519,7 @@ func (w *World) syncDance(v *Invention) {
 		}
 	}
 	for _, a := range w.Actors {
-		if a.NPC == nil && a != w.Player || hasIt(v, a) {
+		if a.NPC == nil && a != w.Player || hasIt(v, a) || a.Removed || a.NPC != nil && a.NPC.Dead {
 			continue
 		}
 		if d := w.dancesOf(a); d != nil && knows(d, k) {
@@ -1569,7 +1582,13 @@ func (w *World) tradeSpread() {
 				}
 				if hash01(fmt.Sprintf("trade:%s:%s:%d", au.Name, to, w.dayIndex())) < chance {
 					w.notePlace(au, to)
-					w.ChronicleKind(HGeneral, 1, fmt.Sprintf("Traders carried %s from %s to %s.", au.Name, from, to))
+					// every step of the way is kept on the thing itself (its
+					// places); the chronicle keeps only what folk would
+					// remark on: the significant, its coming to the valley,
+					// and its reach growing to five, ten, twenty places
+					if n := len(au.Places); au.Significant || to == home || n == 5 || n == 10 || n == 20 {
+						w.ChronicleKind(HGeneral, 1, fmt.Sprintf("Traders carried %s from %s to %s; it's known in %d places now.", au.Name, from, to, n))
+					}
 				}
 			}
 		}

@@ -309,6 +309,9 @@ type NPCLife struct {
 	StretchDay   int                `json:",omitempty"` // stretched on waking (+1)
 	DancedDay    int                `json:",omitempty"` // danced with the player (+1)
 	Relief       float64            `json:",omitempty"` // their need of the privy (0..100)
+	Thirst       float64            `json:",omitempty"` // 0 slaked .. 100 parched (npc_body.go)
+	Grime        float64            `json:",omitempty"` // 0 clean .. 100 filthy
+	Chill        float64            `json:",omitempty"` // 0 warm .. 100 frozen
 	MealDay      int                `json:",omitempty"` // shared a meal with the player (+1)
 	ReadDay      int                `json:",omitempty"` // read with the player (+1)
 	KnowsFav     map[ItemID]bool    `json:",omitempty"` // foods they know the player loves

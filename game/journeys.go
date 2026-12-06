@@ -346,10 +346,7 @@ func (w *World) travellerFor(s *Passage, i int) *Actor {
 		HairC: HairColors[r.Intn(len(HairColors))], Eye: EyeColors[r.Intn(len(EyeColors))], Top: []int{TopTunic, TopCoat, TopDress, TopRobe}[r.Intn(4)],
 		C1: ClothColors[r.Intn(len(ClothColors))], C2: ClothColors[r.Intn(len(ClothColors))], Pants: 0x3a3028, Boots: 0x2a2020}
 	sur := surnames[r.Intn(len(surnames))]
-	name := givenNames[r.Intn(len(givenNames))] + " " + sur
-	for w.ByName[name] != nil {
-		name = givenNames[r.Intn(len(givenNames))] + " " + surnames[r.Intn(len(surnames))]
-	}
+	name := w.freeName(func() string { return givenNames[r.Intn(len(givenNames))] + " " + sur })
 	main := w.Rng
 	w.Rng = r
 	a := w.SpawnPerson(PersonSpec{Name: name, Look: l, Role: RoleTraveller, Born: w.dayIndex() - (20+r.Intn(40))*DaysPerYear, Surname: sur, Map: w.Over})

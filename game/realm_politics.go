@@ -495,7 +495,7 @@ func (w *World) foundingsDay(day int, rng *e.Rand) {
 			}
 		case 6: // families come from the parent town
 			if from != nil && from.Pop > 60 && rng.Chance(0.15) {
-				from.Pop -= 4
+				from.Pop -= familySize
 				f.Settlers += 1
 			}
 		}
@@ -532,12 +532,23 @@ func (w *World) foundingsDay(day int, rng *e.Rand) {
 			}
 			h := &histGen{w: w, r: rng}
 			f := &Founding{Name: h.name(2), Kingdom: k.Name, From: k.Capital, X: x, Y: y, Founder: h.person(), Began: day, Settlers: 4 + rng.Intn(5)}
+			// the families really leave the capital
+			if from := r.S(k.Capital); from != nil {
+				f.Settlers = min(f.Settlers, max(0, (from.Pop-60)/familySize))
+				from.Pop -= f.Settlers * familySize
+			}
+			if f.Settlers < 2 {
+				break // no one to spare
+			}
 			r.Foundings = append(r.Foundings, f)
 			w.realmNews(day, r.S(k.Capital), 0.2, HFounding, fmt.Sprintf("%s led settlers out of %s to found a new place; they're %s.", f.Founder, k.Capital, f.stageName()))
 			break
 		}
 	}
 }
+
+// familySize: the people in a settling family.
+const familySize = 4
 
 // goodLand: somewhere a place could be founded.
 func (w *World) goodLand(x, y int) bool {
@@ -565,7 +576,10 @@ func (w *World) goodLand(x, y int) bool {
 func (w *World) completeFounding(f *Founding, day int) {
 	r := w.Realm
 	f.Fate, f.Ended = "founded", day
-	s := &Settlement{Name: f.Name, Kingdom: f.Kingdom, Kind: "hamlet", Pop: 10 + f.Settlers*4, Prosper: 45, X: f.X, Y: f.Y, Biome: int(r.at(f.X, f.Y)),
+	// its people: the families who came, and the children born to them in
+	// the years of building
+	years := max(0, day-f.Began) / DaysPerYear
+	s := &Settlement{Name: f.Name, Kingdom: f.Kingdom, Kind: "hamlet", Pop: f.Settlers*familySize + min(f.Settlers*2, years*f.Settlers/2), Prosper: 45, X: f.X, Y: f.Y, Biome: int(r.at(f.X, f.Y)),
 		Founder: f.Founder, FoundedDay: day, Known: f.Player}
 	if f.Player {
 		s.PlayerFounded = true
@@ -585,6 +599,9 @@ func (w *World) completeFounding(f *Founding, day int) {
 
 func (w *World) failFounding(f *Founding, day int, why string) {
 	f.Fate, f.Ended = "failed", day
+	if from := w.Realm.S(f.From); from != nil && !from.Abandoned {
+		from.Pop += f.Settlers * familySize // the families go home
+	}
 	w.realmNews(day, w.Realm.S(f.From), 0.2, HDisaster, fmt.Sprintf("The founding of %s came to nothing: %s.", f.Name, why))
 	if f.Player && w.Player != nil {
 		w.Toast(fmt.Sprintf("Your founding at %s has failed: %s.", f.Name, why), 0xffa070)
@@ -658,7 +675,7 @@ func (w *World) BeginFounding(s *Settlement) string {
 			}
 			p.Coins -= cost
 			h := &histGen{w: w, r: e.NewRand(w.Seed ^ uint64(w.dayIndex()*31+x*7+y))}
-			f := &Founding{Name: h.name(2), Kingdom: s.Kingdom, From: s.Name, X: x, Y: y, Founder: p.Name, Player: true, Stage: 1, Began: w.Day()}
+			f := &Founding{Name: h.name(2), Kingdom: s.Kingdom, From: s.Name, X: x, Y: y, Founder: p.Name, Player: true, Stage: 1, Began: w.dayIndex()}
 			r.Foundings = append(r.Foundings, f)
 			w.ChronicleKind(HPlayer, 2, fmt.Sprintf("%s took up land near %s to found a new place, %s.", p.Name, s.Name, f.Name), p.ID)
 			return fmt.Sprintf("You take up land a day's walk from %s (%s, %d coins) and name it %s. Now: tools and timber, then settlers. See to it from %s's market.", s.Name, landCustom[r.K(s.Kingdom).Gov], cost, f.Name, s.Name)
@@ -689,7 +706,7 @@ func (w *World) RecruitSettlers(f *Founding) string {
 		return "There's nobody here who wants to go."
 	}
 	p.Coins -= 10
-	s.Pop--
+	s.Pop -= familySize
 	f.Settlers++
 	return fmt.Sprintf("A family from %s agrees to come (%d families now).", f.From, f.Settlers)
 }

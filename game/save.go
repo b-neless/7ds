@@ -157,6 +157,8 @@ type SaveData struct {
 	Hearings    []*Hearing             `json:",omitempty"`
 	Inventions  []*Invention           `json:",omitempty"`
 	Legacies    []*Legacy              `json:",omitempty"`
+	Lineage     map[int]*LineRec       `json:",omitempty"`
+	ChronLost   map[int]int            `json:",omitempty"`
 	Cond        *WorldConditions       `json:",omitempty"`
 	Demos       []*Demo                `json:",omitempty"`
 	Records     map[int][]*Conviction  `json:",omitempty"`
@@ -304,6 +306,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Hearings, sd.Records, sd.Debts = w.Hearings, w.Records, w.Debts
 	sd.Inventions, sd.Demos = w.Inventions, w.Demos
 	sd.Legacies = w.Legacies
+	sd.Lineage, sd.ChronLost = w.Lineage, w.ChronicleLost
 	cd := w.Cond
 	sd.Cond = &cd
 	sd.Visit = w.Visit
@@ -425,6 +428,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.Inventions, w.Demos = sd.Inventions, sd.Demos
 	w.applyInventions()
 	w.Legacies = sd.Legacies
+	w.Lineage, w.ChronicleLost = sd.Lineage, sd.ChronLost
 	// restore tiles before baking
 	for id, s := range sd.Tiles {
 		m := w.Maps[id]

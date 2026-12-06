@@ -252,6 +252,14 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Gil's stable charges two coins a day, feeds the mount and turns it out unpaid; the caravan arrives with a laden pack mule, unloads and stables it at Gil's (bringing the Kettle malt, wine and beer), and the mule leaves when the caravan does | `TestStablesAndTheCaravanMule` | **Passed** |
 | A nervous horse throws you at a wolf beside her; on a sodden path a horse goes slower and a mule doesn't | `TestMountFrightAndMud` | **Passed** |
 | SIN sets your bladder and a villager's fun; the catalogue lists the sword with its iron's mines and damage, and every recipe's materials have a source; history finds Kingsbridge and the Kettle; a family line; the gifted; an overlay showing everyone | `TestSinInspection` | **Passed** |
+| Every one of 25 major features: found in the game's own words or tips, a real control, every item comes from somewhere, a SIN-free test of the player and of the villagers, saved, and a real failure message | `TestGameplayAccessibilityAudit` | **Passed** |
+| A crown sends real families from its capital; they found a place stage by stage, with a road, rules, its crown over it, and it develops for thirty years | `TestNPCsFoundASettlement` | **Passed** |
+| Eight years of the realm's markets: every day, every good changes by exactly what was made, used, sent and received; trade, dear goods and new workshops all happen | `TestRegionalEconomyOverYears` | **Passed** |
+| Five days waited through the ordinary time control: crops grow, animals live, the chronicle fills; kept through save and load | `TestTimeSkipDevelopsAndPersists` | **Passed** |
+| A child's body grows through three stages and comes of age; the drawn figure is really taller; the player as a child grows too | `TestChildrenGrowYearByYear` | **Passed** |
+| On the road you get hungry and can eat from your pack | `TestJourneyToKingsbridgeAndBack` | **Passed** |
+| Several seeds run for centuries, measuring population, wildlife, magic, money, the realm, the save and the time taken (EW_STABILITY) | `TestLongTermStability` | Measurement |
+| Eleven acceptance scenes rendered in the engine (EW_SCENES) | `TestAcceptanceScenes` | Rendered; see docs/acceptance |
 | A villager in the mine is simulated coarsely but is the same person, still getting hungry, two hours on | `TestSimulationLevels` | **Passed** |
 | An invention half worked out, a journal, needs, a meeting, honey, a death, a chronicle line, a friendship, an ambition and a tournament entry all come back from a save | `TestSavePersistsEverything` | **Passed** |
 | Talk offers teaching, asking about the past and speaking at a hearing; the journal has Inventions; the stations have ideas; the village menu has the court; creation has the world's kind | `TestNewSystemsHaveEntryPoints` | **Passed** |

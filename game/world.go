@@ -591,10 +591,12 @@ type World struct {
 	Alms           int              // the chapel's alms box (religion.go)
 	DoleGiven      int
 	Myths          []*Myth
-	Small          *SmallLife   // the country's small creatures (smallfauna.go)
-	Hearings       []*Hearing   // the court's business (justice.go)
-	Inventions     []*Invention // people's own inventions (inventions.go)
-	Legacies       []*Legacy    // the lives you've lived (generations.go)
+	Small          *SmallLife       // the country's small creatures (smallfauna.go)
+	Hearings       []*Hearing       // the court's business (justice.go)
+	Inventions     []*Invention     // people's own inventions (inventions.go)
+	Legacies       []*Legacy        // the lives you've lived (generations.go)
+	Lineage        map[int]*LineRec // the long dead, as the parish remembers them (generations.go)
+	ChronicleLost  map[int]int      // lesser entries worn out of the record, by century (generations.go)
 	Cond           WorldConditions
 	estateSettled  bool
 	nextInv        int

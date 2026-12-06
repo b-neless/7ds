@@ -42,8 +42,34 @@ type CatalogueEntry struct {
 	Invented bool
 }
 
-// catalogue: every recipe in the game (and the world's own inventions).
-func (w *World) catalogue() []CatalogueEntry {
+// acquisition: for every item, the ways the world offers to come by it:
+// made at a station, sold by someone, gathered, fished.
+type acquisition struct {
+	made map[ItemID]string
+	sold map[ItemID]string
+}
+
+func (q *acquisition) routes(id ItemID) []string {
+	var how []string
+	if st, ok := q.made[id]; ok {
+		how = append(how, "made at the "+st)
+	}
+	if s := q.sold[id]; s != "" {
+		how = append(how, "sold by "+s)
+	}
+	if g, ok := gatherRoutes[id]; ok {
+		how = append(how, g)
+	}
+	for _, f := range Fishes {
+		if f.Item == id {
+			how = append(how, "fishing ("+f.Plural+")")
+			break
+		}
+	}
+	return how
+}
+
+func (w *World) acquisitions() *acquisition {
 	made := map[ItemID]string{}
 	all := append(append([]Recipe(nil), Recipes...), w.allInventedRecipes()...)
 	for _, r := range all {
@@ -73,6 +99,13 @@ func (w *World) catalogue() []CatalogueEntry {
 			}
 		}
 	}
+	return &acquisition{made: made, sold: sold}
+}
+
+// catalogue: every recipe in the game (and the world's own inventions).
+func (w *World) catalogue() []CatalogueEntry {
+	q := w.acquisitions()
+	all := append(append([]Recipe(nil), Recipes...), w.allInventedRecipes()...)
 	var out []CatalogueEntry
 	for _, r := range all {
 		if !itemOK(r.Out) {
@@ -80,22 +113,7 @@ func (w *World) catalogue() []CatalogueEntry {
 		}
 		ce := CatalogueEntry{Out: r.Out, Station: StationNames[r.Station], Inputs: recipeInputs(r), Invented: r.Out >= InvSlot0}
 		for _, id := range sortedIDs(r.In) {
-			var how []string
-			if st, ok := made[id]; ok {
-				how = append(how, "made at the "+st)
-			}
-			if s := sold[id]; s != "" {
-				how = append(how, "sold by "+s)
-			}
-			if g, ok := gatherRoutes[id]; ok {
-				how = append(how, g)
-			}
-			for _, f := range Fishes {
-				if f.Item == id {
-					how = append(how, "fishing ("+f.Plural+")")
-					break
-				}
-			}
+			how := q.routes(id)
 			name := itemBaseName(id)
 			if len(how) == 0 {
 				ce.Issues = append(ce.Issues, "no known source for "+strings.ToLower(name))
@@ -189,7 +207,7 @@ func (w *World) bodyLines(a *Actor) []string {
 	for i := Need(0); i < NumNeeds; i++ {
 		parts = append(parts, fmt.Sprintf("%s %.0f", strings.ToLower(NeedNames[i]), n.Needs[i]))
 	}
-	l := []string{strings.Join(parts, ", "), fmt.Sprintf("bladder %.0f, health %.0f/%.0f", n.Relief, a.HP, a.MaxHP)}
+	l := []string{strings.Join(parts, ", "), fmt.Sprintf("thirst %.0f, grime %.0f, chill %.0f, bladder %.0f, health %.0f/%.0f", n.Thirst, n.Grime, n.Chill, n.Relief, a.HP, a.MaxHP)}
 	if n.Sick != nil {
 		l = append(l, fmt.Sprintf("ill with %s (%.0f%%, %.1f days)", n.Sick.Name(), n.Sick.Sev*100, n.Sick.Days))
 	}
@@ -224,8 +242,18 @@ func (w *World) setBody(a *Actor, what string, v float64) error {
 		return nil
 	}
 	n := a.NPC
-	if what == "bladder" {
+	switch what {
+	case "bladder":
 		n.Relief = v
+		return nil
+	case "thirst":
+		n.Thirst = v
+		return nil
+	case "grime", "hygiene":
+		n.Grime = v
+		return nil
+	case "chill", "cold":
+		n.Chill = v
 		return nil
 	}
 	for i := Need(0); i < NumNeeds; i++ {
@@ -234,7 +262,7 @@ func (w *World) setBody(a *Actor, what string, v float64) error {
 			return nil
 		}
 	}
-	return fmt.Errorf("unknown: %s (hunger, energy, social, fun, comfort, bladder)", what)
+	return fmt.Errorf("unknown: %s (hunger, energy, social, fun, comfort, thirst, grime, chill, bladder)", what)
 }
 
 // historySearch: the world's actual history, searched.
@@ -290,6 +318,13 @@ func (w *World) historySearch(q string) []string {
 	for _, c := range w.creations() {
 		add("invention", fmt.Sprintf("%s: %s, by %s, %s", c.au().Name, c.what(w), c.au().ByName, dateOfDay(c.au().Day)))
 	}
+	for _, c := range intKeys(w.ChronicleLost) {
+		add("record", fmt.Sprintf("%d lesser entries from the %d00s have worn out of the record", w.ChronicleLost[c], c))
+	}
+	for _, id := range intKeys(w.Lineage) {
+		r := w.Lineage[id]
+		add("person", fmt.Sprintf("%s, %s, born %s, died %s (parish register)", r.Name, strings.ToLower(r.Role), dateOfDay(r.Born), dateOfDay(r.Died)))
+	}
 	for _, h := range w.History {
 		kind := "chronicle"
 		switch h.Kind {
@@ -306,39 +341,56 @@ func (w *World) historySearch(q string) []string {
 	return out
 }
 
-// familyLine: someone's forebears and descendants, as far as known.
+// familyLine: someone's forebears and descendants, as far as known:
+// the living and the dead, and the long dead from the parish register.
 func (w *World) familyLine(a *Actor) []string {
 	var l []string
-	var up func(x *Actor, depth int)
-	up = func(x *Actor, depth int) {
-		if x == nil || x.NPC == nil || depth > 6 {
+	var up func(id, depth int)
+	up = func(id, depth int) {
+		_, parents, _, ok := w.personRec(id)
+		if !ok || depth > 8 {
 			return
 		}
-		for _, id := range x.NPC.Parents {
-			if p := w.actorByID(id); p != nil {
-				l = append(l, strings.Repeat("  ", depth)+"parent: "+p.Name)
-				up(p, depth+1)
+		for _, pid := range parents {
+			if name, _, _, ok := w.personRec(pid); ok && pid != 0 {
+				l = append(l, strings.Repeat("  ", depth)+"parent: "+name+w.lineNote(pid))
+				up(pid, depth+1)
 			}
 		}
 	}
-	var down func(x *Actor, depth int)
-	down = func(x *Actor, depth int) {
-		if x == nil || x.NPC == nil || depth > 6 {
+	var down func(id, depth int)
+	down = func(id, depth int) {
+		_, _, kids, ok := w.personRec(id)
+		if !ok || depth > 8 {
 			return
 		}
-		for _, id := range x.NPC.Children {
-			if c := w.actorByID(id); c != nil {
-				l = append(l, strings.Repeat("  ", depth)+"child: "+c.Name)
-				down(c, depth+1)
+		for _, cid := range kids {
+			if name, _, _, ok := w.personRec(cid); ok {
+				l = append(l, strings.Repeat("  ", depth)+"child: "+name+w.lineNote(cid))
+				down(cid, depth+1)
 			}
 		}
 	}
-	up(a, 0)
-	down(a, 0)
+	up(a.ID, 0)
+	down(a.ID, 0)
 	if len(l) == 0 {
 		l = append(l, "no family on record")
 	}
 	return l
+}
+
+// lineNote: living, dead, or only in the register.
+func (w *World) lineNote(id int) string {
+	if x := w.actorByID(id); x != nil && x.NPC != nil {
+		if x.NPC.Dead {
+			return " (dead)"
+		}
+		return ""
+	}
+	if r := w.Lineage[id]; r != nil {
+		return fmt.Sprintf(" (died %s; in the parish register)", dateOfDay(r.Died))
+	}
+	return ""
 }
 
 // magicUsers: everyone with a gift, strongest first.
@@ -525,4 +577,13 @@ func init() {
 		}
 		return "", fmt.Errorf("unknown overlay \"%s\"", a[0])
 	})
+}
+
+func intKeys[V any](m map[int]V) []int {
+	var l []int
+	for k := range m {
+		l = append(l, k)
+	}
+	sort.Ints(l)
+	return l
 }

@@ -638,7 +638,7 @@ func (w *World) recordLines(c creation) []string {
 		l = append(l, "  Changed: "+md)
 	}
 	if n := len(au.Learned); n > 0 {
-		l = append(l, fmt.Sprintf("Learnt by %d:", n))
+		l = append(l, fmt.Sprintf("Learnt by %d:", n+au.LearnedMore))
 		for i := max(0, n-6); i < n; i++ {
 			lr := au.Learned[i]
 			l = append(l, fmt.Sprintf("  %s, %s (%s)", lr.Who, lr.How, dateOfDay(lr.Day)))

@@ -1,0 +1,24 @@
+# Graphical acceptance scenes (LIFE §204)
+
+These are real frames from the game, rendered by `TestAcceptanceScenes`
+(`EW_SCENES=docs/acceptance go test ./game -run TestAcceptanceScenes`). Each
+scene is set up with the game's own systems: a new game on seed 7, the
+player teleported to the place, the clock set, and the world run for a while
+before the frame is drawn. Nothing here is painted for the occasion.
+
+| Scene | What it shows | Inspection |
+|---|---|---|
+| `01_village_life.png` | Noon outside the Gilded Kettle | The Kettle's timbered front, the square, its fountain, a villager and the inn cat. Coherent; the square is quieter than a market day. |
+| `02_furnished_home.png` | Ironvale House at seven in the evening, its family in | A stove, a rug, a chair, a candle, a pot and a window, with Bea at home. Coherent but **sparsely furnished**: family homes have few things in them. Open. (The player is marked "wanted" for walking into someone's house uninvited, which is the game working.) |
+| `03_dancing.png` | A jig started by a villager at the Kettle, five of six dancing | The crowd is there and talking, but at the default zoom and evening light the dance is **hard to read**. Open. |
+| `04_emotions.png` | Tears, anger and joy on three villagers | Closed eyes with tears and a frown; a flushed frowning face; creased smiling eyes with arms up. This scene found that the hand-drawn heads never showed any feeling (only blinking); feelings are now painted onto them. The painted emotion bodies **don't match the authored standing bodies** (a smock's apron disappears, short legs are hidden). Open. |
+| `05_crafting.png` | Forging an arming sword at the anvil | The station screen with the recipe, materials and the strike window. Clear. |
+| `06_tournament_crowd.png` | The Warden's Bouts in the yard ring | Fighters in the ring, spectators round it, the stakes. The crowd is **thin** for a festival day. |
+| `07_arena_combat.png` | A bout, closer | Captain Rhea Stonehart and Bram fighting, with a shout from the crowd. Clear. |
+| `08_animals.png` | The player with Gil's sheep | The pen, the flock and the player reaching out. Coherent. |
+| `09_campfire.png` | A campfire after dark | The fire lights the grass round it; night falls on the meadow. The fire itself is **small** at this zoom. |
+| `10_transport.png` | The rowboat on the Wend | The player rowing; river, woods and the farm. Clear. |
+| `11_architecture.png` | The chapel and its yard | Stone walls, tall windows, the graveyard stones, steps, woods and roofs; a deer by the path. Coherent. |
+
+Audio is not captured here: no recording of the game's sound has been made
+for acceptance.

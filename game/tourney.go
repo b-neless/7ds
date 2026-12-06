@@ -626,10 +626,7 @@ func (w *World) visitingFighter(t *Tourney) *Actor {
 		HairC: HairColors[r.Intn(len(HairColors))], Eye: EyeColors[r.Intn(len(EyeColors))], Top: []int{TopJerkin, TopVest, TopTunic}[r.Intn(3)],
 		C1: ClothColors[r.Intn(len(ClothColors))], C2: ClothColors[r.Intn(len(ClothColors))], Pants: 0x3a3028, Boots: 0x2a2020}
 	sur := surnames[r.Intn(len(surnames))]
-	name := givenNames[r.Intn(len(givenNames))] + " " + sur
-	for w.ByName[name] != nil {
-		name = givenNames[r.Intn(len(givenNames))] + " " + surnames[r.Intn(len(surnames))]
-	}
+	name := w.freeName(func() string { return givenNames[r.Intn(len(givenNames))] + " " + sur })
 	age := 22 + r.Intn(16)
 	// their own dice, so the world's go on as they were
 	main := w.Rng
