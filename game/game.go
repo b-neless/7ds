@@ -1172,6 +1172,9 @@ func (g *Game) UseItem(id ItemID) {
 	case id == IBroom:
 		w.Toast(w.Sweep(a), 0xd8c8a0)
 		return
+	case (id == IHammer || id == IStoneHammer) && w.wornHere(a) != nil:
+		w.Toast(w.MendHere(a), 0xd8c8a0) // (otherwise a hammer is taken up as a weapon)
+		return
 	case id == IRaftKit:
 		w.Toast(w.LaunchRaft(a), 0xd0e0f0)
 		return

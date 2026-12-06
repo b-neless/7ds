@@ -44,7 +44,10 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
-Friends who remember what you don't like (new)
+Buildings that weather, and villagers who lend (new)
+- Every building wears a little each day, more in rain, storms, snow and hard winters, less when lived in and kept warm. Past a third worn it wants mending; past half the roof lets the rain in (muddy floors, poorer comfort); badly worn it's draughty and holds less warmth. Whoever keeps it (the owner, or the eldest of the household) buys timber from the woodcutter's crate with their own coin and spends an hour or so mending it. Use a hammer with timber in your pack at a worn building to mend it yourself; the owner is grateful. Saved with the game.
+- Villagers lend to one another: one down to their last coppers asks a friend who's comfortable for a few coins, due back within the week. The money really moves both ways; a dependable borrower pays it back when they can, and one who doesn't sours the friendship and is remembered for it.
+
 - Tell a friend you can't stand dancing, dice, fishing, the Kettle's crowd, music or walking, or a food, and they remember it.
 - Good friends now and then ask you to something of an evening, from the things they enjoy themselves: a jig at the Kettle, dice, an evening's fishing off the bank, a walk by the river, supper at theirs. They never ask you to what they know you dislike, and never bring you a food you've said you hate. They really go and wait for you; if you don't come it's a pity, not a broken promise, and they say so next time.
 

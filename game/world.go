@@ -173,6 +173,7 @@ const (
 
 type Building struct {
 	Dirt        float64 // mud tracked in on the floor (0..1); swept with a broom
+	Wear        float64 // weathering (0 sound .. 1 falling apart); mended with timber (upkeep.go)
 	mudScold    float64 // when someone last told the player to wipe their feet here
 	ID          int
 	Name        string

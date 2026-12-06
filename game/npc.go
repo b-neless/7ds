@@ -313,6 +313,7 @@ type NPCLife struct {
 	Thirst       float64            `json:",omitempty"` // 0 slaked .. 100 parched (npc_body.go)
 	Grime        float64            `json:",omitempty"` // 0 clean .. 100 filthy
 	Chill        float64            `json:",omitempty"` // 0 warm .. 100 frozen
+	MendFor      int                `json:",omitempty"` // a building they mean to mend (upkeep.go)
 	MealDay      int                `json:",omitempty"` // shared a meal with the player (+1)
 	ReadDay      int                `json:",omitempty"` // read with the player (+1)
 	KnowsFav     map[ItemID]bool    `json:",omitempty"` // foods they know the player loves

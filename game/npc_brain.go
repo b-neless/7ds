@@ -384,6 +384,9 @@ func (w *World) chooseActivity(a *Actor) {
 	if act == nil && !n.Jailed {
 		act = w.bodyPlan(a, blk) // a drink, a fire, a wash
 	}
+	if act == nil && n.MendFor != 0 && blk != ActSleep && blk != ActWork && w.Hour() >= 8 && w.Hour() < 18 && !w.Weather.Raining() {
+		act = w.planMend(a)
+	}
 	if act == nil && n.CoverDay == w.dayIndex() && blk != ActSleep {
 		act = w.planStandIn(a)
 	}

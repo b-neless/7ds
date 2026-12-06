@@ -266,6 +266,8 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | The Lantern round is danced about the Longnight fire | `TestLanternRoundOnLongnight` | **Passed** |
 | Two days working for hire (shifts paid from employers' purses) and a day keeping a stall (real customers buy) through the routine control | `TestWorkAndStallRoutines` | **Passed** |
 | A friend told of your dislikes never asks you to them or brings them; asks you to something they enjoy, goes, and takes your not coming lightly | `TestRememberedDislikesAndInvitations` | **Passed** |
+| A storm wears a house; a worn roof leaks and a ruinous one loses warmth; the household buys timber from the woodcutter and mends; you mend with a hammer; saved | `TestBuildingsWeatherAndAreMended` | **Passed** |
+| A hard-up villager borrows from a friend, the coins really move, it's paid back, and an unpaid debt costs trust and is remembered | `TestVillagersLendToOneAnother` | **Passed** |
 | A villager in the mine is simulated coarsely but is the same person, still getting hungry, two hours on | `TestSimulationLevels` | **Passed** |
 | An invention half worked out, a journal, needs, a meeting, honey, a death, a chronicle line, a friendship, an ambition and a tournament entry all come back from a save | `TestSavePersistsEverything` | **Passed** |
 | Talk offers teaching, asking about the past and speaking at a hearing; the journal has Inventions; the stations have ideas; the village menu has the court; creation has the world's kind | `TestNewSystemsHaveEntryPoints` | **Passed** |

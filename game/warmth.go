@@ -39,8 +39,8 @@ func (w *World) ambientCold(a *Actor) float64 {
 // shelterWarmth: what's warming you where you stand.
 func (w *World) shelterWarmth(a *Actor) float64 {
 	warm := 0.0
-	if a.Map.Indoor || w.BuildingAt(a.Map, a.X, a.Y) != nil {
-		warm += 5
+	if b := w.BuildingAt(a.Map, a.X, a.Y); a.Map.Indoor || b != nil {
+		warm += 5 - b.draughtLoss() // a building falling apart holds less warmth (upkeep.go)
 	}
 	if a.Map.Under {
 		warm += 2
