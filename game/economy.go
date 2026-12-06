@@ -260,6 +260,8 @@ func (w *World) newDay() {
 	w.pigeonsDay()
 	w.hawkDay()
 	w.moodDay()
+	w.rainCoversDay()
+	w.dryRacksDay()
 	w.casesDay()
 	w.apprenticeshipsDay()
 	w.birthdaysDay()

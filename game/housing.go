@@ -192,6 +192,7 @@ type FurnitureSave struct {
 	Stage  int            `json:",omitempty"` // days left in a crock or barrel; a gate open; a trough's water; a trap's catch
 	HP     float64        `json:",omitempty"` // a fence's soundness
 	Foul   bool           `json:",omitempty"` // a barrel not yet scrubbed out
+	Text   string         `json:",omitempty"` // a sign's words
 }
 
 func (w *World) saveFurniture() []FurnitureSave {
@@ -200,8 +201,12 @@ func (w *World) saveFurniture() []FurnitureSave {
 		for _, o := range m.Objects {
 			// only what's made again from its kit: fish traps, snares and
 			// hives are saved with the traps, ponds with their ponds
-			if o.Placed && !o.Hidden && (isKit(o.Kit) || isOutdoorKit(o.Kit) || o.Kit == ILiveTrap) {
-				out = append(out, FurnitureSave{Kit: o.Kit, Map: m.ID, TX: o.TX, TY: o.TY, Dir: o.PlacedDir, Items: o.Items, Stage: o.Stage, HP: o.HP, Foul: o.Foul})
+			if o.Placed && !o.Hidden && (isKit(o.Kit) || isOutdoorKit(o.Kit) || o.Kit == ILiveTrap || o.Kit == IBundle) {
+				fs := FurnitureSave{Kit: o.Kit, Map: m.ID, TX: o.TX, TY: o.TY, Dir: o.PlacedDir, Items: o.Items, Stage: o.Stage, HP: o.HP, Foul: o.Foul}
+				if o.Kind == OSign {
+					fs.Text = o.Name
+				}
+				out = append(out, fs)
 			}
 		}
 	}
@@ -216,8 +221,11 @@ func (w *World) loadFurniture(fs []FurnitureSave, owner *Actor) {
 		}
 		var o *Object
 		switch {
-		case isOutdoorKit(f.Kit):
+		case isOutdoorKit(f.Kit) || f.Kit == IBundle:
 			o = w.makePenPiece(m, f.Kit, f.TX, f.TY)
+			if o == nil {
+				continue
+			}
 		case f.Kit == ILiveTrap:
 			o = w.put(m, OLiveTrap, f.TX, f.TY, 0, 0, single(paintBoxTrap(f.Stage != 0), 10, 12))
 			o.Placed, o.Kit = true, ILiveTrap
@@ -233,6 +241,12 @@ func (w *World) loadFurniture(fs []FurnitureSave, owner *Actor) {
 		}
 		o.Stage = f.Stage
 		o.Foul = f.Foul
+		if o.Kind == OSign {
+			o.Name = f.Text
+		}
+		if o.Kind == ODryRack {
+			o.Art = single(paintDryRack(len(o.Items)), 18, 34)
+		}
 		if f.HP > 0 {
 			o.HP = f.HP
 		}

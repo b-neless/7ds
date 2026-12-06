@@ -225,6 +225,10 @@ func (g *Game) Update() {
 		w.Admin = &AdminState{}
 	}
 	g.quietFrame = !g.UI.Modal()
+	if o := w.pendingSign; o != nil && !g.UI.TopIs("sign") {
+		w.pendingSign = nil
+		g.UI.open(&SignMenu{Obj: o}) // letter the sign just put up
+	}
 	g.UI.Update()
 	modal := g.UI.Modal()
 	if w.Hitstop > 0 {
@@ -1100,6 +1104,16 @@ func (g *Game) UseItem(id ItemID) {
 		return
 	case id == IWoodShovel:
 		w.Toast(w.DigWorms(a), 0xd8c8a0)
+		return
+	case id == IBundle:
+		o, msg := w.SetDownBundle(a)
+		w.Toast(msg, 0xd8c8a0)
+		if o != nil {
+			g.UI.open(&ContainerMenu{Obj: o})
+		}
+		return
+	case id == IRaftKit:
+		w.Toast(w.LaunchRaft(a), 0xd0e0f0)
 		return
 	case id == ISplint:
 		msg := w.Splint(a)

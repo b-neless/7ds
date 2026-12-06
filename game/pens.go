@@ -197,7 +197,9 @@ func (w *World) makePenPiece(m *Map, id ItemID, tx, ty int) *Object {
 	case ILeanTo:
 		o = w.put(m, OLeanTo, tx, ty, 0, 0, single(PaintLeanTo(), 32, 48)) // you stand and sleep under it
 	default:
-		return nil
+		if o = w.makeCampPiece(m, id, tx, ty); o == nil {
+			return nil
+		}
 	}
 	o.Placed, o.Kit, o.Owner = true, id, w.Player
 	o.HP, o.MaxHP = 100, 100
@@ -221,6 +223,9 @@ func (w *World) PlacePenPiece(a *Actor, id ItemID) string {
 	}
 	o := w.makePenPiece(m, id, nx, ny)
 	w.refreshPenPiece(o)
+	if w.campPlaced(a, o) == "signtext" {
+		w.pendingSign = o
+	}
 	if id == IParkSign {
 		// one park: a second sign moves it
 		for _, x := range m.Objects {
@@ -236,6 +241,9 @@ func (w *World) PlacePenPiece(a *Actor, id ItemID) string {
 	w.Sound("hammer", a)
 	if k := fenceKindFor(id); k != nil {
 		return k.Place
+	}
+	if msg := campPlaceLine[id]; msg != "" {
+		return msg
 	}
 	return map[ItemID]string{
 		IGateKit: "You hang the gate. It's shut.", ITrough: "You set the trough down.", IHutch: "You set the hutch down."}[id]

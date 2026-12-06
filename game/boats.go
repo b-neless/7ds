@@ -12,7 +12,9 @@ import (
 // it (deep water bites better); by a bank you can step ashore, and the boat
 // stays where you leave it.
 
-type Boat struct{}
+type Boat struct {
+	Raft bool // a hand-made raft: poled, slower
+}
 
 // boatSeatDrop: how far below the boat's centre the rower's feet go.
 const boatSeatDrop = 5
@@ -119,6 +121,9 @@ func boatDist(b *Actor, px, py float64) float64 {
 func (w *World) rowBoat(a *Actor, dx, dy float64) {
 	b := a.InBoat
 	dx, dy = dx*1.25, dy*1.25
+	if b.Boat.Raft {
+		dx, dy = dx*0.65, dy*0.65 // poling a raft is slow going
+	}
 	dir := b.Dir
 	if w.boatCanFloat(a.Map, a.X, a.Y, a.Dir) {
 		dir = a.Dir // room to turn
@@ -183,7 +188,30 @@ func (w *World) Board(p, b *Actor) string {
 	p.Path, p.HasGoal = nil, false
 	w.Sound("splash", p)
 	w.Emit(p.Map, PSplash, b.X, b.Y, 0, 6, 0xc0e0ff)
+	if b.Boat.Raft {
+		return "You step onto the raft. Pole along the water; by a bank, E steps ashore; on open water, E fishes."
+	}
 	return "You climb into the rowboat. Row along the water; by a bank, E steps ashore; on open water, E fishes."
+}
+
+// raftImg: logs lashed side by side.
+func raftImg() *Img {
+	if img, ok := boatCache["raft"]; ok {
+		return img
+	}
+	img := e.NewImage(30, 14)
+	for i := 0; i < 5; i++ {
+		y := 1 + i*2
+		img.FillRect(0, y, 30, 3, e.Hex(0x8a6038))
+		img.HLine(0, 29, y, e.Hex(0xa87848))
+		img.FillEllipse(27, y, 3, 3, e.Hex(0xc8a070))
+	}
+	for _, x := range []int{5, 24} {
+		img.VLine(x, 1, 12, e.Hex(0xc8b878))
+	}
+	img.Outline(cOutline)
+	boatCache["raft"] = img
+	return img
 }
 
 // GoAshore steps out onto the bank.
@@ -205,6 +233,9 @@ func (w *World) GoAshore(p *Actor) bool {
 
 // boatFrame: the whole hull for a facing.
 func boatFrame(a *Actor) *Img {
+	if a.Boat != nil && a.Boat.Raft {
+		return raftImg()
+	}
 	name, flip := boatSprite(a.Dir)
 	key := name
 	if flip {
@@ -242,6 +273,17 @@ func boatSprite(dir int) (string, bool) {
 // boatRimImg: the part of the hull in front of the rower.
 func boatRimImg(a *Actor) (*Img, int) {
 	img := boatFrame(a)
+	if a.Boat != nil && a.Boat.Raft {
+		if r, ok := boatCache["raft/rim"]; ok {
+			return r, img.H - 3
+		}
+		r := e.NewImage(img.W, img.H)
+		for y := img.H - 3; y < img.H; y++ {
+			copy(r.Pix[y*img.W:(y+1)*img.W], img.Pix[y*img.W:(y+1)*img.W])
+		}
+		boatCache["raft/rim"] = r
+		return r, img.H - 3
+	}
 	name, _ := boatSprite(a.Dir)
 	row := boatRim["left"]
 	if name == "boat_down" {
@@ -270,12 +312,13 @@ type BoatSave struct {
 	X, Y   float64
 	Dir    int
 	Aboard bool `json:",omitempty"`
+	Raft   bool `json:",omitempty"`
 }
 
 func (w *World) saveBoats() []BoatSave {
 	out := []BoatSave{}
 	for _, b := range w.boats() {
-		out = append(out, BoatSave{Map: b.Map.ID, X: b.X, Y: b.Y, Dir: b.Dir, Aboard: w.Player != nil && w.Player.InBoat == b})
+		out = append(out, BoatSave{Map: b.Map.ID, X: b.X, Y: b.Y, Dir: b.Dir, Aboard: w.Player != nil && w.Player.InBoat == b, Raft: b.Boat.Raft})
 	}
 	return out
 }
@@ -295,6 +338,9 @@ func (w *World) loadBoats(bs []BoatSave) {
 		}
 		b := w.SpawnBoat(m, s.X, s.Y)
 		b.Dir = s.Dir
+		if s.Raft {
+			b.Name, b.Boat.Raft = "Raft", true
+		}
 		if s.Aboard && w.Player != nil {
 			w.Player.InBoat = b
 			w.Player.Map, w.Player.X, w.Player.Y = m, s.X, s.Y

@@ -92,7 +92,44 @@ var wildFinds = []wildFind{
 	}, true},
 }
 
+// treeSums: a running count of trees over a map, so many spots can be
+// weighed quickly (made fresh for each morning's finds).
+type treeSums struct {
+	m    *Map
+	w, h int
+	s    []int32 // (w+1)*(h+1) prefix sums
+}
+
+func newTreeSums(m *Map) *treeSums {
+	t := &treeSums{m: m, w: m.W, h: m.H, s: make([]int32, (m.W+1)*(m.H+1))}
+	for _, o := range m.Objects {
+		if o.Kind == OTree && !o.Hidden && o.TX >= 0 && o.TY >= 0 && o.TX < m.W && o.TY < m.H {
+			t.s[(o.TY+1)*(t.w+1)+o.TX+1]++
+		}
+	}
+	for y := 1; y <= t.h; y++ {
+		for x := 1; x <= t.w; x++ {
+			i := y*(t.w+1) + x
+			t.s[i] += t.s[i-1] + t.s[i-(t.w+1)] - t.s[i-(t.w+1)-1]
+		}
+	}
+	return t
+}
+
+func (t *treeSums) count(x0, y0, x1, y1 int) int {
+	x0, y0 = max(0, x0), max(0, y0)
+	x1, y1 = min(t.w-1, x1), min(t.h-1, y1)
+	if x1 < x0 || y1 < y0 {
+		return 0
+	}
+	W := t.w + 1
+	return int(t.s[(y1+1)*W+x1+1] - t.s[y0*W+x1+1] - t.s[(y1+1)*W+x0] + t.s[y0*W+x0])
+}
+
 func treesNear(w *World, m *Map, tx, ty, r int) int {
+	if t := w.treeSum; t != nil && t.m == m {
+		return t.count(tx-r, ty-r, tx+r, ty+r)
+	}
 	n := 0
 	for _, o := range m.Objects {
 		if o.Kind == OTree && !o.Hidden && abs(o.TX-tx) <= r && abs(o.TY-ty) <= r {
@@ -143,6 +180,8 @@ func (w *World) wildFindsDay() {
 		return
 	}
 	r := w.amb()
+	w.treeSum = newTreeSums(m)
+	defer func() { w.treeSum = nil }()
 	for _, f := range wildFinds {
 		have := 0
 		for _, o := range m.Objects {

@@ -297,6 +297,20 @@ const (
 	IPouch
 	ISplint
 	IWoodShovel
+	IWorkbenchKit
+	IFireRingKit
+	ITentKit
+	IRainCoverKit
+	ISpit
+	IDryRackKit
+	IReedMat
+	ISignKit
+	ICairnKit
+	IRaftKit
+	IBundle
+	IBarkBox
+	IDriedFish
+	IJerky
 	NumItems
 )
 

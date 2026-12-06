@@ -69,7 +69,7 @@ func (w *World) UnrollBedding(p *Actor, kind ItemID) string {
 		return "Not here."
 	}
 	for _, o := range m.Objects {
-		if !o.Hidden && dist(o.X, o.Y, p.X, p.Y) < 18 && o.Kind != OForage && o.Kind != OLeanTo {
+		if !o.Hidden && dist(o.X, o.Y, p.X, p.Y) < 18 && o.Kind != OForage && o.Kind != OLeanTo && o.Kind != OTent && o.Kind != ORainCover {
 			return "There's no room to lie down here."
 		}
 	}
@@ -214,7 +214,12 @@ func (w *World) wakeOnBedroll(p *Actor, o *Object, night bool) string {
 		}
 		o.Stage = 1
 	}
-	under := w.leanToNear(o.Map, o.X, o.Y)
+	shelter := w.shelterAt(o.Map, o.X, o.Y)
+	under := shelter != 0
+	if shelter == OTent {
+		cold -= 1.5 // walls of cloth round you, on top of the roof
+		pd.Needs.Energy = math.Min(100, pd.Needs.Energy+4)
+	}
 	if blanketNight(p) {
 		cold -= 1.5 // wrapped in good wool
 	}

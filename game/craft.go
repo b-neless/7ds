@@ -444,6 +444,10 @@ func (w *World) FinishCraft(a *Actor, r Recipe, hits int) string {
 		n = max(1, n-1)
 		extra = " Rough work, but it holds."
 	}
+	if b := spitBonus(a, r); b > 0 {
+		n += b
+		extra += " Turned on the spit, none of it burnt."
+	}
 	a.Inv.Add(r.Out, n)
 	waterLeavesFlask(a, r)
 	if a.P != nil {

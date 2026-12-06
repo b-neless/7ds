@@ -582,6 +582,9 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 	if w.seatedOn(a, o) {
 		return "Wait a while"
 	}
+	if l, ok := w.campAction(a, o); ok {
+		return l
+	}
 	switch o.Kind {
 	case OChair, OStool, OBench, OPew:
 		if o.FreeSpot(SpSit, a) >= 0 {
@@ -851,6 +854,11 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 	}
 	if o.Kind == OAltar && w.altarRelicReady() {
 		return w.altarRelic(a)
+	}
+	if !w.seatedOn(a, o) {
+		if msg, ok := w.campUse(a, o); ok {
+			return msg
+		}
 	}
 	switch o.Kind {
 	case OChair, OStool, OBench, OPew:

@@ -48,7 +48,8 @@ func TestHandCraftingHasNoDeadEnds(t *testing.T) {
 	for _, id := range []ItemID{ICord, IRope, IStoneAxe, IStoneHammer, IScraper, IStonePick, IWoodShovel, IClub, IWalkStick,
 		IFishLine, IHooks, IRodHazel, IFishTrap, IBasket, ILargeBasket, IWoodCup, IWoodBowl, ILeafWrap, ITinder, ITorch,
 		IStrawMat, ILeafBed, ILeanTo, IWovenBall, IWoodToy, IFlowerCrown, IBracelet, INecklace, IFlute, IFeedBundle, IBrush,
-		IHangingFeeder, IBirdBath, IBreadPaste} {
+		IHangingFeeder, IBirdBath, IBreadPaste, IWorkbenchKit, IFireRingKit, IRainCoverKit, ISpit, IDryRackKit, IReedMat, ISignKit,
+		ICairnKit, IRaftKit, IBarkBox} {
 		if !have[id] {
 			t.Errorf("%s can't be reached from what the land gives", Items[id].Name)
 		}

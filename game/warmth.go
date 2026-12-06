@@ -54,9 +54,7 @@ func (w *World) shelterWarmth(a *Actor) float64 {
 			break
 		}
 	}
-	if !a.Map.Indoor && w.leanToNear(a.Map, a.X, a.Y) {
-		warm += 2.5 // out of the rain and the wind
-	}
+	warm += w.campShelterWarmth(a) // out of the rain and the wind
 	for _, f := range w.Fires {
 		fx, fy := tileCenter(f.TX, f.TY)
 		if f.Map == a.Map && dist(fx, fy, a.X, a.Y) < 3*TS {

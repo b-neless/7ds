@@ -1594,6 +1594,48 @@ func RunScript(g *Game, name string, shot func(string)) error {
 				break
 			}
 		}
+		// a camp made by hand, round the lean-to
+		{
+			used := map[[2]int]bool{}
+			place := func(id ItemID, dx, dy int) *Object {
+				for r := 0; r < 8; r++ {
+					for yy := -r; yy <= r; yy++ {
+						for xx := -r; xx <= r; xx++ {
+							x, y := tx+dx+xx, ty+dy+yy
+							if used[[2]int{x, y}] || !m.Walkable(x, y) || m.At(x, y) != TGrass || m.BldAt(x, y) >= 0 || w.objAtTile(m, x, y) != nil || w.objAt(m, x, y) {
+								continue
+							}
+							used[[2]int{x, y}] = true
+							return w.makePenPiece(m, id, x, y)
+						}
+					}
+				}
+				return nil
+			}
+			if o := place(ITentKit, -4, 0); o == nil {
+				return fmt.Errorf("no room for the camp")
+			}
+			place(IWorkbenchKit, 1, -3)
+			if rack := place(IDryRackKit, 6, -1); rack != nil {
+				rack.Items[IFish] = 4
+				rack.Art = single(paintDryRack(4), 18, 34)
+			}
+			if sign := place(ISignKit, -2, 3); sign != nil {
+				sign.Name = "Rowan's camp"
+			}
+			place(ICairnKit, 7, 2)
+			place(IReedMat, 2, 2)
+			place(IBarkBox, 0, 3)
+			place(IRainCoverKit, -7, 2)
+			x, y := tileCenter(tx, ty+5)
+			w.Teleport(p, m, x, y)
+			p.Dir = DirUp
+			g.Cam.init = false
+			w.Messages = nil
+			ticks(30)
+			shot("wi2e_camp")
+		}
+
 		if sx, sy, sd, ok := func() (float64, float64, int, bool) {
 			for dy := -6; dy <= 6; dy++ {
 				for dx := -6; dx <= 6; dx++ {
