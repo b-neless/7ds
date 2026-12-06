@@ -44,6 +44,25 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Time: speed, waiting anywhere, and keeping at things for days (new)
+- A new Time menu, opened with O:
+  - Double or four-times speed while you play. The whole world runs faster, not just the clock, and the clock shows the speed. This is separate from SIN's simulation speed.
+  - Waiting where you stand: an hour, or until noon, evening or morning.
+  - Keeping at something for one, three or seven days: practising at the training yard, studying a foreign tongue at the Archive, fishing the Wend, tending your garden, or (for a child) going to lessons.
+- While you keep at something:
+  - You go on living: you eat your own food or buy a meal at the Kettle, drink, wash, use the privy, and sleep in your bed or rented room.
+  - The work does you real good: style practice, strength, a tongue, real fish from the river, crops watered.
+  - At the end you get an account of the days.
+- Passing time stops for anything that needs you:
+  - danger;
+  - an appointment within the hour, a competition you're in, or the hearth tax falling due;
+  - a visitor;
+  - falling ill or getting hurt;
+  - a birth, death or wedding in the family;
+  - running out of both food and money.
+  The menu's Interruptions page lets you choose which of these stop you.
+- The calendar now heads each month with the full date: the weekday, the season and the year.
+
 Parents, their hopes, and children who choose (new)
 - Every parent brings up children in their own way, according to their nature: warmth, strictness, patience, protectiveness, willingness to spend on schooling, and how much freedom they give.
 - Every parent hopes for something: the family trade, a Warden, a scholar, a priest, a merchant, a mage, or just a happy child.

@@ -215,7 +215,11 @@ func (g *Game) drawHUD(fb *Img) {
 	// ---- clock, date, weather and minimap (top right)
 	mx, my, mw, mh := ScreenW-108, 28, 100, 66
 	darkPanel(fb, mx-4, 4, mw+8, mh+38)
-	fb.TextShadow(mx, 7, fmt.Sprintf("%s %s", dayAbbr[w.WeekDay()], w.TimeString()), e.Hex(0xffe0a0), e.Hex(0x140e14), 1)
+	clock := fmt.Sprintf("%s %s", dayAbbr[w.WeekDay()], w.TimeString())
+	if g.FastMult > 1 {
+		clock += fmt.Sprintf("  >>x%d", g.FastMult)
+	}
+	fb.TextShadow(mx, 7, clock, e.Hex(0xffe0a0), e.Hex(0x140e14), 1)
 	seasonCol := []uint32{0xf0a0c8, 0x90e070, 0xf0a040, 0xc0e0ff}[w.Season()]
 	fb.TextShadow(mx, 17, fmt.Sprintf("%d %s %d", w.SeasonDay(), MonthNames[w.Season()], w.Year()), e.Hex(seasonCol), e.Hex(0x140e14), 1)
 	drawMoon(fb, mx+mw-6, 13, 4, w.MoonPhase())

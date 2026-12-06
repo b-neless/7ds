@@ -10,6 +10,7 @@ import (
 )
 
 type Settings struct {
+	NoInterrupt   map[string]bool `json:",omitempty"` // what may not stop time passing
 	Fullscreen    bool
 	Scale         int
 	VSync         bool
@@ -102,6 +103,7 @@ func DefaultBindings() [e.NumActions][]int {
 	b[e.APhoto] = []int{'P'}
 	b[e.ABuild] = []int{'K'}
 	b[e.AJump] = []int{'Y'}
+	b[e.ATime] = []int{'O'}
 	return b
 }
 

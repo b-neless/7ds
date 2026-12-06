@@ -1,0 +1,146 @@
+package game
+
+import (
+	"strings"
+	"testing"
+)
+
+func runFrames(g *Game, n int) {
+	for i := 0; i < n; i++ {
+		g.Update()
+	}
+}
+
+// Double and four-times speed run the whole world faster while you play,
+// and drop back to normal for danger.
+func TestFastForward(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	w.Teleport(p, w.Over, tileCenterX(60), tileCenterY(45))
+	c0 := w.Clock
+	runFrames(g, 120)
+	normal := w.Clock - c0
+	g.beginWatch()
+	g.FastMult = 4
+	c1 := w.Clock
+	runFrames(g, 120)
+	fast := w.Clock - c1
+	if fast < normal*3.5 {
+		t.Fatalf("four times speed ran %.1f minutes to normal's %.1f", fast, normal)
+	}
+	w.SpawnWolf(w.Over, p.X+80, p.Y, false, false, false)
+	runFrames(g, 2)
+	if g.FastMult != 1 {
+		t.Fatal("still sped up with a wolf beside you")
+	}
+}
+
+// Waiting stops for what needs you: an appointment within the hour, news
+// in the family; and it doesn't if you've said not to.
+func TestPassTimeInterruptions(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	w.Clock = float64(w.Day()-1)*1440 + 9*60
+	h := w.ByName["Hettie Crumb"]
+	w.Meetings = append(w.Meetings, &Meeting{Who: h.ID, Place: "the well", Day: w.dayIndex(), Hour: 14, State: meetPending})
+	g.PassTime(w.Clock+10*60, "waiting", nil)
+	for i := 0; i < 2000 && g.skipTo != 0; i++ {
+		g.Update()
+	}
+	if g.skipTo != 0 {
+		t.Fatal("still waiting")
+	}
+	if hr := w.Hour(); hr < 12.9 || hr > 13.5 {
+		t.Fatalf("waiting stopped at %.2f, not an hour before the meeting", hr)
+	}
+	// turned off: it runs on past
+	g.Set.NoInterrupt = map[string]bool{"appointments": true}
+	g.PassTime(w.Clock+3*60, "waiting", nil)
+	runFrames(g, 2000)
+	if w.Hour() < 15.5 {
+		t.Fatal("an interruption you'd turned off still stopped you")
+	}
+	g.Set.NoInterrupt = nil
+	// a death in the family
+	var sp *Actor
+	for _, a := range w.Actors {
+		if a.NPC != nil && a.NPC.Role == RoleFarmer && !a.NPC.Dead {
+			sp = a
+			break
+		}
+	}
+	p.P.Spouse = sp.ID
+	g.PassTime(w.Clock+5*60, "waiting", nil)
+	runFrames(g, 30)
+	w.KillActor(sp, "a fall", nil)
+	runFrames(g, 200)
+	if g.skipTo != 0 {
+		t.Fatal("news in the family didn't stop the waiting")
+	}
+}
+
+// Keeping at it for days: the world really goes on; you eat your own food
+// and sleep in your bed; practice makes a difference; and it stops when
+// the food and money run out.
+func TestLongTermRoutine(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	p.Inv.Add(IBread, 6)
+	p.P.RentDays = 5
+	foods := func() int {
+		n := 0
+		for id, c := range p.Inv.Items {
+			if it := Items[id]; it != nil && it.Cat == CatFood {
+				n += c
+			}
+		}
+		return n
+	}
+	food0 := foods()
+	vig := p.P.Vigor
+	day := w.Day()
+	if msg := g.StartRoutine("train", 2); msg != "" {
+		t.Fatal(msg)
+	}
+	for i := 0; i < 60000 && g.routine != nil; i++ {
+		g.Update()
+	}
+	if g.routine != nil {
+		t.Fatal("the routine never finished")
+	}
+	if w.Day() < day+2 {
+		t.Fatal("the days didn't pass")
+	}
+	if p.P.Vigor <= vig {
+		t.Fatal("two days at the yard did nothing")
+	}
+	if foods() >= food0 || !strings.Contains(g.routineReport, "meals") {
+		t.Fatalf("you never ate: %q (hunger %.0f)", g.routineReport, p.P.Needs.Hunger)
+	}
+	if p.P.Needs.Hunger <= 0 || p.HP <= 1 {
+		t.Fatal("you starved at it")
+	}
+	if !strings.Contains(g.routineReport, "kept at it") || !strings.Contains(g.routineReport, "sleep") {
+		t.Fatalf("no account of the days: %q", g.routineReport)
+	}
+	// no food and no money: it stops
+	g2 := newTestGame(t)
+	w2 := g2.W
+	p2 := w2.Player
+	for id := range p2.Inv.Items {
+		if it := Items[id]; it != nil && it.Cat == CatFood {
+			p2.Inv.Items[id] = 0
+		}
+	}
+	p2.Coins = 0
+	g2.StartRoutine("train", 3)
+	for i := 0; i < 60000 && g2.routine != nil; i++ {
+		g2.Update()
+	}
+	if !strings.Contains(g2.routineReport, "nothing to eat") {
+		t.Fatal("ran on with no food and no money")
+	}
+}

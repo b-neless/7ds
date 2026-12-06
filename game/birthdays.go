@@ -177,10 +177,9 @@ func (w *World) calendarRows() []calEntry {
 func (m *JournalMenu) drawCalendar(g *Game, fb *Img, dx int) {
 	w := g.W
 	rows := w.calendarRows()
-	fb.Text(dx, 72, fmt.Sprintf("%s, %d AE", MonthNames[w.Season()], w.Year()), uiSel, 1)
+	fb.Text(dx, 72, fmt.Sprintf("%s, %d AE (%s) - today %s the %d%s", MonthNames[w.Season()], w.Year(), SeasonNames[w.Season()], WeekDays[w.WeekDay()], w.SeasonDay(), ordinal(w.SeasonDay())), uiSel, 1)
 	rise, set := w.sunTimes()
-	fb.Text(dx+170, 72, "Sunrise "+clockText(rise)+" · sunset "+clockText(set), uiInk2, 1)
-	fb.Text(dx, 84, "Birthdays you know of, and the season's festival.", uiInk2, 1)
+	fb.Text(dx, 84, "Sunrise "+clockText(rise)+" · sunset "+clockText(set)+". Birthdays, meetings, festivals, competitions, market days, taxes.", uiInk2, 1)
 	// a little month grid
 	gx, gy := dx, 102
 	for i, c := range rows {

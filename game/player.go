@@ -108,6 +108,7 @@ type PlayerData struct {
 	Tastes                                          map[ItemID]int         `json:",omitempty"` // foods you\'ve found you like (1) or dislike (-1)
 	Journals                                        []int                  `json:",omitempty"` // the journals in your pack, by ID
 	Honours                                         []string               `json:",omitempty"` // titles won
+	Parents                                         [2]int                 `json:",omitempty"` // when you're someone's child
 	hicT, bodyT                                     float64
 	hicSeen                                         bool
 	warnBowel, warnBowel2                           bool

@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 206, Ongoing 4, Open 2149, Partial 1585.
+Totals: Done 210, Ongoing 4, Open 2145, Partial 1585.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4537,11 +4537,11 @@ Totals: Done 206, Ongoing 4, Open 2149, Partial 1585.
 | LIFE | 63. Growing independence | Open |  |
 | LIFE | 64. Family ambitions | Partial | Parents' hopes, ways of bringing children up, and real spending on books, teachers and magic lessons; children's own leanings win out when their parents allow it. Playing a childhood yourself is still to come (TestParentsHopesAndChildrensLeanings) |
 | | **VOLUME VIII — TIME MANAGEMENT AND LONG-TERM LIFE** | | |
-| LIFE | 65. Normal time controls | Open |  |
-| LIFE | 66. Safe acceleration | Open |  |
-| LIFE | 67. Interrupt conditions | Open |  |
-| LIFE | 68. Long-term routines | Open |  |
-| LIFE | 69. Calendar accessibility | Partial | Birthdays and calendar in the journal |
+| LIFE | 65. Normal time controls | Done | Normal time, the pause menu, sleep, waiting (on a seat or standing), double and four-times speed, and extended training, study, fishing, gardening and lessons over days; all of it separate from SIN's simulation speed (TestFastForward, TestPassTimeInterruptions, TestLongTermRoutine) |
+| LIFE | 66. Safe acceleration | Done | Speeding up and passing time both run the full world simulation step by step, so people work, travel, learn, age and form relationships, and nothing is skipped (TestFastForward, TestPassTimeInterruptions, TestLongTermRoutine) |
+| LIFE | 67. Interrupt conditions | Done | Danger; appointments, competitions you're in and the tax falling due; visitors; falling ill or getting hurt; births, deaths and weddings in the family; running out of food and money; the routine finishing. Each can be turned off in the Time menu (TestFastForward, TestPassTimeInterruptions, TestLongTermRoutine) |
+| LIFE | 68. Long-term routines | Partial | Practising at the yard, studying a tongue at the Archive, fishing, tending your garden and going to lessons, with meals (your own or bought), drink, washing, the privy and sleep all kept up, and obligations interrupting; working a trade or running a tavern not yet (TestLongTermRoutine) |
+| LIFE | 69. Calendar accessibility | Done | The calendar shows the day, month, weekday, year and season, with birthdays, meetings, festivals, competitions, market days and the tax; month and weekday names are the valley's own |
 | | **VOLUME IX — COMPLETE COMBAT AND MARTIAL DISCIPLINES** | | |
 | LIFE | 70. Ordinary combat must feel satisfying | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
 | LIFE | 71. Weapon categories | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |

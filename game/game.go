@@ -16,6 +16,11 @@ const (
 
 // Game is the whole application: menus, the running world and the UI.
 type Game struct {
+	FastMult             int // world speed while you play (1, 2 or 4)
+	routine              *Routine
+	routineReport        string // how the last one went
+	skipInterruptible    bool
+	watch                *skipState
 	quietFrame           bool    // no window was open as this frame began (Enter may open the speech bar)
 	presence             bool    // the Presence gift is open this frame
 	accusing             *Actor  // a villager the player is about to accuse
@@ -194,14 +199,22 @@ func (g *Game) Update() {
 	if g.skipTo > 0 {
 		for i := 0; i < 240 && w.Clock < g.skipTo; i++ {
 			w.Step(dt)
+			if i%30 == 29 && g.checkSkipInterrupt() {
+				return
+			}
 		}
 		if w.Clock >= g.skipTo {
 			g.skipTo = 0
+			g.skipInterruptible = false
 			if g.skipDone != nil {
 				g.skipDone()
 			}
 			g.fade = 1
 		}
+		return
+	}
+	g.routineTick()
+	if g.skipTo > 0 {
 		return
 	}
 	w.CaptionsOn = g.Set.Captions
@@ -253,6 +266,7 @@ func (g *Game) Update() {
 				g.updatePlayer(dt, modal)
 			}
 			w.Step(dt)
+			g.fastForward(dt)
 			if k := w.Admin.SimSpeed; k > 1 {
 				steps := int(math.Min(k-1, 9))
 				sdt := dt * (k - 1) / float64(steps)
@@ -751,6 +765,10 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		if a.Riding == nil && a.Seat == nil && a.InBoat == nil {
 			g.UI.open(&GestureMenu{})
 		}
+	}
+	if in.Pressed(e.ATime) {
+		in.Consume(e.ATime)
+		g.UI.open(&TimeMenu{})
 	}
 	if in.Pressed(e.AWhistle) {
 		in.Consume(e.AWhistle)
