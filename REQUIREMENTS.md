@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 137, Ongoing 4, Open 2076, Partial 1520.
+Totals: Done 139, Ongoing 4, Open 2075, Partial 1519.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -2881,8 +2881,8 @@ Totals: Done 137, Ongoing 4, Open 2076, Partial 1520.
 | WORLD | 1. NPCs are inhabitants, not service terminals | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | WORLD | 2. NPCs interact without the player | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | WORLD | 3. Do not exaggerate social activity | Done | Reserved people often nod instead of speaking; housemates at home don't greet; where four are talking nearby others keep quiet and seldom start; two quiet people and households at meals chat less (TestNotEveryoneTalks) |
-| WORLD | 4. Individual communication styles | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| WORLD | 5. Natural imperfections | Open |  |
+| WORLD | 4. Individual communication styles | Done | Thirteen manners (reserved, warm, blunt, sarcastic, humorous, formal, hesitant, enthusiastic, impatient, thoughtful, suspicious, talkative, distracted) from traits, role and upbringing; formal register for clergy, scholars, elders and the titled; rustic register for fishers, farmers and woodcutters (TestMannersOfSpeech) |
+| WORLD | 5. Natural imperfections | Done | Occasional misunderstanding (never twice running), self-correction, cutting in, changing the subject, hesitation, distraction, repeating directions, declining (boundaries), jokes and half answers completed on asking again; all occasional (TestMannersOfSpeech) |
 | WORLD | 6. Individual opinions of the player | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | WORLD | 7. Emotional continuity | Partial | Lasting lows from loss, brightness from weddings, births, achievements, apprenticeships and homecomings, and unease after frights, each decaying over days and shaping behaviour and talk (TestLowMoodsAndBoundaries); moment-to-moment emotions still reset within hours |
 | WORLD | 8. Depression and withdrawal | Partial | Event-driven lows only (no random conditions): more time home, less from pastimes, less tavern and festivals, appetite and sleep changes, still working; friends call and conversation, sitting with them and hugs help; recovery always (TestLowMoodsAndBoundaries); no condition unrelated to an event |

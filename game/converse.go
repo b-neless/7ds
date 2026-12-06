@@ -419,6 +419,10 @@ func (w *World) converseCore(npc *Actor, said string) (string, string) {
 	if n.Low > 0 && r.Aff >= 30 {
 		n.Low = math.Max(0, n.Low-0.005) // someone who cares, asking
 	}
+	n.heardWords = len(strings.Fields(said))
+	if w.misunderstands(npc, in) {
+		return say(pickAmb(w, "Eh? Sorry, I didn't follow. Say that again?", "Hm? You've lost me. Again?", "Sorry, I was miles away. What was that?"))
+	}
 
 	switch in {
 	case IGreet:
@@ -620,6 +624,7 @@ func (w *World) converseCore(npc *Actor, said string) (string, string) {
 // voice gives a line the speaker's manner. Cheerful interjections are kept
 // for light topics, never for grief, crime or someone being gone.
 func (w *World) voice(npc *Actor, s string, in Intent) string {
+	orig := s
 	n := npc.NPC
 	r := n.R(w.Player.ID)
 	light := false
@@ -645,7 +650,7 @@ func (w *World) voice(npc *Actor, s string, in Intent) string {
 			s = pickStr(w, "Oh! ", "Ha! ", "Well now! ") + s
 		}
 	}
-	return s
+	return w.mannered(npc, s, in, s != orig)
 }
 
 // yearsAgo turns a history year into speech.
@@ -896,6 +901,14 @@ func (w *World) aboutPerson(npc, who *Actor) string {
 		parts = append(parts, pickStr(w, "We don't see eye to eye.", "I keep my distance."))
 	default:
 		parts = append(parts, pickStr(w, "Can't stand them.", "Don't get me started."))
+	}
+	if rel.Fam > 25 && wn.Role != RoleChild {
+		if l := mannerRemark[w.mannerOf(who)]; l != "" {
+			parts = append(parts, l)
+		}
+	}
+	if wn.Low > 0.45 && rel.Aff > 20 {
+		parts = append(parts, "They've been low lately, poor soul. I've been meaning to call round.")
 	}
 	if wn.Jailed {
 		parts = append(parts, "They're locked up at the moment.")

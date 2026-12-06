@@ -192,6 +192,10 @@ type NPC struct {
 	Greeted     map[int]float64
 	spaceT      float64 // when they asked the player to leave them be
 	spacePush   int     // how often the player kept on at them since
+	lastIn      Intent  // what the player last asked them
+	heardWords  int     // how long the player's last speech was
+	misT        float64 // when they last misunderstood the player
+	lastInT     float64 // and when
 	workAsk     int     // idle questions while they're at work
 	workAskT    float64 // when the first of them came
 	Tipsy       float64 `json:",omitempty"` // ale in them
