@@ -6,9 +6,9 @@ Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in t
 
 Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
 
-Totals: Done 334, Ongoing 4, Open 2072, Partial 1534.
+Totals: Done 336, Ongoing 4, Open 2072, Partial 1532.
 
-By level: Designed 2072, Partially implemented 1538, Functional 102, Tested 232.
+By level: Designed 2072, Partially implemented 1536, Functional 102, Tested 234.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -2977,12 +2977,12 @@ By level: Designed 2072, Partially implemented 1538, Functional 102, Tested 232.
 | WORLD | 87. Trees as wildlife habitats | Partial | Partially implemented | Grown trees hold bird nests in their branches and holes; felled and young trees count for less woodland, so the birds of a felled wood fall; no squirrels or insect colonies in trees yet |
 | | **VOLUME VIII — JUMPING, CLIMBING AND PHYSICAL MOVEMENT** | | | |
 | WORLD | 88. Functional jumping | Done | Tested | A jump key with standing and running jumps over low fences, gates, troughs, ditches and narrow streams, off ledges, against the real tiles, objects and heights (TestJumping, TestJumpOffACrag) |
-| WORLD | 89. Physical limitations | Partial | Partially implemented | Reach depends on breath, armour, leg wounds, people, size, athletics practice and Gale magic; age and strength don't count yet |
+| WORLD | 89. Physical limitations | Done | Tested | Reach depends on breath (stamina), the weight of armour and of a heavy weapon, leg wounds, people, size, athletics practice (training and coordination), strength, age and Gale magic (TestJumpByStrengthAndAge); climbing on climbing skill, wounds, wet bark and tiredness |
 | WORLD | 90. Climbing | Partial | Partially implemented | Trees; no ladders, ropes, rock faces, walls or rigging yet |
 | WORLD | 91. Climbing skill | Partial | Partially implemented | Climbing grows with practice and makes you surer; rain, tiredness and wounds count against you; no climbing gear yet |
 | WORLD | 92. Height and falling | Partial | Partially implemented | Drops from crags and trees hurt by height and can hurt a leg; small drops don't; ice can take your feet; the valley has no great heights to fall from yet |
 | WORLD | 93. Magical movement | Partial | Partially implemented | A Gale-born's gust lengthens a jump for mana; no controlled descent yet |
-| WORLD | 94. NPC movement capabilities | Partial | Partially implemented | Villagers leap the Midsummer fire and jump in the hay; they don't yet jump fences or climb on their own routes |
+| WORLD | 94. NPC movement capabilities | Partial | Partially implemented | Villagers leap the Midsummer fire, jump in the hay, ride in the Harvest Gallop, and children climb trees at play (TestChildrenClimbTrees, TestHarvestGallop); they don't yet jump fences on their own routes |
 | | **VOLUME IX — SMELL AND ENVIRONMENTAL PERCEPTION** | | | |
 | WORLD | 95. Sense of smell | Partial | Partially implemented | Smells from real states: the bakery baking, the Kettle's cooking and ale, lit fires, burning fields, flowers in bloom, animals, damp, spoiled food in stores or bags, the unwashed, drink on the breath, carcasses; carried by a wind that shifts, kept in by walls (smell.go); no magical materials yet |
 | WORLD | 96. NPC reactions to smells | Partial | Partially implemented | Hungry villagers notice the bread and cooking, wrinkle their noses at the unwashed and at drink, remark on something dead, and anyone who smells a fire too far off to see raises the alarm and the village comes; they don't yet go to investigate a smell themselves |
@@ -3034,7 +3034,7 @@ By level: Designed 2072, Partially implemented 1538, Functional 102, Tested 232.
 | | **VOLUME XIV — WILDERNESS SURVIVAL FROM NOTHING** | | | |
 | WORLD | 138. Surviving without civilisation | Partial | Partially implemented | With nothing bought you can gather firewood, flint, stone, reeds and fibre, make cord, an axe, torches, a trap, a bedroll and a shelter by hand, fish, forage, drink from the river, boil water and camp; NPCs don't yet live off the land |
 | WORLD | 139. Primitive resource gathering | Partial | Partially implemented | Dead sticks under trees, flints on the shingle, loose stones below crags, reeds at the margins, nettles at wood edges, each placed only where it would be and capped per place (wild.go); food from foraging; no clay or bark yet |
-| WORLD | 140. Basic tool progression | Partial | Partially implemented | A flint axe made by hand fells trees but blunts three times as fast as the iron axe; tools wear and need mending; no stone pick, spade or hoe yet |
+| WORLD | 140. Basic tool progression | Done | Tested | By hand from what's gathered: a stone hammer, a flint scraper, a stone pick (stone only, blunts fast), a wooden shovel (slower than iron), a flint hoe for the weeds, a club and a flint axe that fells trees but blunts three times as fast as the iron axe; then iron tools from the smith and the anvil. Tools wear and need mending (TestHandMadeThingsWork, TestHandCraftingHasNoDeadEnds, TestWeedsAndTheHoe) |
 | WORLD | 141. Crafting without a workbench | Done | Functional | Make by hand anywhere from the bag (K): cord, flint axe, rush torches, reed trap, rush-mat bedroll, lean-to; bigger work still needs the bench, stove, anvil and the rest |
 | WORLD | 142. Crafting benches | Partial | Partially implemented | Workbench, anvil, furnace, oven, stove and campfire each with their own recipes and skill; no bench quality tiers |
 | WORLD | 143. Establishing a wilderness workshop | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |

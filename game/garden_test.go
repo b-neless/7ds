@@ -42,11 +42,19 @@ func TestSowWaterHarvest(t *testing.T) {
 	w.Teleport(p, w.Over, x, y)
 	p.Dir = DirUp
 	// water it through the interaction, three days, harvest
+	p.Inv.Add(IHoe, 1) // and keep the weeds down
 	for d := 0; d < 3; d++ {
 		w.Weather.Kind = WClear
 		it := w.FindInteract(p)
 		if it == nil || it.Obj != c {
 			t.Fatalf("day %d: facing the crop should offer it: %+v", d, it)
+		}
+		if c.Weeds >= 0.4 {
+			g.doInteract(it) // hoe first
+			if c.Weeds != 0 {
+				t.Fatal("hoeing left the weeds")
+			}
+			it = w.FindInteract(p)
 		}
 		g.doInteract(it)
 		if !c.Lit {

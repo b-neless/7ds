@@ -297,6 +297,9 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Not put up by a near stranger or at midday; a friend lays a pallet and asks how you sleep, moves it by the fire when told, through a save; a night as you like it rests you fully, woken at first light through the real sleep menu; a hot sleeper by the fire sleeps badly | `TestStayingTheNight` | **Passed** |
 | A friend lends the cloak off their back and goes without until it's back (handed back while you wear it); a hood you lend is worn and returned | `TestLendingClothes` | **Passed** |
 | Hiring Gil's horse: the fee, whose it is and until when, riding it, through a save, returned only where he can see it, free to a friend, minded when kept too long | `TestBorrowingAHorse` | **Passed** |
+| Children climb trees: up a grown tree near them at play, really up it, and down first when called away | `TestChildrenClimbTrees` | **Passed** |
+| A jump's reach by strength and age: stronger goes further, seventy-two and nine go less far than twenty-five | `TestJumpByStrengthAndAge` | **Passed** |
+| Weeds round your crops: they come up, choke it past a point, are pulled by hand (tiring) or hoed clean, and keep through a save | `TestWeedsAndTheHoe` | **Passed** |
 | A mount's water and lameness: dry in a field she thirsts and won't gallop; she drinks only by water; galloped blown she goes lame and walks only; a poultice once a day; kept through a save; mends overnight | `TestMountsDrinkAndGoLame` | **Passed** |
 | Mounting and dismounting: a spring from where you stand into the saddle where she stands, her standing still for it; down beside her | `TestMountingTakesAMoment` | **Passed** |
 | The Midwinter Vigil: a winter night on the common in the real cold, villagers going in as their nerve gives out, you placed for seeing midnight above all who went in, a winner | `TestMidwinterVigil` | **Passed** |

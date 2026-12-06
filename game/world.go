@@ -442,22 +442,23 @@ type Object struct {
 	OverY      int
 	Flat       bool
 	Bld        int
-	Placed     bool   // the player's furniture
-	Infirmary  bool   // a sick bed the village raised
-	Recovering bool   // a friend is bringing these remains' things home (remains_recover.go)
-	Found      bool   // remains someone has come on (remains_lost.go)
-	Flotsam    bool   // stranded by the flood (flood_salvage.go)
-	Town       string // a place in a town abroad: what it's for (townwalk.go)
-	Missing    bool   // mourned as lost
-	Covered    bool   // under the leaves
-	hay        bool   // a tuft of the hay meadow: its state comes from the date
-	dwell      int    // part of a dwelling out in the country (rebuilt from its record)
-	site       int    // a building site's board (construct.go)
-	raised     bool   // part of a building put up during the story (rebuilt on load)
-	Planted    bool   // a crop someone sowed (not part of Gil's field)
-	Fed        bool   // a crop with compost dug in round it
-	Foul       bool   // a brewing barrel with the lees still in it
-	Kit        ItemID // what it packs back into
+	Placed     bool    // the player's furniture
+	Infirmary  bool    // a sick bed the village raised
+	Recovering bool    // a friend is bringing these remains' things home (remains_recover.go)
+	Found      bool    // remains someone has come on (remains_lost.go)
+	Flotsam    bool    // stranded by the flood (flood_salvage.go)
+	Town       string  // a place in a town abroad: what it's for (townwalk.go)
+	Weeds      float64 // round a crop you sowed (weeds.go)
+	Missing    bool    // mourned as lost
+	Covered    bool    // under the leaves
+	hay        bool    // a tuft of the hay meadow: its state comes from the date
+	dwell      int     // part of a dwelling out in the country (rebuilt from its record)
+	site       int     // a building site's board (construct.go)
+	raised     bool    // part of a building put up during the story (rebuilt on load)
+	Planted    bool    // a crop someone sowed (not part of Gil's field)
+	Fed        bool    // a crop with compost dug in round it
+	Foul       bool    // a brewing barrel with the lees still in it
+	Kit        ItemID  // what it packs back into
 	PlacedDir  int
 	Owner      *Actor
 	Spots      []*Spot

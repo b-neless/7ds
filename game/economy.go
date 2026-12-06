@@ -350,6 +350,8 @@ func (w *World) newDay() {
 				grow *= w.cropLife(o) // pests, and the bees on the flowers (smallfauna.go)
 				if o.Planted {
 					grow *= cropSpeed(o.Var)
+					w.weedsDay(o)
+					grow *= weedChoke(o.Weeds) // the weeds take their share (weeds.go)
 				}
 				if o.Fed {
 					grow *= 1.3 // compost dug in

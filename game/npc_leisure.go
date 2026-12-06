@@ -416,6 +416,11 @@ func (w *World) planPlay(a *Actor) *Activity {
 			return act
 		}
 	}
+	if !w.IsNight() && w.amb().Chance(0.15) {
+		if act := w.planClimbTree(a); act != nil {
+			return act // up a tree (npc_climb.go)
+		}
+	}
 	if act := w.childGame(a); act != nil {
 		return act
 	}

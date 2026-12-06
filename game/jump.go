@@ -82,8 +82,21 @@ func (w *World) jumpReach(a *Actor, running bool) (float64, string) {
 			d *= 0.85
 		}
 		d *= 1 + math.Min(0.3, p.Skill("athletics")/200)
+		// strength puts spring in the legs, and the years take it out
+		d *= 0.9 + math.Min(0.25, p.Vigor/200)
+		if age := w.AgeOf(a); age > 45 {
+			d *= math.Max(0.6, 1-(age-45)*0.012)
+		} else if age > 0 && age < 12 {
+			d *= 0.7 // short legs
+		}
 		if b := Items[p.Equip[SlotBody]]; p.Equip[SlotBody] != INone && b != nil {
 			d *= 1 - math.Min(0.3, b.Armour/40) // mail weighs you down
+		}
+		if wp := Items[baseItem(p.Weapon)]; p.Weapon != INone && wp != nil && wp.Weapon != nil {
+			switch wp.Weapon.Style {
+			case "Greatsword", "War hammer", "Crossbow":
+				d *= 0.9 // and a heavy weapon in your hands
+			}
 		}
 	}
 	if a.Big {

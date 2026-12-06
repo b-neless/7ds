@@ -19,6 +19,9 @@ func (w *World) updateNPCs(dt float64) {
 		if a.NPC == nil || a.Removed {
 			continue
 		}
+		if a.InTree != 0 {
+			w.climbingDown(a) // called away from a tree: down first (npc_climb.go)
+		}
 		tier := 3
 		if a.Map == p.Map {
 			tier = 2

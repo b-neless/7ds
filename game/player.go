@@ -1096,6 +1096,9 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 			w.Sound("pickup", a)
 			return msg
 		}
+		if o.Owner == a && o.Weeds >= 0.4 {
+			return w.Weed(a, o) // (weeds.go)
+		}
 		if o.Owner == a {
 			return w.WaterCrop(a, o)
 		}
