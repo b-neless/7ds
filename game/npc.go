@@ -186,6 +186,7 @@ type NPC struct {
 	Act         *Activity
 	Stack       []*Activity
 	think       float64
+	yielded     float64 // gave up a fight with you, until this clock
 	Tier        int
 	Shift       int
 	Patrol      []pt

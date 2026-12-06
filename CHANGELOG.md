@@ -44,6 +44,30 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Real archery, weapon handling, knowing when to stop, and techniques of your own (new)
+- Bows and crossbows fire real arrows:
+  - Hold attack to draw (a crossbow cranks slowly but hits harder), release to loose.
+  - The arrow flies until it hits someone, strikes something solid, or falls at the end of its flight.
+  - Arrows that land whole can be picked up again; the rest break or are lost in the water.
+  - You need arrows: Oswin sells them, or you can fletch six at a bench from wood, feathers and flint.
+- Weapons now handle differently as you move:
+  - Drawing a bow slows you a lot.
+  - A greatsword or war hammer plants your feet.
+  - A spear is a length to manage.
+  - A dagger leaves you light on your feet.
+- People know when to stop:
+  - A villager fighting you yields when badly hurt. Striking someone who's yielded is remembered as cruelty, and the onlookers turn against you.
+  - Anyone fighting a beast backs off when badly hurt.
+  - Even a Warden falls back near the end.
+- Companions stand beside you until they're badly hurt.
+- An advanced practitioner of a style can work out a technique of their own at a training post or the yard's dummies:
+  - Choose a guard, a step, a cut, a heavy blow or a turn, and give it a name. Four hours later it's yours.
+  - It really changes how you fight.
+  - You can teach it to anyone who practises the style, and write it down in your journal; someone who reads it can learn it from the writing.
+  - The valley's masters make their own now and then, and teach them to their students.
+  - A technique nobody living knows is lost, unless it was written down.
+- The yard's dummies are now somewhere to practise your forms.
+
 Growing up in Thistledown (new)
 - New beginnings in character creation:
   - Child of a village family (about nine).

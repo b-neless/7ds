@@ -543,6 +543,8 @@ type World struct {
 	Tourneys       []*Tourney         // the competitions, this year's and every year's
 	Fighters       []int              // travelling fighters who come for them
 	tring          *tourneyRing
+	Arrows         []*Arrow    // in flight
+	Techniques     []*Invented // techniques people made
 	tspots         map[string][]pt
 	DayOffset      int // calendar day the game started on
 	History        []*HistEntry

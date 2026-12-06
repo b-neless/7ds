@@ -821,7 +821,10 @@ func (w *World) styleDamageDealt(a *Actor, heavy bool) float64 {
 	if s == nil {
 		return 1
 	}
-	m := 1.0
+	m := 1.0 + w.inventedFor(a, "cut")
+	if heavy {
+		m += w.inventedFor(a, "blow")
+	}
 	switch s.Key {
 	case "lantern":
 		m *= 0.85
@@ -892,15 +895,17 @@ func (w *World) styleBlock(t *Actor) (through, stamina, knock float64) {
 			through = 0.2
 		}
 	}
+	through *= 1 - w.inventedFor(t, "guard")
 	return
 }
 
 // parryWindow: how long after raising your guard a blow is parried.
 func (w *World) parryWindow(t *Actor) float64 {
+	extra := 0.5 * w.inventedFor(t, "turn")
 	if w.tech(t, "stoneroot", "turning") {
-		return 0.35
+		return 0.35 + extra
 	}
-	return 0.2
+	return 0.2 + extra
 }
 
 // dodgeCost: the wind a roll costs, and its i-frames.
@@ -923,6 +928,7 @@ func (w *World) dodgeCost(a *Actor) (st, iframe, dist float64) {
 	case "stoneroot":
 		dist = 0.75
 	}
+	st *= 1 - w.inventedFor(a, "step")
 	return
 }
 

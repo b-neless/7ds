@@ -672,7 +672,7 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		return "Open the feed bin"
 	case OSite:
 		return "The building site"
-	case OTrainingPost:
+	case OTrainingPost, ODummy:
 		if s := w.activeStyle(a); s != nil {
 			return "Practise your " + s.Name + " forms"
 		}
@@ -1061,6 +1061,10 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		return w.ToggleGate(a, o)
 	case OTrainingPost:
 		return "practise"
+	case ODummy:
+		if w.activeStyle(a) != nil {
+			return "practise"
+		}
 	case OSite:
 		return "site"
 	case OParkSign:

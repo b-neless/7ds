@@ -317,6 +317,7 @@ const (
 	IGoldCoin
 	IJournal
 	IPracticeSword
+	IArrow
 	NumItems
 )
 

@@ -75,6 +75,18 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			return ""
 		})
 	}
+	for _, t := range w.techniquesKnown(p) {
+		t := t
+		if !hasInt(t.Known, npc.ID) && w.styleLevel(npc, t.Style) >= 30 {
+			add("Teach them "+t.Name, func() string {
+				msg := w.TeachInvented(p, npc, t)
+				if len(msg) > 8 && msg[:8] == "You show" {
+					g.PassTime(w.Clock+60, "Again. Slower. There.", nil)
+				}
+				return msg
+			})
+		}
+	}
 	if w.sellingPies(npc) {
 		add("Buy a pie (3 pennies)", func() string { return w.BuyPie(npc) })
 	}

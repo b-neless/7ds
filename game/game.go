@@ -148,6 +148,14 @@ func (g *Game) StartNew(name string, pd *PlayerData, seed uint64) {
 func (g *Game) attach(w *World) {
 	g.W = w
 	w.ensureCommonStall()
+	// goods the store took up after a save was made
+	if b := w.BuildingByKind(BStore); b != nil && b.StockTarget != nil {
+		for id, n := range map[ItemID]int{IJournal: 2, IArrow: 30} {
+			if b.StockTarget[id] == 0 {
+				b.StockTarget[id] = n
+			}
+		}
+	}
 	w.applyIce()
 	w.applyFlood()
 	w.ducksDay()
@@ -375,6 +383,7 @@ func (w *World) Step(dt float64) {
 		}
 	}
 	w.updateBreath(dt)
+	w.arrowsTick(dt)
 	w.brawlTick()
 	if int(w.Clock/10) != int((w.Clock-dm)/10) {
 		w.brawlCheck()
@@ -644,6 +653,9 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		}
 		if a.Cb.Slow > 0 {
 			speed *= 0.6
+		}
+		if wp := w.weaponOf(a); a.Cb.AtkT > 0 || drawingBow(a, wp) {
+			speed *= moveFactor(wp, drawingBow(a, wp))
 		}
 		speed *= a.P.NeedSpeed() * a.P.SickSpeed() * a.P.DrinkSpeed() * a.P.ReliefSpeed()
 		if a.P.Sneaking {
@@ -1073,7 +1085,7 @@ func (g *Game) doInteract(it *Interactable) {
 			g.UI.open(&SiteMenu{pj: pj})
 		}
 	case "practise":
-		w.Toast(g.PractiseForms(), 0xffe0a0)
+		g.UI.open(&PractiseMenu{})
 	case "pond":
 		if p := w.pondOf(o); p != nil {
 			g.UI.open(&PondMenu{Pond: p})

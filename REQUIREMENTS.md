@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 214, Ongoing 4, Open 2144, Partial 1582.
+Totals: Done 220, Ongoing 4, Open 2143, Partial 1577.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4543,12 +4543,12 @@ Totals: Done 214, Ongoing 4, Open 2144, Partial 1582.
 | LIFE | 68. Long-term routines | Partial | Practising at the yard, studying a tongue at the Archive, fishing, tending your garden and going to lessons, with meals (your own or bought), drink, washing, the privy and sleep all kept up, and obligations interrupting; working a trade or running a tavern not yet (TestLongTermRoutine) |
 | LIFE | 69. Calendar accessibility | Done | The calendar shows the day, month, weekday, year and season, with birthdays, meetings, festivals, competitions, market days and the tax; month and weekday names are the valley's own |
 | | **VOLUME IX — COMPLETE COMBAT AND MARTIAL DISCIPLINES** | | |
-| LIFE | 70. Ordinary combat must feel satisfying | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| LIFE | 71. Weapon categories | Partial | Real-time melee with combos, parry, weapons, sparring, brawls |
-| LIFE | 72. Learnable martial styles | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LIFE | 73. Practice and sparring | Open |  |
-| LIFE | 74. Inventing martial techniques | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LIFE | 75. Combat self-preservation | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| LIFE | 70. Ordinary combat must feel satisfying | Done | Combos and heavy charged blows, blocking and timed parries, dodge rolls with invulnerable frames, switching weapons from the hotbar, stamina, weapon-dependent movement, hit-stop, shake, sparks, knockback and staggers; timing and style matter as well as numbers (TestArchery) |
+| LIFE | 71. Weapon categories | Done | Swords, greatswords, spears, staffs, shields, daggers, axes, war hammers, clubs, bows and crossbows (now with real arrows), practice swords and fists, each with its own reach, speed, knockback and handling on the move; unarmed styles (TestArchery) |
+| LIFE | 72. Learnable martial styles | Done | Original styles with founders, masters, techniques learned by level, teaching and trust, students surpassing teachers, styles lost when no one knows them, treatises, and techniques of one's own passed on (TestInventedTechniques) |
+| LIFE | 73. Practice and sparring | Done | Practice swords, training posts and the yard's dummies, sparring to a yield, the Bouts with wooden swords, and the Time menu's days at the yard (TestTournamentPlayerBouts, TestLongTermRoutine) |
+| LIFE | 74. Inventing martial techniques | Done | Advanced practitioners (you and the valley's masters) make named techniques from real combat effects only (a guard, a step, a cut, a heavy blow, a turn); they're taught, written in journals, learned from the page, passed down, and lost with the last who knows them unless written (TestInventedTechniques) |
+| LIFE | 75. Combat self-preservation | Done | Victims run unless brave and whole; villagers fighting you yield when badly hurt; anyone hurt by a beast backs off; Wardens fall back near the end; striking the yielded is cruelty; brawls come only from drink and grudges, and quarrels stay words (TestCombatSelfPreservation) |
 | | **VOLUME X — ECONOMIC DEVELOPMENT** | | |
 | LIFE | 76. Regional resources | Open |  |
 | LIFE | 77. Trade routes | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |

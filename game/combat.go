@@ -12,6 +12,7 @@ import (
 // knockback, stagger and telegraphed enemy attacks.
 
 type Combat struct {
+	Reload    float64 // a bow's nock, a crossbow's crank
 	AtkT      float64
 	AtkDur    float64
 	Combo     int
@@ -127,6 +128,26 @@ func (g *Game) updatePlayerCombat(a *Actor, dt float64) {
 		}
 	} else {
 		cb.BlockT = 0
+	}
+	// a bow: hold to draw, release to loose
+	if wp.Ranged {
+		cb.Reload = math.Max(0, cb.Reload-dt)
+		if in.Held(e.AAttack) && !cb.Block && cb.Reload <= 0 {
+			cb.Charge += dt * wp.Speed
+			a.PlayAnim(AnWork, wp.Held, 0.05)
+			if g.In.UsingMouse {
+				wx, wy := g.screenToWorld(g.In.MouseX, g.In.MouseY)
+				a.FaceToward(wx, wy+8)
+			}
+		} else if cb.Charge > 0 {
+			draw := cb.Charge
+			cb.Charge, cb.Charging = 0, false
+			if msg := w.loose(a, wp, draw); msg != "" {
+				w.Toast(msg, 0xe0c0a0)
+			}
+			cb.Reload = 0.35 / wp.Speed
+		}
+		return
 	}
 	// attacks
 	if cb.AtkT > 0 {
@@ -525,7 +546,8 @@ func (w *World) Damage(src, t *Actor, dmg, dx, dy, knock float64, magic bool) {
 			t.Mon.State, t.Mon.T = MHurt, 0.25
 		}
 	}
-	// hitting a villager is assault (sparring excepted)
+	// hitting a villager is assault (sparring excepted); worse if they'd yielded
+	w.struckYielded(src, t)
 	if src == w.Player && t.NPC != nil && t.Cb.Spar != src && t.Kind != KKnight {
 		w.CrimeEvent(src, CrimeAssault, nil, t)
 		if t.NPC.Role == RoleWarden && t.NPC.Act != nil && t.NPC.Act.Kind != ActRespond {

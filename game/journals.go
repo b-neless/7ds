@@ -216,6 +216,7 @@ func (w *World) tookDiary(a *Actor, o *Object) {
 
 // JournalReader: reading a book, page by page.
 type JournalReader struct {
+	read  bool
 	books []*Journal
 	sel   int
 	top   int
@@ -225,6 +226,14 @@ func (m *JournalReader) Name() string { return "reader" }
 
 func (m *JournalReader) Update(g *Game) bool {
 	in := g.In
+	if !m.read {
+		m.read = true
+		for _, b := range m.books {
+			if msg := g.W.LearnFromWriting(g.W.Player, b); msg != "" {
+				g.W.Toast(msg, 0xffe060)
+			}
+		}
+	}
 	if in.Pressed(e.ACancel) || in.Pressed(e.AMenu) {
 		in.Consume(e.ACancel)
 		in.Consume(e.AMenu)

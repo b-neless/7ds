@@ -715,6 +715,10 @@ func (w *World) planRespond(a *Actor, target *Actor) *Activity {
 			a.Say(pickStr(w, "That's the last of them.", "Stay down.", "Everyone alright?"), 2.5)
 			return nil
 		}
+		// knowing when to stop: badly hurt, they give up the fight
+		if steps := w.selfPreservation(a, target); steps != nil {
+			return steps
+		}
 		return []*Step{{Kind: SFollow, Who: target, Run: true, Dur: 30, Fx: func(w *World, a *Actor) bool {
 			w.NPCAttack(a, target)
 			return true

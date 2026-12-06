@@ -268,6 +268,7 @@ func (w *World) newDay() {
 	w.diariesDay()
 	w.tourneyDay()
 	w.parentsInvestDay()
+	w.techniquesDay()
 	w.dryRacksDay()
 	w.casesDay()
 	w.apprenticeshipsDay()
