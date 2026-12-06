@@ -473,7 +473,7 @@ func (m *RecordsMenu) Update(g *Game) bool {
 		}
 		return false
 	}
-	m.l.items = []string{"The parish register", "The census rolls", "The wars' musters", "The companies' deeds", "Old maps of the realm", "Look into the history of something", "Close"}
+	m.l.items = []string{"The parish register", "The census rolls", "The wars' musters", "The companies' deeds", "Old maps of the realm", "Look into the history of something", "Expedition reports", "Close"}
 	m.l.x, m.l.y, m.l.w, m.l.rowH, m.l.max = 160, 100, 300, 14, 8
 	c := m.l.update(g)
 	switch c {
@@ -501,7 +501,9 @@ func (m *RecordsMenu) Update(g *Game) bool {
 			m.lines = append(m.lines, strings.Split(w.Investigate(t), "\n")...)
 		}
 		g.PassTime(w.Clock+120, "Among the shelves...", nil)
-	case 6, -2:
+	case 6:
+		m.page, m.lines = 7, w.expeditionLines()
+	case 7, -2:
 		return true
 	}
 	if m.page > 0 && len(m.lines) == 0 {

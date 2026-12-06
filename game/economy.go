@@ -245,6 +245,7 @@ func (w *World) newDay() {
 	w.diseaseDay()
 	w.medicineDay()
 	w.politicsDay()
+	w.expeditionsDay()
 	w.romanceDay()
 	w.bankDay()
 	w.checkDeeds()

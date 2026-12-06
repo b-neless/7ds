@@ -194,6 +194,7 @@ type PlayerData struct {
 	Patient                                         int        `json:",omitempty"` // the healer looking after you
 	ArrivedDay                                      int        `json:",omitempty"` // when you came to the valley (politics.go)
 	Envoy                                           *EnvoyTask `json:",omitempty"` // a crown's letter you carry (realm_politics.go)
+	Expedition                                      int        `json:",omitempty"` // with this expedition (expeditions.go)
 	RawEaten                                        int        `json:",omitempty"`
 	Exposure                                        float64
 	ExposureKind                                    int

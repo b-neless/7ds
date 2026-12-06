@@ -444,6 +444,8 @@ func (m *JourneyMenu) Update(g *Game) bool {
 	}
 	if j := pd.Journey; j != nil {
 		w.journeyOptions(g, j, add, m)
+	} else if pd.Expedition != 0 {
+		w.expeditionOptions(g, add, m)
 	} else {
 		w.townOptions(g, add, m)
 	}
@@ -850,6 +852,14 @@ func (m *JourneyMenu) Draw(g *Game, fb *Img) {
 		}
 		if len(names) > 0 {
 			fb.Text(146, 66, "Travelling with: "+strings.Join(names, ", "), uiInk2, 1)
+		}
+	} else if x := w.playerExpedition(); p.P.Expedition != 0 && x != nil {
+		h, l := w.expeditionHeader(x)
+		header(fb, 146, 38, h)
+		for i, ll := range e.Wrap(l, 350) {
+			if i < 2 {
+				fb.Text(146, 54+i*10, ll, uiInk2, 1)
+			}
 		}
 	} else {
 		header(fb, 146, 38, p.P.Away)

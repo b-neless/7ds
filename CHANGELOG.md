@@ -44,6 +44,34 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Expeditions into the unmapped realm (new)
+- The realm map is now dark wherever nobody in the valley has been or heard of. It lightens around every place news arrives from, and wherever an expedition's cartographer goes. Camps are marked on it.
+- Ask Mira at the Archive to plan an expedition. You can head for one of the darkest regions, or for a place the histories speak of: the heart of the Hollowed land, the ash-cone of the Burning, the great lake, the high peaks, or the Dominion watchtowers on the old roads.
+- Sign on villagers who'll go with you. Each role does real work:
+  - warriors and adventurers fight off beasts and bandits;
+  - a guide keeps the company from losing days;
+  - a cartographer charts the land and leaves the Archive a map;
+  - a researcher understands ruins and strange places and reads their inscriptions;
+  - a physician tends the hurt;
+  - a cook makes the food go a fifth further;
+  - an interpreter speaks to strangers in their own tongue;
+  - labourers raise the camp;
+  - an animal handler keeps the pack mules alive;
+  - a merchant trades for food at the towns you pass.
+- It needs real provisions: food and water for everyone for every day (water can be found in wet country), tents, tools, a medicine chest, pack mules to carry it all, wages paid before you leave, and a guide or the Archive's map for a long road. Carrier pigeons bring letters home. The planner won't let a small, ill-found company set out.
+- Go with them a day or five at a time, or send them off and wait for pigeons.
+- At the goal they raise a base camp. It grows shelters, a store, a pen and a workshop, and stays for the next company. A camp with keepers can become a founding.
+- What they find is really there in the world:
+  - uncharted land;
+  - places nobody in the valley knew of (if someone can speak to them);
+  - the beasts of that country;
+  - ruins, and the forgotten history in their inscriptions, which goes into your knowledge;
+  - mountains and lakes;
+  - the places where the weave runs strange.
+- Afterwards most members come home. Some settle in a town they came to love (you may meet them there), some stay to keep the camp, some join a company of adventurers. Those who died out there are mourned.
+- The great cities' colleges send expeditions of their own, and their finds reach the valley as news.
+- The Archive keeps the reports: finds, camps, and what became of everyone.
+
 The village moot, land, and the realm's peaceful politics (new)
 - Thistledown governs itself by its moot. On the fourth day of spring at six bells, the households gather in the square, one voice each, and choose an elder and two councillors. The council then names the captain of the watch.
   - Any grown householder of a year's standing (or born here) can put their name forward at the notice board's new "Village affairs" page, you included.

@@ -866,6 +866,9 @@ func (w *World) restorePerson(a *Actor, as ActorSave) {
 	if g := n.Goal; g != nil && g.Kind == GoalTravel && !g.Done && g.TripBack > 0 && !n.Dead {
 		a.Removed = true // still on the road
 	}
+	if n.Expedition != 0 && !n.Dead {
+		a.Removed = true // away with an expedition
+	}
 	if n.Away != "" && !n.Dead {
 		a.Removed = true
 		if n.Home != nil {

@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 240, Ongoing 4, Open 2119, Partial 1581.
+Totals: Done 244, Ongoing 4, Open 2114, Partial 1582.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4585,11 +4585,11 @@ Totals: Done 240, Ongoing 4, Open 2119, Partial 1581.
 | LIFE | 103. Land ownership | Partial | Surveyed plots with boundary stakes, sold or leased by the season (lapsing if unpaid) and inherited; the village common and allotment held in common; leave to build on the common; quarrels between neighbours over boundaries and grazing judged by the elder; land customs differing by kingdom. Your own land can't yet be disputed or let to others (TestLandAndLeave, TestElderBusiness) |
 | LIFE | 104. Peaceful political development | Done | Treaties after every war keeping the peace for five years, trade agreements lifting border tolls, roads and bridges built together, alliances that deter attack, law changes with effects, peaceful unions of allied crowns, and kingdoms divided between heirs, all through named envoys; agreements warm relations over time (TestRealmPolitics, TestUnionAndPartition) |
 | | **VOLUME XVI — MASSIVE EXPEDITIONS** | | |
-| LIFE | 105. Large expedition organisation | Open |  |
-| LIFE | 106. Expedition logistics | Open |  |
-| LIFE | 107. Base camps | Open |  |
-| LIFE | 108. Expedition discoveries | Open |  |
-| LIFE | 109. Independent expedition lives | Open |  |
+| LIFE | 105. Large expedition organisation | Done | Adventurers, warriors, researchers, cartographers, physicians, cooks, guides, interpreters, labourers, animal handlers and merchants, each doing real work (fighting, route-finding, charting, understanding ruins, healing, stretching food, speaking to strangers, building camp, keeping animals, trading); cities' colleges send full companies (TestExpeditionGoesAndReturns, TestExpeditionRolesMatter, TestCampsAndRealmExpeditions, TestExpeditionAlong) |
+| LIFE | 106. Expedition logistics | Done | Food and water per person per day (water refilled in wet country), tents, tools, medicine, pack animals for the load, wages paid up front, a guide or map for long roads, carrier pigeons for letters; the planner refuses a small or ill-found company, far beyond a passage booking (TestExpeditionGoesAndReturns, TestExpeditionRolesMatter, TestCampsAndRealmExpeditions, TestExpeditionAlong) |
+| LIFE | 107. Base camps | Done | Camps raised at the goal grow shelters, a store, an animal pen and a workshop by labourers' work, persist on the map for later companies, and with keepers become foundings that grow into settlements (TestExpeditionGoesAndReturns, TestExpeditionRolesMatter, TestCampsAndRealmExpeditions, TestExpeditionAlong) |
+| LIFE | 108. Expedition discoveries | Done | Uncharted land charted, unknown settlements (through their tongue), the beasts of each country, Dominion ruins and their inscriptions' forgotten history, the great lake, the high peaks, the ash-cone and the Hollowed land, all from the generated world and its history (TestExpeditionGoesAndReturns, TestExpeditionRolesMatter, TestCampsAndRealmExpeditions, TestExpeditionAlong) |
+| LIFE | 109. Independent expedition lives | Partial | Members come home, settle in a town they found (where you can meet them), stay to keep a camp, join an adventuring company, or die and are mourned; their lives go on in the realm. Changing trade or marrying abroad isn't modelled yet (TestExpeditionGoesAndReturns, TestExpeditionRolesMatter, TestCampsAndRealmExpeditions, TestExpeditionAlong) |
 | | **VOLUME XVII — RELIGION, MYTHOLOGY AND WORLDVIEWS** | | |
 | LIFE | 110. Religious diversity | Open |  |
 | LIFE | 111. Religious institutions | Open |  |

@@ -271,6 +271,7 @@ type NPCLife struct {
 	CoverFor     int                `json:",omitempty"` // minding this shop (building ID+1) for a sick keeper
 	CoverDay     int                `json:",omitempty"`
 	CoverSince   int                `json:",omitempty"`
+	Expedition   int                `json:",omitempty"` // away with this expedition (expeditions.go)
 	Away         string             `json:",omitempty"` // moved away: where to
 	Goal         *Goal              `json:",omitempty"` // what they're working toward
 	GiftDay      int                `json:",omitempty"`

@@ -48,6 +48,12 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	if s := w.hopesTalk(npc); s != "" && r.Fam > 10 {
 		add("Ask about their children's future", func() string { return w.hopesTalk(npc) })
 	}
+	if n.Role == RoleScholar && w.Realm != nil && !w.isMinor(p) {
+		add("Plan an expedition", func() string {
+			g.UI.open(&ExpeditionMenu{})
+			return ""
+		})
+	}
 	if isHealer(npc) && !n.Sick.bedridden() && n.Role != RoleChild {
 		add("Ask them to look at you", func() string {
 			p.P.Patient = npc.ID

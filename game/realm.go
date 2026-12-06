@@ -156,6 +156,12 @@ type Realm struct {
 	Captives    []*ArenaCaptivity `json:",omitempty"`
 	Pacts       []*Pact           `json:",omitempty"` // treaties, agreements and alliances (realm_politics.go)
 	Foundings   []*Founding       `json:",omitempty"`
+	Expeditions []*Expedition     `json:",omitempty"` // (expeditions.go)
+	Camps       []*Camp           `json:",omitempty"`
+	Sites       []*Site           `json:",omitempty"`
+	Discoveries []*Discovery      `json:",omitempty"`
+	Charted     []uint8           `json:",omitempty"` // what the valley has mapped
+	NextExp     int               `json:",omitempty"`
 	owner       []int8            // derived: kingdom index per cell, -1 sea/none
 }
 
@@ -1331,14 +1337,24 @@ func (w *World) drawRealmMap(g *Game, fb *Img) {
 	const cs = 5
 	x0, y0 := 26, 34
 	panel(fb, x0-8, y0-8, r.W*cs+16, r.H*cs+30)
+	w.chartKnown()
 	for y := 0; y < r.H; y++ {
 		for x := 0; x < r.W; x++ {
 			c := e.Hex(rbColor[r.at(x, y)])
 			if k := r.OwnerAt(x, y); k != nil {
 				c = e.Mix(c, e.Hex(k.Color), 0.22)
 			}
+			if !r.charted(x, y) {
+				c = e.Shade(c, 0.45) // nobody here has been there (expeditions.go)
+			}
 			fb.FillRect(x0+x*cs, y0+y*cs, cs, cs, c)
 		}
+	}
+	for _, c := range r.Camps {
+		cx, cy := x0+c.X*cs+cs/2, y0+c.Y*cs+cs/2
+		fb.Line(cx-2, cy+2, cx, cy-2, e.Hex(0xe0c080))
+		fb.Line(cx, cy-2, cx+2, cy+2, e.Hex(0xe0c080))
+		fb.Line(cx-2, cy+2, cx+2, cy+2, e.Hex(0xe0c080))
 	}
 	// borders
 	for y := 0; y < r.H; y++ {
