@@ -157,6 +157,7 @@ type SaveData struct {
 	Hearings    []*Hearing             `json:",omitempty"`
 	Inventions  []*Invention           `json:",omitempty"`
 	Legacies    []*Legacy              `json:",omitempty"`
+	Cond        *WorldConditions       `json:",omitempty"`
 	Demos       []*Demo                `json:",omitempty"`
 	Records     map[int][]*Conviction  `json:",omitempty"`
 	Debts       []*Debt                `json:",omitempty"`
@@ -303,6 +304,8 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Hearings, sd.Records, sd.Debts = w.Hearings, w.Records, w.Debts
 	sd.Inventions, sd.Demos = w.Inventions, w.Demos
 	sd.Legacies = w.Legacies
+	cd := w.Cond
+	sd.Cond = &cd
 	sd.Visit = w.Visit
 	sd.Meetings = w.Meetings
 	sd.Pigeons, sd.PigeonMail, sd.LoftGrain = w.Pigeons, w.PigeonMail, w.LoftGrain
@@ -404,6 +407,9 @@ func (g *Game) Load(slot int) error {
 
 // loadSave rebuilds the world from save data.
 func (g *Game) loadSave(sd *SaveData) error {
+	if sd.Cond != nil {
+		pendingConditions = *sd.Cond // the same kind of world, made again from its seed
+	}
 	w := GenerateWorld(sd.Seed)
 	w.SpawnRoster()
 	w.DayLen = g.Set.DayLen * 60

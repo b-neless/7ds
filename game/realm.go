@@ -192,7 +192,7 @@ const (
 var RBiomeNames = []string{"sea", "coast", "plains", "forest", "pine forest", "hills", "mountains", "snowfields", "tundra", "desert", "savanna", "marsh", "jungle", "ashlands", "Hollowed land", "lake"}
 var rbColor = []uint32{0x3a6ab0, 0xd8cc94, 0x8cc060, 0x4a9a48, 0x3a7a5a, 0xa8a868, 0x8a8478, 0xeef2f6, 0xb8c4b0, 0xe6cc84, 0xc8bc68, 0x6a8a6a, 0x2e8a40, 0x6a5a5a, 0x7a4a9a, 0x5a8ad0}
 
-var kingdomColors = []uint32{0xd04a3a, 0x3a6ad0, 0xd8a83a, 0x4aa86a, 0x9a4ad0, 0x3ab8b8}
+var kingdomColors = []uint32{0xd04a3a, 0x3a6ad0, 0xd8a83a, 0x4aa86a, 0x9a4ad0, 0x3ab8b8, 0xd07ab0, 0x8a8a3a, 0x5a5ab8, 0xb86a3a}
 
 func (r *Realm) at(x, y int) uint8 {
 	if x < 0 || y < 0 || x >= r.W || y >= r.H {
@@ -337,7 +337,9 @@ func (r *Realm) neighbours(a, b *Kingdom) bool {
 // generateRealm builds the continent from the history's random stream.
 func (h *histGen) generateRealm(hearthRuler string) *Realm {
 	rng := h.r
-	r := &Realm{W: 80, H: 48}
+	sc := h.w.cond().realmScale() // the realm's size as asked for (worldcond.go)
+	r := &Realm{W: int(math.Round(80 * sc)), H: int(math.Round(48 * sc))}
+	X := func(v int) int { return int(math.Round(float64(v) * sc)) }
 	n := r.W * r.H
 	height := make([]float64, n)
 	moist := make([]float64, n)
@@ -354,9 +356,10 @@ func (h *histGen) generateRealm(hearthRuler string) *Realm {
 			}
 		}
 	}
-	blob(height, 26, 1, 13)
-	blob(height, 10, -0.6, 7)
-	blob(moist, 18, 1, 12)
+	area := sc * sc
+	blob(height, int(26*area), 1, 13)
+	blob(height, int(10*area), -0.6, 7)
+	blob(moist, int(18*area), 1, 12)
 	// the sea rings the continent
 	for y := 0; y < r.H; y++ {
 		for x := 0; x < r.W; x++ {
@@ -441,8 +444,8 @@ func (h *histGen) generateRealm(hearthRuler string) *Realm {
 			}
 		}
 	}
-	paint(RBAshland, 20+rng.Intn(40), 14+rng.Intn(20), 4)
-	paint(RBHollow, 52+rng.Intn(14), 8+rng.Intn(10), 3)
+	paint(RBAshland, X(20)+rng.Intn(X(40)), X(14)+rng.Intn(X(20)), 4)
+	paint(RBHollow, X(52)+rng.Intn(X(14)), X(8)+rng.Intn(X(10)), 3)
 
 	// kingdoms: Hearthmoor near the middle, others around it
 	landCell := func(cx, cy, spread int) (int, int) {
@@ -463,8 +466,15 @@ func (h *histGen) generateRealm(hearthRuler string) *Realm {
 		return cx, cy
 	}
 	govs := []string{"principality", "theocracy", "merchant league", "clanholds", "kingdom"}
-	centres := [][2]int{{40, 26}, {18, 14}, {62, 14}, {16, 36}, {64, 36}}
-	for i := 0; i < 5; i++ {
+	centres := [][2]int{{40, 26}, {18, 14}, {62, 14}, {16, 36}, {64, 36}, {40, 8}, {40, 42}}
+	nk := 5
+	if h.w.cond().Size == 2 {
+		nk = 7 // a vast realm has room for more
+	}
+	for i := range centres {
+		centres[i] = [2]int{X(centres[i][0]), X(centres[i][1])}
+	}
+	for i := 0; i < nk; i++ {
 		k := &Kingdom{Rel: map[string]float64{}, Color: kingdomColors[i]}
 		if i == 0 {
 			k.Name, k.Gov, k.Ruler, k.Capital = "Hearthmoor", "kingdom", hearthRuler, "Kingsbridge"
@@ -508,7 +518,7 @@ func (h *histGen) generateRealm(hearthRuler string) *Realm {
 		cnt := 4 + rng.Intn(4)
 		for i := 0; i < cnt; i++ {
 			for t := 0; t < 60; t++ {
-				x, y := landCell(k.CX, k.CY, 11)
+				x, y := landCell(k.CX, k.CY, X(11))
 				if used(x, y) {
 					continue
 				}
@@ -684,7 +694,7 @@ func (w *World) realmDayAt(day int) {
 				continue
 			}
 			switch {
-			case rng.Chance(0.012):
+			case rng.Chance(0.012 * w.cond().strifeFactor()):
 				d := rng.FRange(8, 25)
 				a.Rel[b.Name] -= d
 				b.Rel[a.Name] -= d
@@ -713,7 +723,7 @@ func (w *World) realmDayAt(day int) {
 			if a == b || a.Fallen || b.Fallen || r.InWar(a.Name) != nil || r.InWar(b.Name) != nil {
 				continue
 			}
-			if a.Rel[b.Name] < -50 && a.Strength > (b.Strength+r.allyStrength(b, day))*0.7 && !r.hasPact("treaty", a.Name, b.Name, day) && rng.Chance(0.03) && r.neighbours(a, b) {
+			if a.Rel[b.Name] < -50 && a.Strength > (b.Strength+r.allyStrength(b, day))*0.7 && !r.hasPact("treaty", a.Name, b.Name, day) && rng.Chance(0.03*w.cond().strifeFactor()) && r.neighbours(a, b) {
 				cause := pickR(rng, []string{"a disputed border ford", "a murdered envoy", "an insult at a royal wedding", "the silver roads", "raids on border farms", "a broken marriage pact", "the Hollowing refugees"})
 				wr := &War{Name: fmt.Sprintf("the War of %s", cause[strings.LastIndex(cause, " ")+1:]), A: a.Name, B: b.Name, Cause: cause, Start: day}
 				wr.Name = "the " + strings.Title(strings.TrimPrefix(cause, "a ")) + " War"
@@ -838,7 +848,7 @@ func (w *World) realmDayAt(day int) {
 			if w.Season() == 1 {
 				risk *= 1.5
 			}
-			if rng.Chance(risk * worksRisk(s)) {
+			if rng.Chance(risk * worksRisk(s) * w.cond().disasterFactor()) {
 				s.Plague = 10 + rng.Intn(20)
 				w.realmNews(day, s, 0.75, HDisaster, fmt.Sprintf("A wasting fever broke out in %s.", s.Name))
 			}
@@ -1337,7 +1347,7 @@ func (w *World) drawRealmMap(g *Game, fb *Img) {
 	if r.owner == nil {
 		r.computeOwners()
 	}
-	const cs = 5
+	cs := max(3, min(5, (ScreenW-60)/r.W, (ScreenH-70)/r.H)) // the whole realm on the page, however big
 	x0, y0 := 26, 34
 	panel(fb, x0-8, y0-8, r.W*cs+16, r.H*cs+30)
 	w.chartKnown()

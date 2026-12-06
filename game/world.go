@@ -595,6 +595,7 @@ type World struct {
 	Hearings       []*Hearing   // the court's business (justice.go)
 	Inventions     []*Invention // people's own inventions (inventions.go)
 	Legacies       []*Legacy    // the lives you've lived (generations.go)
+	Cond           WorldConditions
 	estateSettled  bool
 	nextInv        int
 	Demos          []*Demo

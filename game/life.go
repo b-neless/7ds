@@ -96,6 +96,7 @@ func (w *World) rollMagic(r Race, parents ...*MagicProfile) MagicProfile {
 	if r == Faelorn || r == Hollowborn {
 		p.Potential = math.Min(1, p.Potential*1.3+0.05)
 	}
+	p.Potential = w.cond().strongerGift(p.Potential) // how common magic is here (worldcond.go)
 	p.Capacity = 20 + p.Potential*180
 	p.Control = math.Min(1, rng.Float()*0.5+p.Potential*0.5)
 	if rng.Chance(0.02 + p.Potential*0.05) {
@@ -629,10 +630,7 @@ func (w *World) migration(alive []*Actor) {
 		home = w.buildingNamed("The Gilded Kettle")
 	}
 	r := w.Rng
-	race := []Race{Human, Human, Human, Human, Sylph, Stoneborn, Duskborn, Lumen, Wildkin, Wildkin, Faelorn, Cinderkin, Wyrmblood, Giant}[r.Intn(14)]
-	if r.Chance(0.01) {
-		race = Hollowborn // very rarely, one of them comes looking for a quiet life
-	}
+	race := w.cond().newcomerRace(r) // by the world's peoples (worldcond.go)
 	skins := RaceSkins(race)
 	l := Look{Race: race, Build: r.Intn(4), Height: r.Intn(3), Skin: skins[r.Intn(len(skins))], Hair: r.Intn(int(NumHair)),
 		HairC: HairColors[r.Intn(len(HairColors))], Eye: EyeColors[r.Intn(len(EyeColors))], Top: []int{TopTunic, TopVest, TopCoat, TopJerkin, TopDress}[r.Intn(5)],

@@ -86,7 +86,7 @@ func (s *Settlement) adapted(bit int) bool { return s.Adapt&bit != 0 }
 
 // regionYear: droughts and hard winters come to a whole region in a year.
 func (w *World) regionYear(kind string, s *Settlement, day int, odds float64) bool {
-	return hash01(fmt.Sprintf("%s:%d:%d:%d", kind, floorDiv(w.realmDayIdx(day), DaysPerYear), s.X/12, s.Y/12)) < odds
+	return hash01(fmt.Sprintf("%s:%d:%d:%d", kind, floorDiv(w.realmDayIdx(day), DaysPerYear), s.X/12, s.Y/12)) < odds*w.cond().disasterFactor()
 }
 
 func droughtLand(b uint8) bool {

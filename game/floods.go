@@ -62,7 +62,7 @@ func (w *World) floodTick() {
 		w.PostNotice("Day " + itoa(w.Day()) + ": The Wend is higher than anyone living has seen it.")
 	}
 	switch {
-	case !w.flooding() && w.floodRain >= floodRainNeeded && w.Season() == 0:
+	case !w.flooding() && float64(w.floodRain) >= float64(floodRainNeeded)/w.cond().disasterFactor() && w.Season() == 0:
 		w.FloodUntil = day + floodDays
 		w.floodNews()
 	case w.flooding() && w.Weather.Raining() && w.Season() == 0:

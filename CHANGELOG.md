@@ -44,7 +44,23 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
-Lives after a life (new)
+The kind of world you ask for (new)
+- World creation now sets the kind of world as well as the seed, history and beginning:
+  - realm size: compact, standard or vast (bigger, with seven kingdoms);
+  - peoples: many peoples with humans the most, mostly human, or every people alike;
+  - population: quiet, normal or bustling;
+  - difficulty: survival off, gentle, normal or harsh;
+  - magic: rare, uncommon or common;
+  - disasters: rare, uncommon or frequent (droughts, hard winters, floods, plague);
+  - temper: peaceful, balanced or harsh (wars, border quarrels);
+  - simulation detail: full, or light for slower machines.
+- The default is the balanced world: mostly peaceful people living ordinary lives, rare magic, uncommon disasters, many peoples, and history left to make itself.
+- A harsh world is harder, but its people are as sensible as ever.
+- The kind of world is kept in the save.
+- The realm map fits any realm size.
+- Randomise now changes only your character, never the world settings you've chosen.
+- SCALE.md reports what was actually measured: realm and valley sizes, populations, how long history takes to generate, the cost of a game day, and save sizes.
+
 - When you die, the world keeps everything as it is, and you can go on as any of these:
   - a grown child, a grandchild or any descendant;
   - your husband or wife, a brother or sister, a parent or another of your family;

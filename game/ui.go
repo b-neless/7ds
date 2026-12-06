@@ -363,7 +363,7 @@ type CreateMenu struct {
 	editing bool
 }
 
-var createFields = []string{"Name", "Race", "Beginning", "Background", "Innate magic", "Magical gift", "Body", "Height", "Skin", "Hair", "Hair colour", "Eyes", "Beard", "Outfit", "Outfit colour", "Accent colour", "Headwear", "Marking", "Cloak", "World seed", "History", "Randomise", "Begin adventure"}
+var createFields = []string{"Name", "Race", "Beginning", "Background", "Innate magic", "Magical gift", "Body", "Height", "Skin", "Hair", "Hair colour", "Eyes", "Beard", "Outfit", "Outfit colour", "Accent colour", "Headwear", "Marking", "Cloak", "World seed", "History", "Realm size", "Peoples", "Population", "Difficulty", "Magic", "Disasters", "Temper", "Detail", "Randomise", "Begin adventure"}
 
 // histChoices: how long the realm runs before you arrive (longer is slower
 // to set up).
@@ -372,6 +372,9 @@ var histChoices = []int{30, 100, 300}
 func NewCreateMenu(g *Game) *CreateMenu {
 	m := &CreateMenu{name: []rune("Ash"), pd: NewPlayerData(), idx: map[string]int{}, seed: uint64(g.Time*1000) + 7}
 	m.idx["Hair colour"] = 2
+	def := DefaultConditions()
+	m.idx["Realm size"], m.idx["Disasters"], m.idx["Temper"] = def.Size, def.Disasters, def.Temper
+	m.idx["Population"], m.idx["Difficulty"] = g.Set.Population, g.Set.Survival
 	m.idx["Outfit colour"] = 1
 	m.idx["Accent colour"] = 7
 	m.idx["Body"] = 1
@@ -391,6 +394,22 @@ func (m *CreateMenu) count(f string) int {
 		return len(StartNames)
 	case "History":
 		return len(histChoices)
+	case "Realm size":
+		return len(condSizeNames)
+	case "Peoples":
+		return len(condPeopleNames)
+	case "Population":
+		return len(PopNames)
+	case "Difficulty":
+		return len(SurvivalNames)
+	case "Magic":
+		return len(condMagicNames)
+	case "Disasters":
+		return len(condDisasterNames)
+	case "Temper":
+		return len(condTemperNames)
+	case "Detail":
+		return len(condDetailNames)
 	case "Background":
 		return len(Backgrounds)
 	case "Innate magic":
@@ -440,6 +459,22 @@ func (m *CreateMenu) valueName(f string) string {
 		return StartNames[i]
 	case "History":
 		return fmt.Sprintf("%d years lived before you arrive", histChoices[i])
+	case "Realm size":
+		return condSizeNames[i]
+	case "Peoples":
+		return condPeopleNames[i]
+	case "Population":
+		return PopNames[i] + " valley"
+	case "Difficulty":
+		return SurvivalNames[i] + " survival"
+	case "Magic":
+		return condMagicNames[i]
+	case "Disasters":
+		return condDisasterNames[i]
+	case "Temper":
+		return condTemperNames[i] + " kingdoms"
+	case "Detail":
+		return condDetailNames[i] + " simulation"
 	case "Background":
 		return Backgrounds[i]
 	case "Innate magic":
@@ -592,8 +627,8 @@ func (m *CreateMenu) activate(g *Game) {
 	case "Randomise":
 		r := e.NewRand(uint64(g.Time*7919) + 3)
 		for _, f := range createFields {
-			if n := m.count(f); n > 0 {
-				m.idx[f] = r.Intn(n)
+			if n := m.count(f); n > 0 && !worldField(f) {
+				m.idx[f] = r.Intn(n) // (the character, not the world you've chosen)
 			}
 		}
 		names := []string{"Ash", "Rowan", "Wren", "Kit", "Bryn", "Sable", "Ember", "Juniper", "Corin", "Isolde", "Tamsin", "Hale"}
@@ -608,6 +643,14 @@ func (m *CreateMenu) activate(g *Game) {
 		pd.Gift = m.idx["Magical gift"]
 		pd.Look = m.look()
 		g.histYears = histChoices[m.idx["History"]]
+		if !m.newLife {
+			// the kind of world (worldcond.go), and the settings it comes with
+			pendingConditions = WorldConditions{Size: m.idx["Realm size"], Peoples: m.idx["Peoples"], Magic: m.idx["Magic"],
+				Disasters: m.idx["Disasters"], Temper: m.idx["Temper"], Detail: m.idx["Detail"], Set: true}
+			g.Set.Population = m.idx["Population"]
+			g.Set.Survival, g.Set.SurvivalSet = m.idx["Difficulty"], true
+			g.Set.Save()
+		}
 		if m.newLife && g.W != nil {
 			g.State = StPlay
 			g.NewLifeHere(string(m.name), pd)

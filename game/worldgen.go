@@ -92,6 +92,7 @@ func resetWorldCaches() {
 func GenerateWorld(seed uint64) *World {
 	resetWorldCaches()
 	w := &World{Seed: seed, Rng: e.NewRand(seed), ByName: map[string]*Actor{}, DayLen: 24 * 60, BodyPace: 2}
+	w.Cond, pendingConditions = pendingConditions, DefaultConditions() // the kind of world asked for (worldcond.go)
 	w.Weather = NewWeather()
 	w.Crime = &CrimeState{}
 	w.Admin = &AdminState{}

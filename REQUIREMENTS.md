@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 269, Ongoing 4, Open 2089, Partial 1582.
+Totals: Done 273, Ongoing 4, Open 2085, Partial 1582.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4656,11 +4656,11 @@ Totals: Done 269, Ongoing 4, Open 2089, Partial 1582.
 | LIFE | 165. Legacy | Done | Buildings and land, family, trade shares, journals, techniques and inventions with their records, the moot's bylaws and founded towns, the legacy's reputation as remembered or legend, and belongings to the heir; found again by visiting, reading, asking villagers about the past and the grave (TestBecomeAnyone, TestReturningCenturiesLater) |
 | LIFE | 166. Returning centuries later | Done | Come back after a generation, a century, three or a thousand years: the valley's people live, marry, have children and die; newcomers settle; the realm runs; knowledge passes or is lost; your home stands with whoever lives there; a founded town may have grown or become a kingdom; you're remembered, told of wrongly, or forgotten (TestReturningCenturiesLater) |
 | | **VOLUME XXV — WORLD GENERATION SETTINGS** | | |
-| LIFE | 167. World creation interface | Partial | DS-style windows, HUD, dialogue, menus |
-| LIFE | 168. Default balanced world | Open |  |
-| LIFE | 169. Alternative world conditions | Open |  |
-| LIFE | 170. Unique worlds | Open |  |
-| LIFE | 171. Actual supported scale | Open |  |
+| LIFE | 167. World creation interface | Done | Creation offers seed, realm size (compact, standard, vast), history length, peoples, population, general difficulty (survival), magic, disasters, temper and simulation detail, besides the beginning; all change the world and are saved with it (TestWorldConditions) |
+| LIFE | 168. Default balanced world | Done | The default is peaceful-leaning, ordinary lives, sustaining ecology, rare magic, many peoples, sensible self-preservation, uncommon disasters and history that makes itself; every default is the setting the rest of the tests run under (TestWorldConditions) |
+| LIFE | 169. Alternative world conditions | Done | Peaceful and harsh temper, rare and frequent disasters, common magic; a harsh world's villagers still flee danger as before (TestWorldConditions) |
+| LIFE | 170. Unique worlds | Partial | Seeds give different realm geography, settlements, rulers and dynasties, political history, mine reserves, guilds, chronicle, relic hiding places and gifted villagers. The valley's founding households are the same authored cast in every world, so its families differ only by what happens to them (TestUniqueWorlds) |
+| LIFE | 171. Actual supported scale | Done | SCALE.md: measured valley and realm sizes for each option, populations, history generation times (30, 100, 300 years), the cost of a game day, a century passing and save sizes, on a stated machine, with what isn't claimed (TestMeasuredScale) |
 | | **VOLUME XXVI — PERFORMANCE AND TECHNICAL INTEGRITY** | | |
 | LIFE | 172. Simulation levels | Open |  |
 | LIFE | 173. Distant simulation remains genuine | Open |  |

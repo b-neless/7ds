@@ -28,11 +28,18 @@ func (w *World) updateNPCs(dt float64) {
 		}
 		a.NPC.Tier = tier
 		mult := 1.0
-		if tier == 3 {
-			if (w.Tick+a.ID)%4 != 0 {
+		same, other := w.cond().farEvery() // the world's simulation detail (worldcond.go)
+		switch {
+		case tier == 3:
+			if (w.Tick+a.ID)%other != 0 {
 				continue
 			}
-			mult = 4
+			mult = float64(other)
+		case tier == 2 && same > 1:
+			if (w.Tick+a.ID)%same != 0 {
+				continue
+			}
+			mult = float64(same)
 		}
 		w.updateNPC(a, dt*mult)
 	}

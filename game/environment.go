@@ -85,11 +85,11 @@ func hasYear(l []int, y int) bool {
 // droughtYear / hardWinterYear: some years are like that. The year itself
 // decides, never how long it has been since the last.
 func (w *World) droughtYear(y int) bool {
-	return hash01(fmt.Sprintf("drought:%d:%d", w.Seed, y)) < 0.12
+	return hash01(fmt.Sprintf("drought:%d:%d", w.Seed, y)) < 0.12*w.cond().disasterFactor()
 }
 
 func (w *World) hardWinterYear(y int) bool {
-	return hash01(fmt.Sprintf("hardwinter:%d:%d", w.Seed, y)) < 0.15
+	return hash01(fmt.Sprintf("hardwinter:%d:%d", w.Seed, y)) < 0.15*w.cond().disasterFactor()
 }
 
 // inDrought: a dry summer, now.
