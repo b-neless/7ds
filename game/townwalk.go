@@ -145,7 +145,7 @@ func (w *World) townGreeting(s *Settlement) string {
 	case "village":
 		parts = append(parts, fmt.Sprintf("The lanes of %s.", s.Name))
 	default:
-		parts = append(parts, fmt.Sprintf("The one lane of %s.", s.Name))
+		parts = append(parts, fmt.Sprintf("The two lanes of the hamlet of %s.", s.Name))
 	}
 	parts = append(parts, townWorks[min(max(s.Works, 0), 3)])
 	if l := arenaLine(s, k); l != "" && !s.Home {
@@ -197,13 +197,14 @@ func (w *World) buildTown(s *Settlement) *Map {
 	w.dropTownMap()
 	r := w.townRng(s)
 	k := w.Realm.K(s.Kingdom)
-	streets := map[string]int{"hamlet": 1, "village": 2, "town": 3, "city": 4}[s.Kind]
+	// a lane of houses behind the street the place fronts, at the least
+	streets := map[string]int{"hamlet": 2, "village": 2, "town": 3, "city": 4}[s.Kind]
 	if streets == 0 {
-		streets = 1
+		streets = 2
 	}
-	W := map[string]int{"hamlet": 44, "village": 54, "town": 68, "city": 84}[s.Kind]
+	W := map[string]int{"hamlet": 46, "village": 58, "town": 68, "city": 84}[s.Kind]
 	if W == 0 {
-		W = 44
+		W = 46
 	}
 	const bandH, firstStreet = 13, 12
 	mainY := firstStreet + bandH*(streets-1)
@@ -510,6 +511,8 @@ func (tl *townLay) specials() {
 	}
 	if k != nil && k.Capital == s.Name {
 		tl.place("The court of "+k.Name, BWarden, 12, 9, SignShield, "court", true)
+	} else if s.Elder != "" || s.PlayerFounded {
+		tl.place("The elders' hall", BWarden, 8, 6, SignShield, "court", true)
 	} else if s.Governor != "" || s.Charter || s.Free {
 		hall := "The governor's hall"
 		if s.Charter || s.Free {
@@ -600,7 +603,10 @@ func (tl *townLay) sanitation() {
 			}
 		}
 		if n == 0 {
-			p := w.put(m, OProp, 2, tl.mainY+5, 0, 0, single(PaintDigSite(), 9, 10))
+			// at the far end of the place, away from the road in
+			scr := w.put(m, OProp, m.W-5, tl.mainY+4, 0, 0, single(PaintHurdle(), 16, 25))
+			scr.Name = "Wattle screen"
+			p := w.put(m, OProp, m.W-5, tl.mainY+5, 0, 0, single(PaintDigSite(), 9, 10))
 			p.Name, p.Town, p.Flat = "Latrine pit", "pit", true
 		}
 	default:

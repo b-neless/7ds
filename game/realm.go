@@ -86,6 +86,12 @@ type Settlement struct {
 	Founder       string  `json:",omitempty"`
 	FoundedDay    int     `json:",omitempty"`
 	PlayerFounded bool    `json:",omitempty"`
+	// the place you founded, governed by you as its elder (govern.go)
+	Elder    string        `json:",omitempty"`
+	Laws     []string      `json:",omitempty"`
+	Dispute  *PlaceDispute `json:",omitempty"`
+	DuesFrom int           `json:",omitempty"`
+	Standing float64       `json:",omitempty"`
 }
 
 type War struct {
@@ -648,6 +654,7 @@ func (w *World) realmDayAt(day int) {
 	w.econDay(day, w.realmRand(day*11+5))
 	w.roadsideDay(day)
 	w.politicsRealmDay(day)
+	w.governDay(day) // the place you founded, if you govern it (govern.go)
 
 	// rulers age, and die
 	for _, k := range r.Kingdoms {

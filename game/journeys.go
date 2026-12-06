@@ -79,6 +79,7 @@ func (w *World) services() []*Passage {
 	if len(r.Passages) > 0 {
 		w.addFerries() // an older save's passages had none
 		w.addSendings()
+		w.addFoundersCarriers()
 		return r.Passages
 	}
 	id := 0
@@ -137,6 +138,7 @@ func (w *World) services() []*Passage {
 	}
 	w.addFerries()
 	w.addSendings()
+	w.addFoundersCarriers()
 	return r.Passages
 }
 
@@ -977,6 +979,7 @@ func (w *World) townOptions(g *Game, add func(string, func(*Game) bool), m *Jour
 			})
 		}
 	}
+	w.governOptions(g, s, at("court"), m) // the place you founded (govern.go)
 	// founding a place of your own, from here
 	if f := w.playerFounding(); f != nil && f.From == town {
 		at("court")(fmt.Sprintf("Your founding at %s: %s (%d families, %d coins put in)", f.Name, f.stageName(), f.Settlers, int(f.Funds)), func(g *Game) bool {

@@ -584,6 +584,9 @@ func (w *World) completeFounding(f *Founding, day int) {
 		Founder: f.Founder, FoundedDay: day, Known: f.Player}
 	if f.Player {
 		s.PlayerFounded = true
+		if w.Player != nil {
+			s.Elder, s.DuesFrom = w.Player.Name, day // its first elder (govern.go)
+		}
 	}
 	r.Settlements = append(r.Settlements, s)
 	rt := w.route(f.Name, f.From)
