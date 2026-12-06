@@ -313,8 +313,7 @@ func (w *World) censusLines() []string {
 // archiveDay: the Archive's books wear; with no keeper they wear faster,
 // and some are lost.
 func (w *World) archiveDay() {
-	keeper := w.ByName["Mira Venn"]
-	kept := keeper != nil && keeper.NPC != nil && !keeper.NPC.Dead && !keeper.Removed
+	kept := w.archiveKept() // (archive_keep.go)
 	rate := 0.0005
 	if !kept {
 		rate = 0.004

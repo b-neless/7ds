@@ -204,6 +204,7 @@ type Building struct {
 	Till        int
 	Fade        float64
 	DoorOpen    []float64
+	Shut        bool `json:"-"` // closed for good until someone keeps it (archive_keep.go)
 	Upstairs    *Map
 	LitT        float64
 	HearthLit   bool
@@ -249,7 +250,7 @@ func (b *Building) Center() (float64, float64) {
 }
 
 func (b *Building) IsOpen(hour float64) bool {
-	if b.IsClosedTrade() {
+	if b.IsClosedTrade() || b.Shut {
 		return false
 	}
 	if !b.Public {
@@ -546,6 +547,9 @@ type World struct {
 	Fighters       []int              // travelling fighters who come for them
 	tring          *tourneyRing
 	ChapelKeep     []*KeptGoods // the kinless dead's things, kept (auction.go)
+	ArchiveKeeper  int          // who keeps the Archive after Mira (archive_keep.go)
+	ArchiveVisit   int
+	ArchiveShut    bool
 	Auction        *Auction
 	PoorBox        int
 	Arrows         []*Arrow     // in flight

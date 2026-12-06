@@ -288,6 +288,7 @@ func (w *World) newDay() {
 	w.inventionsDay()
 	w.mapsDay()
 	w.censusDay()
+	w.archiveKeepDay() // shut with no keeper, open with one (archive_keep.go)
 	w.archiveDay()
 	w.dryRacksDay()
 	w.casesDay()

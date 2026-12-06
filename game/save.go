@@ -108,113 +108,115 @@ type BldSave struct {
 }
 
 type SaveData struct {
-	Version     int
-	Meta        SaveMeta
-	Seed        uint64
-	Clock       float64
-	NextID      int
-	Weather     Weather
-	Player      PlayerSave
-	NPCs        []ActorSave
-	Objects     []ObjSave
-	Blds        []BldSave
-	Tiles       map[string]string
-	Events      []*Event
-	Quests      []*Quest
-	Crime       CrimeState
-	Notices     []string
-	Admin       *AdminState
-	RelicsFound []string
-	RelicState  []*Relic               `json:",omitempty"`
-	Furniture   []FurnitureSave        `json:",omitempty"`
-	Horses      []HorseSave            `json:",omitempty"`
-	Pets        []PetSave              `json:",omitempty"`
-	Cases       []*Case                `json:",omitempty"`
-	Boats       []BoatSave             `json:",omitempty"`
-	FouledWater []FouledSpot           `json:",omitempty"`
-	Muck        []MuckSave             `json:",omitempty"`
-	Remains     []RemainsSave          `json:",omitempty"`
-	Dropped     []DroppedSave          `json:",omitempty"`
-	Loans       []*Loan                `json:",omitempty"`
-	ChapelKeep  []*KeptGoods           `json:",omitempty"` // (auction.go)
-	Auction     *Auction               `json:",omitempty"`
-	PoorBox     int                    `json:",omitempty"`
-	Journals    []*Journal             `json:",omitempty"`
-	Tourneys    []*Tourney             `json:",omitempty"`
-	Fighters    []int                  `json:",omitempty"`
-	Techniques  []*Invented            `json:",omitempty"`
-	Travellers  []int                  `json:",omitempty"`
-	OldMaps     []*MapRecord           `json:",omitempty"`
-	Censuses    []*Census              `json:",omitempty"`
-	Carts       []CartSave             `json:",omitempty"`
-	Plots       []PlotSave             `json:",omitempty"`
-	Ceremonies  []*Ceremony            `json:",omitempty"`
-	Works       []*Work                `json:",omitempty"`
-	BoilUntil   int                    `json:",omitempty"`
-	FluxCases   []int                  `json:",omitempty"`
-	Env         *EnvState              `json:",omitempty"`
-	Pol         *VillagePolitics       `json:",omitempty"`
-	Alms        int                    `json:",omitempty"`
-	DoleGiven   int                    `json:",omitempty"`
-	Myths       []*Myth                `json:",omitempty"`
-	Small       *SmallLife             `json:",omitempty"`
-	Hearings    []*Hearing             `json:",omitempty"`
-	Inventions  []*Invention           `json:",omitempty"`
-	Legacies    []*Legacy              `json:",omitempty"`
-	Lineage     map[int]*LineRec       `json:",omitempty"`
-	ChronLost   map[int]int            `json:",omitempty"`
-	Cond        *WorldConditions       `json:",omitempty"`
-	Demos       []*Demo                `json:",omitempty"`
-	Records     map[int][]*Conviction  `json:",omitempty"`
-	Debts       []*Debt                `json:",omitempty"`
-	Visit       *Visit                 `json:",omitempty"`
-	Meetings    []*Meeting             `json:",omitempty"`
-	Pigeons     []*Pigeon              `json:",omitempty"`
-	PigeonMail  []*PigeonMsg           `json:",omitempty"`
-	LoftGrain   int                    `json:",omitempty"`
-	Traps       []TrapSave             `json:",omitempty"`
-	Campfires   []CampfireSave         `json:",omitempty"`
-	Flock       bool                   `json:",omitempty"` // saved since Gil kept sheep
-	Flood       int                    `json:",omitempty"` // the Wend in flood till this day (day+1)
-	HayDay      int                    `json:",omitempty"` // the hay meadow last mown (day+1)
-	EcoZ        []byte                 `json:",omitempty"` // the country's animals (gzipped JSON EcoSave)
-	Herdbook    []*HerdRec             `json:",omitempty"`
-	Dwellings   []*Dwelling            `json:",omitempty"`
-	FishTally   [][2]float64           `json:",omitempty"`
-	FishClosed  map[int]int            `json:",omitempty"`
-	Ponds       []*Pond                `json:",omitempty"`
-	NextPondID  int                    `json:",omitempty"`
-	TubFish     []*TubFish             `json:",omitempty"`
-	Sunk        []*SunkThing           `json:",omitempty"`
-	SunkLaid    bool                   `json:",omitempty"`
-	AnglerLog   map[int]map[string]int `json:",omitempty"`
-	Captives    []*Captive             `json:",omitempty"`
-	Park        *Park                  `json:",omitempty"`
-	Martial     map[int]*Practice      `json:",omitempty"`
-	MastersSeed bool                   `json:",omitempty"`
-	StyleLost   map[string]float64     `json:",omitempty"`
-	LostTech    map[string]bool        `json:",omitempty"`
-	Projects    []*Project             `json:",omitempty"`
-	BirdFood    []*FoodPile            `json:",omitempty"`
-	FeedSpots   map[int]*FeedSpot      `json:",omitempty"`
-	NextProject int                    `json:",omitempty"`
-	Raised      []*Raised              `json:",omitempty"`
-	NextDwellID int                    `json:",omitempty"`
-	NextLID     int                    `json:",omitempty"`
-	eco         *EcoSave
-	Happening   *Happening `json:",omitempty"`
-	Legend      int        `json:",omitempty"` // 1 caught, 2 hung at the Kettle
-	CartsSaved  bool       `json:",omitempty"`
-	BoatsSaved  bool       `json:",omitempty"`
-	PetsSaved   bool       `json:",omitempty"`
-	Ancestors   []Ancestor `json:",omitempty"`
-	Stars       [][2]int   `json:",omitempty"`
-	StartPop    int        `json:",omitempty"`
-	FestJudged  int        `json:",omitempty"`
-	DayOffset   int
-	History     []*HistEntry
-	Realm       *Realm
-	Books       []*Book `json:",omitempty"`
+	Version                     int
+	Meta                        SaveMeta
+	Seed                        uint64
+	Clock                       float64
+	NextID                      int
+	Weather                     Weather
+	Player                      PlayerSave
+	NPCs                        []ActorSave
+	Objects                     []ObjSave
+	Blds                        []BldSave
+	Tiles                       map[string]string
+	Events                      []*Event
+	Quests                      []*Quest
+	Crime                       CrimeState
+	Notices                     []string
+	Admin                       *AdminState
+	RelicsFound                 []string
+	RelicState                  []*Relic               `json:",omitempty"`
+	Furniture                   []FurnitureSave        `json:",omitempty"`
+	Horses                      []HorseSave            `json:",omitempty"`
+	Pets                        []PetSave              `json:",omitempty"`
+	Cases                       []*Case                `json:",omitempty"`
+	Boats                       []BoatSave             `json:",omitempty"`
+	FouledWater                 []FouledSpot           `json:",omitempty"`
+	Muck                        []MuckSave             `json:",omitempty"`
+	Remains                     []RemainsSave          `json:",omitempty"`
+	Dropped                     []DroppedSave          `json:",omitempty"`
+	Loans                       []*Loan                `json:",omitempty"`
+	ChapelKeep                  []*KeptGoods           `json:",omitempty"` // (auction.go)
+	ArchiveKeeper, ArchiveVisit int                    `json:",omitempty"` // (archive_keep.go)
+	ArchiveShut                 bool                   `json:",omitempty"`
+	Auction                     *Auction               `json:",omitempty"`
+	PoorBox                     int                    `json:",omitempty"`
+	Journals                    []*Journal             `json:",omitempty"`
+	Tourneys                    []*Tourney             `json:",omitempty"`
+	Fighters                    []int                  `json:",omitempty"`
+	Techniques                  []*Invented            `json:",omitempty"`
+	Travellers                  []int                  `json:",omitempty"`
+	OldMaps                     []*MapRecord           `json:",omitempty"`
+	Censuses                    []*Census              `json:",omitempty"`
+	Carts                       []CartSave             `json:",omitempty"`
+	Plots                       []PlotSave             `json:",omitempty"`
+	Ceremonies                  []*Ceremony            `json:",omitempty"`
+	Works                       []*Work                `json:",omitempty"`
+	BoilUntil                   int                    `json:",omitempty"`
+	FluxCases                   []int                  `json:",omitempty"`
+	Env                         *EnvState              `json:",omitempty"`
+	Pol                         *VillagePolitics       `json:",omitempty"`
+	Alms                        int                    `json:",omitempty"`
+	DoleGiven                   int                    `json:",omitempty"`
+	Myths                       []*Myth                `json:",omitempty"`
+	Small                       *SmallLife             `json:",omitempty"`
+	Hearings                    []*Hearing             `json:",omitempty"`
+	Inventions                  []*Invention           `json:",omitempty"`
+	Legacies                    []*Legacy              `json:",omitempty"`
+	Lineage                     map[int]*LineRec       `json:",omitempty"`
+	ChronLost                   map[int]int            `json:",omitempty"`
+	Cond                        *WorldConditions       `json:",omitempty"`
+	Demos                       []*Demo                `json:",omitempty"`
+	Records                     map[int][]*Conviction  `json:",omitempty"`
+	Debts                       []*Debt                `json:",omitempty"`
+	Visit                       *Visit                 `json:",omitempty"`
+	Meetings                    []*Meeting             `json:",omitempty"`
+	Pigeons                     []*Pigeon              `json:",omitempty"`
+	PigeonMail                  []*PigeonMsg           `json:",omitempty"`
+	LoftGrain                   int                    `json:",omitempty"`
+	Traps                       []TrapSave             `json:",omitempty"`
+	Campfires                   []CampfireSave         `json:",omitempty"`
+	Flock                       bool                   `json:",omitempty"` // saved since Gil kept sheep
+	Flood                       int                    `json:",omitempty"` // the Wend in flood till this day (day+1)
+	HayDay                      int                    `json:",omitempty"` // the hay meadow last mown (day+1)
+	EcoZ                        []byte                 `json:",omitempty"` // the country's animals (gzipped JSON EcoSave)
+	Herdbook                    []*HerdRec             `json:",omitempty"`
+	Dwellings                   []*Dwelling            `json:",omitempty"`
+	FishTally                   [][2]float64           `json:",omitempty"`
+	FishClosed                  map[int]int            `json:",omitempty"`
+	Ponds                       []*Pond                `json:",omitempty"`
+	NextPondID                  int                    `json:",omitempty"`
+	TubFish                     []*TubFish             `json:",omitempty"`
+	Sunk                        []*SunkThing           `json:",omitempty"`
+	SunkLaid                    bool                   `json:",omitempty"`
+	AnglerLog                   map[int]map[string]int `json:",omitempty"`
+	Captives                    []*Captive             `json:",omitempty"`
+	Park                        *Park                  `json:",omitempty"`
+	Martial                     map[int]*Practice      `json:",omitempty"`
+	MastersSeed                 bool                   `json:",omitempty"`
+	StyleLost                   map[string]float64     `json:",omitempty"`
+	LostTech                    map[string]bool        `json:",omitempty"`
+	Projects                    []*Project             `json:",omitempty"`
+	BirdFood                    []*FoodPile            `json:",omitempty"`
+	FeedSpots                   map[int]*FeedSpot      `json:",omitempty"`
+	NextProject                 int                    `json:",omitempty"`
+	Raised                      []*Raised              `json:",omitempty"`
+	NextDwellID                 int                    `json:",omitempty"`
+	NextLID                     int                    `json:",omitempty"`
+	eco                         *EcoSave
+	Happening                   *Happening `json:",omitempty"`
+	Legend                      int        `json:",omitempty"` // 1 caught, 2 hung at the Kettle
+	CartsSaved                  bool       `json:",omitempty"`
+	BoatsSaved                  bool       `json:",omitempty"`
+	PetsSaved                   bool       `json:",omitempty"`
+	Ancestors                   []Ancestor `json:",omitempty"`
+	Stars                       [][2]int   `json:",omitempty"`
+	StartPop                    int        `json:",omitempty"`
+	FestJudged                  int        `json:",omitempty"`
+	DayOffset                   int
+	History                     []*HistEntry
+	Realm                       *Realm
+	Books                       []*Book `json:",omitempty"`
 }
 
 // buildSave captures the whole world as save data.
@@ -292,6 +294,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Dropped = w.saveDropped()
 	sd.Loans = w.Loans
 	sd.ChapelKeep, sd.Auction, sd.PoorBox = w.ChapelKeep, w.Auction, w.PoorBox
+	sd.ArchiveKeeper, sd.ArchiveVisit, sd.ArchiveShut = w.ArchiveKeeper, w.ArchiveVisit, w.ArchiveShut
 	sd.Journals = w.Journals
 	sd.Tourneys, sd.Fighters = w.Tourneys, w.Fighters
 	sd.Techniques = w.Techniques
@@ -705,6 +708,8 @@ func (g *Game) loadSave(sd *SaveData) error {
 		w.loadDropped(sd.Dropped)
 		w.Loans = sd.Loans
 		w.ChapelKeep, w.Auction, w.PoorBox = sd.ChapelKeep, sd.Auction, sd.PoorBox
+		w.ArchiveKeeper, w.ArchiveVisit, w.ArchiveShut = sd.ArchiveKeeper, sd.ArchiveVisit, sd.ArchiveShut
+		w.restoreArchiveShut()
 		w.Journals = sd.Journals
 		w.Tourneys, w.Fighters = sd.Tourneys, sd.Fighters
 		w.Techniques = sd.Techniques

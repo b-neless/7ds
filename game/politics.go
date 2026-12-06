@@ -35,9 +35,10 @@ type Dispute struct {
 	What     string
 	Day      int
 	Deadline int
-	Settled  bool `json:",omitempty"`
-	For      int  `json:",omitempty"` // whose favour (0: split)
-	By       int  `json:",omitempty"` // who judged
+	Settled  bool   `json:",omitempty"`
+	For      int    `json:",omitempty"` // whose favour (0: split)
+	By       int    `json:",omitempty"` // who judged
+	Plot     string `json:",omitempty"` // a boundary quarrel over your plot (land_more.go)
 }
 
 type Plot struct {
@@ -52,6 +53,9 @@ type Plot struct {
 	Install    int  `json:",omitempty"` // what's due each season
 	PayDue     int  `json:",omitempty"` // when the next payment falls due
 	Paid       int  `json:",omitempty"` // what's been paid on it so far
+	Tenant     int  `json:",omitempty"` // a villager renting it from you (land_more.go)
+	TRent      int  `json:",omitempty"`
+	TDue       int  `json:",omitempty"`
 }
 
 type VillagePolitics struct {
@@ -513,11 +517,19 @@ func (w *World) politicsDay() {
 	if hash01(fmt.Sprintf("dispute:%d", today)) < 0.04 {
 		w.newDispute()
 	}
+	w.landDay() // your tenants' rent, and quarrels over your bounds (land_more.go)
 	for _, d := range vp.Disputes {
 		if d.Settled {
 			continue
 		}
 		judge := vp.Elder
+		if judge == w.Player.ID && (d.A == judge || d.B == judge) && len(vp.Council) > 0 {
+			// the elder can't judge their own quarrel: the council does
+			if today >= d.Deadline {
+				w.settle(d, w.npcJudgement(d, vp.Council[0]), vp.Council[0])
+			}
+			continue
+		}
 		if judge == w.Player.ID {
 			if today >= d.Deadline && len(vp.Council) > 0 {
 				w.settle(d, w.npcJudgement(d, vp.Council[0]), vp.Council[0])
@@ -669,6 +681,9 @@ func (w *World) settle(d *Dispute, forID, judge int) {
 		w.PostNotice(fmt.Sprintf("Day %d: %s heard the quarrel between %s and %s over %s, and found for %s.", w.Day(), jn, a.Name, b.Name, d.What, firstName(win.Name)))
 	}
 	w.ChronicleKind(HGeneral, 1, fmt.Sprintf("%s judged the quarrel over %s between %s and %s.", jn, d.What, a.Name, b.Name), judge)
+	if d.Plot != "" {
+		w.boundaryRuling(d, forID)
+	}
 }
 
 // HearDispute: the player, as elder, rules.
@@ -1020,8 +1035,14 @@ func (m *VillageMenu) Update(g *Game) bool {
 			case pl.Owner == p.ID && pl.Owes > 0:
 				add(fmt.Sprintf("%s: yours on credit, %d still owed (%d due %s)", capFirst(pl.Name), pl.Owes, min(pl.Install, pl.Owes), w.whenDay(pl.PayDue)), nil)
 				add(fmt.Sprintf("   Pay %d toward it now", min(pl.Install, pl.Owes)), func(g *Game) string { return w.PayOnPlot(pl) })
+			case pl.Owner == p.ID && pl.Tenant != 0:
+				add(fmt.Sprintf("%s: yours, let to %s for %d a season", capFirst(pl.Name), w.nameOf(pl.Tenant), pl.TRent), nil)
+				add("   End the tenancy", func(g *Game) string { return w.EndTenancy(pl) })
 			case pl.Owner == p.ID:
 				add(capFirst(pl.Name)+": yours", nil)
+				if !pl.Leased {
+					add(fmt.Sprintf("   Let it to a tenant (%d a season)", tenantRent(pl)), func(g *Game) string { return w.LetPlot(pl) })
+				}
 			case pl.Owner != 0:
 				add(capFirst(pl.Name)+": taken", nil)
 			default:

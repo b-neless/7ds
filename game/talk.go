@@ -516,6 +516,12 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	if n.Home != nil && n.Role != RoleChild && (r.Aff >= 40 || r.Family) && (w.Hour() >= 17 || w.Hour() <= 4) {
 		add("Ask to stay the night", func() string { return w.StayTheNight(npc) })
 	}
+	if b := w.BuildingByKind(BLibrary); b != nil && b.Shut && npc.ID == w.pol().Elder && !w.isMinor(p) {
+		add("Offer to keep the Archive", func() string { return w.KeepTheArchive() })
+	}
+	if d := w.boundaryWith(npc); d != nil {
+		add("Settle the boundary between you (5 coins)", func() string { return w.SettleBoundary(npc) })
+	}
 	if w.auctionOn() && npc == w.auctioneer() {
 		add("Bid at the auction", func() string {
 			g.UI.open(&AuctionMenu{})
@@ -543,7 +549,7 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	if p.Inv.Count(IBook) > 0 && n.Role != RoleChild {
 		add("Read together", func() string { return w.ReadTogether(p, npc) })
 	}
-	if npc.Name == "Mira Venn" || n.Role == RolePriest {
+	if npc == w.archiveKeeper() || n.Role == RolePriest {
 		add(map[bool]string{true: "Look through the parish register", false: "Search the Archive's records"}[n.Role == RolePriest], func() string {
 			g.UI.open(&RecordsMenu{})
 			return ""
@@ -557,7 +563,7 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			}
 		}
 	}
-	if npc.Name == "Mira Venn" && len(w.archiveJournals()) > 0 {
+	if npc == w.archiveKeeper() && len(w.archiveJournals()) > 0 {
 		add("Read the journals in the Archive", func() string {
 			g.UI.open(&JournalReader{books: w.archiveJournals()})
 			return ""
