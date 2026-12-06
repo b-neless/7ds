@@ -44,7 +44,22 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
-How places sound, how people move (new)
+Lives after a life (new)
+- When you die, the world keeps everything as it is, and you can go on as any of these:
+  - a grown child, a grandchild or any descendant;
+  - your husband or wife, a brother or sister, a parent or another of your family;
+  - an old companion or close friend;
+  - anyone in the valley;
+  - a child born into one of its households (the first four years pass first);
+  - a newcomer.
+- Or you can come back after the years have gone by: a generation, a century, three centuries or a thousand years. You watch the years go by, then choose a life in the world as it has become.
+- Whoever you become has their own life and knowledge. That means their own family and friends, the skills of their trade and years, and their own gift or none. Nothing you knew comes with you unless it was written down, taught, or left lying somewhere to be found.
+- Your estate passes by custom: to a husband or wife living, otherwise to the eldest child. They get the house, land, savings, animals, belongings, journals and shares in trade runs. With no heir, the village takes the house, the Archive the books and the poor box the money.
+- Every life leaves a record in the chronicle: home, family, trade, inventions, offices, the towns it founded, fame and deeds. Those who knew you speak of you as you were. After them the story is told as it's come down: it changes in the telling, or is forgotten if nothing keeps it alive (family in the valley, a journal in the Archive, a great name), and the name wears off the stone.
+- Ask villagers about someone from the past.
+- While you're gone, people are born, marry and die, newcomers settle, the realm has its wars and peace, knowledge is handed on or lost, and a great town far from its king may make itself a kingdom (a town you founded among them).
+- Wildlife that has slipped away for good is now cleared from the world's list as you play, so long games stay quick.
+
 - Sound comes from what's happening and where:
   - villagers' footsteps on grass, stone, boards and snow as they pass;
   - hooves under a walking horse and under you in the saddle, and a whinny now and then;

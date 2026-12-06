@@ -523,6 +523,11 @@ func resetInventionGlobals() {
 	slotBase = map[ItemID]ItemID{}
 	slotRecipes = map[ItemID]*Recipe{}
 	toolVariants = map[ItemID][]ItemID{}
+	for id := range recipeTool {
+		if id >= InvSlot0 {
+			delete(recipeTool, id)
+		}
+	}
 	var kits []ItemID
 	for _, k := range furnitureKits {
 		if k < InvSlot0 {
@@ -666,8 +671,9 @@ func (w *World) applyInvention(v *Invention) {
 	Items[v.Slot] = &d
 	slotBase[v.Slot] = v.Base
 	slotRecipes[v.Slot] = &Recipe{Out: v.Slot, N: max(1, v.N), Station: v.Station, In: v.In, Strikes: 2}
-	if v.Kind == "garment" && v.Base != IBoots && v.Base != ILeatherCap && v.Base != ILeatherJerkin {
-		recipeTool[v.Slot] = recipeTool[v.Base]
+	delete(recipeTool, v.Slot)
+	if t, ok := recipeTool[v.Base]; ok && v.Kind == "garment" {
+		recipeTool[v.Slot] = t // sewn with a needle like the garment it's cut from
 	}
 }
 
@@ -1490,6 +1496,32 @@ func (w *World) inventionsDay() {
 	for _, c := range w.creations() {
 		w.checkSignificant(c)
 	}
+	if today%DaysPerYear == 0 {
+		w.forgetInventions()
+	}
+}
+
+// forgetInventions: something no one has known for fifty years, never
+// written down, never made and never carried beyond the valley, nor
+// branched into anything, is gone from every record.
+func (w *World) forgetInventions() {
+	home := w.homeName()
+	var keep []*Invention
+	for _, v := range w.Inventions {
+		far := false
+		for _, pl := range v.Places {
+			far = far || pl != home
+		}
+		kids := false
+		for _, o := range w.Inventions {
+			kids = kids || o.Parent == v.Name
+		}
+		if v.Done && v.Lost && !v.Written && !v.Made && !far && !kids && w.dayIndex()-v.Day > 50*DaysPerYear {
+			continue
+		}
+		keep = append(keep, v)
+	}
+	w.Inventions = keep
 }
 
 // writtenInArchive: an author's journal that's gone to the Archive.
@@ -1513,26 +1545,22 @@ func (w *World) tradeSpread() {
 		return
 	}
 	home := w.homeName()
-	links := w.services()
+	adj := map[string][]string{}
+	for _, s := range w.services() {
+		adj[s.From] = append(adj[s.From], s.To)
+		adj[s.To] = append(adj[s.To], s.From)
+	}
 	for _, c := range w.creations() {
 		au := c.au()
 		if c.kindKey() == "weave" {
 			continue // a weave goes nowhere without the gift
 		}
-		for i := 0; i < len(au.Places); i++ {
-			from := au.Places[i]
+		for _, from := range append([]string(nil), au.Places...) {
 			if from == home && len(au.Known) < 3 && !au.Significant {
 				continue
 			}
-			for _, s := range links {
-				to := ""
-				switch {
-				case s.From == from:
-					to = s.To
-				case s.To == from:
-					to = s.From
-				}
-				if to == "" || hasStr(au.Places, to) {
+			for _, to := range adj[from] {
+				if hasStr(au.Places, to) {
 					continue
 				}
 				chance := 0.04
@@ -1563,34 +1591,68 @@ func (w *World) carryAway(a *Actor, place string) {
 // regionalVariants: a season after something reaches a place, the place
 // may make its own of it.
 func (w *World) regionalVariants() {
+	if w.Realm == nil || len(w.Inventions)+len(w.Techniques) > 300 {
+		return
+	}
 	home := w.homeName()
 	today := w.dayIndex()
-	for _, c := range w.creations() {
+	all := w.creations()
+	have := map[string]int{}
+	for _, c := range all {
+		if c.au().Parent != "" {
+			have[c.au().Parent+"|"+c.au().Region]++
+			have[c.au().Parent]++
+		}
+	}
+	for _, c := range all {
 		au := c.au()
+		if au.Parent != "" && w.creationNamed(au.Parent) != nil && w.creationNamed(au.Parent).au().Parent != "" {
+			continue // versions of versions, once removed at most
+		}
 		for i, pl := range au.Places {
-			if pl == home || i >= len(au.PlaceDay) || today-au.PlaceDay[i] < DaysPerSeason || au.Region == pl {
+			if pl == home || i >= len(au.PlaceDay) || today-au.PlaceDay[i] < DaysPerSeason || have[au.Name] >= 3 {
 				continue
 			}
-			if w.variantOf(au.Name, pl) != nil || hash01(fmt.Sprintf("variant:%s:%s:%d", au.Name, pl, today)) > 0.04 {
+			s := w.Realm.S(pl)
+			if s == nil || s.Kind == "hamlet" || s.Kingdom == au.Region || have[au.Name+"|"+s.Kingdom] > 0 {
+				continue // a kingdom makes one version of a thing, in a town of any size
+			}
+			if hash01(fmt.Sprintf("variant:%s:%s:%d", au.Name, pl, today)) > 0.01 {
 				continue
 			}
-			w.makeVariant(c, pl)
+			if w.makeVariant(c, pl) != nil {
+				have[au.Name+"|"+s.Kingdom]++
+				have[au.Name]++
+			}
 		}
 	}
 }
 
-func (w *World) variantOf(parent, region string) creation {
+func (w *World) variantOf(parent, place string) creation {
 	for _, c := range w.creations() {
-		if c.au().Parent == parent && c.au().Region == region {
+		if c.au().Parent == parent && (c.au().Place == place || c.au().Region == place) {
 			return c
 		}
 	}
 	return nil
 }
 
+func (w *World) realmS(name string) *Settlement {
+	if w.Realm == nil {
+		return nil
+	}
+	return w.Realm.S(name)
+}
+
 // makeVariant: the place's own version, with its ancestry.
 func (w *World) makeVariant(c creation, place string) creation {
 	au := c.au()
+	// a tradition branches, but not without end (regionalVariants keeps it
+	// to a version a kingdom, three of a thing, and versions of versions at
+	// most once removed)
+	if len(w.Inventions)+len(w.Techniques) > 300 {
+		return nil
+	}
 	name := place + " " + au.Name
 	if len(name) > 30 || w.creationNamed(name) != nil {
 		name = au.Name + " of " + place
@@ -1679,6 +1741,9 @@ func (w *World) makeVariant(c creation, place string) creation {
 	na := out.au()
 	na.Name, na.ByName, na.Day = name, "the folk of "+place, w.dayIndex()
 	na.Place, na.Region, na.Parent = place, place, au.Name
+	if s := w.realmS(place); s != nil {
+		na.Region = s.Kingdom // the kingdom's own way of it, as first made in this town
+	}
 	na.Needs = au.Needs
 	na.History = []string{fmt.Sprintf("%s: arose in %s, from %s as it came to them.", dateOfDay(w.dayIndex()), place, au.Name)}
 	w.notePlace(na, place)
@@ -1774,7 +1839,7 @@ func (w *World) npcInventing() {
 			continue
 		}
 		kinds := npcInventKinds[n.Role]
-		if len(kinds) == 0 || hash01(fmt.Sprintf("npcinv:%d:%d", a.ID, today)) > 0.004 {
+		if len(kinds) == 0 || hash01(fmt.Sprintf("npcinv:%d:%d", a.ID, today)) > 0.0015 {
 			continue
 		}
 		kind := kinds[int(hash01(fmt.Sprintf("npck:%d:%d", a.ID, today))*float64(len(kinds)))%len(kinds)]

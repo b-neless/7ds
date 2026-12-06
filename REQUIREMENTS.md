@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 264, Ongoing 4, Open 2094, Partial 1582.
+Totals: Done 269, Ongoing 4, Open 2089, Partial 1582.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4650,11 +4650,11 @@ Totals: Done 264, Ongoing 4, Open 2094, Partial 1582.
 | LIFE | 160. Journals survive death | Partial | Journals pass to heirs, go to the Archive on a new life or when given to Mira, are found among the dead's things, keep their author and words, and are saved; selling them and discovery in ruins centuries later not yet |
 | LIFE | 161. Appointments and reminders | Done | Arranged meetings on the calendar, with birthdays, ceremonies, festivals, market days and taxes; a reminder an hour before (TestJournalsAndDiaries) |
 | | **VOLUME XXIV — DEATH AND GENERATIONAL CONTINUATION** | | |
-| LIFE | 162. Death does not end the world | Open |  |
-| LIFE | 163. Selecting a new life | Open |  |
-| LIFE | 164. Independent knowledge | Open |  |
-| LIFE | 165. Legacy | Open |  |
-| LIFE | 166. Returning centuries later | Open |  |
+| LIFE | 162. Death does not end the world | Done | Death keeps the world whole: grave, chronicle, a legacy record, the estate settled by custom, and everything the life touched left in place (TestBecomeAnyone, TestDeathAndSuccession) |
+| LIFE | 163. Selecting a new life | Done | Go on as a grown child (with the estate), any descendant, family (spouse, siblings, parents, kin), a companion or close friend, anyone in the valley, a child born into a household after its first years, or a newcomer; or after 30 to 1000 years (TestBecomeAnyone, TestBornIntoTheValley, TestReturningCenturiesLater) |
+| LIFE | 164. Independent knowledge | Done | The new life has its own skills (from its trade and years), gift and magic, family, friends and memories (everyone's relationships with them are theirs), and knows only the people they know; nothing learned before carries over (TestBecomeAnyone) |
+| LIFE | 165. Legacy | Done | Buildings and land, family, trade shares, journals, techniques and inventions with their records, the moot's bylaws and founded towns, the legacy's reputation as remembered or legend, and belongings to the heir; found again by visiting, reading, asking villagers about the past and the grave (TestBecomeAnyone, TestReturningCenturiesLater) |
+| LIFE | 166. Returning centuries later | Done | Come back after a generation, a century, three or a thousand years: the valley's people live, marry, have children and die; newcomers settle; the realm runs; knowledge passes or is lost; your home stands with whoever lives there; a founded town may have grown or become a kingdom; you're remembered, told of wrongly, or forgotten (TestReturningCenturiesLater) |
 | | **VOLUME XXV — WORLD GENERATION SETTINGS** | | |
 | LIFE | 167. World creation interface | Partial | DS-style windows, HUD, dialogue, menus |
 | LIFE | 168. Default balanced world | Open |  |

@@ -594,6 +594,8 @@ type World struct {
 	Small          *SmallLife   // the country's small creatures (smallfauna.go)
 	Hearings       []*Hearing   // the court's business (justice.go)
 	Inventions     []*Invention // people's own inventions (inventions.go)
+	Legacies       []*Legacy    // the lives you've lived (generations.go)
+	estateSettled  bool
 	nextInv        int
 	Demos          []*Demo
 	nextHearing    int

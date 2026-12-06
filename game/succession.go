@@ -17,7 +17,7 @@ import (
 // playerAging: the player's own mortality, checked daily.
 func (w *World) playerAging() bool {
 	p := w.Player
-	if p == nil || p.P == nil || w.Admin.On(CheatNoAging) || w.Admin.On(CheatGod) {
+	if p == nil || p.P == nil || p.P.Dead || w.Admin.On(CheatNoAging) || w.Admin.On(CheatGod) {
 		return false
 	}
 	ratio := p.P.Age / lifespan(p.P.Race)
@@ -36,6 +36,7 @@ func (w *World) PlayerDies(cause string) {
 	}
 	p.P.Dead = true
 	p.P.DeathCause = cause
+	defer w.recordLegacy() // what the life leaves (generations.go)
 	w.ChronicleKind(HDeath, 4, fmt.Sprintf("%s: %s, aged %d.", p.Name, strings.ToLower(deathPhrase(cause)[:1])+deathPhrase(cause)[1:], int(p.P.Age)), p.ID)
 	ev := w.NewEvent(EvDeath, nil, p, w.placeName(p.X, p.Y), 0.9, false)
 	for _, a := range w.Actors {
@@ -82,137 +83,15 @@ func (w *World) heirs() []*Actor {
 	return out
 }
 
-// ContinueAs makes the heir the player.
-func (w *World) ContinueAs(heir *Actor) {
-	w.rememberAncestor()
-	old := w.Player
-	op := old.P
-	n := heir.NPC
-	pd := NewPlayerData()
-	pd.Race = raceOf(heir)
-	pd.Look = heir.Sheet.Look
-	pd.Look.Child = false
-	pd.Age = w.AgeOf(heir)
-	pd.Aff = Affinity(max(0, n.Magic.Affinity))
-	pd.Background = op.Background
-	pd.Arcana = 10 + n.Magic.Potential*30
-	pd.Vigor, pd.Resolve = 14, 12
-	// what a family passes on
-	pd.Bank = op.Bank
-	pd.Lore = op.Lore
-	pd.Codex = op.Codex
-	pd.ReadTitles = op.ReadTitles
-	pd.Fame = map[string]float64{}
-	for k, v := range op.Fame {
-		pd.Fame[k] = v * 0.5
-	}
-	pd.Skills = map[string]float64{}
-	for k, v := range op.Skills {
-		pd.Skills[k] = v * 0.5
-	}
-	pd.Spouse = n.Spouse
-	pd.Children = append([]int(nil), n.Children...)
-	pd.Hotbar = op.Hotbar
-	pd.Journals = op.Journals // the books pass with the belongings
-	pd.Equip = op.Equip
-	pd.Weapon = op.Weapon
-	// the heir steps into the player's shoes, keeping their own identity
-	oldID, oldName := old.ID, old.Name
-	inv := old.Inv
-	coins := old.Coins + heir.Coins
-	for id, c := range heir.Inv.Items {
-		inv.Add(id, c)
-	}
-	// houses: the family's, and the heir's own
-	for _, b := range w.Buildings {
-		if b.Owner == old || b.Owner == heir {
-			b.Owner = old // the Actor object stays the player; it takes the heir's ID below
-			if b.Title != "" && strings.HasPrefix(b.Title, firstName(oldName)) {
-				b.Title = firstName(heir.Name) + "'s Cottage"
-			}
-		}
-	}
-	for _, a := range w.Actors {
-		if a.Horse != nil && a.Horse.Owner == oldID {
-			a.Horse.Owner = heir.ID
-		}
-		if a.Pet != nil && a.Pet.Owner == oldID {
-			a.Pet.Owner = heir.ID // the family's animals stay with the family
-		}
-	}
-	for _, m := range w.MapList {
-		for _, o := range m.Objects {
-			if o.Owner == heir {
-				o.Owner = old
-			}
-		}
-	}
-	// the heir's spouse is now the player's
-	if sp := w.actorByID(n.Spouse); sp != nil && sp.NPC != nil {
-		sp.NPC.Spouse = heir.ID
-	}
-	// remove the heir as an NPC; the player actor becomes them
-	for i, a := range w.Actors {
-		if a == heir {
-			w.Actors = append(w.Actors[:i], w.Actors[i+1:]...)
-			break
-		}
-	}
-	if heir.NPC.Home != nil {
-		for i, r := range heir.NPC.Home.Residents {
-			if r == heir {
-				heir.NPC.Home.Residents = append(heir.NPC.Home.Residents[:i], heir.NPC.Home.Residents[i+1:]...)
-				break
-			}
-		}
-	}
-	delete(w.ByName, heir.Name)
-	if w.Pol != nil {
-		// land passes to the heir; offices don't (the moot chooses again)
-		for _, pl := range w.Pol.Plots {
-			if pl.Owner == oldID {
-				pl.Owner = heir.ID
-			}
-		}
-		if w.Pol.Leave[oldID] {
-			w.Pol.Leave[heir.ID] = true
-		}
-		if w.Pol.Elder == oldID && len(w.Pol.Council) > 0 {
-			w.Pol.Elder, w.Pol.Council = w.Pol.Council[0], w.Pol.Council[1:]
-		}
-		w.Pol.Council = removeInt(w.Pol.Council, oldID)
-		w.Pol.Standing = false
-	}
-	old.ID = heir.ID
-	old.Name = heir.Name
-	old.P = pd
-	old.Coins = coins
-	old.Inv = inv
-	old.Map, old.X, old.Y = heir.Map, heir.X, heir.Y
-	old.Riding = nil
-	old.HP, old.KO = old.MaxHP, false
-	old.Sheet = NewSheet(pd.Look)
-	old.Big = raceBig(pd.Race)
-	w.RefreshLook(old)
-	pd.Codex["heir"] = true
-	pd.Deeds = op.Deeds
-	w.ChronicleKind(HPlayer, 3, fmt.Sprintf("%s, child of %s, took up the family's life.", heir.Name, oldName), heir.ID)
-	w.Toast("You are "+heir.Name+" now. Your parent's home and savings are yours.", 0xffe0a0)
-}
-
 // NewLifeHere: the old player is gone; a newcomer arrives in the same world.
 func (g *Game) NewLifeHere(name string, pd *PlayerData) {
 	w := g.W
-	w.rememberAncestor()
 	old := w.Player
-	w.heldJournals(old)
-	w.journalsToArchive(old)
-	for _, b := range w.Buildings {
-		if b.Owner == old {
-			b.Owner = nil
-			b.Title = ""
-		}
+	if !w.estateSettled {
+		w.settleEstate(old, nil) // the estate to the family, or the village
+		w.rememberAncestor()
 	}
+	w.estateSettled = false
 	for i, a := range w.Actors {
 		if a == old {
 			w.Actors = append(w.Actors[:i], w.Actors[i+1:]...)
@@ -237,6 +116,11 @@ type DeathMenu struct {
 	l     list
 	heirs []*Actor
 	t     float64
+	done  bool
+	later bool // the years have passed already
+	msg   string
+	years int // years to come back after
+	gone  int // and gone by so far
 }
 
 func (m *DeathMenu) Name() string { return "death" }
@@ -247,35 +131,129 @@ func (m *DeathMenu) Update(g *Game) bool {
 	if m.heirs == nil {
 		m.heirs = w.heirs()
 	}
-	var items []string
-	for _, h := range m.heirs {
-		items = append(items, fmt.Sprintf("Continue as %s (%s, %d)", h.Name, RaceNames[raceOf(h)], int(w.AgeOf(h))))
-	}
-	items = append(items, "Begin a new life in this world", "Return to the title screen")
-	m.l.items = items
-	m.l.x, m.l.y, m.l.w, m.l.rowH = 170, 170, 300, 16
-	if m.t < 1.5 {
-		return false
-	}
-	c := m.l.update(g)
-	switch {
-	case c >= 0 && c < len(m.heirs):
-		w.ContinueAs(m.heirs[c])
+	if m.done {
 		g.Cam.init = false
 		return true
-	case c == len(m.heirs):
+	}
+	if m.years > 0 {
+		// the years going by, a few a frame
+		for k := 0; k < 2 && m.gone < m.years; k++ {
+			w.passYear()
+			m.gone++
+		}
+		if m.gone >= m.years {
+			w.yearsPassed()
+			if lg := w.lastLegacy(); lg != nil {
+				m.msg = w.lateNews(lg, m.years)
+			}
+			m.years, m.later = 0, true
+		}
+		return false
+	}
+	if m.later {
+		m.heirs = nil // no one of yours is grown and waiting now
+	}
+	var items []string
+	var acts []func()
+	add := func(s string, f func()) {
+		items = append(items, s)
+		acts = append(acts, f)
+	}
+	for _, h := range m.heirs {
+		h := h
+		add(fmt.Sprintf("Continue as %s (%s, %d)", h.Name, RaceNames[raceOf(h)], int(w.AgeOf(h))), func() {
+			w.ContinueAs(h)
+			m.done = true
+		})
+	}
+	add("Someone else: family, a friend, anyone in the valley...", func() { m.pickLife(g) })
+	add("Be born into the valley (the first years pass)", func() {
+		msg, kid := w.BeBorn()
+		if kid == nil {
+			m.msg = "No household in the valley is starting a family."
+			return
+		}
+		w.Toast(msg, 0xffe0a0)
+		m.done = true
+	})
+	add("Begin a new life as a newcomer", func() {
+		if m.later {
+			w.estateSettled = true
+		}
 		cm := NewCreateMenu(g)
 		cm.newLife = true
 		g.UI.reset()
 		g.State = StCreate
 		g.UI.open(cm)
-		return false
-	case c == len(m.heirs)+1:
+	})
+	if !m.later {
+		add("Come back when the years have gone by...", func() { m.pickYears(g) })
+	}
+	add("Return to the title screen", func() {
 		g.UI.reset()
 		g.State = StTitle
+	})
+	m.l.items = items
+	m.l.off = make([]bool, len(items))
+	m.l.x, m.l.y, m.l.w, m.l.rowH = 150, 170, 340, 16
+	if m.t < 1.5 {
 		return false
 	}
+	if c := m.l.update(g); c >= 0 && c < len(acts) {
+		acts[c]()
+	}
 	return false
+}
+
+// pickLife: whom to become, by how they stand to you.
+func (m *DeathMenu) pickLife(g *Game) {
+	w := g.W
+	cats := w.lifeChoices()
+	pm := &PickMenu{Title: "Go on as..."}
+	for _, c := range cats {
+		c := c
+		pm.Items = append(pm.Items, fmt.Sprintf("%s (%d)", c.Label, len(c.Who)))
+		pm.Acts = append(pm.Acts, func(g *Game) string {
+			people := &PickMenu{Title: c.Label}
+			for _, a := range c.Who {
+				a := a
+				what := strings.ToLower(RoleTitles[a.NPC.Role])
+				people.Items = append(people.Items, fmt.Sprintf("%s, %d, %s", a.Name, int(w.AgeOf(a)), what))
+				people.Acts = append(people.Acts, func(g *Game) string {
+					var msg string
+					if m.later {
+						msg = w.TakeUpLife(a, c.How)
+					} else {
+						msg = w.BecomeSomeone(a, c.How)
+					}
+					m.done = true
+					return msg
+				})
+			}
+			g.UI.open(people)
+			return ""
+		})
+	}
+	g.UI.open(pm)
+}
+
+// pickYears: how long before you come back.
+func (m *DeathMenu) pickYears(g *Game) {
+	w := g.W
+	pm := &PickMenu{Title: "Come back after..."}
+	for _, y := range []struct {
+		n    int
+		what string
+	}{{30, "a generation (30 years)"}, {100, "a century"}, {300, "three centuries"}, {1000, "a thousand years"}} {
+		y := y
+		pm.Items = append(pm.Items, capFirst(y.what))
+		pm.Acts = append(pm.Acts, func(g *Game) string {
+			w.beginReturn()
+			m.years, m.gone = y.n, 0
+			return "The years go by..."
+		})
+	}
+	g.UI.open(pm)
 }
 
 func (m *DeathMenu) Draw(g *Game, fb *Img) {
@@ -290,10 +268,19 @@ func (m *DeathMenu) Draw(g *Game, fb *Img) {
 	fb.TextCentered(ScreenW/2, 70, p.Name, e.Hex(0xe8dcc0), 2)
 	fb.TextCentered(ScreenW/2, 96, fmt.Sprintf("%s, aged %d.", deathPhrase(p.P.DeathCause), int(p.P.Age)), e.Hex(0xb8a890), 1)
 	fb.TextCentered(ScreenW/2, 118, "The world goes on.", e.Hex(0x8a7a6a), 1)
-	if len(m.heirs) == 0 {
+	if m.years > 0 {
+		fb.TextCentered(ScreenW/2, 160, fmt.Sprintf("The years go by: %d of %d. It is %d AE.", m.gone, m.years, w.Year()), e.Hex(0xe8dcc0), 1)
+		return
+	}
+	if len(m.heirs) == 0 && !m.later {
 		fb.TextCentered(ScreenW/2, 140, "No grown child to carry on.", e.Hex(0x8a7a6a), 1)
 	}
 	m.l.draw(fb, e.Hex(0xe8dcc0))
+	for i, l := range e.Wrap(m.msg, 520) {
+		if i < 4 {
+			fb.TextCentered(ScreenW/2, 290+i*10, l, e.Hex(0xb8a890), 1)
+		}
+	}
 }
 
 // Ancestor: a player life that has ended, remembered by its grave.
@@ -301,6 +288,7 @@ type Ancestor struct {
 	Name   string
 	Died   string
 	TX, TY int
+	Worn   bool `json:",omitempty"` // the name's worn off the stone
 }
 
 func (w *World) rememberAncestor() {
@@ -318,6 +306,9 @@ func (w *World) restoreAncestorGraves() {
 		}
 		g := w.put(w.Over, OGrave, an.TX, an.TY, 1, 1, single(PaintGrave(uint32(len(an.Name)*7)), 9, 21))
 		g.Name = an.Name
+		if an.Worn {
+			g.Name = "A weathered stone"
+		}
 	}
 }
 

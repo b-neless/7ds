@@ -90,6 +90,18 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 		})
 	}
 	g.inventionTalk(npc, add)
+	if len(w.Legacies) > 0 && n.Role != RoleChild {
+		add("Ask about someone from the past", func() string {
+			pm := &PickMenu{Title: "Ask " + firstName(npc.Name) + " about..."}
+			for i := len(w.Legacies) - 1; i >= 0 && len(pm.Items) < 10; i-- {
+				lg := w.Legacies[i]
+				pm.Items = append(pm.Items, lg.Name)
+				pm.Acts = append(pm.Acts, func(g *Game) string { return w.legacyWords(npc, lg) })
+			}
+			g.UI.open(pm)
+			return ""
+		})
+	}
 	if n.Role == RoleScholar && w.Realm != nil && !w.isMinor(p) {
 		add("Plan an expedition", func() string {
 			g.UI.open(&ExpeditionMenu{})

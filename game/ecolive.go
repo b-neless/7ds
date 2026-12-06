@@ -75,6 +75,18 @@ func (w *World) ecoSync() {
 	if w.Over == nil {
 		return
 	}
+	// animals that slipped away for good leave the list
+	keep := w.Actors[:0]
+	for _, a := range w.Actors {
+		if a.Removed && a.CarriedBy == nil && a != w.Player && actorRec(a) != 0 {
+			continue
+		}
+		keep = append(keep, a)
+	}
+	for i := len(keep); i < len(w.Actors); i++ {
+		w.Actors[i] = nil
+	}
+	w.Actors = keep
 	shown := map[int32]*Actor{}
 	for _, a := range w.Actors {
 		if a.Mon != nil && a.Mon.Raid && a.Mon.Rec != 0 && !a.Removed {

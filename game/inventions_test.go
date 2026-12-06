@@ -290,7 +290,15 @@ func TestSharingInventions(t *testing.T) {
 	if len(v.Places) < 2 {
 		t.Fatal("trade never carried it anywhere")
 	}
-	far := v.Places[1]
+	far := ""
+	for _, s := range w.Realm.Settlements {
+		if !s.Home && s.Kind != "hamlet" && !s.Abandoned {
+			far = s.Name
+			break
+		}
+	}
+	w.notePlace(&v.Authorship, far)
+	v.PlaceDay[len(v.PlaceDay)-1] = w.dayIndex() - DaysPerYear
 	// travel: someone moving away takes it with them
 	mover := villager(w, cook, reader, kin)
 	w.learnt(&v.Authorship, mover, "test")
@@ -306,17 +314,17 @@ func TestSharingInventions(t *testing.T) {
 		t.Fatal("someone moved away and it didn't go with them")
 	}
 	// a season on, the far place makes its own; its ancestry is kept
-	for d := 0; d < 3*DaysPerYear && w.variantOf(v.Name, far) == nil; d++ {
+	for d := 0; d < 20*DaysPerYear && w.variantOf(v.Name, far) == nil; d++ {
 		w.DayOffset++
 		w.regionalVariants()
 	}
 	vc := w.variantOf(v.Name, far)
 	if vc == nil {
-		t.Fatal("no regional version after three years")
+		t.Fatal("no regional version after twenty years")
 	}
 	vv := vc.(*Invention)
 	lin := w.lineage(vv)
-	if vv.Parent != v.Name || vv.Region != far || len(lin) != 1 || !strings.HasPrefix(lin[0], "Honey Twist") {
+	if vv.Parent != v.Name || vv.Place != far || vv.Region != w.Realm.S(far).Kingdom || len(lin) != 1 || !strings.HasPrefix(lin[0], "Honey Twist") {
 		t.Fatalf("the variant: %+v %v", vv.Authorship, lin)
 	}
 	// it comes back up the road with the caravan, and the caravan master
