@@ -336,6 +336,12 @@ func (w *World) planMorning(a *Actor) *Activity {
 
 func (w *World) planHeal(a *Actor) *Activity {
 	cot := w.freeCot(a)
+	if a.NPC.Role == RoleTraveller {
+		w.noteTravellerHurt(a)
+		if tc := w.travellersCot(a); tc != nil {
+			cot = tc // the cot kept for travellers (travrest.go)
+		}
+	}
 	if cot == nil {
 		ch := w.BuildingByKind(BChapel)
 		if cot = w.objNamed(ch.Map, "Healing cot"); cot == nil {

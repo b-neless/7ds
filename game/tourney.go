@@ -299,7 +299,7 @@ func (w *World) tourneyDay() {
 			switch {
 			case day == t.Day-1 && a.NPC.Away != "" && t.State == 0:
 				w.fighterArrives(a)
-			case day > t.Day && a.NPC.Away == "" && !a.Removed && !w.planned(a):
+			case day > t.Day && a.NPC.Away == "" && !a.Removed && !w.planned(a) && !(a.NPC.Injured && w.travellersCot(a) != nil):
 				w.fighterLeaves(a)
 			}
 		}

@@ -342,6 +342,13 @@ func (w *World) attendsChapel(a *Actor) bool {
 func (w *World) planObservance(a *Actor) *Activity {
 	n := a.NPC
 	w.initBelief(a)
+	if act := w.planGathering(a); act != nil {
+		return act // Restday's rite at the faith's house (faith_valley.go)
+	}
+	if s := w.faithSite(n.Faith); s != nil && a.Map == w.Over && hash01(fmt.Sprintf("fh:%d:%d", a.ID, w.dayIndex())) < 0.5 {
+		x, y := tileCenter(s.TX, s.TY+1)
+		return newAct(ActPray, "at "+valleyHouses[n.Faith].Name, goTo(w.Over, x, y+TS), use(AnIdle, HNone, 20, nil))
+	}
 	switch n.Faith {
 	case "threads":
 		if sh := w.objOfKind(w.Over, OShrine); sh != nil {

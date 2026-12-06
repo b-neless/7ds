@@ -550,6 +550,8 @@ type World struct {
 	ArchiveKeeper  int          // who keeps the Archive after Mira (archive_keep.go)
 	ArchiveVisit   int
 	ArchiveShut    bool
+	TravHurt       int          // travellers hurt or ill in the valley (travrest.go)
+	FaithSites     []*FaithSite // the other faiths' houses in the valley (faith_valley.go)
 	Auction        *Auction
 	PoorBox        int
 	Arrows         []*Arrow     // in flight

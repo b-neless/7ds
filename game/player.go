@@ -220,6 +220,7 @@ type PlayerData struct {
 	Birth                                           int             `json:",omitempty"` // the kind of household asked for (birthfamily.go)
 	Adopted                                         bool            `json:",omitempty"` // taken in as a foundling
 	Defaulted                                       bool            `json:",omitempty"` // let a plot bought on credit go back (landcredit.go)
+	RiteDay                                         int             `json:",omitempty"` // the last gathering of your faith you kept (faith_valley.go)
 	EarlyYears                                      []string        `json:",omitempty"`
 	Insight                                         bool
 	Suppress                                        bool

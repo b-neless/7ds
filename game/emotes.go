@@ -70,6 +70,7 @@ const (
 	GSitHere
 	GLieHere
 	GSky
+	GFaithHouse // raise your faith's house here (faith_valley.go)
 	NumEmotes
 )
 
@@ -95,12 +96,13 @@ var emoteDefs = map[Gesture]emoteDef{
 	GHandshake: {"Shake hands", AnHandshake, 1.4, ""}, GHighFive: {"High five", AnHighFive, 1, ""}, GEmbrace: {"Embrace", AnHug, 1.8, ""},
 	GHoldHands: {"Hold hands", AnHoldHands, 3, ""}, GPat: {"Pat on the shoulder", AnPat, 1.2, ""}, GSitBeside: {"Sit beside them", AnSit, 0.5, ""},
 	GComfort: {"Comfort them", AnHug, 2.2, ""}, GKiss: {"Kiss", AnHug, 1.6, ""}, GCelebrate: {"Celebrate together", AnCheer, 1.8, "Hurrah!"},
-	GDanceWith: {"Ask them to dance", AnDance, 1, ""},
-	GRelieve:   {"Relieve yourself here", AnIdle, 1, ""},
-	GFoul:      {"Foul what's in front of you (vile)", AnIdle, 1, ""},
-	GSitHere:   {"Sit down here", AnSit, 1, ""},
-	GLieHere:   {"Lie down here", AnIdle, 1, ""},
-	GSky:       {"Look at the sky", AnIdle, 1, ""},
+	GDanceWith:  {"Ask them to dance", AnDance, 1, ""},
+	GRelieve:    {"Relieve yourself here", AnIdle, 1, ""},
+	GFoul:       {"Foul what's in front of you (vile)", AnIdle, 1, ""},
+	GSitHere:    {"Sit down here", AnSit, 1, ""},
+	GLieHere:    {"Lie down here", AnIdle, 1, ""},
+	GSky:        {"Look at the sky", AnIdle, 1, ""},
+	GFaithHouse: {"Raise your faith's house here", AnWork, 1.5, ""},
 }
 
 // the menu's shelves
@@ -112,7 +114,7 @@ var emoteTabs = []struct {
 	{"Feelings", []Gesture{GCry, GSad, GAngry, GFrustrated, GAfraid, GNervous, GEmbarrassed, GRelieved, GProud, GHappy, GAffection, GGrief}},
 	{"With someone", []Gesture{GHandshake, GHighFive, GEmbrace, GHoldHands, GPat, GSitBeside, GComfort, GKiss, GCelebrate}},
 	{"Dance", []Gesture{GDance}}, // and the dances you know, and asking someone
-	{"Body", []Gesture{GSitHere, GLieHere, GSky, GRelieve, GFoul}},
+	{"Body", []Gesture{GSitHere, GLieHere, GSky, GRelieve, GFoul, GFaithHouse}},
 }
 
 func emoteName(g Gesture) string {
@@ -822,6 +824,9 @@ func (m *GestureMenu) perform(g *Game, gs Gesture) {
 		return
 	case GSky:
 		w.Toast(w.SkyView(p), 0xd0e0ff)
+		return
+	case GFaithHouse:
+		w.Toast(w.RaiseFaithHouse(), 0xd0c8f0)
 		return
 	}
 	if physical(gs) {
