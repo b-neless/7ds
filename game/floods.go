@@ -71,6 +71,7 @@ func (w *World) floodTick() {
 		if w.drain(floodRate) == 0 {
 			w.FloodUntil = 0
 			w.Toast("The Wend has gone back to its bed. The meadows are mud and drowned grass.", 0xb0c8d8)
+			w.strandFlotsam() // driftwood and what it carried off (flood_salvage.go)
 			if w.env().GreatNow {
 				w.env().GreatNow = false
 				w.scourBanks()

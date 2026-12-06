@@ -67,7 +67,7 @@ func (w *World) recoveryHour() {
 	}
 	for _, m := range w.MapList {
 		for _, o := range m.Objects {
-			if o.Kind != ORemains || o.Hidden || o.Owner == nil || len(o.Items) == 0 || o.Recovering || w.remainsAtHome(o) {
+			if o.Kind != ORemains || o.Hidden || o.Owner == nil || len(o.Items) == 0 || o.Recovering || w.remainsAtHome(o) || !o.Found && w.remoteSpot(o) {
 				continue
 			}
 			worth := false

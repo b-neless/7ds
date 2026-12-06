@@ -141,6 +141,7 @@ type SaveData struct {
 	ArchiveShut                 bool                   `json:",omitempty"`
 	TravHurt                    int                    `json:",omitempty"`
 	FaithSites                  []*FaithSite           `json:",omitempty"`
+	SalvageUntil                int                    `json:",omitempty"`
 	Auction                     *Auction               `json:",omitempty"`
 	PoorBox                     int                    `json:",omitempty"`
 	Journals                    []*Journal             `json:",omitempty"`
@@ -297,7 +298,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Loans = w.Loans
 	sd.ChapelKeep, sd.Auction, sd.PoorBox = w.ChapelKeep, w.Auction, w.PoorBox
 	sd.ArchiveKeeper, sd.ArchiveVisit, sd.ArchiveShut = w.ArchiveKeeper, w.ArchiveVisit, w.ArchiveShut
-	sd.TravHurt, sd.FaithSites = w.TravHurt, w.FaithSites
+	sd.TravHurt, sd.FaithSites, sd.SalvageUntil = w.TravHurt, w.FaithSites, w.SalvageUntil
 	sd.Journals = w.Journals
 	sd.Tourneys, sd.Fighters = w.Tourneys, w.Fighters
 	sd.Techniques = w.Techniques
@@ -712,7 +713,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 		w.Loans = sd.Loans
 		w.ChapelKeep, w.Auction, w.PoorBox = sd.ChapelKeep, sd.Auction, sd.PoorBox
 		w.ArchiveKeeper, w.ArchiveVisit, w.ArchiveShut = sd.ArchiveKeeper, sd.ArchiveVisit, sd.ArchiveShut
-		w.TravHurt, w.FaithSites = sd.TravHurt, sd.FaithSites
+		w.TravHurt, w.FaithSites, w.SalvageUntil = sd.TravHurt, sd.FaithSites, sd.SalvageUntil
 		w.restoreFaithSites()
 		w.restoreArchiveShut()
 		w.Journals = sd.Journals

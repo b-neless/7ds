@@ -797,6 +797,10 @@ func (w *World) explore(x *Expedition, k string) {
 	if fauna := realmFauna[b]; len(fauna) > 0 && (x.has("researcher") || x.has("guide") || x.has("animal handler")) {
 		f := fauna[int(hash01("fauna:"+k)*float64(len(fauna)))%len(fauna)]
 		w.expFind(x, "wildlife", f, "seen in the "+RBiomeNames[b], RBiomeNames[b])
+		// and the small life of that country, counted (farlife.go)
+		for _, s := range w.farLifeIn(b) {
+			x.note(w, "Counted in the "+RBiomeNames[b]+": "+s+".")
+		}
 	}
 }
 

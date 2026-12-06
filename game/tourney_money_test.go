@@ -153,3 +153,43 @@ func TestCalledOffGivesStakesBack(t *testing.T) {
 		t.Fatalf("called off, and you have %d of your 50 back", p.Coins)
 	}
 }
+
+// The organiser engages a marshal for a wage, out of their own purse, and
+// the council adds to the purse from the village chest; the marshal keeps
+// the ring through the day and is paid at the end.
+func TestMarshalAndCouncilPurse(t *testing.T) {
+	w, tt := tourneyTomorrow(t)
+	w.pol().Chest = 100
+	toTheDay(w, tt, false)
+	for i := 0; i < 120 && tt.State == 0; i++ {
+		w.Weather.Kind, w.Weather.Rain = WClear, 0
+		runMinutes(w, 1)
+	}
+	if tt.State != 1 {
+		t.Skip("it never began")
+	}
+	m := w.actorByID(tt.Marshal)
+	if m == nil || tt.entered(m.ID) || m == w.tOrg(tt) {
+		t.Fatal("no marshal, or the marshal's fighting or running it")
+	}
+	if tt.Council == 0 || w.pol().Chest != 100-tt.Council {
+		t.Fatal("the council's coin didn't come from the chest")
+	}
+	org := w.tOrg(tt)
+	org.Coins = 50
+	mc := m.Coins
+	seen := false
+	for i := 0; i < 8*60 && tt.State == 1; i++ {
+		w.Weather.Kind, w.Weather.Rain = WClear, 0
+		runMinutes(w, 1)
+		if m.NPC.Act != nil && m.NPC.Act.Label == "marshalling the ring" {
+			seen = true
+		}
+	}
+	if !seen {
+		t.Fatal("the marshal never kept the ring")
+	}
+	if tt.State == 2 && m.Coins < mc+marshalWage {
+		t.Fatalf("the marshal wasn't paid (%d to %d)", mc, m.Coins)
+	}
+}

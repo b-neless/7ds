@@ -166,6 +166,7 @@ type Realm struct {
 	NextExp     int               `json:",omitempty"`
 	FaithHouses []*FaithHouse     `json:",omitempty"` // temples, monasteries, schools, almshouses (religion.go)
 	Seas        []*SeaZone        `json:",omitempty"` // the seas' life (marine.go)
+	FarLife     []*FarPop         `json:",omitempty"` // the far countries' small life (farlife.go)
 	MarineGone  []string          `json:",omitempty"`
 	owner       []int8            // derived: kingdom index per cell, -1 sea/none
 }
@@ -685,8 +686,12 @@ func (w *World) realmDayAt(day int) {
 		if r.InWar(k.Name) == nil {
 			k.Strength += (cap - k.Strength) * 0.01
 		}
-		for other := range k.Rel {
-			k.Rel[other] = e_clamp(k.Rel[other]*0.998+rng.FRange(-1.2, 1.0), -100, 100)
+		// the other kingdoms in a fixed order: a map's own order changes from
+		// run to run, and each draw must land on the same neighbour every time
+		for _, o := range r.Kingdoms {
+			if v, ok := k.Rel[o.Name]; ok {
+				k.Rel[o.Name] = e_clamp(v*0.998+rng.FRange(-1.2, 1.0), -100, 100)
+			}
 		}
 	}
 	// border incidents and treaties between neighbours

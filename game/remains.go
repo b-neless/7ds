@@ -268,6 +268,7 @@ func (w *World) returnedFromDead(npc *Actor, id ItemID) (string, bool) {
 // and their things go to their family (or the chapel, for any kin); a
 // stranger is buried by the Wardens after a few days.
 func (w *World) remainsDay() {
+	w.lostDay()
 	today := w.dayIndex()
 	for _, m := range w.MapList {
 		for _, o := range append([]*Object{}, m.Objects...) {
@@ -294,6 +295,9 @@ func (w *World) remainsDay() {
 			}
 			if pending || today-died < wait {
 				continue
+			}
+			if !o.Found && w.remoteSpot(o) {
+				continue // nobody knows where they lie (remains_lost.go)
 			}
 			w.layToRest(o, d)
 		}
@@ -337,12 +341,13 @@ func (w *World) layToRest(o *Object, d *Actor) {
 
 // RemainsSave: a body not yet laid to rest.
 type RemainsSave struct {
-	Map   string
-	X, Y  float64
-	Dead  int
-	Items map[ItemID]int `json:",omitempty"`
-	Died  int
-	Heir  int `json:",omitempty"`
+	Map                     string
+	X, Y                    float64
+	Dead                    int
+	Items                   map[ItemID]int `json:",omitempty"`
+	Died                    int
+	Heir                    int  `json:",omitempty"`
+	Found, Missing, Covered bool `json:",omitempty"` // (remains_lost.go)
 }
 
 func (w *World) saveRemains() []RemainsSave {
@@ -350,7 +355,7 @@ func (w *World) saveRemains() []RemainsSave {
 	for _, m := range w.MapList {
 		for _, o := range m.Objects {
 			if o.Kind == ORemains && !o.Hidden {
-				rs := RemainsSave{Map: m.ID, X: o.X, Y: o.Y, Dead: o.Var, Items: o.Items, Died: o.Stage}
+				rs := RemainsSave{Map: m.ID, X: o.X, Y: o.Y, Dead: o.Var, Items: o.Items, Died: o.Stage, Found: o.Found, Missing: o.Missing, Covered: o.Covered}
 				if o.Owner != nil {
 					rs.Heir = o.Owner.ID
 				}
@@ -378,6 +383,10 @@ func (w *World) loadRemains(rs []RemainsSave) {
 		}
 		if r.Heir != 0 {
 			o.Owner = w.actorByID(r.Heir)
+		}
+		o.Found, o.Missing, o.Covered = r.Found, r.Missing, r.Covered
+		if o.Covered {
+			w.coverRemains(o)
 		}
 		w.AddObject(o)
 	}

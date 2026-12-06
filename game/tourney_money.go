@@ -161,7 +161,7 @@ func (w *World) villagersBet(t *Tourney, mi int) {
 		if n == nil || n.Dead || a.Removed || a.Sleeping || isChild(a) || a == w.bookie(t) || !w.nearVenue(t, a) {
 			continue
 		}
-		if a.ID == m.A || a.ID == m.B || a.Coins < 10 || n.Tr.Pious > 0.7 {
+		if a.ID == m.A || a.ID == m.B || a.ID == t.Marshal || a.Coins < 10 || n.Tr.Pious > 0.7 {
 			continue
 		}
 		ids = append(ids, a.ID)
@@ -330,6 +330,18 @@ func (w *World) moneyLines(t *Tourney) []string {
 	} else {
 		l = append(l, "Hat: goes round the watchers once it starts, for the purse (no admission on the green).")
 	}
+	if m := w.actorByID(t.Marshal); m != nil {
+		l = append(l, fmt.Sprintf("Marshal: %s keeps the ring, for %d coins from the organiser.", m.Name, marshalWage))
+	}
+	if t.Council > 0 {
+		l = append(l, fmt.Sprintf("The council has put %d from the village chest into the purse.", t.Council))
+	}
+	if m := w.actorByID(t.Marshal); m != nil {
+		l = append(l, fmt.Sprintf("Marshal: %s keeps the ring, for %d coins from the organiser.", m.Name, marshalWage))
+	}
+	if t.Council > 0 {
+		l = append(l, fmt.Sprintf("The council has put %d from the village chest into the purse.", t.Council))
+	}
 	if b := w.bookie(t); b != nil {
 		s := fmt.Sprintf("Book: %s takes bets before each bout.", b.Name)
 		if mi := w.betMatch(t); mi >= 0 {
@@ -416,4 +428,74 @@ func (m *WagerMenu) Draw(g *Game, fb *Img) {
 			fb.Text(146, 300+i*10, ll, uiSel, 1)
 		}
 	}
+}
+
+// ---- the marshal and the council's purse
+
+const marshalWage = 3
+
+// engageMarshal: someone to keep the ring for the organiser, for a wage:
+// another Warden if there is one, or a steady villager.
+func (w *World) engageMarshal(t *Tourney) {
+	if !fightTourney(t) || t.Marshal != 0 {
+		return
+	}
+	org := w.tOrg(t)
+	var best *Actor
+	bs := -1.0
+	for _, a := range w.Actors {
+		n := a.NPC
+		if n == nil || n.Dead || a.Removed || isChild(a) || a.Kind != KNPC || a == org || t.entered(a.ID) || n.Away != "" || n.Jailed {
+			continue
+		}
+		s := n.Tr.Brave + n.Tr.Diligent
+		if n.Role == RoleWarden {
+			s += 2
+		}
+		if n.Role == RoleInnkeeper || n.Role == RolePriest || n.Role == RoleElder {
+			continue
+		}
+		if s > bs {
+			best, bs = a, s
+		}
+	}
+	if best != nil {
+		t.Marshal = best.ID
+	}
+}
+
+// councilPurse: the council adds to the purse from the village chest, if
+// there's coin to spare.
+func (w *World) councilPurse(t *Tourney) {
+	if !fightTourney(t) || w.Pol == nil || w.Pol.Chest < 20 || t.Council > 0 {
+		return
+	}
+	give := min(10, w.Pol.Chest/4)
+	w.Pol.Chest -= give
+	t.Council = give
+}
+
+// payMarshal: the wage, out of the organiser's own purse.
+func (w *World) payMarshal(t *Tourney) {
+	m := w.actorByID(t.Marshal)
+	org := w.tOrg(t)
+	if m == nil || org == nil || m.NPC == nil {
+		return
+	}
+	pay := min(marshalWage, org.Coins)
+	org.Coins -= pay
+	m.Coins += pay
+	if pay > 0 && org.BubbleT <= 0 {
+		org.Say(fmt.Sprintf("%d for you, %s, for keeping the ring.", pay, firstName(m.Name)), 3)
+	}
+}
+
+// planMarshal: at the ring's edge, watching every blow.
+func (w *World) planMarshal(t *Tourney, a *Actor) *Activity {
+	x, y := tileCenter(91, 46)
+	cx, cy := ringCentre()
+	act := newAct(ActWork, "marshalling the ring", goTo(w.Over, x, y), &Step{Kind: SFace, X: cx, Y: cy}, use(AnIdle, HSpear, 40, nil))
+	act.Interruptible = false
+	act.Until = w.Clock + 40
+	return act
 }

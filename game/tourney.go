@@ -139,6 +139,8 @@ type Tourney struct {
 	Pts        float64     `json:",omitempty"` // and what they've scored
 	LentBow    bool        `json:",omitempty"`
 	LentArrows int         `json:",omitempty"`
+	Marshal    int         `json:",omitempty"` // engaged to keep the ring, for a wage (tourney_money.go)
+	Council    int         `json:",omitempty"` // put into the purse from the village chest
 }
 
 // fee: what it costs to enter.
@@ -359,6 +361,12 @@ func (w *World) prizeLine(t *Tourney) string {
 	}
 	if t.Hat > 0 {
 		s += fmt.Sprintf(", with %d from the hat", t.Hat)
+	}
+	if t.Council > 0 {
+		s += fmt.Sprintf(" and %d from the council", t.Council)
+	}
+	if t.Council > 0 {
+		s += fmt.Sprintf(" and %d from the council", t.Council)
 	}
 	if t.Prize != INone {
 		s += fmt.Sprintf(", and %s from %s", countName(t.Prize, t.PrizeN), t.PrizeFrom)
@@ -881,6 +889,8 @@ func (w *World) drawBracket(t *Tourney) {
 		w.callOff(t, "Not enough fighters came forward.")
 		return
 	}
+	w.engageMarshal(t) // and the council's coin for the purse (tourney_money.go)
+	w.councilPurse(t)
 	sort.Slice(in, func(i, j int) bool {
 		return hash01(fmt.Sprintf("lot%d:%d", t.Day, in[i])) < hash01(fmt.Sprintf("lot%d:%d", t.Day, in[j]))
 	})
@@ -956,6 +966,10 @@ func (w *World) callOff(t *Tourney, why string) {
 	d := t.def()
 	w.refundBets(t)
 	w.refundHat(t)
+	if t.Council > 0 && w.Pol != nil {
+		w.Pol.Chest += t.Council // back to the chest
+		t.Council = 0
+	}
 	for _, id := range t.Entrants {
 		if a := w.actorByID(id); a != nil {
 			a.Coins += t.fee()
@@ -1531,8 +1545,9 @@ func (w *World) crownChampion(t *Tourney, id int) {
 			}
 		}
 	}
-	purse := t.Gold + t.Fees + t.Hat
-	t.Gold, t.Fees, t.Hat = 0, 0, 0
+	purse := t.Gold + t.Fees + t.Hat + t.Council
+	t.Gold, t.Fees, t.Hat, t.Council = 0, 0, 0, 0
+	w.payMarshal(t)
 	runnerShare := 0
 	if r := w.ByName[t.Runner]; r != nil && purse >= 6 {
 		runnerShare = purse / 4
@@ -1701,6 +1716,12 @@ func (w *World) planTourney(a *Actor) *Activity {
 	n := a.NPC
 	vm, cx, cy, _ := w.venue(t)
 	until := w.Clock + 40
+	if t.Marshal == a.ID && t.State == 1 {
+		return w.planMarshal(t, a)
+	}
+	if t.Marshal == a.ID && t.State == 1 {
+		return w.planMarshal(t, a)
+	}
 	if a == w.tOrg(t) {
 		x, y := w.judgeSpot(t)
 		act := newAct(ActWork, "running "+t.def().What, goTo(vm, x, y), &Step{Kind: SFace, X: cx, Y: cy}, use(AnIdle, HNone, 40, nil))

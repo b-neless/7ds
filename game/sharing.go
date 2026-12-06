@@ -43,6 +43,7 @@ func (w *World) DropItem(a *Actor, id ItemID) string {
 		a.P.Weapon = INone
 	}
 	o := w.putDown(a.Map, a.X, a.Y+6, id, 1)
+	o.Owner = a // plainly whose it is
 	if jid != 0 {
 		o.HP = float64(jid) // which book it is
 	}

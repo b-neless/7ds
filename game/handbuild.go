@@ -204,6 +204,9 @@ func (w *World) campAction(a *Actor, o *Object) (string, bool) {
 	case OItem:
 		return "Pick up " + strings.ToLower(itemCount(ItemID(o.Var), o.Stage)), true
 	case ORemains:
+		if o.Covered {
+			return "Brush the leaves away", true
+		}
 		if o.HP == 0 {
 			return "Examine " + strings.ToLower(o.Label()[:1]) + o.Label()[1:], true
 		}
@@ -264,6 +267,12 @@ func (w *World) campUse(a *Actor, o *Object) (string, bool) {
 	case OItem:
 		return w.PickUpItem(a, o), true
 	case ORemains:
+		if o.Covered {
+			return w.UncoverMound(a, o), true // (remains_lost.go)
+		}
+		if !o.Found && a == w.Player {
+			w.foundLost(o, a)
+		}
 		if o.HP == 0 {
 			o.HP = 1
 			return w.ExamineRemains(a, o), true

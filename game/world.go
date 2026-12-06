@@ -438,6 +438,10 @@ type Object struct {
 	Placed     bool   // the player's furniture
 	Infirmary  bool   // a sick bed the village raised
 	Recovering bool   // a friend is bringing these remains' things home (remains_recover.go)
+	Found      bool   // remains someone has come on (remains_lost.go)
+	Flotsam    bool   // stranded by the flood (flood_salvage.go)
+	Missing    bool   // mourned as lost
+	Covered    bool   // under the leaves
 	hay        bool   // a tuft of the hay meadow: its state comes from the date
 	dwell      int    // part of a dwelling out in the country (rebuilt from its record)
 	site       int    // a building site's board (construct.go)
@@ -553,6 +557,9 @@ type World struct {
 	ArchiveShut    bool
 	TravHurt       int          // travellers hurt or ill in the valley (travrest.go)
 	FaithSites     []*FaithSite // the other faiths' houses in the valley (faith_valley.go)
+	SalvageUntil   int          // the days after a flood (flood_salvage.go)
+	farCells       map[uint8]float64
+	farCellsDay    int
 	Auction        *Auction
 	PoorBox        int
 	Arrows         []*Arrow     // in flight
