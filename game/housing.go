@@ -42,6 +42,9 @@ func (w *World) BuyCottage(seller *Actor) string {
 	if b == nil || b.Owner != nil {
 		return "There's no house for sale just now."
 	}
+	if why := w.ageCan(p, "property"); why != "" {
+		return why
+	}
 	if p.Coins < cottagePrice && !w.Admin.On(CheatInfGold) {
 		return fmt.Sprintf("The deed's %d gold. Come back when you have it; I'll not haggle on property.", cottagePrice)
 	}

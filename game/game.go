@@ -341,6 +341,9 @@ func (w *World) Step(dt float64) {
 	if int(w.Hour()) != hour && int(w.Hour()) == 6 {
 		w.crowsDay() // first light
 	}
+	if int(w.Hour()) != hour && int(w.Hour()) == 7 {
+		w.childMorning()
+	}
 	if int(w.Hour()) != hour && w.Player != nil && w.Player.Name != "" {
 		w.scanForRequests()
 	}
@@ -416,6 +419,7 @@ func (w *World) Step(dt float64) {
 		w.heatTick()
 		w.derbyTick()
 		w.tourneyTick()
+		w.childTick()
 		w.hayTick()
 		w.midsummerTick()
 		w.galeTick()
@@ -1211,12 +1215,18 @@ func (g *Game) UseItem(id ItemID) {
 			w.Toast(msg, 0xe0e0e0)
 		}
 		return
+	case it.Weapon != nil && id != IPracticeSword && id != IClub && w.ageCan(a, "steel") != "":
+		w.Toast(w.ageCan(a, "steel"), 0xe0c0a0)
+		return
 	case it.Weapon != nil:
 		a.P.Weapon = id
 		w.Toast("Equipped "+it.Name, 0xe0e0e0)
 		w.Sound("pickup", a)
 	case it.Slot != SlotNone:
 		w.Toast(w.Equip(a, id), 0xe0e0e0)
+	case drinkStrength[id] > 0 && w.ageCan(a, "ale") != "":
+		w.Toast("You're too young for that. Better not.", 0xe0c0a0)
+		return
 	case it.Food > 0 || it.Heal > 0 || it.Mana > 0 || it.Drink > 0:
 		a.Inv.Take(id, 1)
 		a.P.eat(it)
@@ -1257,6 +1267,7 @@ func (g *Game) UseItem(id ItemID) {
 			g.passOut()
 		}
 	case id == IBook:
+		w.hobby("books", 2)
 		a.Inv.Take(id, 1)
 		w.Grow(a, "arcana", 0.8, 0)
 		w.Toast("You read the book cover to cover. (+Arcana)", 0xc0c0ff)

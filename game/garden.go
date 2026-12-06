@@ -172,6 +172,7 @@ func (w *World) WaterCrop(p *Actor, o *Object) string {
 		return "The watering can's empty. Fill it at a well, the river or a pond."
 	}
 	o.Lit = true
+	w.hobby("garden", 0.3)
 	if p.P != nil {
 		p.P.CanUsed++
 	}

@@ -211,6 +211,7 @@ func (w *World) landFish(a *Actor, c FishCast, fi, oz int, age float64, bait Ite
 	a.Inv.Add(id, 1)
 	logCatch(a, id, 1)
 	w.derbyCatch(a, id, oz)
+	w.hobby("fishing", 0.5)
 	where := ""
 	if rg := ec.waterOf(c); rg != nil {
 		where = rg.Name

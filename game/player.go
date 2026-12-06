@@ -109,6 +109,14 @@ type PlayerData struct {
 	Journals                                        []int                  `json:",omitempty"` // the journals in your pack, by ID
 	Honours                                         []string               `json:",omitempty"` // titles won
 	Parents                                         [2]int                 `json:",omitempty"` // when you're someone's child
+	Chore                                           string                 `json:",omitempty"` // today's chore, as a child
+	ChoreDay, ChoreBy, ChoreN                       int                    `json:",omitempty"`
+	ChoreDone                                       bool                   `json:",omitempty"`
+	FedMorning, FedEvening, CurfewDay               int                    `json:",omitempty"`
+	SchoolDay, TruantDay                            int                    `json:",omitempty"`
+	Hobbies                                         map[string]float64     `json:",omitempty"` // what a child spends their time on
+	Savings                                         int                    `json:",omitempty"` // put by by your parents
+	Ambition                                        string                 `json:",omitempty"` // what you want from life, once grown
 	hicT, bodyT                                     float64
 	hicSeen                                         bool
 	warnBowel, warnBowel2                           bool
@@ -888,6 +896,9 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 	case OWell:
 		a.St = a.MaxSt
 		p.Needs.Thirst = 100
+		if a == w.Player {
+			w.choreDone("water")
+		}
 		if msg := w.FillFlasks(a, true); msg != "" {
 			w.Toast(msg, 0xa0d0ff)
 		}

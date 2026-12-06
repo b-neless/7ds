@@ -386,6 +386,15 @@ func (g *Game) applyStart(w *World, p *Actor) string {
 		}
 		w.StartMainQuest()
 		return "You're back in the valley after three years on the border. The Captain asked to see you at the Warden Post."
+	case StartChild, StartYouth, StartBorn:
+		if msg := w.bornInto(p, childAge(pd.Race, pd.Start)); msg != "" {
+			return msg // the Wardens' business waits till you're grown
+		}
+	case StartVillager:
+		if msg := w.becomeVillager(p); msg != "" {
+			w.StartMainQuest()
+			return msg
+		}
 	}
 	w.StartMainQuest()
 	return ""

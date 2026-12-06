@@ -159,6 +159,7 @@ func (m *PerformMenu) finish(w *World) {
 	p.Coins += tips
 	w.Grow(p, "resolve", 0.05+m.score*0.15, 0)
 	judged := w.playForJudges(p, m.score)
+	w.hobby("music", 1)
 	defer func() { m.msg += judged }()
 	switch {
 	case len(aud) == 0:

@@ -522,6 +522,7 @@ func (w *World) routineGains(r *Routine, hours float64) {
 	}
 	switch r.Kind {
 	case "train":
+		w.hobby("fighting", hours)
 		if s := w.activeStyle(p); s != nil {
 			w.practise(p, s.Key, 0.25*hours)
 		}
@@ -530,6 +531,10 @@ func (w *World) routineGains(r *Routine, hours float64) {
 		p.P.Needs.Energy = math.Max(10, p.P.Needs.Energy-4*hours)
 		r.Log["hours at the yard"] += int(hours + 0.5)
 	case "study", "lessons":
+		w.hobby("books", hours)
+		if r.Kind == "lessons" {
+			p.P.SchoolDay = w.dayIndex() + 1
+		}
 		if r.Lang != "" {
 			w.learnTongue(p, r.Lang, 0.012*hours)
 		}

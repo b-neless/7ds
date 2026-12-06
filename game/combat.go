@@ -698,6 +698,7 @@ func (w *World) endSpar(winner, loser *Actor) {
 	}
 	p.Cb.Spar = nil
 	npc.Cb.Spar = nil
+	w.hobby("fighting", 1)
 	npc.HP = math.Max(npc.HP, npc.MaxHP*0.3)
 	p.HP = math.Max(p.HP, p.MaxHP*0.3)
 	w.SetActivity(npc, nil)

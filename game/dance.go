@@ -152,6 +152,7 @@ func (w *World) Dance(p *Actor, k string) string {
 	skill := d[k]
 	p.PlayAnim(s.An, HNone, 6)
 	judged := ""
+	w.hobby("dancing", 0.3)
 	if p.P != nil {
 		judged = w.danceForJudges(p, k, skill)
 	}

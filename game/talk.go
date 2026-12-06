@@ -51,6 +51,21 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	if n.Role == RoleChild && w.AgeOf(npc) >= 6 {
 		add("What do you want to be?", func() string { return w.leaningTalk(npc) })
 	}
+	if n.Role == RoleChild && w.isMinor(p) {
+		add("Play with them", func() string { return g.PlayWith(npc) })
+	}
+	if t, _ := w.teacher(); t == npc && w.isMinor(p) && !w.IsRestDay() && w.Hour() >= 8 && w.Hour() < 11 {
+		add("Sit lessons with the others", func() string {
+			msg := g.SitLessons()
+			if msg == "#close" {
+				g.UI.close(g.UI.top())
+			}
+			return msg
+		})
+	}
+	if hasInt(p.P.Parents[:], npc.ID) {
+		add("What do you hope I'll be?", func() string { return w.hopesForYou(npc) })
+	}
 	if s := w.tourneyTalk(npc); s != "" && n.Role != RoleChild {
 		add("Talk about "+w.tourneyAheadName(npc), func() string { return w.tourneyTalk(npc) })
 	}
@@ -321,6 +336,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	}
 	if n.Role == RoleInnkeeper {
 		add("Rent a room (10)", func() string {
+			if why := w.ageCan(p, "room"); why != "" {
+				return why
+			}
 			if p.Coins < 10 {
 				return "Ten coins a night, love. Come back when you've got it."
 			}
@@ -419,6 +437,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	}
 	if npc.Name == "Captain Rhea Stonehart" && p.P.Rank >= 1 && p.P.Rank < len(RankNames)-1 {
 		add("Ask for promotion", func() string {
+			if why := w.ageCan(p, "wardens"); why != "" {
+				return why
+			}
 			next := p.P.Rank + 1
 			if w.ValorOf(p) < RankValor[next] {
 				return fmt.Sprintf("A %s needs Valor of %.0f. You're at %.0f. Fight the Hollowing, train, and come back.", RankNames[next], RankValor[next], w.ValorOf(p))
@@ -700,6 +721,9 @@ func (w *World) GiveGift(npc *Actor, id ItemID) string {
 		return ""
 	}
 	if msg, ok := w.returnedFromDead(npc, id); ok {
+		return msg
+	}
+	if msg := w.choreGift(npc, id); msg != "" {
 		return msg
 	}
 	if id == IJournal {

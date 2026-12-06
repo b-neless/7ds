@@ -78,6 +78,9 @@ func (w *World) Sweep(a *Actor) string {
 	}
 	a.PlayAnim(AnSweep, HBroom, 2)
 	b.Dirt = 0
+	if a == w.Player && b == w.homeOfParents(a) {
+		w.choreDone("sweep")
+	}
 	w.clearFloorPrints(b)
 	for _, r := range b.Residents {
 		if r == a || r.NPC == nil || r.Sleeping || w.BuildingAt(r.Map, r.X, r.Y) != b {

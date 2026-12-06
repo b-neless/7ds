@@ -44,6 +44,28 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Growing up in Thistledown (new)
+- New beginnings in character creation:
+  - Child of a village family (about nine).
+  - Village youth (about fourteen).
+  - Born in the valley: your first years are already behind you, and you start at about four.
+  - One of the villagers: you step into an existing villager's life, with their name, home, family, purse and everyone's memories of them.
+  Randomise can now land on any of these.
+- As a child, your parents are two real villagers, each with their own ways and hopes. You have your own bed at home and the family name.
+- Each morning a parent sets a chore: sweep the floor, fetch water from the well, bring in wood, or run to Hettie's for a loaf. It's thanked for, sometimes with a penny or two.
+- Meals come from the family pantry. When it's bare, a parent with coin fetches something from the bakery.
+- Out after dark under thirteen, and a parent comes looking for you.
+- On working mornings there are lessons at the Archive (talk to Mira, or keep at it from the Time menu). Skip them and a strict parent hears of it.
+- You can play with the other children.
+- Keen parents spend real coin on you: a book, a sword teacher, a visit to Mira, or savings for your start in life.
+- What you spend your childhood on becomes who you are. When you come of age you say what you want from life; your parents take it as their natures let them; the savings are yours; and the Wardens' story begins.
+- Things come with age, gradually:
+  - steel weapons at twelve, or ten for a strong child;
+  - ale, a rented room and the Wardens at sixteen;
+  - property once you're grown;
+  - courting at eighteen.
+  Before then you're told no, kindly.
+
 Time: speed, waiting anywhere, and keeping at things for days (new)
 - A new Time menu, opened with O:
   - Double or four-times speed while you play. The whole world runs faster, not just the clock, and the clock shows the speed. This is separate from SIN's simulation speed.

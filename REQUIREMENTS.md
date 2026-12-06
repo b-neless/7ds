@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 210, Ongoing 4, Open 2145, Partial 1585.
+Totals: Done 214, Ongoing 4, Open 2144, Partial 1582.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -3756,14 +3756,14 @@ Totals: Done 210, Ongoing 4, Open 2145, Partial 1585.
 | | **VOLUME IX — CHILDHOOD, PARENTING AND FAMILY EXPECTATIONS** | | |
 | HUMAN | 85. Parents possess ambitions for their children | Done | Every parent hopes for something: the family trade, farming, a Warden or knight, a scholar, a mage, a merchant, a musician, a craftsman, a priest, a healer, or just a happy child. Hopes shape what parents spend on and which apprenticeship is chosen, but don't decide the child's future (TestParentsHopesAndChildrensLeanings) |
 | HUMAN | 86. Different parenting approaches | Done | Warmth, strictness, patience, protectiveness, willingness to spend on schooling, and how much freedom they give all come from each parent's own nature, so households differ (TestParentsHopesAndChildrensLeanings) |
-| HUMAN | 87. Children develop their own ambitions | Partial | Children lean their own ways from their own natures and may follow those leanings when they come of age; a child with no gift for magic isn't pushed into it. The player's own childhood isn't playable yet |
+| HUMAN | 87. Children develop their own ambitions | Done | Villagers' children lean their own ways and may follow them; a player child's hobbies become their ambition at coming of age, whatever their parents hoped (TestParentsHopesAndChildrensLeanings, TestGrowingUp) |
 | HUMAN | 88. Parents can invest in education | Partial | Keen parents spend real coin each season: a book bought from the store, lessons paid to a sword teacher, Mira's help with a gift, savings put by. Travelling to schools and moving house for them aren't modelled (TestParentsHopesAndChildrensLeanings) |
 | HUMAN | 89. The travelling prodigy childhood | Partial | Villager births, naming days, children's games; no playable childhood yet |
 | HUMAN | 90. Finding the Awakening holder is not guaranteed | Open |  |
 | HUMAN | 91. Childhood on the road | Partial | Villager births, naming days, children's games; no playable childhood yet |
 | HUMAN | 92. Family ambitions may change | Partial | A parent whose child chooses differently may come round and change their hopes; giving up a search or settling elsewhere isn't modelled (TestParentsHopesAndChildrensLeanings) |
-| HUMAN | 93. Children require care | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| HUMAN | 94. Independent adulthood | Partial | Coming of age, children choose a trade, following their leaning where their parents give them the freedom to, and accepting or setting aside their parents' hopes (TestParentsHopesAndChildrensLeanings) |
+| HUMAN | 93. Children require care | Partial | A child player is fed from the pantry (or bought food when it's bare), has a bed, lessons, chores and protection after dark, and is loved in the parent's own way; planning journeys around a child isn't modelled (TestChildhoodStart, TestChildDays, TestGrowingUp, TestBecomeAVillager) |
+| HUMAN | 94. Independent adulthood | Done | Coming of age, villagers' children and you choose your own path; parents accept, come round to, or resent the choice (TestParentsHopesAndChildrensLeanings, TestGrowingUp) |
 | HUMAN | 95. Family disagreements | Partial | A choice of trade against a parent's hopes can be a remembered falling-out, with resentment on both sides; disagreements over marriage, travel or belief not yet (TestParentsHopesAndChildrensLeanings) |
 | | **VOLUME X — SHARED RIDING AND PHYSICAL COMPANIONSHIP** | | |
 | HUMAN | 96. Multiple riders on suitable mounts | Partial | Horse care, trust and riding |
@@ -4531,11 +4531,11 @@ Totals: Done 210, Ongoing 4, Open 2145, Partial 1585.
 | LIFE | 58. Recurring tournaments | Done | Annual competitions; the Roll of champions in the yard lists every year's winners; the chronicle remembers; older villagers have heard; past entrants come back |
 | LIFE | 59. Tournament social life | Partial | Entrants practise together and pass techniques on, eat together at the Kettle on the eve, lodge together there if from away, talk about the opposition, and become friends or rivals; planning journeys together not yet |
 | | **VOLUME VII — COMPLETE CHARACTER CREATION AND CHILDHOOD** | | |
-| LIFE | 60. Starting circumstances | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LIFE | 61. Birth circumstances | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| LIFE | 62. Childhood gameplay | Partial | Villager births, naming days, children's games; no playable childhood yet |
-| LIFE | 63. Growing independence | Open |  |
-| LIFE | 64. Family ambitions | Partial | Parents' hopes, ways of bringing children up, and real spending on books, teachers and magic lessons; children's own leanings win out when their parents allow it. Playing a childhood yourself is still to come (TestParentsHopesAndChildrensLeanings) |
+| LIFE | 60. Starting circumstances | Partial | Child, youth, a small child (about four, with infancy already behind them), adult, one of the existing villagers, a custom character, and Randomise across them all; age-dependent play. A literal newborn start isn't offered (TestChildhoodStart, TestChildDays, TestGrowingUp, TestBecomeAVillager) |
+| LIFE | 61. Birth circumstances | Partial | Born into one of the valley's real households: farming, smithing, fishing, the inn and so on, whichever couples live there; royal, underground, caravan and island births need places that can't be walked to yet |
+| LIFE | 62. Childhood gameplay | Partial | Play with other children, lessons at the Archive, chores and meals with your family, hobbies that add up, friends, and exploring the village; travelling with caregivers not yet (TestChildhoodStart, TestChildDays, TestGrowingUp, TestBecomeAVillager) |
+| LIFE | 63. Growing independence | Done | Capabilities come gradually: steel weapons at twelve (ten for a strong child), ale, a rented room, the Wardens and the Bouts at sixteen, property once grown, courting at eighteen; a child's look changes when they come of age (TestChildhoodStart, TestChildDays, TestGrowingUp, TestBecomeAVillager) |
+| LIFE | 64. Family ambitions | Done | Parents' hopes and ways of bringing up children; real spending on books, sword teachers and Mira's lessons, for villagers' children and for you; children (you included) form their own ambitions and may choose against their parents' hopes (TestParentsHopesAndChildrensLeanings, TestGrowingUp) |
 | | **VOLUME VIII — TIME MANAGEMENT AND LONG-TERM LIFE** | | |
 | LIFE | 65. Normal time controls | Done | Normal time, the pause menu, sleep, waiting (on a seat or standing), double and four-times speed, and extended training, study, fishing, gardening and lessons over days; all of it separate from SIN's simulation speed (TestFastForward, TestPassTimeInterruptions, TestLongTermRoutine) |
 | LIFE | 66. Safe acceleration | Done | Speeding up and passing time both run the full world simulation step by step, so people work, travel, learn, age and form relationships, and nothing is skipped (TestFastForward, TestPassTimeInterruptions, TestLongTermRoutine) |

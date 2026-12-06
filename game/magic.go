@@ -67,6 +67,7 @@ func (w *World) Cast(a *Actor, secondary bool, ax, ay float64) string {
 		w.Float(a.Map, a.X, a.Y-40, "No answer", 0x9080c0)
 		return msg
 	}
+	w.hobby("magic", 0.2)
 	lvl := masteryLevel(p.Mastery)
 	if secondary && lvl < 2 {
 		return "Your " + AffNames[p.Aff] + " magic isn't strong enough yet (mastery 2)."

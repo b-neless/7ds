@@ -434,6 +434,9 @@ func (r Recipe) batches(a *Actor) int {
 // FinishCraft hands over the product of a recipe whose materials were
 // already used, given how many strikes landed well.
 func (w *World) FinishCraft(a *Actor, r Recipe, hits int) string {
+	if a == w.Player {
+		w.hobby("crafting", 0.5)
+	}
 	n := r.N
 	quality := float64(hits) / float64(max(1, r.Strikes))
 	extra := ""

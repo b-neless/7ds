@@ -195,6 +195,14 @@ func (w *World) parentsInvestDay() {
 	if w.SeasonDay() != 2 {
 		return
 	}
+	if p := w.Player; p != nil && p.P != nil && w.isMinor(p) && p.P.Age >= 6 {
+		for _, par := range w.playerParents() {
+			pa := parentingOf(par.NPC)
+			if pa.Invest >= 0.5 && hash01(fmt.Sprintf("investp:%d:%d", par.ID, w.dayIndex())) <= pa.Invest && w.investInPlayer(par) {
+				break
+			}
+		}
+	}
 	for _, c := range w.Actors {
 		n := c.NPC
 		if n == nil || c.Removed || n.Dead || n.Away != "" || n.Role != RoleChild || w.AgeOf(c) < 6 {

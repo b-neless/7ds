@@ -1887,6 +1887,8 @@ func (m *ShopMenu) Update(g *Game) bool {
 				w.Sound("coin", a)
 				w.questEvent("sell", "")
 			}
+		} else if _, strong := drinkStrength[id]; strong && w.ageCan(a, "ale") != "" {
+			m.msg = w.ageCan(a, "ale")
 		} else if a.Coins < pr {
 			m.msg = "You can't afford that."
 		} else {
