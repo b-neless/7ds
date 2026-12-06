@@ -67,6 +67,10 @@ type wildFind struct {
 	Sting bool // nettles
 }
 
+// ownDice: finds added after the world's first seasons were settled roll
+// their own dice, so the rest of the world's chances run as they did.
+var ownDice = map[ItemID]bool{IAntler: true}
+
 var wildFinds = []wildFind{
 	{IFirewood, "Dead sticks", 8, 3, func(w *World, m *Map, tx, ty int) bool {
 		return m.At(tx, ty) == TGrass && treesNear(w, m, tx, ty, 3) >= 3
@@ -202,6 +206,10 @@ func (w *World) wildFindsDay() {
 			continue
 		}
 		want := min(f.Daily, f.Most-have)
+		r := r
+		if ownDice[f.Item] {
+			r = e.NewRand(uint64(w.dayIndex())*2654435761 ^ uint64(f.Item)*97)
+		}
 		for tries := 0; tries < 2500 && want > 0; tries++ {
 			tx, ty := 2+r.Intn(m.W-4), 2+r.Intn(m.H-4)
 			if !m.Walkable(tx, ty) || m.BldAt(tx, ty) >= 0 || w.objAt(m, tx, ty) || w.objAtTile(m, tx, ty) != nil || behindRoof(m, tx, ty) || m.At(tx, ty) == TCobble || m.At(tx, ty) == TBridge || m.At(tx, ty) == TFarm {

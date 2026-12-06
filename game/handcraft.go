@@ -2,6 +2,7 @@ package game
 
 import (
 	"fmt"
+	"math"
 	"strings"
 
 	e "github.com/b-neless/7ds/engine"
@@ -72,6 +73,9 @@ func init() {
 	// animal care
 	def(IFeedBundle, "Animal feed bundle", CatMaterial, 2, "Dry grass tied in a bundle. A horse will eat it when there's no grazing.")
 	def(IBrush, "Crude grooming brush", CatTool, 3, "Carried, it makes brushing your horse better for her: she bonds with you faster.")
+	def(ISinew, "Sinew", CatMaterial, 2, "Tough cord from the back of a deer or boar, dried and split. The best bowstring there is, and the strongest binding for a hafted tool.")
+	def(IAntler, "Shed antler", CatMaterial, 3, "A roe buck casts his antlers in late winter, and they lie in the deep woods until the mice gnaw them away. Hard as bone: it carves into fish hooks.")
+	finishItems(ISinew, IAntler)
 	finishItems(IStraightBranch, IWithy, IPlantFibre, IBark, ILeaves, IDryGrass, IMoss, IClay, IResin, IFeather, IShell, IBone, ICord,
 		IStoneHammer, IStonePick, IScraper, IClub, IWalkStick, IWoodShovel, IFishLine, ITinder, IStrawMat, ILeafBed, ISplint,
 		ILargeBasket, IPouch, ILeafWrap, IWoodCup, IWoodBowl, IClothBall, IWovenBall, IWoodToy, IBracelet, IFlute, IFeedBundle, IBrush)
@@ -99,6 +103,7 @@ func init() {
 	// fishing
 	hand(IHooks, 2, map[ItemID]int{IBone: 1}, 2)
 	hand(IHooks, 1, map[ItemID]int{IShell: 1}, 2)
+	hand(IHooks, 3, map[ItemID]int{IAntler: 1}, 3)
 	hand(IRodHazel, 1, map[ItemID]int{IWithy: 1, IFishLine: 1, IHooks: 1}, 2)
 	hand(IBreadPaste, 3, map[ItemID]int{IBread: 1}, 1)
 	// containers and food
@@ -181,10 +186,14 @@ func init() {
 		wildFind{IWood, "Fallen timber", 3, 1, func(w *World, m *Map, tx, ty int) bool {
 			return m.At(tx, ty) == TGrass && treesNear(w, m, tx, ty, 3) >= 6
 		}, false},
+		// cast antlers lie in the deer's deep woods until the mice have them
+		wildFind{IAntler, "Shed antler", 2, 1, func(w *World, m *Map, tx, ty int) bool {
+			return m.At(tx, ty) == TGrass && treesNear(w, m, tx, ty, 3) >= 5
+		}, false},
 	)
-	// bones from game
+	// bones and sinew from game
 	for _, k := range []WildKind{WildDeer, WildBoar} {
-		wildSpeciesList[k].Loot = append(wildSpeciesList[k].Loot, IBone)
+		wildSpeciesList[k].Loot = append(wildSpeciesList[k].Loot, IBone, ISinew)
 	}
 }
 
@@ -488,6 +497,20 @@ func paintHandIcon(m *Img, id ItemID) bool {
 		m.Line(4, 12, 13, 3, e.Hex(0xd0c8b0))
 		m.FillEllipse(1, 10, 4, 4, e.Hex(0xe8e0c8))
 		m.FillEllipse(11, 1, 4, 4, e.Hex(0xe8e0c8))
+	case ISinew:
+		for i := 0; i < 12; i++ {
+			y := 4 + i
+			x := 4 + int(2*math.Sin(float64(i)*0.9))
+			m.Set(x, y, e.Hex(0xd8c8a0))
+			m.Set(x+3, y, e.Hex(0xb8a478))
+			m.Set(x+6, y, e.Hex(0xd8c8a0))
+		}
+	case IAntler:
+		m.Line(4, 14, 8, 4, e.Hex(0xb89a6a))
+		m.Line(5, 14, 9, 4, e.Hex(0x9a7a4a))
+		m.Line(7, 9, 12, 6, e.Hex(0xb89a6a))
+		m.Line(8, 5, 12, 2, e.Hex(0xb89a6a))
+		m.Line(6, 11, 3, 7, e.Hex(0xb89a6a))
 	case ICord:
 		for i := 0; i < 4; i++ {
 			m.FillEllipse(3, 3+i*3, 10, 3, fibre)
@@ -666,6 +689,12 @@ func paintHandFind(m *Img, id ItemID) bool {
 		m.Line(4, 18, 22, 13, e.Hex(0xe8e0c8))
 		m.FillEllipse(2, 16, 4, 4, e.Hex(0xe8e0c8))
 		m.FillEllipse(20, 11, 4, 4, e.Hex(0xe8e0c8))
+	case IAntler:
+		m.Line(6, 19, 14, 9, e.Hex(0xb89a6a))
+		m.Line(7, 19, 15, 9, e.Hex(0x9a7a4a))
+		m.Line(11, 13, 19, 11, e.Hex(0xb89a6a))
+		m.Line(14, 9, 18, 4, e.Hex(0xb89a6a))
+		m.Line(9, 15, 5, 11, e.Hex(0xb89a6a))
 	case IWood:
 		m.FillRect(1, 13, 26, 6, e.Hex(0x6a4a2a))
 		m.HLine(1, 26, 13, e.Hex(0x8a6a3a))

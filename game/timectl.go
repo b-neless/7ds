@@ -41,6 +41,7 @@ type Routine struct {
 var routineNames = map[string]string{
 	"train": "Practise at the training yard", "study": "Study at the Archive", "fish": "Fish the Wend",
 	"garden": "Tend your garden", "lessons": "Go to lessons",
+	"work": "Work for hire at the village trades", "stall": "Keep your market stall",
 }
 
 // interruptKinds: what may stop time passing, and what you call it.
@@ -218,7 +219,7 @@ func (m *TimeMenu) Update(g *Game) bool {
 		add("What interrupts passing time...", func(g *Game) bool { m.page = 2; m.l.sel = 0; return false })
 		add("Close", func(g *Game) bool { return true })
 	case 1:
-		for _, k := range []string{"train", "study", "fish", "garden", "lessons"} {
+		for _, k := range []string{"train", "study", "fish", "garden", "lessons", "work", "stall"} {
 			k := k
 			if why := w.routineWhyNot(k); why != "" {
 				continue
@@ -359,6 +360,18 @@ func (w *World) routineWhyNot(k string) string {
 		if p.P.Age >= adultAge(p.P.Race) {
 			return "lessons are for children"
 		}
+	case "work":
+		if w.isMinor(p) {
+			return "too young to be taken on"
+		}
+	case "stall":
+		w.ensureCommonStall()
+		if w.commonStallObj() == nil {
+			return "no stall on the square"
+		}
+		if s := p.P.Stall; s == nil || s.count() == 0 {
+			return "nothing set out on a stall"
+		}
 	}
 	return ""
 }
@@ -448,6 +461,63 @@ func (g *Game) routineTick() {
 		p.P.cleanClothes()
 		r.Log["washed"]++
 		g.routineBlock(20, "")
+		return
+	}
+	// a trade: a shift wherever someone will take you on; between shifts,
+	// the time goes by
+	if r.Kind == "work" {
+		if emp, j := w.employerNow(); emp != nil {
+			pd := p.P
+			if pd.Shifts == nil {
+				pd.Shifts = map[int]int{}
+			}
+			pd.Shifts[emp.ID] = w.today1()
+			r.busy = true
+			g.skipInterruptible = true
+			g.SkipTime(w.Clock+3*60, "You work through the shift...", func() {
+				r.busy = false
+				got := w.payShift(emp, j)
+				r.Log["shifts worked"]++
+				r.Log["gold earned"] += got
+			})
+			return
+		}
+		g.routineBlock(60, "")
+		return
+	}
+	// a stall: market hours behind the counter, rented afresh each morning
+	if r.Kind == "stall" {
+		if h < 8 || h >= 17 {
+			g.routineBlock(60, "")
+			return
+		}
+		if !w.stallLet() {
+			if msg := w.RentStall(p); !w.stallLet() {
+				g.endRoutine("Stopped: " + msg)
+				return
+			}
+			r.Log["days' stall rent paid"]++
+		}
+		coins := p.Coins
+		w.StepBehind(p)
+		until := math.Min(r.Until, math.Min(math.Floor(w.Clock/60)*60+180, math.Floor(w.Clock/1440)*1440+17*60))
+		r.busy = true
+		g.skipInterruptible = true
+		start := w.Clock
+		g.SkipTime(until, "Calling your wares, weighing, giving change...", func() {
+			r.busy = false
+			for i := 0; i < int((w.Clock-start)/60); i++ {
+				if w.youMind() && w.CallWares(p) != "" {
+					r.Log["times you cried your wares"]++
+				}
+			}
+			if got := p.Coins - coins; got > 0 {
+				r.Log["gold taken at the stall"] += got
+			}
+			if s := p.P.Stall; s == nil || s.count() == 0 {
+				g.endRoutine("Sold out.")
+			}
+		})
 		return
 	}
 	// then the work, a few hours at a time

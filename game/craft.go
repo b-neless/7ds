@@ -71,6 +71,7 @@ var Recipes = []Recipe{
 	{IBoots, 1, StBench, map[ItemID]int{IPelt: 2}, 2},
 	{ITravelCloak, 1, StBench, map[ItemID]int{IPelt: 1, IWheat: 2}, 2},
 	{IBow, 1, StBench, map[ItemID]int{IWood: 2, IPelt: 1}, 3},
+	{IBow, 1, StBench, map[ItemID]int{IWood: 2, ISinew: 2}, 3}, // strung with sinew
 	{IWand, 1, StBench, map[ItemID]int{IWood: 1, ICrystal: 1}, 3},
 	{IRope, 2, StBench, map[ItemID]int{IWheat: 3}, 1},
 	{IBandage, 2, StBench, map[ItemID]int{IWheat: 1, IHerb: 1}, 1},

@@ -9,22 +9,28 @@ func TestTimeSkipDevelopsAndPersists(t *testing.T) {
 	g := newTestGame(t)
 	w := g.W
 	day0 := w.dayIndex()
-	var crop *Object
-	for _, o := range w.Over.Objects {
-		if o.Kind == OCrop && !o.Hidden && o.Growth < 2 && w.Season() != 3 {
-			crop = o
-			break
+	for w.Season() == 3 {
+		w.Clock += 1440 // nothing grows under the snow
+	}
+	growth := func() (float64, *Object) {
+		sum := 0.0
+		var any *Object
+		for _, o := range w.Over.Objects {
+			if o.Kind == OCrop && !o.Hidden {
+				sum += o.Growth
+				if any == nil && o.Growth > 0 {
+					any = o
+				}
+			}
 		}
+		return sum, any
 	}
 	eco0 := 0
 	if w.Eco != nil {
 		eco0 = w.Eco.Day
 	}
 	chron0 := len(w.History)
-	g0 := 0.0
-	if crop != nil {
-		g0 = crop.Growth
-	}
+	g0, _ := growth()
 	// wait, and keep waiting when something interrupts, for five days
 	target := w.Clock + 5*1440
 	for i := 0; i < 400000 && w.Clock < target; i++ {
@@ -39,13 +45,11 @@ func TestTimeSkipDevelopsAndPersists(t *testing.T) {
 	if w.dayIndex() < day0+5 {
 		t.Fatalf("five days' waiting reached day %d from %d", w.dayIndex(), day0)
 	}
-	if crop == nil {
-		t.Fatal("no field crop to watch")
+	g1, crop := growth()
+	if g1 <= g0 || crop == nil {
+		t.Fatalf("the fields didn't grow while you waited (%.1f to %.1f)", g0, g1)
 	}
-	if crop.Growth <= g0 {
-		t.Fatal("the fields didn't grow while you waited")
-	}
-	t.Logf("five days: the crop from %.2f to %.2f, %d chronicle entries", g0, crop.Growth, len(w.History)-chron0)
+	t.Logf("five days: the fields from %.1f to %.1f, %d chronicle entries", g0, g1, len(w.History)-chron0)
 	if w.Eco != nil && w.Eco.Day <= eco0 {
 		t.Fatal("the animals' days didn't pass")
 	}
@@ -57,10 +61,7 @@ func TestTimeSkipDevelopsAndPersists(t *testing.T) {
 		t.Fatal(err)
 	}
 	clock := w.Clock
-	growth := 0.0
-	if crop != nil {
-		growth = crop.Growth
-	}
+	cg := crop.Growth
 	if err := g.Load(0); err != nil {
 		t.Fatal(err)
 	}
@@ -68,16 +69,14 @@ func TestTimeSkipDevelopsAndPersists(t *testing.T) {
 	if w2.Clock != clock {
 		t.Fatalf("the clock came back at %v, not %v", w2.Clock, clock)
 	}
-	if crop != nil {
-		found := false
-		for _, o := range w2.Over.Objects {
-			if o.Kind == OCrop && o.X == crop.X && o.Y == crop.Y && o.Growth == growth {
-				found = true
-			}
+	found := false
+	for _, o := range w2.Over.Objects {
+		if o.Kind == OCrop && o.X == crop.X && o.Y == crop.Y && o.Growth == cg {
+			found = true
 		}
-		if !found {
-			t.Fatal("the crop's growth wasn't kept")
-		}
+	}
+	if !found {
+		t.Fatal("the crop's growth wasn't kept")
 	}
 	if len(w2.History) < len(w.History) {
 		t.Fatal("the five days' chronicle was lost")

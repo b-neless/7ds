@@ -26,7 +26,7 @@ var gatherRoutes = map[ItemID]string{
 	IWater: "wells and the river", IRiverWater: "the river", IReed: "riverbanks", IFibre: "nettles and grass by hand",
 	IFlint: "stream beds", IStraightBranch: "the woods' floor", IWithy: "willows", IPlantFibre: "by hand from plants",
 	IBark: "from felled trees", ILeaves: "from trees", IDryGrass: "meadows", IMoss: "woods", IClay: "riverbanks", IResin: "pines",
-	IFeather: "where birds have been", IShell: "the river's edge", IBone: "carcasses", IRabbitMeat: "hunting and snares",
+	IFeather: "where birds have been", IShell: "the river's edge", IBone: "carcasses", ISinew: "butchering deer and boar", IAntler: "the deep woods", IRabbitMeat: "hunting and snares",
 	IVenison: "hunting deer", IBoarMeat: "hunting boar", IDeerHide: "hunting deer", ITusk: "boar", ISalt: "the caravan",
 	ISpice: "the caravan", ICheese: "the Kettle and the market", IStarmetal: "a fallen star", IWorm: "digging", IGrub: "rotten logs",
 }

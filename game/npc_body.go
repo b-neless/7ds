@@ -14,9 +14,16 @@ import "math"
 // They weigh on comfort and mood, and past a point they'll stop what
 // they're doing and see to it.
 
-// bodyTick: thirst, grime and cold, minute by minute.
+// bodyTick: thirst, grime and cold, reckoned every ten minutes or so
+// (working out what's warming someone means looking round them, which is
+// too dear to do every moment for everyone).
 func (w *World) bodyTick(a *Actor, dm float64) {
 	n := a.NPC
+	n.bodyAcc += dm
+	if n.bodyAcc < 10 {
+		return
+	}
+	dm, n.bodyAcc = n.bodyAcc, 0
 	act := ActIdle
 	if n.Act != nil {
 		act = n.Act.Kind

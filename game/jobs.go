@@ -111,36 +111,66 @@ func (g *Game) WorkShift(npc *Actor) string {
 		pd.Shifts = map[int]int{}
 	}
 	pd.Shifts[npc.ID] = w.today1()
-	n := npc.NPC
 	g.SkipTime(w.Clock+3*60, "You work through the shift...", func() {
-		pay := float64(j.Pay)
-		if j.Skill != "" {
-			pay *= 1 + pd.Skill(j.Skill)/100
-			pd.GrowSkill(j.Skill, 2)
-		}
-		got := min(int(math.Round(pay)), npc.Coins)
-		npc.Coins -= got
-		p.Coins += got
-		r := n.R(p.ID)
-		r.Aff = math.Min(100, r.Aff+2)
-		r.Fam = math.Min(100, r.Fam+4)
-		r.Respect = math.Min(100, r.Respect+1)
-		if w.Survival > 0 {
-			pd.Needs.Energy = math.Max(0, pd.Needs.Energy-12)
-			pd.Needs.Hygiene = math.Max(0, pd.Needs.Hygiene-15)
-		}
-		pd.ShiftsDone++
-		if j.Shear {
-			w.shearAll(npc)
-		}
-		if j.Label == haymakingJob.Label {
-			w.finishMowing(npc)
-		}
-		if j.Gift != INone {
-			p.Inv.Add(j.Gift, 1)
-		}
+		got := w.payShift(npc, j)
 		w.Sound("coin", nil)
 		g.UI.Say(npc, npc.Name, fmt.Sprintf("%s Here's your %d gold. Good work.", j.Done, got))
 	})
 	return j.Start + "#close"
+}
+
+// payShift: the end of a shift: paid from their purse, practice at the
+// trade, the work done, and the two of you better acquainted.
+func (w *World) payShift(npc *Actor, j *oddJob) int {
+	p := w.Player
+	pd := p.P
+	n := npc.NPC
+	pay := float64(j.Pay)
+	if j.Skill != "" {
+		pay *= 1 + pd.Skill(j.Skill)/100
+		pd.GrowSkill(j.Skill, 2)
+	}
+	got := min(int(math.Round(pay)), npc.Coins)
+	npc.Coins -= got
+	p.Coins += got
+	r := n.R(p.ID)
+	r.Aff = math.Min(100, r.Aff+2)
+	r.Fam = math.Min(100, r.Fam+4)
+	r.Respect = math.Min(100, r.Respect+1)
+	if w.Survival > 0 {
+		pd.Needs.Energy = math.Max(0, pd.Needs.Energy-12)
+		pd.Needs.Hygiene = math.Max(0, pd.Needs.Hygiene-15)
+	}
+	pd.ShiftsDone++
+	if j.Shear {
+		w.shearAll(npc)
+	}
+	if j.Label == haymakingJob.Label {
+		w.finishMowing(npc)
+	}
+	if j.Gift != INone {
+		p.Inv.Add(j.Gift, 1)
+	}
+	return got
+}
+
+// employerNow: someone who'd take you on for a shift right now, the one
+// you know best first.
+func (w *World) employerNow() (*Actor, *oddJob) {
+	var best *Actor
+	var bj *oddJob
+	bf := -1.0
+	for _, a := range w.Actors {
+		if a.NPC == nil || a.Removed || a.NPC.Dead {
+			continue
+		}
+		j, why := w.jobFor(a)
+		if j == nil || why != "" {
+			continue
+		}
+		if f := a.NPC.R(w.Player.ID).Fam; f > bf {
+			best, bj, bf = a, j, f
+		}
+	}
+	return best, bj
 }

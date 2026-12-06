@@ -70,9 +70,11 @@ func TestHandCraftingHasNoDeadEnds(t *testing.T) {
 
 // From nothing: gather what lies about, make cord, an axe, fell a tree,
 // make a hammer, a scraper, a cup and a bowl, put up a lean-to, light a
-// fire and drink from the river: no workbench, no shop, no SIN.
+// fire, drink from the river, make a rod and hooks by hand, pick worms in
+// the rain and catch a fish: no workbench, no shop, no SIN.
 func TestFromNothingByHand(t *testing.T) {
-	w := newTestWorld(t)
+	g := newTestGame(t)
+	w := g.W
 	p := w.Player
 	p.Inv.Items = map[ItemID]int{}
 	p.P.Equip = [len(p.P.Equip)]ItemID{}
@@ -81,6 +83,17 @@ func TestFromNothingByHand(t *testing.T) {
 	// a few mornings of finds
 	for d := 0; d < 4; d++ {
 		w.wildFindsDay()
+	}
+	try := func(id ItemID, want int) bool {
+		for day := 0; day < 12 && p.Inv.Count(id) < want; day++ {
+			for _, o := range append([]*Object{}, w.Over.Objects...) {
+				if o.Kind == OForage && !o.Hidden && ItemID(o.Var) == id && isWildFind(o) && p.Inv.Count(id) < want {
+					w.PickForage(p, o)
+				}
+			}
+			w.wildFindsDay()
+		}
+		return p.Inv.Count(id) >= want
 	}
 	gather := func(id ItemID, want int) {
 		for day := 0; day < 12 && p.Inv.Count(id) < want; day++ {
@@ -178,5 +191,54 @@ func TestFromNothingByHand(t *testing.T) {
 	p.Dir = d
 	if w.DrinkFromWater(p) == "" || p.P.Needs.Thirst-before < 69 {
 		t.Fatalf("a cup made no difference: %.0f -> %.0f", before, p.P.Needs.Thirst)
+	}
+	// food: a rod of your own making, worms after rain, and a fish (LIFE §186)
+	gather(IWithy, 1)
+	if !try(IShell, 1) && !try(IBone, 1) {
+		t.Fatal("neither shells by the water nor old bones in the woods for hooks")
+	}
+	if p.Inv.Count(IPlantFibre) < 2 {
+		gather(IPlantFibre, 2)
+	}
+	make(IFishLine)
+	make(IHooks)
+	make(IRodHazel)
+	if p.Inv.Count(IRodHazel) == 0 {
+		t.Fatalf("no rod made by hand (withy %d, line %d, hooks %d)", p.Inv.Count(IWithy), p.Inv.Count(IFishLine), p.Inv.Count(IHooks))
+	}
+	// worms come up in the rain: out in it for a few hours, picking them up
+	for i := 0; i < 24 && p.Inv.Count(IWorm) < 10; i++ {
+		w.SetWeather(WRain)
+		runMinutes(w, 30)
+		for _, o := range w.ObjectsOf(w.Over, OWorm) {
+			w.PickWorm(p, o)
+		}
+	}
+	w.SetWeather(WClear)
+	if p.Inv.Count(IWorm) == 0 {
+		t.Fatal("no worms after rain to bait the hook")
+	}
+	s := w.ObjectsOf(w.Over, OFishSpot)[0]
+	sx, sy := s.SpotPos(0)
+	w.Teleport(p, w.Over, sx, sy)
+	p.Dir = DirRight
+	if dirOfSpot(s) < 0 {
+		p.Dir = DirLeft
+	}
+	g.Set.SimpleFishing = true
+	caught := false
+	for cast := 0; cast < 40 && !caught && p.Inv.Count(IWorm) > 0; cast++ {
+		bag := fishInBag(p)
+		g.fishT = 0.0001
+		g.updatePlayer(1.0/60, false)
+		caught = fishInBag(p) > bag
+	}
+	if !caught {
+		_, _, _, fi := w.biteFor(p, w.baitOn(p))
+		tx, ty, ok := w.fishTileAhead(p)
+		t.Fatalf("forty casts with a hand-made rod and nothing (bite %d, bait %v, worms %d, water %d,%d %v, hour %.1f, swimming %v, seat %v, ui %v)", fi, w.baitOn(p), p.Inv.Count(IWorm), tx, ty, ok, w.Hour(), p.Swimming, p.Seat != nil, g.UI.top() != nil)
+	}
+	if tackleOf(p).Item != IRodHazel {
+		t.Fatal("the catch wasn't on the hand-made rod")
 	}
 }

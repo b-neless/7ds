@@ -260,6 +260,11 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | On the road you get hungry and can eat from your pack | `TestJourneyToKingsbridgeAndBack` | **Passed** |
 | Several seeds run for centuries, measuring population, wildlife, magic, money, the realm, the save and the time taken (EW_STABILITY) | `TestLongTermStability` | Measurement |
 | Eleven acceptance scenes rendered in the engine (EW_SCENES) | `TestAcceptanceScenes` | Rendered; see docs/acceptance |
+| A villager gets parched and drinks, gets grimy and washes of an evening, gets cold on a winter night and is warmed by the fire; kept through a save | `TestVillagersThirstGrimeAndCold` | **Passed** |
+| Anger, embarrassment, fear, sadness, suspicion, pride and puzzlement each show in a villager's own gestures | `TestFeelingsShowUnprompted` | **Passed** |
+| The couple lead the wedding dance in the chapel yard and guests join | `TestDancesAtWeddingsAndHolyDays` | **Passed** |
+| The Lantern round is danced about the Longnight fire | `TestLanternRoundOnLongnight` | **Passed** |
+| Two days working for hire (shifts paid from employers' purses) and a day keeping a stall (real customers buy) through the routine control | `TestWorkAndStallRoutines` | **Passed** |
 | A villager in the mine is simulated coarsely but is the same person, still getting hungry, two hours on | `TestSimulationLevels` | **Passed** |
 | An invention half worked out, a journal, needs, a meeting, honey, a death, a chronicle line, a friendship, an ambition and a tournament entry all come back from a save | `TestSavePersistsEverything` | **Passed** |
 | Talk offers teaching, asking about the past and speaking at a hearing; the journal has Inventions; the stations have ideas; the village menu has the court; creation has the world's kind | `TestNewSystemsHaveEntryPoints` | **Passed** |
