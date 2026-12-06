@@ -122,6 +122,7 @@ type Realm struct {
 	LastDay     int
 	Seeded      bool              `json:",omitempty"` // the companies already famous when play began
 	ArenasSet   bool              `json:",omitempty"`
+	Econ        *Economy          `json:",omitempty"` // markets, merchants and trade runs
 	Captives    []*ArenaCaptivity `json:",omitempty"`
 	owner       []int8            // derived: kingdom index per cell, -1 sea/none
 }
@@ -583,6 +584,7 @@ func (w *World) realmDay() {
 	rng := w.realmRand(day)
 	yearDays := float64(DaysPerYear)
 	w.arenaDay(day, w.realmRand(day*7+3))
+	w.econDay(day, w.realmRand(day*11+5))
 
 	// rulers age, and die
 	for _, k := range r.Kingdoms {
@@ -614,6 +616,9 @@ func (w *World) realmDay() {
 		}
 		avg /= float64(cnt)
 		k.Wealth += (avg - k.Wealth) * 0.05
+		if r.InWar(k.Name) == nil {
+			k.Wealth += (55 - k.Wealth) * 0.004 // peace mends: fields replanted, roads open, trade back
+		}
 		cap := 30 + k.Wealth*0.6
 		if r.InWar(k.Name) == nil {
 			k.Strength += (cap - k.Strength) * 0.01
@@ -746,6 +751,9 @@ func (w *World) realmDay() {
 		target := 50.0
 		if k != nil {
 			target = k.Wealth
+			if r.InWar(k.Name) == nil {
+				target = (k.Wealth + 55) / 2 // a town at peace gets back on its feet
+			}
 		}
 		s.Prosper = e_clamp(s.Prosper+(target-s.Prosper)*0.02+rng.FRange(-0.8, 0.8), 0, 100)
 		s.worksDay(day, si)
@@ -1194,7 +1202,7 @@ func (w *World) realmPriceFactor(id ItemID) float64 {
 	if r == nil {
 		return 1
 	}
-	f := 1.0
+	f := w.valleyPrice(id)
 	it := Items[id]
 	if r.InWar("Hearthmoor") != nil {
 		if it.Weapon != nil || it.Slot != SlotNone || id == IIronIngot || id == IIronOre {
@@ -1385,6 +1393,9 @@ func (w *World) drawRealmMap(g *Game, fb *Img) {
 		k := r.K(hover.Kingdom)
 		lines := []string{hover.Name, fmt.Sprintf("a %s of %s", hover.Kind, hover.Kingdom), RBiomeNames[hover.Biome], worksLine(hover)}
 		if l := arenaLine(hover, k); l != "" {
+			lines = append(lines, l)
+		}
+		if l := w.tradeLine(hover); l != "" {
 			lines = append(lines, l)
 		}
 		if k != nil && hover.Name == k.Capital {

@@ -117,6 +117,7 @@ type PlayerData struct {
 	Hobbies                                         map[string]float64     `json:",omitempty"` // what a child spends their time on
 	Savings                                         int                    `json:",omitempty"` // put by by your parents
 	Ambition                                        string                 `json:",omitempty"` // what you want from life, once grown
+	Stakes                                          []int                  `json:",omitempty"` // trade runs come back, to be paid out
 	hicT, bodyT                                     float64
 	hicSeen                                         bool
 	warnBowel, warnBowel2                           bool

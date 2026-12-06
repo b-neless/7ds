@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 220, Ongoing 4, Open 2143, Partial 1577.
+Totals: Done 224, Ongoing 4, Open 2139, Partial 1577.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4550,11 +4550,11 @@ Totals: Done 220, Ongoing 4, Open 2143, Partial 1577.
 | LIFE | 74. Inventing martial techniques | Done | Advanced practitioners (you and the valley's masters) make named techniques from real combat effects only (a guard, a step, a cut, a heavy blow, a turn); they're taught, written in journals, learned from the page, passed down, and lost with the last who knows them unless written (TestInventedTechniques) |
 | LIFE | 75. Combat self-preservation | Done | Victims run unless brave and whole; villagers fighting you yield when badly hurt; anyone hurt by a beast backs off; Wardens fall back near the end; striking the yielded is cruelty; brawls come only from drink and grudges, and quarrels stay words (TestCombatSelfPreservation) |
 | | **VOLUME X — ECONOMIC DEVELOPMENT** | | |
-| LIFE | 76. Regional resources | Open |  |
-| LIFE | 77. Trade routes | Partial | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| LIFE | 78. Medieval finance | Open |  |
-| LIFE | 79. Economic opportunities | Open |  |
-| LIFE | 80. Economic decline and recovery | Open |  |
+| LIFE | 76. Regional resources | Done | Each town's land gives its own goods (timber, ore, fish, grain, furs, salt, wine, spice); towns make cloth and tools; what's made, used and stored sets prices and shapes prosperity (TestRealmTrade, TestRealmEconomyHoldsUp) |
+| LIFE | 77. Trade routes | Done | Merchants with their own coin buy real loads where goods are cheap, pay the road's costs for every day, cross borders at the exchange, risk wars and bandits, and sell where goods are dear; supplies really move (TestRealmTrade, TestRealmEconomyHoldsUp) |
+| LIFE | 78. Medieval finance | Partial | Loans and deposits with Oswin; city banks lending to merchants, with bankruptcy for those who can't pay; your stake in a trade run as a partnership; each kingdom's coin and its exchange rate; inheritance. Auctions and buying land on credit aren't there yet (TestRealmTrade, TestRealmEconomyHoldsUp) |
+| LIFE | 79. Economic opportunities | Done | Where a good stays dear for long, people set up to make it if the land or the town allows; shut trades in the valley are taken on by people with savings; mining towns draw food in by trade (TestRealmTrade, TestRealmEconomyHoldsUp) |
+| LIFE | 80. Economic decline and recovery | Done | Mines run out and their towns turn to other work or lose people to thriving towns; storms wreck harbours, which are mended; wars drain kingdoms and peace mends them; tested over thirty years in two worlds without collapse (TestRealmTrade, TestRealmEconomyHoldsUp) |
 | | **VOLUME XI — CONTINENTAL TRANSPORTATION** | | |
 | LIFE | 81. Paid transportation | Open |  |
 | LIFE | 82. Purchasing passage | Open |  |

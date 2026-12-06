@@ -87,6 +87,19 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			})
 		}
 	}
+	if npc == w.Caravan && w.Realm != nil {
+		if len(p.P.Stakes) > 0 {
+			add("Collect your share of the trade", func() string { return w.collectStakes() })
+		}
+		if s := w.stakeLine(); s != "" {
+			add("How's my money doing?", func() string { return w.stakeLine() })
+		} else {
+			add("Put money into a trade run", func() string {
+				g.UI.open(&InvestMenu{})
+				return ""
+			})
+		}
+	}
 	if w.sellingPies(npc) {
 		add("Buy a pie (3 pennies)", func() string { return w.BuyPie(npc) })
 	}

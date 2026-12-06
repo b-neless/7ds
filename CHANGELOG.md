@@ -44,6 +44,25 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+The realm's trade (new)
+- Every town in the realm has a market with real stocks:
+  - The land decides what's made: timber from the forests, ore from the hills and mountains, fish from coasts and lakes, grain from the fields, furs from the cold country, and salt, wine, spice and dyes from the south.
+  - The towns' own workshops make cloth and tools.
+  - People eat and use what's there, and prices follow what's in store against what's wanted.
+- Merchants in the towns carry loads between them:
+  - They buy where a good is cheap, pay their drivers and guards for every day on the road, and sell where it's dear.
+  - Crossing into another kingdom means changing coin at that day's rate. Each kingdom has its own coin, worth more or less as its fortunes change.
+  - A merchant short of money borrows from the nearest city's bank; one who can't pay it back goes bankrupt.
+  - A road through a war is a gamble, and winter roads are slow.
+- Towns change over time:
+  - Where a good stays dear for long, people set up to make it, if the land allows.
+  - A mine that's worked out leaves its town poorer, until people turn to other work or move on.
+  - A storm can wreck a harbour until it's mended.
+  - Peace mends a kingdom's fortunes, so the realm doesn't slide into ruin.
+- The realm map shows what's cheap and dear in each town, and what its coin is worth.
+- Thistledown's prices for iron, tools, clothes, wood and food follow Kingsbridge's market.
+- Corin Vale, the caravan master, will take your coin into a real Kingsbridge merchant's trade run. When it comes back you get your share of what it actually made, or lost.
+
 Real archery, weapon handling, knowing when to stop, and techniques of your own (new)
 - Bows and crossbows fire real arrows:
   - Hold attack to draw (a crossbow cranks slowly but hits harder), release to loose.
