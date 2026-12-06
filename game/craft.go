@@ -188,7 +188,11 @@ func (m *CraftMenu) Name() string { return "craft" }
 
 func (m *CraftMenu) window(p *PlayerData) float64 {
 	sk := p.Skill(stationSkill[m.St])
-	return 0.11 + math.Min(0.12, sk/400)
+	w := 0.11 + math.Min(0.12, sk/400)
+	if forgivingTiming {
+		w = math.Max(w, 0.3) // (accessibility.go)
+	}
+	return w
 }
 
 func (m *CraftMenu) Update(g *Game) bool {

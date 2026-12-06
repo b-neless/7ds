@@ -131,6 +131,7 @@ type PlayerData struct {
 	Truthsense                                      float64            `json:",omitempty"` // the gift, and how practised (0: none)
 	Gift                                            int                `json:",omitempty"` // magical gift: 0 strong, 1 modest, 2 faint, 3 none
 	Weave                                           int                `json:",omitempty"` // the weave of your own you cast with (inventions.go)
+	Tipped                                          map[string]bool    `json:",omitempty"` // first-time tips shown (accessibility.go)
 	Gifts                                           map[string]float64 `json:",omitempty"` // rare gifts (gifts.go)
 	Hawk                                            *HawkData          `json:",omitempty"` // your hawk (falconry.go)
 	GiftLessons                                     map[string]int     `json:",omitempty"`

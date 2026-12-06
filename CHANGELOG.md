@@ -44,7 +44,17 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
-The kind of world you ask for (new)
+Accessibility and integrity (new)
+- New settings:
+  - High contrast: brighter text, a bolder frame and plainer, darker panels.
+  - Forgiving timing games: wider windows to strike in at the workbench, the anvil, the stove and on the stage.
+  - First-time tips: a line the first time you meet something new, such as a stove, an anvil, rain, the dark, hunger, tiredness, the Wardens' interest, the notice board, talking or the journal. Each shows once, and you can turn them off.
+- These sit beside the existing key rebinding, large text, volumes, captions, colour-blind markers, reduced flashing and shaking, simple fishing and the pace of bodily needs.
+- Checked by tests:
+  - people away from you are simulated more coarsely but stay the same people, living on;
+  - work under way, journals, needs, meetings, possessions, the dead, the chronicle, friendships, ambitions and tournament entries all survive a save;
+  - every new system can be reached from the game itself.
+
 - World creation now sets the kind of world as well as the seed, history and beginning:
   - realm size: compact, standard or vast (bigger, with seven kingdoms);
   - peoples: many peoples with humans the most, mostly human, or every people alike;

@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 273, Ongoing 4, Open 2085, Partial 1582.
+Totals: Done 279, Ongoing 4, Open 2078, Partial 1583.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4662,14 +4662,14 @@ Totals: Done 273, Ongoing 4, Open 2085, Partial 1582.
 | LIFE | 170. Unique worlds | Partial | Seeds give different realm geography, settlements, rulers and dynasties, political history, mine reserves, guilds, chronicle, relic hiding places and gifted villagers. The valley's founding households are the same authored cast in every world, so its families differ only by what happens to them (TestUniqueWorlds) |
 | LIFE | 171. Actual supported scale | Done | SCALE.md: measured valley and realm sizes for each option, populations, history generation times (30, 100, 300 years), the cost of a game day, a century passing and save sizes, on a stated machine, with what isn't claimed (TestMeasuredScale) |
 | | **VOLUME XXVI — PERFORMANCE AND TECHNICAL INTEGRITY** | | |
-| LIFE | 172. Simulation levels | Open |  |
-| LIFE | 173. Distant simulation remains genuine | Open |  |
-| LIFE | 174. Shared action architecture | Open |  |
-| LIFE | 175. Efficient environmental simulation | Open |  |
-| LIFE | 176. Save persistence | Partial | Three slots, versioned JSON, atomic writes, backup recovery |
-| LIFE | 177. Reliable controls | Open |  |
-| LIFE | 178. Accessibility | Open |  |
-| LIFE | 179. Keep development cohesive | Open |  |
+| LIFE | 172. Simulation levels | Done | Near you: every tick, full movement, physics, animation, talk and interaction; elsewhere on your map: every tick or every second (light detail); other maps: every fourth or eighth tick in coarse steps; the realm by events (trade runs, works, wars, births, deaths, news) day by day; the far country's ecology as records (TestSimulationLevels) |
+| LIFE | 173. Distant simulation remains genuine | Done | Distant villagers are the same actors with their memories, needs and work, never respawned; realm settlements keep their state; vanished wildlife leaves only when it has really gone (TestSimulationLevels) |
+| LIFE | 174. Shared action architecture | Partial | Villagers act through one shared activity and step system (go, use, wait, with effects), and you and they share the same world functions for eating, crafting recipes, teaching and learning (inventions and techniques share one record and spread code), trading, travel and building. There's no single registry that every action passes through |
+| LIFE | 175. Efficient environmental simulation | Partial | Weather per valley and per realm region, water as a flood plain, soil per field tile, crops and regrowth daily, small life as regional counts, food spoilage by store, household dirt per building, fences weathering; distant people coarse. Buildings themselves don't deteriorate yet |
+| LIFE | 176. Save persistence | Done | Ideas under way and building sites, tournaments, journals, needs, meetings, possessions, the dead, the chronicle, relationships, ambitions, inventions, hearings, debts, records, legacies and the world's conditions all saved and restored (TestSavePersistsEverything and the per-system save tests) |
+| LIFE | 177. Reliable controls | Done | Every new system has a way in: talk options (teach, learn, play, speak for, make amends, ask about the past), the journal's Inventions page, station menus, Village affairs, the death menu, world creation; tested (TestNewSystemsHaveEntryPoints) |
+| LIFE | 178. Accessibility | Done | Key rebinding, text size, high contrast, volumes, captions, colour-blind markers, reduced flashing and shaking, forgiving timing games, simple fishing, bodily-need frequency, optional first-time tips and a description of every setting (TestAccessibilityOptions) |
+| LIFE | 179. Keep development cohesive | Done | New work extends what exists (techniques share the inventions' record; justice builds on cases, crime and the cells; generations on succession and childhood; conditions on the existing settings), saves stay compatible (new fields optional, item slots outside the built-in range), and the full test suite runs before every commit |
 | | **VOLUME XXVII — SIN EXPANSION** | | |
 | LIFE | 180. Preserve all previous SIN functions | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
 | LIFE | 181. Arena inspection | Done | /arena inspect (the ring, organisers, purses, entrants, the bracket, spectators and why they came, travelling fighters, the roll) and /arena realm (customs, grounds, colosseums, captives) (TestArenaSIN) |

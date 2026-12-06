@@ -113,7 +113,11 @@ func (m *PerformMenu) Update(g *Game) bool {
 
 // strike plays one note; 1 at dead centre, 0 at the edges.
 func (m *PerformMenu) strike(w *World, at float64) {
-	q := math.Max(0, 1-math.Abs(at-0.5)/0.32)
+	tol := 0.32
+	if forgivingTiming {
+		tol = 0.5 // (accessibility.go)
+	}
+	q := math.Max(0, 1-math.Abs(at-0.5)/tol)
 	m.notes = append(m.notes, q)
 	switch {
 	case q > 0.8:

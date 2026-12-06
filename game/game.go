@@ -49,6 +49,7 @@ type Game struct {
 	Applied              bool
 	stepT                float64
 	ms                   musicState // what the ear knows (acoustics.go)
+	tipT                 int        // frames, for first-time tips (accessibility.go)
 	FPS                  float64
 	Slot                 int
 	interact             *Interactable
@@ -82,6 +83,7 @@ func (g *Game) applyAudioSettings() {
 	if g.Mix == nil {
 		return
 	}
+	applyContrast(g.Set.HighContrast)
 	g.Mix.Master = float32(g.Set.Master)
 	g.Mix.Music = float32(g.Set.Music)
 	g.Mix.Sfx = float32(g.Set.Sfx)
@@ -308,6 +310,8 @@ func (g *Game) Update() {
 		g.UI.open(&PrisonMenu{})
 	}
 	g.updateMusic()
+	forgivingTiming = g.Set.SimpleTiming
+	g.tipTick()
 	if g.Mix != nil {
 		duck := g.ms.gain // a musician as far off as they are (acoustics.go)
 		if g.UI.Paused() {

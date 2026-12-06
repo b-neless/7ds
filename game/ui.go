@@ -1196,8 +1196,8 @@ var settingCats = []struct {
 	{"Display", []int{0, 1, 2, 3, 14}},
 	{"Graphics", []int{16, 9, 8, 23}},
 	{"Audio", []int{4, 5, 6, 7, 17}},
-	{"Interface", []int{10, 11, 21, 18}},
-	{"Gameplay", []int{13, 19, 20, 24}},
+	{"Interface", []int{10, 11, 21, 18, 26, 28}},
+	{"Gameplay", []int{13, 19, 20, 24, 27}},
 	{"Survival", []int{15, 25}},
 	{"Simulation", []int{12, 22}},
 }
@@ -1228,6 +1228,9 @@ var settingDesc = map[int]string{
 	22: "How full the valley tends to be: settlers arrive or people move away.",
 	23: "Low-poly 3D trees instead of painted ones.",
 	25: "How often you need a privy: off, gentle, normal or frequent. Off never asks it of you; villagers follow the same pace.",
+	26: "Brighter text and plainer, darker panels, for reading more easily.",
+	27: "Forgiving: wider windows to strike in at the workbench, the anvil, the stove and on the stage.",
+	28: "Short tips the first time you meet something new: a stove, rain, the dark, a quarrel. Off: none.",
 	24: "Strike and reel: strike when the float goes under, then reel and ease off as the fish runs. Simple: bites are struck and fish played for you, by the odds.",
 }
 
@@ -1277,6 +1280,9 @@ func (m *SettingsMenu) Update(g *Game) bool {
 		"3D trees: " + onoff(s.Trees3D),
 		"Fishing: " + map[bool]string{true: "Simple (struck and reeled for you)", false: "Strike and reel"}[s.SimpleFishing],
 		"Bodily needs: " + BodyPaceNames[bodyPaceSetting(s)],
+		"High contrast: " + onoff(s.HighContrast),
+		"Timing games: " + map[bool]string{true: "Forgiving", false: "Standard"}[s.SimpleTiming],
+		"First-time tips: " + onoff(!s.NoTips),
 		"Back",
 	}
 	// split "Label: value" for the designed rows; show only this tab's rows
@@ -1414,6 +1420,13 @@ func (m *SettingsMenu) Update(g *Game) bool {
 			if g.State == StPlay {
 				g.W.BodyPace = s.BodyPace
 			}
+		case 26:
+			s.HighContrast = !s.HighContrast
+			applyContrast(s.HighContrast)
+		case 27:
+			s.SimpleTiming = !s.SimpleTiming
+		case 28:
+			s.NoTips = !s.NoTips
 		case 22:
 			// cycle Quiet <- Normal -> Bustling
 			order := []int{2, 0, 1}

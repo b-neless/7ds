@@ -40,6 +40,9 @@ type Settings struct {
 	SimpleFishing bool // strike and reel automatically, by the odds
 	BodyPace      int  // how often bodily needs come up (BodyPaceNames)
 	BodyPaceSet   bool
+	HighContrast  bool // brighter text on darker panels (accessibility.go)
+	SimpleTiming  bool // timing games forgive more (accessibility.go)
+	NoTips        bool // turn off the first-time tips (accessibility.go)
 	Bind          [e.NumActions][]int
 	path          string
 }
