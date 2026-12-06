@@ -87,6 +87,14 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			})
 		}
 	}
+	if npc == w.Caravan && w.Realm != nil && w.Realm.Home() != nil {
+		for _, sv := range w.servicesFrom(w.Realm.Home().Name) {
+			sv := sv
+			if p.P.Booking == nil {
+				add("Passage: "+w.serviceLines(sv), func() string { return w.BookPassage(sv) })
+			}
+		}
+	}
 	if npc == w.Caravan && w.Realm != nil {
 		if len(p.P.Stakes) > 0 {
 			add("Collect your share of the trade", func() string { return w.collectStakes() })

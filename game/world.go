@@ -545,6 +545,7 @@ type World struct {
 	tring          *tourneyRing
 	Arrows         []*Arrow    // in flight
 	Techniques     []*Invented // techniques people made
+	Travellers     []int       // people met on the road, who live elsewhere
 	tspots         map[string][]pt
 	DayOffset      int // calendar day the game started on
 	History        []*HistEntry

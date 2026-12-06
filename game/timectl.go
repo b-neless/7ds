@@ -150,6 +150,11 @@ func (w *World) appointmentSoon() string {
 			return fmt.Sprintf("%s is about to begin, and you're in it.", capFirst(d.Name))
 		}
 	}
+	if b := p.P.Booking; b != nil && b.Day == day {
+		if s := w.service(b.Passage); s != nil && s.Hour-h <= 1 && s.Hour-h > 0 {
+			return fmt.Sprintf("Your %s to %s leaves within the hour.", serviceKinds[s.Kind], s.To)
+		}
+	}
 	if pd := p.P; pd.TaxDue > 0 && w.SeasonDay() == taxDueDay && h >= 8 && h < 9 {
 		return "The hearth tax is due today."
 	}

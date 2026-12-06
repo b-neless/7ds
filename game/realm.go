@@ -123,6 +123,8 @@ type Realm struct {
 	Seeded      bool              `json:",omitempty"` // the companies already famous when play began
 	ArenasSet   bool              `json:",omitempty"`
 	Econ        *Economy          `json:",omitempty"` // markets, merchants and trade runs
+	Passages    []*Passage        `json:",omitempty"` // passages between places
+	Routes      []*Route          `json:",omitempty"` // roads, and what's grown up along them
 	Captives    []*ArenaCaptivity `json:",omitempty"`
 	owner       []int8            // derived: kingdom index per cell, -1 sea/none
 }
@@ -585,6 +587,7 @@ func (w *World) realmDay() {
 	yearDays := float64(DaysPerYear)
 	w.arenaDay(day, w.realmRand(day*7+3))
 	w.econDay(day, w.realmRand(day*11+5))
+	w.roadsideDay()
 
 	// rulers age, and die
 	for _, k := range r.Kingdoms {

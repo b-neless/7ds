@@ -363,7 +363,7 @@ func (w *World) childTick() {
 		w.playerComeOfAge()
 		return
 	}
-	if !w.isMinor(p) {
+	if !w.isMinor(p) || pd.Away != "" {
 		return
 	}
 	home := w.homeOfParents(p)

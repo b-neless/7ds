@@ -118,6 +118,11 @@ type PlayerData struct {
 	Savings                                         int                    `json:",omitempty"` // put by by your parents
 	Ambition                                        string                 `json:",omitempty"` // what you want from life, once grown
 	Stakes                                          []int                  `json:",omitempty"` // trade runs come back, to be paid out
+	Booking                                         *Booking               `json:",omitempty"` // a seat held on a passage
+	Journey                                         *Journey               `json:",omitempty"` // on the road
+	Away                                            string                 `json:",omitempty"` // out of the valley: where
+	Visited                                         map[string]int         `json:",omitempty"` // towns you've been to
+	Seen                                            map[string]bool        `json:",omitempty"` // country you've seen
 	hicT, bodyT                                     float64
 	hicSeen                                         bool
 	warnBowel, warnBowel2                           bool

@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 224, Ongoing 4, Open 2139, Partial 1577.
+Totals: Done 227, Ongoing 4, Open 2134, Partial 1579.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4556,11 +4556,11 @@ Totals: Done 224, Ongoing 4, Open 2139, Partial 1577.
 | LIFE | 79. Economic opportunities | Done | Where a good stays dear for long, people set up to make it if the land or the town allows; shut trades in the valley are taken on by people with savings; mining towns draw food in by trade (TestRealmTrade, TestRealmEconomyHoldsUp) |
 | LIFE | 80. Economic decline and recovery | Done | Mines run out and their towns turn to other work or lose people to thriving towns; storms wreck harbours, which are mended; wars drain kingdoms and peace mends them; tested over thirty years in two worlds without collapse (TestRealmTrade, TestRealmEconomyHoldsUp) |
 | | **VOLUME XI — CONTINENTAL TRANSPORTATION** | | |
-| LIFE | 81. Paid transportation | Open |  |
-| LIFE | 82. Purchasing passage | Open |  |
-| LIFE | 83. Life during journeys | Open |  |
-| LIFE | 84. Roadside infrastructure | Open |  |
-| LIFE | 85. Travel disruptions | Open |  |
+| LIFE | 81. Paid transportation | Partial | Merchant caravans, carriers' wagons, coaches and passenger ships with operators, fares and schedules; your own horse and pack mule in the valley. Ferries, guides and magical passage aren't there yet (TestJourneyToKingsbridgeAndBack) |
+| LIFE | 82. Purchasing passage | Done | Operators tell you the destinations, departure day and hour, fares, seats left and how long it takes; a booking holds a real seat and pays the operator; the other passengers are real people (TestJourneyToKingsbridgeAndBack) |
+| LIFE | 83. Life during journeys | Done | Days on the road, with the world going on: talking with fellow travellers (who remember you and can be visited at home later), eating, reading, watching the country, dice, fishing by the water, and sleeping at inns or camps (TestJourneyToKingsbridgeAndBack) |
+| LIFE | 84. Roadside infrastructure | Partial | Campsites, wells, guide posts, inns, stables and roadside markets grow along roads as the traffic of journeys and trade runs builds up; you stop at them on the road. They can't be walked yet, and there are no ferry stations (TestRoadsideGrows) |
+| LIFE | 85. Travel disruptions | Done | Snow in winter, gales for ships, broken wheels and roads closed by war hold journeys up by days; most arrive (TestJourneyToKingsbridgeAndBack) |
 | | **VOLUME XII — ACTUAL WORLD HISTORY AND RECORD KEEPING** | | |
 | LIFE | 86. Pre-existing simulated history | Partial | Generated history and chronicle of events |
 | LIFE | 87. Historical records | Open |  |

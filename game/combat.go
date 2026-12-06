@@ -418,6 +418,9 @@ func (w *World) hitObject(a *Actor, o *Object, wp *Weapon, heavy bool) {
 
 // Damage applies a hit from src to t. dx,dy is the hit direction.
 func (w *World) Damage(src, t *Actor, dmg, dx, dy, knock float64, magic bool) {
+	if t.P != nil && t.P.Away != "" {
+		return // out of the valley
+	}
 	if t.Iframe > 0 || t.KO || t.Removed || t.Horse != nil {
 		return // horses aren't part of the fighting
 	}

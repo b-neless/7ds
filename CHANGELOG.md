@@ -44,6 +44,24 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Journeys beyond the valley (new)
+- You can now travel out of Thistledown by paid passage:
+  - Corin Vale's caravan to Kingsbridge.
+  - From there, carriers' wagons and coaches along the roads, and passenger ships between the coastal towns.
+- Ask an operator about each passage: where it goes, when it leaves, the fare, the seats left and how long it takes. A booked seat is held for you, and paid to the operator. Miss the departure and the fare is lost.
+- The journey takes the days it takes, while the world goes on. Each day on the road you can:
+  - talk with your fellow travellers, real people with their own homes and reasons, who remember you afterwards;
+  - eat, read, watch the country change, play at dice, or fish where the road runs by water;
+  - sleep at whatever the road has.
+- Snow, gales, broken wheels and roads closed by war can hold you up. Most journeys arrive.
+- Busy roads grow over time: first a campsite and a well, then a guide post, an inn, stables, and a roadside market. The trade caravans count towards it too.
+- In a town you can:
+  - buy and sell at its real market, at its prices and in its coin (salt, spice and ironmongery are new goods);
+  - take a bed and supper at the inn;
+  - read its notices and call on people you've travelled with who live there;
+  - book passage on, or home.
+- While you're away you're gone from the valley, and nothing there can touch you.
+
 The realm's trade (new)
 - Every town in the realm has a market with real stocks:
   - The land decides what's made: timber from the forests, ore from the hills and mountains, fish from coasts and lakes, grain from the fields, furs from the cold country, and salt, wine, spice and dyes from the south.

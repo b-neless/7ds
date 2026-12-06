@@ -318,6 +318,9 @@ const (
 	IJournal
 	IPracticeSword
 	IArrow
+	ISalt
+	ISpice
+	IIronmongery
 	NumItems
 )
 

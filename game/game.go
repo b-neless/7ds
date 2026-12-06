@@ -225,6 +225,7 @@ func (g *Game) Update() {
 	if g.skipTo > 0 {
 		return
 	}
+	g.departureTick()
 	w.CaptionsOn = g.Set.Captions
 	for _, msg := range w.pendingMsgs {
 		g.UI.Say(nil, msg[0], msg[1])
