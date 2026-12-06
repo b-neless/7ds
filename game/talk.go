@@ -635,6 +635,9 @@ func (w *World) GiveGift(npc *Actor, id ItemID) string {
 	if !p.Inv.Take(id, 1) {
 		return ""
 	}
+	if msg, ok := w.returnedFromDead(npc, id); ok {
+		return msg
+	}
 	if Items[id].Cat == CatQuest {
 		p.Inv.Add(id, 1)
 		return "I think you should keep that."

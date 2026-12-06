@@ -262,6 +262,7 @@ func (w *World) newDay() {
 	w.moodDay()
 	w.rainCoversDay()
 	w.muckDay()
+	w.remainsDay()
 	w.dryRacksDay()
 	w.casesDay()
 	w.apprenticeshipsDay()

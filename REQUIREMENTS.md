@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 163, Ongoing 4, Open 2194, Partial 1583.
+Totals: Done 167, Ongoing 4, Open 2188, Partial 1585.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4497,15 +4497,15 @@ Totals: Done 163, Ongoing 4, Open 2194, Partial 1583.
 | LIFE | 27. Animals and biological needs | Done | Horses, goats, sheep and hens leave muck that piles up (saved); the farmer mucks out and feeds his fields; the player mucks out into manure for crops (TestFoulingAndMuck) |
 | LIFE | 28. Gameplay balancing | Done | Bodily needs setting: off, gentle, normal or frequent, for player and villagers alike; warnings well ahead; accidents only after long neglect |
 | | **VOLUME IV — BODIES, LOOTING AND PERSONAL POSSESSIONS** | | |
-| LIFE | 29. Persistent deceased individuals | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LIFE | 30. Inspecting bodies | Open |  |
-| LIFE | 31. Searching possessions | Open |  |
-| LIFE | 32. Physical equipment | Open |  |
-| LIFE | 33. Loot ownership | Open |  |
-| LIFE | 34. NPC reactions to looting | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LIFE | 35. Returning possessions | Open |  |
-| LIFE | 36. NPC looting | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LIFE | 37. Bodies and decomposition | Open |  |
+| LIFE | 29. Persistent deceased individuals | Done | A body lies where someone died, tied to them, with their actual purse, pack and a keepsake; never a random loot bag (TestRemainsAndBelongings) |
+| LIFE | 30. Inspecting bodies | Done | Examine: identity if you knew them, clothing otherwise, what they had openly, roughly how they died, and nothing private |
+| LIFE | 31. Searching possessions | Partial | Search their belongings: their actual items, coins and keepsake; worn clothing and equipment aren't yet separate items on NPCs |
+| LIFE | 32. Physical equipment | Partial | Taking moves the item from their belongings to your pack, never duplicated; NPC worn equipment isn't modelled as items yet |
+| LIFE | 33. Loot ownership | Partial | Belongings are owed to the heir (spouse, child or parent) or kept by the chapel; kin may recover them, anyone else commits theft; guilds, armies and governments as owners not yet |
+| LIFE | 34. NPC reactions to looting | Partial | Family who see it are angry and grieved and remember it; Wardens treat it as theft; companions recovering a friend's gear for the family not yet |
+| LIFE | 35. Returning possessions | Done | Giving the dead person's things to their kin earns thanks, trust and a memory; their keepsake most of all (TestRemainsAndBelongings) |
+| LIFE | 36. NPC looting | Partial | Villagers don't strip the dead; the funeral passes belongings to the heir or the chapel and the Wardens bury strangers; battle or disaster salvage not yet |
+| LIFE | 37. Bodies and decomposition | Partial | Non-graphic: a cloaked form, buried at the funeral or by the Wardens; food left with them spoils; nothing invented; unclaimed things go to the chapel rather than being buried for later discovery |
 | | **VOLUME V — COLOSSEUMS, ARENAS AND GLADIATORIAL SOCIETIES** | | |
 | LIFE | 38. Genuine arena buildings | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | LIFE | 39. Large colosseum construction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
@@ -4683,7 +4683,7 @@ Totals: Done 163, Ongoing 4, Open 2194, Partial 1583.
 | LIFE | 188. Emote test | Partial | Acceptance tests in TEST_REPORT.md |
 | LIFE | 189. Dancing test | Done | TestDancing: a villager starts a dance unprompted, willing people join, watchers learn, a partner teaches and remembers, a traveller's dance catches on, knowledge saved |
 | LIFE | 190. Biological needs test | Done | TestBodilyNeeds and TestFoulingAndMuck: privies, chamber pots, the wild, wrong places with real reactions, accidents and cleaning, fouling, muck |
-| LIFE | 191. Body looting test | Partial | Acceptance tests in TEST_REPORT.md |
+| LIFE | 191. Body looting test | Done | TestRemainsAndBelongings: a controlled death, real items, identities and quantities, ownership, theft and family reactions, return, burial and save |
 | LIFE | 192. Tournament test | Partial | Acceptance tests in TEST_REPORT.md |
 | LIFE | 193. Colosseum test | Partial | Acceptance tests in TEST_REPORT.md |
 | LIFE | 194. Forced arena scenario test | Partial | Acceptance tests in TEST_REPORT.md |

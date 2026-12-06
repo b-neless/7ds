@@ -176,11 +176,21 @@ func paintMuck(size int) *Img {
 }
 
 func paintManureIcon(m *Img, id ItemID) bool {
-	if id != IManure {
+	switch id {
+	case IManure:
+		m.FillEllipse(2, 6, 12, 8, e.Hex(0x4a3a24))
+		m.FillEllipse(4, 7, 6, 3, e.Hex(0x6a5232))
+	case IKeepsake:
+		m.Line(8, 1, 8, 5, e.Hex(0xc8b878))
+		m.FillEllipse(4, 5, 8, 9, e.Hex(0xb08a4a))
+		m.FillEllipse(6, 7, 4, 4, e.Hex(0xe0c880))
+	case IGoldCoin:
+		m.FillEllipse(2, 5, 12, 9, e.Hex(0x7a5a3a))
+		m.FillEllipse(5, 3, 6, 4, e.Hex(0xf0d060))
+		m.Set(7, 4, e.Hex(0xfff0a0))
+	default:
 		return false
 	}
-	m.FillEllipse(2, 6, 12, 8, e.Hex(0x4a3a24))
-	m.FillEllipse(4, 7, 6, 3, e.Hex(0x6a5232))
 	return true
 }
 

@@ -97,12 +97,13 @@ type PlayerData struct {
 	Fame                                            map[string]float64
 	Lore                                            map[string]bool
 	Skills                                          map[string]float64
-	Sick                                            *Illness `json:",omitempty"`
-	FluxAt                                          float64  `json:",omitempty"` // bad water you drank tells at this clock
-	CanUsed                                         int      `json:",omitempty"` // waterings gone from the can since it was last filled
-	Relief                                          float64  `json:",omitempty"` // how much you need a privy (0..100)
-	Bowel                                           float64  `json:",omitempty"` // the other need (0..100)
-	Soiled                                          bool     `json:",omitempty"` // clothes that want washing after an accident
+	Sick                                            *Illness               `json:",omitempty"`
+	FluxAt                                          float64                `json:",omitempty"` // bad water you drank tells at this clock
+	CanUsed                                         int                    `json:",omitempty"` // waterings gone from the can since it was last filled
+	Relief                                          float64                `json:",omitempty"` // how much you need a privy (0..100)
+	Bowel                                           float64                `json:",omitempty"` // the other need (0..100)
+	Soiled                                          bool                   `json:",omitempty"` // clothes that want washing after an accident
+	FromDead                                        map[int]map[ItemID]int `json:",omitempty"` // things taken from the dead, by whose they were
 	warnBowel, warnBowel2                           bool
 	burstT                                          float64            // minutes held at bursting point
 	Langs                                           map[string]float64 `json:",omitempty"` // other tongues, how well (0..1)
@@ -1153,6 +1154,18 @@ func (w *World) TakeFrom(a *Actor, o *Object, id ItemID) {
 	if o.Items[id] <= 0 {
 		return
 	}
+	if o.Kind == ORemains {
+		w.tookFromDead(a, o, id)
+	}
+	if id == IGoldCoin {
+		a.Coins += o.Items[id] // the whole purse
+		delete(o.Items, id)
+		if !w.ownsContainer(a, o) {
+			w.CrimeEvent(a, CrimeTheft, o, nil)
+		}
+		w.Sound("coin", a)
+		return
+	}
 	o.Items[id]--
 	a.Inv.Add(id, 1)
 	if !w.ownsContainer(a, o) {
@@ -1176,6 +1189,9 @@ func (w *World) PutInto(a *Actor, o *Object, id ItemID) {
 func (w *World) ownsContainer(a *Actor, o *Object) bool {
 	if o.Owner == a {
 		return true
+	}
+	if o.Kind == ORemains {
+		return w.kinOf(w.deadOf(o), a)
 	}
 	if o.Map.Indoor && o.Kind == OChest && o.TX == 9 {
 		return false

@@ -414,6 +414,7 @@ func (w *World) KillActor(t *Actor, cause string, by *Actor) {
 	n.DeathCause = cause
 	n.DeathDay = w.dayIndex()
 	n.Act = nil
+	w.leaveRemains(t)
 	byID := []int{t.ID}
 	if by != nil {
 		byID = append(byID, by.ID)

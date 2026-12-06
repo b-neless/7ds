@@ -357,6 +357,16 @@ LIFE	^26\. Cleaning after accidents	Partial	Clothes washed at a well, washstand,
 LIFE	^27\. Animals and biological needs	Done	Horses, goats, sheep and hens leave muck that piles up (saved); the farmer mucks out and feeds his fields; the player mucks out into manure for crops (TestFoulingAndMuck)
 LIFE	^28\. Gameplay balancing	Done	Bodily needs setting: off, gentle, normal or frequent, for player and villagers alike; warnings well ahead; accidents only after long neglect
 LIFE	^190\. Biological needs test	Done	TestBodilyNeeds and TestFoulingAndMuck: privies, chamber pots, the wild, wrong places with real reactions, accidents and cleaning, fouling, muck
+LIFE	^29\. Persistent deceased individuals	Done	A body lies where someone died, tied to them, with their actual purse, pack and a keepsake; never a random loot bag (TestRemainsAndBelongings)
+LIFE	^30\. Inspecting bodies	Done	Examine: identity if you knew them, clothing otherwise, what they had openly, roughly how they died, and nothing private
+LIFE	^31\. Searching possessions	Partial	Search their belongings: their actual items, coins and keepsake; worn clothing and equipment aren't yet separate items on NPCs
+LIFE	^32\. Physical equipment	Partial	Taking moves the item from their belongings to your pack, never duplicated; NPC worn equipment isn't modelled as items yet
+LIFE	^33\. Loot ownership	Partial	Belongings are owed to the heir (spouse, child or parent) or kept by the chapel; kin may recover them, anyone else commits theft; guilds, armies and governments as owners not yet
+LIFE	^34\. NPC reactions to looting	Partial	Family who see it are angry and grieved and remember it; Wardens treat it as theft; companions recovering a friend's gear for the family not yet
+LIFE	^35\. Returning possessions	Done	Giving the dead person's things to their kin earns thanks, trust and a memory; their keepsake most of all (TestRemainsAndBelongings)
+LIFE	^36\. NPC looting	Partial	Villagers don't strip the dead; the funeral passes belongings to the heir or the chapel and the Wardens bury strangers; battle or disaster salvage not yet
+LIFE	^37\. Bodies and decomposition	Partial	Non-graphic: a cloaked form, buried at the funeral or by the Wardens; food left with them spoils; nothing invented; unclaimed things go to the chapel rather than being buried for later discovery
+LIFE	^191\. Body looting test	Done	TestRemainsAndBelongings: a controlled death, real items, identities and quantities, ownership, theft and family reactions, return, burial and save
 *	bestiar|encyclopa	Partial	Bestiary journal tab for wildlife; no historical encyclopaedia yet
 *	animal|wildlife|ecosystem|extinct	Partial	Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO)
 *	domestic|breeding|livestock	Partial	Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do

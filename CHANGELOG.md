@@ -44,6 +44,13 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+The dead and what they leave (new)
+- Someone who dies now lies where they fell, under a cloak (nothing more is shown), with what they actually had on them. That means their purse, whatever was in their pack, and one keepsake of their own: a carved locket, a lucky stone, a letter folded very small. Nothing is invented for them.
+- Examine them and you see what anyone would: who they were if you knew them (or what they were wearing if you didn't), what they had openly about them, and roughly how they died. Never their private business.
+- Search them and you can take what's there, but it belongs to their family. Kin may take it; anyone else seen at it is robbing the dead. Family who see it are angry and grieved and remember it, and it's theft to the Wardens.
+- Bring their things back to their family and it means a great deal, the keepsake most of all.
+- The funeral lays them to rest, and what's left with them goes to their spouse, child or parent, or to the chapel for any kin if they had none. A stranger is buried by the Wardens after a few days. Food left with them spoils. A body not yet buried, and everything with it, keeps across a save.
+
 The body's needs, and choosing where (new)
 - There are two needs now: the bladder, which comes on sooner after drink, and the bowels, after a meal. The flux makes the second much worse.
 - You choose where to see to them, from the Body shelf of the Actions menu, or the privy and "Step behind the trees" as before.

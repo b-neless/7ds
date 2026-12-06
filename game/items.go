@@ -313,6 +313,8 @@ const (
 	IJerky
 	IBroom
 	IManure
+	IKeepsake
+	IGoldCoin
 	NumItems
 )
 
