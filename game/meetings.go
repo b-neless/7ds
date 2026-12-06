@@ -38,6 +38,8 @@ type Meeting struct {
 	Why      string `json:",omitempty"` // why they couldn't come
 	Answered bool   `json:",omitempty"` // they've told you about it since
 	Reminded bool   `json:",omitempty"` // you've had the hour's reminder
+	Invite   bool   `json:",omitempty"` // they asked you (prefs.go): missing it is a pity, not a broken promise
+	What     string `json:",omitempty"` // what they asked you to
 }
 
 // clockOfDay: a dayIndex and hour as the world clock.
@@ -260,8 +262,12 @@ func (w *World) meetingsTick() {
 		case meetGoing:
 			if w.Clock > start+70 {
 				m.State = meetMissed
-				a.NPC.R(w.Player.ID).Aff -= 6
-				a.NPC.Remember(w, MemBrokenPromise, w.Player.ID, -0.5, "stood me up at "+m.Place)
+				if m.Invite {
+					w.invitationMissed(a)
+				} else {
+					a.NPC.R(w.Player.ID).Aff -= 6
+					a.NPC.Remember(w, MemBrokenPromise, w.Player.ID, -0.5, "stood me up at "+m.Place)
+				}
 			}
 		}
 		// keep a finished meeting a few days, for them to mention
@@ -313,6 +319,9 @@ func (w *World) meetingNews(npc *Actor) string {
 			return "Sorry I didn't make it to " + m.Place + ". " + capFirst(m.Why) + "."
 		case meetMissed:
 			m.Answered = true
+			if m.Invite {
+				return "You didn't make it to " + m.What + ". Never mind; another time."
+			}
 			return "I waited at " + m.Place + " an hour for you. You never came."
 		}
 	}

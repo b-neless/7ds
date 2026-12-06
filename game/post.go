@@ -348,6 +348,9 @@ func (w *World) thankYouLetter(a *Actor, what string) {
 	m := w.mailFrom(a, "Thank you", body)
 	if n.R(w.Player.ID).Aff >= 0 {
 		m.Gift, m.GiftN = thanksGift(n.Role)
+		if m.Gift != INone {
+			m.Gift = w.notHated(a, m.Gift)
+		}
 		if m.Gift == INone && n.Role == RoleMerchant {
 			m.Coins = 8
 		}
@@ -423,6 +426,9 @@ func (w *World) caseThanks(cs *Case) {
 	}
 	m := w.mailFrom(v, "The theft", "The Wardens told me it was you who got to the bottom of things. I can sleep again. Please take this, and don't argue.")
 	m.Gift, m.GiftN = thanksGift(v.NPC.Role)
+	if m.Gift != INone {
+		m.Gift = w.notHated(v, m.Gift)
+	}
 	if m.Gift == INone {
 		m.Coins = 6
 	}

@@ -445,7 +445,22 @@ func (w *World) giftFor(npc *Actor, fallback ItemID) ItemID {
 	if len(known) > 0 {
 		return known[int(w.amb().Intn(len(known)))]
 	}
-	return fallback
+	return w.notHated(npc, fallback)
+}
+
+// notHated: a present they'd give, unless they know you can't stand it,
+// when they find something else (flowers, if nothing else).
+func (w *World) notHated(npc *Actor, id ItemID) ItemID {
+	n := npc.NPC
+	if n == nil || !n.KnowsHate[id] {
+		return id
+	}
+	for _, l := range n.Likes {
+		if !n.KnowsHate[l] {
+			return l
+		}
+	}
+	return IFlowers
 }
 
 // LendMenu: what to lend.

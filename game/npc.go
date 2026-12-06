@@ -316,6 +316,8 @@ type NPCLife struct {
 	MealDay      int                `json:",omitempty"` // shared a meal with the player (+1)
 	ReadDay      int                `json:",omitempty"` // read with the player (+1)
 	KnowsFav     map[ItemID]bool    `json:",omitempty"` // foods they know the player loves
+	KnowsHate    map[ItemID]bool    `json:",omitempty"` // foods they know the player can't stand (prefs.go)
+	KnowsDislike map[string]bool    `json:",omitempty"` // pastimes they know the player doesn't care for
 	FavKind      string             `json:",omitempty"` // their favourite place
 	FavX, FavY   float64            `json:",omitempty"`
 	QuarrelDay   int                `json:",omitempty"` // a small quarrel at home (+1)

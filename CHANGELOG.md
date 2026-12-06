@@ -44,7 +44,10 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
-Villagers' bodies, feelings and ceremony dances (new)
+Friends who remember what you don't like (new)
+- Tell a friend you can't stand dancing, dice, fishing, the Kettle's crowd, music or walking, or a food, and they remember it.
+- Good friends now and then ask you to something of an evening, from the things they enjoy themselves: a jig at the Kettle, dice, an evening's fishing off the bank, a walk by the river, supper at theirs. They never ask you to what they know you dislike, and never bring you a food you've said you hate. They really go and wait for you; if you don't come it's a pity, not a broken promise, and they say so next time.
+
 - Villagers now get thirsty (faster in the sun and at hard work; a meal or the Kettle slakes it), grimy (from work, mud and rain) and cold (from the season, the night, rain and wet, against walls, a fire or a stove), and see to it: a drink at the well or from the water butt at home, a wash at their washstand or the well of a morning or evening, home to the fire or to the Kettle's hearth. It weighs on their comfort and mood. SIN's `/body` shows and sets it.
 - What villagers feel shows of its own accord: they cross their arms or bristle when angry, groan into their hands under strain at work, go shy when embarrassed, fidget when afraid or anxious, sigh or droop when sad, stand proud when things go well, and look puzzled or shrug when they've just misunderstood you.
 - Sinew, from butchering deer and boar, strings a bow at the bench; shed antlers lie in the deep woods and carve into three fish hooks by hand.

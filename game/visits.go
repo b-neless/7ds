@@ -53,6 +53,9 @@ func (w *World) visitsDay() {
 	}
 	a := friends[w.amb().Intn(len(friends))]
 	gift, _ := thanksGift(a.NPC.Role)
+	if gift != INone {
+		gift = w.notHated(a, gift)
+	}
 	w.Visit = &Visit{Who: a.ID, Day: w.dayIndex(), Hour: 17.5 + w.amb().Float()*2, Gift: gift}
 	w.markPost("visit", w.today1())
 }
@@ -152,6 +155,9 @@ func (w *World) InviteToSupper(npc *Actor) string {
 		return pickAmb(w, "Supper? With you? I... don't think so. Thank you.", "Maybe another time.")
 	}
 	gift, _ := thanksGift(n.Role)
+	if gift != INone {
+		gift = w.notHated(npc, gift)
+	}
 	w.Visit = &Visit{Who: npc.ID, Day: w.dayIndex() + 1, Hour: 18.5, Gift: gift, Invited: true}
 	r.Aff = math.Min(100, r.Aff+1)
 	return pickAmb(w, "I'd love to! Half past six, then? I'll bring something.", "Supper at yours? Oh, yes. I'll be there.", "That's kind of you. Tomorrow evening it is.")

@@ -261,6 +261,7 @@ func (w *World) newDay() {
 	w.horsesDay()
 	w.worksDay()
 	w.visitsDay()
+	w.invitationsDay() // friends ask you to things (prefs.go)
 	w.trapsDay()
 	w.snowDay()
 	w.vesselsDay()
