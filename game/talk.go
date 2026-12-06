@@ -36,6 +36,30 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	if w.Brawl.in(npc.ID) {
 		add("Break it up!", func() string { return w.BreakUpBrawl(npc) })
 	}
+	for _, t := range w.Tourneys {
+		if t.State <= 1 && t.Day >= w.dayIndex() && t.Sponsor == npc.Name {
+			add("About "+t.def().What, func() string {
+				g.UI.open(&TourneyMenu{sel: tourneyIndex(w, t)})
+				return ""
+			})
+			break
+		}
+	}
+	if s := w.tourneyTalk(npc); s != "" && n.Role != RoleChild {
+		add("Talk about "+w.tourneyAheadName(npc), func() string { return w.tourneyTalk(npc) })
+	}
+	if w.sellingPies(npc) {
+		add("Buy a pie (3 pennies)", func() string { return w.BuyPie(npc) })
+	}
+	if w.recruitOffer(npc) {
+		add("Take up the offer of a place", func() string {
+			w.Promote(npc)
+			for _, t := range w.Tourneys {
+				t.Recruit = false
+			}
+			return "Welcome to the Wardens. The ring showed me enough; we'll teach you the rest."
+		})
+	}
 	if txt := w.MainQuestTalk(npc); txt != "" {
 		add("About the Wardens...", func() string {
 			t := w.MainQuestTalk(npc)

@@ -480,9 +480,18 @@ func (w *World) Damage(src, t *Actor, dmg, dx, dy, knock float64, magic bool) {
 		t.Cb.LastLight = w.Day()
 		w.Float(t.Map, t.X, t.Y-48, "Last Light!", 0xffe080)
 	}
+	if src != nil && t.Cb.Spar == src && !w.boutRules(src) {
+		return
+	}
 	t.HP -= dmg
 	if t.P != nil {
 		w.woundPlayer(t, src, dmg, magic)
+	}
+	if t.NPC != nil && src != nil && t.Cb.Spar == src && t.HP > 0 && w.yields(t, src) {
+		t.HurtT = 0.18
+		w.Float(t.Map, t.X, t.Y-36, itoa(int(math.Ceil(dmg))), 0xffffff)
+		w.endSpar(src, t)
+		return
 	}
 	if dmg > 0 && !magic && t.Kind != KKnight && t.Cb.Spar != src {
 		w.stain(t, 0.08)   // your own, if it's you
@@ -523,7 +532,8 @@ func (w *World) Damage(src, t *Actor, dmg, dx, dy, knock float64, magic bool) {
 			w.SetActivity(t, w.planArrestFight(t))
 		}
 	}
-	if t.NPC != nil && src.Mon != nil && t.NPC.Role != RoleWarden && (t.NPC.Act == nil || t.NPC.Act.Kind != ActFlee) {
+	// a bitten villager runs; a companion fighting beside you stands until badly hurt
+	if t.NPC != nil && src.Mon != nil && t.NPC.Role != RoleWarden && !(t.NPC.Companion && t.HP > t.MaxHP*0.3) && (t.NPC.Act == nil || t.NPC.Act.Kind != ActFlee) {
 		w.SetActivity(t, w.planFlee(t, src.X, src.Y))
 	}
 	if t.HP <= 0 {
@@ -674,7 +684,14 @@ func (w *World) StartSpar(p, npc *Actor) {
 }
 
 func (w *World) endSpar(winner, loser *Actor) {
+	if w.boutOver(winner, loser) {
+		return
+	}
 	p := w.Player
+	if winner != p && loser != p {
+		winner.Cb.Spar, loser.Cb.Spar = nil, nil
+		return
+	}
 	npc := winner
 	if winner == p {
 		npc = loser

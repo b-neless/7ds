@@ -144,6 +144,18 @@ func (w *World) calendarRows() []calEntry {
 		pd := w.Player.P
 		rows[taxDueDay-1].notes = append(rows[taxDueDay-1].notes, fmt.Sprintf("Hearth tax due (%d gold)", pd.taxOwed()))
 	}
+	for _, t := range w.Tourneys {
+		if t.Day/DaysPerSeason == w.dayIndex()/DaysPerSeason && t.State != 3 {
+			s := capFirst(t.def().Name)
+			if t.entered(w.Player.ID) && !t.isOut(w.Player.ID) {
+				s += " (you're entered)"
+			}
+			if t.State == 2 {
+				s += ": " + t.ChampName + " won"
+			}
+			rows[t.Day%DaysPerSeason].notes = append(rows[t.Day%DaysPerSeason].notes, s)
+		}
+	}
 	for _, mt := range w.Meetings {
 		if mt.Day/DaysPerSeason == w.dayIndex()/DaysPerSeason && mt.State == meetPending {
 			if a := w.actorByID(mt.Who); a != nil {

@@ -401,6 +401,7 @@ func (w *World) Step(dt float64) {
 		w.picnicTick()
 		w.heatTick()
 		w.derbyTick()
+		w.tourneyTick()
 		w.hayTick()
 		w.midsummerTick()
 		w.galeTick()
@@ -1011,6 +1012,8 @@ func (g *Game) doInteract(it *Interactable) {
 		g.UI.open(&ContainerMenu{Obj: o})
 	case "notices":
 		g.UI.open(&NoticeMenu{})
+	case "champions":
+		g.UI.open(&ChampionsMenu{})
 	case "post":
 		g.UI.open(&LetterMenu{})
 	case "write":

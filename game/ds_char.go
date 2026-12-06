@@ -1232,6 +1232,12 @@ func chibiHeld(img *Img, p Pose, hx, hy, dir int) {
 		return ex, ey
 	}
 	switch h {
+	case HWoodSword:
+		dx, dy := math.Cos(ang), math.Sin(ang)
+		img.Set(hx, hy, e.Hex(0x4a3020))
+		for i := 1; i < 8; i++ {
+			img.Set(hx+int(math.Round(dx*float64(i))), hy+int(math.Round(dy*float64(i))), e.Hex(0xc09a68))
+		}
 	case HSword:
 		dx, dy := math.Cos(ang), math.Sin(ang)
 		// pommel and grip, guard, blade

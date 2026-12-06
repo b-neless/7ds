@@ -316,6 +316,7 @@ const (
 	IKeepsake
 	IGoldCoin
 	IJournal
+	IPracticeSword
 	NumItems
 )
 

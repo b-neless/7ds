@@ -693,6 +693,7 @@ func (w *World) decorateYards(m *Map, forge, post, farm, wen, cabin, chapel *Bui
 			w.put(m, OFence, x, 52, 1, 1, single(PaintFenceH(), 16, 25))
 		}
 	}
+	w.ensureChampionsBoard()
 	// smithy yard
 	wp := w.put(m, OWoodpile, 80, 39, 1, 1, single(PaintHay(), 16, 23))
 	wp.Name = "Charcoal heap"

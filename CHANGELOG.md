@@ -44,6 +44,65 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Tournaments, the ring and arenas across the realm (new)
+- There are two real competitions each year in the Warden Post yard:
+  - The Warden's Bouts, fought with wooden swords on the 8th of Highsun. The Captain of the Wardens runs it.
+  - The Thaw Wrestling, bare-handed, on the 7th of Bloomtide. Marta at the Kettle runs it.
+- How you hear about them:
+  - A week ahead the organiser pins a notice and the crier calls it.
+  - Fighters the organiser has seen in action get a letter, and so does last year's champion.
+  - Both competitions show on your calendar.
+- The purse is real: the entry fees plus whatever the organiser puts in from their own coins. The prize comes off a real shop's shelves: a sword from the smithy, or ale from the Kettle.
+- Registering:
+  - Sign up with the organiser, or from the notice board's new Competitions page.
+  - That page shows the date, place, eligibility, fee, rules, prize and how many places are taken.
+  - You can withdraw. You get your fee back if you withdraw before the day.
+- Villagers put their names down too, depending on their nerve, their temper and their training. Sometimes a travelling fighter from a town elsewhere in the realm writes to enter. They arrive the day before, lodge at the Kettle and leave afterwards, and the same fighters may come back in later years.
+- On the day:
+  - The ring is marked out in sawdust and stakes, and lots are drawn into a real bracket, with byes where needed.
+  - Each bout is called in turn. Both fighters take the ring and fight until one yields or goes down. If time runs out, it's given on points.
+  - Villagers fight each other for real. They yield when going on isn't worth it, and the brave and hot-headed hold out longer.
+  - You fight your own bouts. You're handed a practice sword, and you can yield from the Actions menu.
+- Rules are enforced:
+  - You're disqualified for steel in the ring, any weapon in the wrestling, magic, or a blow after the yield.
+  - You forfeit if you leave the ring or don't answer the call.
+  - Anyone who is sick, hurt or under arrest is withdrawn.
+- A hard fall can leave someone really hurt.
+- The crowd is made of villagers who came for their own reasons:
+  - Family cheer, and worry when theirs goes down.
+  - Teachers judge their students' form.
+  - The elder watches for fighters who could serve the valley.
+  - Children are inspired.
+  - The devout grumble and walk on.
+  - The faint-hearted leave after a hard fall.
+  - Everyone cheers, claps or boos as things actually happen.
+  - Hettie brings a basket of pies to sell.
+  Family and teachers come even in the rain; others shelter.
+- Before the day:
+  - Entrants practise at the yard, pairing up when they can and passing techniques between them.
+  - They eat together at the Kettle on the eve.
+  - They'll talk to you about the opposition.
+- Losing and winning:
+  - Losers take it their own way: a handshake, or a grudge and a rivalry. The determined train for days afterwards.
+  - Champions are proud.
+  - Your wins go into your honours, and witnesses and gossip spread your name, so people greet you as champion.
+  - Winning the Bouts brings a letter offering you a place in the Wardens.
+- A Roll of champions stands in the yard and lists every year's winners.
+- Across the realm:
+  - Each kingdom keeps its own custom for fighting as sport: friendly bouts, knightly tourneys, forbidden, or (in one cruel kingdom at most) fighting pits.
+  - Towns and cities have grounds to match.
+  - A rich, settled kingdom may spend years and much of its treasury raising a stone colosseum, and must stop if the money runs out or war comes.
+  - Tournaments are held at these grounds, and the travelling fighters win purses there between visits.
+  - Very rarely, captives of a war are forced into a cruel kingdom's pits. It's only ever told as news, and it ends in a ransom, a rescue by one of the realm's companies, or the custom being ended.
+  - The realm map shows each place's ground.
+- New SIN commands:
+  - /arena inspect and /arena realm.
+  - /tourney create, enter, fund, start and foul.
+  - /arena captives.
+  Anything set up this way is marked as a SIN test.
+- Companions fighting beside you no longer run at the first bite. They stand until they're badly hurt.
+- Fixed: anyone already inside a locked building can now always let themselves out. A villager who'd moved away from a cabin and wandered back in used to be trapped there.
+
 Journals you can hold, and a fuller journal (new)
 - The journal has new pages:
   - Memories: your own life, as the chronicle has it.

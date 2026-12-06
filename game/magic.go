@@ -59,6 +59,10 @@ func (w *World) spellPower(a *Actor) float64 {
 // Cast tries to cast the primary or secondary spell toward aim (ax, ay).
 func (w *World) Cast(a *Actor, secondary bool, ax, ay float64) string {
 	p := a.P
+	if w.inBout(a) {
+		w.boutFoul(w.tourneyToday(), a, "used magic in the ring")
+		return "Magic in the ring is against the rules. You're disqualified."
+	}
 	if msg := w.castBlocked(a); msg != "" {
 		w.Float(a.Map, a.X, a.Y-40, "No answer", 0x9080c0)
 		return msg

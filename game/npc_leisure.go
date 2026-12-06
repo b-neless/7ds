@@ -18,6 +18,12 @@ func (w *World) planLeisure(a *Actor) *Activity {
 	tr := n.Tr
 	var opts []option
 	add := func(s float64, f func() *Activity) { opts = append(opts, option{s + w.Rng.Float()*14, f}) }
+	if t := w.tourneyAhead(a, 3); t != nil || n.TrainUntil > 0 && w.dayIndex() <= n.TrainUntil {
+		add(45+tr.Brave*35+tr.Diligent*15, func() *Activity { return w.planTourneyPractice(a) })
+	}
+	if w.tourneyAhead(a, 1) != nil && h >= 17 && h < 21 {
+		add(95, func() *Activity { return w.tourneyEveSupper(a) })
+	}
 	out := 1 - 0.7*n.Low // going out, when low, appeals less
 	if w.IsNight() {
 		out *= 1 - 0.8*n.Uneasy // and after a fright, not after dark

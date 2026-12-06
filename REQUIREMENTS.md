@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 188, Ongoing 4, Open 2170, Partial 1582.
+Totals: Done 204, Ongoing 4, Open 2152, Partial 1584.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4507,29 +4507,29 @@ Totals: Done 188, Ongoing 4, Open 2170, Partial 1582.
 | LIFE | 36. NPC looting | Partial | Villagers don't strip the dead; the funeral passes belongings to the heir or the chapel and the Wardens bury strangers; battle or disaster salvage not yet |
 | LIFE | 37. Bodies and decomposition | Partial | Non-graphic: a cloaked form, buried at the funeral or by the Wardens; food left with them spoils; nothing invented; unclaimed things go to the chapel rather than being buried for later discovery |
 | | **VOLUME V — COLOSSEUMS, ARENAS AND GLADIATORIAL SOCIETIES** | | |
-| LIFE | 38. Genuine arena buildings | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| LIFE | 39. Large colosseum construction | Partial | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| LIFE | 40. Different arena cultures | Open |  |
-| LIFE | 41. Voluntary arena participation | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LIFE | 42. Forced fictional arena participation | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LIFE | 43. Arena opponents | Open |  |
-| LIFE | 44. Opponent relationships | Open |  |
-| LIFE | 45. Arena match types | Open |  |
-| LIFE | 46. Surrender | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| LIFE | 47. Arena audiences | Open |  |
-| LIFE | 48. Audience behaviour | Open |  |
-| LIFE | 49. Arena finances | Open |  |
-| LIFE | 50. Arena fame | Open |  |
-| LIFE | 51. Long-term gladiator lives | Open |  |
+| LIFE | 38. Genuine arena buildings | Partial | The Warden Post yard is a real ring, with sawdust and stakes on competition days and a Roll of champions; realm towns have sparring grounds, wooden rings, tourney fields, pits, small arenas, royal tourney grounds and colosseums by custom and size, but those places can't be walked to yet (TestRealmArenas) |
+| LIFE | 39. Large colosseum construction | Partial | A rich, settled kingdom raises a colosseum in its capital over three to five years, paid for out of its wealth, and stops for war or an empty treasury; its rooms (seating, gates, cells, stalls) are described but not walkable (TestRealmArenas) |
+| LIFE | 40. Different arena cultures | Done | Kingdoms keep friendly, knightly, forbidden or (at most one) cruel customs; grounds and tournaments abroad follow them; the valley's own kingdom allows its Bouts (TestRealmArenas) |
+| LIFE | 41. Voluntary arena participation | Done | Optional registration with fee, age (16+), health and arrest checks; invitation letters for proven fighters and the defending champion; withdrawal with refund before the day (TestTournamentRunsForReal, TestTournamentPlayerBouts, TestTournamentVillagersAndCrowd) |
+| LIFE | 42. Forced fictional arena participation | Partial | Exceedingly rare at realm level: war captives held for a cruel kingdom's pits, told only as news, ending in a ransom, a rescue by a company, or a new ruler ending the custom; never the player or a villager yet (TestRealmArenas, TestArenaSIN) |
+| LIFE | 43. Arena opponents | Done | Opponents are real villagers with their own valour, training and temper, plus travelling fighters created once, with a home town, history and motive, who come back in later years; no endless spawning (TestTravellingFighter) |
+| LIFE | 44. Opponent relationships | Done | Bouts build respect and familiarity, or grudges and rivalries; entrants practise together, talk about the opposition before and speak after (TestTournamentRunsForReal, TestTournamentPlayerBouts, TestTournamentVillagersAndCrowd) |
+| LIFE | 45. Arena match types | Partial | Wooden-sword duels and unarmed wrestling, each with clear rules and nonlethal; jousts, archery, staff and pit fights abroad as news only |
+| LIFE | 46. Surrender | Done | NPCs judge whether going on is worth it (their health against their opponent's, bravery, temper); the player yields from the Actions menu; friendly spars allow it too (TestTournamentRunsForReal, TestTournamentPlayerBouts, TestTournamentVillagersAndCrowd) |
+| LIFE | 47. Arena audiences | Done | Real villagers watch for their own reasons; they cheer, applaud, boo fouls, flinch at hard falls and leave, talk about the fighters, buy pies from the baker and grumble about fighting for sport (TestTournamentVillagersAndCrowd) |
+| LIFE | 48. Audience behaviour | Done | Parents worry when theirs goes down; teachers judge form; the elder notes fighters who could serve; children are inspired (it becomes their ambition); others react as things happen |
+| LIFE | 49. Arena finances | Partial | The purse is the entry fees plus the organiser's own coins; the prize comes from a shop's stock; the baker's pie sales are real; no admission, wagering or staff wages |
+| LIFE | 50. Arena fame | Partial | Witnesses and gossip carry the news, so people greet the champion as one; the chronicle and notices record it; travelling fighters' wins abroad add to their name; invitations to compete elsewhere not yet |
+| LIFE | 51. Long-term gladiator lives | Partial | Fighters go back to their lives; the defeated train at the yard for days; champions are proud; travelling fighters go home, win purses elsewhere and grow seasoned; retiring, teaching or opening businesses not tied to it yet |
 | | **VOLUME VI — TOURNAMENTS, PRIZES AND COMPETITIONS** | | |
-| LIFE | 52. Organised tournaments | Open |  |
-| LIFE | 53. Tournament announcements | Open |  |
-| LIFE | 54. Tournament registration | Open |  |
-| LIFE | 55. Genuine tournament brackets | Open |  |
-| LIFE | 56. Prize funding | Open |  |
-| LIFE | 57. Winning and losing | Open |  |
-| LIFE | 58. Recurring tournaments | Open |  |
-| LIFE | 59. Tournament social life | Open |  |
+| LIFE | 52. Organised tournaments | Partial | The Wardens organise the Bouts, the Kettle the wrestling, and Wen the Wend Derby (fishing); there are competitions abroad; player, guild and school organisers and the judged contests (cooking, crafts, music, dancing, board games) not yet |
+| LIFE | 53. Tournament announcements | Done | Notice board, town crier, letters of invitation, the calendar; a travelling fighter writes in and travels to attend (TestTournamentRunsForReal, TestTournamentPlayerBouts, TestTournamentVillagersAndCrowd) |
+| LIFE | 54. Tournament registration | Done | From the organiser or the notice board's Competitions page: date, place, eligibility, fee, rules, prize, places taken, your status; withdrawal (TestTournamentRunsForReal, TestTournamentPlayerBouts, TestTournamentVillagersAndCrowd) |
+| LIFE | 55. Genuine tournament brackets | Done | Real drawn brackets with byes, called matches, results and how they ended, injuries, withdrawals, walkovers, forfeits and disqualifications; nobody's predetermined (TestTournamentRunsForReal, TestTournamentPlayerBouts, TestTournamentVillagersAndCrowd) |
+| LIFE | 56. Prize funding | Done | The fees and the organiser's own coins go into the purse (split between champion and runner-up); the prize item comes off a shop's shelves; there's a title, and the Bouts bring the offer of a place in the Wardens; nothing comes from nowhere (TestTournamentRunsForReal, TestTournamentPlayerBouts, TestTournamentVillagersAndCrowd) |
+| LIFE | 57. Winning and losing | Done | Champions are proud; losers are disappointed, congratulate the winner graciously or hold a grudge; the determined train afterwards; defeat doesn't make anyone hostile |
+| LIFE | 58. Recurring tournaments | Done | Annual competitions; the Roll of champions in the yard lists every year's winners; the chronicle remembers; older villagers have heard; past entrants come back |
+| LIFE | 59. Tournament social life | Partial | Entrants practise together and pass techniques on, eat together at the Kettle on the eve, lodge together there if from away, talk about the opposition, and become friends or rivals; planning journeys together not yet |
 | | **VOLUME VII — COMPLETE CHARACTER CREATION AND CHILDHOOD** | | |
 | LIFE | 60. Starting circumstances | Partial | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | LIFE | 61. Birth circumstances | Partial | Villager births, naming days, children's games; no playable childhood yet |
@@ -4672,8 +4672,8 @@ Totals: Done 188, Ongoing 4, Open 2170, Partial 1582.
 | LIFE | 179. Keep development cohesive | Open |  |
 | | **VOLUME XXVII — SIN EXPANSION** | | |
 | LIFE | 180. Preserve all previous SIN functions | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| LIFE | 181. Arena inspection | Open |  |
-| LIFE | 182. Tournament administration | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| LIFE | 181. Arena inspection | Done | /arena inspect (the ring, organisers, purses, entrants, the bracket, spectators and why they came, travelling fighters, the roll) and /arena realm (customs, grounds, colosseums, captives) (TestArenaSIN) |
+| LIFE | 182. Tournament administration | Done | /tourney create, enter, fund, start and foul, each marked as a SIN test wherever it shows (TestArenaSIN) |
 | LIFE | 183. Biological state inspection | Open |  |
 | LIFE | 184. Crafting catalogue inspection | Open |  |
 | LIFE | 185. Historical inspection | Open |  |
@@ -4684,9 +4684,9 @@ Totals: Done 188, Ongoing 4, Open 2170, Partial 1582.
 | LIFE | 189. Dancing test | Done | TestDancing: a villager starts a dance unprompted, willing people join, watchers learn, a partner teaches and remembers, a traveller's dance catches on, knowledge saved |
 | LIFE | 190. Biological needs test | Done | TestBodilyNeeds and TestFoulingAndMuck: privies, chamber pots, the wild, wrong places with real reactions, accidents and cleaning, fouling, muck |
 | LIFE | 191. Body looting test | Done | TestRemainsAndBelongings: a controlled death, real items, identities and quantities, ownership, theft and family reactions, return, burial and save |
-| LIFE | 192. Tournament test | Partial | Acceptance tests in TEST_REPORT.md |
-| LIFE | 193. Colosseum test | Partial | Acceptance tests in TEST_REPORT.md |
-| LIFE | 194. Forced arena scenario test | Partial | Acceptance tests in TEST_REPORT.md |
+| LIFE | 192. Tournament test | Done | A real tournament from announcement to the roll: registration, scheduling, audience, results, legitimate prizes and records, with no SIN in it (TestTournamentRunsForReal, TestTournamentVillagersAndCrowd) |
+| LIFE | 193. Colosseum test | Partial | The yard's ring is tested end to end, with competitors, an organiser, spectators, the purse and real bouts, and the fighters go back to their lives; a realm colosseum is tested being built, but it can't be visited |
+| LIFE | 194. Forced arena scenario test | Partial | A controlled SIN captivity is held as news and freed by the realm's own workings; no imprisoned villager or player is put through it (TestArenaSIN) |
 | LIFE | 195. Childhood test | Partial | Villager births, naming days, children's games; no playable childhood yet |
 | LIFE | 196. Time acceleration test | Partial | Acceptance tests in TEST_REPORT.md |
 | LIFE | 197. Transportation test | Partial | Acceptance tests in TEST_REPORT.md |

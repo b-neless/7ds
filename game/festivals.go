@@ -194,7 +194,7 @@ func (w *World) contestResult(won bool, rival, what string) string {
 }
 
 // festNews: the chronicle and the square remember who won.
-func (w *World) festNews(who *Actor, text string) {
+func (w *World) festNews(who *Actor, text string) *Event {
 	ev := w.NewEvent(EvFestival, who, nil, "square", 0.45, false)
 	ev.Text = text
 	for _, a := range w.Actors {
@@ -207,6 +207,7 @@ func (w *World) festNews(who *Actor, text string) {
 		kind = HPlayer
 	}
 	w.ChronicleKind(kind, 1, text, who.ID)
+	return ev
 }
 
 // updateRace times the runner.

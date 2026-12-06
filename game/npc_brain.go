@@ -330,6 +330,15 @@ func (w *World) outdoorsFor(a *Actor, k ActKind) bool {
 
 func (w *World) rainproof(a *Actor) bool {
 	n := a.NPC
+	if t := w.tourneyToday(); t != nil && w.tourneyOn() && (a.Name == t.Sponsor || t.entered(a.ID) && !t.isOut(a.ID)) {
+		return true // they'll fight in the rain
+	}
+	if t := w.tourneyToday(); t != nil && w.tourneyOn() {
+		switch w.tourneyWatchWhy(t, a) {
+		case "family", "teacher":
+			return true // and their people will watch in it
+		}
+	}
 	if n.Role == RoleWarden && n.BlockAt(w.Hour()) == ActWork {
 		return true
 	}
@@ -373,6 +382,9 @@ func (w *World) chooseActivity(a *Actor) {
 	}
 	if act == nil && blk != ActSleep && w.derbyOn() {
 		act = w.planDerby(a)
+	}
+	if act == nil && blk != ActSleep && w.tourneyOn() {
+		act = w.planTourney(a)
 	}
 	if act == nil && blk != ActSleep && w.mowingOn() {
 		act = w.planMowing(a)

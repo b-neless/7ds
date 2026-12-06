@@ -213,6 +213,7 @@ const (
 	HSpear
 	HFists
 	HScythe
+	HWoodSword
 	NumHeld
 )
 
@@ -1075,7 +1076,7 @@ var steelC = e.Hex(0xc8d0dc)
 
 func longItem(h Held) bool {
 	switch h {
-	case HHammer, HSword, HAxe, HPick, HRod, HBroom, HStaff, HTorch, HSpear, HScythe:
+	case HHammer, HSword, HAxe, HPick, HRod, HBroom, HStaff, HTorch, HSpear, HScythe, HWoodSword:
 		return true
 	}
 	return false
@@ -1152,6 +1153,15 @@ func drawLong(img *Img, h Held, hx, hy int, ang float64) {
 		img.Line(gx-int(math.Round(px*3)), gy-int(math.Round(py*3)), gx+int(math.Round(px*3)), gy+int(math.Round(py*3)), e.Hex(0xb08a3a))
 		bx, by := pt(-2)
 		img.Line(hx, hy, bx, by, e.Hex(0x5a3a22))
+	case HWoodSword:
+		gx, gy := pt(2)
+		tx, ty := pt(13)
+		img.ThickLine(gx, gy, tx, ty, 2, e.Hex(0xb08a5a))
+		img.Line(gx, gy, tx, ty, e.Hex(0xd0aa78))
+		px, py := -dy, dx
+		img.Line(gx-int(math.Round(px*2)), gy-int(math.Round(py*2)), gx+int(math.Round(px*2)), gy+int(math.Round(py*2)), e.Hex(0x6a4428))
+		bx, by := pt(-2)
+		img.Line(hx, hy, bx, by, e.Hex(0x4a3020))
 	case HSpear:
 		bx, by := pt(-6)
 		tx, ty := pt(16)

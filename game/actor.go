@@ -233,8 +233,8 @@ func (w *World) canEnter(a *Actor, m *Map, tx, ty int) bool {
 	bi := m.BldAt(tx, ty)
 	if bi >= 0 {
 		b := w.Buildings[bi]
-		if b.Locked && b.Map == m && ty == b.Y+b.H-1 && !w.HasKey(a, b) {
-			return false
+		if b.Locked && b.Map == m && ty == b.Y+b.H-1 && !w.HasKey(a, b) && w.BuildingAt(a.Map, a.X, a.Y) != b {
+			return false // (anyone already inside can always let themselves out)
 		}
 	}
 	if a.Big {

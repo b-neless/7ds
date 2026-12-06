@@ -150,6 +150,12 @@ func addMark(p *PlayerData, mapID string, tx, ty int, note string) {
 
 // campAction: the prompt for a camp piece.
 func (w *World) campAction(a *Actor, o *Object) (string, bool) {
+	if o.Kind == OProp && o.Name == "Roll of champions" {
+		return "Read the roll of champions", true
+	}
+	if o.Kind == OProp && o.Name == "Ring stake" && w.tourneyToday() != nil {
+		return "Read the bracket chalked on the slate", true
+	}
 	switch o.Kind {
 	case OBed:
 		if o.Foul && (o.Owner == a || w.mayUseBed(a, o)) {
@@ -208,6 +214,18 @@ func (w *World) campAction(a *Actor, o *Object) (string, bool) {
 
 // campUse: using a camp piece. The string is a message or a menu name.
 func (w *World) campUse(a *Actor, o *Object) (string, bool) {
+	if o.Kind == OProp && o.Name == "Roll of champions" {
+		return "champions", true
+	}
+	if o.Kind == OProp && o.Name == "Ring stake" && w.tourneyToday() != nil {
+		t := w.tourneyToday()
+		lines := w.bracketLines(t)
+		if len(lines) == 0 {
+			lines = []string{"Lots haven't been drawn yet. Entered: " + w.entrantNames(t)}
+		}
+		w.Message(capFirst(t.def().Name), strings.Join(lines, "\n"))
+		return "", true
+	}
 	switch o.Kind {
 	case OBed:
 		if o.Foul && (o.Owner == a || w.mayUseBed(a, o)) {

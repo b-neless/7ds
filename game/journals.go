@@ -378,6 +378,9 @@ func (w *World) placeRows() []string {
 func (w *World) skillRows() []string {
 	pd := w.Player.P
 	var out []string
+	for _, h := range pd.Honours {
+		out = append(out, "Honour: "+h)
+	}
 	var ks []string
 	for k := range pd.Skills {
 		ks = append(ks, k)

@@ -299,6 +299,8 @@ type NPCLife struct {
 	QuarrelDay  int                `json:",omitempty"` // a small quarrel at home (+1)
 	LastQuarrel string             `json:",omitempty"`
 	Diary       int                `json:",omitempty"` // their own diary (a journal ID)
+	TrainUntil  int                `json:",omitempty"` // after a defeat: at the training yard until this day
+	Wins        int                `json:",omitempty"` // purses won at tournaments elsewhere
 	Dances      map[string]float64 `json:",omitempty"` // dances they know, and how well (0..1)
 }
 

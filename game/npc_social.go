@@ -182,6 +182,9 @@ func (w *World) greetLine(a, b *Actor) string {
 		if pet := w.petNear(b); pet != nil && w.amb().Chance(0.3) {
 			return w.petRemark(a, pet)
 		}
+		if t := w.reigningChampion(b); t != nil && n.Knows[t.Ev] && w.amb().Chance(0.3) {
+			return w.pick([]string{"{time}, champion!", "There's the champion of " + t.def().What + "!", "Still got the arm for it, {p}?"}, a, b)
+		}
 		switch {
 		case r.Aff < -35:
 			return w.pick([]string{"...", "Hmph.", "Oh. It's you."}, a, b)
@@ -194,6 +197,9 @@ func (w *World) greetLine(a, b *Actor) string {
 	}
 	if b.NPC == nil {
 		return ""
+	}
+	if t := w.reigningChampion(b); t != nil && n.Knows[t.Ev] && r.Aff > 0 && w.amb().Chance(0.3) {
+		return w.pick([]string{"Well fought in " + t.def().What + ", {b}!", "{time}, champion!"}, a, b)
 	}
 	if w.isBirthday(b) && r.Aff > 5 {
 		return w.pick([]string{"Happy birthday, {b}!", "Many happy returns, {b}!", "Birthday today, {b}? Have a lovely one!"}, a, b)

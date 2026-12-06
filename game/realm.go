@@ -38,22 +38,27 @@ type Kingdom struct {
 	Rel        map[string]float64
 	Fallen     bool
 	CX, CY     int
+	Arena      string `json:",omitempty"` // its custom for fighting as sport
 }
 
 type Settlement struct {
-	Name      string
-	Kingdom   string
-	Kind      string // hamlet, village, town, city
-	Pop       int
-	Prosper   float64
-	Biome     int
-	X, Y      int
-	Home      bool
-	Plague    int // days of plague left
-	Sacked    int // day it was last sacked
-	Abandoned bool
-	Known     bool // heard of in Thistledown
-	Works     int  `json:",omitempty"` // sanitation: 0 pits, 1 privies, 2 drains and a bathhouse, 3 conduits and garderobes
+	Name        string
+	Kingdom     string
+	Kind        string // hamlet, village, town, city
+	Pop         int
+	Prosper     float64
+	Biome       int
+	X, Y        int
+	Home        bool
+	Plague      int // days of plague left
+	Sacked      int // day it was last sacked
+	Abandoned   bool
+	Known       bool    // heard of in Thistledown
+	Works       int     `json:",omitempty"` // sanitation: 0 pits, 1 privies, 2 drains and a bathhouse, 3 conduits and garderobes
+	Arena       string  `json:",omitempty"` // its fighting ground
+	ArenaWork   float64 `json:",omitempty"` // a colosseum going up (0..1)
+	ArenaBegun  int     `json:",omitempty"`
+	ArenaPaused bool    `json:",omitempty"`
 }
 
 type War struct {
@@ -115,8 +120,10 @@ type Realm struct {
 	Parties     []*Party
 	News        []*News
 	LastDay     int
-	Seeded      bool   `json:",omitempty"` // the companies already famous when play began
-	owner       []int8 // derived: kingdom index per cell, -1 sea/none
+	Seeded      bool              `json:",omitempty"` // the companies already famous when play began
+	ArenasSet   bool              `json:",omitempty"`
+	Captives    []*ArenaCaptivity `json:",omitempty"`
+	owner       []int8            // derived: kingdom index per cell, -1 sea/none
 }
 
 // Continental biomes. The valley itself has its own, finer set.
@@ -575,6 +582,7 @@ func (w *World) realmDay() {
 	}
 	rng := w.realmRand(day)
 	yearDays := float64(DaysPerYear)
+	w.arenaDay(day, w.realmRand(day*7+3))
 
 	// rulers age, and die
 	for _, k := range r.Kingdoms {
@@ -1376,6 +1384,9 @@ func (w *World) drawRealmMap(g *Game, fb *Img) {
 	if hover != nil {
 		k := r.K(hover.Kingdom)
 		lines := []string{hover.Name, fmt.Sprintf("a %s of %s", hover.Kind, hover.Kingdom), RBiomeNames[hover.Biome], worksLine(hover)}
+		if l := arenaLine(hover, k); l != "" {
+			lines = append(lines, l)
+		}
 		if k != nil && hover.Name == k.Capital {
 			lines[1] = "capital of " + k.Name
 		}

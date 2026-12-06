@@ -756,6 +756,10 @@ func (m *GestureMenu) Update(g *Game) bool {
 	if snow {
 		m.l.items = append(m.l.items, "Throw a snowball")
 	}
+	yield := p.Cb.Spar != nil
+	if yield {
+		m.l.items = append(m.l.items, "Yield the bout")
+	}
 	// the quick slots, and pinning to them
 	for _, r := range in.Text {
 		switch {
@@ -777,6 +781,10 @@ func (m *GestureMenu) Update(g *Game) bool {
 	}
 	if snow && c == len(m.ids) {
 		w.ThrowSnowball(p, nil)
+		return true
+	}
+	if yield && c == len(m.l.items)-1 {
+		w.Toast(w.YieldBout(p), 0xe0d0c0)
 		return true
 	}
 	if c >= 0 && c < len(m.ids) {

@@ -540,7 +540,11 @@ type World struct {
 	Muck           map[[2]int]float64 // droppings built up on patches of ground
 	Loans          []*Loan            // things lent and borrowed
 	Journals       []*Journal         // every written book, wherever it is
-	DayOffset      int                // calendar day the game started on
+	Tourneys       []*Tourney         // the competitions, this year's and every year's
+	Fighters       []int              // travelling fighters who come for them
+	tring          *tourneyRing
+	tspots         []pt
+	DayOffset      int // calendar day the game started on
 	History        []*HistEntry
 	Realm          *Realm
 	WrittenBooks   []*Book

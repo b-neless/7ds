@@ -55,6 +55,17 @@ func (w *World) crierNews() []string {
 		}
 		out = append(out, fmt.Sprintf("%s %s! Mend your best clothes!", capFirst(FestivalNames[w.Season()]), when))
 	}
+	for _, t := range w.Tourneys {
+		d := t.def()
+		switch days := t.Day - day; {
+		case t.State == 0 && days == 0:
+			out = append(out, fmt.Sprintf("%s today in the Warden Post yard, from %s! Fighters to %s!", capFirst(d.Name), clockWord(d.Hour), firstNameOr(w.ByName[t.Sponsor], "the organiser")))
+		case t.State == 0 && days > 0 && days <= 4:
+			out = append(out, fmt.Sprintf("%s in %d days! %d pennies to enter; %d gold in the purse!", capFirst(d.Name), days, d.Fee, t.Gold+t.Fees))
+		case t.State == 2 && days == 0:
+			out = append(out, fmt.Sprintf("%s is champion of %s!", t.ChampName, d.Name))
+		}
+	}
 	cs := append([]*Ceremony(nil), w.Ceremonies...)
 	sort.Slice(cs, func(i, j int) bool { return cs[i].Day < cs[j].Day || cs[i].Day == cs[j].Day && cs[i].Hour < cs[j].Hour })
 	for _, c := range cs {
