@@ -3776,6 +3776,22 @@ func RunScript(g *Game, name string, shot func(string)) error {
 			a.PlayAnim(AnHug, HNone, 3)
 			ticks(10)
 			shot("e5_cry_comfort")
+			// a villager starts the jig and others join
+			for _, a := range near {
+				a.Seat, a.AnimLock, a.NPC.Act = nil, 0, nil
+				a.NPC.Emo.Happy, a.NPC.Tipsy = 0.8, 0.4
+			}
+			lead := near[len(near)-1]
+			lead.NPC.Tr.Social, lead.NPC.Tr.Cheer = 1, 1
+			lead.NPC.Dances = map[string]float64{"jig": 1}
+			for i := 0; i < 300 && lead.Anim != AnJig; i++ {
+				w.lastDance = -1000
+				w.villagersDance(lead)
+			}
+			p.PlayAnim(AnClap, HNone, 4)
+			w.Messages = nil
+			ticks(14)
+			shot("e6_jig")
 		}
 	case "emotes":
 		// a row of villagers on the green, each showing something

@@ -64,6 +64,7 @@ const (
 	GComfort
 	GKiss
 	GCelebrate
+	GDanceWith
 	NumEmotes
 )
 
@@ -89,6 +90,7 @@ var emoteDefs = map[Gesture]emoteDef{
 	GHandshake: {"Shake hands", AnHandshake, 1.4, ""}, GHighFive: {"High five", AnHighFive, 1, ""}, GEmbrace: {"Embrace", AnHug, 1.8, ""},
 	GHoldHands: {"Hold hands", AnHoldHands, 3, ""}, GPat: {"Pat on the shoulder", AnPat, 1.2, ""}, GSitBeside: {"Sit beside them", AnSit, 0.5, ""},
 	GComfort: {"Comfort them", AnHug, 2.2, ""}, GKiss: {"Kiss", AnHug, 1.6, ""}, GCelebrate: {"Celebrate together", AnCheer, 1.8, "Hurrah!"},
+	GDanceWith: {"Ask them to dance", AnDance, 1, ""},
 }
 
 // the menu's shelves
@@ -99,18 +101,21 @@ var emoteTabs = []struct {
 	{"Gestures", []Gesture{GWave, GSmile, GLaugh, GNod, GShakeHead, GShrug, GBow, GSalute, GClap, GBeckon, GPoint, GCheer, GSigh, GGasp, GCoverFace, GFacepalm, GCrossArms, GConfused, GDisappointed, GSurprise, GExcited, GWink, GRude}},
 	{"Feelings", []Gesture{GCry, GSad, GAngry, GFrustrated, GAfraid, GNervous, GEmbarrassed, GRelieved, GProud, GHappy, GAffection, GGrief}},
 	{"With someone", []Gesture{GHandshake, GHighFive, GEmbrace, GHoldHands, GPat, GSitBeside, GComfort, GKiss, GCelebrate}},
-	{"Dance", []Gesture{GDance}},
+	{"Dance", []Gesture{GDance}}, // and the dances you know, and asking someone
 }
 
 func emoteName(g Gesture) string {
 	if g < NumGestures {
 		return gestureNames[g]
 	}
+	if i := int(g - NumEmotes); i >= 0 && i < len(danceStyles) {
+		return "Dance the " + danceStyles[i].Name
+	}
 	return emoteDefs[g].Name
 }
 
 // physical: done with one person, who must be willing.
-func physical(g Gesture) bool { return g >= GHandshake && g <= GCelebrate }
+func physical(g Gesture) bool { return g >= GHandshake && g <= GDanceWith }
 
 // fitsFuneral: what's seemly at a graveside.
 func fitsFuneral(g Gesture) bool {
@@ -133,10 +138,10 @@ func init() {
 	two(6, AnClap, AnCheer, AnLaugh, AnExcited)
 	two(3, AnCry, AnFear)
 	animFrames[AnShiver], AnimFPS[AnShiver] = 4, 14
-	for _, a := range []Anim{AnJig, AnCourtly, AnRound} {
+	for _, a := range []Anim{AnJig, AnCourtly, AnRound, AnStamp} {
 		animFrames[a] = 4
 	}
-	AnimFPS[AnJig], AnimFPS[AnCourtly], AnimFPS[AnRound] = 7, 2.5, 4
+	AnimFPS[AnJig], AnimFPS[AnCourtly], AnimFPS[AnRound], AnimFPS[AnStamp] = 7, 2.5, 4, 6
 }
 
 // emotePose: the body for each new movement, kept small and plain.
@@ -311,6 +316,19 @@ func emotePose(a Anim, f, dir int) (Pose, bool) {
 		p.HandL, p.HandR = [2]int{-7, -6}, [2]int{7, -6}
 		p.LegA, p.LegB = 2*(f%2), 2*((f+1)%2)
 		p.BodyDY = -(f % 2)
+	case AnStamp:
+		p.Eyes, p.Mouth = 2, 2
+		switch f {
+		case 0:
+			p.LegA = 2
+			p.HandL, p.HandR = [2]int{-1, -7}, [2]int{1, -7}
+		case 1, 3:
+			p.BodyDY = 1
+			p.HandL, p.HandR = [2]int{-4, -7}, [2]int{4, -7}
+		case 2:
+			p.LegB = 2
+			p.HandL, p.HandR = [2]int{-1, -7}, [2]int{1, -7}
+		}
 	default:
 		return p, false
 	}
@@ -565,6 +583,8 @@ func (w *World) withSomeone(p, t *Actor, g Gesture) string {
 	fn := firstName(t.Name)
 	today := w.Day() + 1
 	switch g {
+	case GDanceWith:
+		return w.DanceWith(p, t)
 	case GHandshake:
 		if r.Aff < -20 {
 			return fn + " looks at your hand and keeps theirs to themselves."
@@ -701,9 +721,21 @@ func (m *GestureMenu) Update(g *Game) bool {
 		m.l.sel, m.l.top = 0, 0
 	}
 	m.ids = append(m.ids[:0], emoteTabs[m.tab].List...)
+	if emoteTabs[m.tab].Name == "Dance" {
+		d := w.dancesOf(p)
+		for i := range danceStyles {
+			if knows(d, danceStyles[i].Key) {
+				m.ids = append(m.ids, NumEmotes+Gesture(i))
+			}
+		}
+		m.ids = append(m.ids, GDanceWith)
+	}
 	m.l.items = m.l.items[:0]
 	for _, id := range m.ids {
 		label := emoteName(id)
+		if i := int(id - NumEmotes); i >= 0 && i < len(danceStyles) {
+			label = fmt.Sprintf("%s (%.0f%%)", label, w.dancesOf(p)[danceStyles[i].Key]*100)
+		}
 		if p.P != nil && quickSlot(p.P, id) >= 0 {
 			label = fmt.Sprintf("%s  [%d]", label, quickSlot(p.P, id)+1)
 		}
@@ -746,6 +778,10 @@ func (m *GestureMenu) Update(g *Game) bool {
 func (m *GestureMenu) perform(g *Game, gs Gesture) {
 	w := g.W
 	p := w.Player
+	if i := int(gs - NumEmotes); i >= 0 && i < len(danceStyles) {
+		w.Toast(w.Dance(p, danceStyles[i].Key), 0xe0d0c0)
+		return
+	}
 	if physical(gs) {
 		t := w.gestureTarget(p)
 		if t == nil {

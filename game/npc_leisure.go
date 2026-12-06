@@ -442,7 +442,7 @@ func (w *World) planFestival(a *Actor) *Activity {
 	dance := w.Rng.Chance(0.6)
 	an := AnIdle
 	if dance {
-		an = AnDance
+		an = w.danceAnimFor(a, "festival") // a dance they know
 	}
 	act := newAct(ActFestival, "at "+w.FestivalName(), goTo(w.Over, x, y), useTick(an, HNone, 30+w.Rng.Float()*30, func(w *World, a *Actor, dm float64) {
 		a.NPC.Needs[NFun] = math.Min(100, a.NPC.Needs[NFun]+dm*0.5)

@@ -769,6 +769,7 @@ func (w *World) ambientSocial(a *Actor) {
 	n := a.NPC
 	if (w.Tick+a.ID)%20 == 0 {
 		w.ambientGesture(a)
+		w.villagersDance(a)
 	}
 	if (w.Tick+a.ID)%20 > 3 || a.Sleeping || n.Conv != nil || a.Talking != nil {
 		return

@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 152, Ongoing 4, Open 2203, Partial 1585.
+Totals: Done 155, Ongoing 4, Open 2201, Partial 1584.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4479,9 +4479,9 @@ Totals: Done 152, Ongoing 4, Open 2203, Partial 1585.
 | LIFE | 10. Social gestures | Partial | All twenty-one listed gestures, each with its own animation and effect; NPCs nod, smile, salute, clap, laugh, cheer and wave back of their own accord, but don't yet choose facepalms, shrugs and the like unprompted (TestEmotesAndTouch) |
 | LIFE | 11. Emotional expression | Partial | Crying, sadness, anger, frustration, fear, nervousness, embarrassment, relief, pride, happiness, affection and grief as restrained poses with small touches (tears, a blush, a breath); villagers cry in grief, start in fear and cheer achievements on their own; other feelings not yet shown by NPCs unprompted |
 | LIFE | 12. Physical social interactions | Done | Handshakes, high fives, embraces, holding hands, a pat on the shoulder, sitting beside someone, comforting, a kiss between willing courting or married adults, celebrating together, each with the other person's own rules and both performing it; nothing romantic with a child (TestEmotesAndTouch) |
-| LIFE | 13. Dancing | Open |  |
-| LIFE | 14. NPC reactions to dancing | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LIFE | 15. Dancing as a learnable cultural activity | Open |  |
+| LIFE | 13. Dancing | Partial | Five original dances with their own movements (reel, jig, step, lantern round, drovers' stamp); dancing alone, with a willing partner and in groups at the tavern and festivals; still to do: dances woven into weddings and holy-day ceremonies themselves (TestDancing) |
+| LIFE | 14. NPC reactions to dancing | Done | Onlookers join, smile, clap, laugh, watch, ignore, look embarrassed or ask what you're doing, by personality, knowledge, skill and setting; a free musician strikes up; not everyone reacts (TestDancing) |
+| LIFE | 15. Dancing as a learnable cultural activity | Done | Per-person dance knowledge learnt by watching, instruction (by partner or in words), festivals and practice; travellers bring the drovers' stamp and it spreads among those who dance it (TestDancing) |
 | LIFE | 16. Emotes affect real social state | Done | A nod acknowledges, a beckon brings friends, pointing directs attention to what's there, comfort eases a low, rude gestures and unwanted touches are remembered, funeral etiquette (TestEmotesAndTouch, TestGestures) |
 | LIFE | 17. Natural autonomous gestures | Done | Yawning when tired, stretching on waking, waving to acquaintances, smiling in good conversation, crying in grief, shivering in winter nights, wiping brows in the heat, starting at wolves, cheering achievements, each rate-limited (TestEmotesAndTouch) |
 | | **VOLUME III — BIOLOGICAL NEEDS AND BODILY FREEDOM** | | |
@@ -4681,7 +4681,7 @@ Totals: Done 152, Ongoing 4, Open 2203, Partial 1585.
 | LIFE | 186. Hand crafting progression test | Partial | TestFromNothingByHand: empty pack to tools, timber, shelter, fire and water without SIN; food acquisition by hand-made rod not yet driven through the fishing minigame in the test |
 | LIFE | 187. Crafting dependency test | Done | TestHandCraftingHasNoDeadEnds closes over what the land gives and hand recipes and fails on any unreachable essential or tool |
 | LIFE | 188. Emote test | Partial | Acceptance tests in TEST_REPORT.md |
-| LIFE | 189. Dancing test | Partial | Acceptance tests in TEST_REPORT.md |
+| LIFE | 189. Dancing test | Done | TestDancing: a villager starts a dance unprompted, willing people join, watchers learn, a partner teaches and remembers, a traveller's dance catches on, knowledge saved |
 | LIFE | 190. Biological needs test | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |
 | LIFE | 191. Body looting test | Partial | Acceptance tests in TEST_REPORT.md |
 | LIFE | 192. Tournament test | Partial | Acceptance tests in TEST_REPORT.md |

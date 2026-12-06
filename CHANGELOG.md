@@ -44,6 +44,12 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Dances of the valley (new)
+- The valley has its own dances, each danced differently. There's the Thistledown reel, a ring dance for festivals, and the Hob jig, quick-footed, for the Kettle of an evening. There's the Kingsbridge step, slow and stately with a bow, for weddings, and the Lantern round, solemn, for holy days. Travellers bring the drovers' stamp up the road. Everyone knows some dances and not others, and some better than others.
+- Dance one you know from the Dance shelf, or ask the person in front of you to dance. If they know one you don't, they'll show you, step by step, and they'll remember dancing with you. Ask people in words what dances they know, or ask them to teach you one by name.
+- The room reacts as people are. Some join in (the merry, those who know the dance, those who like company). Some smile, the sociable clap, a few laugh at clumsy feet, and many just watch. The shy look away embarrassed for you, and outside a gathering someone may ask what on earth you're doing. A musician who's free strikes up a tune.
+- Villagers start dances of their own at the Kettle after seven, and at festivals; festival dancers dance what they know. You learn a dance by watching, by being taught, by dancing with others and by practice, and so do they. That means a dance a traveller brings can catch on over the weeks. What everyone knows is saved.
+
 Actions and emotes (new)
 - The gesture key (B, rebindable under Controls) now opens "Actions and emotes", with shelves you page through with left and right.
   - Gestures: wave, smile, laugh, nod, shake your head, shrug, bow, salute, clap, beckon, point, cheer, sigh, gasp, cover your face, facepalm, cross your arms, look confused or disappointed, surprise, excitement, a wink and a rude gesture.

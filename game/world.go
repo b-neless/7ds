@@ -530,6 +530,7 @@ type World struct {
 	Clock          float64
 	treeSum        *treeSums // tree counts while the morning's finds are placed
 	pendingSign    *Object   // a sign just put up, waiting to be lettered
+	lastDance      float64   // when someone last started a dance
 	DayOffset      int       // calendar day the game started on
 	History        []*HistEntry
 	Realm          *Realm

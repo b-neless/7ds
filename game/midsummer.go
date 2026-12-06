@@ -202,7 +202,7 @@ func (w *World) planFireDance(a *Actor, fire *Object) *Activity {
 	if !w.Over.Walkable(int(x)/TS, int(y)/TS) {
 		return nil
 	}
-	an := AnDance
+	an := w.danceAnimFor(a, "festival")
 	if a.NPC.Role == RoleElder || w.Rng.Chance(0.3) {
 		an = AnIdle // watching the fire
 	}

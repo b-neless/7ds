@@ -1287,6 +1287,7 @@ const (
 	AnJig
 	AnCourtly
 	AnRound
+	AnStamp
 	NumAnims
 )
 

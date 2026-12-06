@@ -115,38 +115,39 @@ type PlayerData struct {
 	Spouse                                          int
 	Donated                                         int
 	Marks                                           []MapMark
-	EmoteQuick                                      []int           `json:",omitempty"` // gestures pinned to quick slots 1-4
-	Guild                                           *Membership     `json:",omitempty"`
-	Party                                           string          `json:",omitempty"`
-	PartyMissed                                     int             `json:",omitempty"`
-	Letters                                         []Letter        `json:",omitempty"`
-	Post                                            []Mail          `json:",omitempty"` // letters that have come for you
-	PostOnce                                        map[string]int  `json:",omitempty"` // what's been sent, and when
-	Drink, DrinkPeak                                float64         `json:",omitempty"` // mugs of ale in you, and the most tonight
-	Hangover                                        float64         `json:",omitempty"` // game minutes of sore head left
-	LookDay                                         int             `json:",omitempty"` // when you last changed your look (+1)
-	LookWhat                                        string          `json:",omitempty"` // "hair" or "clothes"
-	TaxDue, TaxArrears, TaxSeason                   int             `json:",omitempty"` // the hearth tax
-	TaxLate, TaxBarred                              bool            `json:",omitempty"`
-	PickedBld                                       int             `json:",omitempty"` // a door you picked tonight (building ID+1)
-	PickedUntil                                     float64         `json:",omitempty"`
-	ShrineDay                                       int             `json:",omitempty"` // last prayer at the wayside shrine (+1)
-	Snap                                            *DaySnap        `json:",omitempty"` // how things stood this morning
-	BalladDay                                       int             `json:",omitempty"` // last day you heard your own ballad (+1)
-	Treasure                                        *TreasureHunt   `json:",omitempty"` // the treasure map you're following
-	Outbox                                          []Outgoing      `json:",omitempty"` // letters you've sent, read tomorrow
-	Services                                        []Service       `json:",omitempty"` // arrangements with villagers
-	Stall                                           *PlayerStall    `json:",omitempty"` // the common stall on the square
-	Bedroll                                         *BedrollSpot    `json:",omitempty"` // where your bedroll's unrolled
-	SleptOut                                        int             `json:",omitempty"` // nights under the stars
-	Scarecrows                                      []ScarecrowSpot `json:",omitempty"` // scarecrows you've put up
-	Meal                                            *MealBuff       `json:",omitempty"` // your last proper meal
-	Blood                                           float64         `json:",omitempty"` // 0..1: how much of a fight you're wearing
-	Shifts                                          map[int]int     `json:",omitempty"` // employer ID -> day you last worked for them (+1)
-	ShiftsDone                                      int             `json:",omitempty"`
-	CrowDay                                         int             `json:",omitempty"` // crows were at your crops this day (+1; negative once you've seen)
-	FestEntered                                     int             `json:",omitempty"`
-	FestWins                                        int             `json:",omitempty"`
+	EmoteQuick                                      []int              `json:",omitempty"` // gestures pinned to quick slots 1-4
+	Dances                                          map[string]float64 `json:",omitempty"` // dances you know, and how well
+	Guild                                           *Membership        `json:",omitempty"`
+	Party                                           string             `json:",omitempty"`
+	PartyMissed                                     int                `json:",omitempty"`
+	Letters                                         []Letter           `json:",omitempty"`
+	Post                                            []Mail             `json:",omitempty"` // letters that have come for you
+	PostOnce                                        map[string]int     `json:",omitempty"` // what's been sent, and when
+	Drink, DrinkPeak                                float64            `json:",omitempty"` // mugs of ale in you, and the most tonight
+	Hangover                                        float64            `json:",omitempty"` // game minutes of sore head left
+	LookDay                                         int                `json:",omitempty"` // when you last changed your look (+1)
+	LookWhat                                        string             `json:",omitempty"` // "hair" or "clothes"
+	TaxDue, TaxArrears, TaxSeason                   int                `json:",omitempty"` // the hearth tax
+	TaxLate, TaxBarred                              bool               `json:",omitempty"`
+	PickedBld                                       int                `json:",omitempty"` // a door you picked tonight (building ID+1)
+	PickedUntil                                     float64            `json:",omitempty"`
+	ShrineDay                                       int                `json:",omitempty"` // last prayer at the wayside shrine (+1)
+	Snap                                            *DaySnap           `json:",omitempty"` // how things stood this morning
+	BalladDay                                       int                `json:",omitempty"` // last day you heard your own ballad (+1)
+	Treasure                                        *TreasureHunt      `json:",omitempty"` // the treasure map you're following
+	Outbox                                          []Outgoing         `json:",omitempty"` // letters you've sent, read tomorrow
+	Services                                        []Service          `json:",omitempty"` // arrangements with villagers
+	Stall                                           *PlayerStall       `json:",omitempty"` // the common stall on the square
+	Bedroll                                         *BedrollSpot       `json:",omitempty"` // where your bedroll's unrolled
+	SleptOut                                        int                `json:",omitempty"` // nights under the stars
+	Scarecrows                                      []ScarecrowSpot    `json:",omitempty"` // scarecrows you've put up
+	Meal                                            *MealBuff          `json:",omitempty"` // your last proper meal
+	Blood                                           float64            `json:",omitempty"` // 0..1: how much of a fight you're wearing
+	Shifts                                          map[int]int        `json:",omitempty"` // employer ID -> day you last worked for them (+1)
+	ShiftsDone                                      int                `json:",omitempty"`
+	CrowDay                                         int                `json:",omitempty"` // crows were at your crops this day (+1; negative once you've seen)
+	FestEntered                                     int                `json:",omitempty"`
+	FestWins                                        int                `json:",omitempty"`
 	PowerCD, PowerT, Ward                           float64
 	Start                                           int // how this life began (StartNames)
 	Deeds                                           map[string]int

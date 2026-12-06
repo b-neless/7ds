@@ -389,6 +389,9 @@ func (w *World) converseCore(npc *Actor, said string) (string, string) {
 	if news := w.meetingNews(npc); news != "" {
 		return say(news) // first, about the meeting
 	}
+	if u.any("dance", "dances", "dancing") || mentionedDance(u) != nil {
+		return say(w.danceTalk(npc, u))
+	}
 	if u.any("teach me your gift", "your gift", "teach me that gift", "teach me your power", "share your gift") {
 		return say(w.giftLesson(npc))
 	}
