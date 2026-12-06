@@ -424,50 +424,51 @@ type Spot struct {
 }
 
 type Object struct {
-	ID        int
-	Kind      ObjKind
-	Map       *Map
-	X, Y      float64
-	TX, TY    int
-	TW, TH    int
-	Art       *Art
-	Over      *Img // drawn over occupants (bed blanket, chair back)
-	OverY     int
-	Flat      bool
-	Bld       int
-	Placed    bool   // the player's furniture
-	Infirmary bool   // a sick bed the village raised
-	hay       bool   // a tuft of the hay meadow: its state comes from the date
-	dwell     int    // part of a dwelling out in the country (rebuilt from its record)
-	site      int    // a building site's board (construct.go)
-	raised    bool   // part of a building put up during the story (rebuilt on load)
-	Planted   bool   // a crop someone sowed (not part of Gil's field)
-	Fed       bool   // a crop with compost dug in round it
-	Foul      bool   // a brewing barrel with the lees still in it
-	Kit       ItemID // what it packs back into
-	PlacedDir int
-	Owner     *Actor
-	Spots     []*Spot
-	Lit       bool
-	HP        float64
-	MaxHP     float64
-	Growth    float64
-	Stage     int
-	Var       int
-	Items     map[ItemID]int
-	Light     float64
-	LightC    uint32
-	Hidden    bool
-	Respawn   float64
-	Table     *Object
-	Anim      float64
-	AnimRate  float64
-	HitT      float64
-	Name      string
-	Portal    *Portal
-	Life      float64
-	SortDY    float64
-	Steam     bool
+	ID         int
+	Kind       ObjKind
+	Map        *Map
+	X, Y       float64
+	TX, TY     int
+	TW, TH     int
+	Art        *Art
+	Over       *Img // drawn over occupants (bed blanket, chair back)
+	OverY      int
+	Flat       bool
+	Bld        int
+	Placed     bool   // the player's furniture
+	Infirmary  bool   // a sick bed the village raised
+	Recovering bool   // a friend is bringing these remains' things home (remains_recover.go)
+	hay        bool   // a tuft of the hay meadow: its state comes from the date
+	dwell      int    // part of a dwelling out in the country (rebuilt from its record)
+	site       int    // a building site's board (construct.go)
+	raised     bool   // part of a building put up during the story (rebuilt on load)
+	Planted    bool   // a crop someone sowed (not part of Gil's field)
+	Fed        bool   // a crop with compost dug in round it
+	Foul       bool   // a brewing barrel with the lees still in it
+	Kit        ItemID // what it packs back into
+	PlacedDir  int
+	Owner      *Actor
+	Spots      []*Spot
+	Lit        bool
+	HP         float64
+	MaxHP      float64
+	Growth     float64
+	Stage      int
+	Var        int
+	Items      map[ItemID]int
+	Light      float64
+	LightC     uint32
+	Hidden     bool
+	Respawn    float64
+	Table      *Object
+	Anim       float64
+	AnimRate   float64
+	HitT       float64
+	Name       string
+	Portal     *Portal
+	Life       float64
+	SortDY     float64
+	Steam      bool
 }
 
 func (o *Object) Label() string {

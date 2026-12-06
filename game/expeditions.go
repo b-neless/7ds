@@ -842,6 +842,8 @@ func (w *World) expeditionHome(x *Expedition) {
 			}
 		}
 		switch {
+		case h >= 0.26 && h < 0.36 && w.lifeAfterAbroad(x, m, a, loved, h):
+			// married abroad, or a new trade there (exp_lives.go)
 		case h < 0.12 && loved != nil:
 			m.Stays, m.Fate = loved.Name, "settled in "+loved.Name
 		case h < 0.2 && camp != nil && len(camp.Built) >= 2:

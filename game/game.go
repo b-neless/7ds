@@ -355,6 +355,7 @@ func (w *World) Step(dt float64) {
 	if int(w.Hour()) != hour {
 		w.dressForWeather()
 		w.guestDay()
+		w.recoveryHour() // a friend goes for the fallen's things (remains_recover.go)
 	}
 	if int(w.Hour()) != hour && int(w.Hour()) == 9 {
 		w.happeningsDay()

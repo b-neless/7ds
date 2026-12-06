@@ -863,6 +863,9 @@ func (w *World) townOptions(g *Game, add func(string, func(*Game) bool), m *Jour
 			add("Call on "+a.Name, func(g *Game) bool {
 				a.NPC.R(p.ID).Aff = math.Min(100, a.NPC.R(p.ID).Aff+5)
 				m.msg = fmt.Sprintf("%s is glad to see you, and sits you down with something to drink. \"You came! How was the road?\"", firstName(a.Name))
+				if l := w.metAbroadLine(a); l != "" {
+					m.msg += " " + l
+				}
 				return false
 			})
 		}
