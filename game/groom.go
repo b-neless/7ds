@@ -139,6 +139,7 @@ func (g *Game) TakeBath(keeper *Actor) string {
 	g.SkipTime(w.Clock+40, "You soak until the water goes cold...", func() {
 		pd := p.P
 		pd.Needs.Hygiene = 100
+		pd.cleanClothes()
 		pd.Needs.Warmth = 100
 		pd.Blood = 0
 		pd.Hangover = math.Max(0, pd.Hangover-90)

@@ -27,10 +27,11 @@ const (
 	CrimeResist
 	CrimeKidnap
 	CrimeMurder
+	CrimeNuisance
 )
 
-var CrimeNames = []string{"theft", "trespassing", "assault", "vandalism", "resisting arrest", "kidnapping", "murder"}
-var crimeSeverity = []float64{0.8, 0.5, 1.6, 0.6, 1.5, 2.6, 4.5}
+var CrimeNames = []string{"theft", "trespassing", "assault", "vandalism", "resisting arrest", "kidnapping", "murder", "public nuisance"}
+var crimeSeverity = []float64{0.8, 0.5, 1.6, 0.6, 1.5, 2.6, 4.5, 0.4}
 
 type CrimeState struct {
 	Level      float64
@@ -69,7 +70,7 @@ func (w *World) CrimeEvent(p *Actor, kind CrimeKind, obj *Object, victim *Actor)
 	if obj != nil && obj.Kind == OCrop {
 		victim = w.ByName["Gil Barrow"]
 	}
-	evk := map[CrimeKind]EvKind{CrimeTheft: EvTheft, CrimeAssault: EvAssault, CrimeVandal: EvVandal, CrimeTrespass: EvTheft, CrimeResist: EvAssault, CrimeKidnap: EvKidnap, CrimeMurder: EvMurder}[kind]
+	evk := map[CrimeKind]EvKind{CrimeTheft: EvTheft, CrimeAssault: EvAssault, CrimeVandal: EvVandal, CrimeTrespass: EvTheft, CrimeResist: EvAssault, CrimeKidnap: EvKidnap, CrimeMurder: EvMurder, CrimeNuisance: EvVandal}[kind]
 	ev := w.NewEvent(evk, p, victim, w.placeName(p.X, p.Y), crimeSeverity[kind]*0.6, true)
 	w.Crime.Offences++
 	w.Say("Crime: %s by %s", CrimeNames[kind], p.Name)

@@ -171,7 +171,7 @@ func (g *Game) drawHUD(fb *Img) {
 	if d := pd.drinkStatus(); d != "" {
 		st = append(st, d)
 	}
-	if r := pd.reliefStatus(); r != "" && w.Survival > 0 {
+	if r := pd.bodyStatus(); r != "" && w.Survival > 0 {
 		st = append(st, r)
 	}
 	if p.Hauling != nil || p.CarryingActor != nil {

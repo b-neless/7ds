@@ -47,6 +47,7 @@ func paintWashIcon(m *Img, id ItemID) bool {
 func (w *World) WashUp(a *Actor) string {
 	pd := a.P
 	pd.Needs.Hygiene = math.Min(100, pd.Needs.Hygiene+45)
+	pd.cleanClothes()
 	pd.washBlood(0.6)
 	a.PlayAnim(AnFarm, HNone, 1.2)
 	w.Sound("splash", a)
@@ -61,6 +62,7 @@ func (g *Game) HomeBath() string {
 	g.SkipTime(w.Clock+homeBathMinutes, "You heat the water and soak...", func() {
 		pd := p.P
 		pd.Needs.Hygiene = 100
+		pd.cleanClothes()
 		pd.Needs.Warmth = 100
 		pd.Blood = 0
 		pd.Hangover = math.Max(0, pd.Hangover-60)

@@ -151,6 +151,16 @@ func addMark(p *PlayerData, mapID string, tx, ty int, note string) {
 // campAction: the prompt for a camp piece.
 func (w *World) campAction(a *Actor, o *Object) (string, bool) {
 	switch o.Kind {
+	case OBed:
+		if o.Foul && (o.Owner == a || w.mayUseBed(a, o)) {
+			return "Change the fouled bedding", true
+		}
+		return "", false
+	}
+	if scrubbable(o) {
+		return "Scrub it clean (fouled)", true
+	}
+	switch o.Kind {
 	case OFireRing:
 		if w.ringLit(o) {
 			return "", true
@@ -183,12 +193,24 @@ func (w *World) campAction(a *Actor, o *Object) (string, bool) {
 		}
 	case OBarkBox:
 		return "Open the bark box", true
+	case OMuck:
+		return "Muck out the heap", true
 	}
 	return "", false
 }
 
 // campUse: using a camp piece. The string is a message or a menu name.
 func (w *World) campUse(a *Actor, o *Object) (string, bool) {
+	switch o.Kind {
+	case OBed:
+		if o.Foul && (o.Owner == a || w.mayUseBed(a, o)) {
+			return w.ChangeBedding(a, o), true
+		}
+		return "", false
+	}
+	if scrubbable(o) {
+		return w.ScrubClean(a, o), true
+	}
 	switch o.Kind {
 	case OFireRing:
 		return w.LightRing(a, o), true
@@ -212,6 +234,8 @@ func (w *World) campUse(a *Actor, o *Object) (string, bool) {
 		return w.ShoulderBundle(a, o), true
 	case OBarkBox:
 		return "container", true
+	case OMuck:
+		return w.MuckOut(a, o), true
 	}
 	return "", false
 }

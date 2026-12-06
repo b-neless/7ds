@@ -65,6 +65,8 @@ const (
 	GKiss
 	GCelebrate
 	GDanceWith
+	GRelieve
+	GFoul
 	NumEmotes
 )
 
@@ -91,6 +93,8 @@ var emoteDefs = map[Gesture]emoteDef{
 	GHoldHands: {"Hold hands", AnHoldHands, 3, ""}, GPat: {"Pat on the shoulder", AnPat, 1.2, ""}, GSitBeside: {"Sit beside them", AnSit, 0.5, ""},
 	GComfort: {"Comfort them", AnHug, 2.2, ""}, GKiss: {"Kiss", AnHug, 1.6, ""}, GCelebrate: {"Celebrate together", AnCheer, 1.8, "Hurrah!"},
 	GDanceWith: {"Ask them to dance", AnDance, 1, ""},
+	GRelieve:   {"Relieve yourself here", AnIdle, 1, ""},
+	GFoul:      {"Foul what's in front of you (vile)", AnIdle, 1, ""},
 }
 
 // the menu's shelves
@@ -102,6 +106,7 @@ var emoteTabs = []struct {
 	{"Feelings", []Gesture{GCry, GSad, GAngry, GFrustrated, GAfraid, GNervous, GEmbarrassed, GRelieved, GProud, GHappy, GAffection, GGrief}},
 	{"With someone", []Gesture{GHandshake, GHighFive, GEmbrace, GHoldHands, GPat, GSitBeside, GComfort, GKiss, GCelebrate}},
 	{"Dance", []Gesture{GDance}}, // and the dances you know, and asking someone
+	{"Body", []Gesture{GRelieve, GFoul}},
 }
 
 func emoteName(g Gesture) string {
@@ -780,6 +785,14 @@ func (m *GestureMenu) perform(g *Game, gs Gesture) {
 	p := w.Player
 	if i := int(gs - NumEmotes); i >= 0 && i < len(danceStyles) {
 		w.Toast(w.Dance(p, danceStyles[i].Key), 0xe0d0c0)
+		return
+	}
+	if gs == GRelieve {
+		w.Toast(w.RelieveHere(p), 0xe0d0b0)
+		return
+	}
+	if gs == GFoul {
+		w.Toast(w.FoulTarget(p), 0xffb0a0)
 		return
 	}
 	if physical(gs) {

@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 155, Ongoing 4, Open 2201, Partial 1584.
+Totals: Done 163, Ongoing 4, Open 2194, Partial 1583.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4485,17 +4485,17 @@ Totals: Done 155, Ongoing 4, Open 2201, Partial 1584.
 | LIFE | 16. Emotes affect real social state | Done | A nod acknowledges, a beckon brings friends, pointing directs attention to what's there, comfort eases a low, rude gestures and unwanted touches are remembered, funeral etiquette (TestEmotesAndTouch, TestGestures) |
 | LIFE | 17. Natural autonomous gestures | Done | Yawning when tired, stretching on waking, waving to acquaintances, smiling in good conversation, crying in grief, shivering in winter nights, wiping brows in the heat, starting at wolves, cheering achievements, each rate-limited (TestEmotesAndTouch) |
 | | **VOLUME III — BIOLOGICAL NEEDS AND BODILY FREEDOM** | | |
-| LIFE | 18. Complete biological needs | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |
-| LIFE | 19. Voluntary biological actions | Open |  |
-| LIFE | 20. Inappropriate locations | Open |  |
-| LIFE | 21. Inappropriate targeting | Open |  |
-| LIFE | 22. Different cultural expectations | Open |  |
-| LIFE | 23. NPC privacy | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| LIFE | 24. Biological accidents | Open |  |
-| LIFE | 25. Hygiene consequences | Partial | Hygiene, baths, washstand, laundry lines, barber |
-| LIFE | 26. Cleaning after accidents | Open |  |
-| LIFE | 27. Animals and biological needs | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| LIFE | 28. Gameplay balancing | Open |  |
+| LIFE | 18. Complete biological needs | Partial | Hunger, thirst, fatigue, bladder, bowels, hygiene, warmth and comfort for the player; villagers have hunger, energy, comfort and the privy, but not thirst, hygiene or temperature of their own yet |
+| LIFE | 19. Voluntary biological actions | Done | Relieve yourself where you choose (Body shelf): privies, chamber pots in your own room or house, the wild, or anywhere else with consequences (TestBodilyNeeds) |
+| LIFE | 20. Inappropriate locations | Done | Streets, gardens, homes, shops and the tavern are judged by onlookers in sight, by personality and role: looking away, disgust, anger, children, householders demanding an apology, Wardens charging a public nuisance; water and floors fouled (TestBodilyNeeds) |
+| LIFE | 21. Inappropriate targeting | Done | Abstract, unshown fouling of people (assault, trust lost, remembered, they go to wash), animals (kicks, bites, fear, trust lost) and things (scrubbing needed, food spoilt, wells unfit); never humorous (TestFoulingAndMuck) |
+| LIFE | 22. Different cultural expectations | Partial | Realm settlements' sanitation follows their size and wealth (pits, privies, drains, bathhouses); the valley's customs are kept by its people; visited towns' customs aren't yet enforced on the player |
+| LIFE | 23. NPC privacy | Partial | Villagers go to the nearest privy, or out of sight in the woods, and never the street; urgency, illness and age matter; modesty and familiarity not modelled separately |
+| LIFE | 24. Biological accidents | Done | After ninety minutes at bursting point, or for the old and ill rarely; onlookers respond with help, awkwardness or distaste (TestBodilyNeeds) |
+| LIFE | 25. Hygiene consequences | Done | Personal cleanliness, soiled clothes, fouled floors and bedding, smell through hygiene, and people's reactions |
+| LIFE | 26. Cleaning after accidents | Partial | Clothes washed at a well, washstand, bath or river; bedding made up fresh or washed with water; floors swept; fouled things scrubbed; villagers don't yet wash their own clothes after accidents |
+| LIFE | 27. Animals and biological needs | Done | Horses, goats, sheep and hens leave muck that piles up (saved); the farmer mucks out and feeds his fields; the player mucks out into manure for crops (TestFoulingAndMuck) |
+| LIFE | 28. Gameplay balancing | Done | Bodily needs setting: off, gentle, normal or frequent, for player and villagers alike; warnings well ahead; accidents only after long neglect |
 | | **VOLUME IV — BODIES, LOOTING AND PERSONAL POSSESSIONS** | | |
 | LIFE | 29. Persistent deceased individuals | Partial | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | LIFE | 30. Inspecting bodies | Open |  |
@@ -4682,7 +4682,7 @@ Totals: Done 155, Ongoing 4, Open 2201, Partial 1584.
 | LIFE | 187. Crafting dependency test | Done | TestHandCraftingHasNoDeadEnds closes over what the land gives and hand recipes and fails on any unreachable essential or tool |
 | LIFE | 188. Emote test | Partial | Acceptance tests in TEST_REPORT.md |
 | LIFE | 189. Dancing test | Done | TestDancing: a villager starts a dance unprompted, willing people join, watchers learn, a partner teaches and remembers, a traveller's dance catches on, knowledge saved |
-| LIFE | 190. Biological needs test | Partial | Survival needs (hunger, thirst, energy, hygiene), heat |
+| LIFE | 190. Biological needs test | Done | TestBodilyNeeds and TestFoulingAndMuck: privies, chamber pots, the wild, wrong places with real reactions, accidents and cleaning, fouling, muck |
 | LIFE | 191. Body looting test | Partial | Acceptance tests in TEST_REPORT.md |
 | LIFE | 192. Tournament test | Partial | Acceptance tests in TEST_REPORT.md |
 | LIFE | 193. Colosseum test | Partial | Acceptance tests in TEST_REPORT.md |

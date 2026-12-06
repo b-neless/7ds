@@ -200,6 +200,7 @@ func (w *World) updateNeeds(a *Actor, dm float64) {
 		act = n.Act.Kind
 	}
 	n.Needs[NHunger] -= dm * 0.11 * (1 - 0.35*n.Low) // a low mood takes the appetite
+	w.npcReliefTick(a, dm)
 	if asleep {
 		n.Needs[NHunger] += dm * 0.06
 		n.Needs[NEnergy] += dm * 0.22 * (1 - 0.3*n.Low) // and the sleep is poorer
@@ -352,6 +353,8 @@ func (w *World) chooseActivity(a *Actor) {
 		act = w.planSleep(a)
 	case n.Needs[NHunger] < 20 && blk != ActSleep:
 		act = w.planEat(a)
+	case w.wantsPrivy(a) && blk != ActSleep:
+		act = w.planPrivy(a)
 	}
 	if act == nil {
 		if c := w.activeCeremonyFor(a); c != nil {

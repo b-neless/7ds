@@ -63,12 +63,14 @@ func (w *World) updatePlayerNeeds(a *Actor, dm float64) {
 		n.Energy = math.Max(0, n.Energy-energyPerHour*h*k)
 	}
 	w.reliefTick(a, h)
+	w.bowelTick(a, h)
 	hyg := hygienePerHour
 	if a.Running || a.Cb.AtkT > 0 {
 		hyg *= 2
 	}
 	if a.Swimming {
 		n.Hygiene = math.Min(100, n.Hygiene+40*dm/60) // a dip in the river
+		p.cleanClothes()
 		p.washBlood(dm / 3)
 	} else if w.Weather.Raining() && !a.Map.Indoor && w.BuildingAt(a.Map, a.X, a.Y) == nil {
 		n.Hygiene = math.Min(100, n.Hygiene+6*dm/60)

@@ -37,6 +37,8 @@ type Settings struct {
 	Classic2D     bool // the old flat renderer, for very slow machines
 	Trees3D       bool // low-poly trees instead of painted ones
 	SimpleFishing bool // strike and reel automatically, by the odds
+	BodyPace      int  // how often bodily needs come up (BodyPaceNames)
+	BodyPaceSet   bool
 	Bind          [e.NumActions][]int
 	path          string
 }

@@ -97,10 +97,14 @@ type PlayerData struct {
 	Fame                                            map[string]float64
 	Lore                                            map[string]bool
 	Skills                                          map[string]float64
-	Sick                                            *Illness           `json:",omitempty"`
-	FluxAt                                          float64            `json:",omitempty"` // bad water you drank tells at this clock
-	CanUsed                                         int                `json:",omitempty"` // waterings gone from the can since it was last filled
-	Relief                                          float64            `json:",omitempty"` // how much you need a privy (0..100)
+	Sick                                            *Illness `json:",omitempty"`
+	FluxAt                                          float64  `json:",omitempty"` // bad water you drank tells at this clock
+	CanUsed                                         int      `json:",omitempty"` // waterings gone from the can since it was last filled
+	Relief                                          float64  `json:",omitempty"` // how much you need a privy (0..100)
+	Bowel                                           float64  `json:",omitempty"` // the other need (0..100)
+	Soiled                                          bool     `json:",omitempty"` // clothes that want washing after an accident
+	warnBowel, warnBowel2                           bool
+	burstT                                          float64            // minutes held at bursting point
 	Langs                                           map[string]float64 `json:",omitempty"` // other tongues, how well (0..1)
 	Truthsense                                      float64            `json:",omitempty"` // the gift, and how practised (0: none)
 	Gift                                            int                `json:",omitempty"` // magical gift: 0 strong, 1 modest, 2 faint, 3 none
@@ -566,7 +570,7 @@ func (w *World) FindInteract(a *Actor) *Interactable {
 			best = &Interactable{Label: w.waterLabel(a), Drink: true, X: x, Y: y}
 		}
 	}
-	if best == nil && a.P != nil && a.P.Relief >= reliefSoon && a.Map == w.Over && w.Survival > 0 {
+	if best == nil && a.P != nil && (a.P.Relief >= reliefSoon || a.P.Bowel >= bowelSoon) && a.Map == w.Over && w.Survival > 0 {
 		if tx, ty := a.TileXY(); treesNear(w, a.Map, tx, ty, 2) > 0 {
 			best = &Interactable{Label: "Step behind the trees", Aside: true, X: a.X, Y: a.Y}
 		}
@@ -884,6 +888,9 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 			w.Toast("You fill the watering can.", 0xa0d0ff)
 		}
 		p.Needs.Hygiene = math.Min(100, p.Needs.Hygiene+45)
+		if p.cleanClothes() {
+			w.Toast("You scrub your clothes through at the trough. Clean again.", 0xa0d0ff)
+		}
 		p.washBlood(0.6)
 		w.Emit(a.Map, PSplash, o.X, o.Y-30, 10, 6, 0xa0d0ff)
 		if w.hot() {

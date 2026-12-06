@@ -44,6 +44,20 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+The body's needs, and choosing where (new)
+- There are two needs now: the bladder, which comes on sooner after drink, and the bowels, after a meal. The flux makes the second much worse.
+- You choose where to see to them, from the Body shelf of the Actions menu, or the privy and "Step behind the trees" as before.
+  - The right places are quiet about it: a privy, the chamber pot in your own room or house, or out in the wild with cover and nobody in sight.
+  - Anywhere else, people react to what they actually see, as they are. The shy look away, the hot-tempered are disgusted and angry, and children squeal. A householder demands an apology and remembers it. A Warden calls it a public nuisance, and so does the gossip. By the water it fouls the water downstream for days, and indoors it fouls the floor until it's cleaned.
+- Hold on at bursting point for an hour and a half and there's an accident. It's rare, and it never happens without warning. Your clothes then want washing (at a well, a washstand, a bath or in the river). Fouled bedding must be made up with fresh cloth or a blanket, or washed through with a flask of water. Friends nearby are kind about it, and others awkward or put off.
+- It's possible to foul a person, an animal or someone's things on purpose. It's never shown and never treated as funny.
+  - A person is disgusted and furious, goes to wash, trusts you far less, remembers it, and the Wardens call it assault.
+  - A horse kicks and bolts, a dog bites, and the rest shy away and trust you less.
+  - Things must be scrubbed clean with a flask of water. A fouled well isn't fit to drink from, and food in a fouled store is spoilt.
+- Villagers have the same needs and go to the privy, never the street. The old and the ill occasionally don't make it, and the people round them help or look politely away.
+- Animals leave muck where they keep: horses, goats, sheep and hens. It builds into heaps that keep across a save. Gil mucks out round the farm and digs it into his fields. You can muck out a heap with a spade or a shovel and dig the manure in round your own crops.
+- Settings, Survival, Bodily needs sets how often all this comes up (off, gentle, normal or frequent).
+
 Dances of the valley (new)
 - The valley has its own dances, each danced differently. There's the Thistledown reel, a ring dance for festivals, and the Hob jig, quick-footed, for the Kettle of an evening. There's the Kingsbridge step, slow and stately with a bow, for weddings, and the Lantern round, solemn, for holy days. Travellers bring the drovers' stamp up the road. Everyone knows some dances and not others, and some better than others.
 - Dance one you know from the Dance shelf, or ask the person in front of you to dance. If they know one you don't, they'll show you, step by step, and they'll remember dancing with you. Ask people in words what dances they know, or ask them to teach you one by name.

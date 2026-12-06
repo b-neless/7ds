@@ -219,6 +219,11 @@ func (g *Game) Update() {
 	} else {
 		w.Survival = 1
 	}
+	if g.Set.BodyPaceSet {
+		w.BodyPace = g.Set.BodyPace
+	} else {
+		w.BodyPace = 2
+	}
 	w.Density = densityFor(g.Set.Population)
 	bigText = g.Set.TextScale >= 2
 	if w.Admin == nil {
@@ -1112,6 +1117,9 @@ func (g *Game) UseItem(id ItemID) {
 			g.UI.open(&ContainerMenu{Obj: o})
 		}
 		return
+	case id == IManure:
+		w.Toast(w.Manure(a), 0xd0e8a0)
+		return
 	case id == IBroom:
 		w.Toast(w.Sweep(a), 0xd8c8a0)
 		return
@@ -1192,6 +1200,7 @@ func (g *Game) UseItem(id ItemID) {
 		a.Inv.Take(id, 1)
 		a.P.eat(it)
 		a.P.drankFor(it)
+		w.ateFor(a.P, it)
 		a.P.soothe(id)
 		w.drankFrom(a, id)
 		if a.P.Sick != nil && (id == IPotion || id == IHerb) {

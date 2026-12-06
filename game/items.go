@@ -312,6 +312,7 @@ const (
 	IDriedFish
 	IJerky
 	IBroom
+	IManure
 	NumItems
 )
 

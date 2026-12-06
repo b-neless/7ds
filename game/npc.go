@@ -286,6 +286,7 @@ type NPCLife struct {
 	KissDay     int                `json:",omitempty"` // a kiss (+1)
 	StretchDay  int                `json:",omitempty"` // stretched on waking (+1)
 	DancedDay   int                `json:",omitempty"` // danced with the player (+1)
+	Relief      float64            `json:",omitempty"` // their need of the privy (0..100)
 	Dances      map[string]float64 `json:",omitempty"` // dances they know, and how well (0..1)
 }
 

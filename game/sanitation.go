@@ -42,6 +42,7 @@ func (w *World) reliefTick(a *Actor, h float64) {
 	if a.Sleeping {
 		rate = 2
 	}
+	rate *= w.bodyPace()
 	p.Relief = math.Min(100, p.Relief+rate*h)
 	switch {
 	case p.Relief >= reliefUrgent && !p.warnRelief2:
@@ -90,10 +91,10 @@ func (w *World) UsePrivy(a *Actor, o *Object) string {
 	if a.P == nil {
 		return ""
 	}
-	if a.P.Relief < 15 {
+	if a.P.Relief < 15 && a.P.Bowel < 15 {
 		return "You don't need it just now."
 	}
-	a.P.relieved()
+	a.P.relievedAll()
 	a.P.Needs.Hygiene = math.Max(0, a.P.Needs.Hygiene-3)
 	w.Sound("door", a)
 	return "You use the privy. A wash at the well wouldn't go amiss."
@@ -135,7 +136,7 @@ func (w *World) StepAside(a *Actor) string {
 	if ok, why := w.wildReliefOK(a); !ok {
 		return why
 	}
-	a.P.relieved()
+	a.P.relievedAll()
 	a.P.Needs.Hygiene = math.Max(0, a.P.Needs.Hygiene-6)
 	return "You step behind the trees for a moment, well away from the path and the water."
 }

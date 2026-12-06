@@ -33,6 +33,10 @@ func init() {
 
 // waterRisk: the chance a drink from this water gives you the flux.
 func (w *World) waterRisk(m *Map, tx, ty int) float64 {
+	return math.Min(0.6, w.baseWaterRisk(m, tx, ty)+w.fouledRisk(m, tx, ty))
+}
+
+func (w *World) baseWaterRisk(m *Map, tx, ty int) float64 {
 	if m.pond != nil && m.pond[ty*m.W+tx] {
 		if p := w.pondAt(m, tx, ty); p != nil && p.Quality < 0.5 {
 			return 0.35

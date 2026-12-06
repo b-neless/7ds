@@ -90,7 +90,7 @@ func resetWorldCaches() {
 
 func GenerateWorld(seed uint64) *World {
 	resetWorldCaches()
-	w := &World{Seed: seed, Rng: e.NewRand(seed), ByName: map[string]*Actor{}, DayLen: 24 * 60}
+	w := &World{Seed: seed, Rng: e.NewRand(seed), ByName: map[string]*Actor{}, DayLen: 24 * 60, BodyPace: 2}
 	w.Weather = NewWeather()
 	w.Crime = &CrimeState{}
 	w.Admin = &AdminState{}

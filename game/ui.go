@@ -1146,7 +1146,7 @@ var settingCats = []struct {
 	{"Audio", []int{4, 5, 6, 7, 17}},
 	{"Interface", []int{10, 11, 21, 18}},
 	{"Gameplay", []int{13, 19, 20, 24}},
-	{"Survival", []int{15}},
+	{"Survival", []int{15, 25}},
 	{"Simulation", []int{12, 22}},
 }
 
@@ -1175,6 +1175,7 @@ var settingDesc = map[int]string{
 	21: "Large text for speech, conversation, books, captions and notices.",
 	22: "How full the valley tends to be: settlers arrive or people move away.",
 	23: "Low-poly 3D trees instead of painted ones.",
+	25: "How often you need a privy: off, gentle, normal or frequent. Off never asks it of you; villagers follow the same pace.",
 	24: "Strike and reel: strike when the float goes under, then reel and ease off as the fish runs. Simple: bites are struck and fish played for you, by the odds.",
 }
 
@@ -1223,6 +1224,7 @@ func (m *SettingsMenu) Update(g *Game) bool {
 		"Village population: " + PopNames[min(max(s.Population, 0), 2)],
 		"3D trees: " + onoff(s.Trees3D),
 		"Fishing: " + map[bool]string{true: "Simple (struck and reeled for you)", false: "Strike and reel"}[s.SimpleFishing],
+		"Bodily needs: " + BodyPaceNames[bodyPaceSetting(s)],
 		"Back",
 	}
 	// split "Label: value" for the designed rows; show only this tab's rows
@@ -1354,6 +1356,12 @@ func (m *SettingsMenu) Update(g *Game) bool {
 			s.Trees3D = !s.Trees3D
 		case 24:
 			s.SimpleFishing = !s.SimpleFishing
+		case 25:
+			s.BodyPace = (bodyPaceSetting(s) + d + 4) % 4
+			s.BodyPaceSet = true
+			if g.State == StPlay {
+				g.W.BodyPace = s.BodyPace
+			}
 		case 22:
 			// cycle Quiet <- Normal -> Bustling
 			order := []int{2, 0, 1}
@@ -2653,7 +2661,7 @@ func (m *SleepMenu) Update(g *Game) bool {
 			if roll {
 				w.Toast(w.wakeOnBedroll(a, m.Bed, c == 0)+" "+WeekDays[w.WeekDay()]+", "+w.DateString()+".", 0xffe0a0)
 			} else {
-				a.P.relieved() // the chamber pot under the bed
+				a.P.relievedAll() // the chamber pot under the bed
 				w.Toast("You wake up rested. "+WeekDays[w.WeekDay()]+", "+w.DateString()+".", 0xffe0a0)
 			}
 			if a.P.RentDays > 0 && c == 0 {

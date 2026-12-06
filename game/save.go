@@ -130,6 +130,8 @@ type SaveData struct {
 	Pets        []PetSave              `json:",omitempty"`
 	Cases       []*Case                `json:",omitempty"`
 	Boats       []BoatSave             `json:",omitempty"`
+	FouledWater []FouledSpot           `json:",omitempty"`
+	Muck        []MuckSave             `json:",omitempty"`
 	Carts       []CartSave             `json:",omitempty"`
 	Plots       []PlotSave             `json:",omitempty"`
 	Ceremonies  []*Ceremony            `json:",omitempty"`
@@ -254,6 +256,10 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Pets, sd.PetsSaved = w.savePets(), true
 	sd.Cases = w.Cases
 	sd.Boats, sd.BoatsSaved = w.saveBoats(), true
+	sd.FouledWater = w.fouledWater
+	for c, v := range w.Muck {
+		sd.Muck = append(sd.Muck, MuckSave{X: c[0], Y: c[1], N: v})
+	}
 	sd.Carts, sd.CartsSaved = w.saveCarts(), true
 	sd.Plots = w.savePlots()
 	sd.Ceremonies = w.Ceremonies
@@ -634,6 +640,12 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.Cases = sd.Cases
 	if sd.BoatsSaved {
 		w.loadBoats(sd.Boats)
+		w.fouledWater = sd.FouledWater
+		w.Muck = map[[2]int]float64{}
+		for _, ms := range sd.Muck {
+			w.Muck[[2]int{ms.X, ms.Y}] = ms.N
+		}
+		w.syncMuckHeaps()
 	}
 	if sd.CartsSaved {
 		w.loadCarts(sd.Carts)
