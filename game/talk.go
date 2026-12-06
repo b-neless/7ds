@@ -328,6 +328,28 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	if ballInPack(p) {
 		add("Play catch", func() string { return w.PlayCatch(npc) })
 	}
+	if r.Aff >= 10 && n.Role != RoleChild {
+		add("Lend them something", func() string {
+			g.UI.open(&LendMenu{NPC: npc})
+			return ""
+		})
+		add("Ask to borrow something", func() string { return w.BorrowFrom(p, npc, 5) })
+	}
+	for _, l := range w.Loans {
+		if !l.Done && l.Borrower == p.ID && l.Lender == npc.ID {
+			add("Give back what you borrowed", func() string { return w.ReturnLoan(p, npc) })
+			break
+		}
+	}
+	for _, c := range sortedIDs(p.Inv.Items) {
+		if it := Items[c]; it != nil && it.Cat == CatFood && it.Food >= 15 {
+			add("Share a meal with them", func() string { return w.ShareMeal(p, npc) })
+			break
+		}
+	}
+	if p.Inv.Count(IBook) > 0 && n.Role != RoleChild {
+		add("Read together", func() string { return w.ReadTogether(p, npc) })
+	}
 	if n.Low >= 0.3 && r.Aff >= 25 && n.Role != RoleChild {
 		add("Sit with them a while", func() string { return w.SitWith(npc) })
 	}

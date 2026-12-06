@@ -147,7 +147,7 @@ func (w *World) arriveWith(a *Actor, why approachWhy) {
 		line = pickAmb(w, "Are you the one everyone's talking about?", "Is it true you fought a wolf? Did it bite you?", "Can I see your sword? Just for a second?", "My nan says you're a hero. Are you?")
 		r.Fam = math.Min(100, r.Fam+3)
 	case whyGift:
-		id := n.Likes[w.amb().Intn(len(n.Likes))]
+		id := w.giftFor(a, n.Likes[w.amb().Intn(len(n.Likes))]) // what they know you love, if they know
 		p.Inv.Add(id, 1)
 		n.GiftedDay = w.today1()
 		line = pickAmb(w, "I saw this and thought of you. Go on, take it.", "Here, I've a spare. You'd do the same for me.", "For you. No, I insist.")

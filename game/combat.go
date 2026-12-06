@@ -593,6 +593,7 @@ func (w *World) knockOut(src, t *Actor) {
 		t.KO = true
 		t.KOT = 2.5
 		w.Toast("You collapse...", 0xff6060)
+		w.dropOnFall(t)
 	case t.NPC != nil:
 		if t.Cb.Spar != nil {
 			w.endSpar(t.Cb.Spar, t)

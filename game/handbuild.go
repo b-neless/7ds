@@ -195,6 +195,8 @@ func (w *World) campAction(a *Actor, o *Object) (string, bool) {
 		return "Open the bark box", true
 	case OMuck:
 		return "Muck out the heap", true
+	case OItem:
+		return "Pick up " + strings.ToLower(itemCount(ItemID(o.Var), o.Stage)), true
 	case ORemains:
 		if o.HP == 0 {
 			return "Examine " + strings.ToLower(o.Label()[:1]) + o.Label()[1:], true
@@ -241,6 +243,8 @@ func (w *World) campUse(a *Actor, o *Object) (string, bool) {
 		return "container", true
 	case OMuck:
 		return w.MuckOut(a, o), true
+	case OItem:
+		return w.PickUpItem(a, o), true
 	case ORemains:
 		if o.HP == 0 {
 			o.HP = 1

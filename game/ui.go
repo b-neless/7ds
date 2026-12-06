@@ -1635,6 +1635,13 @@ func (m *InventoryMenu) Update(g *Game) bool {
 		in.Consume(e.AInteract)
 		g.UseItem(id)
 	}
+	for _, r := range in.Text {
+		if r == 'x' || r == 'X' {
+			if msg := g.W.DropItem(a, id); msg != "" {
+				g.W.Toast(msg, 0xe0e0d0)
+			}
+		}
+	}
 	if in.Pressed(e.ABlock) {
 		in.Consume(e.ABlock)
 		switch {
@@ -1660,6 +1667,7 @@ func (m *InventoryMenu) Draw(g *Game, fb *Img) {
 	fb.Text(470, 28, fmt.Sprintf("%c %d coins", e.GlyphCoin, a.Coins), uiInk, 1)
 	fb.BlendRect(380, 26, 84, 13, e.WithAlpha(0x9a3a2a, 40))
 	fb.Text(384, 29, "Make by hand (K)", uiSel, 1)
+	fb.Text(470, 40, "X: put down", uiInk2, 1)
 	cats := append([]string{"All"}, CatNames...)
 	for i, c := range cats {
 		col := uiInk2

@@ -376,6 +376,12 @@ LIFE	^141\. Sitting anywhere appropriate	Done	Sit on grass, sand, stumps, rocks,
 LIFE	^142\. Lying down	Done	Lie down outdoors to rest or sleep rough, colder and harder than bedding, weather and danger mattering (TestSmallThings)
 LIFE	^143\. Looking at the sky	Done	The hour, sunrise and sunset, cloud, rain, snow and storms, the moon's phase, stars and original constellations; no meteorites or anything from beyond (TestSmallThings)
 LIFE	^144\. Personal humming and whistling	Done	Cheerful villagers hum or whistle their own favourite tune from the valley's songs as they walk or work (TestSmallThings)
+LIFE	^145\. Dropping held possessions	Done	Put things down from the pack (X); they lie as themselves where left, saved, until picked up; a knock-down may make you drop your weapon (TestSharingThings)
+LIFE	^146\. Lending possessions	Partial	Tools, books, instruments, toys and coins lent and borrowed with a due day, returns, lateness by character, and broken promises remembered (saved; TestSharingThings); horses, clothing and villager-to-villager lending not yet
+LIFE	^147\. Sharing meals	Done	Share a meal: the food is split, both are fed, they may decline if full or it's a food they dislike (TestSharingThings)
+LIFE	^148\. Tasting food	Done	The first taste of each food tells you whether you love it, dislike it or don't mind; loved food goes down better (TestSharingThings)
+LIFE	^149\. Looking through books together	Done	Read a book with someone learned, who explains an unfamiliar word and teaches you a little lore (TestSharingThings)
+LIFE	^155\. Remembering everyday preferences	Partial	Friends remember the favourite food you tell them and bring it as a gift (TestSharingThings); sleeping arrangements, animals and disliked activities not yet
 *	bestiar|encyclopa	Partial	Bestiary journal tab for wildlife; no historical encyclopaedia yet
 *	animal|wildlife|ecosystem|extinct	Partial	Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO)
 *	domestic|breeding|livestock	Partial	Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do

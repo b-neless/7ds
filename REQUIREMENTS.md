@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 175, Ongoing 4, Open 2180, Partial 1585.
+Totals: Done 179, Ongoing 4, Open 2177, Partial 1584.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4631,17 +4631,17 @@ Totals: Done 175, Ongoing 4, Open 2180, Partial 1585.
 | LIFE | 142. Lying down | Done | Lie down outdoors to rest or sleep rough, colder and harder than bedding, weather and danger mattering (TestSmallThings) |
 | LIFE | 143. Looking at the sky | Done | The hour, sunrise and sunset, cloud, rain, snow and storms, the moon's phase, stars and original constellations; no meteorites or anything from beyond (TestSmallThings) |
 | LIFE | 144. Personal humming and whistling | Done | Cheerful villagers hum or whistle their own favourite tune from the valley's songs as they walk or work (TestSmallThings) |
-| LIFE | 145. Dropping held possessions | Open |  |
-| LIFE | 146. Lending possessions | Open |  |
-| LIFE | 147. Sharing meals | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| LIFE | 148. Tasting food | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| LIFE | 149. Looking through books together | Partial | Books and libraries |
+| LIFE | 145. Dropping held possessions | Done | Put things down from the pack (X); they lie as themselves where left, saved, until picked up; a knock-down may make you drop your weapon (TestSharingThings) |
+| LIFE | 146. Lending possessions | Partial | Tools, books, instruments, toys and coins lent and borrowed with a due day, returns, lateness by character, and broken promises remembered (saved; TestSharingThings); horses, clothing and villager-to-villager lending not yet |
+| LIFE | 147. Sharing meals | Done | Share a meal: the food is split, both are fed, they may decline if full or it's a food they dislike (TestSharingThings) |
+| LIFE | 148. Tasting food | Done | The first taste of each food tells you whether you love it, dislike it or don't mind; loved food goes down better (TestSharingThings) |
+| LIFE | 149. Looking through books together | Done | Read a book with someone learned, who explains an unfamiliar word and teaches you a little lore (TestSharingThings) |
 | LIFE | 150. Personal favourite places | Open |  |
 | LIFE | 151. Seasonal habits | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
 | LIFE | 152. Avoiding unpleasant conditions | Open |  |
 | LIFE | 153. Looking for shade | Open |  |
 | LIFE | 154. Warming beside fires | Open |  |
-| LIFE | 155. Remembering everyday preferences | Open |  |
+| LIFE | 155. Remembering everyday preferences | Partial | Friends remember the favourite food you tell them and bring it as a gift (TestSharingThings); sleeping arrangements, animals and disliked activities not yet |
 | LIFE | 156. Small disagreements | Open |  |
 | | **VOLUME XXIII — PERSONAL JOURNAL AND LIFE RECORDS** | | |
 | LIFE | 157. Complete personal journal | Partial | Journal: quests, people, calendar, cases, codex, bestiary, chronicle, rumours, family, deeds, letters |

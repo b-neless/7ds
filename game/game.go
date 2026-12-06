@@ -1202,6 +1202,7 @@ func (g *Game) UseItem(id ItemID) {
 		a.P.drankFor(it)
 		w.ateFor(a.P, it)
 		w.hiccupsFrom(a, id)
+		w.tasteMood(a, id)
 		a.P.soothe(id)
 		w.drankFrom(a, id)
 		if a.P.Sick != nil && (id == IPotion || id == IHerb) {

@@ -44,6 +44,14 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Lending, sharing and remembering (new)
+- Put something down from your pack (X) and it lies where you left it, the same thing, until you or someone picks it up; it keeps across a save. Knocked down in a fight, you may lose your grip on what was in your hand.
+- Lend a friend a tool, a book, an instrument or ten coins for five days. Most bring it back on time (the diligent always), some are late. Ask to borrow something of theirs the same way, and give it back when you said: let it go two days overdue and they'll mind, remember it, and lend you nothing more until it's back.
+- Share a meal: half each, and good company.
+- The first time you taste a food you find out whether you love it, can't stand it, or don't mind it. What you love goes down better.
+- Read a book with someone learned and they'll explain the hard words; it teaches you a little lore.
+- Tell a friend what your favourite food is ("my favourite food is honey") and they'll remember it when they next bring you something.
+
 Small everyday things (new)
 - Rain soaks you through unless you're under a roof, a tent, a lean-to or a rain shelter; a hood and a cloak keep the worst off; a swim soaks you entirely. Wet clothes make the cold bite harder. They dry slowly in the open, faster indoors or in the sun, and fast by a fire.
 - Smoke, dust from sweeping and, for some people, the spring pollen set folk sneezing and coughing, you included, and someone nearby says bless you. Drink fast and you may get the hiccups; the merry tell you to hold your breath, the short-tempered ask if you must. An empty stomach growls, villagers' too, and a kind soul with something to eat may share it with you. The tired yawn and drag their feet.

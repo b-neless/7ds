@@ -387,11 +387,12 @@ const (
 	OMuck
 	ORemains
 	OGroundSeat
+	OItem
 	NumObjKinds
 )
 
 var objNames = map[ObjKind]string{
-	OForage: "Forage", OMailbox: "Post box", OShrine: "Wayside shrine", OSnare: "Snare", OHive: "Beehive", OSnowman: "Snowman", OTreasure: "Turned earth", OCrock: "Preserving crock", OBrewBarrel: "Brewing barrel", OLostRing: "Something glinting", OCatTree: "A cat up a tree", OTrophy: "Trophy", OCarcass: "Carcass", OBedroll: "Bedroll", OScarecrow: "Scarecrow", OCrow: "Crow", OStick: "Stick", OFishTrap: "Fish trap", OWashstand: "Washstand", OBathtub: "Bathtub", OIceHole: "Ice hole", OWashLine: "Washing line", OWorm: "Earthworm", OAnimalHome: "Burrow", OShelter: "Shelter", OPond: "Stew pond", OFishTub: "Fish tub", OGate: "Gate", OTrough: "Trough", OHutch: "Hutch", OLiveTrap: "Box trap", OParkSign: "Park sign", OFeedBin: "Feed bin", OTrainingPost: "Training post", OSite: "Building site", ONestBox: "Nest box", OBirdTable: "Bird table", OHangingFeeder: "Seed feeder", OBirdBath: "Bird bath", OLeanTo: "Lean-to", OPrivy: "Privy", OLoom: "Loom", OLoft: "Pigeon loft", OMews: "Hawk mews", OFireRing: "Fire ring", OTent: "Tent", ORainCover: "Rain shelter", ODryRack: "Drying rack", OReedMat: "Reed mat", OCairn: "Trail marker", OBundle: "Bundle", OBarkBox: "Bark box", OMuck: "Muck heap", ORemains: "Body",
+	OForage: "Forage", OMailbox: "Post box", OShrine: "Wayside shrine", OSnare: "Snare", OHive: "Beehive", OSnowman: "Snowman", OTreasure: "Turned earth", OCrock: "Preserving crock", OBrewBarrel: "Brewing barrel", OLostRing: "Something glinting", OCatTree: "A cat up a tree", OTrophy: "Trophy", OCarcass: "Carcass", OBedroll: "Bedroll", OScarecrow: "Scarecrow", OCrow: "Crow", OStick: "Stick", OFishTrap: "Fish trap", OWashstand: "Washstand", OBathtub: "Bathtub", OIceHole: "Ice hole", OWashLine: "Washing line", OWorm: "Earthworm", OAnimalHome: "Burrow", OShelter: "Shelter", OPond: "Stew pond", OFishTub: "Fish tub", OGate: "Gate", OTrough: "Trough", OHutch: "Hutch", OLiveTrap: "Box trap", OParkSign: "Park sign", OFeedBin: "Feed bin", OTrainingPost: "Training post", OSite: "Building site", ONestBox: "Nest box", OBirdTable: "Bird table", OHangingFeeder: "Seed feeder", OBirdBath: "Bird bath", OLeanTo: "Lean-to", OPrivy: "Privy", OLoom: "Loom", OLoft: "Pigeon loft", OMews: "Hawk mews", OFireRing: "Fire ring", OTent: "Tent", ORainCover: "Rain shelter", ODryRack: "Drying rack", OReedMat: "Reed mat", OCairn: "Trail marker", OBundle: "Bundle", OBarkBox: "Bark box", OMuck: "Muck heap", ORemains: "Body", OItem: "Something put down",
 	OTree: "Tree", OBush: "Bush", ORock: "Boulder", OOre: "Ore vein", OStump: "Stump", OWell: "Well", OStall: "Market stall",
 	OCrate: "Crate", OBarrel: "Barrel", OBench: "Bench", OSign: "Signpost", ONotice: "Notice board", ODummy: "Training dummy",
 	OBed: "Bed", OTable: "Table", OChair: "Chair", OStool: "Stool", OCounter: "Counter", OKeg: "Keg", OHearth: "Hearth",
@@ -537,6 +538,7 @@ type World struct {
 	BodyPace       int       // how often bodily needs come up (BodyPaceNames)
 	fouledWater    []FouledSpot
 	Muck           map[[2]int]float64 // droppings built up on patches of ground
+	Loans          []*Loan            // things lent and borrowed
 	DayOffset      int                // calendar day the game started on
 	History        []*HistEntry
 	Realm          *Realm
