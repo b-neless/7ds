@@ -150,6 +150,9 @@ type SaveData struct {
 	FluxCases   []int                  `json:",omitempty"`
 	Env         *EnvState              `json:",omitempty"`
 	Pol         *VillagePolitics       `json:",omitempty"`
+	Alms        int                    `json:",omitempty"`
+	DoleGiven   int                    `json:",omitempty"`
+	Myths       []*Myth                `json:",omitempty"`
 	Visit       *Visit                 `json:",omitempty"`
 	Meetings    []*Meeting             `json:",omitempty"`
 	Pigeons     []*Pigeon              `json:",omitempty"`
@@ -288,6 +291,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Works = w.Works
 	sd.BoilUntil, sd.FluxCases = w.BoilUntil, w.FluxCases
 	sd.Env, sd.Pol = w.Env, w.Pol
+	sd.Alms, sd.DoleGiven, sd.Myths = w.Alms, w.DoleGiven, w.Myths
 	sd.Visit = w.Visit
 	sd.Meetings = w.Meetings
 	sd.Pigeons, sd.PigeonMail, sd.LoftGrain = w.Pigeons, w.PigeonMail, w.LoftGrain
@@ -725,6 +729,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.Works = sd.Works
 	w.BoilUntil, w.FluxCases = sd.BoilUntil, sd.FluxCases
 	w.Env, w.Pol = sd.Env, sd.Pol
+	w.Alms, w.DoleGiven, w.Myths = sd.Alms, sd.DoleGiven, sd.Myths
 	w.Visit = sd.Visit
 	w.Meetings = sd.Meetings
 	w.Pigeons, w.PigeonMail, w.LoftGrain = sd.Pigeons, sd.PigeonMail, sd.LoftGrain

@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 244, Ongoing 4, Open 2114, Partial 1582.
+Totals: Done 247, Ongoing 4, Open 2110, Partial 1583.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4591,10 +4591,10 @@ Totals: Done 244, Ongoing 4, Open 2114, Partial 1582.
 | LIFE | 108. Expedition discoveries | Done | Uncharted land charted, unknown settlements (through their tongue), the beasts of each country, Dominion ruins and their inscriptions' forgotten history, the great lake, the high peaks, the ash-cone and the Hollowed land, all from the generated world and its history (TestExpeditionGoesAndReturns, TestExpeditionRolesMatter, TestCampsAndRealmExpeditions, TestExpeditionAlong) |
 | LIFE | 109. Independent expedition lives | Partial | Members come home, settle in a town they found (where you can meet them), stay to keep a camp, join an adventuring company, or die and are mourned; their lives go on in the realm. Changing trade or marrying abroad isn't modelled yet (TestExpeditionGoesAndReturns, TestExpeditionRolesMatter, TestCampsAndRealmExpeditions, TestExpeditionAlong) |
 | | **VOLUME XVII — RELIGION, MYTHOLOGY AND WORLDVIEWS** | | |
-| LIFE | 110. Religious diversity | Open |  |
-| LIFE | 111. Religious institutions | Open |  |
-| LIFE | 112. Myths may originate from real events | Open |  |
-| LIFE | 113. Changing beliefs | Open |  |
+| LIFE | 110. Religious diversity | Done | Five original faiths (the Dawn, the Seven Threads, the Ancestor-fires, the Quiet Way, the Ember Penance) grown from the world's history and peoples, kept by different kingdoms and races; individuals devout, observant, uncertain, sceptical or uninterested (TestFaithsAndBelievers) |
+| LIFE | 111. Religious institutions | Partial | The Chapel of the Dawn with its services, ceremonies (weddings, funerals, namings), alms box and dole for the hungry; the wayside shrine; pilgrimages by villagers and you to holy cities; five scriptures in the Archive; temples, monasteries, schools and almshouses across the realm founded by members' gifts and closed when they fail. The other faiths have no houses or ceremonies inside the valley yet (TestReligiousInstitutions, TestRestdayService) |
+| LIFE | 112. Myths may originate from real events | Done | Tales generated from the world's real history (relic-weavers become the Loom-Mother's children, the Burning the Long Night and the Wound, the Hollowing the Thin Place, the great lake the Mirror) that grow over generations; the chronicle is never changed and the Archive sets each tale beside the record (TestMythsFromHistory) |
+| LIFE | 113. Changing beliefs | Done | Marriage to a devout believer of another faith, devout friends, grief, doubt, and what's seen on expeditions change villagers' faith and devotion; people give up faith and find it; you can take up a faith (TestBeliefsChange) |
 | | **VOLUME XVIII — DEEPER ECOLOGICAL SYSTEMS** | | |
 | LIFE | 114. Small wildlife diversity | Partial | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
 | LIFE | 115. Insects | Open |  |

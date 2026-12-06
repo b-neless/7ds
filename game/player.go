@@ -190,12 +190,15 @@ type PlayerData struct {
 	Children                                        []int
 	LastTogether                                    int
 	ImmuneUntil                                     int
-	MarshRelapse                                    int        `json:",omitempty"`
-	Patient                                         int        `json:",omitempty"` // the healer looking after you
-	ArrivedDay                                      int        `json:",omitempty"` // when you came to the valley (politics.go)
-	Envoy                                           *EnvoyTask `json:",omitempty"` // a crown's letter you carry (realm_politics.go)
-	Expedition                                      int        `json:",omitempty"` // with this expedition (expeditions.go)
-	RawEaten                                        int        `json:",omitempty"`
+	MarshRelapse                                    int             `json:",omitempty"`
+	Patient                                         int             `json:",omitempty"` // the healer looking after you
+	ArrivedDay                                      int             `json:",omitempty"` // when you came to the valley (politics.go)
+	Envoy                                           *EnvoyTask      `json:",omitempty"` // a crown's letter you carry (realm_politics.go)
+	Expedition                                      int             `json:",omitempty"` // with this expedition (expeditions.go)
+	Faith                                           string          `json:",omitempty"` // (religion.go)
+	Devotion                                        float64         `json:",omitempty"`
+	PilgrimTo                                       map[string]bool `json:",omitempty"`
+	RawEaten                                        int             `json:",omitempty"`
 	Exposure                                        float64
 	ExposureKind                                    int
 	RentDays                                        int

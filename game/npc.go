@@ -272,6 +272,11 @@ type NPCLife struct {
 	CoverDay     int                `json:",omitempty"`
 	CoverSince   int                `json:",omitempty"`
 	Expedition   int                `json:",omitempty"` // away with this expedition (expeditions.go)
+	Faith        string             `json:",omitempty"` // (religion.go)
+	FaithSet     bool               `json:",omitempty"`
+	Devotion     float64            `json:",omitempty"`
+	Doubt        float64            `json:",omitempty"`
+	Pilgrim      bool               `json:",omitempty"` // away on pilgrimage
 	Away         string             `json:",omitempty"` // moved away: where to
 	Goal         *Goal              `json:",omitempty"` // what they're working toward
 	GiftDay      int                `json:",omitempty"`

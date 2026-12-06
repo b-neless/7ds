@@ -48,6 +48,26 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	if s := w.hopesTalk(npc); s != "" && r.Fam > 10 {
 		add("Ask about their children's future", func() string { return w.hopesTalk(npc) })
 	}
+	if n.Role != RoleChild && npc.Kind == KNPC {
+		w.initBelief(npc)
+	}
+	if r.Fam > 15 && n.Role != RoleChild {
+		add("Ask about their faith", func() string { return w.beliefWords(npc) })
+		if n.Faith != "" {
+			add("Ask for a tale of their faith", func() string { return w.TellMyth(npc) })
+		}
+	}
+	if n.Role == RolePriest {
+		if p.Coins >= 5 {
+			add("Put 5 coins in the alms box", func() string { return w.GiveAlms(5) })
+		}
+		if p.P.Faith != "dawn" {
+			add("Take up the faith of the Dawn", func() string { return w.TakeUpFaith("dawn") })
+		}
+	}
+	if n.Title == "Pilgrim" && n.Faith != "" && n.Faith != p.P.Faith && r.Fam > 10 {
+		add("Take up their faith ("+faithDef(n.Faith).Name+")", func() string { return w.TakeUpFaith(n.Faith) })
+	}
 	if n.Role == RoleScholar && w.Realm != nil && !w.isMinor(p) {
 		add("Plan an expedition", func() string {
 			g.UI.open(&ExpeditionMenu{})

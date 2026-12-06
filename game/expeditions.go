@@ -863,6 +863,7 @@ func (w *World) expeditionHome(x *Expedition) {
 				w.Teleport(a, hm.Map, float64(dx)*TS+TS/2, float64(dy+1)*TS+TS/2)
 			}
 			a.NPC.Remember(w, MemHelped, w.Player.ID, 0.5, "went with me to "+x.Target)
+			w.travelShapesBelief(a, strings.Join(x.Finds, " ")+" "+strings.Join(x.Log, " "))
 			a.NPC.R(w.Player.ID).Aff += 5
 		}
 	}

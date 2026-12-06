@@ -44,6 +44,30 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Faiths, belief and the tales people tell (new)
+- The realm has five faiths, each grown out of its peoples' history:
+  - the Dawn, Hearthmoor's, born of the long dark after the Burning;
+  - the Seven Threads of the Loom-Mother, the oldest;
+  - the clans' Ancestor-fires;
+  - the Faelorn's Quiet Way;
+  - the Cinderkin's Ember Penance.
+  Each kingdom keeps one, and each faith has a holy city.
+- Every villager holds a faith devoutly, observantly, uncertainly, or not at all, by nature and by village custom.
+  - Ask them about it, or for one of their faith's tales.
+  - Only the Dawn's faithful go to the chapel's service, as often as their devotion takes them.
+  - The others keep their own observance: knotting prayer-cords at the shrine, keeping a fire for the dead at dusk, sitting quiet under the trees, tending a small flame.
+- Beliefs change. Someone married to a devout believer of another faith may take it up. Grief turns some to faith and some away. Doubters may give it up, and the faithless may find it. What people see on an expedition (the Hollowed land, the old inscriptions) shakes or deepens them. Conversions go into the chronicle.
+- The chapel keeps an alms box. The devout give on Restday, and you can give too. From it Brother Aldo buys bread for anyone in the village who is going hungry with no coin.
+- Devout villagers with the means make pilgrimages to their holy city. You can make one from a town's menu when you're there, and you can take up the Dawn with Brother Aldo or a pilgrim's faith with them. Your sheet shows your faith.
+- The five scriptures are on the Archive's shelves.
+- People tell tales of real events, and the tales grow over generations:
+  - a great weaver of relics becomes a daughter of the Loom-Mother;
+  - the Burning becomes the Long Night of a year and a day;
+  - the ash-cone becomes the Wound in the Weave;
+  - the Hollowing's root becomes the Thin Place.
+  The record is never changed. At the Archive, "the tales of the faithful" sets each tale beside what really happened.
+- Across the realm each faith founds temples, monasteries, schools and almshouses with its members' gifts, and they close when the faithful fall away. The realm map shows each town's faith and its houses.
+
 Expeditions into the unmapped realm (new)
 - The realm map is now dark wherever nobody in the valley has been or heard of. It lightens around every place news arrives from, and wherever an expedition's cartographer goes. Camps are marked on it.
 - Ask Mira at the Archive to plan an expedition. You can head for one of the darkest regions, or for a place the histories speak of: the heart of the Hollowed land, the ash-cone of the Burning, the great lake, the high peaks, or the Dominion watchtowers on the old roads.

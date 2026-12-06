@@ -331,6 +331,12 @@ func (m *CharacterMenu) Draw(g *Game, fb *Img) {
 		fb.Text(x, y, fmt.Sprintf("Truthsense  %s", langLevel(p.Truthsense+0.2)), e.Hex(0x9a70d0), 1)
 		y += 14
 	}
+	faith := "Faith: none"
+	if f := faithDef(p.Faith); f != nil {
+		faith = fmt.Sprintf("Faith: %s (%s)", f.Name, map[bool]string{true: "devout", false: "observant"}[p.Devotion >= 0.7])
+	}
+	fb.Text(x, y, faith, uiInk, 1)
+	y += 14
 	fb.Text(x, y, "Tongues", uiSel, 1)
 	y += 12
 	for _, l := range g.W.tonguesRows(g.W.Player) {

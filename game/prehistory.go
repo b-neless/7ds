@@ -338,7 +338,7 @@ func (w *World) archiveDay() {
 // ---------------------------------------------------------------------------
 // Looking into things
 
-var investigateTopics = []string{"your family name", "your home", "Thistledown", "your fighting style", "your magic", "the Chapel's faith", "something you inherited"}
+var investigateTopics = []string{"your family name", "your home", "Thistledown", "your fighting style", "your magic", "the Chapel's faith", "the tales of the faithful", "something you inherited"}
 
 // Investigate: what the records say, if they say anything.
 func (w *World) Investigate(topic string) string {
@@ -404,6 +404,8 @@ func (w *World) Investigate(topic string) string {
 		lines = find(func(h *HistEntry) bool {
 			return strings.Contains(h.Text, "Loom-Mother") || strings.Contains(h.Text, "Chapel") || strings.Contains(h.Text, "Dawn")
 		}, 6)
+	case "the tales of the faithful":
+		lines = w.mythLines()
 	case "something you inherited":
 		for _, j := range w.heldJournals(p) {
 			if j.AuthorID != p.ID {

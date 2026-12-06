@@ -162,6 +162,7 @@ type Realm struct {
 	Discoveries []*Discovery      `json:",omitempty"`
 	Charted     []uint8           `json:",omitempty"` // what the valley has mapped
 	NextExp     int               `json:",omitempty"`
+	FaithHouses []*FaithHouse     `json:",omitempty"` // temples, monasteries, schools, almshouses (religion.go)
 	owner       []int8            // derived: kingdom index per cell, -1 sea/none
 }
 
@@ -1462,6 +1463,7 @@ func (w *World) drawRealmMap(g *Game, fb *Img) {
 		if l := r.politicsLine(hover, k); l != "" {
 			lines = append(lines, l)
 		}
+		lines = append(lines, w.faithLine(hover))
 		if l := arenaLine(hover, k); l != "" {
 			lines = append(lines, l)
 		}

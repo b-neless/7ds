@@ -39,9 +39,15 @@ func (w *World) goesToService(a *Actor) bool {
 			return false // someone has to keep the peace
 		}
 	}
+	if !w.attendsChapel(a) {
+		return false // another faith, or none (religion.go)
+	}
 	week := w.Day() / 7
-	if n.Tr.Pious > 0.6 {
+	if n.Devotion > 0.6 {
 		return (a.ID+week)%10 != 0 // nearly always
+	}
+	if n.Devotion < 0.35 {
+		return (a.ID+week)%2 == 0 // every other week
 	}
 	return (a.ID+week)%4 != 0 // most weeks
 }

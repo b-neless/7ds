@@ -174,6 +174,10 @@ func (w *World) Books() []*Book {
 	add(w.compile("The Priests' Annals", "the priests of the Dawn", 0,
 		"Where the court histories and the annals of the Dawn disagree, the annals are set down here.",
 		func(h *HistEntry) bool { return h.Disputed }, true))
+	// the scriptures of the realm's faiths
+	for _, f := range faithDefs {
+		out = append(out, &Book{Title: f.Book, Author: "the scribes of " + f.Name, Shelf: 0, Pages: paginate(append([]string{f.Origin, "The faithful keep " + f.Observance + "."}, f.BookPages...))})
+	}
 	// practical books
 	out = append(out,
 		&Book{Title: "Herbs of the Wend", Author: "Elsie Ironvale", Shelf: 3, Skill: "cooking", Pages: paginate([]string{

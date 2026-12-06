@@ -803,6 +803,16 @@ func (w *World) townOptions(g *Game, add func(string, func(*Game) bool), m *Jour
 		m.msg = w.TownPhysician(s)
 		return false
 	})
+	for _, f := range faithDefs {
+		if h := w.holyCity(f.Key); h != nil && h.Name == town {
+			f := f
+			add("Make the pilgrimage of "+f.Name, func(g *Game) bool {
+				m.msg = w.Pilgrimage(s)
+				g.PassTimeAway(w.Clock + 1440)
+				return false
+			})
+		}
+	}
 	// founding a place of your own, from here
 	if f := w.playerFounding(); f != nil && f.From == town {
 		add(fmt.Sprintf("Your founding at %s: %s (%d families, %d coins put in)", f.Name, f.stageName(), f.Settlers, int(f.Funds)), func(g *Game) bool {

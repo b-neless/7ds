@@ -43,8 +43,12 @@ func (w *World) planLeisure(a *Actor) *Activity {
 		add(s*out, func() *Activity { return w.planTavern(a, false) })
 	}
 	add(20+(100-n.Needs[NComfort])*0.25, func() *Activity { return w.planRelax(a) })
-	if ch := w.BuildingByKind(BChapel); ch != nil && ch.IsOpen(h) {
-		add(tr.Pious*48, func() *Activity { return w.planPray(a) })
+	w.initBelief(a)
+	if ch := w.BuildingByKind(BChapel); ch != nil && ch.IsOpen(h) && n.Faith == "dawn" {
+		add(n.Devotion*48, func() *Activity { return w.planPray(a) })
+	}
+	if n.Faith != "" && n.Faith != "dawn" {
+		add(n.Devotion*40, func() *Activity { return w.planObservance(a) })
 	}
 	add((tr.Curious*28+boolf(n.Role == RoleScholar)*30)*(1-0.5*n.Low), func() *Activity { return w.planRead(a) })
 	add((16+tr.Curious*16+boolf(!w.IsNight())*8)*out, func() *Activity { return w.planStroll(a) })

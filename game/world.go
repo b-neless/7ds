@@ -588,8 +588,11 @@ type World struct {
 	FluxCases      []int            // days villagers came down with the flux, this season
 	Env            *EnvState        // the land's slow changes (environment.go)
 	Pol            *VillagePolitics // the moot, the council, plots and quarrels (politics.go)
-	realmToday     int              // the realm day being run
-	Visit          *Visit           // a friend's call on the player this evening
+	Alms           int              // the chapel's alms box (religion.go)
+	DoleGiven      int
+	Myths          []*Myth
+	realmToday     int    // the realm day being run
+	Visit          *Visit // a friend's call on the player this evening
 	Meetings       []*Meeting
 	Pilgrim        *Actor           // a foreign pilgrim spending the day here
 	Pigeons        []*Pigeon        // the pigeon post's birds (pigeons.go)
