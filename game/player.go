@@ -216,6 +216,8 @@ type PlayerData struct {
 	Invites                                         []*AbroadInvite `json:",omitempty"` // to fight at other towns' grounds (arena_abroad.go)
 	KnownIn                                         map[string]bool `json:",omitempty"` // towns that know your face
 	TravelPlan                                      *TravelPlan     `json:",omitempty"` // a departure agreed with someone (travel_plans.go)
+	EarlyDone                                       bool            `json:",omitempty"` // a newborn's first years told (earlyyears.go)
+	EarlyYears                                      []string        `json:",omitempty"`
 	Insight                                         bool
 	Suppress                                        bool
 	Rank                                            int

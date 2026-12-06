@@ -397,6 +397,12 @@ func (w *World) eligible(t *Tourney, a *Actor) string {
 		if a.P.Dead {
 			return "dead"
 		}
+		if boardTourney(t) {
+			if w.AgeOf(a) > 0 && w.AgeOf(a) < 8 {
+				return "You have to be eight to sit at the table."
+			}
+			return "" // a game at a table: any age, hurt or not
+		}
 		if w.AgeOf(a) > 0 && w.AgeOf(a) < 16 {
 			return "You have to be sixteen to enter."
 		}
@@ -417,6 +423,17 @@ func (w *World) eligible(t *Tourney, a *Actor) string {
 		return ""
 	}
 	n := a.NPC
+	if boardTourney(t) && n != nil && a.Kind == KNPC && !n.Dead && !(a.Removed && n.Away == "") {
+		switch {
+		case n.Age < 8:
+			return "too young"
+		case n.Jailed:
+			return "under arrest"
+		case n.Sick != nil && n.Sick.bedridden():
+			return "unwell"
+		}
+		return "" // the hurt can still throw sticks
+	}
 	switch {
 	case n == nil || a.Kind != KNPC || n.Dead || a.Removed && n.Away == "":
 		return "gone"
@@ -434,6 +451,9 @@ func (w *World) eligible(t *Tourney, a *Actor) string {
 func (w *World) fightWill(t *Tourney, a *Actor) float64 {
 	if t.def().Judged != "" {
 		return w.judgedWill(t, a)
+	}
+	if boardTourney(t) {
+		return w.gameWill(a)
 	}
 	n := a.NPC
 	tr := n.Tr
@@ -985,6 +1005,10 @@ func (w *World) runMatches(t *Tourney) {
 		w.callMatch(t, t.Matches[next])
 		return
 	}
+	if boardTourney(t) {
+		w.runBoardMatch(t, m)
+		return
+	}
 	a, b := w.actorByID(m.A), w.actorByID(m.B)
 	if t.FightAt == 0 {
 		// waiting for both to take the ring
@@ -1116,7 +1140,11 @@ func (w *World) callMatch(t *Tourney, m *TMatch) {
 		return
 	}
 	if org != nil {
-		org.Say(fmt.Sprintf("Next, %s: %s against %s! To the ring!", roundName(t, m), firstName(a.Name), firstName(b.Name)), 4)
+		place := "To the ring!"
+		if boardTourney(t) {
+			place = "To the table!"
+		}
+		org.Say(fmt.Sprintf("Next, %s: %s against %s! %s", roundName(t, m), firstName(a.Name), firstName(b.Name), place), 4)
 	}
 	for i, x := range t.Matches {
 		if x == m {
@@ -1125,6 +1153,14 @@ func (w *World) callMatch(t *Tourney, m *TMatch) {
 	}
 	p := w.Player
 	for side, x := range []*Actor{a, b} {
+		if boardTourney(t) {
+			if x == p {
+				w.Toast(fmt.Sprintf("You're called to the Wendrun table at the Kettle for %s against %s.", roundName(t, m), firstName([]*Actor{b, a}[side].Name)), 0xffe060)
+			} else if x.NPC != nil {
+				w.toTable(t, x)
+			}
+			continue
+		}
 		if x == p {
 			w.Toast(fmt.Sprintf("You're called to the ring for %s against %s. Stand on the %s side.", roundName(t, m), firstName([]*Actor{b, a}[side].Name), []string{"west", "east"}[side]), 0xffe060)
 			continue
@@ -1402,7 +1438,7 @@ func (w *World) finishMatch(t *Tourney, m *TMatch, win, lose int, how string) {
 			org.Say(fmt.Sprintf("%s %s! %s goes through!", firstName(la.Name), how, firstName(wa.Name)), 4)
 		}
 	}
-	if how != "walkover" && how != "withdrawal" && how != "forfeit" {
+	if how != "walkover" && how != "withdrawal" && how != "forfeit" && !boardTourney(t) {
 		w.boutAftermath(t, wa, la, how)
 	}
 	if how != "disqualified" {

@@ -29,7 +29,7 @@ type Wager struct {
 const hatAfter = 0.3 // hours after the start the hat goes round
 
 // fightTourney: a contest of bouts (not one that's judged).
-func fightTourney(t *Tourney) bool { return t.def().Judged == "" }
+func fightTourney(t *Tourney) bool { return t.def().Judged == "" && t.def().Venue == "ring" }
 
 // bookie: who keeps the book: the Kettle's keeper, if they're not
 // fighting or running it.

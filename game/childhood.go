@@ -36,11 +36,11 @@ const (
 )
 
 func init() {
-	StartNames = append(StartNames, "Child of a village family", "Village youth", "Born in the valley", "One of the villagers")
+	StartNames = append(StartNames, "Child of a village family", "Village youth", "Newborn in the valley", "One of the villagers")
 	StartBlurb = append(StartBlurb,
 		"You're about nine, the child of one of the valley's families: parents, a bed at home, chores and lessons.",
 		"You're about fourteen, nearly grown, in one of the valley's households, with a few freedoms and many rules.",
-		"You were born here; your first years are already behind you, and you begin at about four, small and watched over.",
+		"You're born here, to one of the valley's families. Your first years go by as a few moments you choose (what you reached for, your first word, who found you when you were lost, where you loved to be), and they shape the child you are when you begin to play at about four, small and watched over.",
 		"You are one of the villagers already, with their home, family, purse and name.")
 }
 

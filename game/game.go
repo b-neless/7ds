@@ -233,6 +233,9 @@ func (g *Game) Update() {
 	}
 	g.departureTick()
 	w.CaptionsOn = g.Set.Captions
+	if w.earlyYearsDue() && g.UI.top() == nil {
+		g.UI.open(&EarlyYearsMenu{}) // a newborn's first years, before anything else
+	}
 	for _, msg := range w.pendingMsgs {
 		g.UI.Say(nil, msg[0], msg[1])
 	}
