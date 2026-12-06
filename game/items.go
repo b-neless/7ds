@@ -327,6 +327,7 @@ const (
 	IQuarterstaff // for the staff bout (tourney_more.go)
 	IHoe          // weeds.go
 	IShears       // shears.go
+	ITiltLance    // tilt.go
 	NumItems
 )
 

@@ -493,6 +493,17 @@ func (w *World) fightWill(t *Tourney, a *Actor) float64 {
 	if t.Key == "staff" && (n.Role == RoleWoodcutter || n.Role == RoleFarmer) {
 		s += 0.15 // a staff's an old friend to those who walk the fields
 	}
+	if tiltTourney(t) {
+		if w.ownHorse(a) != nil {
+			s += 0.25 // a horse of their own to ride
+		}
+		if n.Role == RoleFarmer {
+			s += 0.1
+		}
+		if n.Role == RoleSmith || n.Role == RoleWoodcutter {
+			s -= 0.1
+		}
+	}
 	if st := w.activeStyle(a); st != nil {
 		s += 0.25
 	}
@@ -1012,6 +1023,10 @@ func (w *World) callOff(t *Tourney, why string) {
 		t.Prize = INone
 	}
 	w.PostNotice(fmt.Sprintf("Day %d: %s called off. %s", w.Day(), capFirst(d.Name), why))
+	w.endTilt(t) // anyone at the lists down from the saddle (tilt.go)
+	if t.Lent && w.Player.P != nil {
+		w.returnPracticeSword(t) // and anything lent goes back
+	}
 	w.ringDown()
 }
 
@@ -1051,6 +1066,10 @@ func (w *World) runMatches(t *Tourney) {
 	}
 	if boardTourney(t) {
 		w.runBoardMatch(t, m)
+		return
+	}
+	if tiltTourney(t) {
+		w.runTiltMatch(t, m) // at the lists (tilt.go)
 		return
 	}
 	if duelTourney(t) {
@@ -1195,6 +1214,9 @@ func (w *World) callMatch(t *Tourney, m *TMatch) {
 		if duelTourney(t) {
 			place = "To the stones!"
 		}
+		if tiltTourney(t) {
+			place = "To the lists!"
+		}
 		org.Say(fmt.Sprintf("Next, %s: %s against %s! %s", roundName(t, m), firstName(a.Name), firstName(b.Name), place), 4)
 	}
 	for i, x := range t.Matches {
@@ -1204,6 +1226,14 @@ func (w *World) callMatch(t *Tourney, m *TMatch) {
 	}
 	p := w.Player
 	for side, x := range []*Actor{a, b} {
+		if tiltTourney(t) {
+			if x == p {
+				w.Toast(fmt.Sprintf("You're called to the lists for %s against %s. Mount at the %s end, on the %s side of the barrier.", roundName(t, m), firstName([]*Actor{b, a}[side].Name), []string{"west", "east"}[side], []string{"north", "south"}[side]), 0xffe060)
+			} else if x.NPC != nil {
+				w.toLists(t, x, side)
+			}
+			continue
+		}
 		if duelTourney(t) {
 			if x == p {
 				w.Toast(fmt.Sprintf("You're called to the ward stones in the square for %s against %s. Stand at the %s stone.", roundName(t, m), firstName([]*Actor{b, a}[side].Name), []string{"west", "east"}[side]), 0xffe060)
@@ -1684,6 +1714,9 @@ func (w *World) returnPracticeSword(t *Tourney) {
 	if t.Key == "staff" && p.Inv.Count(IQuarterstaff) > 0 {
 		p.Inv.Take(IQuarterstaff, 1)
 	}
+	if t.Key == "tilt" && p.Inv.Count(ITiltLance) > 0 {
+		p.Inv.Take(ITiltLance, 1) // the Wardens' lance goes back (tilt.go)
+	}
 	if t.PrevWeap != INone && p.Inv.Count(t.PrevWeap) > 0 {
 		p.P.Weapon = t.PrevWeap
 	} else if p.Inv.Count(p.P.Weapon) == 0 {
@@ -1757,6 +1790,9 @@ func (w *World) spectatorSpots(t *Tourney) []pt {
 			}
 			if key == "butts" && y >= 45 && y <= 47 && x >= 82 && x <= 94 {
 				continue // the lane from the line to the butt is kept clear
+			}
+			if key == "lists" && y >= tiltRowN-1 && y <= tiltRowS+1 && x >= tiltWest-2 && x <= tiltEast+2 {
+				continue // and the lists, where the horses run
 			}
 			out = append(out, pt{x, y})
 		}

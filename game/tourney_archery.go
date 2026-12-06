@@ -24,7 +24,7 @@ const (
 
 func init() {
 	tourneyDefs = append(tourneyDefs,
-		&tourneyDef{Key: "archery", Name: "the Summer Archery", What: "the archery", Kind: "archery contest", Judged: "archery", Season: 1, Day: 12, Hour: 10, Fee: 2, Max: 8, MaxGold: 15,
+		&tourneyDef{Key: "archery", Name: "the Summer Archery", What: "the archery", Kind: "archery contest", Judged: "archery", Season: 1, Day: 6, Hour: 10, Fee: 2, Max: 8, MaxGold: 15,
 			Venue: "butts", Where: "the Warden Post yard, at the butts",
 			Rules:    "Six arrows each from the line at a straw butt ten paces off: ten for the middle, then eight, six, four and two for the rings out, nothing for a miss. A bow and six arrows are lent at the line if you've none. Loose only when you're called, and only at the butt.",
 			Eligible: "Anyone sixteen or older.",

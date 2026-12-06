@@ -20,7 +20,7 @@ const vigilEnd = 23.9 // the midnight bell
 
 func init() {
 	tourneyDefs = append(tourneyDefs,
-		&tourneyDef{Key: "vigil", Name: "the Midwinter Vigil", What: "the vigil", Kind: "vigil on the common", Judged: "vigil", Season: 3, Day: 20, Hour: 18, Fee: 1, Max: 8, MaxGold: 12,
+		&tourneyDef{Key: "vigil", Name: "the Midwinter Vigil", What: "the vigil", Kind: "vigil on the common", Judged: "vigil", Season: 3, Day: 6, Hour: 18, Fee: 1, Max: 8, MaxGold: 12,
 			Venue: "common", Where: "the common west of the square, from dusk to the midnight bell",
 			Rules:    "Out on the common from dusk to the midnight bell, in the open: no fire, no roof, nothing but what you wear and carry. Go in, step off the common or light a fire and you're out. Those who see midnight are placed by how well they've borne it; the rest by how long they lasted.",
 			Eligible: "Anyone sixteen or older who isn't sick.",

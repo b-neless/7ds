@@ -64,6 +64,9 @@ func init() {
 // it's in (nil outdoors).
 func (w *World) venue(t *Tourney) (*Map, float64, float64, *Building) {
 	switch t.def().Venue {
+	case "lists":
+		x, y := tileCenter((tiltWest+tiltEast)/2, tiltRowB)
+		return w.Over, x, y, nil
 	case "course":
 		s := raceCourse()[0]
 		return w.Over, s[0], s[1], nil
@@ -87,6 +90,8 @@ func (w *World) venue(t *Tourney) (*Map, float64, float64, *Building) {
 // judgeSpot: where the organiser stands.
 func (w *World) judgeSpot(t *Tourney) (float64, float64) {
 	switch t.def().Venue {
+	case "lists":
+		return tileCenter((tiltWest+tiltEast)/2, tiltRowN-3)
 	case "square":
 		return tileCenter(60, 46)
 	case "kettle":
@@ -136,6 +141,10 @@ func (w *World) tableUp(t *Tourney) {
 	}
 	if duelTourney(t) {
 		w.wardStonesUp(r)
+		return
+	}
+	if tiltTourney(t) {
+		w.listsUp(r)
 		return
 	}
 	if raceTourney(t) {

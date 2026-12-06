@@ -914,7 +914,11 @@ func (g *Game) actorFrame(a *Actor) *Img {
 		if a.Riding.Moving || a.Moving {
 			f = int(a.Riding.AnimT*8) % 4
 		}
-		return a.Sheet.Frame(AnRide, a.Dir, f, HNone)
+		held := HNone
+		if a.Held == HSpear || a.Held == HTorch {
+			held = a.Held // a lance at the lists, a torch on the road at night
+		}
+		return a.Sheet.Frame(AnRide, a.Dir, f, held)
 	}
 	if a.Wolf != nil {
 		f := 0

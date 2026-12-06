@@ -29,7 +29,9 @@ type Wager struct {
 const hatAfter = 0.3 // hours after the start the hat goes round
 
 // fightTourney: a contest of bouts (not one that's judged).
-func fightTourney(t *Tourney) bool { return t.def().Judged == "" && t.def().Venue == "ring" }
+func fightTourney(t *Tourney) bool {
+	return t.def().Judged == "" && (t.def().Venue == "ring" || t.def().Venue == "lists")
+}
 
 // bookie: who keeps the book: the Kettle's keeper, if they're not
 // fighting or running it.
@@ -494,6 +496,10 @@ func (w *World) payMarshal(t *Tourney) {
 func (w *World) planMarshal(t *Tourney, a *Actor) *Activity {
 	x, y := tileCenter(91, 46)
 	cx, cy := ringCentre()
+	if t.def().Venue == "lists" {
+		x, y = tileCenter(tiltWest-2, tiltRowB) // at the west end, by the barrier
+		cx, cy = tileCenter(tiltEast, tiltRowB)
+	}
 	act := newAct(ActWork, "marshalling the ring", goTo(w.Over, x, y), &Step{Kind: SFace, X: cx, Y: cy}, use(AnIdle, HSpear, 40, nil))
 	act.Interruptible = false
 	act.Until = w.Clock + 40

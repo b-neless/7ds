@@ -297,6 +297,9 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Not put up by a near stranger or at midday; a friend lays a pallet and asks how you sleep, moves it by the fire when told, through a save; a night as you like it rests you fully, woken at first light through the real sleep menu; a hot sleeper by the fire sleeps badly | `TestStayingTheNight` | **Passed** |
 | A friend lends the cloak off their back and goes without until it's back (handed back while you wear it); a hood you lend is worn and returned | `TestLendingClothes` | **Passed** |
 | Hiring Gil's horse: the fee, whose it is and until when, riding it, through a save, returned only where he can see it, free to a friend, minded when kept too long | `TestBorrowingAHorse` | **Passed** |
+| The Midsummer Tilt: the lists go up; villagers ride courses on horses under them; your lance brought down too soon strikes nothing; lances broken and riders unhorsed decide the bracket; the Wardens' string and lance go back | `TestMidsummerTilt` | **Passed** |
+| Tilt rules: a shield keeps the saddle more often; a swing at the lists hurts nobody; a lance at the bench | `TestTiltRules` | **Passed** |
+| Every competition falls in its own season, none on a festival day, no two on one day | `TestContestsKeepTheirSeasons` | **Passed** |
 | Shields: wood and iron let less through and cost less wind than a bare guard; the Lantern Guard holds better behind one; a shield-bearing Warden turns some blows | `TestShieldsBlock` | **Passed** |
 | Tongues: a grammar teaches a little a day and only so far; a stranger pays more at a foreign market until an interpreter is hired; speaking the court's tongue warms an envoy's answer | `TestTonguesInTradeStudyAndDiplomacy` | **Passed** |
 | Shearing your own sheep: not without shears, shears from the anvil, the fleece, not twice | `TestShearYourOwnSheep` | **Passed** |

@@ -568,6 +568,7 @@ type World struct {
 	duel           *duelState  // the Weaving Duel's duel in progress (tourney_duel.go)
 	race           *raceState  // the Harvest Gallop being run (horserace.go)
 	vigil          *vigilState // the Midwinter Vigil being kept (vigil.go)
+	tilt           *tiltState  // a match at the Midsummer Tilt (tilt.go)
 	ArchiveKeeper  int         // who keeps the Archive after Mira (archive_keep.go)
 	ArchiveVisit   int
 	ArchiveShut    bool

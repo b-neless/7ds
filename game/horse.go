@@ -35,6 +35,7 @@ type Horse struct {
 	WaterDay, Lame, PoulticeDay int // last drink (+1), days lame left, last poultice (+1) (mount_care.go)
 	balkT                       float64
 	blownTold                   bool
+	ForDay                      int // lent only for a contest on this day (+1), then led back (tilt.go)
 }
 
 var horseCoats = []struct {
@@ -268,7 +269,7 @@ func (w *World) updateHorses(dt float64) {
 		if h.Horse == nil || h.Removed {
 			continue
 		}
-		if w.raceRidden(h) {
+		if w.raceRidden(h) || w.tiltRidden(h) {
 			h.AnimT += dt
 			continue // under a rider in the gallop (horserace.go)
 		}
@@ -379,6 +380,7 @@ type HorseSave struct {
 	HomeX, HomeY               float64        `json:",omitempty"`
 	Lent                       int            `json:",omitempty"`
 	WaterDay, Lame, Poultice   int            `json:",omitempty"`
+	ForDay                     int            `json:",omitempty"`
 }
 
 func (w *World) saveHorses() []HorseSave {
@@ -389,7 +391,7 @@ func (w *World) saveHorses() []HorseSave {
 				Bond: a.Horse.Bond, FedDay: a.Horse.FedDay, BrushDay: a.Horse.BrushDay, TreatDay: a.Horse.TreatDay,
 				V: 2, Kind: a.Horse.Kind, Trained: a.Horse.Trained, TrainDay: a.Horse.TrainDay, Saddle: a.Horse.Saddle, Bridle: a.Horse.Bridle, Bags: a.Horse.Bags, Pack: a.Horse.Pack,
 				Load: a.Horse.Load, Tire: a.Horse.Tire, Led: a.Horse.Led, Stabled: a.Horse.Stabled, HomeX: a.Horse.HomeX, HomeY: a.Horse.HomeY, Lent: a.Horse.Lent,
-				WaterDay: a.Horse.WaterDay, Lame: a.Horse.Lame, Poultice: a.Horse.PoulticeDay})
+				WaterDay: a.Horse.WaterDay, Lame: a.Horse.Lame, Poultice: a.Horse.PoulticeDay, ForDay: a.Horse.ForDay})
 		}
 	}
 	return out
@@ -412,6 +414,7 @@ func (w *World) loadHorses(hs []HorseSave) {
 			hs.Load, hs.Tire, hs.Led, hs.Stabled = s.Load, s.Tire, s.Led, s.Stabled
 			hs.Lent = s.Lent
 			hs.WaterDay, hs.Lame, hs.PoulticeDay = s.WaterDay, s.Lame, s.Poultice
+			hs.ForDay = s.ForDay
 			if s.HomeX != 0 || s.HomeY != 0 {
 				hs.HomeX, hs.HomeY = s.HomeX, s.HomeY
 			}

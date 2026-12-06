@@ -147,6 +147,7 @@ func (w *World) callRace(t *Tourney) {
 			h := w.SpawnHorse(w.Over, start[0]+float64(i*24-48), start[1]+40, coat, horseNames[(t.Year+i)%len(horseNames)], a.ID)
 			h.Horse.Lent, h.Horse.Saddle, h.Horse.Bridle, h.Horse.Bond = owner, true, true, 40
 			h.Horse.Trained, h.Horse.FedDay = 3, w.today1() // broken to the saddle, and fed
+			h.Horse.ForDay = w.dayIndex() + 1
 			rd.Horse, rd.Lent = h, true
 			if a == w.Player {
 				w.Toast(fmt.Sprintf("%s leads %s up for you, saddled: mount up at the start.", firstNameOr(org, "The farmer"), h.Name), 0xffe060)
@@ -378,11 +379,20 @@ func (w *World) raceRidden(h *Actor) bool {
 // raceStringHome: any of the farmer's string still out with a villager
 // (a race broken off by a reload) goes back to him.
 func (w *World) raceStringHome() {
-	if w.race != nil {
+	if w.race != nil || w.tilt != nil {
 		return
 	}
 	for _, h := range w.Actors {
 		if h.Horse == nil || h.Removed || h.Horse.Lent == 0 {
+			continue
+		}
+		if h.Horse.ForDay != 0 && h.Horse.ForDay-1 < w.dayIndex() {
+			// lent for a contest that's over, even to you: led back
+			if p := w.Player; p != nil && p.Riding == h {
+				w.Dismount(p)
+				w.Toast(h.Name+" is led back to the string she was lent from.", 0xe0d0a0)
+			}
+			h.Removed = true
 			continue
 		}
 		if a := w.actorByID(h.Horse.Owner); a != nil && a.NPC != nil {

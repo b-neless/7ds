@@ -453,6 +453,11 @@ func paintHandIcon(m *Img, id ItemID) bool {
 		m.FillRect(8, 2, 7, 3, stone)
 		m.Set(11, 4, fibre)
 		m.Set(10, 5, fibre)
+	case ITiltLance: // a long ash lance with a crown of three points
+		m.ThickLine(1, 15, 13, 3, 2, wood)
+		m.Line(2, 15, 14, 3, woodD)
+		m.FillRect(12, 0, 4, 4, e.Hex(0x9a9aa6))
+		m.FillRect(2, 11, 4, 3, e.Hex(0xb03a3a)) // the vamplate
 	case IQuarterstaff: // a length of ash, shod at both ends
 		m.ThickLine(2, 14, 13, 1, 2, wood)
 		m.Line(3, 14, 14, 2, woodD)

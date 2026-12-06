@@ -28,7 +28,7 @@ func init() {
 	handTools[IQuarterstaff] = []ItemID{IScraper, IDagger, IOldKnife}
 	handCat[IQuarterstaff] = "Primitive tools"
 	tourneyDefs = append(tourneyDefs,
-		&tourneyDef{Key: "staff", Name: "the Staff Bout", What: "the staff bout", Kind: "staff bout", Season: 2, Day: 13, Hour: 10, Fee: 3, Max: 8, MaxGold: 20,
+		&tourneyDef{Key: "staff", Name: "the Staff Bout", What: "the staff bout", Kind: "staff bout", Season: 2, Day: 8, Hour: 10, Fee: 3, Max: 8, MaxGold: 20,
 			Venue: "ring", Where: "the Warden Post yard, in the ring",
 			Rules:    "Quarterstaffs, lent at the ring. One against one, until one yields or goes down; if it runs long, it's given on points. Nothing but the staff: no steel, no magic, and no blow after a yield. Winners go through to the next round.",
 			Eligible: "Anyone sixteen or older, villager or visitor, who isn't sick, hurt or under arrest.",
@@ -40,7 +40,7 @@ func init() {
 				}
 				return INone, 0, b
 			}},
-		&tourneyDef{Key: "forms", Name: "the Martial Showing", What: "the showing", Kind: "showing of forms", Judged: "forms", Season: 0, Day: 14, Hour: 11, Fee: 1, Max: 8, MaxGold: 12,
+		&tourneyDef{Key: "forms", Name: "the Martial Showing", What: "the showing", Kind: "showing of forms", Judged: "forms", Season: 0, Day: 3, Hour: 11, Fee: 1, Max: 8, MaxGold: 12,
 			Venue: "ring", Where: "the Warden Post yard, in the ring",
 			Rules:    "Each in turn shows the forms of a fighting style they've learnt, alone in the ring; the captain marks how well they've made the style their own. Nobody strikes anybody.",
 			Eligible: "Anyone sixteen or older who has learnt a fighting style.",

@@ -231,6 +231,9 @@ func (g *Game) startAttack(a *Actor, wp *Weapon, heavy bool) {
 
 // meleeSweep hits everything inside the swing arc once.
 func (w *World) meleeSweep(a *Actor, wp *Weapon, heavy bool) {
+	if w.tilting(a) {
+		return // a lance at the lists is the tilt's to judge (tilt.go)
+	}
 	cb := &a.Cb
 	ax, ay := a.AimX, a.AimY
 	if ax == 0 && ay == 0 {

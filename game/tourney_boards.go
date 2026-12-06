@@ -22,7 +22,7 @@ const tGameMins = 20 // a game at the table
 
 func init() {
 	tourneyDefs = append(tourneyDefs,
-		&tourneyDef{Key: "wendrun", Name: "the Winter Wendrun", What: "the Wendrun", Kind: "board game", Season: 3, Day: 15, Hour: 18, Fee: 1, Max: 8, MaxGold: 10,
+		&tourneyDef{Key: "wendrun", Name: "the Winter Wendrun", What: "the Wendrun", Kind: "board game", Season: 3, Day: 9, Hour: 18, Fee: 1, Max: 8, MaxGold: 10,
 			Venue: "kettle", Where: "the Gilded Kettle, at the long table",
 			Rules:    "Wendrun, by the old rules: twenty squares to home, two pieces each, thrown with four casting sticks; land on a rival to send it home; every fourth square is safe; the top throw goes again. One game a match; winners go through. Leave the table mid-game and you've given it up.",
 			Eligible: "Anyone, of any age, who isn't sick.",

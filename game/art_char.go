@@ -1693,7 +1693,7 @@ func (s *Sheet) Frame(a Anim, dir int, frame int, held Held) *Img {
 		fr = make([]*Img, n)
 		for i := 0; i < n; i++ {
 			p := animPose(a, i, dir, held)
-			if a == AnWork || a == AnAttack || a == AnHeavy || a == AnSweep || a == AnFarm || a == AnBlock {
+			if a == AnWork || a == AnAttack || a == AnHeavy || a == AnSweep || a == AnFarm || a == AnBlock || a == AnRide && held != HNone {
 				p.Held = held
 			}
 			switch {
