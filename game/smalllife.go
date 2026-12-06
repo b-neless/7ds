@@ -51,10 +51,52 @@ func (w *World) wetTick(a *Actor, h float64) {
 		p.Wet = math.Max(0, p.Wet-h*dry)
 	}
 	if p.Wet >= 0.7 && was < 0.7 {
-		w.Toast("You're wet through. A fire would dry you out.", 0xa0c0ff)
+		if len(w.rustingCarried(a)) > 0 {
+			w.Toast("You're wet through, and so is your iron: dry off by a fire before it rusts.", 0xa0c0ff)
+		} else {
+			w.Toast("You're wet through. A fire would dry you out.", 0xa0c0ff)
+		}
 	}
+	w.rustTick(a, h)
 	if p.Wet == 0 && was > 0.3 {
 		w.Toast("You're dry again.", 0xd0e0a0)
+	}
+}
+
+// rusts: iron blades and tools that rust if they're kept wet.
+var rusts = map[ItemID]bool{ISword: true, IAxe: true, IPickaxe: true, IHammer: true, ISpear: true, IGreatsword: true, IDagger: true, IHammerWar: true}
+
+// rustingCarried: the iron you have on you, in hand or in the bag.
+func (w *World) rustingCarried(a *Actor) []ItemID {
+	var ids []ItemID
+	for id := ItemID(0); id < NumItems; id++ {
+		if rusts[id] && (a.Inv.Count(id) > 0 || a.P.Weapon == id) {
+			ids = append(ids, id)
+		}
+	}
+	return ids
+}
+
+// rustTick: iron kept wet rusts, which wears it as use does (the smith or
+// the grinder puts it right); dry it and it stops.
+func (w *World) rustTick(a *Actor, h float64) {
+	p := a.P
+	if p.Wet < 0.8 {
+		return
+	}
+	rate := 0.03
+	if a.Swimming {
+		rate = 0.08
+	}
+	for _, id := range w.rustingCarried(a) {
+		if p.Wear == nil {
+			p.Wear = map[ItemID]float64{}
+		}
+		before := p.Wear[id]
+		p.Wear[id] = math.Min(1, before+h*rate)
+		if before < 0.25 && p.Wear[id] >= 0.25 {
+			w.Toast("Rust is getting into your "+lower(Items[id].Name)+". Dry it out; a smith can clean it up.", 0xe0b090)
+		}
 	}
 }
 
@@ -70,10 +112,13 @@ func (w *World) nearHeat(a *Actor) bool {
 
 // wetCold: how much colder wet clothes make it.
 func wetCold(a *Actor) float64 {
-	if a.P == nil {
-		return 0
+	switch {
+	case a.P != nil:
+		return a.P.Wet * 2.5
+	case a.NPC != nil:
+		return a.NPC.Wet * 2.5
 	}
-	return a.P.Wet * 2.5
+	return 0
 }
 
 // ---- sneezes, coughs, hiccups and growls
@@ -364,7 +409,9 @@ func (w *World) SkyView(a *Actor) string {
 	night := h < 5 || h >= 20
 	if night && wt.Cloud < 0.5 && !wt.Raining() {
 		ph := w.MoonPhase()
-		if ph == 0 {
+		if w.redMoon() {
+			bits = append(bits, "The full moon has darkened to the colour of copper, and the night has gone a dim rusty red.")
+		} else if ph == 0 {
 			bits = append(bits, "No moon tonight, and stars by the thousand.")
 		} else {
 			bits = append(bits, fmt.Sprintf("A %s, and the stars around it.", moonNames[ph]))

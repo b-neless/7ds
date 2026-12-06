@@ -756,6 +756,9 @@ func (w *World) moodTalk(npc *Actor) string {
 	if l := w.lowLine(npc); l != "" {
 		return l
 	}
+	if l := bodyMoodLine(npc); l != "" {
+		return l
+	}
 	if n.Uneasy > 0.3 && n.UneasyWhy != "" {
 		return "On edge, truth be told. I've not slept right since " + n.UneasyWhy + "."
 	}

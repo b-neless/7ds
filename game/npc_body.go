@@ -58,6 +58,33 @@ func (w *World) bodyTick(a *Actor, dm float64) {
 		gr += 0.01 // mud
 	}
 	n.Grime += dm * gr
+	// rain soaks them through unless they're under something; they dry
+	// slowly outdoors, quicker indoors, fastest by a fire
+	wasWet := n.Wet
+	switch {
+	case a.Swimming:
+		n.Wet = 1
+	case outdoors && w.Weather.Raining() && w.shelterAt(a.Map, a.X, a.Y) == 0:
+		k := (0.6 + 0.6*w.Weather.Rain) / 60
+		if sh := a.Sheet; sh != nil && (sh.Look.Cape || sh.Look.Hat == HatHood) {
+			k *= 0.55 // a hood and a good cloak keep the worst off
+		}
+		n.Wet = math.Min(1, n.Wet+dm*k)
+	default:
+		dry := 0.25
+		switch {
+		case w.nearHeat(a):
+			dry = 1.2
+		case !outdoors:
+			dry = 0.5
+		case w.hot():
+			dry = 0.6
+		}
+		n.Wet = math.Max(0, n.Wet-dm*dry/60)
+	}
+	if n.Wet >= 0.7 && wasWet < 0.7 && a.BubbleT <= 0 && !a.Sleeping {
+		a.Say(pickAmb(w, "Soaked to the skin.", "Wet through. Look at me.", "I'm wringing wet.", "Not a dry stitch on me."), 2.2)
+	}
 	// cold, as it is for you, against what's warming them
 	cold := w.ambientCold(a) - w.shelterWarmth(a)
 	if cold > 0 {
@@ -73,6 +100,9 @@ func (w *World) bodyTick(a *Actor, dm float64) {
 		n.Needs[NComfort] -= dm * 0.05
 	}
 	if n.Grime > 70 {
+		n.Needs[NComfort] -= dm * 0.03
+	}
+	if n.Wet > 0.6 {
 		n.Needs[NComfort] -= dm * 0.03
 	}
 	if n.Chill > 40 {
@@ -95,6 +125,12 @@ func (w *World) bodyPlan(a *Actor, blk ActKind) *Activity {
 	case n.Chill > 60 && blk != ActWork || n.Chill > 85:
 		if act := w.planWarmUp(a); act != nil {
 			return act // a fire close by
+		}
+		return w.planGetWarm(a)
+	case n.Wet > 0.6 && !w.Weather.Raining() && blk != ActWork:
+		// in from the rain: dry off by a fire
+		if act := w.planWarmUp(a); act != nil {
+			return act
 		}
 		return w.planGetWarm(a)
 	case n.Grime > 75 && blk != ActWork && (w.Hour() < 9 || w.Hour() > 18):
@@ -161,8 +197,15 @@ func (w *World) planGetWarm(a *Actor) *Activity {
 		cx, cy := n.Home.Center()
 		return newAct(ActRelax, "getting out of the cold", goTo(n.Home.Map, cx, cy), useTick(AnIdle, HNone, 30, func(w *World, a *Actor, dm float64) {}, nil))
 	}
-	act := newAct(ActRelax, "warming up by the fire", goTo(fire.Map, fire.X, fire.Y+TS), useTick(AnIdle, HNone, 40, func(w *World, a *Actor, dm float64) {
+	label := "warming up by the fire"
+	if n.Wet > 0.4 {
+		label = "drying off by the fire"
+	}
+	act := newAct(ActRelax, label, goTo(fire.Map, fire.X, fire.Y+TS), useTick(AnIdle, HNone, 40, func(w *World, a *Actor, dm float64) {
 		a.FaceToward(fire.X, fire.Y)
+		if n.Wet > 0.3 && a.BubbleT <= 0 && w.amb().Chance(dm*0.04) {
+			a.Say(pickAmb(w, "Steaming like a pudding.", "Nearly dry.", "That's the damp going."), 2)
+		}
 		if n.Chill <= 5 && a.BubbleT <= 0 && w.amb().Chance(dm*0.05) {
 			a.Say(pickAmb(w, "That's my fingers back.", "Nothing like a fire on a cold day.", "Brr. Better."), 2)
 		}
@@ -253,4 +296,60 @@ func (w *World) nearBank(a *Actor, reach int) (float64, float64, bool) {
 	}
 	x, y := tileCenter(banks[best].bx, banks[best].by)
 	return x, y, true
+}
+
+// bodyMoodLine: what a villager says of how they are when it's their
+// body that's bothering them: wet through, frozen, parched, filthy.
+func bodyMoodLine(a *Actor) string {
+	n := a.NPC
+	switch {
+	case n.Wet > 0.6:
+		return "Soaked to the skin, since you ask. I'll be glad of a fire."
+	case n.Chill > 60:
+		return "Frozen to the bone. I can't feel my fingers."
+	case n.Thirst > 72:
+		return "Parched. I'd kill for a drink of water."
+	case n.Grime > 80:
+		return "Filthy, after the day I've had. I want a wash."
+	}
+	return ""
+}
+
+// updateDrips: someone wet through drips as they go, where you'd see it.
+// Purely to look at; the world's own dice aren't touched.
+func (w *World) updateDrips(dt float64) {
+	p := w.Player
+	if p == nil {
+		return
+	}
+	for _, a := range w.Actors {
+		if a.Removed || a.Map != p.Map || a.Swimming || a.InBoat != nil || dist(a.X, a.Y, p.X, p.Y) > 14*TS {
+			continue
+		}
+		wet := 0.0
+		switch {
+		case a.P != nil:
+			wet = a.P.Wet
+		case a.NPC != nil:
+			wet = a.NPC.Wet
+		}
+		if wet < 0.45 {
+			continue
+		}
+		r := w.amb()
+		if !r.Chance(dt * wet * 2.2) {
+			continue
+		}
+		_, up, ok := breathHeight(a)
+		if !ok {
+			continue
+		}
+		before := len(w.Parts)
+		w.EmitAmb(a.Map, PSplash, a.X+r.FRange(-6, 6), a.Y, up*r.FRange(0.3, 0.8), 1, 0x9cc8f0)
+		if len(w.Parts) > before {
+			pt := w.Parts[len(w.Parts)-1]
+			pt.VX, pt.VY, pt.VZ = 0, 0, -30 // a drop falling from the hem
+			pt.Max = 0.5
+		}
+	}
 }

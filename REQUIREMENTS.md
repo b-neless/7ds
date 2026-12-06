@@ -6,9 +6,9 @@ Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in t
 
 Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
 
-Totals: Done 305, Ongoing 4, Open 2072, Partial 1563.
+Totals: Done 307, Ongoing 4, Open 2072, Partial 1561.
 
-By level: Designed 2072, Partially implemented 1567, Functional 102, Tested 203.
+By level: Designed 2072, Partially implemented 1565, Functional 102, Tested 205.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4522,7 +4522,7 @@ By level: Designed 2072, Partially implemented 1567, Functional 102, Tested 203.
 | LIFE | 46. Surrender | Done | Tested | NPCs judge whether going on is worth it (their health against their opponent's, bravery, temper); the player yields from the Actions menu; friendly spars allow it too (TestTournamentRunsForReal, TestTournamentPlayerBouts, TestTournamentVillagersAndCrowd) |
 | LIFE | 47. Arena audiences | Done | Tested | Real villagers watch for their own reasons; they cheer, applaud, boo fouls, flinch at hard falls and leave, talk about the fighters, buy pies from the baker and grumble about fighting for sport (TestTournamentVillagersAndCrowd) |
 | LIFE | 48. Audience behaviour | Done | Functional | Parents worry when theirs goes down; teachers judge form; the elder notes fighters who could serve; children are inspired (it becomes their ambition); others react as things happen |
-| LIFE | 49. Arena finances | Partial | Partially implemented | The purse is the entry fees plus the organiser's own coins; the prize comes from a shop's stock; the baker's pie sales are real; no admission, wagering or staff wages |
+| LIFE | 49. Arena finances | Partial | Partially implemented | The purse is the entry fees plus the organiser's own coins plus the hat that goes round the watchers; the prize comes from a shop's stock; the baker's pie sales are real; the Kettle's keeper keeps a book on every bout, paying from their own coin (TestTheBookAndTheHat, TestCalledOffGivesStakesBack). There's no gate on the green so no admission, and nobody but the organiser works it, so no staff wages |
 | LIFE | 50. Arena fame | Partial | Partially implemented | Witnesses and gossip carry the news, so people greet the champion as one; the chronicle and notices record it; travelling fighters' wins abroad add to their name; invitations to compete elsewhere not yet |
 | LIFE | 51. Long-term gladiator lives | Partial | Partially implemented | Fighters go back to their lives; the defeated train at the yard for days; champions are proud; travelling fighters go home, win purses elsewhere and grow seasoned; retiring, teaching or opening businesses not tied to it yet |
 | | **VOLUME VI — TOURNAMENTS, PRIZES AND COMPETITIONS** | | | |
@@ -4625,7 +4625,7 @@ By level: Designed 2072, Partially implemented 1567, Functional 102, Tested 203.
 | LIFE | 133. Physical interaction alignment | Partial | Partially implemented | Every seat and bed puts its sitter at the spot, facing its way, drawn seated; riders sit by the horse's size; carried things drawn in hand; you face the station you work at. Ladders and doors aren't animated (TestSeatsAreOccupied) |
 | LIFE | 134. Environmental quality | Partial | Partially implemented | Replaced crude art: wheat (was a dark block), cabbages, bean poles, round tables, crates, hay bales, and the charcoal heap (was a hay bale). Replacing remaining simple props is ongoing (TestBetterPropArt) |
 | | **VOLUME XXII — ADDITIONAL SMALL IMMERSIVE MECHANICS** | | | |
-| LIFE | 135. Getting wet | Partial | Partially implemented | Rain and swimming soak your clothes (a hood and cloak help, shelter keeps it off); wet makes the cold worse; drying is slow outside, quicker indoors and in sun, fastest by a fire (TestSmallThings); tools and villagers don't get wet yet |
+| LIFE | 135. Getting wet | Done | Tested | Rain soaks you unless you're under something (a hood and cloak help), a swim more so; wet makes the cold worse; drying is slow outside, quicker indoors and in sun, fastest by a fire (TestSmallThings). Villagers get wet the same way, drip, feel it, say so and dry off by a fire (TestVillagersGetWetAndDryOff); iron you carry rusts if kept soaked and is mended by the smith or grinder (TestIronRustsWhenSoaked) |
 | LIFE | 136. Mud and dirt | Done | Tested | Mud on boots after rain, lower hygiene, muddy prints outdoors and on floors, lasting floor dirt (saved) that householders object to and sweep, and a broom (TestMudAndBrooms) |
 | LIFE | 137. Sneezing and coughing | Done | Tested | From smoke, sweeping dust, spring pollen for the allergic, and illness; others bless you; rate-limited (TestSmallThings) |
 | LIFE | 138. Hiccups | Done | Tested | Sometimes after a drink, for player and tipsy villagers; people are amused or annoyed (TestSmallThings) |
@@ -4636,7 +4636,7 @@ By level: Designed 2072, Partially implemented 1567, Functional 102, Tested 203.
 | LIFE | 143. Looking at the sky | Done | Tested | The hour, sunrise and sunset, cloud, rain, snow and storms, the moon's phase, stars and original constellations; no meteorites or anything from beyond (TestSmallThings) |
 | LIFE | 144. Personal humming and whistling | Done | Tested | Cheerful villagers hum or whistle their own favourite tune from the valley's songs as they walk or work (TestSmallThings) |
 | LIFE | 145. Dropping held possessions | Done | Tested | Put things down from the pack (X); they lie as themselves where left, saved, until picked up; a knock-down may make you drop your weapon (TestSharingThings) |
-| LIFE | 146. Lending possessions | Partial | Partially implemented | Tools, books, instruments, toys and coins lent and borrowed between you and villagers with a due day, returns, lateness by character and broken promises remembered (TestSharingThings); villagers lend coin to one another when one is hard up, paid back or resented (TestVillagersLendToOneAnother). Horses and clothing aren't lent yet |
+| LIFE | 146. Lending possessions | Done | Tested | Lend tools, weapons, books, instruments, toys, clothing or coins for an agreed number of days, and borrow the same; most bring things back, some late, and a broken promise is remembered (TestSharingThings). Clothes you lend are worn and returned; a friend lends the cloak off their back (TestLendingClothes); Gil lends or hires out horses with whose-it-is and when-it's-due kept through saves (TestBorrowingAHorse); villagers lend coin to one another (TestVillagersLendToOneAnother) |
 | LIFE | 147. Sharing meals | Done | Tested | Share a meal: the food is split, both are fed, they may decline if full or it's a food they dislike (TestSharingThings) |
 | LIFE | 148. Tasting food | Done | Tested | The first taste of each food tells you whether you love it, dislike it or don't mind; loved food goes down better (TestSharingThings) |
 | LIFE | 149. Looking through books together | Done | Tested | Read a book with someone learned, who explains an unfamiliar word and teaches you a little lore (TestSharingThings) |

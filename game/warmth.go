@@ -147,7 +147,11 @@ func (w *World) rareDay() {
 	case r.Chance(0.004):
 		w.RareEvent = &Rare{Kind: "tremor", At: w.Clock + 60*(6+r.FRange(0, 14))}
 	case w.Season() != 3 && r.Chance(0.006):
-		w.RareEvent = &Rare{Kind: "stars", At: math.Floor(w.Clock/1440)*1440 + 60*23}
+		// the full moon goes copper-red for an hour (a night when it's
+		// full, or nothing)
+		if moonPhaseOf(w.dayIndex()) == 4 {
+			w.RareEvent = &Rare{Kind: "redmoon", At: math.Floor(w.Clock/1440)*1440 + 60*23}
+		}
 	case r.Chance(0.004):
 		w.RareEvent = &Rare{Kind: "spirit", At: math.Floor(w.Clock/1440)*1440 + 60*(23+r.FRange(0, 0.9))}
 	case r.Chance(0.0015):
@@ -197,24 +201,26 @@ func (w *World) updateRare(dt float64) {
 		} else {
 			w.RareEvent = nil
 		}
-	case "stars":
+	case "redmoon":
+		// the earth's shadow on the full moon: it darkens to copper for an
+		// hour and the night goes red-brown; the old folk call it an omen
 		if first {
-			w.Toast("Stars are falling across the sky!", 0xe0e8ff)
-			w.ChronicleKind(HGeneral, 2, "Stars fell over the valley one night; some swore one came down in the hills.")
-			// one lands somewhere in the valley, and can be found
-			for t := 0; t < 200; t++ {
-				x, y := 4+w.Rng.Intn(w.Over.W-8), 4+w.Rng.Intn(w.Over.H-8)
-				if w.Over.Walkable(x, y) && w.Over.BldAt(x, y) < 0 && w.objAtTile(w.Over, x, y) == nil {
-					w.placeStar(x, y)
-					w.FallenStars = append(w.FallenStars, [2]int{x, y})
-					break
+			w.Toast("The full moon is turning red as copper.", 0xe09070)
+			w.ChronicleKind(HGeneral, 2, "The full moon turned copper-red over the valley one night; folk came out to watch it, and the old ones called it an omen.")
+			for _, a := range w.Actors {
+				n := a.NPC
+				if n == nil || n.Dead || a.Removed || a.Sleeping {
+					continue
+				}
+				if n.Age >= 60 {
+					n.Emo.Fear = math.Min(1, n.Emo.Fear+0.15)
+				}
+				if a.BubbleT <= 0 && a.Map == w.Over && w.amb().Chance(0.5) {
+					a.Say(pickAmb(w, "Look at the moon! Red as a coal.", "A blood moon. My gran'd be saying her prayers.", "It'll pass. It always does, they say."), 2.5)
 				}
 			}
 		}
-		if p != nil && !p.Map.Indoor && !p.Map.Under && w.Tick%4 == 0 {
-			w.Emit(p.Map, PSpark, p.X+w.Rng.FRange(-300, 300), p.Y-w.Rng.FRange(120, 200), 0, 1, 0xe0e8ff)
-		}
-		if ev.T > 40 {
+		if w.Clock > ev.At+70 {
 			w.RareEvent = nil
 		}
 	case "spirit":
@@ -297,13 +303,13 @@ func (w *World) WeatherLabel() string {
 	return WeatherNames[w.Weather.Kind]
 }
 
-// placeStar puts a fallen star's metal on the ground.
+// placeStar puts back a glint of old bloom steel a saved game still has
+// lying out (older worlds put these down; nothing new does).
 func (w *World) placeStar(x, y int) *Object {
 	o := w.put(w.Over, OGlint, x, y, 0, 0, &Art{Frames: []*Img{PaintGlint(0), PaintGlint(1)}, OX: 5, OY: 9})
 	o.AnimRate = 3
-	o.Name = "A fallen star"
-	o.Items = map[ItemID]int{IStarmetal: 1}
-	o.Light, o.LightC, o.Lit = 50, 0xc0d0ff, true
+	o.Name = "A glint of old steel"
+	o.Items = map[ItemID]int{IBloomSteel: 1}
 	o.Placed = false
 	return o
 }

@@ -432,6 +432,13 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			id := id
 			add(fmt.Sprintf("Buy %s (%d)", aOrAn(lower(Items[id].Name)), Items[id].Price), func() string { return w.BuyTack(npc, id) })
 		}
+		if h, _ := w.lentHorse(p); h == nil {
+			terms := "free, as a friend"
+			if fee := w.hireTerms(p, npc); fee > 0 {
+				terms = fmt.Sprintf("%d coins", fee)
+			}
+			add("Borrow a horse for three days ("+terms+")", func() string { return w.BorrowHorse(p, npc) })
+		}
 	}
 	if n.Role == RoleMerchant && npc != w.Caravan {
 		add("Banking", func() string {
@@ -505,6 +512,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			return ""
 		})
 		add("Ask to borrow something", func() string { return w.BorrowFrom(p, npc, 5) })
+	}
+	if r.Aff >= 10 && n.Role != RoleChild && !hasCloak(p) && !n.CloakLent {
+		add("Ask to borrow their cloak", func() string { return w.BorrowCloak(p, npc) })
 	}
 	for _, l := range w.Loans {
 		if !l.Done && l.Borrower == p.ID && l.Lender == npc.ID {

@@ -142,11 +142,14 @@ type Loan struct {
 	Borrower int
 	Due      int // day index
 	Done     bool
+	OffBack  bool `json:",omitempty"` // the cloak off their own back (lending_more.go)
+	Horse    int  `json:",omitempty"` // a horse lent, by actor ID
+	Fee      int  `json:",omitempty"` // what was paid for the hire
 }
 
 func lendable(id ItemID) bool {
 	it := Items[id]
-	return it != nil && (it.Cat == CatTool || it.Cat == CatWeapon || id == IBook || id == ILute || id == IFlute || id == IWoodToy || id == IClothBall || id == IWovenBall)
+	return it != nil && (it.Cat == CatTool || it.Cat == CatWeapon || id == IBook || id == ILute || id == IFlute || id == IWoodToy || id == IClothBall || id == IWovenBall || clothing(id))
 }
 
 // LendTo: lend the item you choose, for some days.
@@ -166,6 +169,7 @@ func (w *World) LendTo(p, npc *Actor, id ItemID, days int) string {
 		return ""
 	} else {
 		npc.Inv.Add(id, 1)
+		w.wearLent(npc, id)
 	}
 	w.Loans = append(w.Loans, &Loan{Item: id, N: 1, Lender: p.ID, Borrower: npc.ID, Due: w.dayIndex() + days})
 	r.Aff = math.Min(100, r.Aff+w.warmth(npc, 2))
@@ -221,6 +225,18 @@ func (w *World) ReturnLoan(p, npc *Actor) string {
 		if l.Done || l.Borrower != p.ID || l.Lender != npc.ID {
 			continue
 		}
+		if l.Horse != 0 {
+			return w.returnHorse(p, npc, l)
+		}
+		if l.OffBack {
+			if !p.Inv.Take(l.Item, 1) && !w.unequipTake(p, l.Item) {
+				return "You haven't got their " + lower(Items[l.Item].Name) + " on you."
+			}
+			w.cloakBack(npc)
+			l.Done = true
+			npc.NPC.R(p.ID).Trust = math.Min(100, npc.NPC.R(p.ID).Trust+3)
+			return "\"Thank you. I was starting to feel the cold.\""
+		}
 		if l.Item != INone && !p.Inv.Take(l.Item, 1) {
 			return "You haven't got their " + lower(Items[l.Item].Name) + " on you."
 		}
@@ -264,6 +280,10 @@ func (w *World) loansDay() {
 					lender.Coins += 10
 				} else if borrower.Inv.Take(l.Item, 1) {
 					lender.Inv.Add(l.Item, 1)
+					if n.WearsLent == l.Item {
+						n.WearsLent = INone
+						w.dressForWeather()
+					}
 				}
 				l.Done = true
 				what := "the ten coins"
@@ -277,8 +297,12 @@ func (w *World) loansDay() {
 			if today == l.Due+2 {
 				lender.NPC.R(w.Player.ID).Trust -= 10
 				lender.NPC.R(w.Player.ID).Aff -= 4
-				lender.NPC.Remember(w, MemBrokenPromise, w.Player.ID, 0.5, "never gave back my "+lower(itemOr(l.Item, "money")))
-				w.Toast(firstName(lender.Name)+" is still waiting for their "+lower(itemOr(l.Item, "coins"))+" back.", 0xffc0a0)
+				lender.NPC.Remember(w, MemBrokenPromise, w.Player.ID, 0.5, "never gave back my "+loanWhat(l))
+				what := loanWhat(l)
+				if l.Item == INone && l.Horse == 0 {
+					what = "coins"
+				}
+				w.Toast(firstName(lender.Name)+" is still waiting for their "+what+" back.", 0xffc0a0)
 			}
 		}
 	}
@@ -296,6 +320,14 @@ func itemOr(id ItemID, s string) string {
 		return s
 	}
 	return Items[id].Name
+}
+
+// loanWhat: the thing lent, in words.
+func loanWhat(l *Loan) string {
+	if l.Horse != 0 {
+		return "horse"
+	}
+	return lower(itemOr(l.Item, "money"))
 }
 
 // ---- meals, tastes and reading

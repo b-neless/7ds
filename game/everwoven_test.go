@@ -2023,17 +2023,28 @@ func TestWarmthAndRareEvents(t *testing.T) {
 	if !found {
 		t.Fatal("the dragon wasn't chronicled")
 	}
-	// a falling star leaves something to find
-	w.RareEvent = &Rare{Kind: "stars", At: w.Clock}
+	// a red moon: chronicled, the night goes rusty, nothing comes down
+	objs := len(w.Over.Objects)
+	w.Clock = float64(int(w.Clock/1440))*1440 + 23*60
+	w.Weather.Cloud, w.Weather.Rain = 0, 0
+	w.RareEvent = &Rare{Kind: "redmoon", At: w.Clock}
 	w.updateRare(tick)
-	star := false
-	for _, o := range w.Over.Objects {
-		if o.Items[IStarmetal] > 0 {
-			star = true
-		}
+	seen := false
+	for _, h := range w.History {
+		seen = seen || strings.Contains(h.Text, "copper-red")
 	}
-	if !star {
-		t.Fatal("no fallen star to find")
+	if !seen || len(w.Over.Objects) != objs || !w.redMoon() {
+		t.Fatal("the red moon wasn't chronicled, or something landed")
+	}
+	w.Player.Map = w.Over
+	w.Player.X, w.Player.Y = openSpot(t, w)
+	if sky := w.SkyView(w.Player); !strings.Contains(sky, "copper") {
+		t.Fatalf("the sky doesn't show the red moon: %q", sky)
+	}
+	w.Clock += 80
+	w.updateRare(tick)
+	if w.redMoon() {
+		t.Fatal("the red moon never passed")
 	}
 }
 

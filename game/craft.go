@@ -53,7 +53,7 @@ var Recipes = []Recipe{
 	{IPlateArmour, 1, StAnvil, map[ItemID]int{IIronIngot: 6, IPelt: 1}, 5},
 	{IIronShield, 1, StAnvil, map[ItemID]int{IIronIngot: 3, IWood: 1}, 3},
 	{IIronArm, 1, StAnvil, map[ItemID]int{IIronIngot: 5, IPelt: 1}, 5},
-	{IStarBlade, 1, StAnvil, map[ItemID]int{IStarmetal: 1, IIronIngot: 2, IWood: 1}, 5},
+	{IBloomBlade, 1, StAnvil, map[ItemID]int{IBloomSteel: 1, IIronIngot: 2, IWood: 1}, 5},
 	{IBread, 2, StOven, map[ItemID]int{IFlour: 1}, 1},
 	{IPie, 1, StOven, map[ItemID]int{IFlour: 1, IApple: 2, IHoney: 1}, 1},
 	{IStew, 2, StStove, map[ItemID]int{IFish: 1, ICarrot: 1, ICabbage: 1}, 2},

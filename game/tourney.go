@@ -118,19 +118,23 @@ type Tourney struct {
 	Champion  int
 	ChampName string
 	Runner    string
-	Cur       int     // the match being fought (index+1; 0 none)
-	CalledAt  float64 // when it was called
-	FightAt   float64 // when it began (0: not yet)
-	NextAt    float64 // not before this, the next call
-	Visitors  []int   `json:",omitempty"` // travelling fighters who came for it
-	Lent      bool    `json:",omitempty"` // a practice sword lent to you
-	PrevWeap  ItemID  `json:",omitempty"`
-	Recruit   bool    `json:",omitempty"` // the champion has been offered a place
-	Ev        int     `json:",omitempty"` // the news of the win, for who's heard
-	Admin     bool    `json:",omitempty"` // set up or changed through SIN
-	OrgID     int     `json:",omitempty"` // the organiser, when it's you
-	Fee       int     `json:",omitempty"` // entry, if set when it was announced
-	Own       bool    `json:",omitempty"` // a one-off someone organised, not the yearly one
+	Cur       int         // the match being fought (index+1; 0 none)
+	CalledAt  float64     // when it was called
+	FightAt   float64     // when it began (0: not yet)
+	NextAt    float64     // not before this, the next call
+	Visitors  []int       `json:",omitempty"` // travelling fighters who came for it
+	Lent      bool        `json:",omitempty"` // a practice sword lent to you
+	PrevWeap  ItemID      `json:",omitempty"`
+	Recruit   bool        `json:",omitempty"` // the champion has been offered a place
+	Ev        int         `json:",omitempty"` // the news of the win, for who's heard
+	Admin     bool        `json:",omitempty"` // set up or changed through SIN
+	OrgID     int         `json:",omitempty"` // the organiser, when it's you
+	Fee       int         `json:",omitempty"` // entry, if set when it was announced
+	Own       bool        `json:",omitempty"` // a one-off someone organised, not the yearly one
+	Bets      []*Wager    `json:",omitempty"` // the book (tourney_money.go)
+	Hat       int         `json:",omitempty"` // what the hat's gathered, for the purse
+	HatFrom   map[int]int `json:",omitempty"`
+	HatRound  bool        `json:",omitempty"`
 }
 
 // fee: what it costs to enter.
@@ -345,9 +349,12 @@ func clockWord(h float64) string {
 
 // prizeLine: what's in the purse.
 func (w *World) prizeLine(t *Tourney) string {
-	s := fmt.Sprintf("Purse %d gold (the entry fees and %d from %s)", t.Gold+t.Fees, t.Gold, firstNameOr(w.tOrg(t), "the organiser"))
+	s := fmt.Sprintf("Purse %d gold (the entry fees and %d from %s)", t.Gold+t.Fees+t.Hat, t.Gold, firstNameOr(w.tOrg(t), "the organiser"))
 	if t.Gold == 0 {
-		s = fmt.Sprintf("Purse %d gold (the entry fees)", t.Fees)
+		s = fmt.Sprintf("Purse %d gold (the entry fees)", t.Fees+t.Hat)
+	}
+	if t.Hat > 0 {
+		s += fmt.Sprintf(", with %d from the hat", t.Hat)
 	}
 	if t.Prize != INone {
 		s += fmt.Sprintf(", and %s from %s", countName(t.Prize, t.PrizeN), t.PrizeFrom)
@@ -814,6 +821,7 @@ func (w *World) tourneyTick() {
 		}
 	case 1:
 		w.ringUp(t)
+		w.passTheHat(t)
 		w.runMatches(t)
 	case 2:
 		if h >= d.Hour+8 {
@@ -919,6 +927,8 @@ func (w *World) drawBracket(t *Tourney) {
 func (w *World) callOff(t *Tourney, why string) {
 	t.State = 3
 	d := t.def()
+	w.refundBets(t)
+	w.refundHat(t)
 	for _, id := range t.Entrants {
 		if a := w.actorByID(id); a != nil {
 			a.Coins += t.fee()
@@ -1100,6 +1110,11 @@ func (w *World) callMatch(t *Tourney, m *TMatch) {
 	}
 	if org != nil {
 		org.Say(fmt.Sprintf("Next, %s: %s against %s! To the ring!", roundName(t, m), firstName(a.Name), firstName(b.Name)), 4)
+	}
+	for i, x := range t.Matches {
+		if x == m {
+			w.villagersBet(t, i)
+		}
 	}
 	p := w.Player
 	for side, x := range []*Actor{a, b} {
@@ -1348,6 +1363,7 @@ func (w *World) boutOver(winner, loser *Actor) bool {
 // finishMatch: the result, and everyone's reaction to it.
 func (w *World) finishMatch(t *Tourney, m *TMatch, win, lose int, how string) {
 	m.Win, m.How, m.Done = win, how, true
+	w.settleBets(t, m, how)
 	t.Cur, t.FightAt = 0, 0
 	t.NextAt = w.Clock + tPause
 	wa, la := w.actorByID(win), w.actorByID(lose)
@@ -1397,9 +1413,20 @@ func (w *World) boutAftermath(t *Tourney, wa, la *Actor, how string) {
 		la.Say("Ah... my shoulder.", 3)
 	}
 	if wa.NPC != nil && wa.HP < wa.MaxHP*0.2 && hash01(fmt.Sprintf("hurtw%d:%d", t.Day, wa.ID)) < 0.35 {
-		t.setOut(wa.ID, "withdrew hurt")
 		wa.NPC.Injured = true
-		wa.Say("I've won it, and I can't go on. Something's gone in my knee.", 4)
+		final := true
+		for _, id := range t.liveEntrants() {
+			if id != wa.ID && id != la.ID {
+				final = false
+			}
+		}
+		if final {
+			// the last bout: they've won it all the same
+			wa.Say("I've won it! Though something's gone in my knee.", 4)
+		} else {
+			t.setOut(wa.ID, "withdrew hurt")
+			wa.Say("I've won it, and I can't go on. Something's gone in my knee.", 4)
+		}
 	}
 	// what each makes of the other
 	if wa.NPC != nil {
@@ -1461,8 +1488,8 @@ func (w *World) crownChampion(t *Tourney, id int) {
 			}
 		}
 	}
-	purse := t.Gold + t.Fees
-	t.Gold, t.Fees = 0, 0
+	purse := t.Gold + t.Fees + t.Hat
+	t.Gold, t.Fees, t.Hat = 0, 0, 0
 	runnerShare := 0
 	if r := w.ByName[t.Runner]; r != nil && purse >= 6 {
 		runnerShare = purse / 4
@@ -1562,6 +1589,8 @@ func (w *World) tourneyWatchWhy(t *Tourney, a *Actor) string {
 		}
 	}
 	switch {
+	case n.Role == RoleInnkeeper && t.def().Judged == "" && a != w.tOrg(t):
+		return "book" // keeping the book at the ringside
 	case n.Role == RoleElder:
 		return "ruler"
 	case isChild(a) && n.Tr.Brave+n.Tr.Curious > 0.7:
@@ -1728,6 +1757,8 @@ func (w *World) spectatorTalk(t *Tourney, a *Actor, why string, dm float64) {
 		a.Say(pickAmb(w, "Whoa! Did you see that?", "Hit 'em! Hit 'em!", "When I'm big I'll do that."), 2.5)
 	case "ruler":
 		a.Say(pickAmb(w, "Hm. Good form, that one.", "The valley's got some fighters, I'll say that."), 2.5)
+	case "book":
+		a.Say(pickAmb(w, "Book's closed on this one. Next bout, get your pennies in early.", "Ooh, that's going to cost me.", "Steady on. I've money riding on the long odds."), 2.5)
 	default:
 		a.Say(pickAmb(w, "My money's on "+firstName(side.Name)+".", "Ooh! That'll leave a mark.", "Go on!", "Wooden swords, but they still sting."), 2.5)
 	}
@@ -2123,6 +2154,10 @@ func (m *TourneyMenu) Update(g *Game) bool {
 	if len(ts) > 1 {
 		m.l.items = append(m.l.items, "The other competition")
 	}
+	book := fightTourney(t) && t.State == 1
+	if book {
+		m.l.items = append(m.l.items, "The book and the hat")
+	}
 	m.l.items = append(m.l.items, "Organise your own")
 	m.l.items = append(m.l.items, "Close")
 	m.l.x, m.l.y, m.l.w, m.l.rowH, m.l.max = 150, 252, 200, 14, 4
@@ -2143,6 +2178,8 @@ func (m *TourneyMenu) Update(g *Game) bool {
 	case c == 1 && len(ts) > 1:
 		m.sel = (m.sel + 1) % len(ts)
 		m.msg = ""
+	case book && c == len(m.l.items)-3:
+		g.UI.open(&WagerMenu{t: t})
 	}
 	return false
 }
@@ -2176,7 +2213,7 @@ func (w *World) tourneyInfo(t *Tourney) []string {
 			status += " You're still in it."
 		}
 	}
-	return []string{
+	return append([]string{
 		"When: " + when,
 		"Where: " + d.Where,
 		"Organiser: " + org,
@@ -2185,7 +2222,7 @@ func (w *World) tourneyInfo(t *Tourney) []string {
 		"Rules: " + d.Rules,
 		"Prize: " + w.prizeLine(t),
 		"Status: " + status + map[bool]string{true: " (set up through SIN)", false: ""}[t.Admin],
-	}
+	}, w.moneyLines(t)...)
 }
 
 func (m *TourneyMenu) Draw(g *Game, fb *Img) {

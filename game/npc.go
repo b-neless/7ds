@@ -314,6 +314,9 @@ type NPCLife struct {
 	Thirst       float64              `json:",omitempty"` // 0 slaked .. 100 parched (npc_body.go)
 	Grime        float64              `json:",omitempty"` // 0 clean .. 100 filthy
 	Chill        float64              `json:",omitempty"` // 0 warm .. 100 frozen
+	Wet          float64              `json:",omitempty"` // how wet their clothes are (0..1), as yours are
+	CloakLent    bool                 `json:",omitempty"` // their cloak is lent to you (lending_more.go)
+	WearsLent    ItemID               `json:",omitempty"` // wearing something you lent them
 	Soiled       bool                 `json:",omitempty"` // after an accident: clothes to wash (npc_body.go)
 	MendFor      int                  `json:",omitempty"` // a building they mean to mend (upkeep.go)
 	Worn         map[EquipSlot]ItemID `json:",omitempty"` // what they wear, as things (npc_gear.go)

@@ -31,9 +31,18 @@ func (w *World) MoonPhase() int {
 	return moonPhaseOf(d)
 }
 
+// redMoon: the full moon in shadow, copper-red, right now.
+func (w *World) redMoon() bool {
+	ev := w.RareEvent
+	return ev != nil && ev.Kind == "redmoon" && w.Clock >= ev.At
+}
+
 // moonLight: how much light the moon gives tonight, 0..1.
 func (w *World) moonLight() float64 {
 	f := 1 - math.Abs(float64(w.MoonPhase()-4))/4
+	if w.redMoon() {
+		f *= 0.3 // in shadow, it gives little light
+	}
 	return f * (1 - 0.8*w.Weather.Cloud) * (1 - 0.6*w.Weather.Rain)
 }
 
@@ -45,6 +54,10 @@ func (w *World) moonTint(r, g, b float64) (float64, float64, float64) {
 		return r, g, b
 	}
 	k := 1 + night*(w.moonLight()*0.22-0.09)
+	if w.redMoon() {
+		// a red moon casts a dim, rusty light
+		return r * (k + night*0.06), g * (k - night*0.05), b * (k - night*0.08)
+	}
 	// moonlight is a cold light
 	return r * k, g * k, b * (k + night*w.moonLight()*0.04)
 }
@@ -65,6 +78,9 @@ func (w *World) moonHowls() {
 
 // moonRemark: something a villager might say about tonight's moon.
 func (w *World) moonRemark() string {
+	if w.redMoon() {
+		return pickAmb(w, "Have you seen the moon? Red as copper.", "A red moon. Something's coming, my gran would say.")
+	}
 	switch w.MoonPhase() {
 	case 4:
 		if w.IsNight() {
@@ -81,7 +97,12 @@ func (w *World) moonRemark() string {
 
 // drawMoon draws a moon of radius r in a phase, centred on (cx, cy).
 func drawMoon(fb *Img, cx, cy, r int, phase int) {
-	lit, dark := e.Hex(0xf4ecc8), e.Hex(0x3a3e52)
+	drawMoonLit(fb, cx, cy, r, phase, 0xf4ecc8, 0xfffbe8)
+}
+
+// drawMoonLit: drawMoon in a given light (a red moon is copper).
+func drawMoonLit(fb *Img, cx, cy, r int, phase int, litC, hiC uint32) {
+	lit, dark := e.Hex(litC), e.Hex(0x3a3e52)
 	rf := float64(r) + 0.5
 	for y := -r; y <= r; y++ {
 		for x := -r; x <= r; x++ {
@@ -100,7 +121,7 @@ func drawMoon(fb *Img, cx, cy, r int, phase int) {
 			if on {
 				c = lit
 				if nx+ny < -0.5 {
-					c = e.Hex(0xfffbe8)
+					c = e.Hex(hiC)
 				}
 			}
 			fb.Set(cx+x, cy+y, c)

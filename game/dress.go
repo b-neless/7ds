@@ -42,27 +42,31 @@ func (w *World) dressForWeather() {
 			// again from that
 			n.dressed = false
 		}
-		switch {
-		case cloak && !n.dressed:
-			n.plainSheet = a.Sheet
-			want := weatherLook(a.Sheet.Look, a.ID, hood)
-			if want == a.Sheet.Look {
-				continue
-			}
-			if n.foulSheet == nil || n.foulSheet.Look != want {
-				n.foulSheet = NewSheet(want)
-			}
-			a.Sheet, n.dressed = n.foulSheet, true
-		case cloak && n.dressed:
-			// a hood up or down as the rain comes and goes
-			want := weatherLook(n.plainSheet.Look, a.ID, hood)
-			if a.Sheet.Look != want {
-				n.foulSheet = NewSheet(want)
-				a.Sheet = n.foulSheet
-			}
-		case !cloak && n.dressed:
-			a.Sheet, n.dressed = n.plainSheet, false
+		plain := a.Sheet
+		if n.dressed {
+			plain = n.plainSheet
 		}
+		want := plain.Look
+		if cloak {
+			want = weatherLook(want, a.ID, hood)
+		}
+		if n.CloakLent {
+			want.Cape = false // you've got it
+		}
+		if it := Items[n.WearsLent]; it != nil && it.Look != nil && a.Inv.Count(n.WearsLent) > 0 {
+			it.Look(&want) // what you lent them, on them
+		}
+		if want == plain.Look {
+			if n.dressed {
+				a.Sheet, n.dressed = plain, false
+			}
+			continue
+		}
+		n.plainSheet = plain
+		if n.foulSheet == nil || n.foulSheet.Look != want {
+			n.foulSheet = NewSheet(want)
+		}
+		a.Sheet, n.dressed = n.foulSheet, true
 	}
 }
 

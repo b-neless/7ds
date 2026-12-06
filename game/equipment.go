@@ -95,8 +95,8 @@ func initGear() {
 		d(k.id, k.name, CatMisc, k.price, k.desc)
 	}
 	initArtifacts(d)
-	d(IStarmetal, "Starmetal", CatMaterial, 120, "A fragment of a fallen star, still faintly warm. A smith could make something remarkable of it.")
-	d(IStarBlade, "Starfall blade", CatWeapon, 400, "Forged from a fallen star. Light as a reed, and it never dulls.").Weapon = &Weapon{Dmg: 28, Reach: 32, Speed: 1.15, Knock: 150, Held: HSword, Style: "Sword"}
+	d(IBloomSteel, "Bloom steel", CatMaterial, 120, "A lump of fine old steel from some forgotten smith's bloomery, bright under the rust; found in old caches. A smith can forge a bloomsteel blade from it with two iron ingots and wood.")
+	d(IBloomBlade, "Bloomsteel blade", CatWeapon, 400, "Forged from old bloom steel: light and quick, and it keeps its edge four times as long as common iron.").Weapon = &Weapon{Dmg: 28, Reach: 32, Speed: 1.15, Knock: 150, Held: HSword, Style: "Sword"}
 	d(IIronArm, "Iron arm", CatMisc, 160, "A forged arm with jointed fingers, strapped at the shoulder. Replaces a lost arm (use it).")
 	for _, id := range mine {
 		Items[id].Icon = paintGearIcon(id)
@@ -263,13 +263,15 @@ func paintGearIcon(id ItemID) *Img {
 		m.FillRect(10, 10, 3, 3, e.Hex(tag))
 	case IDominionCoin, IPotsherd, IOldBones, IBurntScroll, IWatchBadge, ISealRing, IDominionMask:
 		paintArtifactIcon(id, m)
-	case IStarmetal:
-		m.FillEllipse(4, 4, 8, 8, e.Hex(0x8a92c8))
-		m.FillEllipse(5, 5, 5, 5, e.Hex(0xc8d0ff))
-		m.Set(7, 6, e.Hex(0xffffff))
-	case IStarBlade:
-		m.Line(3, 13, 12, 3, e.Hex(0xd8e0ff))
-		m.Line(4, 13, 13, 3, e.Hex(0xa0b0f0))
+	case IBloomSteel:
+		// a rough lump, rust-brown, the steel showing bright where it's broken
+		m.FillEllipse(3, 5, 10, 7, e.Hex(0x6a4a3a))
+		m.FillEllipse(4, 5, 7, 5, e.Hex(0x8a6a52))
+		m.FillEllipse(6, 6, 4, 3, e.Hex(0xb8c0c8))
+		m.Set(7, 7, e.Hex(0xf0f4f8))
+	case IBloomBlade:
+		m.Line(3, 13, 12, 3, e.Hex(0xe0e4e8))
+		m.Line(4, 13, 13, 3, e.Hex(0x9aa4ae))
 		m.FillRect(2, 12, 4, 2, e.Hex(0x6a4a2a))
 	case IRelicShard:
 		m.FillRect(5, 3, 6, 10, e.Hex(0xe8c060))

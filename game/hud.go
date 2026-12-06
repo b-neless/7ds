@@ -222,7 +222,11 @@ func (g *Game) drawHUD(fb *Img) {
 	fb.TextShadow(mx, 7, clock, e.Hex(0xffe0a0), e.Hex(0x140e14), 1)
 	seasonCol := []uint32{0xf0a0c8, 0x90e070, 0xf0a040, 0xc0e0ff}[w.Season()]
 	fb.TextShadow(mx, 17, fmt.Sprintf("%d %s %d", w.SeasonDay(), MonthNames[w.Season()], w.Year()), e.Hex(seasonCol), e.Hex(0x140e14), 1)
-	drawMoon(fb, mx+mw-6, 13, 4, w.MoonPhase())
+	if w.redMoon() {
+		drawMoonLit(fb, mx+mw-6, 13, 4, w.MoonPhase(), 0xb85a3a, 0xd8805a)
+	} else {
+		drawMoon(fb, mx+mw-6, 13, 4, w.MoonPhase())
+	}
 	g.drawMinimap(fb, mx, my, mw, mh)
 	fb.TextShadow(mx, my+mh+3, w.WeatherLabel()+" · "+p.Map.Name, e.Hex(0xc8d0e0), e.Hex(0x140e14), 1)
 	// quest tracker (only quests you've accepted; the world doesn't revolve around you)

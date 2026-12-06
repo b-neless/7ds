@@ -32,7 +32,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Rivers, bridges, sand banks, animated water | Done | |
 | Organic terrain borders, cobbles, planks, farmland | Done | Baked per pixel with noise |
 | Day/night, dynamic lighting, lamps, windows glow, fires | Done | Day length follows the season; lamps lit by the lamplighter |
-| Weather: clear, cloudy, rain, storm with lightning, fog, snow and blizzards | Done | Rare happenings too: tremors, falling stars (with starmetal to find), a spirit among the graves, a dragon overhead |
+| Weather: clear, cloudy, rain, storm with lightning, fog, snow and blizzards | Done | Rare happenings too: tremors, a red moon (the full moon in shadow for an hour; nothing ever lands), a spirit among the graves, a dragon overhead |
 | Sun-angle tree shadows, blob shadows | Done | |
 | Particles: smoke, embers, leaves, fireflies, birds, bats, splashes, sparks | Done | |
 | Worms and bait | Done | Rain brings up to eight worms around you (spring-autumn), gone two hours after; one baits each cast for better odds; hens eat them (TestWormsAfterRain, TestNoWormsDry) |

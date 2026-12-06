@@ -31,6 +31,7 @@ type Horse struct {
 	Load                       map[ItemID]int
 	Tire                       float64 // 0 fresh .. 1 blown
 	Led, Stabled               bool
+	Lent                       int // the real owner, while it's lent to Owner (lending_more.go)
 	balkT                      float64
 	blownTold                  bool
 }
@@ -342,6 +343,7 @@ type HorseSave struct {
 	Tire                       float64        `json:",omitempty"`
 	Led, Stabled               bool           `json:",omitempty"`
 	HomeX, HomeY               float64        `json:",omitempty"`
+	Lent                       int            `json:",omitempty"`
 }
 
 func (w *World) saveHorses() []HorseSave {
@@ -351,7 +353,7 @@ func (w *World) saveHorses() []HorseSave {
 			out = append(out, HorseSave{Name: a.Name, Coat: a.Horse.Coat, Owner: a.Horse.Owner, Map: a.Map.ID, X: a.X, Y: a.Y, Riding: w.Player != nil && w.Player.Riding == a,
 				Bond: a.Horse.Bond, FedDay: a.Horse.FedDay, BrushDay: a.Horse.BrushDay, TreatDay: a.Horse.TreatDay,
 				V: 2, Kind: a.Horse.Kind, Trained: a.Horse.Trained, TrainDay: a.Horse.TrainDay, Saddle: a.Horse.Saddle, Bridle: a.Horse.Bridle, Bags: a.Horse.Bags, Pack: a.Horse.Pack,
-				Load: a.Horse.Load, Tire: a.Horse.Tire, Led: a.Horse.Led, Stabled: a.Horse.Stabled, HomeX: a.Horse.HomeX, HomeY: a.Horse.HomeY})
+				Load: a.Horse.Load, Tire: a.Horse.Tire, Led: a.Horse.Led, Stabled: a.Horse.Stabled, HomeX: a.Horse.HomeX, HomeY: a.Horse.HomeY, Lent: a.Horse.Lent})
 		}
 	}
 	return out
@@ -372,6 +374,7 @@ func (w *World) loadHorses(hs []HorseSave) {
 			hs.Kind, hs.Trained, hs.TrainDay = s.Kind, s.Trained, s.TrainDay
 			hs.Saddle, hs.Bridle, hs.Bags, hs.Pack = s.Saddle, s.Bridle, s.Bags, s.Pack
 			hs.Load, hs.Tire, hs.Led, hs.Stabled = s.Load, s.Tire, s.Led, s.Stabled
+			hs.Lent = s.Lent
 			if s.HomeX != 0 || s.HomeY != 0 {
 				hs.HomeX, hs.HomeY = s.HomeX, s.HomeY
 			}

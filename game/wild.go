@@ -42,8 +42,11 @@ func init() {
 
 // toolWear: how much faster than iron a tool blunts.
 func toolWear(id ItemID) float64 {
-	if id == IStoneAxe || id == IStonePick {
+	switch id {
+	case IStoneAxe, IStonePick:
 		return 3
+	case IBloomBlade:
+		return 0.25 // fine steel keeps its edge
 	}
 	return 1
 }

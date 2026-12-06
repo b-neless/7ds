@@ -90,8 +90,8 @@ const (
 	IBookcaseKit
 	IStoolKit
 	IPlantKit
-	IStarmetal
-	IStarBlade
+	IBloomSteel
+	IBloomBlade
 	IDominionCoin
 	IPotsherd
 	IOldBones

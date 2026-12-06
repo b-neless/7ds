@@ -167,7 +167,7 @@ func (w *World) DigTreasure(a *Actor, o *Object) string {
 	case r < 0.05:
 		got = IRelicShard
 	case r < 0.08:
-		got = IStarmetal
+		got = IBloomSteel
 	case r < 0.3:
 		got = ISilverRing
 	case r < 0.5:

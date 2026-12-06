@@ -392,6 +392,7 @@ func (w *World) Step(dt float64) {
 		}
 	}
 	w.updateBreath(dt)
+	w.updateDrips(dt)
 	w.arrowsTick(dt)
 	w.brawlTick()
 	if int(w.Clock/10) != int((w.Clock-dm)/10) {

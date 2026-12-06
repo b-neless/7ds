@@ -81,7 +81,7 @@ Environment:
 | Deeds recorded only once done; the family tab lists spouse and children | `TestDeedsAndFamilyTree` | **Passed** |
 | Beginnings: traveller, orphan, noble and soldier start differently; only traveller and soldier begin the Wardens' story; anyone can ask to join later | `TestBeginnings` | **Passed** |
 | Racial powers: each of the eleven works as described, with a cooldown | `TestRacialPowers` | **Passed** |
-| Warmth: winter nights chill, a cloak helps, indoors warms; rare events (a dragon, falling stars) are chronicled and leave things to find | `TestWarmthAndRareEvents` | **Passed** |
+| Warmth: winter nights chill, a cloak helps, indoors warms; rare events (a dragon, a red moon) are chronicled, and nothing lands | `TestWarmthAndRareEvents` | **Passed** |
 | Prison: the cells offer choices; yard work halves the time; escaping frees you and makes you wanted | `TestPrisonChoicesAndEscape` | **Passed** |
 | Eleven peoples paint and differ (size, health, armour, learning, Hollowing resistance, village wariness) | `TestElevenPeoples` | **Passed** |
 | SIN commands change the real world and persist | `TestSinCommandsChangeTheRealWorld` | **Passed** |
@@ -270,6 +270,12 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | A Warden's gear and spear are real: mail and a helm take some of a blow; on death they lie with the body and are no longer on them | `TestVillagersGearIsReal` | **Passed** |
 | A lost journal turns up by the tower decades on, is taken without it being theft, keeps its words, and is sold to the Archive for real coin | `TestLostJournalsFoundAndSold` | **Passed** |
 | After an accident a villager goes straight to wash their clothes and is no longer mortified once clean | `TestVillagersWashAfterAccidents` | **Passed** |
+| A friend lends the cloak off their back and goes without until it's back (handed back while you wear it); a hood you lend is worn and returned | `TestLendingClothes` | **Passed** |
+| Hiring Gil's horse: the fee, whose it is and until when, riding it, through a save, returned only where he can see it, free to a friend, minded when kept too long | `TestBorrowingAHorse` | **Passed** |
+| The keeper's book: odds favour the stronger fighter, a fighter can't bet on their own bout, your stake moves to the keeper and is paid or lost by the result, watchers bet over the day, the hat goes into the champion's purse | `TestTheBookAndTheHat` | **Passed** |
+| Called off after the hat and a bet: you get every penny back | `TestCalledOffGivesStakesBack` | **Passed** |
+| Rain soaks a villager out in the open but not under a cover; wet makes the cold worse; they say so; they plan to dry by a fire once it stops; they dry quicker indoors; drops fall from them | `TestVillagersGetWetAndDryOff` | **Passed** |
+| Six hours soaked rusts a carried sword but not an ash staff; the smith will mend it; once dry it stops | `TestIronRustsWhenSoaked` | **Passed** |
 | A hired guide leads you to the old watchtower, waits when you lag, and is paid on arrival; the place is remembered | `TestHireAGuide` | **Passed** |
 | A young child's parent pays two fares, travels with them out of the valley, and comes home with them | `TestChildTravelsWithAParent` | **Passed** |
 | Every item's description says what it's for | `TestEveryItemSaysWhatItDoes` | **Passed** |

@@ -28,7 +28,7 @@ var gatherRoutes = map[ItemID]string{
 	IBark: "from felled trees", ILeaves: "from trees", IDryGrass: "meadows", IMoss: "woods", IClay: "riverbanks", IResin: "pines",
 	IFeather: "where birds have been", IShell: "the river's edge", IBone: "carcasses", ISinew: "butchering deer and boar", IAntler: "the deep woods", IRabbitMeat: "hunting and snares",
 	IVenison: "hunting deer", IBoarMeat: "hunting boar", IDeerHide: "hunting deer", ITusk: "boar", ISalt: "the caravan",
-	ISpice: "the caravan", ICheese: "the Kettle and the market", IStarmetal: "a fallen star", IWorm: "digging", IGrub: "rotten logs",
+	ISpice: "the caravan", ICheese: "the Kettle and the market", IBloomSteel: "old caches", IWorm: "digging", IGrub: "rotten logs",
 }
 
 // CatalogueEntry: one recipe, as SIN shows it.

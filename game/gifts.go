@@ -186,7 +186,6 @@ func (w *World) appraise(p *PlayerData, id ItemID) string {
 		IRelicHarp: {"Gale", "immensely strong, and old"}, IRelicCrown: {"Stone", "immensely strong, and old"},
 		IRelicEye: {"no single thread: it sees", "immensely strong, and old"}, IRelicVeil: {"Frost", "immensely strong, and old"},
 		IRelicLoom: {"all of them, unravelling", "immensely strong, and it pulls at you"}, IRelicShard: {"a broken relic's", "faint, a splinter of something great"},
-		IStarmetal: {"none of the Seven: from the sky", "strong, and strange"}, IStarBlade: {"none of the Seven: from the sky", "strong, worked into the blade"},
 		IWand: {"Gale, lightly", "weak: a focus, not a power"}, IStaff: {"no thread, but it gathers yours", "modest: it steadies a casting"},
 		ICirclet: {"Radiance", "modest: an enchantment for clear thought"}, ISilverRing: {"Frost", "modest: an enchantment to hold mana"},
 		IAmulet: {"Stone", "faint: a ward, cut by hand"}, IEmberTreatise: {"Ember", "faint: the ink remembers who wrote it"},
