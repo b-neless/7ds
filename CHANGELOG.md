@@ -44,7 +44,14 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
-Accessibility and integrity (new)
+SIN: bodies, the crafting catalogue, history search, the gifted, overlays (new)
+- `/body [name] [what value]` reads everything about anyone's body, yours or a villager's: needs, hygiene, bladder and bowels, wetness, health and illness. Give a need and a value to set it. Godmode and the other overrides are unchanged.
+- `/recipes [filter]` is the whole crafting catalogue: every recipe (the world's inventions included), its materials and station, where each material comes from (made, sold by whom, gathered how, fished), what the thing actually does, and any known issues. `/recipes issues` lists only the problems; there are none at present.
+- `/history search <words>` searches the world's actual history: people living, dead and moved away, past lives, governments, guilds, wars, buildings and their owners, competitions, inventions, discoveries, disasters and changes to the land.
+- `/family <name>` shows someone's forebears and descendants.
+- `/magic users` is the directory of everyone with a gift, strongest first.
+- `/overlay people|animals|owners|soil|off` lays an administrative overlay over the world.
+
 - New settings:
   - High contrast: brighter text, a bolder frame and plainer, darker panels.
   - Forgiving timing games: wider windows to strike in at the workbench, the anvil, the stove and on the stage.

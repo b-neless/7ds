@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 279, Ongoing 4, Open 2078, Partial 1583.
+Totals: Done 283, Ongoing 4, Open 2075, Partial 1582.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4671,12 +4671,12 @@ Totals: Done 279, Ongoing 4, Open 2078, Partial 1583.
 | LIFE | 178. Accessibility | Done | Key rebinding, text size, high contrast, volumes, captions, colour-blind markers, reduced flashing and shaking, forgiving timing games, simple fishing, bodily-need frequency, optional first-time tips and a description of every setting (TestAccessibilityOptions) |
 | LIFE | 179. Keep development cohesive | Done | New work extends what exists (techniques share the inventions' record; justice builds on cases, crime and the cells; generations on succession and childhood; conditions on the existing settings), saves stay compatible (new fields optional, item slots outside the built-in range), and the full test suite runs before every commit |
 | | **VOLUME XXVII — SIN EXPANSION** | | |
-| LIFE | 180. Preserve all previous SIN functions | Partial | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| LIFE | 180. Preserve all previous SIN functions | Done | Every earlier SIN command is kept: the searchable people directory and /search, the new /magic users directory, teleport and reveal, possession and release, observation, history and the realm, rewind and realities, and administrative overlays (/overlay people, animals, owners, soil) (TestSinInspection, TestSinPossessionAndLifeViewer and the other SIN tests) |
 | LIFE | 181. Arena inspection | Done | /arena inspect (the ring, organisers, purses, entrants, the bracket, spectators and why they came, travelling fighters, the roll) and /arena realm (customs, grounds, colosseums, captives) (TestArenaSIN) |
 | LIFE | 182. Tournament administration | Done | /tourney create, enter, fund, start and foul, each marked as a SIN test wherever it shows (TestArenaSIN) |
-| LIFE | 183. Biological state inspection | Open |  |
-| LIFE | 184. Crafting catalogue inspection | Open |  |
-| LIFE | 185. Historical inspection | Open |  |
+| LIFE | 183. Biological state inspection | Done | /body reads and sets anyone's needs, hygiene, bladder, bowels, wetness, warmth, health and illness; godmode and the other overrides unchanged (TestSinInspection) |
+| LIFE | 184. Crafting catalogue inspection | Done | /recipes: every recipe (with the world's inventions), materials, station, acquisition routes for each material (made, sold by, gathered, fished), what it really does, and known issues; the test requires none (TestSinInspection) |
+| LIFE | 185. Historical inspection | Done | /history search over people (living, dead, moved), past lives, governments, institutions, wars, buildings and owners, competitions, inventions, discoveries, disasters and environmental changes; /family for family lines (TestSinInspection) |
 | | **VOLUME XXVIII — MANDATORY END-TO-END VALIDATION** | | |
 | LIFE | 186. Hand crafting progression test | Partial | TestFromNothingByHand: empty pack to tools, timber, shelter, fire and water without SIN; food acquisition by hand-made rod not yet driven through the fishing minigame in the test |
 | LIFE | 187. Crafting dependency test | Done | TestHandCraftingHasNoDeadEnds closes over what the land gives and hand recipes and fails on any unreachable essential or tool |

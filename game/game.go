@@ -50,6 +50,7 @@ type Game struct {
 	stepT                float64
 	ms                   musicState // what the ear knows (acoustics.go)
 	tipT                 int        // frames, for first-time tips (accessibility.go)
+	overlay              int        // SIN's overlay (sin_more.go)
 	FPS                  float64
 	Slot                 int
 	interact             *Interactable
@@ -1360,6 +1361,7 @@ func (g *Game) Draw(fb *Img) {
 		g.drawPhotoHint(fb)
 		return
 	}
+	g.drawOverlay(fb) // SIN's administrative overlay (sin_more.go)
 	g.drawHUD(fb)
 	g.drawCaptions(fb)
 	g.drawPowerHUD(fb)
