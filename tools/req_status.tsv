@@ -359,8 +359,8 @@ LIFE	^28\. Gameplay balancing	Done	Bodily needs setting: off, gentle, normal or 
 LIFE	^190\. Biological needs test	Done	TestBodilyNeeds and TestFoulingAndMuck: privies, chamber pots, the wild, wrong places with real reactions, accidents and cleaning, fouling, muck
 LIFE	^29\. Persistent deceased individuals	Done	A body lies where someone died, tied to them, with their actual purse, pack and a keepsake; never a random loot bag (TestRemainsAndBelongings)
 LIFE	^30\. Inspecting bodies	Done	Examine: identity if you knew them, clothing otherwise, what they had openly, roughly how they died, and nothing private
-LIFE	^31\. Searching possessions	Partial	Search their belongings: their actual items, coins and keepsake; worn clothing and equipment aren't yet separate items on NPCs
-LIFE	^32\. Physical equipment	Partial	Taking moves the item from their belongings to your pack, never duplicated; NPC worn equipment isn't modelled as items yet
+LIFE	^31\. Searching possessions	Done	Search their belongings: their actual items, coins and keepsake, and now what they wore and carried (caps, helms, jerkins, mail, cloaks, shields, a Warden's spear), which lie with them (TestRemainsAndBelongings, TestVillagersGearIsReal)
+LIFE	^32\. Physical equipment	Done	Villagers' worn gear and weapons are items in their keeping that protect them as yours protect you; on death they lie with the body, and taking one moves that item, never duplicated (TestRemainsAndBelongings, TestVillagersGearIsReal)
 LIFE	^33\. Loot ownership	Partial	Belongings are owed to the heir (spouse, child or parent) or kept by the chapel; kin may recover them, anyone else commits theft; guilds, armies and governments as owners not yet
 LIFE	^34\. NPC reactions to looting	Partial	Family who see it are angry and grieved and remember it; Wardens treat it as theft; companions recovering a friend's gear for the family not yet
 LIFE	^35\. Returning possessions	Done	Giving the dead person's things to their kin earns thanks, trust and a memory; their keepsake most of all (TestRemainsAndBelongings)

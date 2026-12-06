@@ -6,9 +6,9 @@ Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in t
 
 Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
 
-Totals: Done 299, Ongoing 4, Open 2072, Partial 1569.
+Totals: Done 301, Ongoing 4, Open 2072, Partial 1567.
 
-By level: Designed 2072, Partially implemented 1573, Functional 102, Tested 197.
+By level: Designed 2072, Partially implemented 1571, Functional 102, Tested 199.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4503,8 +4503,8 @@ By level: Designed 2072, Partially implemented 1573, Functional 102, Tested 197.
 | | **VOLUME IV — BODIES, LOOTING AND PERSONAL POSSESSIONS** | | | |
 | LIFE | 29. Persistent deceased individuals | Done | Tested | A body lies where someone died, tied to them, with their actual purse, pack and a keepsake; never a random loot bag (TestRemainsAndBelongings) |
 | LIFE | 30. Inspecting bodies | Done | Functional | Examine: identity if you knew them, clothing otherwise, what they had openly, roughly how they died, and nothing private |
-| LIFE | 31. Searching possessions | Partial | Partially implemented | Search their belongings: their actual items, coins and keepsake; worn clothing and equipment aren't yet separate items on NPCs |
-| LIFE | 32. Physical equipment | Partial | Partially implemented | Taking moves the item from their belongings to your pack, never duplicated; NPC worn equipment isn't modelled as items yet |
+| LIFE | 31. Searching possessions | Done | Tested | Search their belongings: their actual items, coins and keepsake, and now what they wore and carried (caps, helms, jerkins, mail, cloaks, shields, a Warden's spear), which lie with them (TestRemainsAndBelongings, TestVillagersGearIsReal) |
+| LIFE | 32. Physical equipment | Done | Tested | Villagers' worn gear and weapons are items in their keeping that protect them as yours protect you; on death they lie with the body, and taking one moves that item, never duplicated (TestRemainsAndBelongings, TestVillagersGearIsReal) |
 | LIFE | 33. Loot ownership | Partial | Partially implemented | Belongings are owed to the heir (spouse, child or parent) or kept by the chapel; kin may recover them, anyone else commits theft; guilds, armies and governments as owners not yet |
 | LIFE | 34. NPC reactions to looting | Partial | Partially implemented | Family who see it are angry and grieved and remember it; Wardens treat it as theft; companions recovering a friend's gear for the family not yet |
 | LIFE | 35. Returning possessions | Done | Tested | Giving the dead person's things to their kin earns thanks, trust and a memory; their keepsake most of all (TestRemainsAndBelongings) |

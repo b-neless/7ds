@@ -262,74 +262,76 @@ type NPCLife struct {
 	Fate         []*Fate
 	Extra        bool // not part of the original roster (born, arrived or created)
 	Magic        MagicProfile
-	Sick         *Illness           `json:",omitempty"`
-	Companion    bool               `json:",omitempty"`
-	ImmuneUntil  int                `json:",omitempty"`
-	Healed       int                `json:",omitempty"` // patients seen (a healer grows with practice)
-	LookedUp     map[int]bool       `json:",omitempty"` // illnesses they've read up on
-	InjuredDays  int                `json:",omitempty"` // days a wound has gone uncleaned
-	MarshRelapse int                `json:",omitempty"` // day the marsh fever comes back
-	CoverFor     int                `json:",omitempty"` // minding this shop (building ID+1) for a sick keeper
-	CoverDay     int                `json:",omitempty"`
-	CoverSince   int                `json:",omitempty"`
-	Expedition   int                `json:",omitempty"` // away with this expedition (expeditions.go)
-	Faith        string             `json:",omitempty"` // (religion.go)
-	FaithSet     bool               `json:",omitempty"`
-	Devotion     float64            `json:",omitempty"`
-	Doubt        float64            `json:",omitempty"`
-	Pilgrim      bool               `json:",omitempty"` // away on pilgrimage
-	Wage         int                `json:",omitempty"` // paid work the elder found them (justice.go)
-	Employer     int                `json:",omitempty"`
-	Worked       int                `json:",omitempty"` // the last day they put in their hours
-	Sentenced    bool               `json:",omitempty"` // serving a court's sentence
-	Away         string             `json:",omitempty"` // moved away: where to
-	Goal         *Goal              `json:",omitempty"` // what they're working toward
-	GiftDay      int                `json:",omitempty"`
-	BdayGift     int                `json:",omitempty"` // day the player last gave a birthday present
-	Bond         int                `json:",omitempty"` // shared moments with the player so far
-	BondDay      int                `json:",omitempty"` // day of the last one
-	PickedDay    int                `json:",omitempty"` // day the player last tried their purse
-	Master       int                `json:",omitempty"` // an apprentice's master
-	Trade        Role               `json:",omitempty"` // the trade they're learning
-	Craft        float64            `json:",omitempty"` // how far the apprenticeship has got (0..1)
-	Lessons      float64            `json:",omitempty"` // hours of lessons, in tenths
-	Low          float64            `json:",omitempty"` // a low mood that lasts days (0..1)
-	LowWhy       string             `json:",omitempty"` // what brought it on
-	Bright       float64            `json:",omitempty"` // a lasting good mood (0..1)
-	BrightWhy    string             `json:",omitempty"`
-	Uneasy       float64            `json:",omitempty"` // lasting unease after a fright (0..1)
-	UneasyWhy    string             `json:",omitempty"`
-	SatDay       int                `json:",omitempty"` // the day the player last sat with them (+1)
-	HugDay       int                `json:",omitempty"` // the day the player last offered a hug (+1)
-	HugNo        int                `json:",omitempty"` // hugs declined running
-	CatchDay     int                `json:",omitempty"` // the day the player last played catch with them (+1)
-	ShookDay     int                `json:",omitempty"` // the day they last shook the player's hand (+1)
-	HighDay      int                `json:",omitempty"` // a high five (+1)
-	HandDay      int                `json:",omitempty"` // held hands (+1)
-	KissDay      int                `json:",omitempty"` // a kiss (+1)
-	StretchDay   int                `json:",omitempty"` // stretched on waking (+1)
-	DancedDay    int                `json:",omitempty"` // danced with the player (+1)
-	Relief       float64            `json:",omitempty"` // their need of the privy (0..100)
-	Thirst       float64            `json:",omitempty"` // 0 slaked .. 100 parched (npc_body.go)
-	Grime        float64            `json:",omitempty"` // 0 clean .. 100 filthy
-	Chill        float64            `json:",omitempty"` // 0 warm .. 100 frozen
-	MendFor      int                `json:",omitempty"` // a building they mean to mend (upkeep.go)
-	MealDay      int                `json:",omitempty"` // shared a meal with the player (+1)
-	ReadDay      int                `json:",omitempty"` // read with the player (+1)
-	KnowsFav     map[ItemID]bool    `json:",omitempty"` // foods they know the player loves
-	KnowsHate    map[ItemID]bool    `json:",omitempty"` // foods they know the player can't stand (prefs.go)
-	KnowsDislike map[string]bool    `json:",omitempty"` // pastimes they know the player doesn't care for
-	FavKind      string             `json:",omitempty"` // their favourite place
-	FavX, FavY   float64            `json:",omitempty"`
-	QuarrelDay   int                `json:",omitempty"` // a small quarrel at home (+1)
-	LastQuarrel  string             `json:",omitempty"`
-	Diary        int                `json:",omitempty"` // their own diary (a journal ID)
-	TrainUntil   int                `json:",omitempty"` // after a defeat: at the training yard until this day
-	Wins         int                `json:",omitempty"` // purses won at tournaments elsewhere
-	Hopes        string             `json:",omitempty"` // what they hope their children become (once settled or changed)
-	Leaning      string             `json:",omitempty"` // what a child's drawn to (set when they choose)
-	Savings      int                `json:",omitempty"` // put by for a child's start in life
-	Dances       map[string]float64 `json:",omitempty"` // dances they know, and how well (0..1)
+	Sick         *Illness             `json:",omitempty"`
+	Companion    bool                 `json:",omitempty"`
+	ImmuneUntil  int                  `json:",omitempty"`
+	Healed       int                  `json:",omitempty"` // patients seen (a healer grows with practice)
+	LookedUp     map[int]bool         `json:",omitempty"` // illnesses they've read up on
+	InjuredDays  int                  `json:",omitempty"` // days a wound has gone uncleaned
+	MarshRelapse int                  `json:",omitempty"` // day the marsh fever comes back
+	CoverFor     int                  `json:",omitempty"` // minding this shop (building ID+1) for a sick keeper
+	CoverDay     int                  `json:",omitempty"`
+	CoverSince   int                  `json:",omitempty"`
+	Expedition   int                  `json:",omitempty"` // away with this expedition (expeditions.go)
+	Faith        string               `json:",omitempty"` // (religion.go)
+	FaithSet     bool                 `json:",omitempty"`
+	Devotion     float64              `json:",omitempty"`
+	Doubt        float64              `json:",omitempty"`
+	Pilgrim      bool                 `json:",omitempty"` // away on pilgrimage
+	Wage         int                  `json:",omitempty"` // paid work the elder found them (justice.go)
+	Employer     int                  `json:",omitempty"`
+	Worked       int                  `json:",omitempty"` // the last day they put in their hours
+	Sentenced    bool                 `json:",omitempty"` // serving a court's sentence
+	Away         string               `json:",omitempty"` // moved away: where to
+	Goal         *Goal                `json:",omitempty"` // what they're working toward
+	GiftDay      int                  `json:",omitempty"`
+	BdayGift     int                  `json:",omitempty"` // day the player last gave a birthday present
+	Bond         int                  `json:",omitempty"` // shared moments with the player so far
+	BondDay      int                  `json:",omitempty"` // day of the last one
+	PickedDay    int                  `json:",omitempty"` // day the player last tried their purse
+	Master       int                  `json:",omitempty"` // an apprentice's master
+	Trade        Role                 `json:",omitempty"` // the trade they're learning
+	Craft        float64              `json:",omitempty"` // how far the apprenticeship has got (0..1)
+	Lessons      float64              `json:",omitempty"` // hours of lessons, in tenths
+	Low          float64              `json:",omitempty"` // a low mood that lasts days (0..1)
+	LowWhy       string               `json:",omitempty"` // what brought it on
+	Bright       float64              `json:",omitempty"` // a lasting good mood (0..1)
+	BrightWhy    string               `json:",omitempty"`
+	Uneasy       float64              `json:",omitempty"` // lasting unease after a fright (0..1)
+	UneasyWhy    string               `json:",omitempty"`
+	SatDay       int                  `json:",omitempty"` // the day the player last sat with them (+1)
+	HugDay       int                  `json:",omitempty"` // the day the player last offered a hug (+1)
+	HugNo        int                  `json:",omitempty"` // hugs declined running
+	CatchDay     int                  `json:",omitempty"` // the day the player last played catch with them (+1)
+	ShookDay     int                  `json:",omitempty"` // the day they last shook the player's hand (+1)
+	HighDay      int                  `json:",omitempty"` // a high five (+1)
+	HandDay      int                  `json:",omitempty"` // held hands (+1)
+	KissDay      int                  `json:",omitempty"` // a kiss (+1)
+	StretchDay   int                  `json:",omitempty"` // stretched on waking (+1)
+	DancedDay    int                  `json:",omitempty"` // danced with the player (+1)
+	Relief       float64              `json:",omitempty"` // their need of the privy (0..100)
+	Thirst       float64              `json:",omitempty"` // 0 slaked .. 100 parched (npc_body.go)
+	Grime        float64              `json:",omitempty"` // 0 clean .. 100 filthy
+	Chill        float64              `json:",omitempty"` // 0 warm .. 100 frozen
+	MendFor      int                  `json:",omitempty"` // a building they mean to mend (upkeep.go)
+	Worn         map[EquipSlot]ItemID `json:",omitempty"` // what they wear, as things (npc_gear.go)
+	Weapon       ItemID               `json:",omitempty"` // what they carry to fight with
+	MealDay      int                  `json:",omitempty"` // shared a meal with the player (+1)
+	ReadDay      int                  `json:",omitempty"` // read with the player (+1)
+	KnowsFav     map[ItemID]bool      `json:",omitempty"` // foods they know the player loves
+	KnowsHate    map[ItemID]bool      `json:",omitempty"` // foods they know the player can't stand (prefs.go)
+	KnowsDislike map[string]bool      `json:",omitempty"` // pastimes they know the player doesn't care for
+	FavKind      string               `json:",omitempty"` // their favourite place
+	FavX, FavY   float64              `json:",omitempty"`
+	QuarrelDay   int                  `json:",omitempty"` // a small quarrel at home (+1)
+	LastQuarrel  string               `json:",omitempty"`
+	Diary        int                  `json:",omitempty"` // their own diary (a journal ID)
+	TrainUntil   int                  `json:",omitempty"` // after a defeat: at the training yard until this day
+	Wins         int                  `json:",omitempty"` // purses won at tournaments elsewhere
+	Hopes        string               `json:",omitempty"` // what they hope their children become (once settled or changed)
+	Leaning      string               `json:",omitempty"` // what a child's drawn to (set when they choose)
+	Savings      int                  `json:",omitempty"` // put by for a child's start in life
+	Dances       map[string]float64   `json:",omitempty"` // dances they know, and how well (0..1)
 }
 
 // Block is part of a daily schedule.

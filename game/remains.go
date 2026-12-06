@@ -89,6 +89,9 @@ func (w *World) leaveRemains(t *Actor) *Object {
 		}
 	}
 	t.Inv.Items = map[ItemID]int{}
+	for id, k := range w.stripGear(t) {
+		o.Items[id] += k // what they wore and carried lies with them (npc_gear.go)
+	}
 	if t.Coins > 0 {
 		o.Items[IGoldCoin] = t.Coins
 		t.Coins = 0

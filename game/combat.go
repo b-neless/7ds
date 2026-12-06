@@ -498,6 +498,8 @@ func (w *World) Damage(src, t *Actor, dmg, dx, dy, knock float64, magic bool) {
 		if w.Admin.On(CheatGod) && t == w.Player {
 			dmg = 0
 		}
+	} else if t.NPC != nil && !magic && !(src == w.Player && w.Admin.On(CheatOneHit)) {
+		dmg = w.damageAfterArmour(t, dmg) // what they wear (npc_gear.go)
 	}
 	if t.HP-dmg <= 0 && t.Cb.LastLight != w.Day() && w.tech(t, "lantern", "lastlight") {
 		dmg = math.Max(0, t.HP-1) // the Last Light holds

@@ -1031,7 +1031,11 @@ func (w *World) personRec(id int) (name string, parents [2]int, children []int, 
 // after a century, as the Archive's books do. Births, marriages and
 // deaths are the parish register and stay; so do discoveries, anything of
 // weight (importance two and up) and anything about the lives you've lived.
-// What's lost is counted by century, so the record says how much is gone.
+// Far-off towns' everyday troubles (a fever, a flood, a wrecked harbour, a
+// new mayor) are remembered only where they happened: a century on, the
+// valley's record keeps the realm's wars, crowns and foundings, not every
+// sickness in a town it never saw. What's lost is counted by century, so
+// the record says how much is gone.
 func (w *World) thinChronicle() {
 	year := w.Year()
 	mine := map[int]bool{}
@@ -1044,7 +1048,8 @@ func (w *World) thinChronicle() {
 	keep := w.History[:0]
 	for _, h := range w.History {
 		old := year-h.Year > 100 && !h.Ancient
-		lesser := h.Importance <= 1 && h.Kind != HBirth && h.Kind != HDeath && h.Kind != HMarriage && h.Kind != HDiscovery
+		lesser := h.Importance <= 1 && h.Kind != HBirth && h.Kind != HDeath && h.Kind != HMarriage && h.Kind != HDiscovery ||
+			h.Remote && h.Importance <= 3 && (h.Kind == HDisaster || h.Kind == HGeneral || h.Kind == HBusiness)
 		about := false
 		for _, id := range h.Who {
 			about = about || mine[id]
