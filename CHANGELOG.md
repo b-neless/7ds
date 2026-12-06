@@ -44,6 +44,12 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Places, seasons and small quarrels (new)
+- Everyone has a favourite place that suits them: a bend in the river where the fish rise, a bench to watch the world from, the Kettle by the fire, the Archive, the chapel when it's quiet, the strip of sand by the water, the high ground, or a clearing nobody else goes to. They go there of their own accord, and will tell you about it if you ask.
+- Everyone loves one season and dislikes another. They're a little brighter or a little lower for it, and will tell you why (sledging, the apples, the flies, the mud).
+- People step out of a campfire's smoke and away from a muck heap or a carcass. The shy leave the Kettle when it's a crush. In the cold, people go and warm their hands at a fire or the hearth. In the heat, animals find shade near where they keep, as people do.
+- People who live together have small, ordinary quarrels now and then: the window, supper, the state of the floor (a muddy floor makes it likelier), money, noise, plans, whose turn it is. If you're there of an evening, you'll hear it. They make it up the next day.
+
 Lending, sharing and remembering (new)
 - Put something down from your pack (X) and it lies where you left it, the same thing, until you or someone picks it up; it keeps across a save. Knocked down in a fight, you may lose your grip on what was in your hand.
 - Lend a friend a tool, a book, an instrument or ten coins for five days. Most bring it back on time (the diligent always), some are late. Ask to borrow something of theirs the same way, and give it back when you said: let it go two days overdue and they'll mind, remember it, and lend you nothing more until it's back.

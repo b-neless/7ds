@@ -600,6 +600,9 @@ func (w *World) petWander(a *Actor, dt float64) {
 	a.Moving = false
 	if p.thinkT <= 0 {
 		p.thinkT = 3 + w.amb().Float()*5
+		if w.shadeForAnimals(a) {
+			return // out of the sun
+		}
 		if w.amb().Chance(0.6) {
 			// a stray keeps to the street; it doesn't wander indoors
 			gx, gy := hx+w.amb().FRange(-3.5, 3.5)*TS, hy+w.amb().FRange(-2.5, 2.5)*TS

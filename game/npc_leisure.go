@@ -50,6 +50,12 @@ func (w *World) planLeisure(a *Actor) *Activity {
 	if f := w.bestFriendNearby(a); f != nil {
 		add((tr.Social*40+(100-n.Needs[NSocial])*0.3)*out, func() *Activity { return w.planVisit(a, f) })
 	}
+	if a.Map == w.Over && n.Role != RoleChild {
+		add((10+tr.Curious*15)*out, func() *Activity { return w.planFavourite(a) })
+	}
+	if w.coldOutside() && w.BuildingAt(a.Map, a.X, a.Y) == nil {
+		add(25+(100-n.Needs[NComfort])*0.25, func() *Activity { return w.planWarmUp(a) })
+	}
 	if f := w.lowFriend(a); f != nil && n.Low < 0.3 && n.Role != RoleChild {
 		// a friend's been low: call round
 		add(40+n.R(f.ID).Aff*0.3+tr.Social*15, func() *Activity {

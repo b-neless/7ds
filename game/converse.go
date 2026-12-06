@@ -389,6 +389,12 @@ func (w *World) converseCore(npc *Actor, said string) (string, string) {
 	if news := w.meetingNews(npc); news != "" {
 		return say(news) // first, about the meeting
 	}
+	if u.any("favourite place", "favorite place", "where do you like to go", "your favourite spot") {
+		return say(w.favouriteTalk(npc))
+	}
+	if u.any("like winter", "like summer", "like spring", "like autumn", "favourite season", "favorite season", "like this season", "time of year") {
+		return say(w.seasonTalk(npc))
+	}
 	if u.any("favourite food", "favorite food", "i love eating", "my favourite", "my favorite") {
 		if l := w.TellFavourite(npc, u); l != "" {
 			return say(l)

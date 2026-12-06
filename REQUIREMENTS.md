@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 179, Ongoing 4, Open 2177, Partial 1584.
+Totals: Done 185, Ongoing 4, Open 2172, Partial 1583.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4636,13 +4636,13 @@ Totals: Done 179, Ongoing 4, Open 2177, Partial 1584.
 | LIFE | 147. Sharing meals | Done | Share a meal: the food is split, both are fed, they may decline if full or it's a food they dislike (TestSharingThings) |
 | LIFE | 148. Tasting food | Done | The first taste of each food tells you whether you love it, dislike it or don't mind; loved food goes down better (TestSharingThings) |
 | LIFE | 149. Looking through books together | Done | Read a book with someone learned, who explains an unfamiliar word and teaches you a little lore (TestSharingThings) |
-| LIFE | 150. Personal favourite places | Open |  |
-| LIFE | 151. Seasonal habits | Partial | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
-| LIFE | 152. Avoiding unpleasant conditions | Open |  |
-| LIFE | 153. Looking for shade | Open |  |
-| LIFE | 154. Warming beside fires | Open |  |
+| LIFE | 150. Personal favourite places | Done | Fishing spots, benches, the tavern, the archive, the chapel, beaches, viewpoints and clearings, chosen by role and nature, visited of their own accord and talked about (TestPlacesSeasonsAndQuarrels) |
+| LIFE | 151. Seasonal habits | Done | A loved and a disliked season per person, with reasons, shaping mood and conversation (TestPlacesSeasonsAndQuarrels) |
+| LIFE | 152. Avoiding unpleasant conditions | Done | Sheltering from rain, stepping out of smoke, away from muck and carcasses, and the shy leaving a crowded tavern (TestPlacesSeasonsAndQuarrels) |
+| LIFE | 153. Looking for shade | Done | People rest in the shade in the heat, the shade cools you, and animals now find shade near where they keep |
+| LIFE | 154. Warming beside fires | Done | In the cold villagers go and warm themselves at a fire or hearth; fires warm and dry the player (TestPlacesSeasonsAndQuarrels, TestSmallThings) |
 | LIFE | 155. Remembering everyday preferences | Partial | Friends remember the favourite food you tell them and bring it as a gift (TestSharingThings); sleeping arrangements, animals and disliked activities not yet |
-| LIFE | 156. Small disagreements | Open |  |
+| LIFE | 156. Small disagreements | Done | Household quarrels about windows, meals, tidiness (likelier with a muddy floor), spending, noise, travel plans and chores, overheard and made up (TestPlacesSeasonsAndQuarrels) |
 | | **VOLUME XXIII — PERSONAL JOURNAL AND LIFE RECORDS** | | |
 | LIFE | 157. Complete personal journal | Partial | Journal: quests, people, calendar, cases, codex, bestiary, chronicle, rumours, family, deeds, letters |
 | LIFE | 158. Personal memory boundaries | Open |  |

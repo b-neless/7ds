@@ -239,7 +239,7 @@ func (w *World) updateNeeds(a *Actor, dm float64) {
 	e := &n.Emo
 	base := n.Tr.Cheer*0.5 + 0.1
 	needAvg := (n.Needs[NHunger] + n.Needs[NEnergy] + n.Needs[NSocial] + n.Needs[NFun] + n.Needs[NComfort]) / 500
-	target := base*0.6 + needAvg*0.5 - e.Sad*0.3 - n.Low*0.3 + n.Bright*0.15
+	target := base*0.6 + needAvg*0.5 - e.Sad*0.3 - n.Low*0.3 + n.Bright*0.15 + w.seasonMood(a)
 	e.Happy += (target - e.Happy) * math.Min(1, dm*0.01)
 	k := math.Min(1, dm*0.008)
 	e.Anger -= e.Anger * k
@@ -778,6 +778,8 @@ func (w *World) ambientSocial(a *Actor) {
 		w.villagersDance(a)
 		w.ambientBody(a)
 		w.ambientHum(a)
+		w.ambientAvoid(a)
+		w.airQuarrel(a)
 	}
 	if (w.Tick+a.ID)%20 > 3 || a.Sleeping || n.Conv != nil || a.Talking != nil {
 		return

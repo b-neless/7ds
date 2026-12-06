@@ -196,6 +196,8 @@ type NPC struct {
 	gestT       float64 // when they last made a gesture of their own
 	bodyT       float64 // a sneeze, a hiccup or a growl, last
 	humT        float64 // when they last hummed a tune
+	avoidT      float64 // when they last moved out of smoke or a crush
+	quarrelSaid bool    // today's quarrel has been aired
 	lastIn      Intent  // what the player last asked them
 	heardWords  int     // how long the player's last speech was
 	talkDay     int     // the day (+1) of talkN
@@ -292,6 +294,10 @@ type NPCLife struct {
 	MealDay     int                `json:",omitempty"` // shared a meal with the player (+1)
 	ReadDay     int                `json:",omitempty"` // read with the player (+1)
 	KnowsFav    map[ItemID]bool    `json:",omitempty"` // foods they know the player loves
+	FavKind     string             `json:",omitempty"` // their favourite place
+	FavX, FavY  float64            `json:",omitempty"`
+	QuarrelDay  int                `json:",omitempty"` // a small quarrel at home (+1)
+	LastQuarrel string             `json:",omitempty"`
 	Dances      map[string]float64 `json:",omitempty"` // dances they know, and how well (0..1)
 }
 
