@@ -559,6 +559,9 @@ func (w *World) runActivity(a *Actor, dt, dm float64) {
 		act.T = 0
 	}
 	speed := a.Speed
+	if n := a.NPC; n != nil && n.Needs[NEnergy] < 20 && !st.Run {
+		speed *= 0.85 // dragging their feet
+	}
 	if st.Run {
 		speed *= 1.8
 		a.Running = true
@@ -773,6 +776,8 @@ func (w *World) ambientSocial(a *Actor) {
 	if (w.Tick+a.ID)%20 == 0 {
 		w.ambientGesture(a)
 		w.villagersDance(a)
+		w.ambientBody(a)
+		w.ambientHum(a)
 	}
 	if (w.Tick+a.ID)%20 > 3 || a.Sleeping || n.Conv != nil || a.Talking != nil {
 		return

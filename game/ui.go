@@ -2593,8 +2593,12 @@ func (m *SleepMenu) Name() string { return "sleep" }
 func (m *SleepMenu) Update(g *Game) bool {
 	m.l.items = []string{"Sleep until morning", "Nap for 2 hours", "Never mind"}
 	roll := m.Bed.Kind == OBedroll
+	ground := roll && m.Bed.Var == groundBedVar
 	if roll {
 		m.l.items = []string{"Sleep until morning", "Nap for 2 hours", "Roll up the bedroll", "Never mind"}
+	}
+	if ground {
+		m.l.items = []string{"Sleep rough until morning", "Rest for 2 hours", "Get up", "Never mind"}
 	}
 	m.l.x, m.l.y, m.l.w, m.l.rowH = ScreenW/2-80, 160, 180, 16
 	c := m.l.update(g)
@@ -2606,6 +2610,9 @@ func (m *SleepMenu) Update(g *Game) bool {
 	}
 	if roll && c == 3 {
 		c = 2
+	}
+	if ground && (c == 2 || c == -2) {
+		w.RollUp(a, m.Bed) // got up again
 	}
 	if roll && (c == 0 || c == 1) {
 		if why := w.campDanger(a); why != "" {
@@ -2660,6 +2667,9 @@ func (m *SleepMenu) Update(g *Game) bool {
 			}
 			if roll {
 				w.Toast(w.wakeOnBedroll(a, m.Bed, c == 0)+" "+WeekDays[w.WeekDay()]+", "+w.DateString()+".", 0xffe0a0)
+				if m.Bed.Var == groundBedVar {
+					w.RollUp(a, m.Bed) // and up off the ground
+				}
 			} else {
 				a.P.relievedAll() // the chamber pot under the bed
 				w.Toast("You wake up rested. "+WeekDays[w.WeekDay()]+", "+w.DateString()+".", 0xffe0a0)

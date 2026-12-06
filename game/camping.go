@@ -120,6 +120,9 @@ func (w *World) RollUp(p *Actor, o *Object) string {
 		w.StandUp(p)
 	}
 	w.RemoveObject(o)
+	if o.Var == groundBedVar {
+		return "You get up off the ground."
+	}
 	kind := INone
 	if p.P.Bedroll != nil {
 		kind = p.P.Bedroll.Kind
@@ -202,6 +205,11 @@ func (w *World) wakeOnBedroll(p *Actor, o *Object, night bool) string {
 	cold := []float64{0.5, 0, 1.5, 4}[w.Season()]
 	if night {
 		cold += 1.5
+	}
+	if o.Var == groundBedVar {
+		cold += 1.5 // nothing between you and the ground
+		pd.Needs.Energy = math.Min(pd.Needs.Energy, 70)
+		msg = "You wake on the bare ground, stiff and sore."
 	}
 	switch ItemID(o.Var) {
 	case IStrawMat:

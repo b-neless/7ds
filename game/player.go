@@ -104,6 +104,9 @@ type PlayerData struct {
 	Bowel                                           float64                `json:",omitempty"` // the other need (0..100)
 	Soiled                                          bool                   `json:",omitempty"` // clothes that want washing after an accident
 	FromDead                                        map[int]map[ItemID]int `json:",omitempty"` // things taken from the dead, by whose they were
+	Wet                                             float64                `json:",omitempty"` // how wet your clothes are (0..1)
+	hicT, bodyT                                     float64
+	hicSeen                                         bool
 	warnBowel, warnBowel2                           bool
 	burstT                                          float64            // minutes held at bursting point
 	Langs                                           map[string]float64 `json:",omitempty"` // other tongues, how well (0..1)

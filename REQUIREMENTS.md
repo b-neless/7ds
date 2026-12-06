@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 167, Ongoing 4, Open 2188, Partial 1585.
+Totals: Done 175, Ongoing 4, Open 2180, Partial 1585.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4621,16 +4621,16 @@ Totals: Done 167, Ongoing 4, Open 2188, Partial 1585.
 | LIFE | 133. Physical interaction alignment | Open |  |
 | LIFE | 134. Environmental quality | Open |  |
 | | **VOLUME XXII — ADDITIONAL SMALL IMMERSIVE MECHANICS** | | |
-| LIFE | 135. Getting wet | Open |  |
+| LIFE | 135. Getting wet | Partial | Rain and swimming soak your clothes (a hood and cloak help, shelter keeps it off); wet makes the cold worse; drying is slow outside, quicker indoors and in sun, fastest by a fire (TestSmallThings); tools and villagers don't get wet yet |
 | LIFE | 136. Mud and dirt | Done | Mud on boots after rain, lower hygiene, muddy prints outdoors and on floors, lasting floor dirt (saved) that householders object to and sweep, and a broom (TestMudAndBrooms) |
-| LIFE | 137. Sneezing and coughing | Open |  |
-| LIFE | 138. Hiccups | Open |  |
-| LIFE | 139. Stomach sounds | Partial | Synthesised sound effects and captions, songs |
-| LIFE | 140. Fatigue expressions | Open |  |
-| LIFE | 141. Sitting anywhere appropriate | Open |  |
-| LIFE | 142. Lying down | Open |  |
-| LIFE | 143. Looking at the sky | Open |  |
-| LIFE | 144. Personal humming and whistling | Open |  |
+| LIFE | 137. Sneezing and coughing | Done | From smoke, sweeping dust, spring pollen for the allergic, and illness; others bless you; rate-limited (TestSmallThings) |
+| LIFE | 138. Hiccups | Done | Sometimes after a drink, for player and tipsy villagers; people are amused or annoyed (TestSmallThings) |
+| LIFE | 139. Stomach sounds | Done | Hungry people's stomachs growl; a generous neighbour with food shares it (TestSmallThings) |
+| LIFE | 140. Fatigue expressions | Done | Yawning, stretching, slower walking when worn out, ending conversations when exhausted |
+| LIFE | 141. Sitting anywhere appropriate | Done | Sit on grass, sand, stumps, rocks, steps or floors from the Body shelf; it goes when you stand (TestSmallThings) |
+| LIFE | 142. Lying down | Done | Lie down outdoors to rest or sleep rough, colder and harder than bedding, weather and danger mattering (TestSmallThings) |
+| LIFE | 143. Looking at the sky | Done | The hour, sunrise and sunset, cloud, rain, snow and storms, the moon's phase, stars and original constellations; no meteorites or anything from beyond (TestSmallThings) |
+| LIFE | 144. Personal humming and whistling | Done | Cheerful villagers hum or whistle their own favourite tune from the valley's songs as they walk or work (TestSmallThings) |
 | LIFE | 145. Dropping held possessions | Open |  |
 | LIFE | 146. Lending possessions | Open |  |
 | LIFE | 147. Sharing meals | Partial | Cooking, campfires, spoilage, preserves, brewing, meal buffs |

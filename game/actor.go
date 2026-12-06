@@ -373,6 +373,7 @@ func (w *World) StandUp(a *Actor) {
 	}
 	a.Seat = nil
 	a.Sleeping = false
+	defer w.standFromGround(o)
 	// step off the furniture to a free tile nearby
 	tx, ty := a.TileXY()
 	if !w.canEnter(a, a.Map, tx, ty) || o.Kind == OBed || o.Kind == OPew || o.Kind == OBench {

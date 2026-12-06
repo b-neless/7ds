@@ -30,7 +30,7 @@ func (w *World) ambientCold(a *Actor) float64 {
 	if a.Swimming {
 		c += 4
 	}
-	return c
+	return c + wetCold(a)
 }
 
 // shelterWarmth: what's warming you where you stand.

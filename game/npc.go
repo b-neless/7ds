@@ -194,6 +194,8 @@ type NPC struct {
 	spaceT      float64 // when they asked the player to leave them be
 	spacePush   int     // how often the player kept on at them since
 	gestT       float64 // when they last made a gesture of their own
+	bodyT       float64 // a sneeze, a hiccup or a growl, last
+	humT        float64 // when they last hummed a tune
 	lastIn      Intent  // what the player last asked them
 	heardWords  int     // how long the player's last speech was
 	talkDay     int     // the day (+1) of talkN

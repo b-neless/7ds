@@ -386,6 +386,7 @@ const (
 	OBarkBox
 	OMuck
 	ORemains
+	OGroundSeat
 	NumObjKinds
 )
 

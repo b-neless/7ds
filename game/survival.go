@@ -64,6 +64,8 @@ func (w *World) updatePlayerNeeds(a *Actor, dm float64) {
 	}
 	w.reliefTick(a, h)
 	w.bowelTick(a, h)
+	w.wetTick(a, h)
+	w.playerBody(a, h)
 	hyg := hygienePerHour
 	if a.Running || a.Cb.AtkT > 0 {
 		hyg *= 2

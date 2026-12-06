@@ -44,6 +44,12 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
+Small everyday things (new)
+- Rain soaks you through unless you're under a roof, a tent, a lean-to or a rain shelter; a hood and a cloak keep the worst off; a swim soaks you entirely. Wet clothes make the cold bite harder. They dry slowly in the open, faster indoors or in the sun, and fast by a fire.
+- Smoke, dust from sweeping and, for some people, the spring pollen set folk sneezing and coughing, you included, and someone nearby says bless you. Drink fast and you may get the hiccups; the merry tell you to hold your breath, the short-tempered ask if you must. An empty stomach growls, villagers' too, and a kind soul with something to eat may share it with you. The tired yawn and drag their feet.
+- From the Body shelf you can sit down wherever there's ground (on the grass, a stump, a rock, the steps or the floor), lie down to rest, or sleep rough (colder and harder than a bedroll). You can also look at the sky and see it as it is: the hour, the sunrise or sunset, the cloud, the rain or snow, the moon in its phase, the stars and the valley's own constellations.
+- Cheerful villagers hum or whistle a favourite tune of their own as they walk or work.
+
 The dead and what they leave (new)
 - Someone who dies now lies where they fell, under a cloak (nothing more is shown), with what they actually had on them. That means their purse, whatever was in their pack, and one keepsake of their own: a carved locket, a lucky stone, a letter folded very small. Nothing is invented for them.
 - Examine them and you see what anyone would: who they were if you knew them (or what they were wearing if you didn't), what they had openly about them, and roughly how they died. Never their private business.

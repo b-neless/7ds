@@ -67,6 +67,9 @@ const (
 	GDanceWith
 	GRelieve
 	GFoul
+	GSitHere
+	GLieHere
+	GSky
 	NumEmotes
 )
 
@@ -95,6 +98,9 @@ var emoteDefs = map[Gesture]emoteDef{
 	GDanceWith: {"Ask them to dance", AnDance, 1, ""},
 	GRelieve:   {"Relieve yourself here", AnIdle, 1, ""},
 	GFoul:      {"Foul what's in front of you (vile)", AnIdle, 1, ""},
+	GSitHere:   {"Sit down here", AnSit, 1, ""},
+	GLieHere:   {"Lie down here", AnIdle, 1, ""},
+	GSky:       {"Look at the sky", AnIdle, 1, ""},
 }
 
 // the menu's shelves
@@ -106,7 +112,7 @@ var emoteTabs = []struct {
 	{"Feelings", []Gesture{GCry, GSad, GAngry, GFrustrated, GAfraid, GNervous, GEmbarrassed, GRelieved, GProud, GHappy, GAffection, GGrief}},
 	{"With someone", []Gesture{GHandshake, GHighFive, GEmbrace, GHoldHands, GPat, GSitBeside, GComfort, GKiss, GCelebrate}},
 	{"Dance", []Gesture{GDance}}, // and the dances you know, and asking someone
-	{"Body", []Gesture{GRelieve, GFoul}},
+	{"Body", []Gesture{GSitHere, GLieHere, GSky, GRelieve, GFoul}},
 }
 
 func emoteName(g Gesture) string {
@@ -793,6 +799,21 @@ func (m *GestureMenu) perform(g *Game, gs Gesture) {
 	}
 	if gs == GFoul {
 		w.Toast(w.FoulTarget(p), 0xffb0a0)
+		return
+	}
+	switch gs {
+	case GSitHere:
+		w.Toast(w.SitHere(p), 0xe0e0d0)
+		return
+	case GLieHere:
+		o, msg := w.LieHere(p)
+		w.Toast(msg, 0xe0e0d0)
+		if o != nil {
+			g.UI.open(&SleepMenu{Bed: o})
+		}
+		return
+	case GSky:
+		w.Toast(w.SkyView(p), 0xd0e0ff)
 		return
 	}
 	if physical(gs) {
