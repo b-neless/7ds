@@ -635,6 +635,7 @@ func (w *World) yearGoesBy() {
 	w.legendsDrift()
 	w.cityStates()
 	w.thinChronicle()
+	w.journalsToRuins() // lost journals turn up by the old tower (journals_lost.go)
 }
 
 // legendsDrift: how each past life is remembered, a year further on.

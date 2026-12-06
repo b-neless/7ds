@@ -521,6 +521,14 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 			return ""
 		})
 	}
+	if npc.Name == "Mira Venn" && n.Role == RoleScholar {
+		for i := len(p.P.Journals) - 1; i >= 0; i-- {
+			if j := w.journalByID(p.P.Journals[i]); j != nil && j.AuthorID != p.ID {
+				add(fmt.Sprintf("Sell %s's journal to the Archive (%d gold)", j.Author, min(w.journalWorth(j), npc.Coins)), func() string { return w.SellJournal(p, npc) })
+				break
+			}
+		}
+	}
 	if npc.Name == "Mira Venn" && len(w.archiveJournals()) > 0 {
 		add("Read the journals in the Archive", func() string {
 			g.UI.open(&JournalReader{books: w.archiveJournals()})

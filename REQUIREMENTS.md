@@ -6,9 +6,9 @@ Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in t
 
 Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
 
-Totals: Done 301, Ongoing 4, Open 2072, Partial 1567.
+Totals: Done 302, Ongoing 4, Open 2072, Partial 1566.
 
-By level: Designed 2072, Partially implemented 1571, Functional 102, Tested 199.
+By level: Designed 2072, Partially implemented 1570, Functional 102, Tested 200.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4651,7 +4651,7 @@ By level: Designed 2072, Partially implemented 1571, Functional 102, Tested 199.
 | LIFE | 157. Complete personal journal | Done | Tested | Seventeen journal pages including Memories, Family, People, Calendar (appointments), Places (exploration), Bestiary (wildlife), Skills (occupations, education, tongues, dances), Arts (magic and fighting styles), Money (finances), Chronicle (historical discoveries) and Notes (TestJournalsAndDiaries) |
 | LIFE | 158. Personal memory boundaries | Partial | Partially implemented | Pages show only what this character has found, been told or read; an heir inherits the family's codex and lore, which is meant as family knowledge but goes further than strict memory |
 | LIFE | 159. Writing physical journals | Done | Tested | Blank journals sold by Oswin or bound at a workbench; the player writes dated entries; lettered villagers keep diaries of memorable days (TestJournalsAndDiaries) |
-| LIFE | 160. Journals survive death | Partial | Partially implemented | Journals pass to heirs, go to the Archive on a new life or when given to Mira, are found among the dead's things, keep their author and words, and are saved; selling them and discovery in ruins centuries later not yet |
+| LIFE | 160. Journals survive death | Done | Tested | Journals pass to heirs, go to the Archive on a new life or when given to Mira, are found among the dead's things, can be sold to the Archive, and when nobody holds them turn up decades later by the old watchtower; they keep their author and words, and are saved (TestJournalsAndDiaries, TestLostJournalsFoundAndSold) |
 | LIFE | 161. Appointments and reminders | Done | Tested | Arranged meetings on the calendar, with birthdays, ceremonies, festivals, market days and taxes; a reminder an hour before (TestJournalsAndDiaries) |
 | | **VOLUME XXIV — DEATH AND GENERATIONAL CONTINUATION** | | | |
 | LIFE | 162. Death does not end the world | Done | Tested | Death keeps the world whole: grave, chronicle, a legacy record, the estate settled by custom, and everything the life touched left in place (TestBecomeAnyone, TestDeathAndSuccession) |
@@ -4701,7 +4701,7 @@ By level: Designed 2072, Partially implemented 1571, Functional 102, Tested 199.
 | LIFE | 202. Generational continuation test | Done | Tested | A life lived and ended; going on as anyone, a child, a newcomer or someone born later; the estate, deeds, family, graves and the chronicle stay in the world (TestBecomeAnyone, TestDeathAndSuccession, TestReturningCenturiesLater, TestBornIntoTheValley) |
 | LIFE | 203. Gameplay accessibility audit | Done | Tested | 25 major features checked against the game itself: discovery, control, where every item comes from, a SIN-free test of the player and of the villagers, saving, and a real failure message (TestGameplayAccessibilityAudit). It found the lute couldn't be come by; it's now made at the workbench |
 | LIFE | 204. Graphical and audio acceptance | Partial | Partially implemented | Eleven scenes rendered in the engine and inspected (docs/acceptance, TestAcceptanceScenes); it found faces that showed no feeling (fixed). Still open from the inspection: sparsely furnished homes, a dance that's hard to read at the default zoom, emotion bodies that don't match the standing ones, a thin tournament crowd. No audio captured |
-| LIFE | 205. Long-term stability | Partial | Partially implemented | Multi-seed runs measured (TestLongTermStability, SCALE.md); they found and fixed a hang naming children, no courting in passed years, unburied dead, an unbounded learners' list, chronicle flooding and runaway realm growth. 10,000 years has not been run end to end |
+| LIFE | 205. Long-term stability | Partial | Partially implemented | Three seeds measured to 1,000 years end to end (TestLongTermStability, SCALE.md): population, children, ages, magic, money, the realm, wildlife, records, save size and time; the runs found and fixed a hang naming children, no courting in passed years, unburied dead, runaway records and runaway towns. 10,000 years has not been run end to end; long-lived peoples dominate and magic stays common |
 | LIFE | 206. Truthful completion register | Done | Functional | Every row of REQUIREMENTS.md has a level, Designed to Graphically complete, worked out cautiously from its status and test unless a row claims more |
 
 ## Requests sent in chat

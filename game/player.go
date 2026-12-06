@@ -1218,6 +1218,9 @@ func (w *World) TakeFrom(a *Actor, o *Object, id ItemID) {
 			w.tookDiary(a, o)
 		}
 	}
+	if id == IJournal && o.Name == lostSatchel {
+		w.foundJournal(a, o) // (journals_lost.go)
+	}
 	if id == IGoldCoin {
 		a.Coins += o.Items[id] // the whole purse
 		delete(o.Items, id)
@@ -1256,6 +1259,9 @@ func (w *World) ownsContainer(a *Actor, o *Object) bool {
 	}
 	if o.Map.Indoor && o.Kind == OChest && o.TX == 9 {
 		return false
+	}
+	if o.Name == lostSatchel {
+		return true // found in the ruins: whoever finds it
 	}
 	// the chest in the player's rented room
 	if o.Map.ID == "kettle_up" && o.Kind == OChest && o.TX >= 9 {
