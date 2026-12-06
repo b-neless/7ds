@@ -336,7 +336,11 @@ func wallTopTex() *Img {
 func (g *Game) drawBuildings3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 	w := g.W
 	night := 1 - w.Daylight()
-	for _, b := range w.Buildings {
+	for _, b := range w.droppedFac {
+		delete(g.scene().bld, b) // a town walked and left
+	}
+	w.droppedFac = nil
+	for _, b := range w.bldsFor(m) {
 		if b.Map != m || b.X > x1+2 || b.X+b.W < x0-2 || b.Y > z1+2 || b.Y+b.H < z0-8 {
 			continue
 		}

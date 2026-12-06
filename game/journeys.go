@@ -268,7 +268,13 @@ func (g *Game) departureTick() {
 	w := g.W
 	p := w.Player
 	pd := p.P
-	if (pd.Away != "" || pd.Journey != nil) && g.UI.top() == nil {
+	if pd.Walking != "" && !w.walkingTown() && pd.Journey == nil && pd.Away == pd.Walking {
+		w.Toast(w.WalkTown(), 0xe0d0b0) // back in the streets (after a load)
+	} else if pd.Walking == "road" && !w.walkingTown() && pd.Journey != nil {
+		w.Toast(w.WalkRoadside(), 0xe0d0b0) // back at the stop (after a load)
+	}
+	w.townTick()
+	if (pd.Away != "" || pd.Journey != nil) && g.UI.top() == nil && !w.walkingTown() {
 		g.UI.open(&JourneyMenu{}) // (after a load, say)
 	}
 	b := pd.Booking
@@ -363,6 +369,9 @@ func (w *World) beginJourney(s *Passage) {
 // parkPlayer: out of the valley; nobody here can see or touch you.
 func (w *World) parkPlayer() {
 	p := w.Player
+	if p.P.Walking != "" {
+		w.leaveStreets() // out of the streets first
+	}
 	if p.Riding != nil {
 		w.Dismount(p)
 	}
@@ -478,7 +487,7 @@ func (w *World) route(a, b string) *Route {
 var roadside = []struct {
 	at   float64
 	name string
-}{{4, "a campsite by a spring"}, {10, "a well with a trough"}, {18, "a guide post at the crossroads"}, {30, "a roadside inn"}, {45, "stables at the inn"}, {65, "a roadside market"}}
+}{{4, "a campsite by a spring"}, {7, "a rest shelter"}, {10, "a well with a trough"}, {18, "a guide post at the crossroads"}, {30, "a roadside inn"}, {45, "stables at the inn"}, {65, "a roadside market"}}
 
 func (w *World) roadsideDay(day int) {
 	r := w.Realm
@@ -511,6 +520,9 @@ type JourneyMenu struct {
 	msg  string
 	page int // 0 the day, 1 market, 2 passage, 3 people
 	buy  bool
+	// place: opened at a place in the town's streets, showing only what's
+	// done there (townwalk.go); "" for the whole town from the inn yard
+	place string
 }
 
 func (m *JourneyMenu) Name() string { return "journey" }
@@ -574,6 +586,21 @@ func (w *World) journeyOptions(g *Game, j *Journey, add func(string, func(*Game)
 		add("Read for a while", func(g *Game) bool {
 			w.Grow(p, "arcana", 0.3, 0)
 			m.msg = "You read until the light goes or the road gets too rough."
+			return false
+		})
+	}
+	if stop := w.roadsideStop(j); stop != "" && w.serviceKind(j) != "ship" && w.serviceKind(j) != "sending" {
+		label := "Get down and stretch your legs at the stop"
+		if w.serviceKind(j) == "ferry" {
+			label = "Get down and wait at the landing"
+		}
+		add(label, func(g *Game) bool {
+			msg := w.WalkRoadside()
+			if w.walkingTown() {
+				w.Toast(msg, 0xe0d0b0)
+				return true
+			}
+			m.msg = msg
 			return false
 		})
 	}
@@ -832,7 +859,7 @@ func (w *World) townOptions(g *Game, add func(string, func(*Game) bool), m *Jour
 			}
 		}
 		add(map[bool]string{true: "Switch to selling", false: "Switch to buying"}[m.buy], func(g *Game) bool { m.buy = !m.buy; return false })
-		add("Back", func(g *Game) bool { m.page = 0; return false })
+		add(m.backLabel(), m.back)
 		return
 	case 2: // passage
 		for _, sv := range w.servicesFrom(town) {
@@ -852,7 +879,7 @@ func (w *World) townOptions(g *Game, add func(string, func(*Game) bool), m *Jour
 				return false
 			})
 		}
-		add("Back", func(g *Game) bool { m.page = 0; return false })
+		add(m.backLabel(), m.back)
 		return
 	case 3: // people you know here
 		for _, id := range w.Travellers {
@@ -869,13 +896,33 @@ func (w *World) townOptions(g *Game, add func(string, func(*Game) bool), m *Jour
 				return false
 			})
 		}
-		add("Back", func(g *Game) bool { m.page = 0; return false })
+		add(m.backLabel(), m.back)
 		return
 	}
-	if mk != nil {
-		add("The market", func(g *Game) bool { m.page, m.buy = 1, true; return false })
+	// at a place in the streets, only what's done there
+	all := add
+	add = func(s string, f func(g *Game) bool) {}
+	at := func(place string) func(string, func(g *Game) bool) {
+		if m.place == "" || m.place == place {
+			return all
+		}
+		return add
 	}
-	add("The inn: a bed and supper (5 coins)", func(g *Game) bool {
+	if m.place == "" && !w.walkingTown() {
+		all("Walk about the streets of "+town, func(g *Game) bool {
+			msg := w.WalkTown()
+			if w.walkingTown() {
+				w.Toast(msg, 0xe0d0b0)
+				return true
+			}
+			m.msg = msg
+			return false
+		})
+	}
+	if mk != nil {
+		at("market")("The market", func(g *Game) bool { m.page, m.buy = 1, true; return false })
+	}
+	at("inn")("The inn: a bed and supper (5 coins)", func(g *Game) bool {
 		if p.Coins < 5 {
 			m.msg = "You can't afford a bed. You sleep in the stable loft."
 		} else {
@@ -887,7 +934,7 @@ func (w *World) townOptions(g *Game, add func(string, func(*Game) bool), m *Jour
 		g.PassTimeAway(end)
 		return false
 	})
-	w.retiredOptions(g, town, add, m) // old fighters who settled here (fighter_lives.go)
+	w.retiredOptions(g, town, at("inn"), m) // old fighters who settled here (fighter_lives.go)
 	for _, iv := range p.P.Invites {
 		if iv.Town != town || iv.Done || iv.Day < w.dayIndex() {
 			continue
@@ -897,12 +944,12 @@ func (w *World) townOptions(g *Game, add func(string, func(*Game) bool), m *Jour
 		if iv.Day == w.dayIndex() {
 			label = fmt.Sprintf("Fight in the %s at the %s (purse %d)", iv.Kind, strings.TrimPrefix(iv.Ground, "the "), iv.Purse)
 		}
-		add(label, func(g *Game) bool {
+		at("arena")(label, func(g *Game) bool {
 			m.msg = w.FightAbroad(iv)
 			return false
 		})
 	}
-	add("Read the town's notices", func(g *Game) bool {
+	at("notices")("Read the town's notices", func(g *Game) bool {
 		var ls []string
 		for i := len(w.Realm.News) - 1; i >= 0 && len(ls) < 3; i-- {
 			if nw := w.Realm.News[i]; nw.Where == town && nw.Day <= w.Day() {
@@ -916,14 +963,14 @@ func (w *World) townOptions(g *Game, add func(string, func(*Game) bool), m *Jour
 		}
 		return false
 	})
-	add(fmt.Sprintf("See a physician at the %s", careNames[min(max(s.Care, 0), 3)]), func(g *Game) bool {
+	at("physician")(fmt.Sprintf("See a physician at the %s", careNames[min(max(s.Care, 0), 3)]), func(g *Game) bool {
 		m.msg = w.TownPhysician(s)
 		return false
 	})
 	for _, f := range faithDefs {
 		if h := w.holyCity(f.Key); h != nil && h.Name == town {
 			f := f
-			add("Make the pilgrimage of "+f.Name, func(g *Game) bool {
+			at("temple")("Make the pilgrimage of "+f.Name, func(g *Game) bool {
 				m.msg = w.Pilgrimage(s)
 				g.PassTimeAway(w.Clock + 1440)
 				return false
@@ -932,35 +979,67 @@ func (w *World) townOptions(g *Game, add func(string, func(*Game) bool), m *Jour
 	}
 	// founding a place of your own, from here
 	if f := w.playerFounding(); f != nil && f.From == town {
-		add(fmt.Sprintf("Your founding at %s: %s (%d families, %d coins put in)", f.Name, f.stageName(), f.Settlers, int(f.Funds)), func(g *Game) bool {
+		at("court")(fmt.Sprintf("Your founding at %s: %s (%d families, %d coins put in)", f.Name, f.stageName(), f.Settlers, int(f.Funds)), func(g *Game) bool {
 			m.msg = fmt.Sprintf("%s: the settlers are %s. Next comes %s.", f.Name, f.stageName(), foundingStages[min(f.Stage+1, len(foundingStages)-1)])
 			return false
 		})
-		add("Put 20 coins into tools and timber", func(g *Game) bool { m.msg = w.FundFounding(f, 20); return false })
-		add("Find a family to settle there (10 coins)", func(g *Game) bool { m.msg = w.RecruitSettlers(f); return false })
-		add("Spend a week on the land with the settlers", func(g *Game) bool { m.msg = w.WorkAtFounding(g, f); return false })
+		at("court")("Put 20 coins into tools and timber", func(g *Game) bool { m.msg = w.FundFounding(f, 20); return false })
+		at("court")("Find a family to settle there (10 coins)", func(g *Game) bool { m.msg = w.RecruitSettlers(f); return false })
+		at("court")("Spend a week on the land with the settlers", func(g *Game) bool { m.msg = w.WorkAtFounding(g, f); return false })
 	} else if w.playerFounding() == nil && !s.Home {
 		cost, why := w.landTerms(s)
 		label := fmt.Sprintf("Take up land nearby to found a place (%d coins: %s)", cost, landCustom[map[bool]string{true: k.Gov, false: "kingdom"}[k != nil]])
 		if why != "" {
 			label = "Ask about land to found a place"
 		}
-		add(label, func(g *Game) bool { m.msg = w.BeginFounding(s); return false })
+		at("court")(label, func(g *Game) bool { m.msg = w.BeginFounding(s); return false })
 	}
 	// the crown's letters
 	if t := w.Player.P.Envoy; t != nil && !t.Done && t.Court == town {
-		add("Deliver the letter from the court of "+t.From, func(g *Game) bool { m.msg = w.DeliverLetter(); return false })
+		at("court")("Deliver the letter from the court of "+t.From, func(g *Game) bool { m.msg = w.DeliverLetter(); return false })
 	} else if k != nil && k.Capital == town && (t == nil || t.Done) {
-		add("Offer to carry the crown's letters as an envoy", func(g *Game) bool { m.msg = w.OfferAsEnvoy(s); return false })
+		at("court")("Offer to carry the crown's letters as an envoy", func(g *Game) bool { m.msg = w.OfferAsEnvoy(s); return false })
 	}
 	if s.MedSchool {
-		add("A week at the school of physicians (20 coins)", func(g *Game) bool {
+		at("school")("A week at the school of physicians (20 coins)", func(g *Game) bool {
 			m.msg = w.StudyMedicine(g, s)
 			return false
 		})
 	}
-	add("People you know here", func(g *Game) bool { m.page = 3; return false })
-	add("Book passage on, or home", func(g *Game) bool { m.page = 2; return false })
+	at("inn")("People you know here", func(g *Game) bool { m.page = 3; return false })
+	at("coach")("Book passage on, or home", func(g *Game) bool { m.page = 2; return false })
+	if m.place != "" {
+		all("Back to the street", func(g *Game) bool { return true })
+	}
+}
+
+func (m *JourneyMenu) backLabel() string {
+	if m.place != "" && m.page != 3 {
+		return "Back to the street"
+	}
+	return "Back"
+}
+
+// back: from a page of the menu to the day's choices, or, opened at a
+// place in the streets, back out to the street.
+func (m *JourneyMenu) back(g *Game) bool {
+	if m.place != "" && m.page != 3 {
+		return true
+	}
+	m.page = 0
+	return false
+}
+
+// openTownPlace: the town's menu, at a place in its streets.
+func (g *Game) openTownPlace(place string) {
+	m := &JourneyMenu{place: place}
+	switch place {
+	case "market":
+		m.page, m.buy = 1, true
+	case "coach":
+		m.page = 2
+	}
+	g.UI.open(m)
 }
 
 func (m *JourneyMenu) Draw(g *Game, fb *Img) {

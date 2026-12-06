@@ -64,16 +64,22 @@ type Map struct {
 	puds     []puddle        // where water gathers after rain (wetcold.go)
 	pudAt    map[int32]int16 // tile -> puddle
 	pond     map[int]bool    // tiles of stew ponds (ponds.go)
-	pudDone  bool
-	Explored []bool
-	Seed     uint32
-	dirty    [][4]int
-	Height   []uint8
-	ver      int        // bumped when a tile changes
-	mires    [][][2]int // patches of sinking mud (hazards.go)
-	miresVer int
-	h3       []float32 // 3D: surface height of each tile
-	h3ver    int
+	// a town abroad, walked (townwalk.go): laid out afresh, never saved
+	Transient bool
+	Town      string
+	Facades   []*Building // its buildings: outsides only, not the valley's
+	facAt     []int16     // tile -> facade
+	townSpawn [2]float64
+	pudDone   bool
+	Explored  []bool
+	Seed      uint32
+	dirty     [][4]int
+	Height    []uint8
+	ver       int        // bumped when a tile changes
+	mires     [][][2]int // patches of sinking mud (hazards.go)
+	miresVer  int
+	h3        []float32 // 3D: surface height of each tile
+	h3ver     int
 	// the vaults' rooms: where beasts den and what guards the deepest
 	vaultRooms     int
 	guardX, guardY float64
@@ -188,6 +194,7 @@ type Building struct {
 	BackWall    *Img
 	BackNative  bool
 	raised      bool // put up during the story (construct.go)
+	facade      bool // a building in a town abroad (townwalk.go)
 	extHalf     *ExteriorArt
 	extSnow     *ExteriorArt
 	Owner       *Actor
@@ -440,6 +447,7 @@ type Object struct {
 	Recovering bool   // a friend is bringing these remains' things home (remains_recover.go)
 	Found      bool   // remains someone has come on (remains_lost.go)
 	Flotsam    bool   // stranded by the flood (flood_salvage.go)
+	Town       string // a place in a town abroad: what it's for (townwalk.go)
 	Missing    bool   // mourned as lost
 	Covered    bool   // under the leaves
 	hay        bool   // a tuft of the hay meadow: its state comes from the date
@@ -552,7 +560,12 @@ type World struct {
 	Fighters       []int              // travelling fighters who come for them
 	tring          *tourneyRing
 	ChapelKeep     []*KeptGoods // the kinless dead's things, kept (auction.go)
-	ArchiveKeeper  int          // who keeps the Archive after Mira (archive_keep.go)
+	droppedFac     []*Building  // a town's buildings, let go (the renderer forgets them)
+	townFolk       []*Actor     // the people in a town's streets (townfolk.go)
+	folkBandNow    int
+	wantSkip       float64    // minutes an action in town takes
+	duel           *duelState // the Weaving Duel's duel in progress (tourney_duel.go)
+	ArchiveKeeper  int        // who keeps the Archive after Mira (archive_keep.go)
 	ArchiveVisit   int
 	ArchiveShut    bool
 	TravHurt       int          // travellers hurt or ill in the valley (travrest.go)

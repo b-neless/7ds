@@ -171,7 +171,7 @@ func (g *Game) drawShadows3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 	// the sun goes from east (morning) to west (evening), always a little south
 	k := (12.5 - w.Hour()) / 6
 	sdx, sdz := -k*0.9, -0.55
-	for _, b := range w.Buildings {
+	for _, b := range w.bldsFor(m) {
 		if b.Map != m || !b.exterior3D() || b.X > x1+4 || b.X+b.W < x0-4 || b.Y > z1+4 || b.Y+b.H < z0-4 {
 			continue
 		}
@@ -246,7 +246,7 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 	X0, X1 := float64((x0-2)*TS), float64((x1+3)*TS)
 	Z0, Z1 := float64((z0-2)*TS), float64((z1+4)*TS)
 	// blob shadows first, so nobody is darkened by their own
-	for _, a := range w.Actors {
+	for _, a := range w.actorsFor(m) {
 		if a.Map != m || a.Removed || a.Sleeping || a.CarriedBy != nil || a.X < X0 || a.X > X1 || a.Y < Z0 || a.Y > Z1 || g.hiddenInside(m, a.X, a.Y) {
 			continue
 		}
@@ -278,7 +278,7 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 		sx, sy, d := g.project3(m, a.X, a.Y, 0)
 		s.r.ShadowEllipse(sx, sy, sw/2+1, 2.2, d*0.97, 0.36)
 	}
-	for _, a := range w.Actors {
+	for _, a := range w.actorsFor(m) {
 		if a.Map != m || a.Removed || a.CarriedBy != nil || a.X < X0 || a.X > X1 || a.Y < Z0 || a.Y > Z1 {
 			continue
 		}
@@ -746,7 +746,7 @@ func (g *Game) collectLights3D(s *scene3, m *Map) {
 		add(o.X, o.Y, 20*upK, o.Light, o.LightC, in*strength)
 	}
 	if !m.Indoor && night > 0.2 {
-		for _, b := range w.Buildings {
+		for _, b := range w.bldsFor(m) {
 			if b.Map != m || b == pb || !b.exterior3D() {
 				continue
 			}

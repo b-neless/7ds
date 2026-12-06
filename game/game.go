@@ -1043,6 +1043,10 @@ func (g *Game) doInteract(it *Interactable) {
 		}
 		return
 	}
+	if it.Act != nil && it.Act.folk != nil {
+		w.Toast(w.AskFolk(a, it.Act), 0xe0d0b0) // a townsperson abroad
+		return
+	}
 	if it.Act != nil && strings.HasPrefix(it.Label, "Pickpocket") {
 		w.Toast(w.Pickpocket(a, it.Act), 0xe0c0a0)
 		return
@@ -1059,6 +1063,14 @@ func (g *Game) doInteract(it *Interactable) {
 	}
 	o := it.Obj
 	msg := w.UseObject(a, o)
+	if w.wantSkip > 0 {
+		g.SkipTime(w.Clock+w.wantSkip, "A while passes...", nil)
+		w.wantSkip = 0
+	}
+	if strings.HasPrefix(msg, "town:") {
+		g.openTownPlace(strings.TrimPrefix(msg, "town:"))
+		return
+	}
 	switch msg {
 	case "":
 	case "sleep":

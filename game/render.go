@@ -301,6 +301,11 @@ func (g *Game) collectLights(m *Map, vx0, vy0, vw, vh float64) {
 }
 
 func (b *Building) lit(w *World) bool {
+	if b.facade && b.Kind == BHouse {
+		// a town's houses: people home of an evening, abed by midnight
+		h := w.Hour()
+		return (h > 17 || h < 0.5) && hash01("lit:"+b.Map.Town+":"+string(rune(b.X))+":"+string(rune(b.Y))) < 0.75
+	}
 	if b.Kind == BTavern || b.Kind == BWarden || b.Kind == BChapel {
 		h := w.Hour()
 		return h > 17 || h < 1

@@ -123,6 +123,8 @@ type PlayerData struct {
 	Journey                                         *Journey               `json:",omitempty"` // on the road
 	Away                                            string                 `json:",omitempty"` // out of the valley: where
 	Visited                                         map[string]int         `json:",omitempty"` // towns you've been to
+	Walking                                         string                 `json:",omitempty"` // the town whose streets you're walking (townwalk.go)
+	WalkX, WalkY                                    float64                `json:",omitempty"`
 	Seen                                            map[string]bool        `json:",omitempty"` // country you've seen
 	hicT, bodyT                                     float64
 	hicSeen                                         bool
@@ -522,6 +524,15 @@ func (w *World) FindInteract(a *Actor) *Interactable {
 	px, py := a.X+fx*16, a.Y+fy*12-4
 	var best *Interactable
 	bd := 40.0
+	for _, b := range w.townFolk {
+		// someone in a town's street (townfolk.go)
+		if b.Map == a.Map {
+			if d := dist(px, py, b.X, b.Y-6); d < bd {
+				bd = d
+				best = &Interactable{Label: "Ask " + b.Name + " about the town", Act: b, X: b.X, Y: b.Y}
+			}
+		}
+	}
 	for _, b := range w.Actors {
 		if b.Cart != nil && b.Map == a.Map && !b.Removed {
 			if d := dist(px, py, b.X, b.Y-6); d < bd {
@@ -634,6 +645,9 @@ func (w *World) FindInteract(a *Actor) *Interactable {
 }
 
 func (w *World) objectAction(a *Actor, o *Object) string {
+	if o.Town != "" {
+		return w.townAction(a, o)
+	}
 	if w.seatedOn(a, o) {
 		return "Wait a while"
 	}
@@ -894,6 +908,9 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 // UseObject performs the player's interaction with an object.
 func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 	p := a.P
+	if o.Town != "" {
+		return w.UseTown(a, o) // a place in a town abroad (townwalk.go)
+	}
 	if o.Kind == OGlint || o.Kind == ORubble || (o.Kind == OGrave && o.Name == "") {
 		if m, ok := w.useRelicObject(a, o); ok {
 			return m

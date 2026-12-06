@@ -471,6 +471,9 @@ func (w *World) SetDownBundle(a *Actor) (*Object, string) {
 	if m == nil || m.Indoor || m.Under {
 		return nil, "Set it down outdoors."
 	}
+	if m.Transient {
+		return nil, "Not here: you'll be moving on."
+	}
 	tx, ty := a.TileXY()
 	fx, fy := dirVec(a.Dir)
 	nx, ny := tx+int(fx), ty+int(fy)
@@ -505,6 +508,9 @@ func (w *World) ShoulderBundle(a *Actor, o *Object) string {
 // LaunchRaft: push a raft off at the water's edge.
 func (w *World) LaunchRaft(a *Actor) string {
 	m := a.Map
+	if m.Transient {
+		return "Not here: the ferry's the way over."
+	}
 	tx, ty, ok := w.waterAhead(a)
 	if !ok || m.At(tx, ty) == TIce {
 		return "Stand at the water's edge, facing open water, to launch it."

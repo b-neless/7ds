@@ -1,7 +1,7 @@
 # Graphical acceptance scenes (LIFE §204)
 
 These are real frames from the game, rendered by `TestAcceptanceScenes`
-(`EW_SCENES=docs/acceptance go test ./game -run TestAcceptanceScenes`). Each
+(`EW_SCENES=docs/acceptance go test ./game -run TestAcceptanceScenes`, which also runs `TestAcceptanceScenesAbroad` for scenes 12 to 15). Each
 scene is set up with the game's own systems: a new game on seed 7, the
 player teleported to the place, the clock set, and the world run for a while
 before the frame is drawn. Nothing here is painted for the occasion.
@@ -19,6 +19,10 @@ before the frame is drawn. Nothing here is painted for the occasion.
 | `09_campfire.png` | A campfire after dark | The fire lights the grass round it; night falls on the meadow. The fire itself is **small** at this zoom. |
 | `10_transport.png` | The rowboat on the Wend | The player rowing; river, woods and the farm. Clear. |
 | `11_architecture.png` | The chapel and its yard | Stone walls, tall windows, the graveyard stones, steps, woods and roofs; a deer by the path. Coherent. |
+| `12_town_square.png` | A market town's square abroad, walked (`TestAcceptanceScenesAbroad`) | A stall for each of its market's goods, the well, benches, the notice board and a townsperson. Busy and coherent. |
+| `13_colosseum.png` | A seat in a colosseum's stands | Stone seating with benches, the royal box's canopy, the stairs, the walls and the sand below. The walls use the valley's rock, which reads more like cut earth than dressed stone: **open**. |
+| `14_roadside_stop.png` | The stables at a roadside inn, the coach in the road | The inn and stables, the coach, the road, trees. Coherent. |
+| `15_ferry_landing.png` | Waiting at a ferry landing | The jetty over the river, the bell on its post, the ferryman's hut, the bank. Clear. |
 
 Audio is not captured here: no recording of the game's sound has been made
 for acceptance.

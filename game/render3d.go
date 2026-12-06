@@ -384,6 +384,9 @@ func (g *Game) visibleArea(s *scene3, m *Map) (x0, z0, x1, z1 int) {
 
 // tileDrawnByBuilding: tiles that a building's own geometry covers.
 func (g *Game) tileDrawnByBuilding(m *Map, tx, ty int) bool {
+	if m.facAt != nil && m.In(tx, ty) && m.facAt[ty*m.W+tx] >= 0 {
+		return true // a town's building
+	}
 	bi := m.BldAt(tx, ty)
 	if bi < 0 {
 		return false

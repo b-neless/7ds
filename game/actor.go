@@ -33,6 +33,7 @@ type Actor struct {
 	VX, VY float64
 	// walking frames follow distance travelled, so feet never slide
 	stride, strideX, strideY float64
+	folk                     *townFolkState // one of a town's people abroad (townfolk.go)
 	strideOn                 bool
 	Dir                      int
 	AimX                     float64

@@ -238,6 +238,13 @@ func (g *Game) buildSave() (*SaveData, error) {
 	}
 	sd.Meta = SaveMeta{Name: p.Name, Day: w.Day(), Time: w.TimeString(), Place: place, Saved: time.Now().Format("2006-01-02 15:04")}
 	sd.Player = PlayerSave{ID: p.ID, Name: p.Name, PD: p.P, Map: p.Map.ID, X: p.X, Y: p.Y, HP: p.HP, St: p.St, MP: p.MP, MaxHP: p.MaxHP, MaxSt: p.MaxSt, MaxMP: p.MaxMP, Coins: p.Coins, Inv: p.Inv.Items}
+	if w.walkingTown() {
+		// out in a town's streets: kept as being in the town, with where you
+		// stood; the streets are laid out again on loading
+		p.P.WalkX, p.P.WalkY = p.X, p.Y
+		sd.Player.Map = w.Over.ID
+		sd.Player.X, sd.Player.Y = tileCenter(OverW-1, 45)
+	}
 	for _, a := range w.Actors {
 		if a.NPC == nil || a.Kind != KNPC || a == w.Caravan || a == w.Grinder || a == w.Pilgrim || (a.Removed && !a.NPC.Dead && a.NPC.Away == "" && !onTrip(a) && a.NPC.Expedition == 0) {
 			continue
@@ -265,6 +272,9 @@ func (g *Game) buildSave() (*SaveData, error) {
 		sd.NPCs = append(sd.NPCs, as)
 	}
 	for _, m := range w.MapList {
+		if m.Transient {
+			continue // a town's streets, laid out again when walked
+		}
 		b := make([]byte, len(m.T))
 		for i, t := range m.T {
 			b[i] = byte(t)

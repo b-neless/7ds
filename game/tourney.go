@@ -257,6 +257,11 @@ func (w *World) livingFree(a *Actor) bool {
 // tourneyOrganiser: the Captain for the Bouts, Marta for the wrestling, or
 // whoever stands in.
 func (w *World) tourneyOrganiser(d *tourneyDef) *Actor {
+	if d.Key == "duel" {
+		if k := w.archiveKeeper(); w.livingFree(k) {
+			return k // the Archive holds it, whoever keeps it now
+		}
+	}
 	if d.Key == "bouts" {
 		if c := w.taxCollector(); w.livingFree(c) {
 			return c
@@ -414,6 +419,9 @@ func (w *World) eligible(t *Tourney, a *Actor) string {
 		if w.AgeOf(a) > 0 && w.AgeOf(a) < 16 {
 			return "You have to be sixteen to enter."
 		}
+		if duelTourney(t) && !w.gifted(a) {
+			return "You'll need a gift for the weave to stand between the stones."
+		}
 		switch t.def().Judged {
 		case "music":
 			if a.Inv.Count(ILute) == 0 && a.Inv.Count(IFlute) == 0 {
@@ -451,6 +459,8 @@ func (w *World) eligible(t *Tourney, a *Actor) string {
 		return "under arrest"
 	case n.Sick != nil && n.Sick.bedridden(), n.Injured:
 		return "unwell"
+	case duelTourney(t) && !w.gifted(a):
+		return "no gift for the weave"
 	}
 	return ""
 }
@@ -462,6 +472,9 @@ func (w *World) fightWill(t *Tourney, a *Actor) float64 {
 	}
 	if boardTourney(t) {
 		return w.gameWill(a)
+	}
+	if duelTourney(t) {
+		return w.duelWill(a)
 	}
 	n := a.NPC
 	tr := n.Tr
@@ -1023,6 +1036,10 @@ func (w *World) runMatches(t *Tourney) {
 		w.runBoardMatch(t, m)
 		return
 	}
+	if duelTourney(t) {
+		w.runDuelMatch(t, m)
+		return
+	}
 	a, b := w.actorByID(m.A), w.actorByID(m.B)
 	if t.FightAt == 0 {
 		// waiting for both to take the ring
@@ -1158,6 +1175,9 @@ func (w *World) callMatch(t *Tourney, m *TMatch) {
 		if boardTourney(t) {
 			place = "To the table!"
 		}
+		if duelTourney(t) {
+			place = "To the stones!"
+		}
 		org.Say(fmt.Sprintf("Next, %s: %s against %s! %s", roundName(t, m), firstName(a.Name), firstName(b.Name), place), 4)
 	}
 	for i, x := range t.Matches {
@@ -1167,6 +1187,14 @@ func (w *World) callMatch(t *Tourney, m *TMatch) {
 	}
 	p := w.Player
 	for side, x := range []*Actor{a, b} {
+		if duelTourney(t) {
+			if x == p {
+				w.Toast(fmt.Sprintf("You're called to the ward stones in the square for %s against %s. Stand at the %s stone.", roundName(t, m), firstName([]*Actor{b, a}[side].Name), []string{"west", "east"}[side]), 0xffe060)
+			} else if x.NPC != nil {
+				w.toDuel(t, x, side)
+			}
+			continue
+		}
 		if boardTourney(t) {
 			if x == p {
 				w.Toast(fmt.Sprintf("You're called to the Wendrun table at the Kettle for %s against %s.", roundName(t, m), firstName([]*Actor{b, a}[side].Name)), 0xffe060)

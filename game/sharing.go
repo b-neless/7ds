@@ -30,6 +30,9 @@ func (w *World) DropItem(a *Actor, id ItemID) string {
 	if Items[id].Cat == CatQuest && id != IKeepsake {
 		return "Better keep hold of that."
 	}
+	if a.Map != nil && a.Map.Transient {
+		return "Not here: it'd be gone before you turned round." // a town abroad, a stop on the road
+	}
 	jid := 0
 	if id == IJournal && a.P != nil {
 		w.heldJournals(a)
@@ -93,7 +96,7 @@ func groundItemImg(id ItemID) *Img {
 // dropOnFall: knocked down, you may lose your grip on what you held.
 func (w *World) dropOnFall(a *Actor) {
 	p := a.P
-	if p == nil || p.Weapon == INone || a.Inv.Count(p.Weapon) == 0 || !w.amb().Chance(0.4) {
+	if p == nil || p.Weapon == INone || a.Inv.Count(p.Weapon) == 0 || !w.amb().Chance(0.4) || a.Map != nil && a.Map.Transient {
 		return
 	}
 	id := p.Weapon

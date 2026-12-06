@@ -361,3 +361,121 @@ func TestAcceptanceScenes(t *testing.T) {
 		shoot(g, "11_architecture")
 	}
 }
+
+// TestAcceptanceScenesAbroad: the towns abroad, walked (LIFE §22, §38, §39,
+// §84): a town's market square, a colosseum's stands, and a stop on the
+// road. Rendered like the others (EW_SCENES=docs/acceptance).
+func TestAcceptanceScenesAbroad(t *testing.T) {
+	dir := os.Getenv("EW_SCENES")
+	if dir == "" {
+		t.Skip("set EW_SCENES=<dir> to render the acceptance scenes")
+	}
+	os.MkdirAll(dir, 0o755)
+	g := NewGame(DefaultSettings(), t.TempDir(), nil)
+	pd := NewPlayerData()
+	pd.Look = Look{Race: Human, Skin: 0xe2ad80, Hair: HairMessy, HairC: 0x5a3a24, Eye: 0x3a7bd5, Top: TopTunic, C1: 0x3c6eb8, C2: 0x8a5a36, Pants: 0x4a3a2a, Boots: 0x3a2a20}
+	g.StartNew("Rowan", pd, 7)
+	w := g.W
+	w.SetWeather(WClear)
+	w.Weather.Rain = 0
+	w.arenasSet()
+	p := w.Player
+	w.Clock = float64(int(w.Clock/1440))*1440 + 11*60
+	shoot := func(name string) {
+		for i := 0; i < 240; i++ {
+			g.Update()
+			g.UI.reset()
+		}
+		w.Messages = nil
+		fb := e.NewImage(ScreenW, ScreenH)
+		g.Draw(fb)
+		if err := e.SavePNG(fb, filepath.Join(dir, name+".png")); err != nil {
+			t.Fatal(err)
+		}
+	}
+	var town, city *Settlement
+	for _, s := range w.Realm.Settlements {
+		switch {
+		case s.Home || s.Abandoned:
+		case s.Kind == "town" && town == nil && w.econ().Markets[s.Name] != nil:
+			town = s
+		case s.Kind == "city" && city == nil && s.Arena == "colosseum":
+			city = s
+		}
+	}
+	if city == nil {
+		for _, k := range w.Realm.Kingdoms {
+			if c := w.Realm.S(k.Capital); c != nil && !c.Home && c.Kind == "city" {
+				city = c
+				c.Arena = "colosseum" // as a rich, settled crown would raise
+				break
+			}
+		}
+	}
+	// 12. a market town's square, people about
+	if town != nil {
+		p.P.Away = town.Name
+		w.parkPlayer()
+		w.WalkTown()
+		m := p.Map
+		x0, y0 := m.W/2-7, w.townMarketRow(m)
+		w.Teleport(p, m, float64((x0+7)*TS), float64((y0+4)*TS))
+		shoot("12_town_square")
+		w.leaveStreets()
+	}
+	// 13. a colosseum, from a seat in the stands
+	if city != nil {
+		p.P.Away = city.Name
+		w.parkPlayer()
+		w.WalkTown()
+		for _, o := range p.Map.Objects {
+			if o.Name == "Seat in the stands" {
+				p.X, p.Y = o.X, o.Y+TS
+				w.UseObject(p, o)
+				break
+			}
+		}
+		shoot("13_colosseum")
+		w.StandUp(p)
+		w.leaveStreets()
+	}
+	// 14. the night's stop on a busy road: the inn and its stables
+	for _, sv := range w.services() {
+		if sv.Kind != "coach" {
+			continue
+		}
+		rt := w.route(sv.From, sv.To)
+		rt.Built = nil
+		for _, x := range roadside {
+			rt.Built = append(rt.Built, x.name)
+		}
+		p.P.Away = sv.From
+		w.beginJourney(sv)
+		j := p.P.Journey
+		for d := 0; d < len(j.Stops); d++ {
+			j.Day = d
+			if strings.Contains(w.roadsideStop(j), "stables") {
+				break
+			}
+		}
+		w.WalkRoadside()
+		shoot("14_roadside_stop")
+		w.leaveStreets()
+		p.P.Journey = nil
+		break
+	}
+	// 15. a ferry's landing, waiting for the crossing
+	for _, sv := range w.services() {
+		if sv.Kind != "ferry" {
+			continue
+		}
+		p.P.Away = sv.From
+		w.parkPlayer()
+		w.beginJourney(sv)
+		w.WalkRoadside()
+		p.Y += 2 * TS
+		shoot("15_ferry_landing")
+		w.leaveStreets()
+		break
+	}
+}

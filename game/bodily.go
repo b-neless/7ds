@@ -3,6 +3,7 @@ package game
 import (
 	"fmt"
 	"math"
+	"strings"
 )
 
 // The body's needs, kept discreet. Two needs now, not one: the bladder
@@ -116,6 +117,15 @@ const (
 // reliefPlaceAt: how fitting this spot is, with the building if indoors.
 func (w *World) reliefPlaceAt(a *Actor) (reliefPlace, *Building, string) {
 	m := a.Map
+	if w.townHere() != nil && a == w.Player {
+		// a town abroad: its own privies, pits or latrines, or the street
+		for _, o := range m.Objects {
+			if (o.Town == "privy" || o.Town == "pit" || o.Town == "latrine") && dist(a.X, a.Y, o.X, o.Y) < 1.6*TS {
+				return rpFine, nil, strings.ToLower(o.Name)
+			}
+		}
+		return rpStreet, nil, "in the street"
+	}
 	if m.ID == "kettle_up" && a.P != nil && a.P.RentDays > 0 {
 		return rpFine, nil, "the chamber pot" // your rented room
 	}
@@ -159,6 +169,15 @@ func (w *World) RelieveHere(a *Actor) string {
 		return "You don't need to just now."
 	}
 	place, b, where := w.reliefPlaceAt(a)
+	if s := w.townHere(); s != nil && a == w.Player {
+		p.relievedAll()
+		if place == rpFine {
+			p.Needs.Hygiene = math.Max(0, p.Needs.Hygiene-3)
+			return "You use the " + where + "."
+		}
+		p.Needs.Hygiene = math.Max(0, p.Needs.Hygiene-8)
+		return w.townNuisance(a, s)
+	}
 	if place == rpFine {
 		p.relievedAll()
 		p.Needs.Hygiene = math.Max(0, p.Needs.Hygiene-4)

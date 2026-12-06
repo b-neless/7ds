@@ -53,6 +53,9 @@ func (w *World) BuildCampfire(p *Actor) string {
 	if m == nil || m.Indoor || m.Under || w.BuildingAt(m, p.X, p.Y) != nil {
 		return "Not indoors! Build it outside."
 	}
+	if m.Transient && m.Town != "road" {
+		return "Not in a town's street: the watch would have it out in a moment."
+	}
 	tx, ty := p.TileXY()
 	switch p.Dir {
 	case DirLeft:

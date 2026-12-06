@@ -128,6 +128,10 @@ func (w *World) tableUp(t *Tourney) {
 		w.buttUp(r)
 		return
 	}
+	if duelTourney(t) {
+		w.wardStonesUp(r)
+		return
+	}
 	if t.def().Judged != "craft" {
 		return
 	}
