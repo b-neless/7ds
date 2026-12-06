@@ -339,6 +339,10 @@ func (w *World) updateJailed(a *Actor) bool {
 		}
 		a.Say("Free at last.", 3)
 		w.Say("%s was released from the cells", a.Name)
+		if n.Sentenced {
+			n.Sentenced = false
+			w.PostNotice("Day " + itoa(w.Day()) + ": " + a.Name + " has served their time and is released.")
+		}
 		return false
 	}
 	// pace the cell

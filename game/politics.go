@@ -131,8 +131,8 @@ func (w *World) mootCandidates(withPlayer bool) []*Actor {
 	for _, a := range w.Actors {
 		n := a.NPC
 		if n == nil || n.Dead || a.Removed || a.Kind != KNPC || n.Away != "" || isChild(a) || n.Role == RoleChild || n.Companion ||
-			n.Role == RolePriest || n.Jailed || w.AgeOf(a) > 88 || n.Sick.bedridden() {
-			continue
+			n.Role == RolePriest || n.Jailed || w.AgeOf(a) > 88 || n.Sick.bedridden() || len(w.recordOf(a.ID)) > 0 {
+			continue // (a charge unspent keeps you off the ballot)
 		}
 		l = append(l, a)
 	}
@@ -213,6 +213,8 @@ func (w *World) mayStand() string {
 		return "The moot is for households: you need a home in the village (your own, your family's, a room at the inn, or a plot)."
 	case w.pol().Standing:
 		return "Your name's already down for the moot."
+	case len(w.recordOf(p.ID)) > 0:
+		return "Not with a charge on your record that isn't spent yet."
 	}
 	return ""
 }
@@ -413,6 +415,23 @@ func (w *World) holdMoot() {
 		}
 	}
 	vp.Proposed = nil
+	// the spring pardons: first offenders who've made good
+	for _, id := range sortedKeys(w.Records) {
+		recs := w.Records[id]
+		if len(w.recordOf(id)) != 1 {
+			continue
+		}
+		owes := false
+		for _, d := range w.Debts {
+			owes = owes || !d.Paid && d.From == id
+		}
+		if a := w.actorByID(id); a != nil && !owes && a != w.Player {
+			for _, c := range recs {
+				c.Spent = true
+			}
+			w.PostNotice(fmt.Sprintf("Day %d: At the moot the elder pardoned %s, who has made good.", w.Day(), a.Name))
+		}
+	}
 }
 
 // favoursBylaw: how a household votes on a change to a bylaw.
@@ -925,6 +944,10 @@ func (m *VillageMenu) Update(g *Game) bool {
 			add("Put your name forward for the spring moot", func(g *Game) string { return w.StandForMoot() })
 		}
 		add("Building plots", func(g *Game) string { m.page = 4; return "" })
+		add("The court's business", func(g *Game) string { m.page = 5; return "" })
+		if len(w.recordOf(p.ID)) > 0 || w.Crime.Jailed > 0 {
+			add("Petition the elder for a pardon", func(g *Game) string { return w.PetitionPardon() })
+		}
 		if vp.Laws["leave"] && !vp.Leave[p.ID] && vp.Elder != p.ID {
 			add("Ask the council's leave to build on the common (10 coins)", func(g *Game) string { return w.AskLeave() })
 		}
@@ -992,6 +1015,22 @@ func (m *VillageMenu) Update(g *Game) bool {
 			default:
 				add(fmt.Sprintf("Buy %s (%d coins)", pl.Name, pl.Price), func(g *Game) string { return w.BuyPlot(pl, false) })
 				add(fmt.Sprintf("Lease %s (%d coins a season)", pl.Name, pl.Rent), func(g *Game) string { return w.BuyPlot(pl, true) })
+			}
+		}
+		add("Back", func(g *Game) string { m.page = 0; return "" })
+	case 5:
+		for _, h := range w.Hearings {
+			h := h
+			if j, _ := w.judgeOf(h); !h.Done && j == p.ID && !h.Grave && h.Day <= w.dayIndex() {
+				who := w.fullName(h.Accused)
+				add(fmt.Sprintf("Rule on %s (%s; evidence %d%%): by custom", who, h.Crime, int(h.Evidence*100)), func(g *Game) string { return w.Rule(h, "custom") })
+				add("   ... dismiss it", func(g *Game) string { return w.Rule(h, "dismiss") })
+				add("   ... pardon them", func(g *Game) string { return w.Rule(h, "pardon") })
+			}
+		}
+		for _, l := range w.hearingLines() {
+			if len(items) < 14 {
+				add(l, nil)
 			}
 		}
 		add("Back", func(g *Game) string { m.page = 0; return "" })

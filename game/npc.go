@@ -277,6 +277,10 @@ type NPCLife struct {
 	Devotion     float64            `json:",omitempty"`
 	Doubt        float64            `json:",omitempty"`
 	Pilgrim      bool               `json:",omitempty"` // away on pilgrimage
+	Wage         int                `json:",omitempty"` // paid work the elder found them (justice.go)
+	Employer     int                `json:",omitempty"`
+	Worked       int                `json:",omitempty"` // the last day they put in their hours
+	Sentenced    bool               `json:",omitempty"` // serving a court's sentence
 	Away         string             `json:",omitempty"` // moved away: where to
 	Goal         *Goal              `json:",omitempty"` // what they're working toward
 	GiftDay      int                `json:",omitempty"`

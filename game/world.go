@@ -592,8 +592,12 @@ type World struct {
 	DoleGiven      int
 	Myths          []*Myth
 	Small          *SmallLife // the country's small creatures (smallfauna.go)
-	realmToday     int        // the realm day being run
-	Visit          *Visit     // a friend's call on the player this evening
+	Hearings       []*Hearing // the court's business (justice.go)
+	nextHearing    int
+	Records        map[int][]*Conviction
+	Debts          []*Debt
+	realmToday     int    // the realm day being run
+	Visit          *Visit // a friend's call on the player this evening
 	Meetings       []*Meeting
 	Pilgrim        *Actor           // a foreign pilgrim spending the day here
 	Pigeons        []*Pigeon        // the pigeon post's birds (pigeons.go)

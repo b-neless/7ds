@@ -68,6 +68,27 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	if n.Title == "Pilgrim" && n.Faith != "" && n.Faith != p.P.Faith && r.Fam > 10 {
 		add("Take up their faith ("+faithDef(n.Faith).Name+")", func() string { return w.TakeUpFaith(n.Faith) })
 	}
+	for _, h := range w.Hearings {
+		if !h.Done && h.Accused == npc.ID && h.Advocate != p.ID {
+			h := h
+			add("Offer to speak for them at their hearing", func() string { return w.SpeakFor(h) })
+			break
+		}
+	}
+	for _, d := range w.Debts {
+		if !d.Paid && d.From == p.ID && d.To == npc.ID {
+			add("Make amends", func() string { return w.MakeAmends(npc) })
+			break
+		}
+	}
+	if len(w.Records[npc.ID]) > 0 && r.Fam > 20 {
+		add("Ask about the trouble they were in", func() string {
+			if len(w.recordOf(npc.ID)) == 0 {
+				return "\"That's all behind me. I paid what I owed and folk have been good about it.\""
+			}
+			return "\"I'm not proud of it. I'm paying it back, a bit each week. Give me time.\""
+		})
+	}
 	if n.Role == RoleScholar && w.Realm != nil && !w.isMinor(p) {
 		add("Plan an expedition", func() string {
 			g.UI.open(&ExpeditionMenu{})
@@ -499,6 +520,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	if n.Role != RoleChild && w.AgeOf(npc) >= 18 && r.Fam >= 20 {
 		add("Offer a hug", func() string { return w.OfferHug(npc) })
 	}
+	if m := n.RecallAbout(p.ID, MemTheft); m != nil && m.Str > 0.1 && p.Coins >= 10 {
+		add("Offer to make good what you took (10 coins)", func() string { return w.MakeGood(npc, m) })
+	}
 	if m := n.RecallAbout(p.ID, MemTheft, MemAssault, MemThreat, MemInsult, MemBrokenPromise); m != nil && m.Str > 0.2 {
 		add("Apologise", func() string {
 			if r.Aff < -65 {
@@ -713,6 +737,14 @@ func (w *World) rumour(npc *Actor) string {
 			return t
 		}
 		return pickStr(w, "Have you heard? ", "Word is... ", "Between you and me: ") + t
+	}
+	// what folk say of someone who's been before the court (justice.go)
+	for _, id := range sortedKeys(w.Records) {
+		if a := w.actorByID(id); a != nil && a != npc && a != p && !a.Removed && hash01(fmt.Sprintf("rec:%d:%d:%d", npc.ID, id, w.dayIndex())) < 0.3 {
+			if s := w.recordWords(a); s != "" {
+				return s
+			}
+		}
 	}
 	tips := []string{
 		"Wolves have been bold in the north woods. Violet eyes, some say.",

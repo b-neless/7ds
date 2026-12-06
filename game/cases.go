@@ -514,6 +514,9 @@ func (w *World) casesDay() {
 				}
 			}
 		}
+		if cs.Culprit != pid && !cs.PlayerOn && w.wardensBringCase(cs) {
+			continue // the Wardens bring them before the court (justice.go)
+		}
 		sus := w.caseSuspects(cs, true)
 		if cs.Culprit == pid && len(sus) == 1 && sus[0] == w.Player {
 			// the evidence points at you and nobody else
@@ -678,6 +681,7 @@ func (w *World) Accuse(cs *Case, npc *Actor) string {
 		w.Sound("coin", nil)
 		w.PostNotice(fmt.Sprintf("Day %d: The theft at %s is solved: %s owned up, thanks to %s. Restitution has been made.", w.Day(), cs.Place, npc.Name, p.Name))
 		w.caseThanks(cs)
+		w.confessionHearing(cs, npc) // sentence before the elder (justice.go)
 		for _, a := range w.Actors {
 			if a.NPC != nil && a.NPC.Role == RoleWarden {
 				a.NPC.R(p.ID).Respect = math.Min(100, a.NPC.R(p.ID).Respect+10)

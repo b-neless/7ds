@@ -44,7 +44,25 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
-The small life of the country, and the seas (new)
+Justice: hearings, sentences and life afterwards (new)
+- The Wardens work a theft a clue a day. Only when what they hold points to one person do they bring that person before a hearing; a thinner case goes cold. A confession goes to the court too.
+- Hearings sit at the Warden Post at ten bells and are posted on the notice board. The elder judges the village's own small wrongs and the crown's magistrate rides out from Kingsbridge for anything graver. The accused, the one wronged, the witnesses, the Wardens and anyone speaking for the accused all go.
+- A friend who's well thought of may speak for the accused, or you can (be there, and be known). A judge weighs the evidence, a confession, the accused's past and the advocate's word.
+- The outcomes follow the valley's customs:
+  - dismissed for want of evidence;
+  - a pardon for a first offence, with an apology before the village;
+  - compensation to the one wronged, worked off if there's no coin;
+  - fines and days in the cells, with the gaoler named and a notice when they're released;
+  - for the thrice-caught, being sent over the hills to begin again elsewhere.
+- If you're the elder you rule on the village's hearings yourself in Village affairs (The court's business): by custom, dismiss or pardon, and the village watches how you judge.
+- Afterwards people go on:
+  - someone who stole from hunger is found paid work in Gil's fields and goes there each afternoon;
+  - debts are paid off week by week and the one wronged forgives them when they're square;
+  - the village's trust comes back with time, and the elder pardons first offenders who have made good at the spring moot;
+  - someone the whole village shuns may move away;
+  - two quiet years and a record is spent, and folk say it's all behind them.
+- You too: a night in the cells goes on your record and keeps you from standing at the moot until it's spent. When you're taken in, you're ordered to compensate whoever your open cases wronged. Make amends with them, offer anyone you stole from ten coins to make good, and petition the elder for a pardon.
+
 - Thirteen kinds of small life now live in the country, counted region by region rather than one by one:
   - butterflies, wild bumblebees and moths;
   - ants and beetles;

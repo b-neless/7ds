@@ -443,6 +443,7 @@ func (w *World) Step(dt float64) {
 	}
 	w.ceremoniesTick()
 	w.mootTick()
+	w.justiceTick()
 	w.updateRare(dt)
 	w.updateRace(dt)
 	for i := 0; i < len(w.Captions); i++ {

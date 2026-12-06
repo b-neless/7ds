@@ -636,7 +636,12 @@ func (w *World) farmerLoop(_ *World, a *Actor) []*Step {
 	if produce >= 8 && w.Hour() > 13 {
 		return w.deliverSteps(a, crate, []ItemID{ICarrot, ICabbage}, w.BuildingByKind(BTavern), 4)
 	}
-	// harvest ripe crops first, then water the thirsty
+	return w.fieldSteps(a, crops, crate)
+}
+
+// fieldSteps: harvest ripe crops first, then water the thirsty (Gil, or a
+// hand working for him).
+func (w *World) fieldSteps(a *Actor, crops []*Object, crate *Object) []*Step {
 	var st []*Step
 	n := 0
 	for _, c := range shuffleObjs(w, crops) {

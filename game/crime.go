@@ -431,6 +431,11 @@ func (w *World) Jail(wd *Actor) {
 		c.Jailed *= 1 - 0.2*k // the guild has friends at the post
 	}
 	c.Level, c.Pursuing, c.Bounty = 0, false, 0
+	if w.Records == nil {
+		w.Records = map[int][]*Conviction{}
+	}
+	w.Records[p.ID] = append(w.Records[p.ID], &Conviction{Day: w.dayIndex(), Crime: "a night in the cells"})
+	w.compensationOrders()
 	ev := w.NewEvent(EvArrest, p, nil, "Warden Post", 0.7, false)
 	for _, a := range w.Actors {
 		if a.NPC != nil && (a.NPC.Role == RoleWarden || dist(a.X, a.Y, p.X, p.Y) < 10*TS) {

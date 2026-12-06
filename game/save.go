@@ -154,6 +154,9 @@ type SaveData struct {
 	DoleGiven   int                    `json:",omitempty"`
 	Myths       []*Myth                `json:",omitempty"`
 	Small       *SmallLife             `json:",omitempty"`
+	Hearings    []*Hearing             `json:",omitempty"`
+	Records     map[int][]*Conviction  `json:",omitempty"`
+	Debts       []*Debt                `json:",omitempty"`
 	Visit       *Visit                 `json:",omitempty"`
 	Meetings    []*Meeting             `json:",omitempty"`
 	Pigeons     []*Pigeon              `json:",omitempty"`
@@ -294,6 +297,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Env, sd.Pol = w.Env, w.Pol
 	sd.Alms, sd.DoleGiven, sd.Myths = w.Alms, w.DoleGiven, w.Myths
 	sd.Small = w.Small
+	sd.Hearings, sd.Records, sd.Debts = w.Hearings, w.Records, w.Debts
 	sd.Visit = w.Visit
 	sd.Meetings = w.Meetings
 	sd.Pigeons, sd.PigeonMail, sd.LoftGrain = w.Pigeons, w.PigeonMail, w.LoftGrain
@@ -733,6 +737,10 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.Env, w.Pol = sd.Env, sd.Pol
 	w.Alms, w.DoleGiven, w.Myths = sd.Alms, sd.DoleGiven, sd.Myths
 	w.Small = sd.Small
+	w.Hearings, w.Records, w.Debts = sd.Hearings, sd.Records, sd.Debts
+	for _, h := range w.Hearings {
+		w.nextHearing = max(w.nextHearing, h.ID)
+	}
 	w.Visit = sd.Visit
 	w.Meetings = sd.Meetings
 	w.Pigeons, w.PigeonMail, w.LoftGrain = sd.Pigeons, sd.PigeonMail, sd.LoftGrain

@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 252, Ongoing 4, Open 2108, Partial 1580.
+Totals: Done 256, Ongoing 4, Open 2104, Partial 1580.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4603,10 +4603,10 @@ Totals: Done 252, Ongoing 4, Open 2108, Partial 1580.
 | LIFE | 118. Pollination and seed dispersal | Done | Pollinators set the garden fruit and the apple crop; squirrels, mice and birds carry seed to felled stumps, so regrowth follows them; feeding, predation and competition for the same insects and seeds; beetles and ants help soil recover (TestPollinationAndSeedRain) |
 | LIFE | 119. Marine ecosystems | Done | Seas in stretches with herring, cod, seals, dolphins, sharks, great whales, seabirds, shellfish beds and warm-water reefs that shelter the fish; eating and eaten, fished by coast towns whose catch follows the shoals, whaling and sealing by some peoples, roaming between stretches, and extinction for good (TestSeas) |
 | | **VOLUME XIX — JUSTICE, CONSEQUENCES AND REINTEGRATION** | | |
-| LIFE | 120. Meaningful legal institutions | Open |  |
-| LIFE | 121. Evidence and uncertainty | Open |  |
-| LIFE | 122. Legal outcomes | Open |  |
-| LIFE | 123. Life after punishment | Open |  |
+| LIFE | 120. Meaningful legal institutions | Done | Wardens as guards and investigators, the elder and the crown's magistrate as judges, advocates (a respected friend, or you), the gaoler who keeps the cells, bounty hunters at the worst notoriety, and governors and officials in the realm (TestWardensBringCaseToHearing, TestEvidenceAndAdvocates) |
+| LIFE | 121. Evidence and uncertainty | Done | Cases are built from the clues the Wardens actually gather from witnesses and traces; they bring a case only when it fits one person, otherwise it goes cold; judges weigh evidence, confession, record and advocacy, and dismiss weak cases (TestWardensBringCaseToHearing, TestEvidenceAndAdvocates) |
+| LIFE | 122. Legal outcomes | Done | Dismissal, fines, compensation as a debt, days in the cells with release, pardons (by the judge, by you as elder, at the spring moot, and on petition), apology before the village as reconciliation, and banishment over the hills as the valley's custom for the thrice-caught (TestElderRulesAndPardons, TestLifeAfterPunishment) |
+| LIFE | 123. Life after punishment | Done | Paid work in the fields for those who stole from hunger, debts repaid and forgiven, trust recovering day by day, moving away when shunned, records spent after two years so they can stand at the moot, and villagers saying it's behind them; the same for you through amends, making good and pardons (TestLifeAfterPunishment, TestElderRulesAndPardons) |
 | | **VOLUME XX — INVENTION AND CREATIVE FREEDOM** | | |
 | LIFE | 124. Supported original inventions | Open |  |
 | LIFE | 125. Personal authorship | Open |  |
