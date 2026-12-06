@@ -565,6 +565,7 @@ type World struct {
 	folkBandNow    int
 	wantSkip       float64    // minutes an action in town takes
 	duel           *duelState // the Weaving Duel's duel in progress (tourney_duel.go)
+	race           *raceState // the Harvest Gallop being run (horserace.go)
 	ArchiveKeeper  int        // who keeps the Archive after Mira (archive_keep.go)
 	ArchiveVisit   int
 	ArchiveShut    bool

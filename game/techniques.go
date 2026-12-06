@@ -348,6 +348,12 @@ func (m *PractiseMenu) Update(g *Game) bool {
 		m.l.items = append(m.l.items, s)
 		m.acts = append(m.acts, f)
 	}
+	if w.judgedTurn(p, "forms") != nil {
+		add("Show your forms for the captain (the Martial Showing)", func(g *Game) bool {
+			w.Toast(w.ShowForms(), 0xffe0a0)
+			return true
+		})
+	}
 	add("Practise your forms (half an hour)", func(g *Game) bool {
 		w.Toast(g.PractiseForms(), 0xffe0a0)
 		return true

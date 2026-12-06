@@ -64,6 +64,9 @@ func init() {
 // it's in (nil outdoors).
 func (w *World) venue(t *Tourney) (*Map, float64, float64, *Building) {
 	switch t.def().Venue {
+	case "course":
+		s := raceCourse()[0]
+		return w.Over, s[0], s[1], nil
 	case "square":
 		x, y := tileCenter(60, 44)
 		return w.Over, x, y, nil
@@ -132,6 +135,10 @@ func (w *World) tableUp(t *Tourney) {
 		w.wardStonesUp(r)
 		return
 	}
+	if raceTourney(t) {
+		w.courseUp(r)
+		return
+	}
 	if t.def().Judged != "craft" {
 		return
 	}
@@ -173,6 +180,19 @@ func (w *World) judgedWill(t *Tourney, a *Actor) float64 {
 			s += 0.35
 		}
 		s += 0.2 * tr.Brave
+	case "race":
+		if n.Role == RoleFarmer || n.Role == RoleWarden {
+			s += 0.3
+		}
+		s += 0.25*tr.Brave - 0.004*float64(max(0, n.Age-40))
+	case "forms":
+		if n.Role == RoleWarden {
+			s += 0.35
+		}
+		if w.activeStyle(a) != nil {
+			s += 0.4
+		}
+		s += 0.2 * tr.Diligent
 	}
 	switch n.Role {
 	case RoleInnkeeper, RoleCook, RolePriest:
@@ -235,6 +255,8 @@ func (w *World) npcEntry(t *Tourney, a *Actor) (float64, string) {
 			what = "the " + s.Name
 		}
 		return math.Min(100, 15+75*best+10*noise), what
+	case "forms":
+		return w.formsEntry(t, a)
 	}
 	return 0, ""
 }
@@ -325,6 +347,8 @@ func (w *World) callEntrant(t *Tourney, m *TMatch) {
 			t.Shots, t.Pts = 0, 0
 			w.lendBow(t, a)
 			w.Toast("Your turn at the butts: stand at the line, face the butt and loose six arrows.", 0xffe060)
+		case "forms":
+			w.Toast("Your turn: at a training post in the yard, show your forms for the captain.", 0xffe060)
 		}
 		return
 	}
@@ -366,6 +390,8 @@ func (w *World) planPresent(t *Tourney, a *Actor) *Activity {
 		an, held = AnTalk, HBasket
 	case "archery":
 		return w.planShoot(t, a)
+	case "forms":
+		an, held = AnAttack, HFists
 	}
 	act := newAct(ActFestival, "being judged", use(an, held, 5, nil))
 	act.Interruptible = false
@@ -596,6 +622,11 @@ func (w *World) judgedLines(t *Tourney, name func(int) string) []string {
 	for i, m := range t.Matches {
 		s := name(m.A)
 		switch {
+		case m.How == "marked" && raceTourney(t):
+			s += ": " + m.What // a race is placed by the time, not marked
+			if m.Win != 0 {
+				s += " - WINNER"
+			}
 		case m.How == "marked":
 			s += fmt.Sprintf(": %s, %d marks", m.What, int(m.Score))
 			if m.Win != 0 {

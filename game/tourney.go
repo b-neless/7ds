@@ -422,6 +422,9 @@ func (w *World) eligible(t *Tourney, a *Actor) string {
 		if duelTourney(t) && !w.gifted(a) {
 			return "You'll need a gift for the weave to stand between the stones."
 		}
+		if t.def().Judged == "forms" && !w.hasForms(a) {
+			return "You'll need a fighting style learnt well enough to show its forms."
+		}
 		switch t.def().Judged {
 		case "music":
 			if a.Inv.Count(ILute) == 0 && a.Inv.Count(IFlute) == 0 {
@@ -461,6 +464,8 @@ func (w *World) eligible(t *Tourney, a *Actor) string {
 		return "unwell"
 	case duelTourney(t) && !w.gifted(a):
 		return "no gift for the weave"
+	case t.def().Judged == "forms" && !w.hasForms(a):
+		return "no style to show"
 	}
 	return ""
 }
@@ -484,6 +489,9 @@ func (w *World) fightWill(t *Tourney, a *Actor) float64 {
 	}
 	if n.Role == RoleSmith || n.Role == RoleWoodcutter || n.Role == RoleFarmer {
 		s += 0.1
+	}
+	if t.Key == "staff" && (n.Role == RoleWoodcutter || n.Role == RoleFarmer) {
+		s += 0.15 // a staff's an old friend to those who walk the fields
 	}
 	if st := w.activeStyle(a); st != nil {
 		s += 0.25
@@ -846,6 +854,7 @@ func (w *World) tourneyTick() {
 		if w.tring != nil {
 			w.ringDown()
 		}
+		w.raceStringHome()
 		return
 	}
 	d := t.def()
@@ -1008,6 +1017,10 @@ func (w *World) callOff(t *Tourney, why string) {
 
 // runMatches: call, fight, decide, next.
 func (w *World) runMatches(t *Tourney) {
+	if raceTourney(t) {
+		w.runRace(t) // all at once, round the course (horserace.go)
+		return
+	}
 	if t.def().Judged != "" {
 		w.runJudged(t)
 		return
@@ -1232,6 +1245,9 @@ func boutHeld(t *Tourney) Held {
 	if t != nil && t.Key == "wrestling" {
 		return HFists
 	}
+	if t != nil && t.Key == "staff" {
+		return HStaff
+	}
 	return HWoodSword
 }
 
@@ -1254,6 +1270,16 @@ func (w *World) startBout(t *Tourney, m *TMatch) {
 			}
 			p.P.Weapon = IPracticeSword
 			w.Toast("You're handed a wooden practice sword.", 0xe0d0a0)
+		}
+		if t.Key == "staff" && p.P.Weapon != IQuarterstaff {
+			if !t.Lent {
+				t.Lent, t.PrevWeap = true, p.P.Weapon
+				if p.Inv.Count(IQuarterstaff) == 0 {
+					p.Inv.Add(IQuarterstaff, 1)
+				}
+			}
+			p.P.Weapon = IQuarterstaff
+			w.Toast("You're handed a quarterstaff.", 0xe0d0a0)
 		}
 		if t.Key == "wrestling" && p.P.Weapon != INone {
 			if !t.Lent {
@@ -1281,6 +1307,9 @@ func (w *World) planBout(t *Tourney, a, foe *Actor) *Activity {
 	reach := 30.0
 	if held == HFists {
 		reach = 24
+	}
+	if held == HStaff {
+		reach = 38
 	}
 	act := newAct(ActRespond, "fighting in "+t.def().What)
 	act.Target = foe
@@ -1394,6 +1423,9 @@ func (w *World) boutRules(a *Actor) bool {
 	switch {
 	case t.Key == "bouts" && a.P.Weapon != IPracticeSword:
 		w.boutFoul(t, a, "struck with a real weapon")
+		return false
+	case t.Key == "staff" && a.P.Weapon != IQuarterstaff:
+		w.boutFoul(t, a, "struck with something other than the staff")
 		return false
 	case t.Key == "wrestling" && a.P.Weapon != INone:
 		w.boutFoul(t, a, "took a weapon into the wrestling")
@@ -1644,6 +1676,9 @@ func (w *World) returnPracticeSword(t *Tourney) {
 	t.Lent = false
 	if t.Key == "bouts" && p.Inv.Count(IPracticeSword) > 0 {
 		p.Inv.Take(IPracticeSword, 1)
+	}
+	if t.Key == "staff" && p.Inv.Count(IQuarterstaff) > 0 {
+		p.Inv.Take(IQuarterstaff, 1)
 	}
 	if t.PrevWeap != INone && p.Inv.Count(t.PrevWeap) > 0 {
 		p.P.Weapon = t.PrevWeap

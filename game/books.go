@@ -168,6 +168,8 @@ func (w *World) Books() []*Book {
 		func(h *HistEntry) bool {
 			return h.Ancient && h.Importance == 3 && (h.Kind == HGeneral || h.Kind == HCrime) && h.Year > -2100
 		}, false))
+	add(w.pupilRoll()) // the Archive's own records (archive_records.go)
+	add(w.weaveRegister())
 	add(w.compile("On the Hollowing", "Mira Venn", 3,
 		"What we know of the violet blight, which is not enough.",
 		func(h *HistEntry) bool { return contains1(h.Text, "Hollow") }, false))

@@ -442,6 +442,11 @@ func paintHandIcon(m *Img, id ItemID) bool {
 	fibre := e.Hex(0xc8b878)
 	stone := e.Hex(0x8a8a82)
 	switch id {
+	case IQuarterstaff: // a length of ash, shod at both ends
+		m.ThickLine(2, 14, 13, 1, 2, wood)
+		m.Line(3, 14, 14, 2, woodD)
+		m.FillRect(1, 13, 3, 3, stone)
+		m.FillRect(12, 0, 3, 3, stone)
 	case IStraightBranch:
 		m.Line(2, 14, 13, 2, wood)
 		m.Line(3, 14, 14, 2, woodD)

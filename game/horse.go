@@ -244,6 +244,10 @@ func (w *World) updateHorses(dt float64) {
 		if h.Horse == nil || h.Removed {
 			continue
 		}
+		if w.raceRidden(h) {
+			h.AnimT += dt
+			continue // under a rider in the gallop (horserace.go)
+		}
 		h.AnimT += dt
 		w.horseSounds(h, dt)
 		if p != nil && p.Riding == h {
