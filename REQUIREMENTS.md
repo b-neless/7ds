@@ -4,7 +4,7 @@ Every section of every specification and every request sent so far, with its hon
 
 Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in the game; the note says what is missing), **Open** (not built yet), **Adapted** (built in a changed form to keep within the project's rules: original IP only, adults-only romance, non-graphic handling of disturbing themes).
 
-Totals: Done 261, Ongoing 4, Open 2099, Partial 1580.
+Totals: Done 264, Ongoing 4, Open 2094, Partial 1582.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4614,12 +4614,12 @@ Totals: Done 261, Ongoing 4, Open 2099, Partial 1580.
 | LIFE | 127. Invented traditions | Done | A season after reaching a place, recipes, dances, songs, games, designs and fighting techniques may become that place's own version, with Parent and Region kept and the lineage shown; versions return with the caravan master; you can make your own version of anything you know (TestSharingInventions, TestInventADance) |
 | LIFE | 128. Permanent setting restrictions | Done | Inventions can only recombine existing medieval mechanics within bounds (fixed ingredient, dye, finish, head, weave, plan, dance and rule choices); names containing anything out of its time are refused (TestInventADish) |
 | | **VOLUME XXI — SOUND, MOVEMENT AND VISUAL IMMERSION** | | |
-| LIFE | 129. Actual environmental sound | Partial | Synthesised sound effects and captions, songs |
-| LIFE | 130. Environmental acoustics | Open |  |
-| LIFE | 131. Quiet environments | Open |  |
-| LIFE | 132. Movement animations | Open |  |
-| LIFE | 133. Physical interaction alignment | Open |  |
-| LIFE | 134. Environmental quality | Open |  |
+| LIFE | 129. Actual environmental sound | Done | Positional sounds from real activity: footsteps by surface (you and villagers), rain, wind and leaves, river and water, birds and wildlife calls, hooves and whinnies, fires, doors, the anvil, saw and plane, music from whoever's playing, bells, market talk, builders' hammering, the stove's sizzle, ship creaks and waves (TestSoundsFromActivity) |
+| LIFE | 130. Environmental acoustics | Done | Open fields, forests, houses, taverns, caves, stone halls, ships and rocky passes shape every positional sound (echo, room ring, distance dulling); caves and crags echo; sound from beyond a wall is low-passed and quietened (TestPlacesSoundLikeThemselves) |
+| LIFE | 131. Quiet environments | Done | Music only from someone actually playing; the score plays in sessions with long rests; silence in a sleeping house at night and deep in the woods away from people; just the room's talk at the Kettle when no one plays (TestMusicAndQuiet) |
+| LIFE | 132. Movement animations | Partial | Walking and running frames follow distance; anyone moving is shown walking (no sliding); new swimming, riding (with the horse's gait), jumping, climbing and cooking animations; station-appropriate work; existing sitting, sleeping, eating, drinking, fishing, sweeping, building, dancing, combat and emotes. Further refinement of each motion remains (TestMovementShowsAsItHappens) |
+| LIFE | 133. Physical interaction alignment | Partial | Every seat and bed puts its sitter at the spot, facing its way, drawn seated; riders sit by the horse's size; carried things drawn in hand; you face the station you work at. Ladders and doors aren't animated (TestSeatsAreOccupied) |
+| LIFE | 134. Environmental quality | Partial | Replaced crude art: wheat (was a dark block), cabbages, bean poles, round tables, crates, hay bales, and the charcoal heap (was a hay bale). Replacing remaining simple props is ongoing (TestBetterPropArt) |
 | | **VOLUME XXII — ADDITIONAL SMALL IMMERSIVE MECHANICS** | | |
 | LIFE | 135. Getting wet | Partial | Rain and swimming soak your clothes (a hood and cloak help, shelter keeps it off); wet makes the cold worse; drying is slow outside, quicker indoors and in sun, fastest by a fire (TestSmallThings); tools and villagers don't get wet yet |
 | LIFE | 136. Mud and dirt | Done | Mud on boots after rain, lower hygiene, muddy prints outdoors and on floors, lasting floor dirt (saved) that householders object to and sweep, and a broom (TestMudAndBrooms) |

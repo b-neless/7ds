@@ -471,10 +471,50 @@ func PaintStall(awn uint32, goods int, frame int) *Img {
 func PaintCrate() *Img {
 	m := e.NewImage(26, 26)
 	wc := e.Hex(0xb07a44)
-	shadedRect(m, 1, 6, 24, 19, wc)
-	m.FillRect(1, 1, 24, 6, e.Lighten(wc, 0.2))
-	m.RectLine(1, 6, 24, 19, e.Shade(wc, 0.7))
-	m.Line(2, 7, 23, 23, e.Shade(wc, 0.75))
+	// the lid: three boards seen from above, lit
+	top := e.Lighten(wc, 0.2)
+	m.FillRect(1, 1, 24, 6, top)
+	m.HLine(2, 23, 3, e.Shade(top, 0.86))
+	m.HLine(2, 23, 5, e.Shade(top, 0.86))
+	// the side: boards, corner posts, a brace, the nails
+	shadedRect(m, 1, 7, 24, 18, wc)
+	for _, y := range []int{12, 18} {
+		m.HLine(3, 22, y, e.Shade(wc, 0.8))
+	}
+	m.FillRect(1, 7, 3, 18, e.Shade(wc, 0.72))
+	m.FillRect(22, 7, 3, 18, e.Shade(wc, 0.66))
+	m.Line(4, 23, 21, 8, e.Shade(wc, 0.78))
+	m.Line(4, 22, 21, 7, e.Lighten(wc, 0.08))
+	for _, p := range [][2]int{{2, 9}, {23, 9}, {2, 22}, {23, 22}} {
+		m.Set(p[0], p[1], e.Hex(0x3a3a40))
+	}
+	m.HLine(1, 24, 7, e.Shade(wc, 0.6)) // the lid's edge
+	m.Outline(cOutline)
+	return m
+}
+
+// PaintCharcoalHeap: a smith's heap of charcoal under its ash, with a
+// lump or two still glowing at the edge.
+func PaintCharcoalHeap() *Img {
+	m := e.NewImage(32, 24)
+	r := e.NewRand(77)
+	m.FillEllipse(1, 15, 30, 8, e.Hex(0x8a8680)) // the ash round its foot
+	m.FillEllipse(3, 5, 26, 17, e.Hex(0x2a2628))
+	for i := 0; i < 40; i++ {
+		x, y := 5+r.Intn(22), 7+r.Intn(13)
+		if m.At(x, y)>>24 == 0 {
+			continue
+		}
+		c := []uint32{0x3e3a3e, 0x4a464a, 0x5a5658, 0x1e1a1e}[r.Intn(4)]
+		m.FillRect(x, y, 2, 1+r.Intn(2), e.Hex(c))
+	}
+	for x := 8; x < 24; x += 3 {
+		m.Set(x, 7+r.Intn(2), e.Hex(0x6a6668)) // light on the crown
+	}
+	for _, p := range [][2]int{{7, 18}, {23, 17}, {10, 19}} {
+		m.Set(p[0], p[1], e.Hex(0xd0602a))
+		m.Set(p[0]+1, p[1], e.Hex(0x9a3a1a))
+	}
 	m.Outline(cOutline)
 	return m
 }
@@ -517,15 +557,29 @@ func PaintSack() *Img {
 func PaintHay() *Img {
 	m := e.NewImage(32, 24)
 	c := e.Hex(0xe0bc5a)
-	shadedRect(m, 1, 4, 30, 19, c)
-	m.FillRect(1, 1, 30, 4, e.Lighten(c, 0.2))
-	for i := 0; i < 30; i++ {
-		x := 1 + (i*7)%30
-		y := 5 + (i*5)%17
-		m.Set(x, y, e.Shade(c, 0.75))
+	r := e.NewRand(31)
+	// a bale with its corners worn round: the top lit, the face in shade
+	shadedRect(m, 1, 5, 30, 18, c)
+	m.FillRect(2, 1, 28, 5, e.Lighten(c, 0.2))
+	m.FillRect(1, 2, 30, 3, e.Lighten(c, 0.2))
+	for i := 0; i < 70; i++ {
+		x, y := 2+r.Intn(28), 6+r.Intn(16)
+		// straw lies along the bale
+		m.HLine(x, min(30, x+1+r.Intn(3)), y, e.Shade(c, 0.72+r.Float()*0.2))
 	}
-	m.VLine(10, 4, 22, e.Hex(0x9a6a3a))
-	m.VLine(21, 4, 22, e.Hex(0x9a6a3a))
+	for i := 0; i < 24; i++ {
+		x, y := 2+r.Intn(28), 1+r.Intn(4)
+		m.Set(x, y, e.Lighten(c, 0.35))
+	}
+	// twine round it, and stray straws sticking out
+	for _, x := range []int{9, 22} {
+		m.VLine(x, 1, 22, e.Hex(0x8a6a3a))
+		m.Set(x, 5, e.Hex(0x6a4a2a))
+	}
+	for _, p := range [][2]int{{0, 9}, {31, 13}, {4, 23}, {27, 23}} {
+		m.Set(p[0], p[1], e.Shade(c, 0.85))
+	}
+	m.FillRect(1, 21, 30, 2, e.Shade(c, 0.62))
 	m.Outline(cOutline)
 	return m
 }
@@ -649,7 +703,9 @@ func PaintBanner(col uint32, frame int) *Img {
 func PaintCrop(kind, stage int) *Img {
 	m := e.NewImage(32, 34)
 	if paintNewCrop(m, kind, stage) {
-		m.Outline(e.Hex(0x1a3a1a))
+		if kind == 2 || kind == 3 {
+			m.Outline(e.Hex(0x1a3a1a)) // (wheat, cabbages and beans draw their own edges)
+		}
 		return m
 	}
 	switch kind {
@@ -787,10 +843,18 @@ func PaintTable(w int, round bool) *Img {
 	m := e.NewImage(w, 40)
 	wc := e.Hex(0xa87444)
 	if round {
-		m.FillEllipse(1, 2, w-2, 26, e.Shade(wc, 0.75))
-		m.FillEllipse(1, 0, w-2, 24, wc)
-		m.FillEllipse(5, 3, w-12, 12, e.Lighten(wc, 0.12))
-		m.FillRect(w/2-3, 24, 6, 14, e.Shade(wc, 0.65))
+		// a round board on a turned pedestal with a cross-foot
+		m.FillEllipse(w/2-10, 33, 20, 6, e.Shade(wc, 0.55))
+		m.FillRect(w/2-3, 18, 6, 18, e.Shade(wc, 0.62))
+		m.FillRect(w/2-3, 18, 2, 18, e.Shade(wc, 0.72))
+		m.FillRect(w/2-4, 26, 8, 2, e.Shade(wc, 0.7))   // the turned collar
+		m.FillEllipse(1, 3, w-2, 22, e.Shade(wc, 0.68)) // the rim, in shade
+		m.FillEllipse(1, 0, w-2, 21, wc)
+		for k, f := range []float64{0.75, 0.5, 0.25} {
+			rw, rh := int(float64(w-2)*f), int(21*f)
+			ringEllipse(m, float64(w)/2, 10, float64(rw)/2, float64(rh)/2, e.Shade(wc, 0.9-float64(k)*0.02)) // the grain's rings
+		}
+		m.FillEllipse(5, 2, w/2-2, 7, e.Lighten(wc, 0.14)) // light on the near side
 	} else {
 		m.FillRect(1, 2, w-2, 22, wc)
 		for y := 4; y < 22; y += 6 {
@@ -1201,4 +1265,13 @@ func PaintBell() *Img {
 	m.FillCircle(10, 19, 2, e.Shade(bc, 0.6))
 	m.Outline(cOutline)
 	return m
+}
+
+// ringEllipse: an ellipse's outline, a pixel at a time.
+func ringEllipse(m *Img, cx, cy, rx, ry float64, c uint32) {
+	n := int(math.Max(12, (rx+ry)*3))
+	for i := 0; i < n; i++ {
+		a := float64(i) / float64(n) * 2 * math.Pi
+		m.Set(int(math.Round(cx+math.Cos(a)*rx)), int(math.Round(cy+math.Sin(a)*ry)), c)
+	}
 }

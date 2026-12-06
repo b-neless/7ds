@@ -48,6 +48,7 @@ type Game struct {
 	fade                 float64
 	Applied              bool
 	stepT                float64
+	ms                   musicState // what the ear knows (acoustics.go)
 	FPS                  float64
 	Slot                 int
 	interact             *Interactable
@@ -308,9 +309,9 @@ func (g *Game) Update() {
 	}
 	g.updateMusic()
 	if g.Mix != nil {
-		duck := float32(1)
+		duck := g.ms.gain // a musician as far off as they are (acoustics.go)
 		if g.UI.Paused() {
-			duck = 0.4
+			duck *= 0.4
 		}
 		g.Mix.MusicDuck = duck
 	}

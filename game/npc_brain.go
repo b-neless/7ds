@@ -74,6 +74,7 @@ func (w *World) updateNPC(a *Actor, dt float64) {
 	}
 	a.AnimT += dt
 	a.trackStride()
+	w.npcFootfall(a) // heard walking (acoustics.go)
 	if a.BubbleT > 0 {
 		a.BubbleT -= dt
 	}

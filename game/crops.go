@@ -2,6 +2,7 @@ package game
 
 import (
 	"fmt"
+	"math"
 	"strings"
 
 	e "github.com/b-neless/7ds/engine"
@@ -115,6 +116,15 @@ func paintCropIcon(m *Img, id ItemID) bool {
 func paintNewCrop(m *Img, kind, stage int) bool {
 	leaf, leaf2 := e.Hex(0x4a9a3a), e.Hex(0x7ac050)
 	switch kind {
+	case 0:
+		paintWheat(m, stage)
+		return true
+	case 1:
+		if stage == 0 {
+			return false
+		}
+		paintCabbage(m, stage)
+		return true
 	case 2: // pumpkin: a sprawling vine, then the fruit
 		if stage == 0 {
 			m.FillRect(14, 26, 4, 4, leaf)
@@ -147,21 +157,8 @@ func paintNewCrop(m *Img, kind, stage int) bool {
 				m.FillRect(p[0], p[1], 3, 3, c)
 			}
 		}
-	case 4: // beans: poles with climbing vines and pods
-		h := []int{6, 14, 22, 26}[stage]
-		for _, x := range []int{9, 16, 23} {
-			m.FillRect(x, 31-h, 1, h, e.Hex(0x8a6a3a))
-			if stage > 0 {
-				for y := 31 - h + 2; y < 31; y += 3 {
-					m.Set(x-1, y, leaf)
-					m.Set(x+1, y+1, leaf2)
-				}
-			}
-			if stage == 3 {
-				m.FillRect(x+1, 31-h+6, 1, 4, e.Hex(0x7ac050))
-				m.FillRect(x-1, 31-h+12, 1, 4, e.Hex(0x7ac050))
-			}
-		}
+	case 4: // beans: a tied tepee of poles with the vines climbing it
+		paintBeans(m, stage)
 	default:
 		return false
 	}
@@ -204,4 +201,141 @@ func (w *World) sowWhen(kind int) string {
 		}
 	}
 	return capFirst(d.Name) + " are sown in " + strings.ToLower(strings.Join(when, " or ")) + "."
+}
+
+// paintWheat: a stand of wheat: stalks of different heights leaning a
+// little, leaves on the young ones, ears filling and then heavy and gold.
+func paintWheat(m *Img, stage int) {
+	r := e.NewRand(uint64(900 + stage))
+	h := []int{4, 11, 18, 22}[stage]
+	stalk := [][2]uint32{{0x5a9a3a, 0x7ab84a}, {0x4e8e36, 0x76b448}, {0x8aa844, 0xa8b850}, {0xb89038, 0xd8b450}}[stage]
+	ear := [][2]uint32{{0, 0}, {0, 0}, {0x9ab84c, 0xc0d070}, {0xd8b048, 0xf0d470}}[stage]
+	// a little shadow on the earth at the foot of the stand
+	for x := 3; x < 29; x++ {
+		m.Blend(x, 31, 0x40281808)
+	}
+	n := 12
+	for row := 0; row < 2; row++ {
+		for i := row; i < n; i += 2 {
+			x0 := 3.0 + float64(i)*2.2 + r.FRange(-0.6, 0.6)
+			hh := h + r.Intn(4) - 1 - (1-row)*2
+			lean := r.FRange(-0.18, 0.18)
+			shade := 1.0
+			if row == 0 {
+				shade = 0.72 // the back of the stand, in its own shade
+			}
+			c0, c1 := e.Shade(e.Hex(stalk[0]), shade), e.Shade(e.Hex(stalk[1]), shade)
+			var tx, ty int
+			for y := 0; y < hh; y++ {
+				x := int(math.Round(x0 + lean*float64(y)))
+				c := c0
+				if y%3 == 1 {
+					c = c1
+				}
+				m.Set(x, 30-y, c)
+				tx, ty = x, 30-y
+			}
+			if stage >= 1 && stage <= 2 && hh > 5 {
+				// a leaf off the stalk
+				ly := 30 - hh/3
+				dx := 1
+				if i%4 < 2 {
+					dx = -1
+				}
+				lx := int(math.Round(x0 + lean*float64(hh/3)))
+				for k := 1; k <= 3; k++ {
+					m.Set(lx+dx*k, ly-k/2+1, e.Shade(c1, 0.9))
+				}
+			}
+			if stage >= 2 {
+				// the ear: grains in two columns, drooping when ripe
+				e0, e1 := e.Shade(e.Hex(ear[0]), shade), e.Shade(e.Hex(ear[1]), shade)
+				droop := 0
+				if stage == 3 {
+					droop = 1
+					if lean < 0 {
+						droop = -1
+					}
+				}
+				for k := 0; k < 5; k++ {
+					ex := tx + droop*(k/3)
+					ey := ty - 1 - k + (k/3)*droop*droop
+					m.Set(ex, ey, e0)
+					if k%2 == 0 {
+						m.Set(ex+1, ey, e1)
+					} else {
+						m.Set(ex-1, ey, e1)
+					}
+				}
+				if stage == 3 {
+					m.Set(tx+droop, ty-6, e.Hex(0xf8e8a0)) // the awn catching the light
+				}
+			}
+		}
+	}
+}
+
+// paintCabbage: a head of cabbage in its spread of outer leaves.
+func paintCabbage(m *Img, stage int) {
+	r := float64(2 + stage*3)
+	cy := 30 - r*0.5
+	outer := []uint32{0x3e7a3a, 0x4a8a42}
+	for k := 0; k < 5; k++ {
+		a := float64(k)/5*math.Pi*2 + 0.3
+		lx := 16 + math.Cos(a)*r*0.95
+		ly := cy + math.Sin(a)*r*0.45
+		m.FillEllipse(int(lx-r*0.55), int(ly-r*0.35), int(r*1.1)+1, int(r*0.7)+1, e.Hex(outer[k%2]))
+	}
+	blobShade(m, 16, cy-r*0.15, r*0.8, r*0.65, [4]uint32{e.Hex(0x4a8a4a), e.Hex(0x6ab05a), e.Hex(0x96d07a), e.Hex(0xc0e8a0)}, uint32(stage))
+	// the veins of the wrapper leaves
+	for k := -1; k <= 1; k++ {
+		x := 16 + k*int(r*0.45)
+		m.Line(x, int(cy-r*0.4), 16, int(cy+r*0.3), e.Hex(0xb8e098))
+	}
+	m.Outline(e.Hex(0x22401e))
+}
+
+// paintBeans: three poles tied at the top, the vines spiralling up them,
+// flowers and then the pods hanging.
+func paintBeans(m *Img, stage int) {
+	h := []int{6, 14, 22, 27}[stage]
+	top := 31 - h
+	pole := e.Hex(0x8a6a3a)
+	feet := [][2]int{{7, 31}, {25, 31}, {16, 31}}
+	for _, f := range feet {
+		m.Line(f[0], f[1], 16, top, pole)
+	}
+	if stage >= 1 {
+		m.FillRect(15, top, 3, 1, e.Hex(0xc8b080)) // the tie
+	}
+	if stage == 0 {
+		for _, f := range feet {
+			m.Set(f[0], 30, e.Hex(0x6ab04a))
+			m.Set(f[0], 29, e.Hex(0x7ac050))
+		}
+		return
+	}
+	leaf, leaf2 := e.Hex(0x3e8a36), e.Hex(0x6ab84c)
+	for pi, f := range feet[:2] {
+		steps := h - 2
+		for s := 0; s < steps; s += 2 {
+			t := float64(s) / float64(h)
+			x := float64(f[0]) + (16-float64(f[0]))*t
+			y := 31 - s
+			side := 1
+			if (s/2+pi)%2 == 0 {
+				side = -1
+			}
+			xi := int(math.Round(x))
+			m.Set(xi+side, y, leaf)
+			m.Set(xi+side*2, y, leaf2)
+			m.Set(xi+side, y-1, leaf2)
+			if stage == 2 && s%6 == 4 {
+				m.Set(xi-side, y, e.Hex(0xe85a4a)) // the scarlet flowers
+			}
+			if stage == 3 && s%5 == 3 {
+				m.Line(xi-side, y+1, xi-side, y+4, e.Hex(0x7ac050)) // a pod
+			}
+		}
+	}
 }

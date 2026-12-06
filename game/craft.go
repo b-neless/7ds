@@ -205,7 +205,7 @@ func (m *CraftMenu) Update(g *Game) bool {
 			if math.Abs(pos-0.5) < m.window(a.P) {
 				m.hits++
 				m.flash = 1
-				w.Sound("clang", a)
+				w.Sound(stationStrikeSound(m.St, m.hits), a)
 			} else {
 				w.Sound("thwack", a)
 			}
@@ -404,7 +404,11 @@ func (m *CraftMenu) Update(g *Game) bool {
 			m.batch++ // the rest of the batches, set out on the bench
 		}
 		m.rec, m.playing, m.t, m.hits, m.strikes = r, true, 0, 0, 0
-		a.PlayAnim(AnWork, HHammer, 1)
+		an, held := stationAnim(m.St)
+		if m.Obj != nil {
+			a.FaceToward(m.Obj.X, m.Obj.Y) // at the station, facing it
+		}
+		a.PlayAnim(an, held, 1)
 	}
 	return false
 }

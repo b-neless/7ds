@@ -44,7 +44,21 @@ Living waters (new)
 - ECOSYSTEM_REPORT.md has a new section on the waters: three seeds for 1,000 years with no fish lost, and a century of hard angling in the valley and the recovery after it, with the flaws those runs exposed and how they were fixed.
 - SIN: `eco fish` (every kind's numbers and standing, the water you're by, or every water in the country) and `eco net` (net fish out of the water you're by, logged). `go run ./cmd/ecosim` reports fish alongside the animals and can add angling pressure (`-fishing`, `-fishfrom`, `-fishto`).
 
-Inventions of your own, and the valley's (new)
+How places sound, how people move (new)
+- Sound comes from what's happening and where:
+  - villagers' footsteps on grass, stone, boards and snow as they pass;
+  - hooves under a walking horse and under you in the saddle, and a whinny now and then;
+  - the saw and the plane at the workbench, the hammer at the anvil and on a building site, the sizzle at the stove;
+  - the river when you're near it, and the talk of a market or a gathering;
+  - the wind in the leaves of a wood, drips in the mine, and the timbers creaking and the water on the hull on a ship.
+- Places shape what you hear. The open field is dry. A wood dulls what's far off. A house or the Kettle has a short room's ring. A stone hall rings longer, and the mine and the crags echo. Anything from beyond a wall comes through dull and quiet.
+- Music is someone playing. The Kettle's jig plays when the bard's on the stage, louder as you come near. When no one's playing you hear only the room. The valley's airs come and go with long quiet between, and there's no music in a sleeping house at night or deep in the woods far from anyone.
+- People move as they do things: swimming strokes, a crouch and a spring when jumping, hands over hands up a tree, rising and falling in the saddle with the horse's stride, and stirring the pot at the stove.
+- Work at a station faces the station, with the hammer at the anvil and the bench and the spoon at the stove and oven.
+- Anyone whose feet are moving is shown walking, frame by frame with the ground covered, so no one glides across the floor.
+- Seats are occupied where they are.
+- The field's wheat is now a stand of stalks with ears that fill and turn gold, where before it was a dark block. Cabbages sit in their outer leaves and beans climb a tied tepee of poles. There's a proper pedestal table, a planked crate and a straw bale, and the smithy's charcoal heap is now charcoal rather than a hay bale.
+
 - Work out something of your own, built only from what the world already does:
   - a bake or a dish from real ingredients;
   - a drink of water or milk and what you flavour it with;

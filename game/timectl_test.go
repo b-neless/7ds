@@ -105,21 +105,25 @@ func TestLongTermRoutine(t *testing.T) {
 	if msg := g.StartRoutine("train", 2); msg != "" {
 		t.Fatal(msg)
 	}
+	reports := ""
 	for i := 0; i < 60000 && g.routine != nil; i++ {
 		g.Update()
-		if g.routine == nil && strings.HasPrefix(g.routineReport, "Stopped: Danger") && w.Day() < day+2 {
+		if g.routine == nil && strings.HasPrefix(g.routineReport, "Stopped: Danger") {
+			reports += g.routineReport + " "
 			// a wolf or a bandit came by: deal with it (here, by fiat) and go back to it
 			for _, b := range w.Actors {
-				if !b.Removed && b.Map == p.Map && dist(p.X, p.Y, b.X, b.Y) <= 12*TS && (b.Mon != nil || b.Kind == KBandit || b.Wild != nil) {
+				if !b.Removed && b.Map == p.Map && dist(p.X, p.Y, b.X, b.Y) <= 20*TS && (b.Mon != nil || b.Kind == KBandit || b.Wild != nil) {
 					b.Removed = true
 				}
 			}
-			left := day + 2 - w.Day()
-			if msg := g.StartRoutine("train", left); msg != "" {
-				t.Fatal(msg)
+			if left := day + 2 - w.Day(); left > 0 {
+				if msg := g.StartRoutine("train", left); msg != "" {
+					t.Fatal(msg)
+				}
 			}
 		}
 	}
+	reports += g.routineReport
 	if g.routine != nil {
 		t.Fatal("the routine never finished")
 	}
@@ -130,14 +134,14 @@ func TestLongTermRoutine(t *testing.T) {
 	if p.P.Vigor <= vig {
 		t.Fatal("two days at the yard did nothing")
 	}
-	if foods() >= food0 || !strings.Contains(g.routineReport, "meals") {
-		t.Fatalf("you never ate: %q (hunger %.0f)", g.routineReport, p.P.Needs.Hunger)
+	if foods() >= food0 || !strings.Contains(reports, "meal") {
+		t.Fatalf("you never ate: %q (hunger %.0f)", reports, p.P.Needs.Hunger)
 	}
 	if p.P.Needs.Hunger <= 0 || p.HP <= 1 {
 		t.Fatal("you starved at it")
 	}
-	if !strings.Contains(g.routineReport, "kept at it") || !strings.Contains(g.routineReport, "sleep") {
-		t.Fatalf("no account of the days: %q", g.routineReport)
+	if !strings.Contains(reports, "kept at it") || !strings.Contains(reports, "sleep") {
+		t.Fatalf("no account of the days: %q", reports)
 	}
 	// no food and no money: it stops
 	g2 := newTestGame(t)

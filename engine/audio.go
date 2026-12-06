@@ -574,3 +574,38 @@ func (s *Sequencer) Sample() (float32, float32) {
 	}
 	return float32(l * 0.5), float32(r * 0.5)
 }
+
+// Echo returns the sound with n repeats, each delay seconds after the last
+// and gain times as loud: a cave's or a pass's answer.
+func Echo(s *Sound, delay, gain float64, n int) *Sound {
+	if s == nil {
+		return nil
+	}
+	d := int(delay * SampleRate)
+	out := make([]float32, len(s.S)+d*n)
+	g := float32(1)
+	for k := 0; k <= n; k++ {
+		off := k * d
+		for i, v := range s.S {
+			out[off+i] += v * g
+		}
+		g *= float32(gain)
+	}
+	return &Sound{S: out}
+}
+
+// LowPass returns the sound through a one-pole filter: what comes through a
+// wall, or from deep in the trees.
+func LowPass(s *Sound, cutoff float64) *Sound {
+	if s == nil {
+		return nil
+	}
+	a := float32(1 - math.Exp(-2*math.Pi*cutoff/SampleRate))
+	out := make([]float32, len(s.S))
+	var y float32
+	for i, v := range s.S {
+		y += a * (v - y)
+		out[i] = y
+	}
+	return &Sound{S: out}
+}

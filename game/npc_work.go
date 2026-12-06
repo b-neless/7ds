@@ -404,9 +404,12 @@ func (w *World) cookLoop(_ *World, a *Actor) []*Step {
 		}
 	}
 	if b.Stock[IStew] < b.StockTarget[IStew] {
-		return []*Step{goObj(stove, SpUse), useTick(AnWork, HNone, 30, func(w *World, a *Actor, dm float64) {
+		return []*Step{goObj(stove, SpUse), useTick(AnCook, HNone, 30, func(w *World, a *Actor, dm float64) {
 			if w.Rng.Chance(dm * 0.6) {
 				w.Emit(stove.Map, PSteam, stove.X, stove.Y-34, 10, 1, 0xffffff)
+			}
+			if w.amb().Chance(dm * 0.3) {
+				w.Sound("sizzle", a)
 			}
 		}, func(w *World, a *Actor) bool {
 			made := 1

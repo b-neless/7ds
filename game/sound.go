@@ -115,6 +115,8 @@ func initAudio() {
 		"crowd": e.LoopNoise(5, 0.25, 0.08, 4, 23),
 		"fire":  e.LoopNoise(3, 0.12, 0.6, 9, 24),
 	}
+	addPlaceSounds(add)
+	addPlaceLoops(loops)
 	Tracks = map[string]*e.Track{
 		"title": e.NewTrack("Everwoven", 76, 2,
 			e.Channel{Inst: e.Flute, Vol: 0.5, Notes: e.Pattern("D5 - - A4 D5 - E5 - F#5 - - E5 D5 - - - G5 - - F#5 E5 - D5 - E5 - - - - - - - D5 - - A4 D5 - E5 - F#5 - A5 - B5 - A5 - G5 - F#5 - E5 - C#5 - D5 - - - - - - -")},
@@ -189,11 +191,14 @@ func (g *Game) playSfx(name string, x, y float64, m *Map, vol float32) {
 			return
 		}
 		// muffle sounds from inside other buildings
-		if g.W.BuildingAt(m, x, y) != g.W.BuildingAt(p.Map, p.X, p.Y) {
+		muffled := g.W.BuildingAt(m, x, y) != g.W.BuildingAt(p.Map, p.X, p.Y)
+		if muffled {
 			att *= 0.45
 		}
 		vol *= float32(att * att)
 		pan = float32(e.Clamp((x-p.X)/(10*TS), -0.8, 0.8))
+		// the place you're in shapes what you hear (acoustics.go)
+		s = shapeSound(s, g.ms.env, muffled, d > 7*TS)
 	}
 	pitch := float32(0.94 + g.sfxRng.Float()*0.12)
 	g.Mix.Play(s, vol, pan, pitch)
@@ -206,21 +211,15 @@ func (g *Game) updateMusic() {
 	}
 	w := g.W
 	p := w.Player
-	track := "village"
 	inside := g.playerBuilding()
-	switch {
-	case p.Map.Under:
-		track = "mine"
-	case w.inCombat():
-		track = "battle"
-	case w.Festival && p.Map == w.Over:
-		track = "tavern"
-	case inside != nil && inside.Kind == BTavern && w.Hour() > 17 || p.Map.ID == "kettle_up" && w.Hour() > 18:
-		track = "tavern"
-	case w.IsNight():
-		track = "night"
+	g.earTick()
+	track, gain := g.pickMusic()
+	g.ms.gain = gain
+	if track == "" {
+		g.Mix.PlayMusic(nil) // quiet (acoustics.go)
+	} else {
+		g.Mix.PlayMusic(Tracks[track])
 	}
-	g.Mix.PlayMusic(Tracks[track])
 	// ambience
 	rain := float32(0)
 	if p.Map == w.Over {
@@ -254,6 +253,22 @@ func (g *Game) updateMusic() {
 		}
 	}
 	g.Mix.SetLoop("fire", loops["fire"], fire)
+	// the water, the market, the wood in the wind, the sea
+	g.Mix.SetLoop("water", loops["water"], g.ms.water)
+	g.Mix.SetLoop("chatter", loops["chatter"], g.ms.chatter)
+	leaves := float32(0)
+	if g.ms.env == AcForest && inside == nil {
+		leaves = float32(0.15 + w.Weather.Wind*0.5)
+	}
+	g.Mix.SetLoop("leaves", loops["leaves"], leaves)
+	waves := float32(0)
+	if g.ms.env == AcShip {
+		waves = 0.6
+		if g.ms.frames%240 == 0 {
+			g.Mix.Play(sfx["creak"][0], 0.5, 0, 0.9+float32(g.ms.frames%7)*0.03)
+		}
+	}
+	g.Mix.SetLoop("waves", loops["waves"], waves)
 }
 
 func (w *World) inCombat() bool {
@@ -282,6 +297,8 @@ var captionText = map[string]string{
 	"charge": "a charging roar", "levelup": "a bright chime", "parry": "steel rings", "ice": "ice cracks", "owl": "an owl hoots", "frog": "frogs croak", "cricket": "crickets chirp", "handbell": "a handbell rings", "baa": "a sheep bleats", "honk": "geese honk overhead", "blackbird": "a blackbird sings", "robin": "a robin sings",
 	"finch": "a finch sings", "twitter": "small birds twitter", "drum": "a woodpecker drums", "coo": "a pigeon coos", "kok": "a pheasant calls", "cronk": "a deep croak overhead",
 	"chack": "a magpie chatters", "kek": "a falcon cries", "mew": "a buzzard mews high up", "gull": "a gull cries",
+	"hoof": "hooves", "neigh": "a horse whinnies", "saw": "sawing", "plane": "a plane on wood", "build": "hammering",
+	"sizzle": "something sizzles", "drip": "water drips", "creak": "timbers creak",
 }
 
 func (w *World) caption(name string, a *Actor) {

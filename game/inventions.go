@@ -2042,7 +2042,7 @@ func (w *World) cookInvented(a *Actor, b *Building, stove, pantry *Object) []*St
 			continue
 		}
 		v := v
-		return []*Step{goObj(stove, SpUse), use(AnWork, HNone, 30, func(w *World, a *Actor) bool {
+		return []*Step{goObj(stove, SpUse), use(AnCook, HNone, 30, func(w *World, a *Actor) bool {
 			for id, n := range v.In {
 				if pantry.Items[id] < n {
 					return true

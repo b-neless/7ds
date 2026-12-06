@@ -80,6 +80,7 @@ type Actor struct {
 	Size                     float64
 	Follow                   *Actor
 	stepT                    float64
+	footN                    int // footfalls heard so far (acoustics.go)
 	Carry                    ItemID
 	Toy                      Toy // a child's kite or hoop, while the game lasts
 	// carrying and gripping

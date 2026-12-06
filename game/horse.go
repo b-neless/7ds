@@ -244,6 +244,7 @@ func (w *World) updateHorses(dt float64) {
 			continue
 		}
 		h.AnimT += dt
+		w.horseSounds(h, dt)
 		if p != nil && p.Riding == h {
 			h.Map, h.X, h.Y, h.Dir, h.Moving = p.Map, p.X, p.Y, p.Dir, p.Moving
 			if p.Moving {

@@ -533,7 +533,11 @@ func (w *World) planBuilderShift(a *Actor) *Activity {
 		owner = firstName(o.Name)
 	}
 	act := newAct(ActLeisure, "building "+owner+"'s "+lower(d.Name),
-		goTo(w.Over, sx, sy), use(AnWork, HHammer, 240*w.DayLen/1440, func(w *World, a *Actor) bool {
+		goTo(w.Over, sx, sy), useTick(AnWork, HHammer, 240*w.DayLen/1440, func(w *World, a *Actor, dm float64) {
+			if w.amb().Chance(dm * 0.5) {
+				w.Sound([]string{"build", "build", "saw"}[w.amb().Intn(3)], a) // the work, heard
+			}
+		}, func(w *World, a *Actor) bool {
 			got := w.work(pj, 4, a.Name)
 			if pj.Builder != nil {
 				pj.Builder.Hours += got

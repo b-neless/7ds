@@ -33,6 +33,9 @@ func (w *World) stepSound(a *Actor) string {
 	if a.Swimming {
 		return "step_splash"
 	}
+	if a.Riding != nil {
+		return "hoof"
+	}
 	tx, ty := a.TileXY()
 	t := m.At(tx, ty)
 	if !m.Indoor && !m.Under && w.puddleAt(m, a.X, a.Y) != nil {

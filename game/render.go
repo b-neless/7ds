@@ -901,7 +901,12 @@ func (g *Game) actorFrame(a *Actor) *Img {
 		return mountSheet(a.Horse.Kind, a.Horse.Coat).frame(a.Dir, f)
 	}
 	if a.Riding != nil && a.Sheet != nil {
-		return a.Sheet.Frame(AnSit, a.Dir, 0, HNone)
+		// in the saddle, rising and falling with her stride
+		f := 0
+		if a.Riding.Moving || a.Moving {
+			f = int(a.Riding.AnimT*8) % 4
+		}
+		return a.Sheet.Frame(AnRide, a.Dir, f, HNone)
 	}
 	if a.Wolf != nil {
 		f := 0
@@ -925,6 +930,9 @@ func (g *Game) actorFrame(a *Actor) *Img {
 	}
 	if a.KO {
 		an = AnKO
+	}
+	if an2, f, ok := movementAnim(a, an); ok {
+		return a.Sheet.Frame(an2, a.Dir, f, a.Held)
 	}
 	if a.CarryingActor != nil || a.Hauling != nil {
 		if a.Moving {

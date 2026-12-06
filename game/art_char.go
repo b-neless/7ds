@@ -1298,6 +1298,11 @@ const (
 	AnCourtly
 	AnRound
 	AnStamp
+	AnSwim  // strokes, low in the water
+	AnRide  // in the saddle, moving with the horse
+	AnJump  // crouch and spring
+	AnClimb // hands over hands in the branches
+	AnCook  // stirring the pot
 	NumAnims
 )
 
@@ -1306,6 +1311,7 @@ var animFrames = [NumAnims]int{
 	AnPray: 2, AnTalk: 2, AnWave: 2, AnAttack: 4, AnCast: 2, AnHurt: 1, AnDodge: 4, AnKO: 1, AnDance: 4,
 	AnPlay: 2, AnFish: 2, AnCarry: 4, AnSweep: 2, AnFarm: 2, AnHeavy: 3, AnBlock: 1,
 	AnSitTalk: 2, AnSitEat: 2, AnSitDrink: 2, AnSitRead: 2,
+	AnSwim: 4, AnRide: 4, AnJump: 2, AnClimb: 4, AnCook: 4,
 }
 
 // AnimFPS is the playback rate per animation.
@@ -1314,6 +1320,7 @@ var AnimFPS = [NumAnims]float64{
 	AnPray: 0.6, AnTalk: 5, AnWave: 4, AnAttack: 16, AnCast: 6, AnHurt: 1, AnDodge: 14, AnKO: 1, AnDance: 5,
 	AnPlay: 5, AnFish: 0.7, AnCarry: 8, AnSweep: 3, AnFarm: 2.5, AnHeavy: 10, AnBlock: 1,
 	AnSitTalk: 5, AnSitEat: 2.5, AnSitDrink: 1.5, AnSitRead: 0.5,
+	AnSwim: 3, AnRide: 8, AnJump: 6, AnClimb: 1.2, AnCook: 3,
 }
 
 func animPose(a Anim, f, dir int, held Held) Pose {
@@ -1600,6 +1607,61 @@ func animPose(a Anim, f, dir int, held Held) Pose {
 	case AnKO:
 		p.Eyes = 1
 		p.Lie = true
+	case AnSwim:
+		// arm over arm, the head kept up (the water hides the rest)
+		p.BodyDY = 1 + f%2
+		strokes := [][2][2]int{{{-2, -18}, {2, 2}}, {{-4, -8}, {4, -8}}, {{-2, 2}, {2, -18}}, {{4, -8}, {-4, -8}}}
+		if side {
+			strokes = [][2][2]int{{{8, -12}, {-6, 0}}, {{2, -6}, {2, -6}}, {{-6, 0}, {8, -12}}, {{2, -6}, {2, -6}}}
+		}
+		p.HandL, p.HandR = strokes[f%4][0], strokes[f%4][1]
+		p.Mouth = 2 * (f % 2)
+	case AnRide:
+		// sat astride, hands forward on the reins, rising and falling
+		// with the horse's stride
+		p.Sit = true
+		p.HandL = [2]int{4, -6}
+		p.HandR = [2]int{-4, -6}
+		if side {
+			p.HandL, p.HandR = [2]int{-8, -6}, [2]int{-7, -6}
+		}
+		p.BodyDY = []int{0, -1, 0, 1}[f%4]
+	case AnJump:
+		if f == 0 {
+			// the crouch before the spring
+			p.BodyDY = 2
+			p.LegA, p.LegB = 1, 1
+			p.HandL, p.HandR = [2]int{-1, 2}, [2]int{1, 2}
+		} else {
+			// in the air: knees up, arms flung up
+			p.BodyDY = -1
+			p.LegA, p.LegB = 3, 3
+			p.HandL, p.HandR = [2]int{-4, -22}, [2]int{4, -22}
+			p.Mouth = 2
+			if side {
+				p.LegA, p.LegB = 3, -3
+				p.HandL, p.HandR = [2]int{6, -20}, [2]int{3, -22}
+			}
+		}
+	case AnClimb:
+		// hands over hands, one foot then the other finding a hold
+		up := [][2][2]int{{{2, -26}, {-2, -14}}, {{2, -20}, {-2, -20}}, {{2, -14}, {-2, -26}}, {{2, -20}, {-2, -20}}}
+		p.HandL, p.HandR = up[f%4][0], up[f%4][1]
+		p.LegA, p.LegB = []int{2, 1, 0, 1}[f%4], []int{0, 1, 2, 1}[f%4]
+		p.Brow = 2
+	case AnCook:
+		// stirring the pot: the spoon goes round
+		p.Bow = 1
+		p.HeldInR = true
+		round := [][2]int{{-6, -6}, {-2, -3}, {2, -6}, {-2, -9}}
+		if side {
+			round = [][2]int{{-8, -6}, {-5, -3}, {-2, -6}, {-5, -9}}
+		}
+		p.HandR = round[f%4]
+		p.HandL = [2]int{1, -1}
+		if f%4 == 2 {
+			p.Mouth = 1
+		}
 	}
 	return p
 }

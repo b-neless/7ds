@@ -696,7 +696,7 @@ func (w *World) decorateYards(m *Map, forge, post, farm, wen, cabin, chapel *Bui
 	}
 	w.ensureChampionsBoard()
 	// smithy yard
-	wp := w.put(m, OWoodpile, 80, 39, 1, 1, single(PaintHay(), 16, 23))
+	wp := w.put(m, OWoodpile, 80, 39, 1, 1, single(PaintCharcoalHeap(), 16, 23))
 	wp.Name = "Charcoal heap"
 	// farm: fields of wheat and cabbages
 	for y := 62; y <= 71; y++ {
