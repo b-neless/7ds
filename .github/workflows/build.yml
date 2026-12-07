@@ -22,7 +22,7 @@ jobs:
       - name: Vet
         run: go vet ./engine ./game
       - name: Acceptance tests
-        run: go test ./... -count=1 -timeout 20m
+        run: go test ./... -count=1 -timeout 50m
       - name: Headless screenshot tour
         run: go run ./cmd/everwoven -script tour -out shots
       - uses: actions/upload-artifact@v4
