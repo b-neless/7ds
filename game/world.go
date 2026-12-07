@@ -607,6 +607,8 @@ type World struct {
 	DayOffset      int // calendar day the game started on
 	History        []*HistEntry
 	Realm          *Realm
+	Folk           []*Folk    // the realm's people beyond the valley (world_folk.go)
+	folkI          *folkIndex // their index (not saved)
 	WrittenBooks   []*Book
 	Admin          *AdminState
 	Survival       int // survival difficulty index (see SurvivalNames)

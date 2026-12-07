@@ -286,6 +286,9 @@ func (w *World) econDay(day int, rng *e.Rand) {
 			s.Pop -= moved
 			if to := w.nearestThriving(s); to != nil {
 				to.Pop += moved
+				w.folkMove(s.Name, to.Name, moved) // real families go (world_folk.go)
+			} else {
+				w.folkMove(s.Name, "", moved)
 			}
 			if m.Makers["timber"]+m.Makers["tools"] < 2 && rng.Chance(0.2) {
 				if out["timber"] > 0 || s.Biome == int(RBHills) {

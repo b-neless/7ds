@@ -50,6 +50,7 @@ ORDER = [  # (file id, short key, when it was sent) in the order received
     ("e11f550d", "LIFE", "The Ultimate Life and Immersion Expansion (hand crafting, emotes, dancing, bodily needs, looting, arenas, tournaments, childhood, time, journals, generations)"),
     ("18c8f213", "BIRTH", "The Beginning of Life: supreme corrective (natural birth instead of hero creation, genetics, infancy, childhood, parenting, one clock for a whole life)"),
     ("cae03e2d", "CAMERA", "Urgent camera jitter and rendering quality correction (subpixel camera, render resolution, stable sampling, frame pacing)"),
+    ("6910e83d", "WBIRTH", "World generation and unrestricted birth location: no starting region, births selected from the whole living world, the mother's real location"),
     ("b16f10aa", "NOPLOT", "No Predetermined Life: emergent childhoods, changing family circumstances, survival, adoption, disappearances, no plot armour"),
 ]
 
@@ -132,7 +133,7 @@ def main():
             if lvl == 1 and re.match(r"(EVERWOVEN|THE WORLD|THE LIVING|ULTIMATE|MASTER|THE SEVEN|FINAL|EVERWOVEN:)", t):
                 continue
             st, note, lv = status_for(rules, key, t)
-            if lvl <= 1 or re.match(r"(VOLUME|PART|SECTION)\b", t):
+            if lvl <= 1 and not re.match(r"\d+\.\s", t) or re.match(r"(VOLUME|PART|SECTION)\b", t):
                 body.append(f"| | **{t}** | | | |")
                 continue
             counts[st] = counts.get(st, 0) + 1

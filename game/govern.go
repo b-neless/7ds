@@ -88,6 +88,7 @@ func (w *World) governDay(day int) {
 			s.Standing = math.Max(-10, s.Standing-1)
 			if s.Pop > familySize*3 {
 				s.Pop -= familySize
+				w.folkLeave(s, familySize)
 			}
 			w.realmNews(day, s, 0.1, HGeneral, fmt.Sprintf("At %s the %s family gave up waiting for the elder's judgment and left.", s.Name, d.B))
 			s.Dispute = nil
@@ -182,6 +183,7 @@ func (w *World) Judge(s *Settlement, verdict int) string {
 	wronged := []string{d.A, d.B}[d.Right]
 	if s.Standing < 0 && s.Pop > familySize*3 {
 		s.Pop -= familySize
+		w.folkLeave(s, familySize)
 		w.realmNews(day, s, 0.1, HGeneral, fmt.Sprintf("At %s the %s family, wronged by the elder's judgment, packed up and left.", s.Name, wronged))
 		return fmt.Sprintf("You find %s. The %ss were in the right, and everyone knows it; they pack up and leave.", what, wronged)
 	}

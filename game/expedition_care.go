@@ -83,7 +83,7 @@ func (w *World) expMinder(x *Expedition, a *Actor) *Actor {
 			return k
 		}
 	}
-	m := w.fosterer(kids[0], alive)
+	m := w.carerFor(kids[0], alive, true) // asked directly
 	if m != nil && (m.NPC.R(a.ID).Aff < 30 || away[m.ID]) {
 		return nil // not someone they'd trust with their children
 	}

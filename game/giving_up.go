@@ -15,6 +15,17 @@ import "fmt"
 // The chapel is also the house of last resort for any child left with
 // nobody (family_care.go), if its priest is one who would.
 
+// chapelFor: the chapel's priest, if they'd take this child in and know
+// of them: a child brought to the door, or one whose parent's death has
+// reached the chapel or who lives within earshot of it.
+func (w *World) chapelFor(c *Actor) *Actor {
+	pr := w.chapelKeeper()
+	if pr == nil || !w.knowsChildAlone(pr, c) {
+		return nil
+	}
+	return pr
+}
+
 // chapelKeeper: the priest at the chapel, if they'd take a child in.
 func (w *World) chapelKeeper() *Actor {
 	b := w.BuildingByKind(BChapel)

@@ -234,6 +234,7 @@ type SaveData struct {
 	DayOffset                   int
 	History                     []*HistEntry
 	Realm                       *Realm
+	FolkZ                       []byte  `json:",omitempty"` // the realm's people, gzipped JSON (world_folk.go)
 	Books                       []*Book `json:",omitempty"`
 }
 
@@ -246,6 +247,13 @@ func (g *Game) buildSave() (*SaveData, error) {
 	p := w.Player
 	sd := &SaveData{Version: SaveVersion, Seed: w.Seed, Clock: w.Clock, StartPop: w.startPop, FestJudged: w.FestJudged, NextID: w.nextID, Weather: *w.Weather, Tiles: map[string]string{},
 		Events: w.Events, Quests: w.Quests, Crime: *w.Crime, Notices: w.Notices, DayOffset: w.DayOffset, History: w.History, Admin: w.Admin, Realm: w.Realm, Books: w.WrittenBooks}
+	if len(w.Folk) > 0 {
+		z, err := packFolk(w.Folk)
+		if err != nil {
+			return nil, err
+		}
+		sd.FolkZ = z
+	}
 	sd.Crime.Arrest = nil
 	place := p.Map.Name
 	if b := w.BuildingAt(p.Map, p.X, p.Y); b != nil {
@@ -440,6 +448,11 @@ func readSave(path string) (*SaveData, error) {
 	if _, err := sd.ecoData(); err != nil {
 		return nil, fmt.Errorf("corrupt save: %w", err)
 	}
+	if len(sd.FolkZ) > 0 {
+		if _, err := unpackFolk(sd.FolkZ); err != nil {
+			return nil, fmt.Errorf("corrupt save: %w", err)
+		}
+	}
 	return sd, nil
 }
 
@@ -525,6 +538,14 @@ func (g *Game) loadSave(sd *SaveData) error {
 		}
 	}
 	w.WrittenBooks = sd.Books
+	w.Folk, w.folkI = nil, nil
+	if len(sd.FolkZ) > 0 {
+		f, err := unpackFolk(sd.FolkZ)
+		if err != nil {
+			return fmt.Errorf("corrupt save: %w", err) // never a quietly empty world
+		}
+		w.Folk = f
+	}
 	if sd.Realm != nil {
 		w.Realm = sd.Realm
 		if w.Realm != nil {

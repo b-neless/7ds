@@ -6,9 +6,9 @@ Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in t
 
 Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
 
-Totals: Done 619, Ongoing 4, Open 1773, Partial 1923.
+Totals: Done 620, Ongoing 4, Open 1862, Partial 2046.
 
-By level: Designed 1773, Partially implemented 1927, Functional 242, Tested 377.
+By level: Designed 1862, Partially implemented 2050, Functional 242, Tested 378.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -16,16 +16,16 @@ By level: Designed 1773, Partially implemented 1927, Functional 242, Tested 377.
 | § | Requirement | Status | Level | Notes |
 |---|---|---|---|---|
 | LEGENDS | ULTIMATE OPEN-WORLD PIXEL RPG — MASTER DEVELOPMENT DIRECTIVE | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| | **1. PRIMARY MISSION** | | | |
-| | **2. NON-NEGOTIABLE REQUIREMENTS** | | | |
-| | **3. GRAPHICS — POKÉMON DIAMOND AND PEARL MEETS THE ESCAPISTS 2** | | | |
+| LEGENDS | 1. PRIMARY MISSION | Open | Designed |  |
+| LEGENDS | 2. NON-NEGOTIABLE REQUIREMENTS | Open | Designed |  |
+| LEGENDS | 3. GRAPHICS — POKÉMON DIAMOND AND PEARL MEETS THE ESCAPISTS 2 | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | LEGENDS | 3.1 World perspective | Open | Designed |  |
 | LEGENDS | 3.2 Character sprite design | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | LEGENDS | 3.3 Sprite and tile specification | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | LEGENDS | 3.4 Environmental graphics | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | LEGENDS | 3.5 Advanced lighting and atmosphere | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
 | LEGENDS | 3.6 Camera | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| | **4. REVOLUTIONARY LIVING NPC SYSTEM** | | | |
+| LEGENDS | 4. REVOLUTIONARY LIVING NPC SYSTEM | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | LEGENDS | 4.1 NPC identity | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | LEGENDS | 4.2 Daily routines | Open | Designed |  |
 | LEGENDS | 4.3 Autonomous behaviour architecture | Open | Designed |  |
@@ -34,7 +34,7 @@ By level: Designed 1773, Partially implemented 1927, Functional 242, Tested 377.
 | LEGENDS | 4.6 NPC-to-NPC interactions | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | LEGENDS | 4.7 NPC memories | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | LEGENDS | 4.8 World awareness | Open | Designed |  |
-| | **5. AUTHENTIC SEVEN DEADLY SINS CHARACTER AI** | | | |
+| LEGENDS | 5. AUTHENTIC SEVEN DEADLY SINS CHARACTER AI | Open | Designed |  |
 | LEGENDS | Meliodas | Open | Designed |  |
 | LEGENDS | Ban | Open | Designed |  |
 | LEGENDS | Diane | Open | Designed |  |
@@ -45,38 +45,38 @@ By level: Designed 1773, Partially implemented 1927, Functional 242, Tested 377.
 | LEGENDS | Elizabeth | Open | Designed |  |
 | LEGENDS | Hawk | Open | Designed |  |
 | LEGENDS | Supporting cast | Open | Designed |  |
-| | **6. GTA-STYLE WORLD REACTIVITY** | | | |
+| LEGENDS | 6. GTA-STYLE WORLD REACTIVITY | Open | Designed |  |
 | LEGENDS | 6.1 Contextual interaction wheel | Open | Designed |  |
 | LEGENDS | 6.2 Crime and Holy Knight response | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
 | LEGENDS | 6.3 NPC reactions to powerful players | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | LEGENDS | 6.4 Random encounters | Open | Designed |  |
-| | **7. WORLD OF BRITANNIA** | | | |
+| LEGENDS | 7. WORLD OF BRITANNIA | Open | Designed |  |
 | LEGENDS | 7.1 Biomes | Open | Designed |  |
 | LEGENDS | 7.2 Living environment | Open | Designed |  |
-| | **8. CHARACTER CREATION AND PLAYABLE RACES** | | | |
+| LEGENDS | 8. CHARACTER CREATION AND PLAYABLE RACES | Open | Designed |  |
 | LEGENDS | Human Clan | Open | Designed |  |
 | LEGENDS | Demon Clan | Open | Designed |  |
 | LEGENDS | Goddess Clan | Open | Designed |  |
 | LEGENDS | Fairy Clan | Open | Designed |  |
 | LEGENDS | Giant Clan | Open | Designed |  |
 | LEGENDS | Unlockable origins | Open | Designed |  |
-| | **9. AUTHENTIC COMBAT CLASS PROGRESSION** | | | |
+| LEGENDS | 9. AUTHENTIC COMBAT CLASS PROGRESSION | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
 | LEGENDS | Magic | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
 | LEGENDS | Strength | Open | Designed |  |
 | LEGENDS | Spirit | Open | Designed |  |
 | LEGENDS | 9.1 Progression philosophy | Open | Designed |  |
 | LEGENDS | 9.2 Holy Knight ranks | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
-| | **10. MAGIC AND TRANSFORMATIONS** | | | |
+| LEGENDS | 10. MAGIC AND TRANSFORMATIONS | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
 | LEGENDS | 10.1 Spell mastery | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
 | LEGENDS | 10.2 Transformations | Open | Designed |  |
-| | **11. THE TEN COMMANDMENTS, GRACES AND SACRED TREASURES** | | | |
-| | **12. ADVANCED REAL-TIME COMBAT** | | | |
-| | **13. TERRARIA-LEVEL SANDBOX FREEDOM** | | | |
+| LEGENDS | 11. THE TEN COMMANDMENTS, GRACES AND SACRED TREASURES | Open | Designed |  |
+| LEGENDS | 12. ADVANCED REAL-TIME COMBAT | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LEGENDS | 13. TERRARIA-LEVEL SANDBOX FREEDOM | Open | Designed |  |
 | LEGENDS | 13.1 Crafting | Open | Designed |  |
 | LEGENDS | 13.2 Materials and equipment | Open | Designed |  |
-| | **14. COMPANIONS AND RELATIONSHIPS** | | | |
-| | **15. THE BOAR HAT — MOBILE LIVING HEADQUARTERS** | | | |
-| | **16. STORY CAMPAIGN** | | | |
+| LEGENDS | 14. COMPANIONS AND RELATIONSHIPS | Open | Designed |  |
+| LEGENDS | 15. THE BOAR HAT — MOBILE LIVING HEADQUARTERS | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LEGENDS | 16. STORY CAMPAIGN | Open | Designed |  |
 | LEGENDS | Main campaign | Open | Designed |  |
 | LEGENDS | Prologue — A Broken Kingdom | Open | Designed |  |
 | LEGENDS | Chapter I — The Search for the Sins | Open | Designed |  |
@@ -93,20 +93,20 @@ By level: Designed 1773, Partially implemented 1927, Functional 242, Tested 377.
 | LEGENDS | Chapter XII — The Age of Chaos | Open | Designed |  |
 | LEGENDS | Optional epilogue | Open | Designed |  |
 | LEGENDS | Quest system | Partial | Partially implemented | Main questline prologue and emergent personal requests |
-| | **17. BOSSES AND ENEMIES** | | | |
-| | **18. DYNAMIC WORLD EVENTS AND ECONOMY** | | | |
-| | **19. ANIMATIONS AND CINEMATIC QUALITY** | | | |
+| LEGENDS | 17. BOSSES AND ENEMIES | Open | Designed |  |
+| LEGENDS | 18. DYNAMIC WORLD EVENTS AND ECONOMY | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| LEGENDS | 19. ANIMATIONS AND CINEMATIC QUALITY | Open | Designed |  |
 | LEGENDS | Audio | Partial | Partially implemented | Synthesised sound effects and captions, songs |
-| | **20. USER INTERFACE** | | | |
-| | **21. ENDGAME AND REPLAYABILITY** | | | |
-| | **22. LONG-TERM CONTENT TARGETS** | | | |
-| | **23. TECHNICAL ARCHITECTURE AND NPC PERFORMANCE** | | | |
+| LEGENDS | 20. USER INTERFACE | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| LEGENDS | 21. ENDGAME AND REPLAYABILITY | Open | Designed |  |
+| LEGENDS | 22. LONG-TERM CONTENT TARGETS | Open | Designed |  |
+| LEGENDS | 23. TECHNICAL ARCHITECTURE AND NPC PERFORMANCE | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | LEGENDS | Simulation tier 1 — Nearby NPCs | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | LEGENDS | Simulation tier 2 — Regional NPCs | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | LEGENDS | Simulation tier 3 — Distant NPCs | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| | **24. PERSISTENT SAVE SYSTEM** | | | |
-| | **25. ACCESSIBILITY AND GAME SETTINGS** | | | |
-| | **26. DEVELOPMENT ROADMAP** | | | |
+| LEGENDS | 24. PERSISTENT SAVE SYSTEM | Partial | Partially implemented | Three slots, versioned JSON, atomic writes, backup recovery |
+| LEGENDS | 25. ACCESSIBILITY AND GAME SETTINGS | Open | Designed |  |
+| LEGENDS | 26. DEVELOPMENT ROADMAP | Open | Designed |  |
 | LEGENDS | Milestone 1 — Native application foundation | Open | Designed |  |
 | LEGENDS | Milestone 2 — Visual identity | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | LEGENDS | Milestone 3 — Living-world vertical slice | Open | Designed |  |
@@ -119,10 +119,10 @@ By level: Designed 1773, Partially implemented 1927, Functional 242, Tested 377.
 | LEGENDS | Milestone 10 — Living-world expansion | Open | Designed |  |
 | LEGENDS | Milestone 11 — Content and endgame | Open | Designed |  |
 | LEGENDS | Milestone 12 — Final polish and release | Open | Designed |  |
-| | **27. QUALITY ASSURANCE** | | | |
-| | **28. STANDALONE APP DELIVERY** | | | |
-| | **29. REPOSITORY MANAGEMENT** | | | |
-| | **30. INTELLECTUAL PROPERTY** | | | |
+| LEGENDS | 27. QUALITY ASSURANCE | Open | Designed |  |
+| LEGENDS | 28. STANDALONE APP DELIVERY | Open | Designed |  |
+| LEGENDS | 29. REPOSITORY MANAGEMENT | Open | Designed |  |
+| LEGENDS | 30. INTELLECTUAL PROPERTY | Open | Designed |  |
 
 ## ULTIMATE: Ultimate master game development prompt
 
@@ -250,51 +250,51 @@ By level: Designed 1773, Partially implemented 1927, Functional 242, Tested 377.
 |---|---|---|---|---|
 | | **SIN — THE ULTIMATE ADMINISTRATION, CHEAT, CHARACTER EDITING AND WORLD CONTROL SYSTEM** | | | |
 | SIN1 | CORE OBJECTIVE | Open | Designed |  |
-| | **1. ACTIVATING SIN** | | | |
-| | **2. SIN ADMINISTRATION INTERFACE** | | | |
+| SIN1 | 1. ACTIVATING SIN | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| SIN1 | 2. SIN ADMINISTRATION INTERFACE | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
 | SIN1 | Main dashboard | Open | Designed |  |
 | SIN1 | Main categories | Open | Designed |  |
-| | **3. ADVANCED COMMAND CONSOLE** | | | |
-| | **4. COMPLETE PLAYER EDITOR** | | | |
+| SIN1 | 3. ADVANCED COMMAND CONSOLE | Open | Designed |  |
+| SIN1 | 4. COMPLETE PLAYER EDITOR | Open | Designed |  |
 | SIN1 | Character attributes | Open | Designed |  |
 | SIN1 | Physical appearance | Open | Designed |  |
 | SIN1 | Character condition | Open | Designed |  |
-| | **5. NPC MANAGER — COMPLETE CONTROL OVER EVERY NPC** | | | |
+| SIN1 | 5. NPC MANAGER — COMPLETE CONTROL OVER EVERY NPC | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | SIN1 | NPC identity editor | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | SIN1 | NPC appearance editor | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | SIN1 | NPC personality editor | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | SIN1 | NPC memory editor | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | SIN1 | NPC relationship editor | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | SIN1 | NPC control commands | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| | **6. NPC SPAWNING AND POPULATION CONTROL** | | | |
-| | **7. MAGIC AND RACE ADMINISTRATION** | | | |
+| SIN1 | 6. NPC SPAWNING AND POPULATION CONTROL | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| SIN1 | 7. MAGIC AND RACE ADMINISTRATION | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
 | SIN1 | Race changing | Open | Designed |  |
 | SIN1 | Magic administration | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| | **8. INVENTORY AND ITEM MANAGER** | | | |
+| SIN1 | 8. INVENTORY AND ITEM MANAGER | Open | Designed |  |
 | SIN1 | Example commands | Open | Designed |  |
-| | **9. TELEPORTATION AND MOVEMENT CONTROL** | | | |
-| | **10. WORLD EDITOR** | | | |
+| SIN1 | 9. TELEPORTATION AND MOVEMENT CONTROL | Open | Designed |  |
+| SIN1 | 10. WORLD EDITOR | Open | Designed |  |
 | SIN1 | World settings | Open | Designed |  |
 | SIN1 | Environmental controls | Open | Designed |  |
 | SIN1 | Time controls | Open | Designed |  |
-| | **11. VILLAGE AND KINGDOM ADMINISTRATION** | | | |
-| | **12. CRIME, BOUNTIES AND PRISON ADMINISTRATION** | | | |
-| | **13. RELATIONSHIPS AND FAMILY TREE ADMINISTRATION** | | | |
-| | **14. QUEST AND STORY ADMINISTRATION** | | | |
-| | **15. CREATURE, MONSTER AND BOSS SPAWNING** | | | |
-| | **16. GOD MODE AND COMPLETE GAMEPLAY OVERRIDES** | | | |
-| | **17. NPC BEHAVIOUR AND WORLD SIMULATION OVERRIDES** | | | |
-| | **18. SAVE MANAGEMENT, BACKUPS AND UNDO** | | | |
-| | **19. ADVANCED CUSTOM CONTENT CREATOR** | | | |
+| SIN1 | 11. VILLAGE AND KINGDOM ADMINISTRATION | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| SIN1 | 12. CRIME, BOUNTIES AND PRISON ADMINISTRATION | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| SIN1 | 13. RELATIONSHIPS AND FAMILY TREE ADMINISTRATION | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| SIN1 | 14. QUEST AND STORY ADMINISTRATION | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| SIN1 | 15. CREATURE, MONSTER AND BOSS SPAWNING | Open | Designed |  |
+| SIN1 | 16. GOD MODE AND COMPLETE GAMEPLAY OVERRIDES | Open | Designed |  |
+| SIN1 | 17. NPC BEHAVIOUR AND WORLD SIMULATION OVERRIDES | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| SIN1 | 18. SAVE MANAGEMENT, BACKUPS AND UNDO | Partial | Partially implemented | Three slots, versioned JSON, atomic writes, backup recovery |
+| SIN1 | 19. ADVANCED CUSTOM CONTENT CREATOR | Open | Designed |  |
 | SIN1 | Custom races | Open | Designed |  |
 | SIN1 | Custom magic | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
 | SIN1 | Custom weapons | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
 | SIN1 | Custom NPC templates | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | SIN1 | Custom events | Open | Designed |  |
-| | **20. ADVANCED ADMINISTRATOR QUALITY-OF-LIFE FEATURES** | | | |
-| | **21. ADMINISTRATOR COMMAND EXAMPLES** | | | |
-| | **22. PERFORMANCE AND TECHNICAL REQUIREMENTS** | | | |
-| | **23. FINAL REQUIREMENT — SIN MUST FEEL LIKE REAL GOD MODE** | | | |
+| SIN1 | 20. ADVANCED ADMINISTRATOR QUALITY-OF-LIFE FEATURES | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| SIN1 | 21. ADMINISTRATOR COMMAND EXAMPLES | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| SIN1 | 22. PERFORMANCE AND TECHNICAL REQUIREMENTS | Open | Designed |  |
+| SIN1 | 23. FINAL REQUIREMENT — SIN MUST FEEL LIKE REAL GOD MODE | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
 
 ## SIN2: Master prompt 2: SIN
 
@@ -302,35 +302,35 @@ By level: Designed 1773, Partially implemented 1927, Functional 242, Tested 377.
 |---|---|---|---|---|
 | SIN2 | Ultimate Admin, Cheat, God Mode & World Manipulation System | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
 | | **`SIN`** | | | |
-| | **1. Activating SIN** | | | |
-| | **2. Main Admin Dashboard** | | | |
-| | **3. Advanced Command Console** | | | |
-| | **4. Complete Player Editor** | | | |
+| SIN2 | 1. Activating SIN | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| SIN2 | 2. Main Admin Dashboard | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| SIN2 | 3. Advanced Command Console | Open | Designed |  |
+| SIN2 | 4. Complete Player Editor | Open | Designed |  |
 | SIN2 | Identity and appearance | Open | Designed |  |
 | SIN2 | Physical condition | Open | Designed |  |
 | SIN2 | Stats and progression | Open | Designed |  |
-| | **5. NPC Manager** | | | |
+| SIN2 | 5. NPC Manager | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | SIN2 | Identity | Open | Designed |  |
 | SIN2 | Personality | Open | Designed |  |
 | SIN2 | Life simulation | Open | Designed |  |
 | SIN2 | NPC actions | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| | **6. NPC Spawner and Population Control** | | | |
-| | **7. Race, Magic and Ability Administration** | | | |
+| SIN2 | 6. NPC Spawner and Population Control | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| SIN2 | 7. Race, Magic and Ability Administration | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
 | SIN2 | Race controls | Open | Designed |  |
 | SIN2 | Magic controls | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
 | SIN2 | Abilities | Open | Designed |  |
-| | **8. Inventory and Item Manager** | | | |
-| | **9. Teleportation and Movement Control** | | | |
-| | **10. World Editor** | | | |
-| | **11. Weather, Time and Disasters** | | | |
-| | **12. Village and Kingdom Manager** | | | |
-| | **13. Crime, Bounties and Prison Manager** | | | |
-| | **14. Relationships and Family Manager** | | | |
-| | **15. Quest and Story Manager** | | | |
-| | **16. Creature and Boss Manager** | | | |
-| | **17. God Mode** | | | |
-| | **18. NPC Simulation Controls** | | | |
-| | **19. SECRET POWERS — BEYOND NORMAL ADMINISTRATION** | | | |
+| SIN2 | 8. Inventory and Item Manager | Open | Designed |  |
+| SIN2 | 9. Teleportation and Movement Control | Open | Designed |  |
+| SIN2 | 10. World Editor | Open | Designed |  |
+| SIN2 | 11. Weather, Time and Disasters | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| SIN2 | 12. Village and Kingdom Manager | Open | Designed |  |
+| SIN2 | 13. Crime, Bounties and Prison Manager | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| SIN2 | 14. Relationships and Family Manager | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| SIN2 | 15. Quest and Story Manager | Partial | Partially implemented | Main questline prologue and emergent personal requests |
+| SIN2 | 16. Creature and Boss Manager | Open | Designed |  |
+| SIN2 | 17. God Mode | Open | Designed |  |
+| SIN2 | 18. NPC Simulation Controls | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| SIN2 | 19. SECRET POWERS — BEYOND NORMAL ADMINISTRATION | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
 | SIN2 | 19.1 NPC Puppet Mode | Partial | Partially implemented | Strays and pets (dog, cat, fox), fetch, care |
 | SIN2 | 19.2 NPC Life Viewer | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | SIN2 | 19.3 World History Editor | Partial | Partially implemented | Generated history and chronicle of events |
@@ -345,7 +345,7 @@ By level: Designed 1773, Partially implemented 1927, Functional 242, Tested 377.
 | SIN2 | 19.12 Alternate Reality | Open | Designed |  |
 | SIN2 | 19.13 Fate Randomizer | Open | Designed |  |
 | SIN2 | 19.14 World Rewind | Open | Designed |  |
-| | **20. Additional Secret Powers** | | | |
+| SIN2 | 20. Additional Secret Powers | Open | Designed |  |
 | SIN2 | Reality Rewrite | Open | Designed |  |
 | SIN2 | Immortal Witness | Open | Designed |  |
 | SIN2 | World Architect | Open | Designed |  |
@@ -356,11 +356,11 @@ By level: Designed 1773, Partially implemented 1927, Functional 242, Tested 377.
 | SIN2 | Hidden Observer | Open | Designed |  |
 | SIN2 | Probability Control | Open | Designed |  |
 | SIN2 | World Freeze | Open | Designed |  |
-| | **21. Custom Content Creator** | | | |
-| | **22. Save Management and Safety** | | | |
-| | **23. User Experience and Visual Design** | | | |
-| | **24. Technical Requirements** | | | |
-| | **25. Final Requirement** | | | |
+| SIN2 | 21. Custom Content Creator | Open | Designed |  |
+| SIN2 | 22. Save Management and Safety | Partial | Partially implemented | Three slots, versioned JSON, atomic writes, backup recovery |
+| SIN2 | 23. User Experience and Visual Design | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| SIN2 | 24. Technical Requirements | Open | Designed |  |
+| SIN2 | 25. Final Requirement | Open | Designed |  |
 
 ## LR1: The Living Realms
 
@@ -585,106 +585,106 @@ By level: Designed 1773, Partially implemented 1927, Functional 242, Tested 377.
 |---|---|---|---|---|
 | | **100X EXPANSION — GRAPHICS, IMMERSION, DETAIL, GAMEPLAY & PRODUCTION QUALITY MASTER SPECIFICATION** | | | |
 | LR2 | PRIMARY OBJECTIVE | Open | Designed |  |
-| | **1. DEFINITIVE GRAPHICAL DIRECTION** | | | |
-| | **2. CAMERA AND RENDERING ENGINE** | | | |
-| | **3. WORLD ART DIRECTION** | | | |
-| | **4. CHARACTER SPRITES — COMPLETE OVERHAUL** | | | |
-| | **5. CHARACTER PORTRAITS** | | | |
-| | **6. CHARACTER CREATION** | | | |
-| | **7. COMPLETE CHARACTER ANIMATION SYSTEM** | | | |
-| | **8. MEDIEVAL ARCHITECTURE** | | | |
-| | **9. THISTLEDOWN AND EXISTING LOCATIONS** | | | |
-| | **10. INTERIOR DESIGN** | | | |
-| | **11. THE GILDED KETTLE AND TAVERN ATMOSPHERE** | | | |
-| | **12. NATURAL ENVIRONMENT ARTWORK** | | | |
-| | **13. BIOME PRESENTATION** | | | |
-| | **14. WORLD SCALE AND TRAVEL** | | | |
-| | **15. WATER AND AQUATIC ENVIRONMENTS** | | | |
-| | **16. WEATHER SYSTEM VISUALS** | | | |
-| | **17. DAY, NIGHT AND LIGHTING** | | | |
-| | **18. SEASONAL WORLD CHANGES** | | | |
-| | **19. ENVIRONMENTAL MICRODETAILS** | | | |
-| | **20. ENVIRONMENTAL STORYTELLING** | | | |
-| | **21. DYNAMIC SETTLEMENT VISUAL DEVELOPMENT** | | | |
-| | **22. NPC PHYSICAL PRESENCE** | | | |
-| | **23. ADVANCED NPC SOCIAL INTERACTIONS** | | | |
-| | **24. NPC EMOTIONS AND BODY LANGUAGE** | | | |
-| | **25. NPC KNOWLEDGE AND RUMOURS** | | | |
-| | **26. COMPLETE DIALOGUE INTERFACE** | | | |
-| | **27. SPEECH BUBBLES AND AMBIENT CONVERSATIONS** | | | |
-| | **28. NOTICE BOARDS** | | | |
-| | **29. BOOKS AND READING** | | | |
-| | **30. LIBRARIES AND KNOWLEDGE** | | | |
-| | **31. COMPLETE HUD REDESIGN** | | | |
-| | **32. HOTBAR SYSTEM** | | | |
-| | **33. INVENTORY INTERFACE** | | | |
-| | **34. EQUIPMENT INTERFACE** | | | |
-| | **35. CHARACTER STATUS INTERFACE** | | | |
-| | **36. SKILLS AND PROGRESSION** | | | |
-| | **37. MAGIC INTERFACE** | | | |
-| | **38. MAGIC ACQUISITION PRESENTATION** | | | |
-| | **39. MAGIC VISUAL EFFECTS** | | | |
-| | **40. COMBAT PRESENTATION** | | | |
-| | **41. BOSS ENCOUNTERS** | | | |
-| | **42. CREATURE AND WILDLIFE DESIGN** | | | |
-| | **43. HORSES, WAGONS AND TRANSPORT** | | | |
-| | **44. CRAFTING INTERFACE** | | | |
-| | **45. BLACKSMITHING PRESENTATION** | | | |
-| | **46. COOKING PRESENTATION** | | | |
-| | **47. FARMING AND GARDENING** | | | |
-| | **48. HOUSING AND FURNITURE** | | | |
-| | **49. INTERACTION QUALITY** | | | |
-| | **50. WORLD MAP** | | | |
-| | **51. MINIMAP** | | | |
-| | **52. EXPLORATION AND DISCOVERY PRESENTATION** | | | |
-| | **53. JOURNAL AND CODEX** | | | |
-| | **54. FAMILY TREE INTERFACE** | | | |
-| | **55. RELATIONSHIP INTERFACE** | | | |
-| | **56. HISTORICAL CHRONICLE** | | | |
-| | **57. DEATH AND LEGACY INTERFACE** | | | |
-| | **58. GRAVES, MEMORIALS AND LEGENDS** | | | |
-| | **59. CINEMATIC PRESENTATION** | | | |
-| | **60. MAIN MENU** | | | |
-| | **61. LOADING AND TRANSITIONS** | | | |
-| | **62. AUDIO DESIGN** | | | |
-| | **63. MUSIC** | | | |
-| | **64. SPATIAL AND CONTEXTUAL AUDIO** | | | |
-| | **65. FESTIVALS AND CELEBRATIONS** | | | |
-| | **66. CULTURE AND REGIONAL IDENTITY** | | | |
-| | **67. SOCIAL CLASS AND OCCUPATION** | | | |
-| | **68. DYNAMIC ECONOMY PRESENTATION** | | | |
-| | **69. PLAYER BUSINESS OWNERSHIP** | | | |
-| | **70. GUILDS AND FACTIONS** | | | |
-| | **71. COMPANIONS AND ADVENTURING PARTIES** | | | |
-| | **72. CRIME AND JUSTICE PRESENTATION** | | | |
-| | **73. MEDICAL SYSTEM PRESENTATION** | | | |
-| | **74. SURVIVAL SYSTEM PRESENTATION** | | | |
-| | **75. ANIMALS AND PETS** | | | |
-| | **76. SECRET DISCOVERIES** | | | |
-| | **77. LEGENDARY ITEMS** | | | |
-| | **78. DUNGEONS AND RUINS** | | | |
-| | **79. DUNGEON ATMOSPHERE** | | | |
-| | **80. QUEST PRESENTATION** | | | |
-| | **81. DYNAMIC STORY GENERATION** | | | |
-| | **82. RARE ENCOUNTERS** | | | |
-| | **83. WORLD NOTIFICATIONS** | | | |
-| | **84. SETTINGS INTERFACE** | | | |
-| | **85. ACCESSIBILITY** | | | |
-| | **86. CONTROLS AND RESPONSIVENESS** | | | |
-| | **87. SIN ADMINISTRATION VISUAL OVERHAUL** | | | |
-| | **88. CINEMATIC SIN ACTIVATION** | | | |
-| | **89. ORIGINAL LORE AND WORLD IDENTITY** | | | |
-| | **90. GENERATIONAL WORLD DEVELOPMENT** | | | |
-| | **91. VISUAL WORLD HISTORY** | | | |
-| | **92. MODULAR CONTENT ARCHITECTURE** | | | |
-| | **93. MODDING AND CUSTOM CONTENT** | | | |
-| | **94. NPC SIMULATION PERFORMANCE** | | | |
-| | **95. GRAPHICS PERFORMANCE** | | | |
-| | **96. PERSISTENCE AND CONTINUITY** | | | |
-| | **97. DEVELOPMENT AND DEBUGGING TOOLS** | | | |
-| | **98. AUTOMATED TESTING AND QUALITY ASSURANCE** | | | |
-| | **99. ACTUAL IN-ENGINE VISUAL VALIDATION** | | | |
-| | **100. DELIVERY AND FINAL QUALITY STANDARD** | | | |
+| LR2 | 1. DEFINITIVE GRAPHICAL DIRECTION | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR2 | 2. CAMERA AND RENDERING ENGINE | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR2 | 3. WORLD ART DIRECTION | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR2 | 4. CHARACTER SPRITES — COMPLETE OVERHAUL | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR2 | 5. CHARACTER PORTRAITS | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR2 | 6. CHARACTER CREATION | Open | Designed |  |
+| LR2 | 7. COMPLETE CHARACTER ANIMATION SYSTEM | Open | Designed |  |
+| LR2 | 8. MEDIEVAL ARCHITECTURE | Open | Designed |  |
+| LR2 | 9. THISTLEDOWN AND EXISTING LOCATIONS | Open | Designed |  |
+| LR2 | 10. INTERIOR DESIGN | Open | Designed |  |
+| LR2 | 11. THE GILDED KETTLE AND TAVERN ATMOSPHERE | Partial | Partially implemented | Tavern table service, rooms, dice, brawls, performing, overheard gossip |
+| LR2 | 12. NATURAL ENVIRONMENT ARTWORK | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR2 | 13. BIOME PRESENTATION | Open | Designed |  |
+| LR2 | 14. WORLD SCALE AND TRAVEL | Open | Designed |  |
+| LR2 | 15. WATER AND AQUATIC ENVIRONMENTS | Open | Designed |  |
+| LR2 | 16. WEATHER SYSTEM VISUALS | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| LR2 | 17. DAY, NIGHT AND LIGHTING | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| LR2 | 18. SEASONAL WORLD CHANGES | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| LR2 | 19. ENVIRONMENTAL MICRODETAILS | Open | Designed |  |
+| LR2 | 20. ENVIRONMENTAL STORYTELLING | Open | Designed |  |
+| LR2 | 21. DYNAMIC SETTLEMENT VISUAL DEVELOPMENT | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR2 | 22. NPC PHYSICAL PRESENCE | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LR2 | 23. ADVANCED NPC SOCIAL INTERACTIONS | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LR2 | 24. NPC EMOTIONS AND BODY LANGUAGE | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LR2 | 25. NPC KNOWLEDGE AND RUMOURS | Partial | Partially implemented | Gossip spreads knowledge; overheard rumours page |
+| LR2 | 26. COMPLETE DIALOGUE INTERFACE | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| LR2 | 27. SPEECH BUBBLES AND AMBIENT CONVERSATIONS | Open | Designed |  |
+| LR2 | 28. NOTICE BOARDS | Open | Designed |  |
+| LR2 | 29. BOOKS AND READING | Partial | Partially implemented | Books and libraries |
+| LR2 | 30. LIBRARIES AND KNOWLEDGE | Partial | Partially implemented | Books and libraries |
+| LR2 | 31. COMPLETE HUD REDESIGN | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| LR2 | 32. HOTBAR SYSTEM | Open | Designed |  |
+| LR2 | 33. INVENTORY INTERFACE | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| LR2 | 34. EQUIPMENT INTERFACE | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| LR2 | 35. CHARACTER STATUS INTERFACE | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| LR2 | 36. SKILLS AND PROGRESSION | Open | Designed |  |
+| LR2 | 37. MAGIC INTERFACE | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR2 | 38. MAGIC ACQUISITION PRESENTATION | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR2 | 39. MAGIC VISUAL EFFECTS | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| LR2 | 40. COMBAT PRESENTATION | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| LR2 | 41. BOSS ENCOUNTERS | Open | Designed |  |
+| LR2 | 42. CREATURE AND WILDLIFE DESIGN | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| LR2 | 43. HORSES, WAGONS AND TRANSPORT | Partial | Partially implemented | Horse care, trust and riding |
+| LR2 | 44. CRAFTING INTERFACE | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| LR2 | 45. BLACKSMITHING PRESENTATION | Open | Designed |  |
+| LR2 | 46. COOKING PRESENTATION | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| LR2 | 47. FARMING AND GARDENING | Partial | Partially implemented | Gil's farm, player garden, seasonal crops, compost, haymaking; no plant breeding yet |
+| LR2 | 48. HOUSING AND FURNITURE | Open | Designed |  |
+| LR2 | 49. INTERACTION QUALITY | Open | Designed |  |
+| LR2 | 50. WORLD MAP | Partial | Partially implemented | World map with fog of war and minimap |
+| LR2 | 51. MINIMAP | Partial | Partially implemented | World map with fog of war and minimap |
+| LR2 | 52. EXPLORATION AND DISCOVERY PRESENTATION | Open | Designed |  |
+| LR2 | 53. JOURNAL AND CODEX | Partial | Partially implemented | Journal: quests, people, calendar, cases, codex, bestiary, chronicle, rumours, family, deeds, letters |
+| LR2 | 54. FAMILY TREE INTERFACE | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| LR2 | 55. RELATIONSHIP INTERFACE | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| LR2 | 56. HISTORICAL CHRONICLE | Partial | Partially implemented | Generated history and chronicle of events |
+| LR2 | 57. DEATH AND LEGACY INTERFACE | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| LR2 | 58. GRAVES, MEMORIALS AND LEGENDS | Partial | Partially implemented | Funerals attended by villagers; graves; no wilderness burials or excavation yet |
+| LR2 | 59. CINEMATIC PRESENTATION | Open | Designed |  |
+| LR2 | 60. MAIN MENU | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| LR2 | 61. LOADING AND TRANSITIONS | Partial | Partially implemented | Three slots, versioned JSON, atomic writes, backup recovery |
+| LR2 | 62. AUDIO DESIGN | Partial | Partially implemented | Synthesised sound effects and captions, songs |
+| LR2 | 63. MUSIC | Partial | Partially implemented | Synthesised sound effects and captions, songs |
+| LR2 | 64. SPATIAL AND CONTEXTUAL AUDIO | Partial | Partially implemented | Synthesised sound effects and captions, songs |
+| LR2 | 65. FESTIVALS AND CELEBRATIONS | Partial | Partially implemented | Festivals, derby, midsummer fire, longnight |
+| LR2 | 66. CULTURE AND REGIONAL IDENTITY | Open | Designed |  |
+| LR2 | 67. SOCIAL CLASS AND OCCUPATION | Open | Designed |  |
+| LR2 | 68. DYNAMIC ECONOMY PRESENTATION | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| LR2 | 69. PLAYER BUSINESS OWNERSHIP | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
+| LR2 | 70. GUILDS AND FACTIONS | Open | Designed |  |
+| LR2 | 71. COMPANIONS AND ADVENTURING PARTIES | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR2 | 72. CRIME AND JUSTICE PRESENTATION | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| LR2 | 73. MEDICAL SYSTEM PRESENTATION | Open | Designed |  |
+| LR2 | 74. SURVIVAL SYSTEM PRESENTATION | Partial | Partially implemented | Survival needs (hunger, thirst, energy, hygiene), heat |
+| LR2 | 75. ANIMALS AND PETS | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| LR2 | 76. SECRET DISCOVERIES | Open | Designed |  |
+| LR2 | 77. LEGENDARY ITEMS | Open | Designed |  |
+| LR2 | 78. DUNGEONS AND RUINS | Open | Designed |  |
+| LR2 | 79. DUNGEON ATMOSPHERE | Open | Designed |  |
+| LR2 | 80. QUEST PRESENTATION | Partial | Partially implemented | Main questline prologue and emergent personal requests |
+| LR2 | 81. DYNAMIC STORY GENERATION | Open | Designed |  |
+| LR2 | 82. RARE ENCOUNTERS | Open | Designed |  |
+| LR2 | 83. WORLD NOTIFICATIONS | Open | Designed |  |
+| LR2 | 84. SETTINGS INTERFACE | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| LR2 | 85. ACCESSIBILITY | Open | Designed |  |
+| LR2 | 86. CONTROLS AND RESPONSIVENESS | Open | Designed |  |
+| LR2 | 87. SIN ADMINISTRATION VISUAL OVERHAUL | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| LR2 | 88. CINEMATIC SIN ACTIVATION | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| LR2 | 89. ORIGINAL LORE AND WORLD IDENTITY | Open | Designed |  |
+| LR2 | 90. GENERATIONAL WORLD DEVELOPMENT | Open | Designed |  |
+| LR2 | 91. VISUAL WORLD HISTORY | Partial | Partially implemented | Generated history and chronicle of events |
+| LR2 | 92. MODULAR CONTENT ARCHITECTURE | Open | Designed |  |
+| LR2 | 93. MODDING AND CUSTOM CONTENT | Open | Designed |  |
+| LR2 | 94. NPC SIMULATION PERFORMANCE | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| LR2 | 95. GRAPHICS PERFORMANCE | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR2 | 96. PERSISTENCE AND CONTINUITY | Open | Designed |  |
+| LR2 | 97. DEVELOPMENT AND DEBUGGING TOOLS | Open | Designed |  |
+| LR2 | 98. AUTOMATED TESTING AND QUALITY ASSURANCE | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| LR2 | 99. ACTUAL IN-ENGINE VISUAL VALIDATION | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| LR2 | 100. DELIVERY AND FINAL QUALITY STANDARD | Open | Designed |  |
 | LR2 | THE WORLD DOESN'T WAIT FOR YOU. | Open | Designed |  |
 
 ## LR3: The Living Realms expansion
@@ -5002,6 +5002,46 @@ By level: Designed 1773, Partially implemented 1927, Functional 242, Tested 377.
 | CAMERA | 11. Actual visual acceptance tests | Done | Tested | Controlled pans over the square, the inn upstairs and the chapel, in eight directions at two speeds, cover floorboards, stone walls, roofs, fences, grass, paths, trees, furniture, people and shadows. A 60 fps before/after recording is made by TestRecordCameraComparison. Frame pacing is measured at 60, 59.94, 75 and 144 Hz and on Windows |
 | CAMERA | 12. Final visual requirement | Partial | Partially implemented | Measured much steadier, as set out above; whether it now looks solid is the player's eye to judge |
 
+## WBIRTH: World generation and unrestricted birth location: no starting region, births selected from the whole living world, the mother's real location
+
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| WBIRTH | CRITICAL WORLD GENERATION AND UNRESTRICTED BIRTH LOCATION CORRECTION | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| WBIRTH | 1. REMOVE THE CONCEPT OF A STARTING REGION | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| WBIRTH | 2. THE ENTIRE WORLD MUST EXIST BEFORE MY BIRTH | Partial | Partially implemented | Every settlement beyond the valley is now real people, kept day to day: named, of a people, aged by their own people's years, in households, married, with parents, at work, in a house, rooms, a camp or nowhere. They marry, conceive and give birth, die mostly of age, die in the realm's sacks, plagues, droughts and floods, and move as whole families. The realm's own rate still decides each place's size; about 85% of its change is lived by its people, the rest squared off by arrivals or deaths in hard times. Languages, cultures and distant buildings are not yet kept per person (TestTheRealmIsPeople) |
+| WBIRTH | 3. SELECT AN ACTUAL BIRTH FROM THE ENTIRE WORLD | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| WBIRTH | 4. RANDOM DOES NOT MEAN UNIFORM GEOGRAPHICAL COORDINATES | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| WBIRTH | 5. THE MOTHER'S CURRENT LOCATION DETERMINES EVERYTHING | Open | Designed |  |
+| WBIRTH | 6. THERE MUST BE NO GUARANTEED HOUSE | Partial | Partially implemented | Out in the realm, households live in houses, rooms, camps or nowhere, by their place's means. The player isn't born to them yet |
+| WBIRTH | 7. POSSIBLE BIRTH LOCATIONS | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| WBIRTH | Settlements | Open | Designed |  |
+| WBIRTH | Buildings | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| WBIRTH | Wilderness | Open | Designed |  |
+| WBIRTH | Travelling circumstances | Open | Designed |  |
+| WBIRTH | 8. PREGNANT NPCS HAVE INDEPENDENT LIVES | Partial | Partially implemented | A pregnant woman out in the realm stays herself: wherever she is when her time comes (her settlement, or a founding's camp) is where the child is born. Seeking a midwife or changing plans for the birth, not yet (TestTheRealmIsPeople) |
+| WBIRTH | 9. THE PLAYER'S PARENTS MUST NOT BE SELECTED BY OCCUPATION | Open | Designed |  |
+| WBIRTH | 10. YOUR FAMILY MAY BE EXPLORING BEFORE YOU ARE BORN | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| WBIRTH | 11. NO PLAYER-CENTRED GEOGRAPHY | Open | Designed |  |
+| WBIRTH | 12. REMOVE THE VALLEY FROM THE MAIN MENU'S CENTRAL IDENTITY | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| WBIRTH | 13. GLOBAL WORLD STATISTICS | Open | Designed |  |
+| WBIRTH | 14. THE VALLEY CAN STILL EXIST | Partial | Partially implemented | The valley no longer has the realm's only people; it still has the only fully walked-about ones and is still where lives begin |
+| WBIRTH | 15. COMPLETELY DIFFERENT CHILDHOODS ACROSS DIFFERENT WORLDS | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| WBIRTH | 16. ALL PREVIOUS CHILDHOOD REQUIREMENTS REMAIN ACTIVE | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| WBIRTH | 17. GLOBAL SIMULATION MUST SUPPORT EVERY REGION | Open | Designed |  |
+| WBIRTH | 18. DIFFERENT CIVILISATIONS MUST FEEL DIFFERENT | Open | Designed |  |
+| WBIRTH | 19. UNKNOWN GEOGRAPHY | Open | Designed |  |
+| WBIRTH | 20. TECHNICAL CORRECTION | Partial | Partially implemented | Found: lives begin in the valley because it was the only place with individual people; the rest of the realm was counts. Now every settlement holds real people with real pregnancies. Choosing a birth from among them, not yet |
+| WBIRTH | 21. GLOBAL BIRTH REGISTRY | Partial | Partially implemented | Every pregnancy in the realm is kept on the mother: due day, where she is, her household and lodging; each birth is recorded where it happened, in a settlement or a camp, with its kingdom. Choosing the player's birth from these, not yet (TestTheRealmIsPeople) |
+| WBIRTH | 22. NO INVALID BIRTH FALLBACK TO THE VALLEY | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| WBIRTH | 23. SIN WORLD INSPECTION | Partial | Partially implemented | SIN /world: the world's people living, by kingdom, in founding camps, children, expecting; how they're housed; births in settlements and in camps. By settlement, travelling households and teleporting to them, not yet |
+| WBIRTH | 24. MANDATORY GLOBAL BIRTH TESTING | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| WBIRTH | 25. NATURAL DISTRIBUTION TEST | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| WBIRTH | 26. MOVING MOTHER TEST | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| WBIRTH | 27. HOUSELESS FAMILY TEST | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| WBIRTH | 28. DISTANT REGION TEST | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| WBIRTH | 29. SAVE AND LOAD TEST | Partial | Partially implemented | Three slots, versioned JSON, atomic writes, backup recovery |
+| WBIRTH | 30. MAIN MENU ACCEPTANCE TEST | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+
 ## NOPLOT: No Predetermined Life: emergent childhoods, changing family circumstances, survival, adoption, disappearances, no plot armour
 
 | § | Requirement | Status | Level | Notes |
@@ -5012,7 +5052,7 @@ By level: Designed 1773, Partially implemented 1927, Functional 242, Tested 377.
 | | **VOLUME I — REMOVE PLAYER PLOT ARMOUR** | | | |
 | NOPLOT | 1. The player is another individual | Partial | Partially implemented | Orphaned as a child you're treated as any villager's child: taken in only if someone real will, and otherwise left waiting, with your needs going on as they do. Kidnapping, captivity and rescue of children are not yet in (TestYouCanBeOrphaned, TestChildrenAreTakenIn) |
 | NOPLOT | 2. No guaranteed survival until adulthood | Partial | Partially implemented | Survival needs (hunger, thirst, energy, hygiene), heat |
-| NOPLOT | 3. No guaranteed rescue | Open | Designed |  |
+| NOPLOT | 3. No guaranteed rescue | Done | Tested | Nobody rescues a child they don't know about: only kin, people who've heard of the parents' death (word reaches friends and spreads as gossip), near neighbours, or a chapel the news reached can take a child in; a family dying out past the woods with no friends or kin may leave a child nobody finds (TestYouCanBeOrphaned) |
 | NOPLOT | 4. No guaranteed replacement parents | Done | Tested | Nobody is generated to adopt you. Kin with a home are asked first; otherwise only an existing household that would (generous by nature, or knowing the child, with room among its own children). If nobody would, nobody does, and it's asked again each day as things change (TestYouCanBeOrphaned, TestChildrenAreTakenIn) |
 | NOPLOT | 5. No predetermined tragedy | Open | Designed |  |
 | | **VOLUME II — CHANGING FAMILY CIRCUMSTANCES** | | | |
@@ -5051,7 +5091,7 @@ By level: Designed 1773, Partially implemented 1927, Functional 242, Tested 377.
 | NOPLOT | 35. A child can become genuinely alone | Partial | Partially implemented | A child can be left with nobody: both parents dead, nobody grown at home, nobody willing; or given up by a mother alone at the end of her means (TestYouCanBeOrphaned, TestAChildGivenUp). Disaster, displacement and journeys parting children from family, not yet |
 | NOPLOT | 36. Age determines independence | Open | Designed |  |
 | NOPLOT | 37. Biological needs continue | Partial | Partially implemented | Survival needs (hunger, thirst, energy, hygiene), heat |
-| NOPLOT | 38. Discovery is uncertain | Open | Designed |  |
+| NOPLOT | 38. Discovery is uncertain | Partial | Partially implemented | Discovery depends on who knows: word of a death, neighbours within earshot, kin; a remote household may go unvisited (TestYouCanBeOrphaned). Travellers happening on a lost child, not yet |
 | NOPLOT | 39. Death remains possible | Open | Designed |  |
 | NOPLOT | 40. No artificial cruelty | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | | **VOLUME VI — CHILDHOOD IN EXTREMELY DIFFERENT ENVIRONMENTS** | | | |

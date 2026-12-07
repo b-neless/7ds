@@ -37,6 +37,9 @@ func init() {
 	reg("Life", "childhood", "childhood", "The valley's children: how many at each age, cared for, at lessons, orphaned; births and infant deaths on record.", false, func(c *sinCtx, a []string) (string, error) {
 		return c.w.childhoodStats(), nil
 	})
+	reg("Life", "world", "world", "The world's people: how many living, by kingdom, in founding camps, children, expecting; how they're housed; births in settlements and in camps (world_folk.go).", false, func(c *sinCtx, a []string) (string, error) {
+		return c.w.worldCensus(), nil
+	})
 	reg("Life", "missing", "missing", "Everyone missing or taken for dead, what their families know, and the truth (missing.go); children taken in or minded, and by whom.", false, func(c *sinCtx, a []string) (string, error) {
 		return c.w.missingDirectory(), nil
 	})

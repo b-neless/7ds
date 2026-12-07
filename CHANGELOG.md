@@ -2,7 +2,17 @@
 
 ## 0.3.0-pre — the living realm
 
+The realm is people (new, in progress)
+- Why every life began in the valley: it was the only place with individual people. Everywhere else was a count. Now every settlement in the realm is its people, about 47,000 of them. Each is named, of one of the world's peoples, aged by that people's own years, and part of a household. They live in a house, in rooms, in a founding's camp, or with no roof of their own, as their place's means allow.
+- They marry within their people and never close kin. Married women conceive and give birth eight days later, wherever they then are: in their settlement, or in the camp of a new settlement their family has set out to found. Each birth is recorded where it happened.
+- The realm's own rate still decides how each place grows or shrinks, so the realm behaves exactly as before. Its people live that rate: in twenty years about 37,000 births, 25,000 deaths of age, and deaths in its sacks, droughts, floods and plagues. Families move as whole households: from a worked-out mine, to a founding's camp, home again when the founding fails, or away from an unjust elder. About 15% of the change is squared off at the day's end, by arrivals from beyond the realm's roads or deaths in hard times.
+- SIN /world shows the world's people by kingdom, in camps, children, expecting, how they're housed, and births in settlements and camps.
+- They're kept compactly, and stored compressed in the save (about 1 MB more).
+- Not yet: being born to one of them. That's the next step: your birth chosen from all the world's real pregnancies, wherever the mother is.
+- The requirements register now counts numbered top-level sections too. 178 requirements in four earlier documents (LR2, LEGENDS, SIN1, SIN2) had been missed and are now listed.
+
 Families over the years (new)
+- A child left with nobody is found only by someone who'd actually know: kin, people who've heard of the parents' death (word reaches their friends and spreads as gossip), near neighbours, or the chapel if the news reached it. A family dying out past the woods, with no friends or kin, may leave a child nobody finds.
 - Raised by someone other than your birth parents, you don't simply know why. From about eight you can ask, and only people who really know can tell you: your birth mother or father, whoever took you in, or your birth family's kin. If you were left at the chapel door, the priest knows only that.
 - A child someone took in and raised inherits from them, if they had no husband, wife or children of their own.
 - A child can be taken, rarely, and only by a real person in real straits: someone hard by nature, poor a whole year, with no children of their own and a house to keep a child out of sight. They might take a child of three to twelve, out alone, from a family with coin. Nothing graphic happens; the child is simply kept from home. The family misses them by nightfall and the warden searches. What follows isn't settled: the warden may find them, the family may pay what's asked, the taker may relent, or may leave the valley with the child. It can happen to you, and if it does, you can slip out while your taker sleeps.

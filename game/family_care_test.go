@@ -351,6 +351,18 @@ func TestYouCanBeOrphaned(t *testing.T) {
 	}
 	nb.NPC.Tr.Generous = 1
 	nb.NPC.R(p.ID).Aff, nb.NPC.R(p.ID).Fam = 40, 40
+	if !w.knowsChildAlone(nb, p) {
+		// willing, but they haven't heard: nobody comes (§3, §38)
+		w.fosterDay(alive())
+		if p.P.Guardian != 0 {
+			t.Fatal("taken in by someone who didn't know")
+		}
+		for _, ev := range w.Events {
+			if ev.Kind == EvDeath && (ev.Victim == birth[0] || ev.Victim == birth[1]) {
+				nb.NPC.Knows[ev.ID] = true // word reaches them
+			}
+		}
+	}
 	w.fosterDay(alive())
 	if p.P.Guardian != nb.ID {
 		t.Fatalf("not taken in by the neighbour who'd have you: guardian %d", p.P.Guardian)

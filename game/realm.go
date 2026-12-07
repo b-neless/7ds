@@ -143,9 +143,13 @@ type News struct {
 }
 
 type Realm struct {
-	WorksSet    bool `json:",omitempty"` // settlements' sanitation set (older saves: not yet)
-	FerriesSet  bool `json:",omitempty"` // the ferry crossings laid out (ferries.go)
-	SendingsSet bool `json:",omitempty"` // the mages' sendings between capitals
+	FolkSet     bool               `json:",omitempty"` // its people made (world_folk.go)
+	FolkOwed    map[string]float64 `json:",omitempty"` // births a place's rate called for that its couples haven't yet had
+	FolkArrived int                `json:",omitempty"` // people who came from beyond the realm's roads to make up a count
+	Births      []*BirthRecord     `json:",omitempty"` // births out in the realm, where they happened
+	WorksSet    bool               `json:",omitempty"` // settlements' sanitation set (older saves: not yet)
+	FerriesSet  bool               `json:",omitempty"` // the ferry crossings laid out (ferries.go)
+	SendingsSet bool               `json:",omitempty"` // the mages' sendings between capitals
 	W, H        int
 	Biome       []uint8
 	Kingdoms    []*Kingdom
@@ -649,6 +653,13 @@ func (w *World) realmDayAt(day int) {
 	}
 	rng := w.realmRand(day)
 	w.realmToday = day
+	idx := w.folkToday(day)
+	w.seedFolk(idx)                                   // its people, once (world_folk.go)
+	w.folkBirthsDue(idx)                              // babies born today, wherever their mothers are
+	defer w.folkReconcile(idx, w.realmRand(day*13+9)) // counts made people at the day's end
+	if (idx%DaysPerYear+DaysPerYear)%DaysPerYear == 0 {
+		defer w.folkPrune(idx) // yearly
+	}
 	yearDays := float64(DaysPerYear)
 	w.arenaDay(day, w.realmRand(day*7+3))
 	w.econDay(day, w.realmRand(day*11+5))
@@ -870,7 +881,15 @@ func (w *World) realmDayAt(day int) {
 		}
 		old := s.Pop
 		growth = landPressure(float64(s.Pop), w.landCapacity(s), growth) // what its country can feed (realm_land.go)
-		s.Pop = max(0, int(math.Round(float64(s.Pop)*(1+growth)+rng.FRange(-0.4, 0.6))))
+		next := max(0, int(math.Round(float64(s.Pop)*(1+growth)+rng.FRange(-0.4, 0.6))))
+		if r.FolkSet && !s.Home {
+			// its people live the day: marriages, conceptions, births and
+			// deaths at the place's own rate, by their own chances (so the
+			// realm's go on as they were); what's left over is squared at
+			// the day's end (world_folk.go)
+			w.folkNatural(s, growth, w.folkToday(day), w.realmRand(day*29+7+si*131))
+		}
+		s.Pop = next
 		switch {
 		case s.Kind == "hamlet" && s.Pop > 120:
 			s.Kind = "village"

@@ -245,6 +245,35 @@ func (w *World) loadEco(s *EcoSave) {
 	w.attachEco()
 }
 
+// packFolk / unpackFolk: the realm's people, the same way (world_folk.go).
+func packFolk(f []*Folk) ([]byte, error) {
+	var buf bytes.Buffer
+	zw := gzip.NewWriter(&buf)
+	if err := json.NewEncoder(zw).Encode(f); err != nil {
+		return nil, err
+	}
+	if err := zw.Close(); err != nil {
+		return nil, err
+	}
+	return buf.Bytes(), nil
+}
+
+func unpackFolk(z []byte) ([]*Folk, error) {
+	zr, err := gzip.NewReader(bytes.NewReader(z))
+	if err != nil {
+		return nil, fmt.Errorf("the realm's people: %w", err)
+	}
+	b, err := io.ReadAll(zr)
+	if err != nil {
+		return nil, fmt.Errorf("the realm's people: %w", err)
+	}
+	var f []*Folk
+	if err := json.Unmarshal(b, &f); err != nil {
+		return nil, fmt.Errorf("the realm's people: %w", err)
+	}
+	return f, nil
+}
+
 // packEco / ecoData: the animals go into a save gzipped (thousands of
 // records); a damaged blob is an error, never a quietly empty country.
 func packEco(s *EcoSave) ([]byte, error) {

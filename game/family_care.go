@@ -34,7 +34,7 @@ func (w *World) fosterDay(alive []*Actor) {
 		}
 		g := w.fosterer(c, alive)
 		if g == nil {
-			g = w.chapelKeeper() // the chapel takes in foundlings (giving_up.go)
+			g = w.chapelFor(c) // the chapel takes in foundlings it knows of (giving_up.go)
 		}
 		if g == nil {
 			continue // nobody: tried again tomorrow
@@ -48,7 +48,7 @@ func (w *World) fosterDay(alive []*Actor) {
 		}
 		g := w.fosterer(p, alive)
 		if g == nil {
-			g = w.chapelKeeper()
+			g = w.chapelFor(p)
 		}
 		if g != nil {
 			w.takeInPlayer(g)
@@ -179,6 +179,12 @@ func (w *World) kinToRaise(c *Actor) []*Actor {
 // knows the child or is generous by nature, with room among its own
 // children. Nobody is made up for it, and if nobody will, nobody does.
 func (w *World) fosterer(c *Actor, alive []*Actor) *Actor {
+	return w.carerFor(c, alive, false)
+}
+
+// carerFor: as fosterer; asked says a parent is asking them directly (a
+// minder while they're away), so they needn't have heard anything.
+func (w *World) carerFor(c *Actor, alive []*Actor, asked bool) *Actor {
 	for _, k := range w.kinToRaise(c) {
 		if k.NPC.Home != nil && k.NPC.Home.Kind != BTavern {
 			return k
@@ -190,6 +196,9 @@ func (w *World) fosterer(c *Actor, alive []*Actor) *Actor {
 		n := a.NPC
 		if n == nil || a == c || n.Home == nil || n.Home.Kind == BTavern || n.Jailed || n.Away != "" || w.AgeOf(a) < adultAge(raceOf(a))+4 || w.AgeOf(a)/lifespan(raceOf(a)) > 0.85 {
 			continue
+		}
+		if !asked && !w.knowsChildAlone(a, c) {
+			continue // nobody can help a child they don't know about (§38)
 		}
 		kids := 0
 		for _, r := range n.Home.Residents {
@@ -548,4 +557,30 @@ func (w *World) carryOver(o *Object, to *Building) {
 	o.Y = float64((ty + 1) * TS)
 	o.Bld = to.ID
 	w.ShowObject(o)
+}
+
+// knowsChildAlone (NO PREDETERMINED LIFE §3, §38): whether someone would
+// know a child has nobody: they've heard one of the child's parents died
+// (word of a death reaches friends first, then spreads as gossip), or they
+// live near enough to hear the child or notice the house gone quiet. Kin
+// are told, and needn't pass this. A family dying out past the woods, with
+// no friends and no kin, may leave a child nobody knows about.
+func (w *World) knowsChildAlone(a, c *Actor) bool {
+	parents := w.parentIDs(c)
+	for _, ev := range w.Events {
+		if ev.Kind == EvDeath && a.NPC.Knows[ev.ID] {
+			for _, pid := range parents {
+				if pid != 0 && ev.Victim == pid {
+					return true
+				}
+			}
+		}
+	}
+	home := w.homeOfChild(c)
+	if home == nil || a.NPC.Home == nil || home.Map != a.NPC.Home.Map {
+		return false
+	}
+	hx, hy := home.Center()
+	ax, ay := a.NPC.Home.Center()
+	return math.Hypot(hx-ax, hy-ay) < 15*TS
 }

@@ -60,6 +60,8 @@ Environment:
 | You can be taken: the same chance if you're out alone; pulled back in at the door while your taker is awake and near; you slip out while they sleep | `TestYouCanBeTaken` | **Passed** |
 | Asking where you came from: given up at the chapel door as a baby, you can't ask until about eight; a stranger can't say; the priest knows only the door; your mother tells you | `TestAskingWhereYouCameFrom` | **Passed** |
 | A ward inherits: a woman with no husband or children who raised a child leaves her house to that child | `TestWardsInherit` | **Passed** |
+| The realm is people: every settlement's count is its living people, before and after three years; people are born out in the realm to mothers on record, each birth with its place; a family moves whole; settlers on a founding camp; the people survive a save | `TestTheRealmIsPeople` | **Passed** |
+| The realm's size, people or counts: the same world over 150 years gives the same populations as before (46,615 → 44,985 → 46,692 → 47,649); over 20 years 37,240 births, 25,137 deaths of age, 6,321 arrivals and 4,009 hard-times deaths squared off | measurement | **Measured** |
 | One seed, one world for a fortnight: two worlds of the same seed, compared every day for fourteen days, match in every person's place, health, coins and belongings and every shop's stock | `TestOneSeedOneFortnight` | **Passed** |
 
 ## Camera and rendering stability (CAMERA)

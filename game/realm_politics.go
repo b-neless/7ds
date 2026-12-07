@@ -498,6 +498,7 @@ func (w *World) foundingsDay(day int, rng *e.Rand) {
 			if from != nil && from.Pop > 60 && rng.Chance(0.15) {
 				from.Pop -= familySize
 				f.Settlers += 1
+				w.folkMove(from.Name, f.Name, familySize) // to the founding's camp (world_folk.go)
 			}
 		}
 		f.Progress += rate
@@ -537,6 +538,7 @@ func (w *World) foundingsDay(day int, rng *e.Rand) {
 			if from := r.S(k.Capital); from != nil {
 				f.Settlers = min(f.Settlers, max(0, (from.Pop-60)/familySize))
 				from.Pop -= f.Settlers * familySize
+				w.folkMove(from.Name, f.Name, f.Settlers*familySize)
 			}
 			if f.Settlers < 2 {
 				break // no one to spare
@@ -580,6 +582,7 @@ func (w *World) completeFounding(f *Founding, day int) {
 	// its people: the families who came, and the children born to them in
 	// the years of building
 	years := max(0, day-f.Began) / DaysPerYear
+	w.folkSettled(f.Name) // the camp's families under roofs now (world_folk.go)
 	s := &Settlement{Name: f.Name, Kingdom: f.Kingdom, Kind: "hamlet", Pop: f.Settlers*familySize + min(f.Settlers*2, years*f.Settlers/2), Prosper: 45, X: f.X, Y: f.Y, Biome: int(r.at(f.X, f.Y)),
 		Founder: f.Founder, FoundedDay: day, Known: f.Player}
 	if f.Player {
@@ -605,6 +608,7 @@ func (w *World) failFounding(f *Founding, day int, why string) {
 	f.Fate, f.Ended = "failed", day
 	if from := w.Realm.S(f.From); from != nil && !from.Abandoned {
 		from.Pop += f.Settlers * familySize // the families go home
+		w.folkMove(f.Name, from.Name, 1<<30)
 	}
 	w.realmNews(day, w.Realm.S(f.From), 0.2, HDisaster, fmt.Sprintf("The founding of %s came to nothing: %s.", f.Name, why))
 	if f.Player && w.Player != nil {
