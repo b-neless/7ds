@@ -97,3 +97,101 @@ func (w *World) wakeLesson(p *Actor) string {
 	}
 	return fmt.Sprintf("Breathe. Look for it under everything else... There, a flicker. Not yet. (%d of %d lessons.)", pd.WakeLessons, need)
 }
+
+// magicLesson: one of Mira's paid lessons (waking a sleeping gift, then
+// mastery).
+func (w *World) magicLesson(npc, p *Actor, r *Rel) string {
+	if p.P.Gift == giftNone {
+		return "I'm sorry. There's nothing there to wake. Some are born without it, and they're none the worse for it."
+	}
+	if p.Coins < 20 {
+		return "Lessons are twenty coins. Books don't buy themselves."
+	}
+	if p.P.Codex[fmt.Sprintf("lesson:%d", w.Day())] {
+		return "One lesson a day. Your mind needs time to settle."
+	}
+	p.Coins -= 20
+	npc.Coins += 20
+	p.P.Codex[fmt.Sprintf("lesson:%d", w.Day())] = true
+	if !p.P.awake() {
+		return w.wakeLesson(p)
+	}
+	w.Grow(p, "arcana", 2, 0)
+	w.Grow(p, "mastery", 5, 0)
+	r.Aff += 3
+	return "Close your eyes. Feel the " + AffNames[p.P.Aff] + " the way you feel your own heartbeat... Good. (+Arcana, +mastery)"
+}
+
+// assessMagic: someone who knows the threads looks for one in you (BIRTH
+// §139). Mira can feel a gift and which thread it runs in; she can't
+// measure how deep it goes, and she can miss a faint one, as any teacher
+// might. A strong gift she can't miss. What she finds is all you learn.
+func (w *World) assessMagic(npc, p *Actor) string {
+	pd := p.P
+	if w.ageYears(p) < 4*growScale(p) {
+		return "Bring them back when they're old enough to sit still for it. Four or five, say."
+	}
+	if pd.Codex[fmt.Sprintf("assess:%d", w.dayIndex()/DaysPerSeason)] {
+		return "I looked this season. It won't have changed since. Come back next season if you like."
+	}
+	pd.Codex[fmt.Sprintf("assess:%d", w.dayIndex()/DaysPerSeason)] = true
+	found := pd.Gift == giftStrong || pd.Gift == giftModest
+	if pd.Gift == giftFaint {
+		// a thread that faint she finds about half the times she looks
+		found = hash01(fmt.Sprintf("assess:%d:%d", p.ID, w.dayIndex()/DaysPerSeason)) < 0.5
+	}
+	if !found {
+		pd.Codex["assessed-none"] = true
+		if pd.Gift == giftFaint {
+			return "*holds your hands a long while* ...I can't find anything. That isn't always the end of it. Some threads are too faint to feel."
+		}
+		return "*holds your hands a long while* No. There's nothing I can find. Most people have none, and live full lives without it."
+	}
+	pd.MagicKnown = true
+	delete(pd.Codex, "assessed-none")
+	w.Emit(p.Map, PStar, p.X, p.Y-16, 6, 14, AffColor[pd.Aff])
+	w.Toast(fmt.Sprintf("Mira felt a gift in you: the %s.", AffNames[pd.Aff]), AffColor[pd.Aff])
+	for _, id := range pd.Parents {
+		if par := w.actorByID(id); par != nil && par.NPC != nil && !par.NPC.Dead {
+			par.NPC.Remember(w, MemChild, p.ID, 0.6, fmt.Sprintf("heard Mira found the %s in %s, on %s", AffNames[pd.Aff], firstName(p.Name), w.DateString()))
+		}
+	}
+	if pd.awake() {
+		return fmt.Sprintf("*her eyebrows go up* Oh, there's no mistaking it. The %s, and it's awake already. You'll want lessons, or it'll find its own ways out.", AffNames[pd.Aff])
+	}
+	return fmt.Sprintf("*holds your hands a long while* ...There. The %s, I think, asleep. How much of it there is I can't tell you; nobody could. Lessons would wake it.", AffNames[pd.Aff])
+}
+
+// magicSign: a gifted child, once, shows something odd, and someone may
+// notice (BIRTH §137). It proves nothing: only someone who knows the
+// threads can say what it was.
+func (w *World) magicSign(p *Actor) {
+	pd := p.P
+	if !bornInWorld(p) || pd.MagicKnown || pd.Codex["magic-sign"] || pd.Gift != giftStrong && pd.Gift != giftModest {
+		return
+	}
+	age := w.ageYears(p) / growScale(p)
+	at := 4 + 6*hash01(fmt.Sprintf("sign:%d", p.ID)) // sometime between four and ten
+	if age < at {
+		return
+	}
+	pd.Codex["magic-sign"] = true
+	signs := [NumAff]string{
+		"The candle by you flares up tall for a moment, then settles.",
+		"Frost feathers across the cup in your hands, though the room's warm.",
+		"Every door in the house bangs at once, and there's no wind.",
+		"The stones under your hand feel warm, and heavy, and somehow listening.",
+		"Your hair stands up and something snaps, small and bright, at your fingertips.",
+		"For a breath the room is brighter than the window can account for.",
+	}
+	w.Toast(signs[pd.Aff%NumAff], AffColor[pd.Aff])
+	for _, id := range pd.Parents {
+		par := w.actorByID(id)
+		if par == nil || par.NPC == nil || par.NPC.Dead || par.Map != p.Map || dist(par.X, par.Y, p.X, p.Y) > 8*TS {
+			continue
+		}
+		par.Say("...Did you see that? Mira at the Archive would know what to make of it.", 4)
+		par.NPC.Remember(w, MemWitnessed, p.ID, 0.4, fmt.Sprintf("saw something odd happen around %s, on %s", firstName(p.Name), w.DateString()))
+		break
+	}
+}

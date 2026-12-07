@@ -102,6 +102,12 @@ func (ec *Eco) clone() *Eco {
 		nr.Near = append([]int(nil), r.Near...)
 		nr.Fish = append([]FishStock(nil), r.Fish...)
 		nr.Birds = append([]BirdStock(nil), r.Birds...)
+		for i := range nr.Birds {
+			if b := nr.Birds[i].Brood; b != nil {
+				nb := *b // each world its own nests: a shared brood let one world's spring change the next's
+				nr.Birds[i].Brood = &nb
+			}
+		}
 		c.Regions = append(c.Regions, &nr)
 	}
 	for _, n := range ec.Nests {

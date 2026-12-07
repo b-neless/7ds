@@ -127,6 +127,9 @@ type SaveData struct {
 	RelicsFound                 []string
 	RelicState                  []*Relic               `json:",omitempty"`
 	Furniture                   []FurnitureSave        `json:",omitempty"`
+	Care                        map[int]*InfantCare    `json:",omitempty"` // infancy.go
+	CareXP                      map[int]float64        `json:",omitempty"`
+	LyingIn                     map[int]int            `json:",omitempty"`
 	Horses                      []HorseSave            `json:",omitempty"`
 	Pets                        []PetSave              `json:",omitempty"`
 	Cases                       []*Case                `json:",omitempty"`
@@ -365,6 +368,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 		}
 	}
 	sd.Furniture = w.saveFurniture()
+	sd.Care, sd.CareXP, sd.LyingIn = w.Care, w.CareXP, w.LyingIn
 	sd.RelicState = w.Relics
 	for _, rl := range w.Relics {
 		if rl.Found {
@@ -707,6 +711,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 		}
 	}
 	w.loadFurniture(sd.Furniture, p)
+	w.Care, w.CareXP, w.LyingIn = sd.Care, sd.CareXP, sd.LyingIn
 	w.loadHorses(sd.Horses)
 	if sd.PetsSaved {
 		w.loadPets(sd.Pets)

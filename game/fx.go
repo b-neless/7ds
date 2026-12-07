@@ -148,6 +148,9 @@ type Particle struct {
 	Col    uint32
 	Size   float64
 	Glow   bool
+	// position at the start of the tick (interp.go)
+	rpx, rpy, rpz float64
+	rpOK          bool
 }
 
 func (w *World) Emit(m *Map, k PKind, x, y, z float64, n int, col uint32) {
@@ -395,17 +398,19 @@ func (w *World) updateFires(dt float64) {
 
 // Projectile is a magic bolt or thrown object.
 type Projectile struct {
-	Map    *Map
-	X, Y   float64
-	VX, VY float64
-	Owner  *Actor
-	Kind   int
-	Dmg    float64
-	Life   float64
-	Radius float64
-	Col    uint32
-	Pierce int
-	hit    map[*Actor]bool
+	Map      *Map
+	X, Y     float64
+	rpx, rpy float64 // at the start of the tick (interp.go)
+	rpOK     bool
+	VX, VY   float64
+	Owner    *Actor
+	Kind     int
+	Dmg      float64
+	Life     float64
+	Radius   float64
+	Col      uint32
+	Pierce   int
+	hit      map[*Actor]bool
 }
 
 // Stimulus is something NPCs can perceive: crimes, fires, monsters, magic.

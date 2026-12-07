@@ -48,6 +48,8 @@ ORDER = [  # (file id, short key, when it was sent) in the order received
     ("e694f22c", "HUMAN", "The Human Experience (individual simulation, emotion, memory, knowledge, conversation, persuasion, family, play)"),
     ("5d34d374", "INTERACT", "The Complete Interactive World (accessibility loops, grief, gatherings, attention, romance, traps, cultures, caves, food, crafting)"),
     ("e11f550d", "LIFE", "The Ultimate Life and Immersion Expansion (hand crafting, emotes, dancing, bodily needs, looting, arenas, tournaments, childhood, time, journals, generations)"),
+    ("18c8f213", "BIRTH", "The Beginning of Life: supreme corrective (natural birth instead of hero creation, genetics, infancy, childhood, parenting, one clock for a whole life)"),
+    ("cae03e2d", "CAMERA", "Urgent camera jitter and rendering quality correction (subpixel camera, render resolution, stable sampling, frame pacing)"),
 ]
 
 CHAT = [  # requests sent as chat messages rather than files
@@ -59,6 +61,8 @@ CHAT = [  # requests sent as chat messages rather than files
     ("CHAT-6", "Unrestricted emergent world habitation: NPCs settle anywhere (hermits, wanderers, refugees, nomads, settlers), build, dig shelters, treehouses, occupy caves, reclaim ruins; survivors of destroyed villages found new and underground communities; isolated families over generations, orphans, adoption, consanguinity with its consequences (non-graphic); every dwelling has a real history; nothing spawned on entry; persistent and simulated off-screen; possible without SIN; no two worlds alike"),
     ("CHAT-7", "Do literally everything said before; never skip anything; all prompts complete"),
     ("CHAT-8", "Permanent world setting restriction, strict medieval fantasy: no industrial, modern, steampunk or futuristic age however many years pass; no electrical technology, firearms, engines, vehicles, electronics; lightning stays magic; magic never disguises modern technology; applies to generation, NPC research, history and all future content"),
+    ("CHAT-9", "The hero creation screen had no button to begin and text stacked on top of each other: fix it"),
+    ("CHAT-10", "A button to check for a new version that updates the game automatically from the public GitHub"),
 ]
 
 def headings(path):

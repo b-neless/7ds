@@ -47,6 +47,9 @@ type Renderer struct {
 	lensK      float64
 	s3         *scene3
 	use3D      bool
+	wlayer     *Img    // the weather, at the art's resolution, over a finer world (render_quality.go)
+	colI       []int32 // light3D's per-column cell and blend, made once a frame
+	colT       []float32
 }
 
 type light struct {
@@ -80,8 +83,8 @@ func (g *Game) updateCamera(dt float64) {
 	}
 	c.Zoom = e.Approach(c.Zoom, c.TZoom, dt*2.5)
 	tx, ty := p.X, p.Y-16
-	tx += p.AimX * 26
-	ty += p.AimY * 18
+	tx += p.AimX*26 + g.lookX
+	ty += p.AimY*18 + g.lookY
 	if b := g.playerBuilding(); b != nil && !p.Map.Indoor && b.Map == p.Map {
 		tx, ty = roomFraming(b, tx, ty, c.Zoom)
 	}
@@ -89,7 +92,9 @@ func (g *Game) updateCamera(dt float64) {
 		c.X, c.Y = tx, ty
 		c.init = true
 	}
-	k := 1 - math.Exp(-dt*5)
+	// a short ease (an eighth of a second) so the view follows closely
+	// without jolting: no long elastic lag behind a runner or rider
+	k := 1 - math.Exp(-dt*8)
 	c.X += (tx - c.X) * k
 	c.Y += (ty - c.Y) * k
 	vw, vh := float64(ScreenW)/c.Zoom, float64(ScreenH)/c.Zoom
@@ -724,7 +729,7 @@ func (g *Game) drawCarried(view *Img, a *Actor, vx0, vy0 int) {
 	if c := a.CarryingActor; c != nil && c.Cuddled {
 		var img *Img
 		if c.Sheet != nil {
-			img = halfImg(c.Sheet.Frame(AnIdle, DirDown, 0, HNone), false)
+			img = g.W.heldImg(c, func() *Img { return halfImg(c.Sheet.Frame(AnIdle, DirDown, 0, HNone), false) })
 		} else if f := g.actorFrame(c); f != nil {
 			img = halfImg(f, false)
 		}
@@ -1059,15 +1064,18 @@ func (g *Game) applyLighting(view *Img, m *Map, vx0, vy0 int) {
 	}
 }
 
-func (g *Game) drawWeather(view *Img, m *Map) {
+// drawWeather: rain, snow and fog over the view; whether it drew any.
+func (g *Game) drawWeather(view *Img, m *Map) bool {
 	w := g.W
 	if m.Indoor || m.Under {
-		return
+		return false
 	}
+	drew := false
 	pb := g.playerBuilding()
 	rain := w.Weather.Rain
 	snowing := w.Weather.Snow > 0.02
 	if rain > 0.02 && !snowing {
+		drew = true
 		n := int(rain * 110)
 		if pb != nil {
 			n /= 6
@@ -1092,6 +1100,7 @@ func (g *Game) drawWeather(view *Img, m *Map) {
 		}
 	}
 	if snowing {
+		drew = true
 		n := int(w.Weather.Snow * 140)
 		if pb != nil {
 			n /= 6
@@ -1110,6 +1119,7 @@ func (g *Game) drawWeather(view *Img, m *Map) {
 		}
 	}
 	if w.Weather.Fog > 0.05 {
+		drew = true
 		f := w.Weather.Fog
 		const bs = 4
 		for y := 0; y < view.H; y += bs {
@@ -1120,6 +1130,7 @@ func (g *Game) drawWeather(view *Img, m *Map) {
 			}
 		}
 	}
+	return drew
 }
 
 // present scales the view into the framebuffer through the camera lens.

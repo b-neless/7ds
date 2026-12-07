@@ -15,9 +15,7 @@ import (
 
 // lbDraw: depth-tested pixels for one bird.
 type lbDraw struct {
-	view *e.Image
-	z    []float32
-	w    int
+	pen  e.Pen // art pixels on the scene, at the bird's true position
 	inv  float32
 	x, y int
 	f    int // facing: 1 right, -1 left
@@ -25,13 +23,10 @@ type lbDraw struct {
 
 func (d *lbDraw) set(dx, dy int, c uint32) {
 	x, y := d.x+dx*d.f, d.y+dy
-	if x < 0 || y < 0 || x >= d.view.W || y >= d.view.H {
-		return
+	if d.pen.Behind(x, y, d.inv, 1.06) {
+		return // something nearer is in the way (or it's off the picture)
 	}
-	if zb := d.z[y*d.w+x]; zb > d.inv*1.06 {
-		return // something nearer is in the way
-	}
-	d.view.Set(x, y, c)
+	d.pen.Set(x, y, c)
 }
 
 func (d *lbDraw) row(dx0, dx1, dy int, c uint32) {
@@ -52,10 +47,11 @@ func (g *Game) drawLiveBirds3D(s *scene3, m *Map) {
 			continue
 		}
 		sx, sy, dep := s.cam.Project(fp.X, m.GroundY(fp.X, fp.Y), fp.Y)
-		if sx < -10 || sy < -10 || sx > float64(r.W+10) || sy > float64(r.H+10) {
+		if sx < -10 || sy < -10 || sx > float64(r.LW+10) || sy > float64(r.LH+10) {
 			continue
 		}
-		d := &lbDraw{view: r.Color, z: r.Z, w: r.W, inv: float32(1 / dep), x: int(sx), y: int(sy), f: 1}
+		pn, x, y := r.PenAt(sx, sy)
+		d := &lbDraw{pen: pn, inv: float32(1 / dep), x: x, y: y, f: 1}
 		col := e.Hex(0xd8c088)
 		if fp.Kind == 1 {
 			col = e.Hex(0xe8d8b0)
@@ -68,11 +64,11 @@ func (g *Game) drawLiveBirds3D(s *scene3, m *Map) {
 	}
 	for _, b := range w.LiveBirds {
 		sx, sy, dep := s.cam.Project(b.X, b.H, b.Y)
-		x, y := int(math.Round(sx)), int(math.Round(sy))
-		if x < -16 || y < -16 || x > r.W+16 || y > r.H+16 {
+		pn, x, y := r.PenAt(sx+0.5, sy+0.5) // (rounded to the nearest pixel before)
+		if x < -16 || y < -16 || x > r.LW+16 || y > r.LH+16 {
 			continue
 		}
-		d := &lbDraw{view: r.Color, z: r.Z, w: r.W, inv: float32(1 / dep), x: x, y: y, f: b.Face}
+		d := &lbDraw{pen: pn, inv: float32(1 / dep), x: x, y: y, f: b.Face}
 		if d.f == 0 {
 			d.f = 1
 		}
@@ -82,11 +78,9 @@ func (g *Game) drawLiveBirds3D(s *scene3, m *Map) {
 			if gy := m.GroundY(b.X, b.Y); b.H-gy < 90 {
 				gx, gyy, _ := s.cam.Project(b.X, gy, b.Y)
 				sh := e.WithAlpha(0x10180c, uint8(70-int(b.H-gy)*2/3))
+				spn, px0, py := r.PenAt(gx, gyy)
 				for k := -1 - bd0(b).Size/2; k <= 1+bd0(b).Size/2; k++ {
-					px, py := int(gx)+k, int(gyy)
-					if px >= 0 && py >= 0 && px < r.W && py < r.H {
-						r.Color.Blend(px, py, sh)
-					}
+					spn.Blend(px0+k, py, sh)
 				}
 			}
 		}
@@ -330,8 +324,6 @@ func drawBirdSwimming(d *lbDraw, bd *BirdDef, b *LiveBird) {
 	}
 	x, y := d.x, d.y+1
 	for k := -L / 2; k <= L-L/2; k++ {
-		if x+k >= 0 && x+k < d.view.W && y >= 0 && y < d.view.H {
-			d.view.Blend(x+k, y, ripple)
-		}
+		d.pen.Blend(x+k, y, ripple)
 	}
 }

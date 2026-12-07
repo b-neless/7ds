@@ -93,6 +93,9 @@ func (w *World) ownJournal(a *Actor) *Journal {
 
 // WriteEntry: a line in your journal, dated today.
 func (w *World) WriteEntry(a *Actor, text string) string {
+	if !w.can(a, CapRead) {
+		return w.cantRead(a)
+	}
 	j := w.ownJournal(a)
 	if j == nil {
 		return "You've nothing to write in. A blank journal: Oswin sells them, or bind one at a workbench."

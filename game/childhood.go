@@ -465,6 +465,9 @@ func (g *Game) SitLessons() string {
 	if p.P.Age >= adultAge(p.P.Race) {
 		return "You're a bit old to sit with the children."
 	}
+	if bornInWorld(p) && w.ageYears(p) < 5*growScale(p) {
+		return "Lessons are for children of five and up."
+	}
 	p.P.SchoolDay = w.dayIndex() + 1
 	end := math.Floor(w.Clock/1440)*1440 + 11*60
 	start := w.Clock
@@ -474,6 +477,7 @@ func (g *Game) SitLessons() string {
 			w.learnTongue(p, l, 0.01*hours)
 		}
 		w.Grow(p, "arcana", 0.1*hours, 0)
+		w.learnLetters(p, hours)
 		w.lessonFriends(p)
 		w.hobby("books", hours)
 		w.Toast("Lessons are over. The others spill out into the sun.", 0xe0e0c0)

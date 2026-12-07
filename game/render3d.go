@@ -227,9 +227,15 @@ func (m *Map) GroundY(x, y float64) float64 {
 
 func (g *Game) scene() *scene3 {
 	R := g.R
-	if R.s3 == nil {
-		R.s3 = &scene3{r: e.NewRaster(view3W, view3H), bld: map[*Building]*bmesh{}, trees: map[*Object]*mesh3{}}
+	k := g.worldK()
+	if R.s3 == nil || R.s3.r.K != k {
+		old := R.s3
+		R.s3 = &scene3{r: e.NewRasterK(view3W, view3H, k), bld: map[*Building]*bmesh{}, trees: map[*Object]*mesh3{}}
+		if old != nil {
+			R.s3.bld, R.s3.trees, R.s3.stumps, R.s3.fences = old.bld, old.trees, old.stumps, old.fences
+		}
 	}
+	R.s3.r.Smooth = g.smoothTexels()
 	return R.s3
 }
 
@@ -237,15 +243,7 @@ func (g *Game) scene() *scene3 {
 func (g *Game) DrawWorld3D(fb *Img) {
 	s := g.scene()
 	m, zoom := g.renderScene(s)
-	view := s.r.Color
-	// present: every scene pixel becomes a 2x2 block
-	for y := 0; y < ScreenH; y++ {
-		src := view.Pix[(y/2)*view.W : (y/2)*view.W+view.W]
-		dst := fb.Pix[y*ScreenW : y*ScreenW+ScreenW]
-		for x := range dst {
-			dst[x] = src[x>>1]
-		}
-	}
+	presentWorld(fb, s.r.View(), s.r.K)
 	g.drawOverlays(fb, m, 0, 0, zoom)
 }
 
@@ -256,7 +254,7 @@ func (g *Game) DSView() *Img {
 	main := g.scene()
 	s := &scene3{r: e.NewRaster(256, 192), bld: main.bld, trees: main.trees, fences: main.fences}
 	g.renderScene(s)
-	return s.r.Color
+	return s.r.View()
 }
 
 // renderScene draws the world into a scene's raster (any size).
@@ -279,7 +277,7 @@ func (g *Game) renderScene(s *scene3) (*Map, float64) {
 	tx, tz := c.X+c.sx, c.Y+c.sy+16
 	ty := m.GroundY(p.X, p.Y)
 	focal := camDist / 2 * zoom
-	s.cam.Look(tx, ty, tz, camDist, camPitch, focal, s.r.W, s.r.H)
+	s.cam.Look(tx, ty, tz, camDist, camPitch, focal, s.r.LW, s.r.LH)
 	r := s.r
 	bg := e.Hex(0x0b0a10)
 	if !m.Indoor && !m.Under {
@@ -301,8 +299,8 @@ func (g *Game) renderScene(s *scene3) (*Map, float64) {
 	g.drawActors3D(s, m, x0, z0, x1, z1)
 	g.drawParticles3D(s, m)
 	g.drawLiveBirds3D(s, m)
-	view := r.Color
-	g.drawWeather(view, m)
+	g.drawWeather3D(s, m)
+	view := r.View()
 	g.light3D(s, m)
 	if pb := g.playerBuilding(); pb != nil && pb.Map == m && !m.Indoor {
 		g.roomFocus(s, pb)
@@ -336,10 +334,11 @@ func (g *Game) roomFocus(s *scene3, b *Building) {
 	for i, c := range [n][3]float64{{X0, base + hi, zf - backLip}, {X1, base + hi, zf - backLip}, {X1, base, zf}, {X1, base, Z1}, {X0, base, Z1}, {X0, base, zf}} {
 		px[i], py[i], _ = s.cam.Project(c[0], c[1], c[2])
 	}
-	view := s.r.Color
+	view := s.r.View()
 	dark := e.Hex(0x0b0a10)
+	kf := float64(s.r.K)
 	for y := 0; y < view.H; y++ {
-		fy := float64(y) + 0.5
+		fy := (float64(y) + 0.5) / kf
 		lo, hi := math.Inf(1), math.Inf(-1)
 		for i := 0; i < n; i++ {
 			j := (i + 1) % n
@@ -352,7 +351,7 @@ func (g *Game) roomFocus(s *scene3, b *Building) {
 		}
 		row := view.Pix[y*view.W : (y+1)*view.W]
 		for x := range row {
-			fx := float64(x) + 0.5
+			fx := (float64(x) + 0.5) / kf
 			if fx >= lo && fx <= hi {
 				continue
 			}
@@ -365,7 +364,7 @@ func (g *Game) roomFocus(s *scene3, b *Building) {
 func (g *Game) visibleArea(s *scene3, m *Map) (x0, z0, x1, z1 int) {
 	minX, minZ, maxX, maxZ := math.Inf(1), math.Inf(1), math.Inf(-1), math.Inf(-1)
 	for _, py := range []float64{-20, levelH * 1.5} {
-		vw, vh := float64(s.r.W), float64(s.r.H)
+		vw, vh := float64(s.r.LW), float64(s.r.LH)
 		for _, c := range [][2]float64{{0, 0}, {vw, 0}, {0, vh}, {vw, vh}} {
 			x, z, ok := s.cam.Unproject(c[0], c[1], py)
 			if !ok {

@@ -7,7 +7,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 |---|---|---|
 | Single standalone Windows `.exe`, no installer/runtime/zip | Done | Pure Go, no cgo; hand-authored sprites embedded, the rest of the art and all audio generated at startup (~4 MB) |
 | Hand-authored art pipeline | Partial | `assets/*.pxl` + `tools/pxl.py`; authored: walking/standing characters (5 heads, 3 bodies + armour recolour), hats and beards, animals (dog, cat, fox, 10 frames each), trees, hedge, tall grass, ground tiles, wall materials, windows, shutters, doors, roofs. Other poses, props, furniture, water and portraits are still code-drawn (see CHANGELOG) |
-| Offline single-player | Done | No network code at all |
+| Offline single-player | Done | Plays fully offline; the only network use is the optional "Check for updates" on the title screen, and only when pressed |
 | Native window, integer pixel scaling, letterboxing | Done | Win32 + GDI `StretchDIBits` |
 | Windowed / borderless fullscreen, F11 / Alt+Enter | Done | |
 | VSync (DWM) and frame cap 30/60/120/144/unlimited | Done | |
@@ -92,7 +92,7 @@ Status key: **Done** = implemented and exercised by tests or screenshots · **Pa
 | Distinct silhouettes per character | Done | Builds, heights; Stoneborn and giants are larger; ears, horns, tails, wings |
 | 8-direction sprites | Changed | 8-direction movement with 4-direction sprites (DS-style) |
 | Animated portraits for dialogue | Done | Talking mouth + moods |
-| Character creation: name, race, beginning, body, height, skin, hair, eyes, beard, outfit, colours, headwear, marking, cloak, background, magic | Done | Four beginnings: traveller with a letter, orphan of the chapel, minor noble, returning soldier |
+| Character creation: name, race, beginning, body, height, skin, hair, eyes, beard, outfit, colours, headwear, marking, cloak, background, magic | Done | Four beginnings: traveller with a letter, orphan of the chapel, minor noble, returning soldier || Character creation: name, race, beginning, body, height, skin, hair, eyes, beard, outfit, colours, headwear, marking, cloak, background, magic | Replaced | A new life now begins at a real birth (BIRTH). The old screen is still there for SIN: once SIN is opened, the title offers a new world as someone made by hand |
 | 11 playable races with distinct mechanics | Done | Looks, lifespans, coming of age, magic leanings, stats, passive gifts and one active power each (including Sylph flight and the Cinderkin's infernal form); village attitudes per race |
 
 ## Living NPC simulation (see NPC_SIMULATION.md)

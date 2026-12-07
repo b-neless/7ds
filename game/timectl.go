@@ -339,6 +339,19 @@ func (g *Game) fastForward(dt float64) {
 func (w *World) routineWhyNot(k string) string {
 	p := w.Player
 	child := p.P.Age < 13
+	if bornInWorld(p) {
+		// what a young life can keep at depends on what it can do (BIRTH §130)
+		switch {
+		case !w.can(p, CapWalk):
+			return "too young"
+		case k == "lessons" && w.ageYears(p) < 5*growScale(p):
+			return "not old enough for lessons yet"
+		case k == "study" && !w.can(p, CapRead):
+			return "you can't read yet"
+		case (k == "fish" || k == "garden" || k == "stall") && !w.can(p, CapTools):
+			return "too young"
+		}
+	}
 	switch k {
 	case "train":
 		if child {

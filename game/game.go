@@ -16,6 +16,14 @@ const (
 
 // Game is the whole application: menus, the running world and the UI.
 type Game struct {
+	// RenderAlpha: how far between the last two ticks the frame being
+	// drawn falls (0..1), set by the platform from its clock; Interp says
+	// it's doing so. Without it frames show the latest tick (interp.go).
+	RenderAlpha          float64
+	Interp               bool
+	camPrev              Camera // the camera as the tick began (interp.go)
+	frames               frameLog
+	camPrevOK            bool
 	FastMult             int // world speed while you play (1, 2 or 4)
 	histYears            int // how long the realm runs before a new game
 	routine              *Routine
@@ -54,6 +62,7 @@ type Game struct {
 	FPS                  float64
 	Slot                 int
 	interact             *Interactable
+	lookX, lookY         float64 // a baby looking about from where they're held (infant_play.go)
 	fishT                float64
 	fight                *fishFight // a bite to strike, or a fish on the line (fight.go)
 	koT                  float64
@@ -183,6 +192,7 @@ func (g *Game) WantsQuit() bool { return g.Quit }
 // Update runs one fixed 1/60 s tick.
 func (g *Game) Update() {
 	dt := 1.0 / 60
+	g.snapshotMotion() // where everything was, for frames drawn before the next tick
 	g.Time += dt
 	in := g.In
 	if g.W != nil {
@@ -429,6 +439,11 @@ func (w *World) Step(dt float64) {
 		w.meetingsTick()
 		w.pilgrimTick()
 		w.cuddleTick()
+		w.careTick() // little ones' needs, crying and who comes (infancy.go)
+		w.hearingTick()
+		if int(w.Clock)%10 == 0 {
+			w.minderCheck()
+		}
 		w.hawkMinute()
 		if int(w.Clock)%60 == 0 {
 			w.birdFoodTick()
@@ -561,6 +576,10 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		if a.KOT <= 0 && g.skipTo == 0 {
 			g.recoverFromKO()
 		}
+		return
+	}
+	if w.infantPlayer() {
+		g.updateInfant(dt, modal) // a baby's own actions (infant_play.go)
 		return
 	}
 	w.applyKnockback(a, dt)
@@ -1150,6 +1169,10 @@ func (g *Game) UseItem(id ItemID) {
 		return
 	}
 	it := Items[id]
+	if textItem(id) && !w.can(a, CapRead) {
+		w.Toast(w.cantRead(a), 0xc8c0b0) // letters are learned (BIRTH §92)
+		return
+	}
 	switch {
 	case id == ITreasureMap:
 		w.Toast(w.ReadTreasureMap(a), 0xf0e0b0)
@@ -1361,6 +1384,7 @@ func (g *Game) recoverFromKO() {
 
 // Draw renders the current frame.
 func (g *Game) Draw(fb *Img) {
+	defer g.beginLerp()() // positions as they are at this moment, between ticks
 	bigText = g.Set != nil && g.Set.TextScale >= 2
 	switch g.State {
 	case StTitle:

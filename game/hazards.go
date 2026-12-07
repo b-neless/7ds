@@ -340,14 +340,12 @@ func (g *Game) drawMires3D(s *scene3, m *Map) {
 			ex, _, _ := s.cam.Project(x+TS*0.62, gy, y)
 			_, ey, _ := s.cam.Project(x, gy, y+TS*0.5)
 			rx, ry := math.Abs(ex-cx), math.Abs(ey-cy)
-			ix, iy := int(cx), int(cy)
-			if ix < -20 || iy < -20 || ix > r.W+20 || iy > r.H+20 {
+			pn, ix, iy := r.PenAt(cx, cy) // art pixels, at the patch's true place
+			if ix < -20 || iy < -20 || ix > r.LW+20 || iy > r.LH+20 {
 				continue
 			}
-			if ix >= 0 && iy >= 0 && ix < r.W && iy < r.H {
-				if z := r.Z[iy*r.W+ix]; z > float32(1/d)*1.04 {
-					continue
-				}
+			if ix >= 0 && iy >= 0 && ix < r.LW && iy < r.LH && pn.Behind(ix, iy, float32(1/d), 1.04) {
+				continue
 			}
 			for yy := -int(ry); yy <= int(ry); yy++ {
 				for xx := -int(rx); xx <= int(rx); xx++ {
@@ -362,14 +360,14 @@ func (g *Game) drawMires3D(s *scene3, m *Map) {
 					if e.Hash2(t[0]*31+xx, t[1]*17+yy, 7)%23 == 0 {
 						c = e.Hex(0x7a6a50) // a wet gleam
 					}
-					r.Color.Set(ix+xx, iy+yy, c)
+					pn.Set(ix+xx, iy+yy, c)
 				}
 			}
 			// a bubble, now and then
 			if bt := math.Mod(g.Time*0.6+float64(t[0]*7+t[1]*3)*0.37, 3); bt < 0.4 {
 				bx := ix + int(e.Hash2(t[0], t[1], 3)%uint32(max(1, int(rx))))
-				r.Color.Set(bx, iy-1, e.Hex(0x8a7a60))
-				r.Color.Set(bx+1, iy-1, e.Hex(0x8a7a60))
+				pn.Set(bx, iy-1, e.Hex(0x8a7a60))
+				pn.Set(bx+1, iy-1, e.Hex(0x8a7a60))
 			}
 		}
 		// the post

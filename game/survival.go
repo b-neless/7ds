@@ -37,6 +37,9 @@ func (w *World) updatePlayerNeeds(a *Actor, dm float64) {
 	if p == nil || w.Admin.On(CheatNoNeeds) {
 		return
 	}
+	if w.careAge(a) {
+		return // a little one's needs are their carers' to meet (infancy.go)
+	}
 	r := survivalRate[min(max(w.Survival, 0), 3)]
 	if r == 0 {
 		return

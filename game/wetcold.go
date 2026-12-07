@@ -307,7 +307,7 @@ func (w *World) updateBreath(dt float64) {
 }
 
 // drawBreath draws one puff (shared by both views).
-func drawBreath(view *Img, x, y int, pt *Particle) {
+func drawBreath(view e.Canvas, x, y int, pt *Particle) {
 	a := pt.Life / pt.Max
 	r := int(pt.Size / 2)
 	// a soft grey edge so it shows against snow, white inside, two lobes

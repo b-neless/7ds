@@ -397,6 +397,7 @@ const (
 	ORemains
 	OGroundSeat
 	OItem
+	OCradle // a baby's cradle (cradle.go)
 	NumObjKinds
 )
 
@@ -588,6 +589,11 @@ type World struct {
 	Censuses       []*Census    // the valley counted, by year
 	prehist        bool
 	prehistDay     int
+	prehistStart   int
+	Care           map[int]*InfantCare // every little one's needs and carers (infancy.go)
+	CareXP         map[int]float64     // how practised each carer is
+	LyingIn        map[int]int         // mothers resting after a birth, until the day
+	heard          map[int]string      // the last line each person said near a baby (infant_play.go)
 	tspots         map[string][]pt
 	DayOffset      int // calendar day the game started on
 	History        []*HistEntry

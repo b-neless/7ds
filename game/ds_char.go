@@ -39,7 +39,10 @@ func chibiMetrics(l *Look) cmetrics {
 		m.legH = 6
 		m.torsoH = 7
 	}
-	if l.Child {
+	if l.Baby == 3 {
+		// a toddler: a big round head on a short, small body
+		m.headW, m.headH, m.torsoW, m.torsoH, m.legH = 12, 11, 6, 4, 2
+	} else if l.Child {
 		switch l.Grow {
 		case 1: // little: a big head on a small body
 			m.headW, m.headH, m.torsoW, m.torsoH, m.legH = 13, 12, 7, 5, 2

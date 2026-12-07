@@ -655,27 +655,11 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 		if has {
 			add("Donate finds to the Archive", func() string { return w.DonateFinds(npc) })
 		}
-		add("Magic lesson (20)", func() string {
-			if p.P.Gift == giftNone {
-				return "I'm sorry. There's nothing there to wake. Some are born without it, and they're none the worse for it."
-			}
-			if p.Coins < 20 {
-				return "Lessons are twenty coins. Books don't buy themselves."
-			}
-			if p.P.Codex[fmt.Sprintf("lesson:%d", w.Day())] {
-				return "One lesson a day. Your mind needs time to settle."
-			}
-			p.Coins -= 20
-			npc.Coins += 20
-			p.P.Codex[fmt.Sprintf("lesson:%d", w.Day())] = true
-			if !p.P.awake() {
-				return w.wakeLesson(p)
-			}
-			w.Grow(p, "arcana", 2, 0)
-			w.Grow(p, "mastery", 5, 0)
-			r.Aff += 3
-			return "Close your eyes. Feel the " + AffNames[p.P.Aff] + " the way you feel your own heartbeat... Good. (+Arcana, +mastery)"
-		})
+		if bornInWorld(p) && !p.P.MagicKnown {
+			add("Ask whether you've any magic in you", func() string { return w.assessMagic(npc, p) })
+		} else {
+			add("Magic lesson (20)", func() string { return w.magicLesson(npc, p, r) })
+		}
 	}
 	if npc.Name == "Brother Aldo" {
 		if i := w.relicWhere("monks"); i >= 0 && w.knowsRelic(i) {

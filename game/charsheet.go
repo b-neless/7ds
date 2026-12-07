@@ -16,7 +16,25 @@ type CharacterMenu struct {
 	picking bool
 	opts    []ItemID
 	psel    int
+	ptop    int // the first choice shown: a long list scrolls
 	t       float64
+}
+
+// popRows: how many choices fit on screen at once.
+const popRows = 16
+
+// popVisible: the choices shown, as a window on the list that keeps the
+// selected one in view.
+func (m *CharacterMenu) popVisible() int {
+	n := min(len(m.opts), popRows)
+	if m.psel < m.ptop {
+		m.ptop = m.psel
+	}
+	if m.psel >= m.ptop+n {
+		m.ptop = m.psel - n + 1
+	}
+	m.ptop = max(0, min(m.ptop, len(m.opts)-n))
+	return n
 }
 
 func (m *CharacterMenu) Name() string { return "character" }
@@ -74,8 +92,13 @@ func (m *CharacterMenu) Update(g *Game) bool {
 		if in.Pressed(e.ADown) {
 			m.psel = (m.psel + 1) % len(m.opts)
 		}
-		for i := range m.opts {
-			if mouseIn(g, 250, m.popY()+6+i*14, 170, 13) {
+		if in.Wheel != 0 && len(m.opts) > popRows {
+			m.psel = max(0, min(len(m.opts)-1, m.psel-in.Wheel))
+		}
+		n := m.popVisible()
+		for r := 0; r < n; r++ {
+			i := m.ptop + r
+			if mouseIn(g, 250, m.popY()+6+r*14, 170, 13) {
 				if in.MouseMoved {
 					m.psel = i
 				}
@@ -134,9 +157,10 @@ func (m *CharacterMenu) Update(g *Game) bool {
 
 // popY places the choice list just under the slot being changed.
 func (m *CharacterMenu) popY() int {
+	n := min(len(m.opts), popRows)
 	y := 74 + m.sel*24 + 22
-	if y+len(m.opts)*14+12 > ScreenH-24 {
-		y = ScreenH - 24 - len(m.opts)*14 - 12
+	if y+n*14+12 > ScreenH-24 {
+		y = ScreenH - 24 - n*14 - 12
 	}
 	return y
 }
@@ -203,7 +227,15 @@ func (m *CharacterMenu) Draw(g *Game, fb *Img) {
 		bar(fb, 90, y, 120, 7, s.v, 100, s.c, fmt.Sprintf("%.0f", s.v))
 		y += 11
 	}
-	fb.Text(32, y+2, fmt.Sprintf("%s affinity, mastery %.0f", AffNames[p.Aff], p.Mastery), uiInk2, 1)
+	if bornInWorld(a) && !p.MagicKnown {
+		known := "Magic: none that you know of" // hidden until it's found (birth.go, potential.go)
+		if p.Codex["assessed-none"] {
+			known = "Magic: Mira could find none in you"
+		}
+		fb.Text(32, y+2, known, uiInk2, 1)
+	} else {
+		fb.Text(32, y+2, fmt.Sprintf("%s affinity, mastery %.0f", AffNames[p.Aff], p.Mastery), uiInk2, 1)
+	}
 
 	// --- middle: what you wear
 	fb.Text(250, 60, "Equipment", uiSel, 1)
@@ -227,10 +259,19 @@ func (m *CharacterMenu) Draw(g *Game, fb *Img) {
 	}
 	if m.picking {
 		py := m.popY()
-		fb.FillRect(244, py, 182, len(m.opts)*14+12, uiDark)
-		fb.FillRect(246, py+2, 178, len(m.opts)*14+8, uiParch)
-		for i, id := range m.opts {
-			yy := py + 6 + i*14
+		n := m.popVisible()
+		fb.FillRect(244, py, 182, n*14+12, uiDark)
+		fb.FillRect(246, py+2, 178, n*14+8, uiParch)
+		if m.ptop > 0 {
+			fb.Text(408, py+3, "^", uiInk2, 1)
+		}
+		if m.ptop+n < len(m.opts) {
+			fb.Text(408, py+n*14+3, "v", uiInk2, 1)
+		}
+		for r := 0; r < n; r++ {
+			i := m.ptop + r
+			id := m.opts[i]
+			yy := py + 6 + r*14
 			if i == m.psel {
 				fb.FillRect(248, yy-1, 174, 13, uiGold)
 			}

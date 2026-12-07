@@ -5,6 +5,51 @@ Environment:
 - **Windows self-test** runs on a clean GitHub-hosted `windows-latest` runner, with no audio device and a 1024×768 desktop.
 - **Visual checks** come from headless screenshots of scripted scenarios (`go run ./cmd/everwoven -script tour|ui`).
 
+## Camera and rendering stability (CAMERA)
+
+**What caused the jitter**, found by measurement:
+
+1. The world was rasterised at 320x180 and every pixel doubled, so it moved in steps of two screen pixels (six on a 1080p display).
+2. Texels were sampled nearest-neighbour at about one texel per pixel. As the camera slid by fractions of a pixel, texel edges jumped whole pixels at different moments in different places, which is the crawling of floorboards and brickwork.
+3. Characters, shadows and props were rounded to whole art pixels while the ground under them moved finely, so they jittered against it.
+4. The game steps 60 times a second and drew each frame as of the last step. A frame arriving a little early or late, or on a 59.94, 75 or 144 Hz display, showed the world moved by one step, none or two.
+
+Not causes: the camera's coordinates were already unrounded floats, and the window is scaled by whole numbers.
+
+**Shimmer by setting.** This is the mean difference, in grey levels, between each frame's change and the true change shown by a 2560x1440 reference. It is averaged over three places, eight directions and two speeds. Lower is steadier.
+
+| World resolution | Texels | Shimmer |
+|---|---|---|
+| 320x180 (before) | nearest | 7.05 |
+| 640x360 | nearest | 4.20 |
+| **640x360 (new default)** | **smoothed** | **1.35** |
+| 960x540, averaged down | smoothed | 1.71 |
+| 1280x720, averaged down | nearest | 2.23 |
+| 1280x720, averaged down | smoothed | 1.15 |
+
+**Cost of drawing the world** (the square; Linux container, two cores, parallel bands): 320x180 about 2 ms, 640x360 about 6 to 8 ms, 960x540 about 18 to 22 ms, 1280x720 about 18 to 25 ms. 1920x1080 measured 70 to 95 ms, too slow for software. Update plus render at the default is 8.2 ms in the tavern at night and 6.9 ms in a storm (`TestFrameBudget`). The Windows self-test prints the same figures, and the frame pacing, for the machine it runs on.
+
+**Recording.** `TestRecordCameraComparison` records 12 seconds at 60 fps, before above and now below, on a 60 Hz display with timing wobble: the title camera drifting, then walking and running across the square.
+
+## Lifetime pacing (BIRTH §40)
+
+The clock is the same at every age: one real second is one game minute. A game day is 24 real minutes, a season (10 days) 4 real hours, a year (40 days) 16 real hours. Nothing skips infancy or childhood. You can pause, sleep, wait, or run the whole world at double or four times speed from the time menu, the same choices at any age.
+
+| For a human child | Game age | Real time at normal speed | At four times speed |
+|---|---|---|---|
+| Sitting | about 6 months | about 8 hours | about 2 hours |
+| Crawling | about 8 months | about 11 hours | about 3 hours |
+| First steps (walking) | about 12 to 13 months | about 17 hours | about 4 hours |
+| First words | about 12 months | about 16 hours | about 4 hours |
+| Running | 2 years | 32 hours | 8 hours |
+| Old enough for lessons | 5 years | 80 hours | 20 hours |
+| Grown (16) | 16 years | 256 hours | 64 hours |
+| A full human life (about 78) | 78 years | about 1,250 hours | about 310 hours |
+
+Longer-lived peoples grow in proportion to their adulthood (a Stoneborn child, grown at 40, takes two and a half times as long). Each child's own pace varies by about a tenth either way, and slower when they're poorly fed.
+
+How long the wait for a birth takes on the loading screen is also real. The world is lived day by day until one of its pregnancies comes to term; with seed 777 that was 284 world days, run in about a minute of loading.
+
 ## Living-world acceptance tests (`game/sim_test.go`)
 
 | # | Brief requirement | Test | Result |
@@ -297,6 +342,21 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Not put up by a near stranger or at midday; a friend lays a pallet and asks how you sleep, moves it by the fire when told, through a save; a night as you like it rests you fully, woken at first light through the real sleep menu; a hot sleeper by the fire sleeps badly | `TestStayingTheNight` | **Passed** |
 | A friend lends the cloak off their back and goes without until it's back (handed back while you wear it); a hood you lend is worn and returned | `TestLendingClothes` | **Passed** |
 | Hiring Gil's horse: the fee, whose it is and until when, riding it, through a save, returned only where he can see it, free to a friend, minded when kept too long | `TestBorrowingAHorse` | **Passed** |
+| Shimmer: pans in eight directions, slow (0.3 px a frame) and fast (3 px), over the square, the inn upstairs and the chapel. Each setting's frame-to-frame change is compared with a 2560x1440 reference averaged down. The new default shimmers well under 0.6 of the old | `TestCameraShimmer` | **Passed** |
+| Sprites move smoothly: a figure slid a tenth of an art pixel at a time moves on 100% of frames, at most 0.12 px off steady motion (before: 7% of frames, 1.02 px) | `TestSpritesMoveSmoothly` | **Passed** |
+| Frames show their moment: at 60, 59.94, 75 and 144 Hz with timing wobble, the camera's movement per frame stays even (2%, 3%, 5% and 9%, against 54%, 3%, 39% and 116% before) | `TestFramesShowTheirMoment` | **Passed** |
+| One seed, one world: two worlds of seed 777, one grown fresh and one from the cached country, lived two days, save to identical files | `TestOneSeedOneWorld` | **Passed** |
+| A new world asks only about the world: the title starts with Begin a New World; the world screen offers no name, race, family, background, appearance or magic | `TestNewGameAsksOnlyAboutTheWorld` | **Passed** |
+| Born into the world: a living mother who could bear a child and was grown long before you; her child is you (one record, one name, carried in her arms at the family home); the birth is in the chronicle once; magic is unknown; the same seed gives the same birth | `TestBornIntoTheWorld` | **Passed** |
+| One seed, one country: a second world of the same seed isn't changed by the first one's seasons | `TestOneSeedOneCountry` | **Passed** |
+| A baby can't do what a grown-up can: walking, running, fighting, casting, bags, doors, tools, reading and talk refused; attack and inventory keys do nothing; crying cries; three hours of play is three hours of life and age; infancy isn't skipped | `TestABabyCantDoWhatAGrownUpCan` | **Passed** |
+| Babies are cared for: the family makes a cradle; fourteen hours bring at least two feeds and changes, nobody is left crying more than an hour and a half, and carers grow practised; nobody at the far end of the valley hears crying; a carer close by walks over rather than appearing; villagers' babies are cared for too | `TestBabiesAreCaredFor` | **Passed** |
+| A baby learns by hearing: a newborn understands nothing and doesn't know their mother's name; weeks of "Mama" teach both; saving and loading keeps the baby, their words, their care and their age | `TestABabyLearnsByHearing` | **Passed** |
+| Letters are learned: a seven-year-old born in the world can't read a book or write in a journal; reading comes after 15 to 40 mornings of lessons, and then the book can be read | `TestLettersAreLearned` | **Passed** |
+| Magic is found, not given: a newborn can't cast or be assessed; Mira finds a modest gift and names its thread, once a season; she finds nothing in someone without one; an early sign reveals nothing | `TestMagicIsFoundNotGiven` | **Passed** |
+| Another life is a birth: a newborn knows almost none of the map; after a death the next life is a different newborn with their own mother; the world goes on; the map and codex aren't remembered | `TestAnotherLifeIsABirth` | **Passed** |
+| A baby's time: none of the time menu's routines (training, study, fishing, gardening, lessons, work, the stall) is offered to a newborn, and lessons refuse them | `TestABabysTime` | **Passed** |
+| Check for updates: the newest build is told from this one; up to date says so; a newer one is downloaded, checked whole and a Windows program, swapped in with the old one kept aside, and started as the game closes; a truncated or non-program download never replaces anything | `TestCheckForUpdates` | **Passed** |
 | Hero creation fits the screen: the rows scroll inside the panel clear of the help line, every row can be reached, and the always-visible Begin button starts the game when clicked | `TestCreateScreenFits` | **Passed** |
 | A guild holds the Craft Fair: its factor arrives the day before and judges at the table, the guild's purse, the notice names it; the champion is offered a place and is admitted by letter without the bar or the first dues; the factor goes home | `TestGuildHoldsAContest` | **Passed** |
 | A villager of means puts on their own contest: their coin, their name, a free day ahead; they run it and the purse is paid; never twice a year | `TestPatronPutsOnAContest` | **Passed** |

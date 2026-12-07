@@ -160,6 +160,9 @@ func (w *World) pick(list []string, a, b *Actor) string {
 func (w *World) greetLine(a, b *Actor) string {
 	n := a.NPC
 	r := n.R(b.ID)
+	if b == w.Player && w.infantPlayer() {
+		return w.babyGreeting(a, b) // nobody asks a baby their business (infant_play.go)
+	}
 	if b == w.Player {
 		if m := n.RecallAbout(b.ID, MemTheft, MemAssault, MemThreat); m != nil && m.Str*m.Sev > 0.3 {
 			return w.pick([]string{"Keep your hands where I can see them.", "You. Hmph.", "I've got my eye on you.", "Don't you dare."}, a, b)

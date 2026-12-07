@@ -63,6 +63,10 @@ func (w *World) Cast(a *Actor, secondary bool, ax, ay float64) string {
 		w.boutFoul(w.tourneyToday(), a, "used magic in the ring")
 		return "Magic in the ring is against the rules. You're disqualified."
 	}
+	if bornInWorld(a) && (!a.P.MagicKnown || !w.can(a, CapCast)) {
+		// a born life finds its gift (if it has one) only by being shown it
+		return "You reach for something inside you, and find nothing you know how to use."
+	}
 	if msg := w.castBlocked(a); msg != "" {
 		w.Float(a.Map, a.X, a.Y-40, "No answer", 0x9080c0)
 		return msg

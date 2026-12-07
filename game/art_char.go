@@ -119,6 +119,7 @@ type Look struct {
 	Height int
 	Child  bool
 	Grow   int `json:",omitempty"` // a child's growth: 1 little, 2 middling, 3 nearly grown (0: middling)
+	Baby   int `json:",omitempty"` // 1 a swaddled infant, 2 a baby who sits and crawls, 3 a toddler (baby_art.go)
 	Elder  bool
 	Skin   uint32
 	Hair   int
@@ -1687,6 +1688,15 @@ func NewSheet(l Look) *Sheet {
 // Frame returns one animation frame in art pixels (see AS/RS).
 func (s *Sheet) Frame(a Anim, dir int, frame int, held Held) *Img {
 	key := (int(a)*int(NumHeld)+int(held))*4 + dir
+	if s.Look.Baby == 1 || s.Look.Baby == 2 {
+		// a baby is drawn as a baby (baby_art.go)
+		if fr := s.frames[key]; len(fr) > 0 {
+			return fr[((frame%len(fr))+len(fr))%len(fr)]
+		}
+		fr := []*Img{s.babyFrame(a, dir, 0), s.babyFrame(a, dir, 1)}
+		s.frames[key] = fr
+		return fr[((frame%2)+2)%2]
+	}
 	fr := s.frames[key]
 	if fr == nil {
 		n := animFrames[a]

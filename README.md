@@ -16,6 +16,8 @@ One file for Windows 10/11 (64-bit). Nothing to install, unzip or configure, and
    - your browser may say the file "isn't commonly downloaded": choose *Keep*;
    - SmartScreen may say "Windows protected your PC": choose *More info → Run anyway*.
 
+**Updating:** on the title screen choose **Check for updates**. If a newer build is out, the game downloads it, replaces itself and restarts; your saves carry over. (A copy downloaded before this button existed needs downloading again once, from the link above.) The game only goes online when you press that button.
+
 Saves, settings, screenshots and crash logs go to `%APPDATA%\Everwoven\`. Saves from the earlier *Legends of Hearthmoor* builds are copied over automatically the first time you run Everwoven (the old folder is left untouched).
 
 ### Controls (rebindable in *Controls*)
@@ -47,7 +49,14 @@ Saves, settings, screenshots and crash logs go to `%APPDATA%\Everwoven\`. Saves 
 | Pause | Esc | Start |
 | Fullscreen · Screenshot | F11 or Alt+Enter · F12 | — |
 
+**Graphics:** the world is drawn at 640x360 with smoothed texel edges, so it scrolls steadily rather than shimmering. Settings, Graphics, World resolution offers Classic 320x180 for slow machines and Fine or Finest for steadier still. Texel edges can be set to Hard for the old nearest-pixel look. Show FPS also shows how even the frames are.
+
 ## What's in this build
+
+**A life from its first day**
+- No hero to make. Begin a New World asks only about the world, then lives its history until one of its own pregnancies comes to term. You are that child: born at home to a real family, in your mother's arms.
+- Play the baby on the world's one clock. Cry, look about, reach, babble and rest. Your family feeds, changes, rocks and carries you, and lays you in the cradle they made. Sit, crawl, stand, walk and talk at about the ages a child does, learning words and names by hearing them. Learn your letters at lessons. Find out whether you have any magic only when someone who knows looks.
+- When a life ends, the next begins at the next birth in the valley.
 
 **A world that lives without you**
 - 18 named villagers, each with a home, bed, job, schedule, needs, emotions, personality, likes, family, friends and rivals. They work real jobs with real goods, shelter from rain, gossip, and remember what you did.

@@ -128,6 +128,10 @@ type PlayerData struct {
 	InterpLang                                      string                 `json:",omitempty"` // an interpreter hired abroad, for the day (languages_more.go)
 	InterpDay                                       int                    `json:",omitempty"`
 	Tilt                                            float64                `json:",omitempty"` // how well you ride at the lists (tilt.go)
+	BornAt                                          float64                `json:",omitempty"` // the minute you were born, on the one calendar (0: a life taken up grown) (lifestage.go)
+	Dev                                             *Development           `json:",omitempty"` // coming on: practice, words, faces (lifestage.go)
+	MagicKnown                                      bool                   `json:",omitempty"` // whether you know your own gift (birth.go)
+	Potential                                       float64                `json:",omitempty"` // the hidden depth of a born life's gift
 	GuildOffer                                      string                 `json:",omitempty"` // a guild's place, offered for a contest won (guild_tourneys.go)
 	GuildOfferDay                                   int                    `json:",omitempty"`
 	WalkX, WalkY                                    float64                `json:",omitempty"`

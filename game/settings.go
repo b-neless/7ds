@@ -37,6 +37,9 @@ type Settings struct {
 	Population    int  // PopNames: 0 normal, 1 bustling, 2 quiet
 	Classic2D     bool // the old flat renderer, for very slow machines
 	Trees3D       bool // low-poly trees instead of painted ones
+	WorldRes      int  // the world's own resolution: 1, 2, 3 or 4 times 320x180 (render_quality.go)
+	WorldResSet   bool
+	HardTexels    bool // nearest-neighbour texels and sprites instead of smoothed edges
 	SimpleFishing bool // strike and reel automatically, by the odds
 	BodyPace      int  // how often bodily needs come up (BodyPaceNames)
 	BodyPaceSet   bool

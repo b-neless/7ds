@@ -746,9 +746,21 @@ func birdPrefs(m map[string]float64) []prefW {
 }
 
 func prefSum(m map[string]float64) float64 {
+	// in a fixed order: summed in the map's own (random) order, the last
+	// digit of the total differed from run to run, and so did the world
 	t := 0.0
-	for _, v := range m {
-		t += v
+	for _, k := range birdPreyKeys {
+		t += m[k]
+	}
+	var rest []string // (none today; every key is listed above)
+	for k := range m {
+		if !hasStr(birdPreyKeys, k) {
+			rest = append(rest, k)
+		}
+	}
+	sort.Strings(rest)
+	for _, k := range rest {
+		t += m[k]
 	}
 	if t == 0 {
 		return 1

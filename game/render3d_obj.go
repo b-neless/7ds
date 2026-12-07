@@ -2,6 +2,8 @@ package game
 
 import (
 	"math"
+	"runtime"
+	"sync"
 
 	e "github.com/b-neless/7ds/engine"
 )
@@ -24,9 +26,8 @@ func (g *Game) objectVisible3D(m *Map, o *Object) bool {
 // sprite3 puts an image into the scene standing at a world point.
 func (g *Game) sprite3(s *scene3, m *Map, img *Img, x, y, up float64, ox, oy int, o e.SpriteOpt) (int, int, float64) {
 	sx, sy, d := s.cam.Project(x, m.GroundY(x, y)+up, y)
-	px, py := int(math.Floor(sx))-ox, int(math.Floor(sy))-oy
-	s.r.Sprite(img, px, py, d, o)
-	return px, py, d
+	s.r.Sprite(img, sx-float64(ox), sy-float64(oy), d, o)
+	return int(math.Floor(sx)) - ox, int(math.Floor(sy)) - oy, d
 }
 
 func (g *Game) drawObjects3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
@@ -106,10 +107,10 @@ func (g *Game) drawObjects3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 		if o.SortDY == 0 {
 			opt.Upright, opt.BaseRow = &s.cam, art.OY
 		}
-		s.r.Sprite(img, int(math.Floor(sx))-art.OX, int(math.Floor(sy))-art.OY, d, opt)
+		s.r.Sprite(img, sx-float64(art.OX), sy-float64(art.OY), d, opt)
 		if o.Over != nil {
 			ov := halfImg(o.Over, art == o.Art)
-			s.r.Sprite(ov, int(math.Floor(sx))-art.OX, int(math.Floor(sy))-art.OY, d*0.999, e.SpriteOpt{})
+			s.r.Sprite(ov, sx-float64(art.OX), sy-float64(art.OY), d*0.999, e.SpriteOpt{})
 		}
 	}
 	g.drawSites3D(s, m)
@@ -130,7 +131,7 @@ func (g *Game) drawObjects3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 					col = e.Hex(0xffd040)
 				}
 				img := firePix(col)
-				s.r.Sprite(img, int(sx), int(sy)-yy, d*0.99, e.SpriteOpt{})
+				s.r.Sprite(img, sx, sy-float64(yy), d*0.99, e.SpriteOpt{})
 			}
 		}
 	}
@@ -365,9 +366,7 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 		if a.Sleeping {
 			d = s.cam.Depth(a.X, m.GroundY(a.X, a.Y), a.Y+4)
 		}
-		px, py := int(math.Floor(sx))-ox, int(math.Floor(sy))-oy
-		px += actorSway(a, g.Time)
-		py += sunk
+		px, py := sx-float64(ox-actorSway(a, g.Time)), sy-float64(oy-sunk)
 		if !a.Sleeping && !a.KO && a.Boat == nil && a.InBoat == nil && a.Seat == nil && a.hopDur == 0 && up == 0 {
 			// stood upright on the ground: a vertical plane, so walls
 			// behind don't cut off heads
@@ -387,10 +386,10 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 		s.r.Sprite(img, px, py, d, opt)
 		if a.Swimming && a.Sheet != nil && !a.KO {
 			rp := rippleImg(g.Time)
-			s.r.Sprite(rp, int(sx)-7, int(sy)-1, d*0.999, e.SpriteOpt{})
+			s.r.Sprite(rp, sx-7, sy-1, d*0.999, e.SpriteOpt{})
 		}
 		if a.Sheet != nil && !a.Sleeping {
-			g.drawCarried3(s, a, px+img.W/2, py+img.H, d)
+			g.drawCarried3(s, a, px+float64(img.W/2), py+float64(img.H), d)
 		}
 		if a == w.Player && a.Sheet != nil && !a.Sleeping {
 			// never lost behind scenery: a faint silhouette shows through
@@ -401,52 +400,51 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 	}
 }
 
-func (g *Game) drawCarried3(s *scene3, a *Actor, bx, by int, d float64) {
+func (g *Game) drawCarried3(s *scene3, a *Actor, bx, by float64, d float64) {
 	if a.Toy != toyNone {
 		g.drawToy3(s, a, bx, by, d)
 	}
 	if a.Carry != INone {
 		ic := halfImg(Items[a.Carry].Icon, false)
-		s.r.Sprite(ic, bx-ic.W/2, by-a.Sheet.H-ic.H/2+4, d*0.995, e.SpriteOpt{})
+		s.r.Sprite(ic, bx-float64(ic.W/2), by-float64(a.Sheet.H+ic.H/2-4), d*0.995, e.SpriteOpt{})
 	}
 	if a.Hauling != nil {
 		art := a.Hauling.Art.scaled()
 		img := art.Frames[0]
-		s.r.Sprite(img, bx-img.W/2, by-a.Sheet.H-img.H+8, d*0.995, e.SpriteOpt{})
+		s.r.Sprite(img, bx-float64(img.W/2), by-float64(a.Sheet.H+img.H-8), d*0.995, e.SpriteOpt{})
 	}
 	if c := a.CarryingActor; c != nil && c.Cuddled {
 		// in the arms, at the chest
 		var img *Img
 		if c.Sheet != nil {
-			img = c.Sheet.Frame(AnIdle, DirDown, 0, HNone)
-			img = halfImg(img, false)
+			img = g.W.heldImg(c, func() *Img { return halfImg(c.Sheet.Frame(AnIdle, DirDown, 0, HNone), false) })
 		} else if f := g.actorFrame(c); f != nil {
 			img = halfImg(f, false)
 		}
 		if img != nil {
 			// part of the carrier's upright plane, a hair in front of it,
 			// held against the chest
-			top := by - a.Sheet.H*36/100 - img.H/2
-			s.r.Sprite(img, bx-img.W/2, top, d, e.SpriteOpt{Upright: &s.cam, BaseRow: by - top, DepthBias: 0.004})
+			rise := a.Sheet.H*36/100 + img.H/2
+			s.r.Sprite(img, bx-float64(img.W/2), by-float64(rise), d, e.SpriteOpt{Upright: &s.cam, BaseRow: rise, DepthBias: 0.004})
 		}
 	} else if a.CarryingActor != nil && a.CarryingActor.Sheet != nil {
 		img := a.CarryingActor.Sheet.Frame(AnKO, DirDown, 0, HNone)
-		s.r.Sprite(img, bx-img.W/2, by-a.Sheet.H-img.H/2+6, d*0.995, e.SpriteOpt{})
+		s.r.Sprite(img, bx-float64(img.W/2), by-float64(a.Sheet.H+img.H/2-6), d*0.995, e.SpriteOpt{})
 	}
 }
 
 // drawParticles3D: smoke, sparks, hearts, rings and projectiles.
 func (g *Game) drawParticles3D(s *scene3, m *Map) {
 	w := g.W
-	view := s.r.Color
-	vw, vh := view.W, view.H
+	vw, vh := s.r.LW, s.r.LH
 	upK := 1 / math.Cos(camPitch)
 	for _, pt := range w.Parts {
 		if pt.Map != m {
 			continue
 		}
 		fx, fy, _ := g.project3(m, pt.X, pt.Y, pt.Z*upK)
-		x, y := int(fx), int(fy)
+		// a pen at the particle's true position: art pixels, placed finely
+		view, x, y := s.r.PenAt(fx, fy)
 		if x < -10 || y < -10 || x > vw+10 || y > vh+10 {
 			continue
 		}
@@ -580,7 +578,7 @@ func (g *Game) drawParticles3D(s *scene3, m *Map) {
 			continue
 		}
 		fx, fy, _ := g.project3(m, pr.X, pr.Y, 10*upK)
-		x, y := int(fx), int(fy)
+		view, x, y := s.r.PenAt(fx, fy)
 		r := int(pr.Radius / 2)
 		view.FillCircle(x, y, r+1, e.WithAlpha(pr.Col, 120))
 		view.FillCircle(x, y, max(r, 1), pr.Col|0xFF000000)
@@ -592,9 +590,10 @@ func (g *Game) drawParticles3D(s *scene3, m *Map) {
 // fires and torches throw warm pools; people stay readable.
 func (g *Game) light3D(s *scene3, m *Map) {
 	R := g.R
-	view := s.r.Color
+	view := s.r.View()
 	vw, vh := view.W, view.H
-	lw, lh := vw/lightCell+2, vh/lightCell+2
+	kf := float32(s.r.K)
+	lw, lh := s.r.LW/lightCell+2, s.r.LH/lightCell+2
 	if R.lw != lw || R.lh != lh {
 		R.lw, R.lh = lw, lh
 		R.lr = make([]float32, lw*lh)
@@ -648,48 +647,72 @@ func (g *Game) light3D(s *scene3, m *Map) {
 		}
 		return v
 	}
-	rowR := make([]float32, lw)
-	rowG := make([]float32, lw)
-	rowB := make([]float32, lw)
-	for y := 0; y < vh; y++ {
-		fy := float32(y) / lightCell
-		j := int(fy)
-		ty := fy - float32(j)
-		if j >= lh-1 {
-			j, ty = lh-2, 1
-		}
-		k0, k1 := j*lw, (j+1)*lw
-		for i := 0; i < lw; i++ {
-			rowR[i] = cap(R.lr[k0+i] + (R.lr[k1+i]-R.lr[k0+i])*ty)
-			rowG[i] = cap(R.lg[k0+i] + (R.lg[k1+i]-R.lg[k0+i])*ty)
-			rowB[i] = cap(R.lb[k0+i] + (R.lb[k1+i]-R.lb[k0+i])*ty)
-		}
-		row := view.Pix[y*vw : y*vw+vw]
-		for x := range row {
-			i := x / lightCell
-			tx := float32(x%lightCell) / lightCell
-			if i >= lw-1 {
-				i, tx = lw-2, 1
-			}
-			lr := rowR[i] + (rowR[i+1]-rowR[i])*tx
-			lg := rowG[i] + (rowG[i+1]-rowG[i])*tx
-			lb := rowB[i] + (rowB[i+1]-rowB[i])*tx
-			c := row[x]
-			r := float32(c>>16&255) * lr
-			gg := float32(c>>8&255) * lg
-			b := float32(c&255) * lb
-			if r > 255 {
-				r = 255
-			}
-			if gg > 255 {
-				gg = 255
-			}
-			if b > 255 {
-				b = 255
-			}
-			row[x] = 0xFF000000 | uint32(r)<<16 | uint32(gg)<<8 | uint32(b)
-		}
+	// each column's cell and the share of the next, once for the frame
+	if len(R.colI) != vw {
+		R.colI, R.colT = make([]int32, vw), make([]float32, vw)
 	}
+	for x := 0; x < vw; x++ {
+		lx := float32(x) / kf / lightCell // the light grid is in art pixels
+		i := int(lx)
+		tx := lx - float32(i)
+		if i >= lw-1 {
+			i, tx = lw-2, 1
+		}
+		R.colI[x], R.colT[x] = int32(i), tx
+	}
+	// bands of rows, one to a core
+	bands := min(runtime.NumCPU(), 8)
+	var wg sync.WaitGroup
+	h := (vh + bands - 1) / bands
+	for b := 0; b < bands; b++ {
+		y0, y1 := b*h, min((b+1)*h, vh)
+		if y0 >= y1 {
+			break
+		}
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			rowR := make([]float32, lw)
+			rowG := make([]float32, lw)
+			rowB := make([]float32, lw)
+			for y := y0; y < y1; y++ {
+				fy := float32(y) / kf / lightCell
+				j := int(fy)
+				ty := fy - float32(j)
+				if j >= lh-1 {
+					j, ty = lh-2, 1
+				}
+				k0, k1 := j*lw, (j+1)*lw
+				for i := 0; i < lw; i++ {
+					rowR[i] = cap(R.lr[k0+i] + (R.lr[k1+i]-R.lr[k0+i])*ty)
+					rowG[i] = cap(R.lg[k0+i] + (R.lg[k1+i]-R.lg[k0+i])*ty)
+					rowB[i] = cap(R.lb[k0+i] + (R.lb[k1+i]-R.lb[k0+i])*ty)
+				}
+				row := view.Pix[y*vw : y*vw+vw]
+				for x := range row {
+					i, tx := R.colI[x], R.colT[x]
+					lr := rowR[i] + (rowR[i+1]-rowR[i])*tx
+					lg := rowG[i] + (rowG[i+1]-rowG[i])*tx
+					lb := rowB[i] + (rowB[i+1]-rowB[i])*tx
+					c := row[x]
+					r := float32(c>>16&255) * lr
+					gg := float32(c>>8&255) * lg
+					b := float32(c&255) * lb
+					if r > 255 {
+						r = 255
+					}
+					if gg > 255 {
+						gg = 255
+					}
+					if b > 255 {
+						b = 255
+					}
+					row[x] = 0xFF000000 | uint32(r)<<16 | uint32(gg)<<8 | uint32(b)
+				}
+			}
+		}()
+	}
+	wg.Wait()
 }
 
 // collectLights3D gathers light sources and projects them onto the view.
@@ -705,7 +728,7 @@ func (g *Game) collectLights3D(s *scene3, m *Map) {
 		}
 		sx, sy, d := s.cam.Project(x, m.GroundY(x, y)+up, y)
 		pr := rad * s.cam.F / d
-		if sx+pr < 0 || sy+pr < 0 || sx-pr > float64(s.r.W) || sy-pr > float64(s.r.H) {
+		if sx+pr < 0 || sy+pr < 0 || sx-pr > float64(s.r.LW) || sy-pr > float64(s.r.LH) {
 			return
 		}
 		R.lights = append(R.lights, light{sx, sy, pr, c, i})
@@ -716,7 +739,7 @@ func (g *Game) collectLights3D(s *scene3, m *Map) {
 		}
 		sx, sy, d := s.cam.Project(x, h, z)
 		pr := rad * s.cam.F / d
-		if sx+pr < 0 || sy+pr < 0 || sx-pr > float64(s.r.W) || sy-pr > float64(s.r.H) {
+		if sx+pr < 0 || sy+pr < 0 || sx-pr > float64(s.r.LW) || sy-pr > float64(s.r.LH) {
 			return
 		}
 		R.lights = append(R.lights, light{sx, sy, pr, c, i})

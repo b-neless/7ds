@@ -939,7 +939,7 @@ func (g *Game) drawBuildGhost3D(s *scene3, m *Map) {
 	img := ghostTex(tmp.Frames[0], ok)
 	sx, sy, _ := s.cam.Project(o.X, m.GroundY(o.X, o.Y), o.Y)
 	d := s.cam.Depth(o.X, m.GroundY(o.X, o.Y), o.Y)
-	s.r.Sprite(img, int(math.Floor(sx))-tmp.OX, int(math.Floor(sy))-tmp.OY, d*0.98, e.SpriteOpt{Upright: &s.cam, BaseRow: tmp.OY})
+	s.r.Sprite(img, sx-float64(tmp.OX), sy-float64(tmp.OY), d*0.98, e.SpriteOpt{Upright: &s.cam, BaseRow: tmp.OY})
 }
 
 var ghostArtCache = map[ItemID]*Art{}

@@ -712,6 +712,7 @@ func main() {
 	saveDir := filepath.Join(dir, "Everwoven")
 	copyOldSaves(saveDir, filepath.Join(dir, "LegendsOfHearthmoor"))
 	os.MkdirAll(saveDir, 0o755)
+	game.CleanupAfterUpdate() // the copy an update replaced, once it's closed
 	selftest := len(os.Args) > 1 && os.Args[1] == "--selftest"
 	if len(os.Args) > 1 && (os.Args[1] == "--artkit" || os.Args[1] == "-artkit") {
 		// Everwoven.exe --artkit [folder]: write the art kit and exit
@@ -775,6 +776,7 @@ func main() {
 	prev := time.Now()
 	var acc time.Duration
 	fpsT, fpsN := time.Now(), 0
+	var lastPresent time.Time
 	for !p.quit && !g.WantsQuit() {
 		frameStart := time.Now()
 		p.pump()
@@ -795,8 +797,16 @@ func main() {
 			acc -= step
 			n++
 		}
+		// draw the moment it is now, between the last two ticks, so motion
+		// is even whatever the display's rate (game/interp.go)
+		g.Interp = true
+		g.RenderAlpha = float64(acc) / float64(step)
 		g.Draw(p.fb)
 		p.present()
+		if !lastPresent.IsZero() {
+			g.NoteFrame(float64(time.Since(lastPresent).Microseconds()) / 1000)
+		}
+		lastPresent = time.Now()
 		fpsN++
 		if d := time.Since(fpsT); d > time.Second {
 			g.FPS = float64(fpsN) / d.Seconds()
@@ -860,6 +870,7 @@ func runSelfTest(p *platform, aerr error) {
 		p.present()
 		frames++
 	}
+	report = append(report, pacingReport(p)...)
 	if err := g.Save(2); err != nil {
 		report = append(report, "save: FAILED "+err.Error())
 	} else if err := g.Load(2); err != nil {
@@ -877,4 +888,88 @@ func runSelfTest(p *platform, aerr error) {
 	fmt.Print(out)
 	pDestroyWindow.Call(p.hwnd)
 	os.Exit(0)
+}
+
+// pacingReport measures, on this machine, what drawing the world costs at
+// each resolution and how evenly frames reach the screen with the real
+// loop (fixed ticks, interpolated frames, vsync where the desktop has it),
+// and how evenly the title screen's drifting camera moves from frame to
+// frame (CAMERA §10, §11).
+func pacingReport(p *platform) []string {
+	g := p.g
+	var out []string
+	saved, savedSet := g.Set.WorldRes, g.Set.WorldResSet
+	cost := "world render:"
+	for _, k := range []int{1, 2, 3, 4} {
+		g.SetWorldRes(k)
+		g.Draw(p.fb)
+		t0 := time.Now()
+		for i := 0; i < 40; i++ {
+			g.Draw(p.fb)
+		}
+		cost += fmt.Sprintf(" %dx%d %.1f ms;", 320*k, 180*k, float64(time.Since(t0).Microseconds())/40/1000)
+	}
+	g.Set.WorldRes, g.Set.WorldResSet = saved, savedSet
+	out = append(out, cost)
+	g.GoToTitle()
+	step := time.Second / 60
+	prev := time.Now()
+	var acc time.Duration
+	var last time.Time
+	var ivals, vel []float64
+	px := math.NaN()
+	for f := 0; f < 300 && !p.quit; f++ {
+		p.pump()
+		now := time.Now()
+		acc += now.Sub(prev)
+		prev = now
+		for acc >= step {
+			g.Update()
+			acc -= step
+		}
+		g.Interp = true
+		g.RenderAlpha = float64(acc) / float64(step)
+		x, _ := g.ViewCamera()
+		g.Draw(p.fb)
+		p.present()
+		vsynced := false
+		if dwmapi.Load() == nil {
+			if r, _, _ := pDwmFlush.Call(); r == 0 {
+				vsynced = true
+			}
+		}
+		if !vsynced {
+			if el := time.Since(now); el < step {
+				time.Sleep(step - el)
+			}
+		}
+		t := time.Now()
+		if !last.IsZero() {
+			dt := t.Sub(last).Seconds()
+			ivals = append(ivals, dt*1000)
+			if !math.IsNaN(px) && dt > 0 {
+				vel = append(vel, math.Abs(x-px)/dt)
+			}
+		}
+		last, px = t, x
+	}
+	spread := func(v []float64) (mean, sd, worst float64) {
+		for _, x := range v {
+			mean += x / float64(len(v))
+			worst = math.Max(worst, x)
+		}
+		for _, x := range v {
+			sd += (x - mean) * (x - mean) / float64(len(v))
+		}
+		return mean, math.Sqrt(sd), worst
+	}
+	if len(ivals) > 10 {
+		m, sd, w := spread(ivals)
+		out = append(out, fmt.Sprintf("frame pacing: %d frames, %.2f ms mean, %.2f ms deviation, worst %.2f ms", len(ivals), m, sd, w))
+	}
+	if len(vel) > 10 {
+		m, sd, _ := spread(vel)
+		out = append(out, fmt.Sprintf("title camera: %.1f px/s, frame-to-frame speed varies %.1f%%", m, 100*sd/math.Max(m, 1e-9)))
+	}
+	return out
 }

@@ -303,7 +303,10 @@ func hoopImg(t float64) *Img {
 }
 
 // drawToy3 draws a child's kite or hoop in the 3D view.
-func (g *Game) drawToy3(s *scene3, a *Actor, bx, by int, d float64) {
+func (g *Game) drawToy3(s *scene3, a *Actor, fbx, fby float64, d float64) {
+	bx, by := int(math.Floor(fbx)), int(math.Floor(fby))
+	ox, oy := fbx-float64(bx), fby-float64(by) // the part of a pixel the holder is past it
+	at := func(x, y int) (float64, float64) { return float64(x) + ox, float64(y) + oy }
 	switch a.Toy {
 	case toyKite:
 		hx, hy, kx, ky := toyKitePos(a, g.Time, bx, by)
@@ -311,18 +314,21 @@ func (g *Game) drawToy3(s *scene3, a *Actor, bx, by int, d float64) {
 		// up in the air, over the hedges and roofs below it
 		up := d * 0.6
 		for _, p := range line {
-			s.r.Sprite(dot(0x4a3c30), p[0], p[1], up, e.SpriteOpt{}) // twine
+			x, y := at(p[0], p[1])
+			s.r.Sprite(dot(0x4a3c30), x, y, up, e.SpriteOpt{}) // twine
 		}
 		for i, p := range tail {
 			c := uint32(0xe8e0d0)
 			if i%3 == 2 {
 				c = kiteColours[a.ID%len(kiteColours)][0]
 			}
-			s.r.Sprite(dot(c), p[0], p[1], up, e.SpriteOpt{})
+			x, y := at(p[0], p[1])
+			s.r.Sprite(dot(c), x, y, up, e.SpriteOpt{})
 		}
 		kc := kiteColours[a.ID%len(kiteColours)]
 		img := kiteImg(kc[0], kc[1])
-		s.r.Sprite(img, kx-img.W/2, ky-img.H/2, up, e.SpriteOpt{})
+		x, y := at(kx-img.W/2, ky-img.H/2)
+		s.r.Sprite(img, x, y, up, e.SpriteOpt{})
 	case toyHoop:
 		side := 1
 		if a.Dir == DirLeft {
@@ -332,7 +338,8 @@ func (g *Game) drawToy3(s *scene3, a *Actor, bx, by int, d float64) {
 		if !a.Moving {
 			img = hoopImg(0)
 		}
-		s.r.Sprite(img, bx+side*6-img.W/2, by-img.H, d*0.995, e.SpriteOpt{})
+		x, y := at(bx+side*6-img.W/2, by-img.H)
+		s.r.Sprite(img, x, y, d*0.995, e.SpriteOpt{})
 	}
 }
 

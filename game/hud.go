@@ -99,6 +99,11 @@ func (g *Game) drawHUD(fb *Img) {
 	w := g.W
 	p := w.Player
 	pd := p.P
+	if w.infantPlayer() {
+		g.drawInfantHUD(fb) // a baby's own (infant_play.go)
+		g.drawClockPanel(fb)
+		return
+	}
 	g.drawFollowArrow(fb)
 	g.drawRace(fb)
 	// ---- vitals panel (top left): portrait, name, the three bars,
@@ -212,23 +217,7 @@ func (g *Game) drawHUD(fb *Img) {
 		}
 		fb.Text(56, y+4, "wanted", e.Hex(0xffa0a0), 1)
 	}
-	// ---- clock, date, weather and minimap (top right)
-	mx, my, mw, mh := ScreenW-108, 28, 100, 66
-	darkPanel(fb, mx-4, 4, mw+8, mh+38)
-	clock := fmt.Sprintf("%s %s", dayAbbr[w.WeekDay()], w.TimeString())
-	if g.FastMult > 1 {
-		clock += fmt.Sprintf("  >>x%d", g.FastMult)
-	}
-	fb.TextShadow(mx, 7, clock, e.Hex(0xffe0a0), e.Hex(0x140e14), 1)
-	seasonCol := []uint32{0xf0a0c8, 0x90e070, 0xf0a040, 0xc0e0ff}[w.Season()]
-	fb.TextShadow(mx, 17, fmt.Sprintf("%d %s %d", w.SeasonDay(), MonthNames[w.Season()], w.Year()), e.Hex(seasonCol), e.Hex(0x140e14), 1)
-	if w.redMoon() {
-		drawMoonLit(fb, mx+mw-6, 13, 4, w.MoonPhase(), 0xb85a3a, 0xd8805a)
-	} else {
-		drawMoon(fb, mx+mw-6, 13, 4, w.MoonPhase())
-	}
-	g.drawMinimap(fb, mx, my, mw, mh)
-	fb.TextShadow(mx, my+mh+3, w.WeatherLabel()+" · "+p.Map.Name, e.Hex(0xc8d0e0), e.Hex(0x140e14), 1)
+	mx, my, mw, mh := g.drawClockPanel(fb)
 	// quest tracker (only quests you've accepted; the world doesn't revolve around you)
 	if q := w.quest("main"); q != nil && q.State == QActive {
 		tx := mx - 4
@@ -365,11 +354,40 @@ func (g *Game) drawHUD(fb *Img) {
 		fb.TextCentered(ScreenW/2, y, t.Text, e.WithAlpha(t.Col, a), k)
 	}
 	if g.Set.ShowFPS {
-		fb.TextShadow(ScreenW-40, ScreenH-10, fmt.Sprintf("%.0f fps", g.FPS), cWhite, uiDark, 1)
+		txt := fmt.Sprintf("%.0f fps", g.FPS)
+		if mean, sd, worst, n := g.FrameStats(); n > 30 {
+			// the spread of frame times shows judder an average hides
+			txt = fmt.Sprintf("%.0f fps  %.1f ms ±%.1f  worst %.1f", g.FPS, mean, sd, worst)
+		}
+		fb.TextShadow(ScreenW-4-e.TextWidth(txt), ScreenH-10, txt, cWhite, uiDark, 1)
 	}
 	if g.tutorial > 0 && w.Day() == 1 && w.Hour() < 8 {
 		fb.TextShadow(8, ScreenH-12, "Tip: find Marta downstairs, then the Warden Post east of the square. U = journal, M = map.", e.Hex(0xe0d0a0), uiDark, 1)
 	}
+}
+
+// drawClockPanel: the clock, the date, the weather and the minimap (top
+// right), for everyone, a baby too.
+func (g *Game) drawClockPanel(fb *Img) (int, int, int, int) {
+	w := g.W
+	p := w.Player
+	mx, my, mw, mh := ScreenW-108, 28, 100, 66
+	darkPanel(fb, mx-4, 4, mw+8, mh+38)
+	clock := fmt.Sprintf("%s %s", dayAbbr[w.WeekDay()], w.TimeString())
+	if g.FastMult > 1 {
+		clock += fmt.Sprintf("  >>x%d", g.FastMult)
+	}
+	fb.TextShadow(mx, 7, clock, e.Hex(0xffe0a0), e.Hex(0x140e14), 1)
+	seasonCol := []uint32{0xf0a0c8, 0x90e070, 0xf0a040, 0xc0e0ff}[w.Season()]
+	fb.TextShadow(mx, 17, fmt.Sprintf("%d %s %d", w.SeasonDay(), MonthNames[w.Season()], w.Year()), e.Hex(seasonCol), e.Hex(0x140e14), 1)
+	if w.redMoon() {
+		drawMoonLit(fb, mx+mw-6, 13, 4, w.MoonPhase(), 0xb85a3a, 0xd8805a)
+	} else {
+		drawMoon(fb, mx+mw-6, 13, 4, w.MoonPhase())
+	}
+	g.drawMinimap(fb, mx, my, mw, mh)
+	fb.TextShadow(mx, my+mh+3, w.WeatherLabel()+" · "+p.Map.Name, e.Hex(0xc8d0e0), e.Hex(0x140e14), 1)
+	return mx, my, mw, mh
 }
 
 func (g *Game) drawMinimap(fb *Img, x, y, w, h int) {
@@ -502,7 +520,11 @@ func (g *Game) drawOverlays(fb *Img, m *Map, vx, vy, zoom float64) {
 			talking = true // the conversation window already shows what they say
 		}
 		if a.BubbleT > 0 && a.Bubble != "" && !talking && dist(a.X, a.Y, p.X, p.Y) < 16*TS {
-			g.drawBubble(fb, sx, sy-4, a.Bubble, math.Min(1, a.BubbleT*3))
+			text := a.Bubble
+			if a.NPC != nil && w.infantPlayer() {
+				text = w.babyHears(text) // as a baby hears it (infant_play.go)
+			}
+			g.drawBubble(fb, sx, sy-4, text, math.Min(1, a.BubbleT*3))
 		}
 		if p.P != nil && p.P.Insight && p.P.hasGift("beastspeech") && a != p {
 			if f := w.beastFeeling(a); f != "" {
@@ -532,8 +554,11 @@ func (g *Game) drawOverlays(fb *Img, m *Map, vx, vy, zoom float64) {
 		if side, ok := w.meleeSide(a); ok {
 			fb.FillRect(sx-4, sy-18, 8, 4, e.Hex(meleeColours[side])) // their side's ribbon (melee.go)
 		}
-		if g.Set.NameTags && a.NPC != nil && a != p && dist(a.X, a.Y, p.X, p.Y) < 4*TS && a.BubbleT <= 0 {
+		if g.Set.NameTags && a.NPC != nil && a != p && dist(a.X, a.Y, p.X, p.Y) < 4*TS && a.BubbleT <= 0 && (!w.infantPlayer() || w.knowsName(p, a)) {
 			name := firstName(a.Name)
+			if w.infantPlayer() {
+				name = w.babyNameFor(p, a) // only what you know them as
+			}
 			fb.TextOutline(sx-e.TextWidth(name)/2, sy-10, name, e.Hex(0xf0e8d0), e.Hex(0x140e14), 1)
 		}
 		if a.NPC != nil && a.NPC.Quest != nil && a.NPC.Quest.State == QOffered && a.BubbleT <= 0 {

@@ -159,33 +159,25 @@ func (m *DeathMenu) Update(g *Game) bool {
 		items = append(items, s)
 		acts = append(acts, f)
 	}
-	for _, h := range m.heirs {
-		h := h
-		add(fmt.Sprintf("Continue as %s (%s, %d)", h.Name, RaceNames[raceOf(h)], int(w.AgeOf(h))), func() {
-			w.ContinueAs(h)
-			m.done = true
-		})
-	}
-	add("Someone else: family, a friend, anyone in the valley...", func() { m.pickLife(g) })
-	add("Be born into the valley (the first years pass)", func() {
-		msg, kid := w.BeBorn()
-		if kid == nil {
-			m.msg = "No household in the valley is starting a family."
-			return
-		}
-		w.Toast(msg, 0xffe0a0)
-		m.done = true
-	})
-	add("Begin a new life as a newcomer", func() {
+	// the next life is a birth, like any other (BIRTH §191): taking up a
+	// grown life is SIN's, not ordinary play
+	add("Begin another life: the next child born in the valley", func() {
 		if m.later {
 			w.estateSettled = true
 		}
-		cm := NewCreateMenu(g)
-		cm.newLife = true
-		g.UI.reset()
-		g.State = StCreate
-		g.UI.open(cm)
+		m.done = true
+		g.beginNextBirth()
 	})
+	if w.Admin != nil && w.Admin.Unlocked {
+		for _, h := range m.heirs {
+			h := h
+			add(fmt.Sprintf("[SIN] Continue as %s (%s, %d)", h.Name, RaceNames[raceOf(h)], int(w.AgeOf(h))), func() {
+				w.ContinueAs(h)
+				m.done = true
+			})
+		}
+		add("[SIN] Take up someone else's life...", func() { m.pickLife(g) })
+	}
 	if !m.later {
 		add("Come back when the years have gone by...", func() { m.pickYears(g) })
 	}
@@ -271,9 +263,6 @@ func (m *DeathMenu) Draw(g *Game, fb *Img) {
 	if m.years > 0 {
 		fb.TextCentered(ScreenW/2, 160, fmt.Sprintf("The years go by: %d of %d. It is %d AE.", m.gone, m.years, w.Year()), e.Hex(0xe8dcc0), 1)
 		return
-	}
-	if len(m.heirs) == 0 && !m.later {
-		fb.TextCentered(ScreenW/2, 140, "No grown child to carry on.", e.Hex(0x8a7a6a), 1)
 	}
 	m.l.draw(fb, e.Hex(0xe8dcc0))
 	for i, l := range e.Wrap(m.msg, 520) {

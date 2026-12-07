@@ -328,6 +328,7 @@ const (
 	IHoe          // weeds.go
 	IShears       // shears.go
 	ITiltLance    // tilt.go
+	ICradleKit    // cradle.go
 	NumItems
 )
 
@@ -463,6 +464,8 @@ func finishItems(ids ...ItemID) {
 func paintIcon(id ItemID) *Img {
 	m := e.NewImage(16, 16)
 	switch id {
+	case ICradleKit:
+		paintCradleKitIcon(m) // cradle.go
 	case IBread:
 		m.FillEllipse(1, 5, 14, 9, e.Hex(0xc8883a))
 		m.FillEllipse(3, 5, 10, 4, e.Hex(0xe0a858))

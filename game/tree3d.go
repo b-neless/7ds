@@ -313,7 +313,7 @@ func (g *Game) drawFountain(s *scene3, m *Map, o *Object) {
 		if i%3 == 0 {
 			c = 0xffffffff
 		}
-		s.r.Sprite(firePix(c), int(px), int(py), d*0.995, e.SpriteOpt{})
+		s.r.Sprite(firePix(c), px, py, d*0.995, e.SpriteOpt{})
 	}
 	for i := 0; i < 8; i++ {
 		t := math.Mod(g.Time*1.2+float64(i)*0.125, 1)
@@ -321,6 +321,6 @@ func (g *Game) drawFountain(s *scene3, m *Map, o *Object) {
 		y := 70 + math.Sin(t*math.Pi)*10
 		r := t * 9
 		px, py, d := s.cam.Project(cx+math.Cos(a)*r, gy+y, cz+math.Sin(a)*r*0.75)
-		s.r.Sprite(firePix(0xffe8f8ff), int(px), int(py), d*0.995, e.SpriteOpt{})
+		s.r.Sprite(firePix(0xffe8f8ff), px, py, d*0.995, e.SpriteOpt{})
 	}
 }

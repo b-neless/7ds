@@ -31,6 +31,9 @@ func initAudio() {
 	add("clink", e.Bell(1900, 0.18, []float64{1, 2.4, 4.1}))
 	add("coin", e.MixSounds([]*e.Sound{e.Tone(e.Square, 1320, 1320, 0.07, 0.002, 0.18), e.Tone(e.Square, 1760, 1760, 0.12, 0.002, 0.18)}, []float64{0, 0.06}))
 	add("pickup", e.Tone(e.Triangle, 520, 980, 0.1, 0.003, 0.35))
+	// a baby's cry: soft and short, so it never grates (infancy.go)
+	add("cry", e.MixSounds([]*e.Sound{e.Tone(e.Triangle, 620, 520, 0.32, 0.04, 0.09), e.Tone(e.Triangle, 560, 470, 0.36, 0.05, 0.08)}, []float64{0, 0.36}))
+	add("coo", e.Tone(e.Sine, 440, 620, 0.22, 0.03, 0.08))
 	add("whoosh", e.NoiseBurst(0.25, 0.04, 0.35, 0.15, 0.6, 6))
 	add("parry", mix(e.Bell(2400, 0.4, []float64{1, 2.2, 3.7}), e.NoiseBurst(0.06, 0.001, 0.4, 0.9, 0.5, 7)))
 	add("block", mix(e.Tone(e.Sine, 140, 90, 0.1, 0.001, 0.5), e.Bell(1400, 0.15, []float64{1, 2.5})))
@@ -298,7 +301,7 @@ var captionText = map[string]string{
 	"finch": "a finch sings", "twitter": "small birds twitter", "drum": "a woodpecker drums", "coo": "a pigeon coos", "kok": "a pheasant calls", "cronk": "a deep croak overhead",
 	"chack": "a magpie chatters", "kek": "a falcon cries", "mew": "a buzzard mews high up", "gull": "a gull cries",
 	"hoof": "hooves", "neigh": "a horse whinnies", "saw": "sawing", "plane": "a plane on wood", "build": "hammering",
-	"sizzle": "something sizzles", "drip": "water drips", "creak": "timbers creak",
+	"sizzle": "something sizzles", "cry": "a baby crying", "drip": "water drips", "creak": "timbers creak",
 }
 
 func (w *World) caption(name string, a *Actor) {

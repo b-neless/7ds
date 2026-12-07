@@ -94,10 +94,10 @@ func (w *World) profOf(a *Actor, lang string) float64 {
 		return 0
 	}
 	if a.P != nil {
-		if lang == common {
+		if lang == common && !bornInWorld(a) {
 			return 1
 		}
-		return a.P.Langs[lang]
+		return a.P.Langs[lang] // a born life learns even its own tongue by hearing it (infant_play.go)
 	}
 	n := a.NPC
 	if n == nil {

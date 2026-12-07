@@ -220,6 +220,8 @@ func pickAmbition(w *World, r Role) string {
 // lifeDay advances everyone's life by one day.
 func (w *World) lifeDay() {
 	today := w.dayIndex()
+	defer w.readyForBaby() // a cradle made for a baby on the way (cradle.go)
+	defer w.babyLooksDay() // little ones drawn as the age they are (lifestage.go)
 	var alive []*Actor
 	for _, a := range w.Actors {
 		if a.NPC != nil && !a.NPC.Dead && !a.Removed {
@@ -270,7 +272,12 @@ func (w *World) lifeDay() {
 		w.fateDay(a)
 	}
 	if p := w.Player; p != nil && p.P != nil && !w.Admin.On(CheatNoAging) {
-		p.P.Age += 1.0 / DaysPerYear
+		if bornInWorld(p) {
+			p.P.Age = w.ageYears(p) // from the calendar, never a counter of its own
+			w.developDay()
+		} else {
+			p.P.Age += 1.0 / DaysPerYear
+		}
 		if pd := p.P; pd.Look.Child {
 			if gr := childGrowth(pd.Age, adultAge(pd.Look.Race)); gr != pd.Look.Grow {
 				pd.Look.Grow = gr
@@ -523,14 +530,24 @@ func (w *World) births(alive []*Actor, today int) {
 		if b == nil || b.NPC == nil || b.NPC.Dead {
 			continue
 		}
+		// the one of them who can carry a child does (birth.go); a couple
+		// where neither can has children some other way
+		bearer := a
+		switch {
+		case w.canBear(a):
+		case w.canBear(b):
+			bearer = b
+		default:
+			continue
+		}
 		fa, fb := w.AgeOf(a)/lifespan(raceOf(a)), w.AgeOf(b)/lifespan(raceOf(b))
 		if fa > 0.55 || fb > 0.55 || len(n.Children) >= 4 {
 			continue
 		}
 		if w.Rng.Chance(0.009) {
-			n.Expecting = 8 * 1440
-			if hash01(fmt.Sprintf("pgsick:%d:%d", a.ID, w.dayIndex())) < 0.5 {
-				w.Sicken(a, IllPregnancy, "carrying a child")
+			bearer.NPC.Expecting = 8 * 1440
+			if hash01(fmt.Sprintf("pgsick:%d:%d", bearer.ID, w.dayIndex())) < 0.5 {
+				w.Sicken(bearer, IllPregnancy, "carrying a child")
 			}
 		}
 	}

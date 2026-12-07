@@ -361,6 +361,10 @@ func (w *World) chooseActivity(a *Actor) {
 	n := a.NPC
 	h := w.Hour()
 	blk := n.BlockAt(h)
+	if ca := w.carePlan(a, blk); ca != nil {
+		w.SetActivity(a, ca) // a baby's day, lying in, a child handed on (infancy.go)
+		return
+	}
 	var act *Activity
 	rest := w.IsRestDay()
 	switch {

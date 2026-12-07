@@ -2471,7 +2471,7 @@ func TestGuildsAndParties(t *testing.T) {
 		t.Fatal("the party's roll doesn't list you")
 	}
 	coins := p.Coins
-	pt.Power, pt.Diff = 500, 1 // a sure thing, whatever job the dice gave them
+	pt.Power, pt.Diff = 1e6, 1 // a sure thing (at 500 to 1 a ride still fails one time in 500), whatever job the dice gave them
 	out, days := w.RideOut(pt)
 	if days < 2 || p.Coins <= coins || !strings.Contains(out, "share") {
 		t.Fatalf("the ride: %q (%d days, %d -> %d gold)", out, days, coins, p.Coins)

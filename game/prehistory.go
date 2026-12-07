@@ -66,19 +66,44 @@ func floorDiv(a, b int) int {
 
 // Prehistory: run the realm for years before the game begins.
 func (w *World) Prehistory(years int) {
-	r := w.Realm
-	if r == nil || years <= 0 {
+	if !w.prehistBegin(years) {
 		return
 	}
+	for !w.prehistStep(1 << 30) {
+	}
+}
+
+// prehistBegin, prehistStep and prehistEnd: the same history, a slice at a
+// time, so the screen can say how far it's got (birth.go).
+func (w *World) prehistBegin(years int) bool {
+	if w.Realm == nil || years <= 0 {
+		return false
+	}
 	w.prehist = true
-	start := -years * DaysPerYear
-	for d := start; d < 0; d++ {
-		w.prehistDay = d
+	w.prehistStart = -years * DaysPerYear
+	w.prehistDay = w.prehistStart
+	return true
+}
+
+// prehistStep: up to n more days of it; true when it's all done.
+func (w *World) prehistStep(n int) bool {
+	for ; n > 0 && w.prehistDay < 0; n-- {
+		d := w.prehistDay
 		w.realmDayAt(d)
-		if (d-start)%(10*DaysPerYear) == 0 {
+		if (d-w.prehistStart)%(10*DaysPerYear) == 0 {
 			w.recordMap(d)
 		}
+		w.prehistDay++
 	}
+	if w.prehistDay < 0 {
+		return false
+	}
+	w.prehistEnd()
+	return true
+}
+
+func (w *World) prehistEnd() {
+	r := w.Realm
 	w.prehist = false
 	w.prehistDay = 0
 	r.LastDay = 0

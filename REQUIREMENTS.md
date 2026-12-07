@@ -6,9 +6,9 @@ Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in t
 
 Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
 
-Totals: Done 340, Ongoing 4, Open 2072, Partial 1528.
+Totals: Done 489, Ongoing 4, Open 2113, Partial 1600.
 
-By level: Designed 2072, Partially implemented 1532, Functional 102, Tested 238.
+By level: Designed 2113, Partially implemented 1604, Functional 184, Tested 305.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4704,6 +4704,304 @@ By level: Designed 2072, Partially implemented 1532, Functional 102, Tested 238.
 | LIFE | 205. Long-term stability | Partial | Partially implemented | Three seeds measured to 1,000 years end to end (TestLongTermStability, SCALE.md): population, children, ages, magic, money, the realm, wildlife, records, save size and time; the runs found and fixed a hang naming children, no courting in passed years, unburied dead, runaway records and runaway towns. 10,000 years has not been run end to end; long-lived peoples dominate and magic stays common |
 | LIFE | 206. Truthful completion register | Done | Functional | Every row of REQUIREMENTS.md has a level, Designed to Graphically complete, worked out cautiously from its status and test unless a row claims more |
 
+## BIRTH: The Beginning of Life: supreme corrective (natural birth instead of hero creation, genetics, infancy, childhood, parenting, one clock for a whole life)
+
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| | **THE BEGINNING OF LIFE** | | | |
+| BIRTH | SUPREME CORRECTIVE MASTER SPECIFICATION | Partial | Partially implemented | The numbered sections below say what is in and what is not |
+| BIRTH | NATURAL BIRTH, GENETICS, INFANCY, CHILDHOOD, PARENTING, FAMILY LIFE, PERSONAL DISCOVERY AND UNINTERRUPTED LIFETIME SIMULATION | Partial | Partially implemented | Birth, infancy, care, development, language, hidden magic and the next life are in; much of later childhood, family outings and travel is still to come (see the numbered sections) |
+| | **CRITICAL CORRECTION — UNDERSTAND THE ACTUAL PURPOSE OF EVERWOVEN** | | | |
+| | **VOLUME I — THE CORRECT WORLD ENTRY EXPERIENCE** | | | |
+| BIRTH | 1. Replace Create Your Hero | Done | Tested | The title offers Begin a New World, then a world-only screen, then the world is lived until a real birth (birth.go; TestNewGameAsksOnlyAboutTheWorld, TestBornIntoTheWorld) |
+| BIRTH | 2. World creation is not character creation | Done | Tested | World seed, history, size, peoples, population, difficulty, magic, disasters, temper and detail only (NewWorldMenu; TestNewGameAsksOnlyAboutTheWorld) |
+| BIRTH | 3. Remove starting-character selection | Done | Tested | No name, race, family, appearance, background or gift is asked for a new life (TestNewGameAsksOnlyAboutTheWorld) |
+| BIRTH | 4. No starting scenarios | Done | Functional | Born lives start as StartBorn; the old beginnings are not offered for an ordinary life |
+| BIRTH | 5. Preserve custom character functionality within SIN | Done | Functional | SIN possession and editors work as before; once SIN is opened, the title offers a new world as someone made by hand (the full old creation screen) |
+| BIRTH | 6. No hidden replacement for character creation | Done | Tested | No hidden options: the world screen draws words only, nothing about the person (TestNewGameAsksOnlyAboutTheWorld) |
+| BIRTH | 7. No character spoilers | Partial | Partially implemented | No portrait, name or gift is shown before the birth and magic is hidden on the sheet; the sheet still shows current attribute numbers |
+| BIRTH | 8. Appropriate loading presentation | Done | Functional | BirthLoading shows the real stage it is on: making the land, living the history, settling the people, waiting for a birth (birth.go) |
+| | **VOLUME II — THE WORLD EXISTS BEFORE THE PLAYER** | | | |
+| BIRTH | 9. Genuine pre-existing history | Done | Functional | The world lives its prehistory and then day by day until the birth (prehistory.go, preBirthDay) |
+| BIRTH | 10. Parents must possess actual prior lives | Done | Tested | The mother is a grown villager born long before you, with her own home, work and family (TestBornIntoTheWorld) |
+| BIRTH | 11. Genuine relationships between parents | Done | Functional | Pregnancies come only from the world's own couples (births(), canBear); the bound child keeps both parents |
+| BIRTH | 12. Existing pregnancy | Done | Tested | The birth is one of the world's own pregnancies (Expecting) carried to term (pickBirth; TestBornIntoTheWorld) |
+| BIRTH | 13. Fair selection of birth | Done | Functional | A seeded, even pick among the valley's current pregnancies; the player is not favoured (pickBirth) |
+| BIRTH | 14. Reproducibility | Done | Tested | The same seed gives the same birth; a grown country shared between worlds no longer leaks between them (TestBornIntoTheWorld, TestOneSeedOneCountry) |
+| BIRTH | 15. World generation and birth timing | Done | Functional | The world is lived until a pregnancy comes to term; how long that took is real world time (seed 777: 284 days) run on the loading screen |
+| | **VOLUME III — THE ACTUAL BIRTH EVENT** | | | |
+| BIRTH | 16. Begin at birth | Done | Tested | You begin a newborn, age zero (TestBornIntoTheWorld) |
+| BIRTH | 17. Birth must occur within the actual world | Done | Tested | At the family's home, on the mother's bed, with the family about (TestBornIntoTheWorld) |
+| BIRTH | 18. Birth presentation | Partial | Partially implemented | A quiet, non-graphic birth: the household gathers, the midwife is by, lines from the family; no dedicated birth scene or camera |
+| BIRTH | 19. The first moments | Partial | Partially implemented | Your mother holding you, the first lines spoken over you, the first things you see; no blurred first sight |
+| BIRTH | 20. Actual birth transaction | Done | Tested | The world's own Birth runs once and its child record becomes you (TestBornIntoTheWorld: one record, one chronicle entry) |
+| BIRTH | 21. The mother continues existing | Done | Functional | She lies in for three days, then goes on with her life and work (infancy.go) |
+| BIRTH | 22. Family reactions | Partial | Partially implemented | Parents react by temperament (birthMoment); grandparents and siblings do not yet have their own reactions |
+| BIRTH | 23. Naming the newborn | Done | Functional | Named by the world's naming with the family name, at birth |
+| BIRTH | 24. The birth must become history | Done | Tested | Recorded once in the chronicle (TestBornIntoTheWorld) |
+| | **VOLUME IV — GENETICS AND NATURAL CHARACTER DEVELOPMENT** | | | |
+| BIRTH | 25. Inherit characteristics naturally | Partial | Partially implemented | Race, skin, hair, eyes and magic potential come from the two parents (life.go Birth); a simple per-trait pick, not a genetic model |
+| BIRTH | 26. Family resemblance | Partial | Partially implemented | Children share their parents' colouring; faces are not inherited in detail |
+| BIRTH | 27. Fantasy races remain naturally distributed | Done | Functional | Your race is whatever your parents' child is; mixed-race couples give either |
+| BIRTH | 28. Adult appearance develops over time | Partial | Partially implemented | Newborn, sitter, crawler, toddler and child looks, then the child and adult figures; adult features are fixed at birth |
+| BIRTH | 29. Environmental influence | Partial | Partially implemented | Nourishment (Thrive) slows development; appearance is not shaped by the environment |
+| BIRTH | 30. Appearance choices occur during life | Partial | Partially implemented | Grown lives can change hair and clothes in the usual ways; nothing to choose as a baby |
+| BIRTH | 31. No predicted statistics in ordinary gameplay | Partial | Partially implemented | Gift, potential and future power are hidden; current attributes are still listed on the sheet |
+| | **VOLUME V — TIME MUST PASS NORMALLY** | | | |
+| BIRTH | 32. One consistent world clock | Done | Tested | One clock: three hours played as a baby is three hours of life (TestABabyCantDoWhatAGrownUpCan) |
+| BIRTH | 33. No automatic infancy skip | Done | Tested | No infancy montage or skip anywhere (TestABabyCantDoWhatAGrownUpCan) |
+| BIRTH | 34. No automatic childhood skip | Done | Functional | No childhood skip; ageing comes from the calendar |
+| BIRTH | 35. Time rate must not depend on age | Done | Tested | The rate is the same at every age; speed and waiting are the same choices for everyone (TestABabyCantDoWhatAGrownUpCan, TestABabysTime) |
+| BIRTH | 36. Sleep and unconsciousness | Partial | Partially implemented | Babies sleep on their own needs in arms or the cradle; sleep does not yet pass time faster for a baby |
+| BIRTH | 37. Pause | Done | Functional | Escape pauses as at any age |
+| BIRTH | 38. SIN time control | Done | Functional | SIN time control is unchanged |
+| BIRTH | 39. Correct calendar integration | Done | Functional | Age, stage and milestones are worked out from the birth minute on the calendar (lifestage.go) |
+| BIRTH | 40. Report actual lifetime pacing | Done | Functional | Pacing written in TEST_REPORT.md: a game day is 24 real minutes, a year 16 real hours; sitting about 8 h, walking about 17 h, first words about 16 h, a human grown at 16 after about 256 h |
+| | **VOLUME VI — INFANCY MUST BE REAL GAMEPLAY** | | | |
+| BIRTH | 41. Newborn limitations | Done | Tested | Walking, running, fighting, casting, bags, doors, tools, reading and talk are refused where they are carried out (can(); TestABabyCantDoWhatAGrownUpCan) |
+| BIRTH | 42. Newborn action interface | Done | Functional | Cry, Look, Reach, Babble (Talk once words come) and Rest (infant_play.go) |
+| BIRTH | 43. Crying communicates needs | Done | Tested | Hunger, wet, tiredness and wanting to be held each make you cry; carers guess what it is (TestBabiesAreCaredFor) |
+| BIRTH | 44. Voluntary crying | Done | Tested | Crying on purpose calls someone (TestABabyCantDoWhatAGrownUpCan) |
+| BIRTH | 45. Physical comfort | Done | Functional | Comfort from familiar arms, rocking and settling (infancy.go) |
+| BIRTH | 46. Infant feeding | Done | Tested | Real feeds by the mother, or milk from the pantry or bought, about every four hours (TestBabiesAreCaredFor) |
+| BIRTH | 47. Infant hygiene | Done | Tested | Changes with cloths that are rinsed and reused, old linen when there are none (TestBabiesAreCaredFor) |
+| BIRTH | 48. Infant sleep | Done | Functional | Sleep and waking on the baby's own needs; put down in the cradle at night |
+| BIRTH | 49. Being carried | Done | Tested | Carried in the mother's arms from birth (TestBornIntoTheWorld) |
+| BIRTH | 50. Different carrying positions | Partial | Partially implemented | Held cradled in arms; hip, shoulder and sling carries are not yet drawn |
+| BIRTH | 51. Passing a child between caregivers | Done | Functional | Handed between carers when one goes to work or bed (handTo, planHandOn) |
+| BIRTH | 52. Cradles and infant furniture | Done | Tested | The family makes a cradle from its own timber or the woodcutter's; cradle kit at the bench (cradle.go; TestBabiesAreCaredFor) |
+| BIRTH | 53. Looking around while being carried | Done | Functional | The movement keys look about while you are held (infant_play.go) |
+| BIRTH | 54. The world through a baby's perspective | Partial | Partially implemented | Unknown words show as sounds, names are unknown until learnt; no low, blurred baby view |
+| BIRTH | 55. Familiar voices and faces | Done | Functional | Familiar faces and voices grow with time and comfort you more (Development.Familiar) |
+| BIRTH | 56. Early curiosity | Partial | Partially implemented | Looking and reaching notice new things and count toward development; no toys yet |
+| BIRTH | 57. Developmental play | Partial | Partially implemented | Practice at looking, reaching and babbling brings milestones on; no play objects yet |
+| | **VOLUME VII — AUTONOMOUS PARENTING** | | | |
+| BIRTH | 58. Parenting is an actual NPC responsibility | Done | Functional | Care is part of every carer's own planning (carePlan in chooseActivity) |
+| BIRTH | 59. Parents must actively care for the player | Done | Tested | Parents answer, feed, change, settle and carry you (TestBabiesAreCaredFor) |
+| BIRTH | 60. Shared parenting | Done | Functional | Either parent, or whoever is nearest and hears, answers; both grow practised (CareXP) |
+| BIRTH | 61. Parents require their own time | Partial | Partially implemented | Carers keep their work and sleep and hand the baby on; leisure is not balanced against care |
+| BIRTH | 62. Work and childcare | Done | Functional | A carer going to work hands the baby to a minder or takes them along (planHandOn) |
+| BIRTH | 63. Caregiver handovers | Done | Functional | Handovers at work and bedtime (planHandOn, handTo) |
+| BIRTH | 64. Checking on children | Done | Functional | A minder checks on a baby every ten minutes (minderCheck) |
+| BIRTH | 65. Parenting styles | Partial | Partially implemented | Patience changes how well a carer guesses; no wider parenting styles yet |
+| BIRTH | 66. Ordinary affectionate families | Partial | Partially implemented | Tender lines, cuddles and comfort; little else yet |
+| BIRTH | 67. Parenting mistakes | Done | Functional | Carers can guess wrong and try something else (guessOrder) |
+| BIRTH | 68. Parents learn about their children | Done | Tested | Carers grow practised with each baby and guess better (CareXP; TestBabiesAreCaredFor) |
+| BIRTH | 69. Parents talk about the child | Partial | Partially implemented | Parents speak about milestones they see; they do not yet talk about the child to others |
+| BIRTH | 70. Caregivers are persistent individuals | Done | Functional | Carers are the valley's real people, with their own lives |
+| BIRTH | 71. Parental illness | Partial | Partially implemented | A carer who is asleep or away is replaced by another who hears; illness is not handled on its own |
+| BIRTH | 72. Loss of a caregiver | Partial | Partially implemented | If a carer dies, whoever else hears answers; guardianship does not pass formally yet |
+| | **VOLUME VIII — GRADUAL PHYSICAL DEVELOPMENT** | | | |
+| BIRTH | 73. Development is not a single level-up | Done | Functional | Each ability comes at its own age, with practice and a personal pace (lifestage.go) |
+| BIRTH | 74. Age bands are presentation categories | Done | Functional | Stages are labels; abilities come from the age each one is ready |
+| BIRTH | 75. Human-inspired developmental progression | Done | Functional | Sit about 6 months, crawl 8, stand 10, walk about 12 to 13, run at 2, scaled by race |
+| BIRTH | 76. Sitting | Done | Functional | Sitting comes with age and practice |
+| BIRTH | 77. Crawling | Done | Functional | Crawling moves you when you are put down |
+| BIRTH | 78. Standing | Done | Functional | Standing comes before walking |
+| BIRTH | 79. Learning to walk | Done | Functional | Toddling, then walking, faster as it comes |
+| BIRTH | 80. First-step memories | Done | Functional | Whoever sees a first step remembers it (milestoneWitnessed) |
+| BIRTH | 81. Running and jumping | Done | Functional | Running at about two, then jumping and climbing |
+| BIRTH | 82. Physical growth | Partial | Partially implemented | Baby, toddler and child figures by age; growth between them is in steps |
+| BIRTH | 83. Developmental variation | Done | Functional | Each child's own pace, slower when poorly fed (devPace) |
+| | **VOLUME IX — LEARNING LANGUAGE NATURALLY** | | | |
+| BIRTH | 84. The player does not begin knowing languages | Done | Tested | Born lives start with no language (TestABabyLearnsByHearing) |
+| BIRTH | 85. Early speech comprehension | Done | Tested | Speech is sounds until enough is heard (TestABabyLearnsByHearing) |
+| BIRTH | 86. Learning names | Done | Tested | Names are learnt by hearing them (TestABabyLearnsByHearing) |
+| BIRTH | 87. Babbling | Done | Functional | Babbling, which parents answer |
+| BIRTH | 88. Early words | Done | Functional | First words from what has been heard most (firstWords) |
+| BIRTH | 89. Gradual natural conversation | Partial | Partially implemented | Conversation opens when understanding allows; there is no simpler child dialogue in between |
+| BIRTH | 90. Multilingual childhood | Partial | Partially implemented | Only the common tongue is learnt by hearing so far |
+| BIRTH | 91. Language reflects individual experience | Done | Functional | The words you know are the ones you heard (Practice heard:) |
+| BIRTH | 92. Reading and writing are learned skills | Done | Tested | Reading and journals need letters learnt at lessons, about twenty-five mornings (TestLettersAreLearned) |
+| BIRTH | 93. Learning through questions | Open | Designed | Not yet |
+| | **VOLUME X — THE WORLD IS DISCOVERED, NOT GIVEN** | | | |
+| BIRTH | 94. No fully revealed map at birth | Done | Tested | A newborn knows almost none of the map; what you see is added (TestAnotherLifeIsABirth) |
+| BIRTH | 95. Home familiarity | Partial | Partially implemented | The home is what you see first and most; no separate home familiarity |
+| BIRTH | 96. First time outside | Partial | Partially implemented | Seen as it happens when you are carried out; no special first-outing moment |
+| BIRTH | 97. Personally known individuals | Done | Tested | Name tags only for people whose names you know (TestABabyLearnsByHearing) |
+| BIRTH | 98. First encounters | Partial | Partially implemented | First sights are noticed; meeting people is not yet marked |
+| BIRTH | 99. Knowledge and UI boundaries | Partial | Partially implemented | Names, map and magic are bounded by what you know; codex and bestiary are not yet checked |
+| BIRTH | 100. SIN knowledge remains separate | Done | Functional | SIN keeps its full view, apart from ordinary play |
+| | **VOLUME XI — CHILDHOOD MUST BE ENJOYABLE** | | | |
+| BIRTH | 101. Childhood is not a waiting room | Partial | Partially implemented | Infant actions, then the existing childhood lessons, play and chores; toys and much of early childhood are still to come |
+| BIRTH | 102. Toddler exploration | Partial | Partially implemented | Toddlers crawl and toddle about and see more; no toddler-specific things to get into |
+| BIRTH | 103. Childhood toys | Open | Designed | Not yet |
+| BIRTH | 104. Playing with parents | Partial | Partially implemented | Parents answer babbling; no games with parents yet |
+| BIRTH | 105. Playing with siblings | Partial | Partially implemented | Play with other children (PlayWith) includes siblings; nothing sibling-specific |
+| BIRTH | 106. Making childhood friends | Partial | Partially implemented | Friends from lessons and play (lessonFriends, PlayWith) |
+| BIRTH | 107. Family outings | Open | Designed | Not yet |
+| BIRTH | 108. Going fishing with a parent | Open | Designed | Not yet |
+| BIRTH | 109. Visiting a parent's workplace | Partial | Partially implemented | A parent at work may bring the baby along; nothing more yet |
+| BIRTH | 110. Learning practical skills | Partial | Partially implemented | Existing childhood chores; not taught by parents yet |
+| BIRTH | 111. Developing preferences | Partial | Partially implemented | What a child spends time on grows into hobbies (hobby) |
+| BIRTH | 112. Birthdays | Partial | Partially implemented | Birthdays pass on the calendar; nothing is held for them yet |
+| BIRTH | 113. Household conversations | Partial | Partially implemented | Household talk goes on around you and is heard as words or sounds (hearingTick) |
+| BIRTH | 114. Bedtime routines | Partial | Partially implemented | Babies are put down in the cradle at bedtime; no stories or songs |
+| | **VOLUME XII — FAMILY STRUCTURE AND PERSONAL RELATIONSHIPS** | | | |
+| BIRTH | 115. Actual extended families | Partial | Partially implemented | Grandparents and kin are real people through the family records |
+| BIRTH | 116. Older siblings already have lives | Done | Functional | Older siblings are villagers with their own lives |
+| BIRTH | 117. Younger siblings may be born later | Done | Functional | The family can have more children in the ordinary way |
+| BIRTH | 118. Family dynamics | Partial | Partially implemented | Ordinary relationships between family members; no particular dynamics |
+| BIRTH | 119. Parents remain individuals | Done | Functional | Parents keep their own work, needs and schedules; care fits around them |
+| BIRTH | 120. Fair treatment of children | Done | Tested | The same care reaches villagers' babies as you (TestBabiesAreCaredFor) |
+| BIRTH | 121. Grief and family losses | Partial | Partially implemented | The existing grief system applies to any death; nothing particular to childhood |
+| BIRTH | 122. Home changes | Open | Designed | Not yet |
+| | **VOLUME XIII — EDUCATION AND GROWING INDEPENDENCE** | | | |
+| BIRTH | 123. Education depends on circumstances | Partial | Partially implemented | The schoolroom lessons; not dependent on the family yet |
+| BIRTH | 124. School attendance is genuine | Partial | Partially implemented | Lessons are a morning that passes with a summary, not a walked school day |
+| BIRTH | 125. Parents organise education | Open | Designed | Not yet |
+| BIRTH | 126. Different subjects | Partial | Partially implemented | Letters, a tongue and some arcana at lessons |
+| BIRTH | 127. Teachers possess actual knowledge | Partial | Partially implemented | The teacher teaches tongues she knows |
+| BIRTH | 128. Apprenticeships | Partial | Partially implemented | Existing apprenticeships and guild terms (LEGACY) |
+| BIRTH | 129. Asking for permission | Open | Designed | Not yet |
+| BIRTH | 130. Gradual autonomy | Partial | Partially implemented | What you can do comes with age; parents fetch a child out after dark; routines are kept to what you can do (TestABabysTime) |
+| BIRTH | 131. Teenage ambitions | Open | Designed | Not yet |
+| BIRTH | 132. Independence is not a reset | Done | Functional | One continuous life: growing up keeps everything |
+| | **VOLUME XIV — MAGICAL POTENTIAL MUST BE DISCOVERED** | | | |
+| BIRTH | 133. Never reveal innate magic at character creation | Done | Tested | Nothing about magic is chosen or shown at the start (TestBornIntoTheWorld, TestMagicIsFoundNotGiven) |
+| BIRTH | 134. Natural magical predisposition | Done | Functional | Potential and thread inherited from the parents' magic, often none (life.go Birth, bindNewborn) |
+| BIRTH | 135. No guaranteed magical progression | Done | Functional | No gift is common; a whole life can pass without magic |
+| BIRTH | 136. Hidden magical information | Done | Tested | The sheet says none that you know of; casting is impossible until found (TestMagicIsFoundNotGiven) |
+| BIRTH | 137. Early signs are not guarantees | Done | Tested | A gifted child may once show a small sign that a parent notices; it reveals nothing (magicSign; TestMagicIsFoundNotGiven) |
+| BIRTH | 138. Parents may remain unaware | Done | Functional | Parents know only what they see or are told |
+| BIRTH | 139. Magical assessment | Done | Tested | Mira can feel a gift and its thread, not its depth, and may miss a faint one (assessMagic; TestMagicIsFoundNotGiven) |
+| BIRTH | 140. Magical training takes time | Done | Functional | Waking takes lessons, then mastery grows with practice (potential.go) |
+| BIRTH | 141. Parents with magical ambitions | Open | Designed | Not yet |
+| BIRTH | 142. The travelling family searching for Awakening | Open | Designed | Not yet |
+| BIRTH | 143. Searching does not guarantee success | Open | Designed | Not yet |
+| BIRTH | 144. Preserve the approved magic system | Done | Functional | The existing magic system is unchanged; a born gift wakes and grows the same way |
+| | **VOLUME XV — FAMILY TRAVEL AND DIFFERENT CHILDHOODS** | | | |
+| BIRTH | 145. Childhood circumstances emerge naturally | Partial | Partially implemented | Childhood follows whichever family you are born to; few circumstance-specific things yet |
+| BIRTH | 146. Farming childhood | Open | Designed | Not yet |
+| BIRTH | 147. Merchant childhood | Open | Designed | Not yet |
+| BIRTH | 148. Fishing childhood | Open | Designed | Not yet |
+| BIRTH | 149. Noble childhood | Open | Designed | Not yet |
+| BIRTH | 150. Isolated childhood | Open | Designed | Not yet |
+| BIRTH | 151. Adventurer family | Open | Designed | Not yet |
+| BIRTH | 152. A family moves home | Open | Designed | Not yet |
+| BIRTH | 153. Shared mounts | Open | Designed | Not yet |
+| BIRTH | 154. Childhood memories of travel | Open | Designed | Not yet |
+| | **VOLUME XVI — INFANT AND CHILD INTERFACE DESIGN** | | | |
+| BIRTH | 155. Replace the adult interface when inappropriate | Done | Functional | The infant HUD replaces the adult one (drawInfantHUD) |
+| BIRTH | 156. Essential needs presentation | Done | Functional | Hunger, comfort, cleanliness and tiredness shown as a baby feels them |
+| BIRTH | 157. Caregiver information | Done | Functional | Who is holding you and who is near, by what you know of them |
+| BIRTH | 158. Observing surroundings | Done | Functional | Look shows what is around |
+| BIRTH | 159. Developmental unlock feedback | Done | Functional | A note when you first sit, crawl, stand, walk or speak |
+| BIRTH | 160. Gradual interface expansion | Partial | Partially implemented | The adult interface returns when you can use it; not yet piece by piece |
+| BIRTH | 161. Discoverable controls | Done | Functional | The baby guide (U) lists what you can do now |
+| BIRTH | 162. No hidden adult powers | Done | Tested | No hidden adult powers: every adult action asks can() (TestABabyCantDoWhatAGrownUpCan) |
+| | **VOLUME XVII — VISUAL DEVELOPMENT AND ANIMATIONS** | | | |
+| BIRTH | 163. Distinct infant sprites | Done | Functional | Swaddled newborn, sitter and crawler figures (baby_art.go) |
+| BIRTH | 164. Distinct toddler sprites | Done | Functional | Toddler proportions |
+| BIRTH | 165. Growing children | Partial | Partially implemented | The child figure grows in steps |
+| BIRTH | 166. Ageing through adulthood | Partial | Partially implemented | The existing ageing of adults |
+| BIRTH | 167. Caregiver animations | Partial | Partially implemented | Carrying is shown; feeding and changing are shown as time spent with the baby |
+| BIRTH | 168. Accurate carrying geometry | Partial | Partially implemented | The baby is drawn in the carrier's arms in both 2D and 3D; arm poses are approximate |
+| BIRTH | 169. Family furniture | Done | Functional | Cradles (cradle.go) |
+| BIRTH | 170. Appropriate sound design | Partial | Partially implemented | Crying and cooing sounds with captions |
+| | **VOLUME XVIII — FAMILY INTELLIGENCE AND BELIEVABLE CAREGIVING ARCHITECTURE** | | | |
+| BIRTH | 171. Child dependency must be represented explicitly | Done | Functional | Care records for every baby (InfantCare) |
+| BIRTH | 172. Differentiate caregiver and carrier | Done | Functional | Carrier and minder are separate (InfantCare.Carrier, Minder) |
+| BIRTH | 173. Care tasks | Done | Functional | Feed, change, rock and settle as real timed steps |
+| BIRTH | 174. Caregiver planning | Done | Functional | Care fits into each carer's day (carePlan) |
+| BIRTH | 175. Urgency and scheduling | Done | Functional | Crying interrupts; sleeping carers wake |
+| BIRTH | 176. Resource acquisition | Done | Functional | Milk, cloths and timber found, bought or fetched (feedChild, clothsFor, makeFamilyCradle) |
+| BIRTH | 177. Caregiving resilience | Done | Tested | If one carer cannot, another who hears answers (TestBabiesAreCaredFor) |
+| BIRTH | 178. Dependent children in distant simulation | Partial | Partially implemented | Babies away from the valley's live map are cared for by the same rules when nearby; distant summary care is not separate yet |
+| BIRTH | 179. No player-only parenting AI | Done | Tested | No player-only care: the same code for everyone (TestBabiesAreCaredFor) |
+| BIRTH | 180. Fair protection without plot armour | Done | Functional | A baby left without food weakens; there is no protection beyond real care |
+| | **VOLUME XIX — MEMORIES, ATTACHMENT AND HUMANISM** | | | |
+| BIRTH | 181. Attachment develops through care | Done | Functional | Familiarity grows through care |
+| BIRTH | 182. Early memory limitations | Partial | Partially implemented | Babies do not keep journals; early memories are not yet faded |
+| BIRTH | 183. Parents remember more than the baby | Done | Functional | Parents remember milestones they saw |
+| BIRTH | 184. Family stories | Open | Designed | Not yet |
+| BIRTH | 185. Childhood sentimental possessions | Open | Designed | Not yet |
+| BIRTH | 186. Remembering childhood friends | Partial | Partially implemented | Childhood friends are ordinary friendships |
+| BIRTH | 187. Returning to childhood locations | Open | Designed | Not yet |
+| BIRTH | 188. Becoming a parent later | Partial | Partially implemented | A grown life can marry and have children in the existing ways |
+| | **VOLUME XX — DEATH AND BEGINNING ANOTHER LIFE** | | | |
+| BIRTH | 189. One continuous identity per lifetime | Done | Functional | One identity for the whole life |
+| BIRTH | 190. Death preserves the world | Done | Tested | Death leaves the world and its people as they are (TestAnotherLifeIsABirth) |
+| BIRTH | 191. Another ordinary life also begins at birth | Done | Tested | The next ordinary life is the next real birth (TestAnotherLifeIsABirth) |
+| BIRTH | 192. Birth in a later generation | Done | Functional | Later lives are born into later generations |
+| BIRTH | 193. No inherited player knowledge | Done | Tested | The next life starts knowing nothing: map and codex cleared (TestAnotherLifeIsABirth) |
+| BIRTH | 194. SIN possession remains separate | Done | Functional | SIN possession is offered only when SIN is unlocked |
+| | **VOLUME XXI — TECHNICAL IMPLEMENTATION REQUIREMENTS** | | | |
+| BIRTH | 195. Use one persistent character architecture | Done | Functional | The player is the same Actor and PlayerData as before, bound to the world's child |
+| BIRTH | 196. Developmental capability queries | Done | Functional | can() is the one capability query (lifestage.go) |
+| BIRTH | 197. Authoritative clock | Done | Functional | The world clock is the only clock |
+| BIRTH | 198. Development scheduling | Done | Functional | Development checked daily and on practice (developDay, tryCap) |
+| BIRTH | 199. Birth event integrity | Done | Tested | One Birth call, one record (TestBornIntoTheWorld) |
+| BIRTH | 200. Player binding | Done | Tested | Binding takes over the child record (bindNewborn; TestBornIntoTheWorld) |
+| BIRTH | 201. Carrying state integrity | Done | Functional | Carrying links are kept in step both ways and saved |
+| BIRTH | 202. Caregiving planning integration | Done | Functional | Care is planned in the NPC brain |
+| BIRTH | 203. Knowledge boundaries | Partial | Partially implemented | Names, map, magic and reading are bounded; codex, bestiary and some menus are not |
+| BIRTH | 204. Saving and loading | Done | Tested | Birth time, care, development and carrying survive saving and loading (TestABabyLearnsByHearing) |
+| BIRTH | 205. Rewind integration | Partial | Partially implemented | Rewind is a SIN tool; infancy state saves with the rest |
+| BIRTH | 206. Existing save compatibility | Done | Functional | Older saves have no birth minute and load as before |
+| BIRTH | 207. Remove conflicting code paths | Done | Functional | The hero creation screen is reachable only through SIN; ordinary new games and new lives go through birth |
+| | **VOLUME XXII — SIN INSPECTION AND DEVELOPMENT TOOLS** | | | |
+| BIRTH | 208. Newborn and child inspection | Partial | Partially implemented | The infant HUD and sheet; no SIN child inspector yet |
+| BIRTH | 209. Family inspection | Open | Designed | Not yet |
+| BIRTH | 210. Caregiving debug information | Open | Designed | Not yet |
+| BIRTH | 211. Development inspection | Open | Designed | Not yet |
+| BIRTH | 212. Population childhood statistics | Open | Designed | Not yet |
+| | **VOLUME XXIII — MANDATORY ACCEPTANCE TESTS** | | | |
+| BIRTH | 213. New-game interface test | Done | Tested | TestNewGameAsksOnlyAboutTheWorld |
+| BIRTH | 214. Literal birth test | Done | Tested | TestBornIntoTheWorld |
+| BIRTH | 215. Parents' prior existence test | Done | Tested | TestBornIntoTheWorld |
+| BIRTH | 216. Natural genetics test | Partial | Partially implemented | Inheritance runs in Birth; no dedicated genetics test |
+| BIRTH | 217. Hidden magic test | Done | Tested | TestMagicIsFoundNotGiven |
+| BIRTH | 218. Same-timescale test | Done | Tested | TestABabyCantDoWhatAGrownUpCan |
+| BIRTH | 219. No automatic skip test | Done | Tested | TestABabyCantDoWhatAGrownUpCan |
+| BIRTH | 220. Infant input test | Done | Tested | TestABabyCantDoWhatAGrownUpCan |
+| BIRTH | 221. Feeding test | Done | Tested | TestBabiesAreCaredFor |
+| BIRTH | 222. Crying test | Done | Tested | TestBabiesAreCaredFor |
+| BIRTH | 223. Carrying test | Done | Tested | TestBornIntoTheWorld, TestBabiesAreCaredFor |
+| BIRTH | 224. Caregiver transfer test | Partial | Partially implemented | Handovers run in TestBabiesAreCaredFor; no test on its own |
+| BIRTH | 225. Work and parenting test | Open | Designed | Not yet |
+| BIRTH | 226. Distant parenting test | Partial | Partially implemented | A villager's baby has care (TestBabiesAreCaredFor); distant care untested |
+| BIRTH | 227. Physical progression test | Open | Designed | Not yet |
+| BIRTH | 228. Language development test | Done | Tested | TestABabyLearnsByHearing |
+| BIRTH | 229. Schooling test | Open | Designed | Not yet |
+| BIRTH | 230. Family outing test | Open | Designed | Not yet |
+| BIRTH | 231. Travelling prodigy family test | Open | Designed | Not yet |
+| BIRTH | 232. Ordinary happy childhood test | Open | Designed | Not yet |
+| BIRTH | 233. Family memories test | Open | Designed | Not yet |
+| BIRTH | 234. Death and new-life test | Done | Tested | TestAnotherLifeIsABirth |
+| BIRTH | 235. Save and load test | Done | Tested | TestABabyLearnsByHearing |
+| BIRTH | 236. Long-term population test | Open | Designed | Not yet |
+| BIRTH | 237. Actual gameplay demonstration | Open | Designed | Not yet |
+| BIRTH | 238. Honest implementation reporting | Done | Functional | Every section has an honest status and level here; nothing untested is marked Tested |
+| | **VOLUME XXIV — EXAMPLES OF THE INTENDED GAMEPLAY EXPERIENCE** | | | |
+| BIRTH | 239. An ordinary village birth | Partial | Partially implemented | The birth itself works this way; the childhood after it is partial |
+| BIRTH | 240. A travelling merchant's child | Open | Designed | Not yet |
+| BIRTH | 241. A loving ordinary household | Partial | Partially implemented | Infancy in a caring household works; later childhood is partial |
+| BIRTH | 242. A magical ambition | Partial | Partially implemented | Magic can be found by assessment; parents with ambitions are not yet simulated |
+| BIRTH | 243. An isolated childhood | Open | Designed | Not yet |
+| BIRTH | 244. Childhood friends growing older | Open | Designed | Not yet |
+| BIRTH | 245. Growing up and leaving home | Open | Designed | Not yet |
+| BIRTH | 246. Returning to my parents | Open | Designed | Not yet |
+| | **I DO NOT WANT TO CREATE A HERO.** | | | |
+| | **I WANT TO BE BORN INTO THE WORLD, GROW UP WITHIN IT, DISCOVER WHO I AM AND DECIDE WHAT TO DO WITH MY LIFE.** | | | |
+
+## CAMERA: Urgent camera jitter and rendering quality correction (subpixel camera, render resolution, stable sampling, frame pacing)
+
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| CAMERA | 1. Investigate the actual cause | Done | Tested | Causes found and measured. The world was drawn at 320x180 and doubled. Texels were sampled nearest-neighbour at about one per pixel, so their edges jumped whole pixels as the camera slid. Characters, shadows and props were rounded to whole art pixels while the ground moved finely under them. The fixed 60 ticks a second were drawn as they stood, so frames moved by one tick, none or two. Not causes: camera coordinates were already unrounded, and the window is integer-scaled. Written up in render_quality.go and TEST_REPORT.md (TestCameraShimmer, TestSpritesMoveSmoothly, TestFramesShowTheirMoment) |
+| CAMERA | 2. Increase internal rendering precision | Done | Tested | The world is rasterised at 640x360 by default, with 320x180, 960x540 and 1280x720 in Settings, all measured for shimmer and cost. 1920x1080 was measured too slow for software rendering. The art stays low-resolution (TestCameraShimmer) |
+| CAMERA | 3. Continuous camera coordinates | Done | Tested | Camera and object positions stay unrounded through projection. Sprites, shadows, particles and birds are placed at their fractional positions and rounded only when rasterised (TestSpritesMoveSmoothly) |
+| CAMERA | 4. Stable environmental geometry | Done | Tested | Shimmer against a 2560x1440 reference fell from 7.05 to 1.35 grey levels over paving, floorboards, stone walls, roofs, fences, trees and grass, panned slow and fast in eight directions (TestCameraShimmer) |
+| CAMERA | 5. Stable texture sampling | Done | Tested | Sharp anti-aliased texel sampling: each texel keeps its exact colour inside and blends with its neighbour only over one pixel at the boundary. No mipmaps are needed because texels never shrink below a pixel at 640x360 or above; where they would, the sampler blends evenly. Supersampling is offered as Fine and Finest (TestCameraShimmer) |
+| CAMERA | 6. Main menu camera | Done | Tested | The title camera drifts along a continuous eased path and every frame shows its true position for that moment (TestFramesShowTheirMoment) |
+| CAMERA | 7. Gameplay camera | Partial | Partially implemented | Every mode uses the same camera, follow (tightened to about an eighth of a second) and interpolation. Walking and running are recorded and measured. Riding, sailing, climbing, being carried, following someone and SIN observation share that code but are not measured one by one |
+| CAMERA | 8. Separate sprite animation from physical movement | Done | Tested | Walk cycles keep their few frames while positions are interpolated every frame (TestSpritesMoveSmoothly, TestFramesShowTheirMoment) |
+| CAMERA | 9. Consistent positioning | Done | Functional | Characters, blob shadows, held items, carried children, mounts, particles and birds all go through one projection, are rounded only at the physical pixel, and are drawn from the same interpolated moment. Name tags and speech bubbles sit on the screen layer at its pixels |
+| CAMERA | 10. Performance and renderer evaluation | Done | Tested | Profiled. Draws run in parallel bands across cores, with exact row spans and stepped attributes. Update plus render takes 8.2 ms at 640x360 on two cores (TestFrameBudget), so a GPU renderer was not needed and the program stays a single offline exe. The Windows self-test reports render cost at every resolution and the frame pacing on that machine |
+| CAMERA | 11. Actual visual acceptance tests | Done | Tested | Controlled pans over the square, the inn upstairs and the chapel, in eight directions at two speeds, cover floorboards, stone walls, roofs, fences, grass, paths, trees, furniture, people and shadows. A 60 fps before/after recording is made by TestRecordCameraComparison. Frame pacing is measured at 60, 59.94, 75 and 144 Hz and on Windows |
+| CAMERA | 12. Final visual requirement | Partial | Partially implemented | Measured much steadier, as set out above; whether it now looks solid is the player's eye to judge |
+
 ## Requests sent in chat
 
 | § | Requirement | Status | Level | Notes |
@@ -4716,3 +5014,5 @@ By level: Designed 2072, Partially implemented 1532, Functional 102, Tested 238.
 | CHAT-6 | Unrestricted emergent world habitation: NPCs settle anywhere (hermits, wanderers, refugees, nomads, settlers), build, dig shelters, treehouses, occupy caves, reclaim ruins; survivors of destroyed villages found new and underground communities; isolated families over generations, orphans, adoption, consanguinity with its consequences (non-graphic); every dwelling has a real history; nothing spawned on entry; persistent and simulated off-screen; possible without SIN; no two worlds alike | Partial | Partially implemented | Hermits and the homeless leave to live apart (rare, from personality and circumstance), choose a woodland site near water, fell real trees, build camp, lean-to, hut and cabin, sleep there; every dwelling keeps its history; empty ones fall to ruin and can be taken on again; persistent, nothing spawned on approach. Still to do: treehouses, caves, underground homes, refugees and new villages, families living apart over generations |
 | CHAT-7 | Do literally everything said before; never skip anything; all prompts complete | Ongoing | Partially implemented | This register |
 | CHAT-8 | Permanent world setting restriction, strict medieval fantasy: no industrial, modern, steampunk or futuristic age however many years pass; no electrical technology, firearms, engines, vehicles, electronics; lightning stays magic; magic never disguises modern technology; applies to generation, NPC research, history and all future content | Done | Tested | Permanent constraint, enforced by TestStaysMedieval; recorded in GAME_DESIGN.md |
+| CHAT-9 | The hero creation screen had no button to begin and text stacked on top of each other: fix it | Done | Tested | The list scrolls inside its panel and the Begin button is pinned on screen (TestCreateScreenFits); the hero screen itself is being replaced by a real birth (BIRTH §1) |
+| CHAT-10 | A button to check for a new version that updates the game automatically from the public GitHub | Done | Tested | Title screen: Check for updates asks the public release page, downloads a newer build, checks it, swaps it in and restarts; saves carry over (TestCheckForUpdates) |

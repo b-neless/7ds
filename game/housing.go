@@ -114,6 +114,8 @@ func (w *World) makeFurniture(m *Map, id ItemID, tx, ty, dir int) *Object {
 		o = w.table(m, tx, ty, 1, true)
 	case IBedKit:
 		o = w.bed(m, tx, ty, false, 0x7a5aa8)
+	case ICradleKit:
+		o = w.cradleObject(m, tx, ty) // cradle.go
 	case IChestKit:
 		o = w.container(m, OChest, tx, ty, PaintChest(), map[ItemID]int{})
 	case IRugKit:
@@ -204,6 +206,7 @@ type FurnitureSave struct {
 	HP     float64        `json:",omitempty"` // a fence's soundness
 	Foul   bool           `json:",omitempty"` // a barrel not yet scrubbed out
 	Text   string         `json:",omitempty"` // a sign's words
+	Owner  int            `json:",omitempty"` // a villager's own piece (a family's cradle), not yours
 }
 
 func (w *World) saveFurniture() []FurnitureSave {
@@ -214,6 +217,9 @@ func (w *World) saveFurniture() []FurnitureSave {
 			// hives are saved with the traps, ponds with their ponds
 			if o.Placed && !o.Hidden && (isKit(o.Kit) || isOutdoorKit(o.Kit) || o.Kit == ILiveTrap || o.Kit == IBundle) {
 				fs := FurnitureSave{Kit: o.Kit, Map: m.ID, TX: o.TX, TY: o.TY, Dir: o.PlacedDir, Items: o.Items, Stage: o.Stage, HP: o.HP, Foul: o.Foul}
+				if o.Owner != nil && o.Owner != w.Player {
+					fs.Owner = o.Owner.ID
+				}
 				if o.Kind == OSign {
 					fs.Text = o.Name
 				}
@@ -246,6 +252,11 @@ func (w *World) loadFurniture(fs []FurnitureSave, owner *Actor) {
 			continue // not furniture (an older save's fish trap): saved elsewhere
 		}
 		o.Owner = owner
+		if f.Owner != 0 {
+			if v := w.actorByID(f.Owner); v != nil {
+				o.Owner = v // the family's own
+			}
+		}
 		o.PlacedDir = f.Dir
 		if f.Items != nil {
 			o.Items = f.Items

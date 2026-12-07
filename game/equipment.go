@@ -253,6 +253,8 @@ func paintGearIcon(id ItemID) *Img {
 	case IBandage:
 		m.FillRect(2, 5, 12, 6, e.Hex(0xf0ece0))
 		m.FillRect(6, 5, 4, 6, e.Hex(0xd04040))
+	case ICradleKit:
+		paintCradleKitIcon(m)
 	case IChairKit, ITableKit, IBedKit, IChestKit, IRugKit, ILampKit, IShelfKit, IBookcaseKit, IStoolKit, IPlantKit:
 		wood := e.Hex(0xb07a44)
 		m.FillRect(2, 5, 12, 9, wood)

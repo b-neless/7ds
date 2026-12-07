@@ -31,6 +31,10 @@ type Actor struct {
 	Map    *Map
 	X, Y   float64
 	VX, VY float64
+	// where it stood at the start of this tick, so a frame drawn between
+	// ticks shows it between the two (interp.go)
+	rpx, rpy float64
+	rpMap    *Map
 	// walking frames follow distance travelled, so feet never slide
 	stride, strideX, strideY float64
 	folk                     *townFolkState // one of a town's people abroad (townfolk.go)
@@ -433,10 +437,12 @@ func (w *World) Unstick(a *Actor) {
 }
 
 // revealAround updates the fog of war for the map screen.
-func (w *World) revealAround(a *Actor) {
+func (w *World) revealAround(a *Actor) { w.revealNear(a, 12) }
+
+// revealNear: the tiles within r of someone become known to them.
+func (w *World) revealNear(a *Actor, r int) {
 	m := a.Map
 	tx, ty := a.TileXY()
-	r := 12
 	for y := ty - r; y <= ty+r; y++ {
 		for x := tx - r; x <= tx+r; x++ {
 			if m.In(x, y) && (x-tx)*(x-tx)+(y-ty)*(y-ty) <= r*r {

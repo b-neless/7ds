@@ -190,8 +190,8 @@ func (p *PlayerData) flying() bool { return p.powerActive(Sylph) }
 // drawPowerHUD shows the racial power's readiness.
 func (g *Game) drawPowerHUD(fb *Img) {
 	p := g.W.Player
-	if p == nil || p.P == nil {
-		return
+	if p == nil || p.P == nil || bornInWorld(p) && !g.W.can(p, CapFight) {
+		return // a little one has no use of a people's power yet
 	}
 	rp := racePowers[p.P.Race]
 	col := e.Hex(0xe8dcc0)

@@ -295,36 +295,66 @@ func (l *list) draw(fb *Img, ink uint32) {
 // ---------------------------------------------------------------------------
 // Title menu
 
-type TitleMenu struct{ l list }
+type TitleMenu struct {
+	l       list
+	checked bool
+	over    bool // the latest save's life has ended: another can begin in that world
+	acts    []func()
+}
 
 func (m *TitleMenu) Name() string { return "title" }
 
 func (m *TitleMenu) Update(g *Game) bool {
-	m.l.items = []string{"New Adventure", "Continue", "Load Game", "Settings", "Controls", "Credits", "Exit"}
-	m.l.off = make([]bool, len(m.l.items))
 	latest := g.latestSlot()
-	m.l.off[1] = latest < 0
-	m.l.off[2] = latest < 0
-	m.l.x, m.l.y, m.l.w, m.l.rowH = ScreenW/2-50, 214, 110, 16
-	switch m.l.update(g) {
-	case 0:
+	if !m.checked {
+		m.checked = true
+		if latest >= 0 {
+			if sd, err := readSave(g.SavePath(latest)); err == nil && sd.Player.PD != nil && sd.Player.PD.Dead {
+				m.over = true
+			}
+		}
+	}
+	var items []string
+	var off []bool
+	m.acts = nil
+	add := func(s string, disabled bool, f func()) {
+		items = append(items, s)
+		off = append(off, disabled)
+		m.acts = append(m.acts, f)
+	}
+	// a world, and a life in it (BIRTH §1): never a hero made to order
+	add("Begin a New World", false, func() {
 		g.State = StCreate
 		g.UI.reset()
-		g.UI.open(NewCreateMenu(g))
-	case 1:
-		if err := g.Load(latest); err != nil {
-			g.UI.Say(nil, "", "Could not load: "+err.Error())
-		}
-	case 2:
-		g.UI.open(&LoadMenu{})
-	case 3:
-		g.UI.open(&SettingsMenu{})
-	case 4:
-		g.UI.open(&ControlsMenu{})
-	case 5:
-		g.UI.open(&CreditsMenu{})
-	case 6:
-		g.Quit = true
+		g.UI.open(NewWorldMenuFor(g))
+	})
+	if m.over {
+		add("Begin Another Life", false, func() { g.anotherLife(latest) })
+	} else {
+		add("Continue Your Life", latest < 0, func() {
+			if err := g.Load(latest); err != nil {
+				g.UI.Say(nil, "", "Could not load: "+err.Error())
+			}
+		})
+	}
+	add("Load World", latest < 0, func() { g.UI.open(&LoadMenu{}) })
+	if g.Sin != nil && g.Sin.session {
+		// SIN keeps the old way: a person made to order, grown, in a new world (BIRTH §5)
+		add("[SIN] A new world, as someone made by hand", false, func() {
+			g.State = StCreate
+			g.UI.reset()
+			g.UI.open(NewCreateMenu(g))
+		})
+	}
+	add("Settings", false, func() { g.UI.open(&SettingsMenu{}) })
+	add("Controls", false, func() { g.UI.open(&ControlsMenu{}) })
+	add("Credits", false, func() { g.UI.open(&CreditsMenu{}) })
+	add("Check for updates", false, func() { g.UI.open(&UpdateMenu{}) }) // updater.go
+	add("Exit", false, func() { g.Quit = true })
+	m.l.items, m.l.off = items, off
+	m.l.x, m.l.y, m.l.w, m.l.rowH = ScreenW/2-50, 206, 110, 15
+	if c := m.l.update(g); c >= 0 && c < len(m.acts) {
+		m.acts[c]()
 	}
 	return false
 }
@@ -342,9 +372,9 @@ func (m *TitleMenu) Draw(g *Game, fb *Img) {
 		fb.FillRect(sx, y+4+i*13, 2, 2, e.Hex(0xffffff))
 	}
 	fb.TextCentered(ScreenW/2, y+52, "Pre-alpha · the Thistledown slice", e.Hex(0xf0e0c0), 1)
-	panel(fb, ScreenW/2-66, 200, 132, 124)
+	panel(fb, ScreenW/2-66, 194, 132, 132)
 	m.l.draw(fb, uiInk)
-	fb.Text(6, ScreenH-12, "v0.2.0 pre-alpha · original fantasy RPG · offline single-player", e.Hex(0xc8b898), 1)
+	fb.Text(6, ScreenH-12, "v0.2.0 pre-alpha · "+BuildLabel()+" · original fantasy RPG · single-player", e.Hex(0xc8b898), 1)
 }
 
 // ---------------------------------------------------------------------------
@@ -1300,7 +1330,7 @@ var settingCats = []struct {
 	rows []int
 }{
 	{"Display", []int{0, 1, 2, 3, 14}},
-	{"Graphics", []int{16, 9, 8, 23}},
+	{"Graphics", []int{29, 30, 16, 9, 8, 23}},
 	{"Audio", []int{4, 5, 6, 7, 17}},
 	{"Interface", []int{10, 11, 21, 18, 26, 28}},
 	{"Gameplay", []int{13, 19, 20, 24, 27}},
@@ -1309,6 +1339,8 @@ var settingCats = []struct {
 }
 
 var settingDesc = map[int]string{
+	29: "How finely the world itself is drawn (the art stays the same size). Higher is steadier in motion and costs more; Fine and Finest draw it larger and average it down.",
+	30: "Smoothed: where one art pixel meets the next, a screen pixel takes a share of each, so edges glide instead of jumping as the camera moves. Hard: each screen pixel shows one art pixel.",
 	0:  "Windowed, or borderless fullscreen on the current monitor.",
 	1:  "How many screen pixels each game pixel uses. Auto fits the window.",
 	2:  "Waits for the monitor's refresh, which avoids tearing.",
@@ -1389,6 +1421,8 @@ func (m *SettingsMenu) Update(g *Game) bool {
 		"High contrast: " + onoff(s.HighContrast),
 		"Timing games: " + map[bool]string{true: "Forgiving", false: "Standard"}[s.SimpleTiming],
 		"First-time tips: " + onoff(!s.NoTips),
+		"World resolution: " + worldResNames[g.worldK()],
+		"Texel edges: " + map[bool]string{true: "Hard (nearest pixel)", false: "Smoothed (steady in motion)"}[s.HardTexels],
 		"Back",
 	}
 	// split "Label: value" for the designed rows; show only this tab's rows
@@ -1533,6 +1567,14 @@ func (m *SettingsMenu) Update(g *Game) bool {
 			s.SimpleTiming = !s.SimpleTiming
 		case 28:
 			s.NoTips = !s.NoTips
+		case 29:
+			if d == 0 {
+				d = 1
+			}
+			s.WorldRes = (g.worldK()-1+d+4)%4 + 1 // 1..4
+			s.WorldResSet = true
+		case 30:
+			s.HardTexels = !s.HardTexels
 		case 22:
 			// cycle Quiet <- Normal -> Bustling
 			order := []int{2, 0, 1}
