@@ -52,6 +52,8 @@ Environment:
 | Babies fed across worlds: the baby-care and fishing-outing tests pass in five born worlds (seeds 777–781, EW_TRYSEED), where before only world 777 did; a mother resting or asleep upstairs comes down to feed her baby | `TestBabiesAreCaredFor`, `TestFamilyOuting` | **Passed** |
 | You orphaned as a child: with nobody willing and no kin, nobody takes you in and nobody new appears; a generous neighbour who knows you does; your birth parents kept, the guardian stands in, their home is yours, they're among your carers, kept through a load | `TestYouCanBeOrphaned` | **Passed** |
 | Missing people: lost unseen, missing not dead, spouse still married; six years still hoping, seven taken for dead (the drowned counted dead then, the spouse freed); one who lived walks home after ten years to a spouse married again; SIN /missing shows the truth; dying far from home widows the spouse | `TestMissingPeople` | **Passed** |
+| Help after a death: a father dies leaving a little one; the widow's mother sends coin and, widowed and alone, moves in; a neighbour brings bread from her pantry | `TestHelpAfterADeath` | **Passed** |
+| Parents separate: a bad season that mends ends nothing; a soured year does; the owner stays, the other moves out, the child stays home with both parents on record, the history kept, both free to marry | `TestParentsCanSeparate` | **Passed** |
 | One seed, one world for a fortnight: two worlds of the same seed, compared every day for fourteen days, match in every person's place, health, coins and belongings and every shop's stock | `TestOneSeedOneFortnight` | **Passed** |
 
 ## Camera and rendering stability (CAMERA)

@@ -959,6 +959,7 @@ func (w *World) diedAway(t *Actor, cause string) {
 			o.NPC.Spouse = 0 // widowed: free to marry again in time (once, never)
 		}
 	}
+	defer w.bereavementHelp(t) // bereavement.go
 	if n.Home != nil {
 		for i, r := range n.Home.Residents {
 			if r == t {

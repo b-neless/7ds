@@ -3,6 +3,8 @@
 ## 0.3.0-pre — the living realm
 
 Families over the years (new)
+- When a parent dies leaving young children, real people help as they can. Kin send part of their coin, and neighbours who knew the dead bring food from their own pantries. A widowed grandparent living alone may move in to help with the little ones. A family with nobody gets nothing, and has to manage.
+- A marriage can end. When it has been sour on both sides, or bitter on one, for a whole year, they part. The one who doesn't own the house moves out, the children stay at home, and both stay their parents. Both are free to marry again, so step-families can follow. A bad season that mends doesn't count.
 - An expedition can lose someone nobody saw die. They come home missing, not dead: the spouse is still married, and the children's parent is still living. Some did die out there. Some lived, and walk home years later with a real account of where they were. Nobody but SIN knows which. After seven years without word, the family takes them for dead and a spouse is free to marry again. Anyone who comes back finds the valley as it now is. SIN: /missing.
 - Fixed: someone who died far from home left their spouse still married to them, so the spouse could never marry again.
 - A child whose parents have both died, with nobody grown left at home, is taken in that day. Kin come first (a grandparent, an aunt or uncle, a grown brother or sister), then a household that knows the child. Whoever takes them in stands as their parent.

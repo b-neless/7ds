@@ -261,6 +261,8 @@ type NPCLife struct {
 	MindedBy     int      `json:",omitempty"` // who's minding them while their parents are away (expedition_care.go)
 	Settler      bool     `json:",omitempty"` // came to live here from beyond the valley (life.go migration), not a visitor
 	Missing      *Missing `json:",omitempty"` // lost, and nobody knows what became of them (missing.go)
+	SourDays     int      `json:",omitempty"` // days the marriage has been sour (separation.go)
+	Former       []int    `json:",omitempty"` // husbands and wives they parted from
 	MindedFrom   int      `json:",omitempty"` // and the home they came from, by building ID (+1)
 	Courting     int
 	Expecting    float64 // game minutes until a baby arrives (0: none)

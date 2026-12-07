@@ -6,9 +6,9 @@ Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in t
 
 Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
 
-Totals: Done 616, Ongoing 4, Open 1784, Partial 1915.
+Totals: Done 616, Ongoing 4, Open 1781, Partial 1918.
 
-By level: Designed 1784, Partially implemented 1919, Functional 242, Tested 374.
+By level: Designed 1781, Partially implemented 1922, Functional 242, Tested 374.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -5017,10 +5017,10 @@ By level: Designed 1784, Partially implemented 1919, Functional 242, Tested 374.
 | NOPLOT | 5. No predetermined tragedy | Open | Designed |  |
 | | **VOLUME II — CHANGING FAMILY CIRCUMSTANCES** | | | |
 | NOPLOT | 6. Parents can die | Partial | Partially implemented | Parents die of illness, old age, accidents, journeys and expeditions through the world's own events, and the household is told and grieves. Not every listed cause can kill yet (war and disasters mostly don't reach the valley's people) |
-| NOPLOT | 7. Losing one parent | Open | Designed |  |
+| NOPLOT | 7. Losing one parent | Partial | Partially implemented | A parent's death with young children at home brings help from real people: kin send a tenth of their coin, neighbours who knew the dead bring food from their own pantries or a little coin, a widowed grandparent living alone may move in to help with the little ones; the widowed one grieves and is free to marry again. Changes of work and ambitions not yet (TestHelpAfterADeath) |
 | NOPLOT | 8. Losing both parents | Partial | Partially implemented | With both parents dead and nobody grown at home: grandparents, aunts and uncles or grown brothers and sisters take the child in, else a willing household; brothers and sisters stay together; a child nobody will take waits alone, needs continuing. A religious house taking children, and siblings parted, not yet (TestYouCanBeOrphaned, TestChildrenAreTakenIn) |
 | NOPLOT | 9. Parents can disappear | Partial | Partially implemented | An expedition can lose someone nobody saw die: they come home missing, not dead. Some died out there; some lived and walk home two to fifteen years later with where they really were, children grown. The family doesn't know which. Missing from other journeys, war or disaster, not yet (TestMissingPeople) |
-| NOPLOT | 10. Parents may separate | Open | Designed |  |
+| NOPLOT | 10. Parents may separate | Partial | Partially implemented | A marriage gone sour on both sides (or bitter on one) for a whole year ends: the one who doesn't own the house moves to their own, an empty one, their family's or the inn; the children stay at home and both remain their parents; the parting is remembered and chronicled; both may marry again, so step-families can follow. A bad season that mends doesn't count. Children spending time between households, or a parent leaving the valley, not yet (TestParentsCanSeparate) |
 | NOPLOT | 11. Household wealth can change | Open | Designed |  |
 | NOPLOT | 12. Parents can change occupations | Open | Designed |  |
 | NOPLOT | 13. Family homes can change | Partial | Partially implemented | A family moves out of a crowded house into one of its own, or one let to it, and your own family does too while you're a child, played out with goodbyes and new neighbours (TestYourFamilyMoves, TestHouseholdsChange). Moving for work, marriage, money or politics, and moving to another settlement, not yet |
@@ -5109,7 +5109,7 @@ By level: Designed 1784, Partially implemented 1919, Functional 242, Tested 374.
 | | **VOLUME XI — BALANCING NATURAL CHILDHOOD EVENTS** | | | |
 | NOPLOT | 88. Possibility does not mean probability | Open | Designed |  |
 | NOPLOT | 89. Intelligent caregivers | Open | Designed |  |
-| NOPLOT | 90. Community resilience | Open | Designed |  |
+| NOPLOT | 90. Community resilience | Partial | Partially implemented | After a death, kin and neighbours help as they can (see 7); kin and willing households take in children with nobody (see 8); a parent away arranges minding (BIRTH 151). The chapel and the elder don't yet act as a support network (TestHelpAfterADeath, TestChildrenAreTakenIn) |
 | NOPLOT | 91. No artificial population protection | Partial | Partially implemented | No rescuer, adopter or food is made up for anyone (TestYouCanBeOrphaned). Incomers still settle when the valley falls below its size, as they always have |
 | NOPLOT | 92. Peaceful childhoods remain common | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
 | | **VOLUME XII — SIN CHILDHOOD AND FAMILY INSPECTION** | | | |
