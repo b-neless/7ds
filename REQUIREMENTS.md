@@ -6,9 +6,9 @@ Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in t
 
 Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
 
-Totals: Done 610, Ongoing 4, Open 1737, Partial 1855.
+Totals: Done 616, Ongoing 4, Open 1787, Partial 1912.
 
-By level: Designed 1737, Partially implemented 1859, Functional 241, Tested 369.
+By level: Designed 1787, Partially implemented 1916, Functional 242, Tested 374.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4845,9 +4845,9 @@ By level: Designed 1737, Partially implemented 1859, Functional 241, Tested 369.
 | BIRTH | 119. Parents remain individuals | Done | Functional | Parents keep their own work, needs and schedules; care fits around them |
 | BIRTH | 120. Fair treatment of children | Done | Tested | The same care reaches villagers' babies as you (TestBabiesAreCaredFor) |
 | BIRTH | 121. Grief and family losses | Partial | Partially implemented | The existing grief system applies to any death; nothing particular to childhood |
-| BIRTH | 122. Home changes | Open | Designed | Not yet |
+| BIRTH | 122. Home changes | Partial | Partially implemented | Households change as families do: a worn house is mended by its people; an old widowed parent comes to live with a grown child's family; a child left with nobody is taken in by kin; a married couple in a crowded house moves out with their young children to a house of their own, an empty one, or one let to them, and your own family does too while you're a child (told ahead, goodbyes, the walk, the new neighbours); lodgers at the inn take a house when one comes free (TestChildrenAreTakenIn, TestHouseholdsChange, TestYourFamilyMoves). Still to do: moving to another village, travel for work, a business set up, a change of fortune |
 | | **VOLUME XIII — EDUCATION AND GROWING INDEPENDENCE** | | | |
-| BIRTH | 123. Education depends on circumstances | Partial | Partially implemented | The schoolroom lessons; not dependent on the family yet |
+| BIRTH | 123. Education depends on circumstances | Partial | Partially implemented | The schoolroom lessons at the Archive or the chapel; with no scholar or priest to keep them, a child is taught at home by whoever grown is there, at half the pace; lessons go on while years pass unseen (TestChildrenAreTakenIn). Culture and language not yet |
 | BIRTH | 124. School attendance is genuine | Done | Tested | On working mornings a child born in the world who is actually in the room with the teacher, eight till eleven, learns minute by minute: letters, a tongue the teacher knows, a little arcana. It counts as being there, and the children beside them become friends. Sitting out the morning with time passing is still possible (TestSchooling) |
 | BIRTH | 125. Parents organise education | Done | Tested | Parents see to lessons. On working mornings a parent who is up and free walks a child under nine to the schoolroom and tells an older one to go; a strict parent hears if lessons were skipped (TestSchooling) |
 | BIRTH | 126. Different subjects | Partial | Partially implemented | Letters, a tongue and some arcana at lessons |
@@ -4877,8 +4877,8 @@ By level: Designed 1737, Partially implemented 1859, Functional 241, Tested 369.
 | BIRTH | 148. Fishing childhood | Partial | Partially implemented | A fisher's child baits hooks with their parent and goes fishing with a lent rod at real water |
 | BIRTH | 149. Noble childhood | Open | Designed | Not yet |
 | BIRTH | 150. Isolated childhood | Open | Designed | Not yet |
-| BIRTH | 151. Adventurer family | Open | Designed | Not yet |
-| BIRTH | 152. A family moves home | Open | Designed | Not yet |
+| BIRTH | 151. Adventurer family | Partial | Partially implemented | A parent asked to join an expedition thinks of their children first: with a baby at home, only if the other parent stays; with older children, if the other parent stays or someone they trust will mind them (kin first, then a household that knows the children), and otherwise they say no. The children stay with whoever minds them and go home when a parent comes back; a parent with children at home always comes home rather than settling far away; one who dies away leaves them with the other parent or, for good, with whoever minded them (TestParentsOnExpeditions). Still to do: older children going along when it's safe |
+| BIRTH | 152. A family moves home | Done | Tested | Your parents settle on a move out of a crowded house and tell you two days ahead, to gather what's yours; the old house's people and your friends come to say goodbye; on the day the family goes, with your bed or the cradle and the family's own furniture, and if you're at the old place you're walked down the lane to the new one; the nearest households come over one by one to say hello; home, bed, lessons and chores are there from then on. The old house and its people stay as they were, and anything of yours left there is still there (TestYourFamilyMoves, TestHouseholdsChange) |
 | BIRTH | 153. Shared mounts | Partial | Partially implemented | A small child rides up in front of you in your arms, a bigger one up behind you with their parent's leave: in a saddle, on a sound animal, a pony or a donkey not with full bags too; she's slower and tires sooner, you don't gallop with a child aboard, and in a fright you get down holding them rather than being thrown. The same child the whole way, kept through a save (TestRidingWithALittleOne, TestRidingTwoUp). Still to do: a parent taking the child player up with them |
 | BIRTH | 154. Childhood memories of travel | Partial | Partially implemented | Each town a child reaches on the road is kept as a childhood memory, with who they were with. Still to do: memories of the road itself |
 | | **VOLUME XVI — INFANT AND CHILD INTERFACE DESIGN** | | | |
@@ -4970,7 +4970,7 @@ By level: Designed 1737, Partially implemented 1859, Functional 241, Tested 369.
 | BIRTH | 233. Family memories test | Done | Tested | TestFamilyTime, TestFamilyOuting |
 | BIRTH | 234. Death and new-life test | Done | Tested | TestAnotherLifeIsABirth |
 | BIRTH | 235. Save and load test | Done | Tested | TestABabyLearnsByHearing |
-| BIRTH | 236. Long-term population test | Open | Designed | Not yet |
+| BIRTH | 236. Long-term population test | Partial | Partially implemented | Three worlds (seeds 7, 8, 9) measured over three hundred years with a family census each fifty: births, deaths in infancy and childhood, children orphaned and any left with nobody grown at home, schooling, households, family lines, and magic. It found four preventable failures, now fixed: orphaned children left alone in a house; the dead staying on their houses' rolls, so emptied houses looked lived in; families crowding a dozen into one cottage beside empty inherited houses; and no lessons while years passed. After the fixes no child is ever left alone, every school-age child is at lessons, households hold at five to nine, and every world keeps eighteen or so people and its magic rare (none to two woken). Family lines narrow as marriages merge surnames, to two in one world by year 250. No respawning or invulnerability is used; incomers settle only below the valley's size, as before. The census is in TestLongTermStability (EW_STABILITY) and SIN /childhood. Still to do: the realm's historical periods, and illness in childhood (no child dies young in these worlds) |
 | BIRTH | 237. Actual gameplay demonstration | Done | Tested | TestRecordInfancy records 24 seconds of a new life as played: the night of the birth at home, a hungry baby crying and a carer coming on foot to feed them, and being laid in the family cradle. The skipped stretches between are captioned with how long |
 | BIRTH | 238. Honest implementation reporting | Done | Functional | Every section has an honest status and level here; nothing untested is marked Tested |
 | | **VOLUME XXIV — EXAMPLES OF THE INTENDED GAMEPLAY EXPERIENCE** | | | |
@@ -5002,6 +5002,141 @@ By level: Designed 1737, Partially implemented 1859, Functional 241, Tested 369.
 | CAMERA | 11. Actual visual acceptance tests | Done | Tested | Controlled pans over the square, the inn upstairs and the chapel, in eight directions at two speeds, cover floorboards, stone walls, roofs, fences, grass, paths, trees, furniture, people and shadows. A 60 fps before/after recording is made by TestRecordCameraComparison. Frame pacing is measured at 60, 59.94, 75 and 144 Hz and on Windows |
 | CAMERA | 12. Final visual requirement | Partial | Partially implemented | Measured much steadier, as set out above; whether it now looks solid is the player's eye to judge |
 
+## NOPLOT: No Predetermined Life: emergent childhoods, changing family circumstances, survival, adoption, disappearances, no plot armour
+
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| | **NO PREDETERMINED LIFE** | | | |
+| NOPLOT | SUPREME CORRECTIVE EXPANSION — UNRESTRICTED EMERGENT CHILDHOODS, CHANGING FAMILY CIRCUMSTANCES, SURVIVAL, ADOPTION, DISAPPEARANCES AND THE COMPLETE UNCERTAINTY OF LIFE | Partial | Partially implemented | Survival needs (hunger, thirst, energy, hygiene), heat |
+| | **CRITICAL DESIGN CORRECTION** | | | |
+| | **VOLUME I — REMOVE PLAYER PLOT ARMOUR** | | | |
+| NOPLOT | 1. The player is another individual | Partial | Partially implemented | Orphaned as a child you're treated as any villager's child: taken in only if someone real will, and otherwise left waiting, with your needs going on as they do. Kidnapping, captivity and rescue of children are not yet in (TestYouCanBeOrphaned, TestChildrenAreTakenIn) |
+| NOPLOT | 2. No guaranteed survival until adulthood | Partial | Partially implemented | Survival needs (hunger, thirst, energy, hygiene), heat |
+| NOPLOT | 3. No guaranteed rescue | Open | Designed |  |
+| NOPLOT | 4. No guaranteed replacement parents | Done | Tested | Nobody is generated to adopt you. Kin with a home are asked first; otherwise only an existing household that would (generous by nature, or knowing the child, with room among its own children). If nobody would, nobody does, and it's asked again each day as things change (TestYouCanBeOrphaned, TestChildrenAreTakenIn) |
+| NOPLOT | 5. No predetermined tragedy | Open | Designed |  |
+| | **VOLUME II — CHANGING FAMILY CIRCUMSTANCES** | | | |
+| NOPLOT | 6. Parents can die | Partial | Partially implemented | Parents die of illness, old age, accidents, journeys and expeditions through the world's own events, and the household is told and grieves. Not every listed cause can kill yet (war and disasters mostly don't reach the valley's people) |
+| NOPLOT | 7. Losing one parent | Open | Designed |  |
+| NOPLOT | 8. Losing both parents | Partial | Partially implemented | With both parents dead and nobody grown at home: grandparents, aunts and uncles or grown brothers and sisters take the child in, else a willing household; brothers and sisters stay together; a child nobody will take waits alone, needs continuing. A religious house taking children, and siblings parted, not yet (TestYouCanBeOrphaned, TestChildrenAreTakenIn) |
+| NOPLOT | 9. Parents can disappear | Open | Designed |  |
+| NOPLOT | 10. Parents may separate | Open | Designed |  |
+| NOPLOT | 11. Household wealth can change | Open | Designed |  |
+| NOPLOT | 12. Parents can change occupations | Open | Designed |  |
+| NOPLOT | 13. Family homes can change | Partial | Partially implemented | A family moves out of a crowded house into one of its own, or one let to it, and your own family does too while you're a child, played out with goodbyes and new neighbours (TestYourFamilyMoves, TestHouseholdsChange). Moving for work, marriage, money or politics, and moving to another settlement, not yet |
+| | **VOLUME III — FICTIONAL KIDNAPPING, CAPTIVITY AND DISAPPEARANCES** | | | |
+| NOPLOT | 14. Childhood crime must connect to the actual world | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| NOPLOT | 15. Persistent identity during captivity | Open | Designed |  |
+| NOPLOT | 16. Different possible outcomes | Open | Designed |  |
+| NOPLOT | 17. Captors are independent individuals | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| NOPLOT | 18. Being raised by different people | Open | Designed |  |
+| NOPLOT | 19. The original family continues existing | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| NOPLOT | 20. Missing children are not automatically confirmed dead | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| NOPLOT | 21. Discovering biological origins later | Open | Designed |  |
+| NOPLOT | 22. Reunion after decades | Open | Designed |  |
+| NOPLOT | 23. Crime rarity | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| | **VOLUME IV — RESCUE, ADOPTION AND ALTERNATIVE UPBRINGINGS** | | | |
+| NOPLOT | 24. Discovering an abandoned or lost child | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| NOPLOT | 25. Rescue must involve actual care | Open | Designed |  |
+| NOPLOT | 26. Temporary guardianship | Partial | Partially implemented | Children of parents away on an expedition are minded by kin or a trusted household and go home when a parent does, never made permanent while a parent lives (TestParentsOnExpeditions) |
+| NOPLOT | 27. Permanent adoption | Open | Designed |  |
+| NOPLOT | 28. Adoption by different households | Open | Designed |  |
+| NOPLOT | 29. Adoption across cultures and races | Open | Designed |  |
+| NOPLOT | 30. Genuine adoptive attachment | Open | Designed |  |
+| NOPLOT | 31. Changing names | Open | Designed |  |
+| NOPLOT | 32. Siblings in adoptive households | Open | Designed |  |
+| NOPLOT | 33. Multiple caregiver changes | Open | Designed |  |
+| NOPLOT | 34. Reuniting siblings | Open | Designed |  |
+| | **VOLUME V — BEING ALONE AND VULNERABLE** | | | |
+| NOPLOT | 35. A child can become genuinely alone | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| NOPLOT | 36. Age determines independence | Open | Designed |  |
+| NOPLOT | 37. Biological needs continue | Partial | Partially implemented | Survival needs (hunger, thirst, energy, hygiene), heat |
+| NOPLOT | 38. Discovery is uncertain | Open | Designed |  |
+| NOPLOT | 39. Death remains possible | Open | Designed |  |
+| NOPLOT | 40. No artificial cruelty | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| | **VOLUME VI — CHILDHOOD IN EXTREMELY DIFFERENT ENVIRONMENTS** | | | |
+| NOPLOT | 41. Growing up during migration | Open | Designed |  |
+| NOPLOT | 42. Growing up aboard a ship | Partial | Partially implemented | Rowboats on the river; no ships or sea |
+| NOPLOT | 43. Growing up underground | Open | Designed |  |
+| NOPLOT | 44. Growing up in an isolated forest | Open | Designed |  |
+| NOPLOT | 45. Growing up in a monastery | Open | Designed |  |
+| NOPLOT | 46. Growing up in a castle | Open | Designed |  |
+| NOPLOT | 47. Growing up among adventurers | Open | Designed |  |
+| NOPLOT | 48. Growing up during conflict | Open | Designed |  |
+| NOPLOT | 49. Growing up in a newly founded settlement | Open | Designed |  |
+| | **VOLUME VII — ADDITIONAL EMERGENT CHILDHOOD POSSIBILITIES** | | | |
+| NOPLOT | 50. The elderly guardians | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| NOPLOT | 51. The separated siblings | Open | Designed |  |
+| NOPLOT | 52. The unexpected inheritance | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| NOPLOT | 53. The wandering household | Open | Designed |  |
+| NOPLOT | 54. The struggling family | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| NOPLOT | 55. The rescued infant | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| NOPLOT | 56. The missing mother | Open | Designed |  |
+| NOPLOT | 57. The unfamiliar language | Open | Designed |  |
+| NOPLOT | 58. The ordinary gifted child | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| NOPLOT | 59. The childhood companion | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| NOPLOT | 60. The family business | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| NOPLOT | 61. The unplanned mentor | Open | Designed |  |
+| NOPLOT | 62. The prodigy who refuses | Partial | Partially implemented | Treasure maps and digging strongboxes; no persistent underground layers yet |
+| NOPLOT | 63. The changing home | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| NOPLOT | 64. The child of famous people | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| NOPLOT | 65. The childhood illness | Partial | Partially implemented | Illness for people; outbreaks among animals; no contagion model between people yet |
+| NOPLOT | 66. The unexpected teacher | Open | Designed |  |
+| NOPLOT | 67. The remote mountain family | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| NOPLOT | 68. The lost expedition | Open | Designed |  |
+| NOPLOT | 69. The peaceful childhood | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| | **VOLUME VIII — EMOTIONAL DEVELOPMENT THROUGH EXPERIENCES** | | | |
+| NOPLOT | 70. Childhood affects personality | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| NOPLOT | 71. Different responses to adversity | Open | Designed |  |
+| NOPLOT | 72. Childhood grief | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| NOPLOT | 73. Belonging and identity | Open | Designed |  |
+| NOPLOT | 74. Recovery and happiness | Open | Designed |  |
+| NOPLOT | 75. Positive childhood development | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| | **VOLUME IX — CAREGIVING ARCHITECTURE MUST SUPPORT CHANGE** | | | |
+| NOPLOT | 76. Separate biological and social relationships | Partial | Partially implemented | Birth parents are kept apart from whoever raises the child: a guardian who took them in, and a minder while parents are away, as separate records; carers, carrier and household are worked out from them. Adoption as its own record, and believed against known relationships, not yet |
+| NOPLOT | 77. Dynamic caregiving responsibility | Open | Designed |  |
+| NOPLOT | 78. Orphaned does not mean invisible | Done | Tested | An orphaned child stays in the world wherever they are: their home, needs and identity carry on, whether or not anyone takes them in (TestYouCanBeOrphaned, TestChildrenAreTakenIn) |
+| NOPLOT | 79. No mandatory family questline | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| NOPLOT | 80. Knowledge boundaries | Open | Designed |  |
+| NOPLOT | 81. All childhood rules apply to NPCs | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| NOPLOT | 82. Preserve one normal timescale | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| | **VOLUME X — EMERGENT EVENTS, NOT RANDOM STORY GENERATION** | | | |
+| NOPLOT | 83. Do not create a childhood event roulette | Done | Functional | Nothing in childhood is drawn from a list of events: deaths come from illness, age and journeys; taking a child in from a person's own decision; moves from a household's own crowding |
+| NOPLOT | 84. Causal event architecture | Open | Designed |  |
+| NOPLOT | 85. Chain reactions | Open | Designed |  |
+| NOPLOT | 86. Alternative outcomes | Open | Designed |  |
+| NOPLOT | 87. Avoid artificial story quotas | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| | **VOLUME XI — BALANCING NATURAL CHILDHOOD EVENTS** | | | |
+| NOPLOT | 88. Possibility does not mean probability | Open | Designed |  |
+| NOPLOT | 89. Intelligent caregivers | Open | Designed |  |
+| NOPLOT | 90. Community resilience | Open | Designed |  |
+| NOPLOT | 91. No artificial population protection | Partial | Partially implemented | No rescuer, adopter or food is made up for anyone (TestYouCanBeOrphaned). Incomers still settle when the valley falls below its size, as they always have |
+| NOPLOT | 92. Peaceful childhoods remain common | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| | **VOLUME XII — SIN CHILDHOOD AND FAMILY INSPECTION** | | | |
+| NOPLOT | 93. Complete family history | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| NOPLOT | 94. Missing-person directory | Open | Designed |  |
+| NOPLOT | 95. Current dependency inspection | Open | Designed |  |
+| NOPLOT | 96. Observe an entire upbringing | Open | Designed |  |
+| NOPLOT | 97. Childhood statistics | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| | **VOLUME XIII — MANDATORY VALIDATION** | | | |
+| NOPLOT | 98. Ordinary childhood test | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| NOPLOT | 99. Single-parent test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| NOPLOT | 100. Orphanhood test | Done | Tested | A child whose parents both die stays in the world: taken in by kin when there are kin, by a willing household when there's one, and left waiting when nobody will (TestYouCanBeOrphaned, TestChildrenAreTakenIn) |
+| NOPLOT | 101. Adoption test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| NOPLOT | 102. Fictional captivity test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| NOPLOT | 103. Failed rescue test | Done | Tested | With no kin and nobody willing, nobody takes the child in and nobody new appears (TestYouCanBeOrphaned) |
+| NOPLOT | 104. Biological vulnerability test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| NOPLOT | 105. Reunion test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| NOPLOT | 106. Cultural upbringing test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| NOPLOT | 107. Multiple guardianship test | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| NOPLOT | 108. Same-timescale test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| NOPLOT | 109. Player equality test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| NOPLOT | 110. Long-term statistical testing | Partial | Partially implemented | Three worlds measured over three hundred years with a family census (births, deaths young, orphans, schooling, households, family lines): see BIRTH §236. Rare crime, adoption and emotional development aren't counted yet |
+| NOPLOT | 111. Honest completion reporting | Open | Designed |  |
+| | **MY BIRTH IS THE BEGINNING OF MY LIFE.** | | | |
+| | **IT IS NOT A PREDETERMINED STORY ABOUT MY LIFE.** | | | |
+| | **ANY LEGITIMATE OUTCOME SHOULD BE POSSIBLE.** | | | |
+
 ## Requests sent in chat
 
 | § | Requirement | Status | Level | Notes |
@@ -5016,3 +5151,4 @@ By level: Designed 1737, Partially implemented 1859, Functional 241, Tested 369.
 | CHAT-8 | Permanent world setting restriction, strict medieval fantasy: no industrial, modern, steampunk or futuristic age however many years pass; no electrical technology, firearms, engines, vehicles, electronics; lightning stays magic; magic never disguises modern technology; applies to generation, NPC research, history and all future content | Done | Tested | Permanent constraint, enforced by TestStaysMedieval; recorded in GAME_DESIGN.md |
 | CHAT-9 | The hero creation screen had no button to begin and text stacked on top of each other: fix it | Done | Tested | The list scrolls inside its panel and the Begin button is pinned on screen (TestCreateScreenFits); the hero screen itself is being replaced by a real birth (BIRTH §1) |
 | CHAT-10 | A button to check for a new version that updates the game automatically from the public GitHub | Done | Tested | Title screen: Check for updates asks the public release page, downloads a newer build, checks it, swaps it in and restarts; saves carry over (TestCheckForUpdates) |
+| CHAT-11 | Anything that can happen in life should have a chance of happening, at any age: parents abandoning you at birth, being kidnapped as a child, parents dying (agreed: never sexual harm of a child, in any form) | Partial | Partially implemented | Parents can die of illness, old age, accidents and journeys; a villager's child left with nobody is taken in by kin or a household that knows them; a parent on an expedition arranges care or stays; a foundling start exists. Not yet: what happens to you if you're orphaned, a parent giving up a newborn, a child taken by a real character, missing parents, separations, changes of fortune. Sexual harm of a child is excluded, as agreed; all child harm stays non-graphic (NO PREDETERMINED LIFE §14) |

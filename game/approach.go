@@ -25,6 +25,8 @@ const (
 	whyChild
 	whyGift
 	whyMagic // an awakened villager who saw you use yours (threads_talk.go)
+	whyFarewell
+	whyWelcome // your family's moving: old neighbours and new (family_move.go)
 )
 
 // playerApproachable: you're somewhere and doing something people might
@@ -61,6 +63,9 @@ func (w *World) approachReason(a *Actor) approachWhy {
 	r := n.R(p.ID)
 	if r.Aff < -10 {
 		return whyNone
+	}
+	if why := w.movingGreeting(a); why != whyNone {
+		return why
 	}
 	if q := n.Quest; q != nil && q.State == QOffered && r.Aff > -5 {
 		return whyRequest
@@ -149,6 +154,8 @@ func (w *World) arriveWith(a *Actor, why approachWhy) {
 		w.Toast(firstName(a.Name)+" would like a word.", 0xf0e0a0)
 	case whyMagic:
 		line = w.fellowPractitioner(a)
+	case whyFarewell, whyWelcome:
+		line = w.movingWords(a, why)
 	case whyChild:
 		line = pickAmb(w, "Are you the one everyone's talking about?", "Is it true you fought a wolf? Did it bite you?", "Can I see your sword? Just for a second?", "My nan says you're a hero. Are you?")
 		r.Fam = math.Min(100, r.Fam+3)

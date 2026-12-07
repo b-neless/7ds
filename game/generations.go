@@ -593,6 +593,7 @@ func (w *World) passYear() {
 		today := w.dayIndex()
 		w.villageLifeDay()
 		w.lifeDay()
+		w.lessonsUnseen()  // the children's mornings at lessons (family_care.go)
 		w.ceremoniesHeld() // weddings and funerals happen on their day, unseen
 		w.remainsDay()     // the dead are laid to rest and their things go to their kin
 		if w.Realm != nil {

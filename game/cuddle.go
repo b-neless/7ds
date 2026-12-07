@@ -62,6 +62,12 @@ func (w *World) parentsOf(c *Actor) []*Actor {
 			out = append(out, a)
 		}
 	}
+	if len(out) == 0 && c.NPC.Guardian != 0 {
+		// no parent left: whoever took them in stands in their place
+		if a := w.actorByID(c.NPC.Guardian); a != nil && !a.Removed && (a.NPC == nil || !a.NPC.Dead) {
+			out = append(out, a)
+		}
+	}
 	return out
 }
 

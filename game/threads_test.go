@@ -1053,6 +1053,23 @@ func TestTheSearchForTheAwakening(t *testing.T) {
 		}
 		p.P.Booking = nil
 	}
+	// rumours first, perhaps: asked after in each town the leads name, and
+	// on to the next, till the true word brings them to the holder's town
+	for i := 0; i < 400 && w.searchLead(s) != town; i++ {
+		if l := w.searchLead(s); l != "" {
+			p.P.Booking, p.P.Away = nil, l
+			w.searchArrived(l)
+			continue
+		}
+		// nothing there: home again, asking, till the true word comes
+		p.P.Booking, p.P.Away = nil, ""
+		w.DayOffset++
+		w.searchDay()
+	}
+	if w.searchLead(s) != town {
+		t.Fatalf("the leads never came to %s: %v (tried %v)", town, s.Leads, s.Tried)
+	}
+	p.P.Booking = nil
 	// there: the holder wakes it, as the child's own power
 	p.P.Away = town
 	msg := w.searchArrived(town)

@@ -127,7 +127,7 @@ func (w *World) teacher() (*Actor, *Building) {
 func (w *World) planLesson(a *Actor) *Activity {
 	t, b := w.teacher()
 	if b == nil {
-		return nil
+		return w.planHomeLesson(a) // nobody to keep lessons: taught at home (family_care.go)
 	}
 	var seat *Object
 	for _, o := range b.Map.Objects {

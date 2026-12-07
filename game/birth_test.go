@@ -3,6 +3,7 @@ package game
 import (
 	"encoding/json"
 	"math"
+	"os"
 	"strconv"
 	"strings"
 	"testing"
@@ -184,13 +185,24 @@ func TestABabyCantDoWhatAGrownUpCan(t *testing.T) {
 // handed between carers, and nobody far off hears. The same care reaches
 // a villager's baby (§179, §226).
 func TestBabiesAreCaredFor(t *testing.T) {
-	g := bornGame(t, 777)
+	g := bornGame(t, trySeed())
 	w := g.W
 	p := w.Player
 	c := w.careOf(p)
 	mo := w.actorByID(p.P.Parents[0])
 	if w.objIn(mo.NPC.Home, OCradle) == nil {
-		t.Fatal("the family made no cradle for the baby")
+		// a family too poor for one: no wood of their own, no coin for any;
+		// given the timber, they make it from their own
+		if w.makeFamilyCradle(mo) {
+			t.Fatal("the family could have made a cradle and didn't")
+		}
+		mo.Inv.Add(IWood, 3)
+		if fa := w.actorByID(mo.NPC.Spouse); fa != nil {
+			fa.Inv.Add(IWood, 3) // whichever of them makes it
+		}
+		if !w.makeFamilyCradle(mo) || w.objIn(mo.NPC.Home, OCradle) == nil {
+			t.Fatal("the family made no cradle for the baby, even with the timber")
+		}
 	}
 	// a day: fed, changed, rested, and never left crying long
 	feeds0 := c.Feeds
@@ -665,13 +677,33 @@ func TestFamilyTime(t *testing.T) {
 // one is carried; a child who won't come along gets the outing called
 // off rather than summed up.
 func TestFamilyOuting(t *testing.T) {
-	g := bornGame(t, 777)
+	g := bornGame(t, trySeed())
 	w := g.W
 	p := w.Player
 	par := w.actorByID(p.P.Parents[0])
 	if p.CarriedBy != nil {
 		p.CarriedBy.CarryingActor = nil
 		p.CarriedBy, p.Cuddled = nil, false
+	}
+	// a family within reach of the river: the test is of a fishing outing
+	// (a world's history may have housed them further off)
+	near := func(h *Building) bool {
+		dx, dy := h.DoorTile(0)
+		x, y := tileCenter(dx, dy+1)
+		_, _, _, ok := w.bankSpot(&Actor{Map: w.Over, X: x, Y: y})
+		return ok && w.Over.Walkable(dx, dy+1) && w.Over.Walkable(dx+1, dy+1) && w.Over.Walkable(dx+1, dy+2)
+	}
+	if !near(par.NPC.Home) {
+		for _, h := range w.Buildings {
+			if isDwelling(h) && len(h.Doors) > 0 && h.Map == w.Over && near(h) {
+				for _, id := range p.P.Parents {
+					if a := w.actorByID(id); a != nil && a.NPC != nil {
+						w.MoveHouse(a, h)
+					}
+				}
+				break
+			}
+		}
 	}
 	start := func(kind string) *Outing {
 		hx, hy := par.NPC.Home.DoorTile(0)
@@ -696,7 +728,11 @@ func TestFamilyOuting(t *testing.T) {
 		w.Step(tick)
 	}
 	if p.CarriedBy != par {
-		t.Fatal("the baby wasn't carried on the outing")
+		lbl := ""
+		if par.NPC.Act != nil {
+			lbl = par.NPC.Act.Label
+		}
+		t.Fatalf("the baby wasn't carried on the outing: outing %v stage %d, parent act %q at %.0f,%.0f map %s, baby at %.0f,%.0f carried by %v, can walk %v", w.Outing != nil, o.Stage, lbl, par.X/TS, par.Y/TS, par.Map.ID, p.X/TS, p.Y/TS, p.CarriedBy != nil, w.can(p, CapWalk))
 	}
 	w.endOuting(par, false)
 	p.CarriedBy, par.CarryingActor, p.Cuddled = nil, nil, false
@@ -1209,4 +1245,11 @@ func TestHelpingAtWork(t *testing.T) {
 	if last := w.devOf(p).Memories[len(w.devOf(p).Memories)-1].Text; !strings.Contains(last, "helped at") {
 		t.Fatalf("not remembered: %q", last)
 	}
+}
+
+func trySeed() uint64 {
+	if v, err := strconv.ParseUint(os.Getenv("EW_TRYSEED"), 10, 64); err == nil {
+		return v
+	}
+	return 777
 }

@@ -2,6 +2,20 @@
 
 ## 0.3.0-pre — the living realm
 
+Families over the years (new)
+- A child whose parents have both died, with nobody grown left at home, is taken in that day. Kin come first (a grandparent, an aunt or uncle, a grown brother or sister), then a household that knows the child. Whoever takes them in stands as their parent.
+- An old widowed parent living alone goes, in time, to live with a grown child's family.
+- The same holds for you. If both your parents die while you're a child and nobody grown is left at home, someone real takes you in if anyone will, kin first. They stand in for your parents, their house is your home, and your birth parents stay your parents. If nobody would, nobody is made up and nobody appears.
+- Taking a child in is now a real decision. Kin with a home will; anyone else only if they're generous by nature or know the child, and have room among their own. A child nobody will take waits, and is asked after again each day.
+- A married couple in a crowded house moves out with their young children, to a house of their own, an empty one, or one whose owner lets it them. Lodgers at the inn take a house when one comes free.
+- With no scholar or priest to keep lessons, children are taught at home, more slowly. Lessons also go on while years pass unseen.
+- A parent asked to join one of your expeditions thinks of their children first. With a baby at home they go only if the other parent stays. With older children they need the other parent at home or someone they trust to mind them; otherwise they say no. Minded children go home when a parent does, and a parent always comes home to children rather than settling far away.
+- Your own family can move house while you're a child. A parent tells you two days ahead and asks you to gather what's yours, and old neighbours and friends come to say goodbye. On the day you're walked down the lane with your brothers and sisters, and your bed (or your cradle) and the family's own furniture come too. The nearest new neighbours come over one by one to say hello. The old house and its people stay as they were.
+- Fixed: the dead stayed on their houses' rolls, so a house whose people had all died looked lived in and no settler could have it.
+- Fixed: a newborn could go hungry for hours while the mother rested upstairs at the inn after the birth. The carer downstairs couldn't hand the baby over between floors, and couldn't reach her bed when they carried the baby up. Now the mother comes down for her baby, and for the night feed someone goes up and wakes her.
+- Fixed: SIN /childhood always showed no infant deaths. It counted the chronicle's wording, which never said "infant"; it now counts from the people.
+- The long-run measurement (EW_STABILITY) now takes a family census every stretch: births, deaths young, orphans, schooling, households and family lines. Over three hundred years in three worlds, no child is left alone, every school-age child is at lessons, households hold at five to nine, and magic stays rare.
+
 Riding with someone (new)
 - Lift a small child and you can get up with them held in front of you. A bigger child, or a friend, can ride up behind you: talk to them with your horse by you and offer a ride.
 - A horse or a mule takes a grown passenger; a pony or a donkey only a child, and not with full bags as well. Two up needs a saddle and a sound, rested animal.

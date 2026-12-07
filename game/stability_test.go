@@ -49,16 +49,17 @@ func TestLongTermStability(t *testing.T) {
 		w := g.W
 		w.PlayerDies("measure")
 		w.beginReturn()
-		start := stabilitySample(g, 0, 0)
+		start := stabilitySample(g, 0, 0, w.dayIndex())
 		t.Logf("seed %d, year 0: %s", seed, start)
 		done := 0
 		for _, m := range marks {
 			for done < m {
 				n := min(step, m-done)
 				t0 := time.Now()
+				from := w.dayIndex()
 				w.PassYears(n)
 				done += n
-				s := stabilitySample(g, done, time.Since(t0))
+				s := stabilitySample(g, done, time.Since(t0), from)
 				t.Logf("seed %d, year %d: %s", seed, done, s)
 				if countPeople(w) == 0 {
 					t.Errorf("seed %d: the valley emptied by year %d", seed, done)
@@ -70,7 +71,7 @@ func TestLongTermStability(t *testing.T) {
 }
 
 // stabilitySample: one line of measurements.
-func stabilitySample(g *Game, year int, took time.Duration) string {
+func stabilitySample(g *Game, year int, took time.Duration, from int) string {
 	w := g.W
 	people, kids, gifted, rare, coins := 0, 0, 0, 0, 0
 	ages := 0.0
@@ -176,7 +177,7 @@ func stabilitySample(g *Game, year int, took time.Duration) string {
 	runtime.ReadMemStats(&ms)
 	sd, _ := g.buildSave()
 	b, _ := json.Marshal(sd)
-	return fmt.Sprintf("magic: awake %d (advanced %d), Awakening holders %d, Law holders %d, realm knights %d, academies %d; people %d (children %d, mean age %.0f, married %d), gifted %d (%.0f%%, rare %d), coins in purses %d, tills %d, lying about %d; realm %d people, %d kingdoms, wealth %.0f; wildlife %d (%d species extinct) [%s]; actors %d, chronicle %d, inventions %d; save %d KB, heap %d MB; %v for the stretch",
+	return w.familyCensus(from).String() + "; " + fmt.Sprintf("magic: awake %d (advanced %d), Awakening holders %d, Law holders %d, realm knights %d, academies %d; people %d (children %d, mean age %.0f, married %d), gifted %d (%.0f%%, rare %d), coins in purses %d, tills %d, lying about %d; realm %d people, %d kingdoms, wealth %.0f; wildlife %d (%d species extinct) [%s]; actors %d, chronicle %d, inventions %d; save %d KB, heap %d MB; %v for the stretch",
 		awake, adv, holders, laws, knights, academies, people, kids, meanAge, marriages, gifted, 100*float64(gifted)/float64(max(1, people)), rare, coins, tills, lying,
 		realmPop, standing, wealth, animals, extinct, strings.Join(top, ", "),
 		len(w.Actors), len(w.History), len(w.Inventions), len(b)/1024, ms.HeapAlloc>>20, took.Round(time.Millisecond))

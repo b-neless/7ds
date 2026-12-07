@@ -233,6 +233,9 @@ func (w *World) homeOfParents(p *Actor) *Building {
 			return a.NPC.Home
 		}
 	}
+	if g := w.actorByID(p.P.Guardian); p.P.Guardian != 0 && g != nil && g.NPC != nil && !g.NPC.Dead && g.NPC.Home != nil {
+		return g.NPC.Home // taken in (family_care.go)
+	}
 	return nil
 }
 
@@ -246,6 +249,12 @@ func (w *World) playerParents() []*Actor {
 	for _, id := range p.P.Parents {
 		if a := w.actorByID(id); a != nil && a.NPC != nil && !a.NPC.Dead && !a.Removed {
 			out = append(out, a)
+		}
+	}
+	if len(out) == 0 && p.P.Guardian != 0 {
+		// no parent left: whoever took you in stands in their place
+		if g := w.actorByID(p.P.Guardian); g != nil && g.NPC != nil && !g.NPC.Dead && !g.Removed {
+			out = append(out, g)
 		}
 	}
 	return out

@@ -257,15 +257,10 @@ func (w *World) childhoodStats() string {
 			schooled++
 		}
 	}
-	births, infantDeaths := 0, 0
-	for _, h := range w.History {
-		if h.Kind == HBirth {
-			births++
-		}
-		if h.Kind == HDeath && strings.Contains(h.Text, "infant") {
-			infantDeaths++
-		}
-	}
+	// counted from the people themselves (family_census.go): the chronicle
+	// never words a death as an infant's, so counting its wording found none
+	fc := w.familyCensus(-1 << 30)
+	births, infantDeaths := fc.Births, fc.InfantDeaths
 	var b strings.Builder
 	fmt.Fprintf(&b, "Children in the valley: %d\n", total)
 	for i, bd := range bands {

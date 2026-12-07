@@ -846,6 +846,8 @@ func (w *World) expeditionHome(x *Expedition) {
 			}
 		}
 		switch {
+		case a != nil && len(w.youngChildrenOf(a)) > 0:
+			// children at home: they come home to them, whatever they loved out there
 		case h >= 0.26 && h < 0.36 && w.lifeAfterAbroad(x, m, a, loved, h):
 			// married abroad, or a new trade there (exp_lives.go)
 		case h < 0.12 && loved != nil:
@@ -876,6 +878,7 @@ func (w *World) expeditionHome(x *Expedition) {
 				dx, dy := hm.DoorTile(0)
 				w.Teleport(a, hm.Map, float64(dx)*TS+TS/2, float64(dy+1)*TS+TS/2)
 			}
+			w.childrenBackHome(a) // expedition_care.go
 			a.NPC.Remember(w, MemHelped, w.Player.ID, 0.5, "went with me to "+x.Target)
 			w.travelShapesBelief(a, strings.Join(x.Finds, " ")+" "+strings.Join(x.Log, " "))
 			a.NPC.R(w.Player.ID).Aff += 5
@@ -928,6 +931,7 @@ func (w *World) expeditionHome(x *Expedition) {
 // diedAway: news of a death far from home (no body comes back).
 func (w *World) diedAway(t *Actor, cause string) {
 	n := t.NPC
+	defer w.childrenBackHome(t) // home to the other parent, or taken in for good (expedition_care.go)
 	t.Removed = true
 	n.Dead, n.DeathCause, n.DeathDay, n.Expedition = true, cause, w.dayIndex(), 0
 	w.ChronicleKind(HDeath, 3, t.Name+" died: "+cause+".", t.ID)
@@ -990,6 +994,9 @@ func (w *World) Recruit(x *Expedition, a *Actor, role string) string {
 	if !w.willing(a) {
 		return fmt.Sprintf("%s shakes their head. \"Not with you, not that far.\"", firstName(a.Name))
 	}
+	if why := w.childcareFor(x, a); why != "" {
+		return why // children at home and nobody to mind them (expedition_care.go)
+	}
 	x.Members = append(x.Members, &ExpMember{ID: a.ID, Name: a.Name, Role: role})
 	return fmt.Sprintf("%s signs on as %s (%d coins a day).", a.Name, role, expWage[role])
 }
@@ -1050,6 +1057,7 @@ func (w *World) Embark(g *Game, x *Expedition, along bool) string {
 	p.Coins -= x.wages()
 	for _, m := range x.Members {
 		if a := w.actorByID(m.ID); a != nil && a.NPC != nil {
+			w.leaveChildrenMinded(x, a) // expedition_care.go
 			a.Coins += expWage[m.Role] * x.total()
 			a.NPC.Expedition = x.ID
 			a.Removed = true

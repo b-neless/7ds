@@ -50,6 +50,7 @@ ORDER = [  # (file id, short key, when it was sent) in the order received
     ("e11f550d", "LIFE", "The Ultimate Life and Immersion Expansion (hand crafting, emotes, dancing, bodily needs, looting, arenas, tournaments, childhood, time, journals, generations)"),
     ("18c8f213", "BIRTH", "The Beginning of Life: supreme corrective (natural birth instead of hero creation, genetics, infancy, childhood, parenting, one clock for a whole life)"),
     ("cae03e2d", "CAMERA", "Urgent camera jitter and rendering quality correction (subpixel camera, render resolution, stable sampling, frame pacing)"),
+    ("b16f10aa", "NOPLOT", "No Predetermined Life: emergent childhoods, changing family circumstances, survival, adoption, disappearances, no plot armour"),
 ]
 
 CHAT = [  # requests sent as chat messages rather than files
@@ -63,6 +64,7 @@ CHAT = [  # requests sent as chat messages rather than files
     ("CHAT-8", "Permanent world setting restriction, strict medieval fantasy: no industrial, modern, steampunk or futuristic age however many years pass; no electrical technology, firearms, engines, vehicles, electronics; lightning stays magic; magic never disguises modern technology; applies to generation, NPC research, history and all future content"),
     ("CHAT-9", "The hero creation screen had no button to begin and text stacked on top of each other: fix it"),
     ("CHAT-10", "A button to check for a new version that updates the game automatically from the public GitHub"),
+    ("CHAT-11", "Anything that can happen in life should have a chance of happening, at any age: parents abandoning you at birth, being kidnapped as a child, parents dying (agreed: never sexual harm of a child, in any form)"),
 ]
 
 def headings(path):

@@ -308,6 +308,10 @@ func (w *World) lifeDay() {
 		}
 	}
 	w.courtship(alive)
+	w.homesChangeDay(alive)  // the dead off the roll, crowded families spreading out (family_care.go)
+	w.familyMoveDay()        // and your own family's move, on its day (family_move.go)
+	w.fosterDay(alive)       // a child left with nobody is taken in
+	w.eldersMoveInDay(alive) // and an old widowed parent goes to their children
 	w.births(alive, today)
 	w.migration(alive)
 	w.emigration(alive)
@@ -697,6 +701,7 @@ func (w *World) migration(alive []*Actor) {
 	role := []Role{RoleFarmer, RoleFisher, RoleWoodcutter, RoleTraveller, RoleMerchant}[r.Intn(5)]
 	age := 20 + r.Intn(25)
 	a := w.SpawnPerson(PersonSpec{Name: name, Look: l, Role: role, Home: home, Born: w.dayIndex() - age*DaysPerYear, Surname: sur})
+	a.NPC.Settler = true // here to stay: a room at the inn until a house comes free (family_care.go)
 	if home.Owner == nil && home.Kind != BTavern {
 		home.Owner = a
 	}

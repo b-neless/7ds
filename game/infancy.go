@@ -100,8 +100,9 @@ func (w *World) carersOf(c *Actor) []*Actor {
 	switch {
 	case c.P != nil:
 		parents = c.P.Parents
-		if m := w.actorByID(parents[0]); m != nil && m.NPC != nil {
-			home = m.NPC.Home
+		home = w.homeOfChild(c)
+		if g := w.actorByID(c.P.Guardian); c.P.Guardian != 0 && g != nil {
+			add(g) // whoever took you in
 		}
 	case c.NPC != nil:
 		parents = c.NPC.Parents
@@ -131,9 +132,12 @@ func (w *World) homeOfChild(c *Actor) *Building {
 		return c.NPC.Home
 	}
 	if c.P != nil {
+		if h := w.homeOfParents(c); h != nil {
+			return h // a living parent's, or a guardian's
+		}
 		for _, id := range c.P.Parents {
 			if m := w.actorByID(id); m != nil && m.NPC != nil && m.NPC.Home != nil {
-				return m.NPC.Home
+				return m.NPC.Home // the house they died in, until someone takes you in
 			}
 		}
 	}
@@ -522,7 +526,10 @@ func (w *World) feedChild(x, a *Actor, c *InfantCare) {
 		c.Hunger = math.Min(100, c.Hunger+65) // mashed soft
 	case mother != nil && mother != x && w.livingFree(mother) && young:
 		// no milk in the house: to the mother (woken, if it's the night feed)
-		if mother.Sleeping && mother.Map == x.Map && dist(mother.X, mother.Y, x.X, x.Y) < 12*TS {
+		if mother.Sleeping && (mother.Map == x.Map && dist(mother.X, mother.Y, x.X, x.Y) < 12*TS || mother.Map != x.Map && w.portalRoute(x.Map, mother.Map) != nil) {
+			// asleep nearby, or up the stairs: someone goes and wakes her (a
+			// mother asleep on the floor above was once never woken, and the
+			// baby went hungry till morning)
 			w.StandUp(mother)
 			mother.Sleeping = false
 			mother.Say(pickAmb(w, "Mm... give them here.", "Is it time again already?", "All right, all right."), 2)
@@ -644,14 +651,28 @@ func (w *World) takeFromHomeChest(a *Actor, id ItemID) bool {
 // handTo: a child passed from one to another (both have to be willing:
 // the other takes them only if their arms are free).
 func (w *World) handTo(from, a, to *Actor) bool {
-	if to == nil || to.CarryingActor != nil || to.Hauling != nil || to.Sleeping || to.Map != from.Map {
+	if to == nil || to.CarryingActor != nil || to.Hauling != nil || to.Sleeping {
 		return false
 	}
-	if dist(to.X, to.Y, from.X, from.Y) > 3*TS {
-		// they walk over to them first
-		w.SetActivity(from, newAct(ActRespond, "taking "+littleName(a)+" to "+firstName(to.Name),
-			&Step{Kind: SFollow, Who: to, Dur: 20, Fx: func(w *World, x *Actor) bool { return dist(x.X, x.Y, to.X, to.Y) < 1.5*TS }},
-			fxS(func(w *World, x *Actor) bool { w.handTo(x, a, to); return true })))
+	if to.Map != from.Map && w.portalRoute(from.Map, to.Map) == nil {
+		return false
+	}
+	if to.Map != from.Map || dist(to.X, to.Y, from.X, from.Y) > 3*TS {
+		// they come over for them: down the stairs, across the room (once, a
+		// carer took a hungry baby upstairs to a mother resting after the
+		// birth, couldn't reach her bed, and the baby went unfed for hours;
+		// the one being fetched knows the way from where they are)
+		w.SetActivity(to, newAct(ActRespond, "coming for "+littleName(a),
+			&Step{Kind: SFollow, Who: from, Dur: 30, Fx: func(w *World, x *Actor) bool { return dist(x.X, x.Y, from.X, from.Y) < 1.5*TS }},
+			fxS(func(w *World, x *Actor) bool {
+				if a.CarriedBy == from && w.handTo(from, a, x) {
+					// handed over for a feed: she feeds them there and then
+					if c := w.careOf(a); c != nil && c.Hunger < 60 && x.ID == w.motherID(a) {
+						w.feedChild(x, a, c)
+					}
+				}
+				return true
+			})))
 		return false
 	}
 	if from.CarryingActor == a {

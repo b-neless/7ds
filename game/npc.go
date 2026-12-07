@@ -257,6 +257,10 @@ type NPCLife struct {
 	Spouse       int
 	Parents      [2]int
 	Children     []int
+	Guardian     int  `json:",omitempty"` // who took them in, with no parent left to raise them (family_care.go)
+	MindedBy     int  `json:",omitempty"` // who's minding them while their parents are away (expedition_care.go)
+	Settler      bool `json:",omitempty"` // came to live here from beyond the valley (life.go migration), not a visitor
+	MindedFrom   int  `json:",omitempty"` // and the home they came from, by building ID (+1)
 	Courting     int
 	Expecting    float64 // game minutes until a baby arrives (0: none)
 	Surname      string
