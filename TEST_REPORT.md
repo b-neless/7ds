@@ -345,6 +345,8 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | A friend lends the cloak off their back and goes without until it's back (handed back while you wear it); a hood you lend is worn and returned | `TestLendingClothes` | **Passed** |
 | Hiring Gil's horse: the fee, whose it is and until when, riding it, through a save, returned only where he can see it, free to a friend, minded when kept too long | `TestBorrowingAHorse` | **Passed** |
 | The camera in every mode: walking, running, diagonally, on horseback, observing someone and carried as a baby, at 75 Hz with timing wobble. Frame-to-frame unevenness fell from 49% to 4% in each | `TestCameraFollowsEveryWay` | **Passed** |
+| Helping at work: a smith's child half an hour at the forge beside them has done the chore, picked up some craft and remembers it | `TestHelpingAtWork` | **Passed** |
+| Leaving and coming back: a grown child buys the cottage and leaves home; a season away brings a letter from home; years later a parent recalls the fishing and a childhood friend the knights-and-dragons; it's said once, not every time you talk | `TestLeavingAndComingBack` | **Passed** |
 | Work and parenting: a smith holding the baby as the forge day begins hands them to someone at home to mind (or would take them along with nobody there) | `TestWorkAndParenting` | **Passed** |
 | Parents act on a sign: the father who saw it plans an afternoon visit to Mira; they walk there; she finds the strong gift | `TestParentsActOnASign` | **Passed** |
 | Demonstration: 24 s of a new life recorded as played (birth night, a hungry cry answered on foot, the cradle) | `TestRecordInfancy` (recording, run on request) | **Recorded** |

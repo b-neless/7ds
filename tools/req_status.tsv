@@ -108,8 +108,8 @@ BIRTH	^105\.	Partial	Play with other children (PlayWith) includes siblings; noth
 BIRTH	^106\.	Partial	Friends from lessons and play (lessonFriends, PlayWith)
 BIRTH	^107\.	Done	On rest days a parent may take the child fishing, round the market, for a walk on the meadow, to the grandparents, or to watch a tournament. They walk there and back, a little one carried and an older one waiting for. A child who will not come gets the outing called off (outing.go; TestFamilyOuting)
 BIRTH	^108\.	Done	Needs a rod in the house. The parent walks to a real bank and fishes the real water, and a child old enough is lent a rod to try and hands it back. Fishing becomes a hobby and a memory (TestFamilyOuting)
-BIRTH	^109\.	Partial	A parent at work may take the baby along, and outings go to the market. Watching a parent work is not yet its own activity
-BIRTH	^110\.	Partial	Existing childhood chores; not taught by parents yet
+BIRTH	^109\.	Done	Some working mornings a parent asks a child of six or more to help at their work: the bellows at the forge, weeding the fields, baiting hooks, kneading dough, minding the counter, washing tankards, peeling onions, sorting herbs, stacking wood. Half an hour there beside them is the chore done, an interest grown and a memory kept (TestHelpingAtWork)
+BIRTH	^110\.	Partial	Helping at a parent's trade, lessons (letters, a tongue), fishing with a lent rod, garden walks and chores. Sewing, music and drawing are interests rather than skills taught
 BIRTH	^111\.	Partial	What a child spends time on grows into hobbies (hobby)
 BIRTH	^112\.	Done	Your birthday comes on the calendar. Parents wish you well, give a toy of their own or one bought from the shelf if they can afford it, and share something sweet if the larder has it. Friends wish you well and the notice board says so. Age changes regardless (TestFamilyTime)
 BIRTH	^113\.	Partial	Household talk goes on around you and is heard as words or sounds (hearingTick)
@@ -145,9 +145,9 @@ BIRTH	^142\.	Open	Not yet
 BIRTH	^143\.	Open	Not yet
 BIRTH	^144\.	Done	The existing magic system is unchanged; a born gift wakes and grows the same way
 BIRTH	^145\.	Partial	Childhood follows whichever family you are born to; few circumstance-specific things yet
-BIRTH	^146\.	Open	Not yet
-BIRTH	^147\.	Open	Not yet
-BIRTH	^148\.	Open	Not yet
+BIRTH	^146\.	Partial	A farmer's child is asked to help in the fields and goes on meadow outings; there are no farm-specific seasons of childhood yet
+BIRTH	^147\.	Partial	A merchant's child minds the counter and goes round the market; no travelling merchant family yet
+BIRTH	^148\.	Partial	A fisher's child baits hooks with their parent and goes fishing with a lent rod at real water
 BIRTH	^149\.	Open	Not yet
 BIRTH	^150\.	Open	Not yet
 BIRTH	^151\.	Open	Not yet
@@ -185,7 +185,7 @@ BIRTH	^182\.	Done	Childhood memories are kept in the journal. Those from before 
 BIRTH	^183\.	Done	Parents remember milestones, games, outings and assessments they shared
 BIRTH	^184\.	Done	A parent telling a story sometimes tells a true one from the chronicle: something they or the grandparents did (TestChildAsksAndRemembers)
 BIRTH	^185\.	Partial	Toys given and kept stay with you as ordinary belongings. Nothing yet marks them as keepsakes
-BIRTH	^186\.	Partial	Childhood friends are ordinary friendships
+BIRTH	^186\.	Done	Games played with other children are kept as memories. Grown up and meeting again after a year or more, a childhood friend recalls what you actually did together (TestLeavingAndComingBack)
 BIRTH	^187\.	Done	Childhood memories keep where they happened. A grown-up coming back there years later remembers it, once (TestChildAsksAndRemembers)
 BIRTH	^188\.	Partial	A grown life can marry and have children in the existing ways
 BIRTH	^189\.	Done	One identity for the whole life
@@ -243,9 +243,9 @@ BIRTH	^240\.	Open	Not yet
 BIRTH	^241\.	Partial	A caring household plays, celebrates and goes out together. Later childhood is partial
 BIRTH	^242\.	Partial	Magic can be found by assessment; parents with ambitions are not yet simulated
 BIRTH	^243\.	Open	Not yet
-BIRTH	^244\.	Open	Not yet
-BIRTH	^245\.	Open	Not yet
-BIRTH	^246\.	Open	Not yet
+BIRTH	^244\.	Done	Friends made at play and lessons are remembered on both sides. Years apart, meeting again brings back the games you really played (TestLeavingAndComingBack)
+BIRTH	^245\.	Done	A grown child who sets up their own home leaves with their parents' reactions by temperament (proud, worried, excited or sad), food and coin they can spare, and a request to write. A season with no visit brings a letter with home news, and parents walk over to visit on rest days (TestLeavingAndComingBack)
+BIRTH	^246\.	Done	Coming back after a year or more, parents greet you with a real shared memory from childhood. The same people and relationships persisted all along (TestLeavingAndComingBack)
 CAMERA	^1\.	Done	Causes found and measured. The world was drawn at 320x180 and doubled. Texels were sampled nearest-neighbour at about one per pixel, so their edges jumped whole pixels as the camera slid. Characters, shadows and props were rounded to whole art pixels while the ground moved finely under them. The fixed 60 ticks a second were drawn as they stood, so frames moved by one tick, none or two. Not causes: camera coordinates were already unrounded, and the window is integer-scaled. Written up in render_quality.go and TEST_REPORT.md (TestCameraShimmer, TestSpritesMoveSmoothly, TestFramesShowTheirMoment)
 CAMERA	^2\.	Done	The world is rasterised at 640x360 by default, with 320x180, 960x540 and 1280x720 in Settings, all measured for shimmer and cost. 1920x1080 was measured too slow for software rendering. The art stays low-resolution (TestCameraShimmer)
 CAMERA	^3\.	Done	Camera and object positions stay unrounded through projection. Sprites, shadows, particles and birds are placed at their fractional positions and rounded only when rasterised (TestSpritesMoveSmoothly)

@@ -1024,6 +1024,11 @@ func (m *Wheel) Update(g *Game) bool {
 		m.init = true
 		if !npc.Sleeping {
 			npc.Talking = w.Player
+			if line := w.reunionLine(npc); line != "" {
+				npc.Say(line, 6) // after years apart, what you shared (family_time.go)
+				w.Toast(firstName(npc.Name)+": "+line, 0xf0e0c0)
+			}
+			w.noteMet(npc)
 		}
 		m.opts = g.talkOptions(npc)
 	}

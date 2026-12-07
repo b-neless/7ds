@@ -444,6 +444,7 @@ func (w *World) Step(dt float64) {
 		w.rememberPlaceTick()
 		w.schoolRun()
 		w.lessonTick()
+		w.helpTick()
 		w.hearingTick()
 		if int(w.Clock)%10 == 0 {
 			w.minderCheck()

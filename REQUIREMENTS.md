@@ -6,9 +6,9 @@ Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in t
 
 Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
 
-Totals: Done 518, Ongoing 4, Open 2091, Partial 1593.
+Totals: Done 523, Ongoing 4, Open 2085, Partial 1594.
 
-By level: Designed 2091, Partially implemented 1597, Functional 185, Tested 333.
+By level: Designed 2085, Partially implemented 1598, Functional 185, Tested 338.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4831,8 +4831,8 @@ By level: Designed 2091, Partially implemented 1597, Functional 185, Tested 333.
 | BIRTH | 106. Making childhood friends | Partial | Partially implemented | Friends from lessons and play (lessonFriends, PlayWith) |
 | BIRTH | 107. Family outings | Done | Tested | On rest days a parent may take the child fishing, round the market, for a walk on the meadow, to the grandparents, or to watch a tournament. They walk there and back, a little one carried and an older one waiting for. A child who will not come gets the outing called off (outing.go; TestFamilyOuting) |
 | BIRTH | 108. Going fishing with a parent | Done | Tested | Needs a rod in the house. The parent walks to a real bank and fishes the real water, and a child old enough is lent a rod to try and hands it back. Fishing becomes a hobby and a memory (TestFamilyOuting) |
-| BIRTH | 109. Visiting a parent's workplace | Partial | Partially implemented | A parent at work may take the baby along, and outings go to the market. Watching a parent work is not yet its own activity |
-| BIRTH | 110. Learning practical skills | Partial | Partially implemented | Existing childhood chores; not taught by parents yet |
+| BIRTH | 109. Visiting a parent's workplace | Done | Tested | Some working mornings a parent asks a child of six or more to help at their work: the bellows at the forge, weeding the fields, baiting hooks, kneading dough, minding the counter, washing tankards, peeling onions, sorting herbs, stacking wood. Half an hour there beside them is the chore done, an interest grown and a memory kept (TestHelpingAtWork) |
+| BIRTH | 110. Learning practical skills | Partial | Partially implemented | Helping at a parent's trade, lessons (letters, a tongue), fishing with a lent rod, garden walks and chores. Sewing, music and drawing are interests rather than skills taught |
 | BIRTH | 111. Developing preferences | Partial | Partially implemented | What a child spends time on grows into hobbies (hobby) |
 | BIRTH | 112. Birthdays | Done | Tested | Your birthday comes on the calendar. Parents wish you well, give a toy of their own or one bought from the shelf if they can afford it, and share something sweet if the larder has it. Friends wish you well and the notice board says so. Age changes regardless (TestFamilyTime) |
 | BIRTH | 113. Household conversations | Partial | Partially implemented | Household talk goes on around you and is heard as words or sounds (hearingTick) |
@@ -4872,9 +4872,9 @@ By level: Designed 2091, Partially implemented 1597, Functional 185, Tested 333.
 | BIRTH | 144. Preserve the approved magic system | Done | Functional | The existing magic system is unchanged; a born gift wakes and grows the same way |
 | | **VOLUME XV — FAMILY TRAVEL AND DIFFERENT CHILDHOODS** | | | |
 | BIRTH | 145. Childhood circumstances emerge naturally | Partial | Partially implemented | Childhood follows whichever family you are born to; few circumstance-specific things yet |
-| BIRTH | 146. Farming childhood | Open | Designed | Not yet |
-| BIRTH | 147. Merchant childhood | Open | Designed | Not yet |
-| BIRTH | 148. Fishing childhood | Open | Designed | Not yet |
+| BIRTH | 146. Farming childhood | Partial | Partially implemented | A farmer's child is asked to help in the fields and goes on meadow outings; there are no farm-specific seasons of childhood yet |
+| BIRTH | 147. Merchant childhood | Partial | Partially implemented | A merchant's child minds the counter and goes round the market; no travelling merchant family yet |
+| BIRTH | 148. Fishing childhood | Partial | Partially implemented | A fisher's child baits hooks with their parent and goes fishing with a lent rod at real water |
 | BIRTH | 149. Noble childhood | Open | Designed | Not yet |
 | BIRTH | 150. Isolated childhood | Open | Designed | Not yet |
 | BIRTH | 151. Adventurer family | Open | Designed | Not yet |
@@ -4916,7 +4916,7 @@ By level: Designed 2091, Partially implemented 1597, Functional 185, Tested 333.
 | BIRTH | 183. Parents remember more than the baby | Done | Functional | Parents remember milestones, games, outings and assessments they shared |
 | BIRTH | 184. Family stories | Done | Tested | A parent telling a story sometimes tells a true one from the chronicle: something they or the grandparents did (TestChildAsksAndRemembers) |
 | BIRTH | 185. Childhood sentimental possessions | Partial | Partially implemented | Toys given and kept stay with you as ordinary belongings. Nothing yet marks them as keepsakes |
-| BIRTH | 186. Remembering childhood friends | Partial | Partially implemented | Childhood friends are ordinary friendships |
+| BIRTH | 186. Remembering childhood friends | Done | Tested | Games played with other children are kept as memories. Grown up and meeting again after a year or more, a childhood friend recalls what you actually did together (TestLeavingAndComingBack) |
 | BIRTH | 187. Returning to childhood locations | Done | Tested | Childhood memories keep where they happened. A grown-up coming back there years later remembers it, once (TestChildAsksAndRemembers) |
 | BIRTH | 188. Becoming a parent later | Partial | Partially implemented | A grown life can marry and have children in the existing ways |
 | | **VOLUME XX — DEATH AND BEGINNING ANOTHER LIFE** | | | |
@@ -4979,9 +4979,9 @@ By level: Designed 2091, Partially implemented 1597, Functional 185, Tested 333.
 | BIRTH | 241. A loving ordinary household | Partial | Partially implemented | A caring household plays, celebrates and goes out together. Later childhood is partial |
 | BIRTH | 242. A magical ambition | Partial | Partially implemented | Magic can be found by assessment; parents with ambitions are not yet simulated |
 | BIRTH | 243. An isolated childhood | Open | Designed | Not yet |
-| BIRTH | 244. Childhood friends growing older | Open | Designed | Not yet |
-| BIRTH | 245. Growing up and leaving home | Open | Designed | Not yet |
-| BIRTH | 246. Returning to my parents | Open | Designed | Not yet |
+| BIRTH | 244. Childhood friends growing older | Done | Tested | Friends made at play and lessons are remembered on both sides. Years apart, meeting again brings back the games you really played (TestLeavingAndComingBack) |
+| BIRTH | 245. Growing up and leaving home | Done | Tested | A grown child who sets up their own home leaves with their parents' reactions by temperament (proud, worried, excited or sad), food and coin they can spare, and a request to write. A season with no visit brings a letter with home news, and parents walk over to visit on rest days (TestLeavingAndComingBack) |
+| BIRTH | 246. Returning to my parents | Done | Tested | Coming back after a year or more, parents greet you with a real shared memory from childhood. The same people and relationships persisted all along (TestLeavingAndComingBack) |
 | | **I DO NOT WANT TO CREATE A HERO.** | | | |
 | | **I WANT TO BE BORN INTO THE WORLD, GROW UP WITHIN IT, DISCOVER WHO I AM AND DECIDE WHAT TO DO WITH MY LIFE.** | | | |
 

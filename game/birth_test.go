@@ -1098,3 +1098,113 @@ func TestWorkAndParenting(t *testing.T) {
 	}
 	t.Logf("handed to a minder: %v; taken along to work: %v", handed, along)
 }
+
+// Leaving home and coming back (BIRTH §244-246): a grown child who buys a
+// house leaves home with their parents' blessing (and a loaf); a season
+// without a visit brings a letter; years later a parent, and a childhood
+// friend, greet them with what they really did together.
+func TestLeavingAndComingBack(t *testing.T) {
+	g := bornGame(t, 777)
+	w := g.W
+	p := w.Player
+	if p.CarriedBy != nil {
+		p.CarriedBy.CarryingActor = nil
+		p.CarriedBy, p.Cuddled = nil, false
+	}
+	par := w.actorByID(p.P.Parents[0])
+	var friend *Actor
+	for _, a := range w.Actors {
+		if a.NPC != nil && !a.NPC.Dead && !a.Removed && a != par && !w.isParentOf(a, p) && a.Kind == KNPC {
+			friend = a
+			break
+		}
+	}
+	// a childhood, as it was: an outing with a parent, a game with a friend
+	p.P.BornAt -= 8 * DaysPerYear * 1440 * growScale(p)
+	w.rememberChildhood(p, par.ID, "went fishing with")
+	w.rememberChildhood(p, friend.ID, "played knights and dragons with")
+	// grown up
+	p.P.BornAt -= 12 * DaysPerYear * 1440 * growScale(p)
+	p.P.Age = w.ageYears(p)
+	for i := range w.devOf(p).Memories {
+		w.devOf(p).Memories[i].Day -= 12 * DaysPerYear
+	}
+	p.Coins = cottagePrice + 10
+	if pan := w.pantryOf(par.NPC.Home); pan != nil && pan.Items != nil {
+		pan.Items[IBread] += 2
+	}
+	oswin := w.ByName["Oswin Hale"]
+	if oswin == nil {
+		for _, a := range w.Actors {
+			if a.NPC != nil && a.NPC.Role == RoleMerchant {
+				oswin = a
+			}
+		}
+	}
+	if msg := w.BuyCottage(oswin); !strings.Contains(msg, "Sold") {
+		t.Fatalf("couldn't buy the cottage: %q", msg)
+	}
+	if p.P.LeftHome == 0 {
+		t.Fatal("leaving home wasn't noticed")
+	}
+	// a season, no visit: a letter
+	n0 := len(p.P.Post)
+	w.DayOffset += DaysPerSeason + 2
+	w.homeTiesDay()
+	if len(p.P.Post) == n0 || p.P.Post[len(p.P.Post)-1].Subject != "From home" {
+		t.Fatal("no letter from home after a season away")
+	}
+	// years later: they remember
+	if line := w.reunionLine(par); !strings.Contains(line, "went fishing") {
+		t.Fatalf("a parent's welcome back remembers nothing: %q", line)
+	}
+	if line := w.reunionLine(friend); !strings.Contains(line, "knights and dragons") {
+		t.Fatalf("a childhood friend remembers nothing: %q", line)
+	}
+	w.noteMet(par)
+	if line := w.reunionLine(par); line != "" {
+		t.Fatalf("a reunion every time you talk: %q", line)
+	}
+}
+
+// Helping at a parent's work (BIRTH §109, §110, §146-148): a smith's
+// child asked to help at the forge, half an hour at the bellows beside
+// them, has done their chore, picked up something of the trade, and
+// remembers it.
+func TestHelpingAtWork(t *testing.T) {
+	g := bornGame(t, 5)
+	w := g.W
+	p := w.Player
+	if p.CarriedBy != nil {
+		p.CarriedBy.CarryingActor = nil
+		p.CarriedBy, p.Cuddled = nil, false
+	}
+	p.P.BornAt -= 8 * DaysPerYear * 1440 * growScale(p)
+	p.P.Age = w.ageYears(p)
+	var smith *Actor
+	for _, x := range w.playerParents() {
+		if x.NPC.Role == RoleSmith {
+			smith = x
+		}
+	}
+	if smith == nil {
+		t.Skip("no smith in this family")
+	}
+	pd := p.P
+	pd.Chore, pd.ChoreDay, pd.ChoreDone, pd.ChoreBy, pd.HelpMins = "help", w.dayIndex()+1, false, smith.ID, 0
+	b := smith.NPC.Work
+	x, y := tileCenter(b.X+b.W/2, b.Y+b.H/2)
+	w.Teleport(smith, b.Map, x, y)
+	smith.Sleeping = false
+	w.Teleport(p, b.Map, x+TS, y)
+	for i := 0; i < 31; i++ {
+		w.Teleport(smith, b.Map, x, y)
+		w.helpTick()
+	}
+	if !pd.ChoreDone || pd.Hobbies["crafting"] <= 0 {
+		t.Fatal("half an hour at the forge didn't count")
+	}
+	if last := w.devOf(p).Memories[len(w.devOf(p).Memories)-1].Text; !strings.Contains(last, "helped at") {
+		t.Fatalf("not remembered: %q", last)
+	}
+}

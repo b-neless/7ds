@@ -121,6 +121,9 @@ type PlayerData struct {
 	Asked                                           []Permission           `json:",omitempty"` // what a child asked their parents, and the answers
 	SignSeenBy                                      int                    `json:",omitempty"` // the parent who saw a sign of magic in the child (potential.go)
 	LessonPurse                                     int                    `json:",omitempty"` // the parent putting coin aside for magic lessons
+	LeftHome                                        int                    `json:",omitempty"` // the day (+1) a born life set up a home of its own
+	LastMet                                         map[int]int            `json:",omitempty"` // when you last talked with someone (family_time.go)
+	HelpMins                                        float64                `json:",omitempty"` // time helped at a parent's work today
 	Savings                                         int                    `json:",omitempty"` // put by by your parents
 	Ambition                                        string                 `json:",omitempty"` // what you want from life, once grown
 	Stakes                                          []int                  `json:",omitempty"` // trade runs come back, to be paid out

@@ -312,8 +312,13 @@ func (w *World) childMorning() {
 		kinds = append(kinds, "sweep")
 	}
 	k := kinds[int(hash01(fmt.Sprintf("chore:%d", w.dayIndex()))*float64(len(kinds)))%len(kinds)]
-	pd.Chore, pd.ChoreDay, pd.ChoreDone = k, w.dayIndex()+1, false
 	par := pars[w.dayIndex()%len(pars)]
+	if bornInWorld(p) && !w.IsRestDay() && par.NPC.Work != nil && par.NPC.Work != home && tradeHelp[par.NPC.Role] != "" && hash01(fmt.Sprintf("help:%d:%d", p.ID, w.dayIndex())) < 0.4 {
+		// come and help at the work (family_time.go)
+		k = "help"
+		pd.HelpMins = 0
+	}
+	pd.Chore, pd.ChoreDay, pd.ChoreDone = k, w.dayIndex()+1, false
 	pd.ChoreBy = par.ID
 	switch k {
 	case "sweep":
@@ -325,7 +330,11 @@ func (w *World) childMorning() {
 		par.Coins -= give
 		p.Coins += give
 	}
-	w.Message("This morning", fmt.Sprintf("%s: \"Before you run off, %s, %s. Thank you.\"", firstName(par.Name), firstName(p.Name), choreWords[k]))
+	words := choreWords[k]
+	if k == "help" {
+		words = fmt.Sprintf("come and give me a hand at %s today; %s", par.NPC.Work.Display(), tradeHelp[par.NPC.Role])
+	}
+	w.Message("This morning", fmt.Sprintf("%s: \"Before you run off, %s, %s. Thank you.\"", firstName(par.Name), firstName(p.Name), words))
 }
 
 // choreDone: something the player did that might be the chore.
@@ -496,6 +505,7 @@ func (g *Game) PlayWith(c *Actor) string {
 	r.Fam = math.Min(100, r.Fam+8)
 	c.NPC.Needs[NFun] = math.Min(100, c.NPC.Needs[NFun]+30)
 	w.hobby("play", 0.5)
+	w.rememberChildhood(p, c.ID, "played "+game+" with") // kept, for meeting again grown (family_time.go)
 	g.PassTime(w.Clock+30, fmt.Sprintf("Playing %s with %s...", game, firstName(c.Name)), nil)
 	return fmt.Sprintf("You play %s with %s until you're both out of breath.", game, firstName(c.Name))
 }

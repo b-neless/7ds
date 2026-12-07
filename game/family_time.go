@@ -1000,3 +1000,209 @@ func (w *World) teenAmbition() {
 		}
 	}
 }
+
+// --------------------------------------------------------------------------
+// Leaving home, and coming back (BIRTH §244-246). A life born here that
+// sets up a home of its own leaves its parents' house: they take it as
+// they are (proud, worried, excited, sad), send you off with what they
+// can spare, and ask you to write. If a season goes by without a visit,
+// a letter comes. Now and then a parent walks over to see the place.
+// Coming back after a long while, parents and childhood friends greet you
+// with the actual things you did together: they remember.
+
+// leftHome: called when a born life gets a home of its own.
+func (w *World) leftHome() string {
+	p := w.Player
+	if p == nil || !bornInWorld(p) || p.P.LeftHome != 0 {
+		return ""
+	}
+	p.P.LeftHome = w.dayIndex() + 1
+	var lines []string
+	for _, par := range w.playerParents() {
+		pa := parentingOf(par.NPC)
+		fn := firstName(par.Name)
+		switch {
+		case pa.Protect > 0.65:
+			lines = append(lines, fmt.Sprintf("%s holds on a bit too long. \"Lock the door at night. And eat properly.\"", fn))
+		case pa.Warmth > 0.6 && pa.Freedom > 0.5:
+			lines = append(lines, fmt.Sprintf("%s beams. \"A place of your own! I knew you'd manage it.\"", fn))
+		case pa.Freedom > 0.6:
+			lines = append(lines, fmt.Sprintf("%s grins. \"Go on, then. Make your own mistakes.\"", fn))
+		default:
+			lines = append(lines, fmt.Sprintf("%s goes quiet, then says: \"The house'll be strange without you.\"", fn))
+		}
+		// what they can spare
+		if pan := w.pantryOf(par.NPC.Home); pan != nil && pan.Items != nil {
+			for _, f := range []ItemID{IBread, IApple, ICheese} {
+				if pan.Items[f] > 0 {
+					pan.Items[f]--
+					p.Inv.Add(f, 1)
+					lines = append(lines, fmt.Sprintf("%s wraps up %s for you.", fn, lower(article(Items[f].Name))))
+					break
+				}
+			}
+		}
+		if par.Coins >= 40 {
+			gift := 10 + int(pa.Warmth*10)
+			par.Coins -= gift
+			p.Coins += gift
+			lines = append(lines, fmt.Sprintf("%s presses %d coins on you. \"For the first weeks.\"", fn, gift))
+		}
+		par.NPC.Remember(w, MemChild, p.ID, 0.7, fmt.Sprintf("watched %s leave home, on %s", firstName(p.Name), w.DateString()))
+	}
+	if len(lines) > 0 {
+		lines = append(lines, "\"Write to us. Or better, come for supper.\"")
+	}
+	w.rememberChildhood(p, 0, "left home for a place of my own")
+	return strings.Join(lines, " ")
+}
+
+// homeTiesDay, each day: a grown child who's left home. A season with no
+// visit brings a letter; now and then a parent comes round.
+func (w *World) homeTiesDay() {
+	p := w.Player
+	if p == nil || !bornInWorld(p) || p.P.LeftHome == 0 {
+		return
+	}
+	pars := w.playerParents()
+	if len(pars) == 0 {
+		return
+	}
+	last := p.P.LastMet[pars[0].ID]
+	for _, par := range pars[1:] {
+		last = max(last, p.P.LastMet[par.ID])
+	}
+	if last == 0 {
+		last = p.P.LeftHome
+	}
+	par := pars[w.dayIndex()%len(pars)]
+	if w.dayIndex()-last > DaysPerSeason && w.postLongAgo("home-letter", DaysPerSeason) {
+		w.markPost("home-letter", w.dayIndex()+1)
+		body := fmt.Sprintf("Dear %s, it's been a while. All well here. %s We think of you. Come for supper when you can. Your loving %s",
+			firstName(p.Name), w.homeNews(par), firstName(par.Name))
+		w.sendLetter(Mail{From: par.Name, Subject: "From home", Body: body, Day: w.dayIndex()})
+	}
+	// a visit: a rest-day afternoon, if they're about
+	if b := w.ownedHome(p); b != nil && w.IsRestDay() && w.Rng.Chance(0.15) && !par.Sleeping && (par.NPC.Act == nil || par.NPC.Act.Interruptible) {
+		dx, dy := b.DoorTile(0)
+		x, y := tileCenter(dx, dy+1)
+		act := newAct(ActSocial, "visiting "+firstName(p.Name), goTo(b.Map, x, y), use(AnIdle, HNone, 30, func(w *World, a *Actor) bool {
+			if dist(p.X, p.Y, a.X, a.Y) < 6*TS {
+				a.Say(pickStr(w, "Thought I'd see how you're getting on.", "Brought you a little something. Don't tell your father.", "So this is the place! Not bad at all."), 4)
+				p.P.LastMet[a.ID] = w.dayIndex()
+			} else {
+				a.Say("Not in. Never mind.", 2)
+			}
+			return true
+		}))
+		w.SetActivity(par, act)
+	}
+}
+
+// homeNews: a line of what's happened at home lately.
+func (w *World) homeNews(par *Actor) string {
+	for i := len(w.History) - 1; i >= 0 && i > len(w.History)-40; i-- {
+		h := w.History[i]
+		for _, id := range h.Who {
+			if id == par.ID || par.NPC != nil && (id == par.NPC.Parents[0] || id == par.NPC.Parents[1] || hasInt(par.NPC.Children, id)) {
+				return "News: " + h.Text
+			}
+		}
+	}
+	return "Nothing much changes."
+}
+
+// noteMet: the player and someone talked today.
+func (w *World) noteMet(npc *Actor) {
+	p := w.Player
+	if p == nil || p.P == nil || npc == nil {
+		return
+	}
+	if p.P.LastMet == nil {
+		p.P.LastMet = map[int]int{}
+	}
+	p.P.LastMet[npc.ID] = w.dayIndex()
+}
+
+// reunionLine: after a long time apart, what someone who shared your
+// childhood says, from what you actually did together ("" if nothing).
+func (w *World) reunionLine(npc *Actor) string {
+	p := w.Player
+	if p == nil || !bornInWorld(p) || w.isMinor(p) || p.P.Dev == nil || npc.NPC == nil {
+		return ""
+	}
+	last, ok := p.P.LastMet[npc.ID]
+	if ok && w.dayIndex()-last < DaysPerYear {
+		return ""
+	}
+	var shared []ChildMemory
+	for _, m := range p.P.Dev.Memories {
+		if m.Who == npc.ID && !m.Faint {
+			shared = append(shared, m)
+		}
+	}
+	if len(shared) == 0 {
+		return ""
+	}
+	m := shared[int(hash01(fmt.Sprintf("reunion:%d:%d", npc.ID, w.dayIndex()))*float64(len(shared)))%len(shared)]
+	years := max(1, (w.dayIndex()-m.Day)/DaysPerYear)
+	what := m.Text
+	if strings.HasSuffix(what, " by") || strings.HasSuffix(what, " with") || strings.HasSuffix(what, " from") {
+		what = what[:strings.LastIndex(what, " ")]
+	}
+	if w.isParentOf(npc, p) {
+		return fmt.Sprintf("Look at you! Come here. ...Do you remember, %d years ago, when you %s? You loved that.", years, what)
+	}
+	return fmt.Sprintf("Is that really you? It's been years! I still think about when we %s, %d years back.", what, years)
+}
+
+// --------------------------------------------------------------------------
+// Helping at a parent's work (BIRTH §109, §110, §146-148). Some working
+// mornings a parent asks a child of six or more to come and give them a
+// hand: at the forge, in the fields, on the river, at the bakery, the
+// store, the inn. Half an hour beside them while they work (in the place,
+// with the parent there) is the chore done; the child picks up something
+// of the trade, and remembers it.
+
+var tradeHelp = map[Role]string{
+	RoleSmith:      "you can work the bellows",
+	RoleFarmer:     "there's weeding and stones to clear",
+	RoleFisher:     "you can bait hooks and mind the creel",
+	RoleBaker:      "you can knead and shape the loaves",
+	RoleMerchant:   "you can mind the counter and count stock",
+	RoleInnkeeper:  "there are tankards to wash",
+	RoleCook:       "there are onions to peel",
+	RoleHerbalist:  "you can sort the herbs to dry",
+	RoleWoodcutter: "you can stack the split wood",
+}
+
+var tradeHobby = map[Role]string{
+	RoleSmith: "crafting", RoleFarmer: "garden", RoleFisher: "fishing", RoleBaker: "crafting",
+	RoleMerchant: "books", RoleInnkeeper: "play", RoleCook: "crafting", RoleHerbalist: "garden", RoleWoodcutter: "crafting",
+}
+
+// helpTick, each minute: time spent helping where the parent works.
+func (w *World) helpTick() {
+	p := w.Player
+	if p == nil || p.P == nil || p.P.Chore != "help" || p.P.ChoreDone || p.P.ChoreDay != w.dayIndex()+1 {
+		return
+	}
+	par := w.actorByID(p.P.ChoreBy)
+	if par == nil || par.NPC == nil || par.NPC.Work == nil || par.Sleeping {
+		return
+	}
+	b := par.NPC.Work
+	at := w.BuildingAt(p.Map, p.X, p.Y) == b || p.Map == par.Map && dist(p.X, p.Y, par.X, par.Y) < 3*TS
+	if !at || w.BuildingAt(par.Map, par.X, par.Y) != b && dist(p.X, p.Y, par.X, par.Y) > 3*TS {
+		return
+	}
+	p.P.HelpMins++
+	if p.P.HelpMins == 1 {
+		par.Say(fmt.Sprintf("There you are. Here: %s.", tradeHelp[par.NPC.Role]), 4)
+	}
+	if p.P.HelpMins >= 30 {
+		w.hobby(tradeHobby[par.NPC.Role], 1)
+		w.rememberChildhood(p, par.ID, "helped at "+lower(b.Display())+" with")
+		w.choreDone("help")
+	}
+}

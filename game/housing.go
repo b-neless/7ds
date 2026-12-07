@@ -60,7 +60,11 @@ func (w *World) BuyCottage(seller *Actor) string {
 	w.ensureMailbox()
 	p.P.TaxSeason = w.Year()*4 + w.Season() // the hearth tax starts next season
 	w.AddFame(2)
-	return "Sold! Here's the key. It's bare, mind: you'll want a bed. The workbench by the smithy will see you right."
+	msg := "Sold! Here's the key. It's bare, mind: you'll want a bed. The workbench by the smithy will see you right."
+	if bye := w.leftHome(); bye != "" {
+		w.Message("Leaving home", bye) // family_time.go
+	}
+	return msg
 }
 
 // PlaceKit sets a furniture kit down in front of the player.
