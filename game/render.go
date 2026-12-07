@@ -24,6 +24,7 @@ type Camera struct {
 }
 
 type drawable struct {
+	fn  func(view *Img) // drawn by its own routine (a bed and who's in it)
 	y   float64
 	o   *Object
 	a   *Actor
@@ -504,6 +505,17 @@ func (g *Game) DrawWorld(fb *Img) {
 		if o.Bld >= 0 && !m.Indoor && w.Buildings[o.Bld].Fade > 0.98 {
 			continue
 		}
+		if o.Kind == OBed {
+			// in layers, with whoever sleeps in it (beds.go)
+			o := o
+			R.draws = append(R.draws, drawable{y: o.Y + o.SortDY + 1, fn: func(view *Img) { g.bedDraw(view, o, vx0, vy0) }})
+			continue
+		}
+		if o.Kind == OCradle {
+			o := o
+			R.draws = append(R.draws, drawable{y: o.Y, fn: func(view *Img) { g.cradleDraw(view, o, vx0, vy0) }})
+			continue
+		}
 		art := o.Art.seasonal()
 		if ov := objOverride(o); ov != nil {
 			art = ov
@@ -569,20 +581,20 @@ func (g *Game) DrawWorld(fb *Img) {
 		if a.Map != m || a.Removed || a.CarriedBy != nil {
 			continue
 		}
-		if g.hiddenInside(m, a.X, a.Y) {
-			continue
+		if g.hiddenInside(m, a.X, a.Y) || w.inBedDrawn(a) || inCradleDrawn(a) {
+			continue // (someone in bed is drawn with the bed)
 		}
 		img := g.actorFrame(a)
 		if img == nil {
 			continue
 		}
 		x, y := ap(a.X)-img.W/2-vx0, ap(a.Y)-img.H+1-vy0
-		if a.Sleeping && a.Sheet != nil {
-			// the head rests on the pillow; the blanket covers the rest
-			y = ap(a.Y-33) - img.H/2 - vy0
-			if a.Seat != nil && a.Seat.Kind == OBedroll {
-				y = ap(a.Y-8) - img.H/2 - vy0
-			}
+		if a.Sleeping && a.Sheet != nil && a.Seat != nil && a.Seat.Kind == OBedroll {
+			y = ap(a.Y-8) - img.H/2 - vy0
+		}
+		if ph, _ := w.bedPhase(a); ph == phSitEdge && a.Seat != nil {
+			// sitting on the bed's edge before lying down
+			y = ap(a.Seat.Y-20) - img.H + 1 - vy0
 		}
 		if a.KO && a.Sheet != nil {
 			y = ap(a.Y) - img.H + 3 - vy0
@@ -630,6 +642,10 @@ func (g *Game) DrawWorld(fb *Img) {
 	}
 	sort.SliceStable(R.draws, func(i, j int) bool { return R.draws[i].y < R.draws[j].y })
 	for _, d := range R.draws {
+		if d.fn != nil {
+			d.fn(view)
+			continue
+		}
 		view.DrawEx(d.img, d.x, d.iy, d.opt)
 		if d.b != nil {
 			g.drawBuildingOverlay(view, d.b, d.x, d.iy)
@@ -902,6 +918,16 @@ func (g *Game) actorFrame(a *Actor) *Img {
 	}
 	if a.Hawk != nil {
 		return hawkFrame(a)
+	}
+	if a.Sheet != nil && a.Seat != nil && a.Seat.Kind == OBed {
+		if ph, _ := g.W.bedPhase(a); ph == phSitEdge {
+			return a.Sheet.Frame(AnSit, DirDown, 0, HNone)
+		}
+	}
+	if a.Sheet != nil && a.Seat == nil && a.bedOut > 0 && !a.Moving {
+		if since := g.W.Clock - a.bedOut; since >= 0 && since < bedStretT {
+			return a.Sheet.Frame(AnCheer, DirDown, 0, HNone) // a stretch, on getting up
+		}
 	}
 	if a.InBoat != nil && a.Sheet != nil && a.Anim != AnFish {
 		return a.Sheet.Frame(AnSit, a.Dir, 0, HNone)

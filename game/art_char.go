@@ -1678,6 +1678,7 @@ type Sheet struct {
 	faceImg   *Img
 	portraits map[int]*Img
 	portraitS *Img
+	lying     map[int]*Img // lying in bed: on the back, or either side (beds.go)
 }
 
 func NewSheet(l Look) *Sheet {

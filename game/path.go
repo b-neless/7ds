@@ -247,6 +247,12 @@ func (w *World) Navigate(a *Actor, dt, speed float64) bool {
 	if a.Seat != nil {
 		w.StandUp(a)
 	}
+	if a.holdT > 0 && a.NPC != nil {
+		// up from bed: a stretch before setting off (beds.go)
+		a.holdT -= w.gameMinutes(dt)
+		a.Moving = false
+		return false
+	}
 	var tx, ty float64
 	final := false
 	if a.PathI < len(a.Path) {

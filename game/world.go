@@ -484,6 +484,7 @@ type Object struct {
 	Life       float64
 	SortDY     float64
 	Steam      bool
+	bedKind    int8 // a bed of a set kind, plus one (0: by its household; beds.go)
 }
 
 func (o *Object) Label() string {

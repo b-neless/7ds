@@ -68,6 +68,9 @@ Environment:
 | Focus comes back: after speaking aloud, the time menu, the build menu and the pack, the player moves again | `TestFocusComesBack` | **Passed** |
 | A baby carried to bed: two days at home watched tick by tick; the baby moves only in someone's arms, is picked up and laid down only within reach, and is laid in the cradle by someone at its side (about thirty times each way) | `TestBabyCarriedToBed` | **Passed** |
 | A baby with nobody: not moved, not carried, not put in a cradle, nobody made up; asleep where they lie when worn out | `TestBabyWithNobody` | **Passed** |
+| Sleeping in bed: every kind of bed, single and double, with sleepers drawn with the bed; a face on the pillow, nothing of the sleeper below the blanket's edge but their hands, two sleepers well apart, an empty bed empty | `TestSleepingInBed` | **Passed** |
+| Into bed and out: sitting on the edge, lying down, lying; sitting up awake; a stretch on getting up, standing still a moment before setting off | `TestIntoBedAndOut` | **Passed** |
+| A baby in the cradle: drawn lying in it, face on its pillow, not on their own; an empty cradle empty | `TestBabyInTheCradle` | **Passed** |
 | One seed, one world for a fortnight: two worlds of the same seed, compared every day for fourteen days, match in every person's place, health, coins and belongings and every shop's stock | `TestOneSeedOneFortnight` | **Passed** |
 
 ## Camera and rendering stability (CAMERA)

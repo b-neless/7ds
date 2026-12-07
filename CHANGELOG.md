@@ -2,6 +2,15 @@
 
 ## 0.3.0-pre — the living realm
 
+Sleeping and beds (master correction, in progress)
+- Sleepers no longer look like floating heads. The old sleep frame was the character's head alone, laid on the pillow under a flat blanket; in the 3D view, a head drawn in front of the bed. Now a bed is drawn in layers with whoever's in it: the frame and mattress, the pillows, the sleeper's head (eyes closed) and shoulders, then the blanket shaped over their body (shoulders, the line of the body, the feet), their arms resting on the turned-down sheet, then the footboard in front. The blanket rises and falls with their breath. The same in both views.
+- People sleep on their back or on either side, each with their own habit, and turn over now and then in the night. Awake in bed, they sit up against the headboard.
+- Getting into bed, someone sits on the edge and then lies down. Getting up, they sit up, stretch, and stand a moment before going anywhere.
+- Beds come in kinds, by the household: a straw pallet for the poorest, a plain wooden bed, a carved one for the well-off, a canopy bed for the rich, a child's small bed, and the infirmary's cot. Single and double; a double has two sleeping places side by side.
+- Cradles are redrawn, with the baby lying in them, face on the little pillow and the blanket over them.
+- Hats come off at bedtime, and sleepers don't talk in speech bubbles.
+- ART_BIBLE.md: the new art direction (Stardew Valley as the reference), measured from the supplied screenshots, with EVERWOVEN's own rules for scale, projection, layers, light, colour, animation and interface.
+
 Keys, menus and the minimap (master correction, in progress)
 - The time menu is on T, as the game always said. T was a second sneak key and the time menu was on O. Sneaking is Ctrl. An old settings file is moved over once, unless you'd chosen a key yourself.
 - The journal, map, time, character sheet, pack and pause menu open at any age and in any state. Before, they were read at the end of the player's turn, after a dozen early exits: as a baby, knocked out, holding someone, fishing or in a fight, they did nothing. Camera zoom and the photo view work at any age too.

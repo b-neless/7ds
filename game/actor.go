@@ -68,6 +68,8 @@ type Actor struct {
 	Inv                      *Inventory
 	Coins                    int
 	Seat                     *Object
+	bedIn, bedOut            float64 // when they got into bed, and out of it (beds.go)
+	holdT                    float64 // a moment standing still (stretching on waking)
 	SeatSpot                 int
 	Sleeping                 bool
 	NPC                      *NPC
@@ -381,6 +383,9 @@ func (w *World) reserve(a *Actor, s *Spot) {
 func (w *World) SitOn(a *Actor, o *Object, spot int) {
 	s := o.Spots[spot]
 	w.reserve(a, s)
+	if o.Kind == OBed && a.Seat != o {
+		a.bedIn = w.Clock // sits on the edge, then lies down (beds.go)
+	}
 	a.Seat = o
 	a.SeatSpot = spot
 	a.X, a.Y = o.SpotPos(spot)
@@ -399,6 +404,11 @@ func (w *World) StandUp(a *Actor) {
 		s.Res = nil
 	}
 	a.Seat = nil
+	if o.Kind == OBed {
+		a.bedOut = w.Clock // up, and a stretch before going anywhere
+		a.bedIn = 0
+		a.holdT = bedStretT
+	}
 	a.Sleeping = false
 	defer w.standFromGround(o)
 	// step off the furniture to a free tile nearby

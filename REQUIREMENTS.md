@@ -6,9 +6,9 @@ Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in t
 
 Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
 
-Totals: Done 641, Ongoing 4, Open 1962, Partial 2150.
+Totals: Done 645, Ongoing 4, Open 1951, Partial 2157.
 
-By level: Designed 1962, Partially implemented 2154, Functional 246, Tested 395.
+By level: Designed 1951, Partially implemented 2161, Functional 247, Tested 398.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -5008,15 +5008,15 @@ By level: Designed 1962, Partially implemented 2154, Functional 246, Tested 395.
 |---|---|---|---|---|
 | FIXES | MASTER CORRECTION — SLEEPING, FURNITURE, ANIMATIONS, INFANT MOVEMENT, BROKEN KEYBINDS, INTERFACE FUNCTIONALITY AND WILDLIFE REALISM | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
 | | **VOLUME I — COMPLETELY REWORK SLEEPING** | | | |
-| FIXES | 1. Sleeping must look like sleeping | Open | Designed |  |
-| FIXES | 2. Proper bed construction | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
-| FIXES | 3. Different bed types | Open | Designed |  |
-| FIXES | 4. Correct sleeping alignment | Open | Designed |  |
-| FIXES | 5. Actual sleeping poses | Open | Designed |  |
-| FIXES | 6. Bed entry animation | Open | Designed |  |
-| FIXES | 7. Waking up | Open | Designed |  |
-| FIXES | 8. Sleeping together | Open | Designed |  |
-| FIXES | 9. Sleeping sounds and effects | Partial | Partially implemented | Synthesised sound effects and captions, songs |
+| FIXES | 1. Sleeping must look like sleeping | Partial | Partially implemented | Found: the sleep frame was the character's head alone, set on the pillow with a flat blanket over nothing; in the 3D view it was a head billboard in front of the bed. Now a bed is drawn in layers with its sleepers: frame and mattress, pillows, the sleeper's head with eyes closed and their shoulders, the blanket shaped over the body (shoulders, the line of the body, the feet) with the arms on the turned-down sheet, then the footboard. The same in both views (TestSleepingInBed, TestIntoBedAndOut, TestBabyInTheCradle). The characters themselves still have the old big-headed proportions, so the head is large on the pillow; the character redraw is next |
+| FIXES | 2. Proper bed construction | Partial | Partially implemented | Headboard with posts and planks (or an arched, carved board), side rails, legs, mattress and sheet, plump dented pillows, a woven blanket with a turned-down sheet, a footboard in front, a contact shadow; native 16-pixel art with coloured outlines and hue-shifted wood and linen. Drawn as sprites, not 3D geometry, as the Stardew direction asks (TestSleepingInBed, TestIntoBedAndOut, TestBabyInTheCradle) |
+| FIXES | 3. Different bed types | Partial | Partially implemented | Six kinds: plain wooden bed, straw pallet (poor households), carved bed (well-off), canopy bed with posts, valance and tied-back curtains (the rich), child's bed (a child's own bed), cot (infirmary); single and double; and the cradle, redrawn. A house's beds are of its household's means. Bunk beds, hammocks and wilderness bedding beyond the existing bedroll, not yet (TestSleepingInBed, TestIntoBedAndOut, TestBabyInTheCradle) |
+| FIXES | 4. Correct sleeping alignment | Partial | Partially implemented | Each kind has its own layout: pillow rows, blanket line, mattress length and one or two sleeping places side by side, and each sleeper's head, shoulders and blanket line come from their own body's measurements (a child, a grown-up, a broad or slight build). Beds face one way only (head to the wall), so there are no other orientations to test (TestSleepingInBed, TestIntoBedAndOut, TestBabyInTheCradle) |
+| FIXES | 5. Actual sleeping poses | Partial | Partially implemented | On their back, or on either side (their own habit, turning over now and then in the night), under a blanket; sitting up awake in bed; a baby in a cradle; a baby asleep in arms (closed eyes). Sleeping on the ground and in a chair not yet redrawn (TestSleepingInBed, TestIntoBedAndOut, TestBabyInTheCradle) |
+| FIXES | 6. Bed entry animation | Done | Tested | Someone getting into bed sits on its edge, then lies down, then sleeps; nobody appears in bed asleep. The sleeping place is reached by walking there (TestSleepingInBed, TestIntoBedAndOut, TestBabyInTheCradle) |
+| FIXES | 7. Waking up | Partial | Partially implemented | Awake in bed they sit up against the headboard; getting up they stretch, standing still a moment before going anywhere. Eyes opening and yawning are not separate frames (TestSleepingInBed, TestIntoBedAndOut, TestBabyInTheCradle) |
+| FIXES | 8. Sleeping together | Done | Tested | A double bed has two sleeping places side by side, each with its own pillow and its own shape under the blanket, never overlapping (TestSleepingInBed, TestIntoBedAndOut, TestBabyInTheCradle) |
+| FIXES | 9. Sleeping sounds and effects | Partial | Partially implemented | The pose shows sleep: closed eyes, the blanket rising and falling with the breath. An occasional small z, now and then. Snoring sounds not yet |
 | | **VOLUME II — INFANT SLEEPING AND TELEPORTATION BUGS** | | | |
 | FIXES | 10. Babies must not teleport to bed | Done | Tested | Found: a carer settling a tired baby laid them in the cradle from anywhere within ten tiles, so the baby jumped there; a carer could lift a baby from three tiles off; being taken in, given up or moving house put a baby at the new door. Now a baby is only ever moved in someone's arms, and only by someone within arm's reach (TestBabyCarriedToBed, TestBabyWithNobody) |
 | FIXES | 11. Correct infant bedtime sequence | Done | Tested | Tired: cries; a carer comes, lifts the baby from where they are, rocks and settles them; asleep in their arms, carried to the cradle, laid in it by someone standing at its side, with the household's own goodnight; in two days about thirty times each way (TestBabyCarriedToBed, TestBabyWithNobody) |
@@ -5107,7 +5107,7 @@ By level: Designed 1962, Partially implemented 2154, Functional 246, Tested 395.
 | FIXES | 89. Animal behaviour inspector | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
 | FIXES | 90. Input debugging | Done | Functional | SIN /keys: the last 80 keys pressed, the action each is bound to, where it went (play, a baby's turn, carried, knocked out, fishing, a panel) and what came of it: a panel opened or closed, something said, moved, swung, blocked, handled, or nothing took it |
 | | **VOLUME X — MANDATORY ACTUAL GAMEPLAY TESTING** | | | |
-| FIXES | 91. Sleeping graphical test | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| FIXES | 91. Sleeping graphical test | Partial | Partially implemented | Every bed kind, single and double, with sleepers checked pixel by pixel: a face on the pillow, nothing of the sleeper below the blanket but their hands, two sleepers apart; screenshots of a room of every bed in both views (TestSleepingInBed, TestIntoBedAndOut, TestBabyInTheCradle) |
 | FIXES | 92. Furniture graphical test | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | FIXES | 93. Infant bedtime test | Partial | Partially implemented | Watched tick by tick for two days at home: picked up, carried, laid down, never moved otherwise (TestBabyCarriedToBed, TestBabyWithNobody). Travelling and another carer's turn are covered by the hand-over code but not this test |
 | FIXES | 94. Missing caregiver test | Done | Tested | A baby with nobody: not moved, not carried, no cradle, nobody made up (TestBabyCarriedToBed, TestBabyWithNobody) |
@@ -5118,7 +5118,7 @@ By level: Designed 1962, Partially implemented 2154, Functional 246, Tested 395.
 | FIXES | 99. Wildlife fear test | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
 | FIXES | 100. Wildlife density test | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
 | FIXES | 101. Save and load regression test | Partial | Partially implemented | Keys after a save and a load, as a baby. Sleeping, furniture, wildlife and travel not yet in this test |
-| FIXES | 102. Actual visual evidence | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| FIXES | 102. Actual visual evidence | Partial | Partially implemented | In-engine screenshots of the sleeping and the beds (both views); keys and minimap checked in-engine. Furniture, birds and wildlife screenshots to come |
 | FIXES | 103. Truthful implementation register | Open | Designed |  |
 | | **EVERYWOVEN MUST LOOK, FEEL AND FUNCTION LIKE A COHERENT LIVING WORLD.** | | | |
 
@@ -5130,9 +5130,9 @@ By level: Designed 1962, Partially implemented 2154, Functional 246, Tested 395.
 | SDV | COMPLETE ART DIRECTION, RENDERING, SPRITES, ENVIRONMENTS, FURNITURE, ARCHITECTURE, ANIMATION AND USER INTERFACE MASTER SPECIFICATION | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | | **CRITICAL ART DIRECTION CHANGE** | | | |
 | | **VOLUME I — REFERENCE ANALYSIS AND ARTISTIC CONSISTENCY** | | | |
-| SDV | 1. Official references | Open | Designed |  |
-| SDV | 2. Actually analyse the artwork | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| SDV | 3. Permanent art bible | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| SDV | 1. Official references | Partial | Partially implemented | The supplied screenshots (vanilla PC, 1920x1080 and 2732x2048) were studied; the press pages and the screenshot archive weren't fetched, since the supplied set covers them |
+| SDV | 2. Actually analyse the artwork | Partial | Partially implemented | Measured from the supplied screenshots: art pixel 4x4 at 1080p (a 480x270 view), 16-pixel tiles, characters 16 wide and 28-32 tall with a head of about 13, trees 3-4 tiles wide, coloured outlines (deep plum on foliage, dark brown on wood), and colour ramps for grass, wood, pine, stone and water. Recorded in ART_BIBLE.md |
+| SDV | 3. Permanent art bible | Done | Functional | ART_BIBLE.md: what the references show (measured), what makes the style work (our reading), and EVERWOVEN's own rules: grid and scale, projection and depth, layers, light and shadow, colour ramps, animation, interface, and character sizes by age. Nothing claimed about how Stardew Valley is built |
 | SDV | 4. One coherent visual world | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | | **VOLUME II — REPLACE THE CURRENT INCONSISTENT 3D PRESENTATION** | | | |
 | SDV | 5. Primary graphical presentation | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
@@ -5158,12 +5158,12 @@ By level: Designed 1962, Partially implemented 2154, Functional 246, Tested 395.
 | SDV | 23. Held objects | Open | Designed |  |
 | SDV | 24. Character emotions | Open | Designed |  |
 | | **VOLUME V — SLEEPING MUST FINALLY LOOK CORRECT** | | | |
-| SDV | 25. Completely replace the current sleeping presentation | Open | Designed |  |
-| SDV | 26. Bed artwork | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| SDV | 27. Layered sleeping artwork | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| SDV | 28. Bed variations | Open | Designed |  |
-| SDV | 29. Infant sleeping | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
-| SDV | 30. Waking and entering beds | Open | Designed |  |
+| SDV | 25. Completely replace the current sleeping presentation | Partial | Partially implemented | The floating-head sleeping is replaced: sleepers lie in their beds in layers (see FIXES 1-9), in both views (TestSleepingInBed) |
+| SDV | 26. Bed artwork | Partial | Partially implemented | Frame, headboard, footboard, mattress, pillow, blanket with a turned-down sheet, legs, wood shading, linen and wool texture (TestSleepingInBed) |
+| SDV | 27. Layered sleeping artwork | Done | Tested | The five layers, in order: frame and mattress, pillow, sleeper, blanket, footboard; the head on the pillow, the body under the blanket (TestSleepingInBed) |
+| SDV | 28. Bed variations | Partial | Partially implemented | Straw bedding, simple wooden, single, double, children's, noble (carved), canopy, the infirmary's cot, and cradles; hammocks and dormitory bunks not yet (TestSleepingInBed) |
+| SDV | 29. Infant sleeping | Partial | Partially implemented | A baby in a cradle: face on its little pillow, eyes closed, blanket over them; a baby asleep in arms closes their eyes; carried by caregivers, never moved to bed (TestBabyInTheCradle, TestBabyCarriedToBed) |
+| SDV | 30. Waking and entering beds | Partial | Partially implemented | Sitting on the edge, lying down, sleeping, sitting up, stretching; one orientation (head to the wall) (TestIntoBedAndOut) |
 | | **VOLUME VI — FURNITURE AND HOUSEHOLD OBJECTS** | | | |
 | SDV | 31. Furniture needs intentionally drawn artwork | Partial | Partially implemented | Survival needs (hunger, thirst, energy, hygiene), heat |
 | SDV | 32. Furniture catalogue | Open | Designed |  |

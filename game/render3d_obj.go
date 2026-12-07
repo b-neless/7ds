@@ -65,6 +65,20 @@ func (g *Game) drawObjects3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 			g.drawFountain(s, m, o)
 			continue
 		}
+		if (o.Kind == OBed || o.Kind == OCradle) && objOverride(o) == nil {
+			// a bed (or cradle) and whoever's in it, in its layers (beds.go)
+			var img *Img
+			var ox, oy int
+			if o.Kind == OBed {
+				img, ox, oy = g.bedComposite(o)
+			} else {
+				img, ox, oy = g.cradleComposite(o)
+			}
+			sx, sy, _ := s.cam.Project(o.X, m.GroundY(o.X, o.Y), o.Y)
+			d := s.cam.Depth(o.X, m.GroundY(o.X, o.Y), o.Y+4) // at its foot: the floor in front can't cut it
+			s.r.Sprite(img, sx-float64(ox), sy-float64(oy), d, e.SpriteOpt{})
+			continue
+		}
 		if o.Kind == OTree && o.Art.Plant != plantNone && g.Set.Trees3D {
 			if ms := g.treeMesh(o); ms != nil {
 				gy := m.GroundY(o.X, o.Y)
@@ -283,8 +297,8 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 		if a.Map != m || a.Removed || a.CarriedBy != nil || a.X < X0 || a.X > X1 || a.Y < Z0 || a.Y > Z1 {
 			continue
 		}
-		if g.hiddenInside(m, a.X, a.Y) {
-			continue
+		if g.hiddenInside(m, a.X, a.Y) || w.inBedDrawn(a) || inCradleDrawn(a) {
+			continue // in bed: drawn with the bed (beds.go)
 		}
 		img := g.actorFrame(a)
 		if img == nil {

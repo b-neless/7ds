@@ -567,7 +567,7 @@ func (g *Game) drawOverlays(fb *Img, m *Map, vx, vy, zoom float64) {
 		if tp, ok := g.UI.top().(*TalkPanel); ok && tp.NPC == a {
 			talking = true // the conversation window already shows what they say
 		}
-		if a.BubbleT > 0 && a.Bubble != "" && !talking && dist(a.X, a.Y, p.X, p.Y) < 16*TS {
+		if a.BubbleT > 0 && a.Bubble != "" && !talking && !a.Sleeping && dist(a.X, a.Y, p.X, p.Y) < 16*TS {
 			text := a.Bubble
 			if a.NPC != nil && w.infantPlayer() {
 				text = w.babyHears(text) // as a baby hears it (infant_play.go)
@@ -619,7 +619,7 @@ func (g *Game) drawOverlays(fb *Img, m *Map, vx, vy, zoom float64) {
 		if a.Mon != nil && a.HP < a.MaxHP && !a.Mon.Boss {
 			bar(fb, sx-12, sy-4, 24, 2, a.HP, a.MaxHP, 0xd04040, "")
 		}
-		if a.Sleeping && int(g.Time*1.5+float64(a.ID))%3 == 0 {
+		if a.Sleeping && !w.inBedDrawn(a) && int(g.Time*1.5+float64(a.ID))%3 == 0 {
 			fb.TextOutline(sx+6, sy+4-int(math.Mod(g.Time*8, 8)), "z", e.Hex(0xe0e8ff), e.Hex(0x303048), 1)
 		}
 	}
