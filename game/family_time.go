@@ -3,6 +3,7 @@ package game
 import (
 	"fmt"
 	"math"
+	"strings"
 
 	e "github.com/b-neless/7ds/engine"
 )
@@ -33,10 +34,14 @@ import (
 
 // ChildMemory: something remembered from childhood.
 type ChildMemory struct {
-	Day   int    `json:"d"`
-	Who   int    `json:"w,omitempty"`
-	Text  string `json:"t"`
-	Faint bool   `json:"f,omitempty"` // from before about three: only a feeling of it
+	Day      int     `json:"d"`
+	Who      int     `json:"w,omitempty"`
+	Text     string  `json:"t"`
+	Faint    bool    `json:"f,omitempty"` // from before about three: only a feeling of it
+	Map      string  `json:"m,omitempty"` // where it happened
+	X        float64 `json:"x,omitempty"`
+	Y        float64 `json:"y,omitempty"`
+	Recalled bool    `json:"r,omitempty"` // come back to as a grown-up
 }
 
 // FamilyOffer: what a parent has offered to do with the child.
@@ -160,6 +165,9 @@ func (w *World) rememberChildhood(a *Actor, who int, text string) {
 	}
 	d := w.devOf(a)
 	m := ChildMemory{Day: w.dayIndex(), Who: who, Text: text, Faint: w.ageYears(a) < 3*growScale(a)}
+	if a.Map != nil && a.Map.ID != "" {
+		m.Map, m.X, m.Y = a.Map.ID, a.X, a.Y
+	}
 	d.Memories = append(d.Memories, m)
 	if len(d.Memories) > 200 {
 		d.Memories = d.Memories[len(d.Memories)-200:]
@@ -345,6 +353,12 @@ func (w *World) doOffer(par *Actor, kind string) string {
 	w.SetActivity(par, act)
 	switch kind {
 	case "story":
+		if fs := w.familyStory(par); fs != "" && w.Rng.Chance(0.5) {
+			w.hearLine(p, par, fs, 3)
+			par.Say(fs, 6)
+			w.rememberChildhood(p, par.ID, "heard a true family story from")
+			break
+		}
 		w.hearLine(p, par, pickStr(w, "Once, long ago, there was a little fox who wanted to see the sea. So one morning she set off down the river...",
 			"There was once a knight who was afraid of the dark. Every night he left a candle burning, until one night the candle went out...",
 			"A long time ago, before the bridge, the river had a spirit, and she liked songs best of all..."), 3)
@@ -516,5 +530,473 @@ func (w *World) bedtimeWords(par, child *Actor) string {
 func (w *World) cheer(a *Actor, amt float64) {
 	if c := w.careOf(a); c != nil {
 		c.Comfort = math.Min(100, c.Comfort+amt)
+	}
+}
+
+// --------------------------------------------------------------------------
+// Questions (BIRTH §93): a child who has sentences asks, and is answered
+// with what the person they ask actually knows.
+
+// childQuestions: a born child's questions, at the top of talking.
+func (w *World) childQuestions(npc *Actor) []wheelOpt {
+	p := w.Player
+	if !bornInWorld(p) || !w.isMinor(p) || !w.can(p, CapSentences) || npc.NPC == nil || npc.Sleeping {
+		return nil
+	}
+	var o []wheelOpt
+	if !hasStr(w.devOf(p).Words, firstName(npc.Name)) {
+		o = append(o, wheelOpt{"Who are you?", func() string {
+			d := w.devOf(p)
+			d.Words = append(d.Words, firstName(npc.Name)) // introduced: the name is known
+			line := fmt.Sprintf("I'm %s. %s", firstName(npc.Name), jobIntro(npc))
+			w.hearLine(p, npc, line, 2)
+			return line
+		}})
+	}
+	o = append(o, wheelOpt{"What's that?", func() string { return w.whatsThat(npc) }})
+	return o
+}
+
+func jobIntro(npc *Actor) string {
+	if t := npc.NPC.Title; t != "" {
+		return "I'm the " + lower(t) + " hereabouts."
+	}
+	return "I live here in the valley."
+}
+
+// whatsThat: the nearest thing of note, named by someone who knows it.
+func (w *World) whatsThat(npc *Actor) string {
+	p := w.Player
+	d := w.devOf(p)
+	if d.Seen == nil {
+		d.Seen = map[string]int{}
+	}
+	// a creature close by
+	for _, a := range w.Actors {
+		if a.Removed || a.Map != p.Map || a.Wild == nil || dist(a.X, a.Y, p.X, p.Y) > 8*TS {
+			continue
+		}
+		key := wildSpeciesKey(a.Wild.Kind)
+		if key == "" {
+			continue
+		}
+		sp := Species[spIdx(key)]
+		w.beastDiscover(key, "seen")
+		d.Seen["animal:"+key] = w.dayIndex()
+		line := fmt.Sprintf("That's a %s. Don't chase it.", lower(sp.Name))
+		w.hearLine(p, npc, line, 2)
+		return line
+	}
+	// a building
+	var best *Building
+	bd := 10.0 * TS
+	for _, b := range w.Buildings {
+		if b.Map != p.Map {
+			continue
+		}
+		cx, cy := float64((b.X+b.W/2)*TS), float64((b.Y+b.H/2)*TS)
+		if dd := dist(cx, cy, p.X, p.Y); dd < bd {
+			best, bd = b, dd
+		}
+	}
+	if best != nil {
+		p.P.Codex["place:"+best.Name] = true
+		line := fmt.Sprintf("That's %s.", best.Display())
+		if k := w.keeperOfPlace(best); k != nil && k != npc {
+			line += fmt.Sprintf(" %s works there.", firstName(k.Name))
+		} else if k == npc {
+			line = "That's mine! " + line
+		}
+		w.hearLine(p, npc, line, 2)
+		return line
+	}
+	line := pickStr(w, "That? That's the sky, love.", "Just the wind.", "Nothing to worry about.")
+	w.hearLine(p, npc, line, 1)
+	return line
+}
+
+// keeperOfPlace: who works or lives at a building.
+func (w *World) keeperOfPlace(b *Building) *Actor {
+	if k := w.ShopKeeper(b); k != nil {
+		return k
+	}
+	for _, a := range w.Actors {
+		if a.NPC != nil && !a.NPC.Dead && a.NPC.Home == b {
+			return a
+		}
+	}
+	return nil
+}
+
+// --------------------------------------------------------------------------
+// Family stories (BIRTH §184): a parent's story is sometimes a true one,
+// from the chronicle: what the child's own family did before them.
+
+// familyStory: a chronicle entry about the parent's own family, told.
+func (w *World) familyStory(par *Actor) string {
+	fam := map[int]string{par.ID: "me"}
+	if par.NPC != nil {
+		for i, id := range par.NPC.Parents {
+			if id != 0 {
+				fam[id] = []string{"your grandmother", "your grandfather"}[i%2]
+			}
+		}
+	}
+	var picks []*HistEntry
+	for _, h := range w.History {
+		for _, id := range h.Who {
+			if _, ok := fam[id]; ok && h.Kind != HBirth {
+				picks = append(picks, h)
+				break
+			}
+		}
+	}
+	if len(picks) == 0 {
+		return ""
+	}
+	h := picks[w.Rng.Intn(len(picks))]
+	return fmt.Sprintf("This really happened, in %d: %s", h.Year, h.Text)
+}
+
+// --------------------------------------------------------------------------
+// Places remembered (BIRTH §187): coming back as a grown-up to somewhere
+// a childhood memory happened brings it back, once.
+
+func (w *World) rememberPlaceTick() {
+	p := w.Player
+	if p == nil || !bornInWorld(p) || w.isMinor(p) || p.P.Dev == nil {
+		return
+	}
+	d := p.P.Dev
+	for i := range d.Memories {
+		m := &d.Memories[i]
+		if m.Faint || m.Map == "" || m.Recalled || m.Map != p.Map.ID {
+			continue
+		}
+		if dist(m.X, m.Y, p.X, p.Y) < 2.5*TS && w.dayIndex()-m.Day > DaysPerYear*3 {
+			m.Recalled = true
+			w.Toast(fmt.Sprintf("You remember: you %s, here, when you were small.", m.Text), 0xe8d8b8)
+			return
+		}
+	}
+}
+
+// --------------------------------------------------------------------------
+// Lessons, really attended (BIRTH §123-126, §229). On working mornings
+// the village's children sit with the teacher from eight till eleven. A
+// child born in the world who is there, in the room with the teacher,
+// learns as the morning goes: their letters, a tongue the teacher knows,
+// a little of the world; it counts as being at lessons (nobody sends word
+// home), and they make friends of the children beside them. Parents see
+// to it: a young child is walked there; an older one is told to go.
+
+// schoolRun: at half past seven on a working morning.
+func (w *World) schoolRun() {
+	p := w.Player
+	if p == nil || !bornInWorld(p) || !w.isMinor(p) || w.IsRestDay() || p.P.Away != "" {
+		return
+	}
+	age := w.ageYears(p) / growScale(p)
+	h := w.Hour()
+	today := w.dayIndex() + 1
+	if age < 5 || age >= 13 || h < 7.5 || h >= 8 || p.P.SchoolRunDay == today {
+		return
+	}
+	t, b := w.teacher()
+	if t == nil || b == nil {
+		return
+	}
+	p.P.SchoolRunDay = today
+	pars := w.playerParents()
+	if len(pars) == 0 {
+		return
+	}
+	// whichever parent is up and free (taking turns when both are)
+	par := pars[w.dayIndex()%len(pars)]
+	var free *Actor
+	for i := range pars {
+		x := pars[(w.dayIndex()+i)%len(pars)]
+		if !x.Sleeping && (x.NPC.Act == nil || x.NPC.Act.Interruptible) && x.Map == p.Map && dist(x.X, x.Y, p.X, p.Y) < 12*TS {
+			free = x
+			break
+		}
+	}
+	if age >= 9 || free == nil {
+		for _, x := range pars {
+			if !x.Sleeping {
+				par = x
+			}
+		}
+		if par.Sleeping {
+			return // everyone's still abed: it's up to the child
+		}
+		w.Message("Lessons", fmt.Sprintf("%s: \"Lessons, %s! %s won't wait.\"", firstName(par.Name), firstName(p.Name), firstName(t.Name)))
+		return
+	}
+	// walk them there
+	par = free
+	dx, dy := b.DoorTile(0)
+	x, y := tileCenter(dx, dy+1)
+	par.Say(fmt.Sprintf("Come on, %s, lessons. I'll walk you.", firstName(p.Name)), 4)
+	act := newAct(ActSocial, "walking "+firstName(p.Name)+" to lessons",
+		&Step{Kind: SFollow, Who: p, Dur: 20},
+		goTo(b.Map, x, y),
+		fxS(func(w *World, a *Actor) bool {
+			if dist(p.X, p.Y, a.X, a.Y) < 4*TS {
+				a.Say("In you go. Be good.", 3)
+			} else {
+				a.Say(fmt.Sprintf("%s? ...Where's that child got to?", firstName(p.Name)), 3)
+			}
+			return true
+		}))
+	act.Interruptible = false
+	w.SetActivity(par, act)
+	w.Toast(fmt.Sprintf("%s is walking you to lessons.", w.babyNameFor(p, par)), 0xe0e0c0)
+}
+
+// lessonTick, each minute: a child in the room with the teacher learns.
+func (w *World) lessonTick() {
+	p := w.Player
+	if p == nil || !bornInWorld(p) || !w.isMinor(p) || w.IsRestDay() || p.Sleeping {
+		return
+	}
+	h := w.Hour()
+	if h < 8 || h >= 11 {
+		return
+	}
+	age := w.ageYears(p) / growScale(p)
+	if age < 5 {
+		return
+	}
+	t, b := w.teacher()
+	if t == nil || b == nil || w.BuildingAt(p.Map, p.X, p.Y) != b || w.BuildingAt(t.Map, t.X, t.Y) != b {
+		return
+	}
+	today := w.dayIndex() + 1
+	if p.P.SchoolDay != today {
+		p.P.SchoolDay = today // there: nobody sends word home
+		w.Toast(fmt.Sprintf("You sit with the other children. %s begins.", firstName(t.Name)), 0xe0e0c0)
+	}
+	w.learnLetters(p, 1.0/60)
+	if l := w.studyTongue(); l != "" {
+		w.learnTongue(p, l, 0.01/60)
+	}
+	w.Grow(p, "arcana", 0.1/60, 0)
+	w.hobby("books", 1.0/60)
+	if int(w.Clock)%60 == 0 {
+		w.hearLine(p, t, pickStr(w, "Now, all together: A, B, C...", "Who can tell me what this letter is?", "Slates out. Copy what I write.", "Listen carefully, this is the river's name in the old tongue."), 2)
+	}
+	if h >= 10.9 && p.P.LessonFriendsDay != today {
+		p.P.LessonFriendsDay = today
+		w.lessonFriends(p)
+	}
+}
+
+// --------------------------------------------------------------------------
+// Asking (BIRTH §129, §130). A child can ask a parent whether they may go
+// somewhere: to play at a friend's house, down to the river, into the
+// woods, round the market, or off to another town. The parent weighs the
+// real things: how far it is from home, how dangerous (deep water for a
+// child who can't swim, the woods with wolves about or after dark), the
+// child's age, whether they know the way, whether a friend is going, the
+// chores still to do, the weather, and how they've behaved lately (lessons
+// skipped, out past dark). Their own nature tips it: a protective parent
+// says no more, a freer one yes. Asking to play next door is not asking
+// to walk to Kingsbridge.
+
+// Permission: what a parent said today.
+type Permission struct {
+	Place string
+	Day   int
+	Yes   bool
+}
+
+type askPlace struct {
+	key, label string
+	x, y       float64
+	danger     float64 // 0 safe .. 1 dangerous for a child
+	far        bool    // out of the valley
+	friend     *Actor
+}
+
+// askPlaces: where a child might ask to go, from where they are.
+func (w *World) askPlaces(p *Actor) []askPlace {
+	var out []askPlace
+	// a friend's house
+	var best *Actor
+	bf := 30.0
+	for _, a := range w.Actors {
+		if a.NPC == nil || a.NPC.Dead || a.Removed || !w.isChildNPC(a) || a.NPC.Home == nil {
+			continue
+		}
+		if r := a.NPC.R(p.ID); r.Fam > bf {
+			best, bf = a, r.Fam
+		}
+	}
+	if best != nil {
+		dx, dy := best.NPC.Home.DoorTile(0)
+		x, y := tileCenter(dx, dy+1)
+		out = append(out, askPlace{key: "friend", label: "to play at " + firstName(best.Name) + "'s", x: x, y: y, friend: best})
+	}
+	at := &Actor{Map: w.Over, X: p.X, Y: p.Y}
+	if p.Map != w.Over {
+		if h := w.homeOfParents(p); h != nil {
+			dx, dy := h.DoorTile(0)
+			at.X, at.Y = tileCenter(dx, dy+1)
+		}
+	}
+	if x, y, _, ok := w.bankSpot(at); ok {
+		d := 0.5
+		if !w.can(p, CapSwim) {
+			d = 0.8
+		}
+		out = append(out, askPlace{key: "river", label: "down to the river", x: x, y: y, danger: d})
+	}
+	if st := w.ObjectsOf(w.Over, OStall); len(st) > 0 {
+		out = append(out, askPlace{key: "market", label: "round the market", x: st[0].X, y: st[0].Y, danger: 0.1})
+	}
+	for _, o := range w.Over.Objects {
+		if o.Kind == OTree && !o.Hidden && w.BuildingAt(w.Over, o.X, o.Y) == nil && dist(o.X, o.Y, at.X, at.Y) > 20*TS {
+			d := 0.6
+			if w.wolvesAbout() {
+				d = 0.95
+			}
+			out = append(out, askPlace{key: "woods", label: "into the woods", x: o.X, y: o.Y, danger: d})
+			break
+		}
+	}
+	out = append(out, askPlace{key: "town", label: "to the next town", far: true, danger: 0.7})
+	return out
+}
+
+// askOptions: the child's "Can I go...?" at the top of talking to a parent.
+func (w *World) askOptions(npc *Actor) []wheelOpt {
+	p := w.Player
+	if !bornInWorld(p) || !w.isMinor(p) || !w.can(p, CapSentences) || !w.isParentOf(npc, p) || npc.Sleeping {
+		return nil
+	}
+	var o []wheelOpt
+	for _, pl := range w.askPlaces(p) {
+		pl := pl
+		o = append(o, wheelOpt{"Can I go " + pl.label + "?", func() string {
+			yes, why := w.mayGo(npc, p, pl)
+			p.P.Asked = append(p.P.Asked, Permission{Place: pl.key, Day: w.dayIndex(), Yes: yes})
+			if len(p.P.Asked) > 30 {
+				p.P.Asked = p.P.Asked[len(p.P.Asked)-30:]
+			}
+			if yes {
+				w.rememberChildhood(p, npc.ID, "was let go "+pl.label+" by")
+			}
+			return why
+		}})
+	}
+	return o
+}
+
+// mayGo: the parent's answer, and their reason.
+func (w *World) mayGo(par, p *Actor, pl askPlace) (bool, string) {
+	pa := parentingOf(par.NPC)
+	age := w.ageYears(p) / growScale(p)
+	home := w.homeOfParents(p)
+	distT := 0.0
+	if home != nil && !pl.far {
+		dx, dy := home.DoorTile(0)
+		hx, hy := tileCenter(dx, dy+1)
+		distT = dist(hx, hy, pl.x, pl.y) / TS
+	}
+	// what speaks for it
+	score := (age-4)*0.12 + pa.Freedom*0.5 - pa.Protect*0.5
+	score -= pl.danger * 0.9
+	score -= distT / 120
+	if pl.far {
+		score -= 1.2
+	}
+	known := pl.far == false && w.Over.Explored[(int(pl.y)/TS)*w.Over.W+int(pl.x)/TS]
+	if known {
+		score += 0.15
+	}
+	if pl.friend != nil {
+		score += 0.35 // a friend's house, with a friend's parents there
+	}
+	// and against
+	reasons := []string{}
+	if pl.danger >= 0.8 && pl.key == "river" {
+		reasons = append(reasons, "you can't swim yet")
+	}
+	if pl.key == "woods" && w.wolvesAbout() {
+		reasons = append(reasons, "there are wolves about")
+	}
+	if w.IsNight() || w.Hour() >= 19 {
+		score -= 0.8
+		reasons = append(reasons, "it'll be dark soon")
+	}
+	if wt := w.Weather; wt.Rain > 0.6 || wt.Snow > 0.5 || wt.Wind > 0.7 {
+		score -= 0.4
+		reasons = append(reasons, "not in this weather")
+	}
+	pd := p.P
+	if pd.Chore != "" && pd.ChoreDay == w.dayIndex()+1 && !pd.ChoreDone {
+		score -= 0.5
+		reasons = append(reasons, "not until you've done "+choreWords[pd.Chore])
+	}
+	if pd.TruantDay > w.dayIndex()-5 || pd.CurfewDay > w.dayIndex()-5 {
+		score -= 0.4
+		reasons = append(reasons, "not after last time")
+	}
+	if pl.far {
+		reasons = append(reasons, "it's days away, and you're far too young to go alone")
+	}
+	yes := score > 0
+	if yes {
+		switch {
+		case pl.friend != nil:
+			return true, fmt.Sprintf("Go on, then. Be back for supper, and mind %s's mother.", firstName(pl.friend.Name))
+		case pl.danger > 0.4:
+			return true, "All right. Stay where people can see you, and come straight home if anything happens."
+		}
+		return true, pickStr(w, "Yes, go on. Back by supper.", "Off you go, then.", "Mind how you go.")
+	}
+	if len(reasons) == 0 {
+		reasons = append(reasons, "you're too young for that yet")
+	}
+	return false, "No. " + strings.ToUpper(reasons[0][:1]) + reasons[0][1:] + "."
+}
+
+// --------------------------------------------------------------------------
+// Ambitions forming (BIRTH §131): from about twelve, what a child has
+// spent their days on turns into something they'd like to be. It can
+// change as they do, and is settled when they come of age.
+
+func (w *World) teenAmbition() {
+	p := w.Player
+	if p == nil || !bornInWorld(p) || !w.isMinor(p) {
+		return
+	}
+	age := w.ageYears(p) / growScale(p)
+	if age < 12 || w.dayIndex()%DaysPerSeason != 0 {
+		return
+	}
+	best, bv := "", 2.0
+	for k, v := range p.P.Hobbies {
+		if k != "play" && (v > bv || v == bv && k < best) {
+			best, bv = k, v
+		}
+	}
+	want := hobbyHope[best]
+	if want == "" || want == p.P.Ambition {
+		return
+	}
+	first := p.P.Ambition == ""
+	p.P.Ambition = want
+	if first {
+		w.Message("Growing up", fmt.Sprintf("All the time you've spent on %s: you catch yourself thinking you'd like to be %s one day.", best, strings.TrimSuffix(hopeWords[want], ", whatever they do")))
+	} else {
+		w.Message("Growing up", fmt.Sprintf("Lately it's %s you think about. Maybe you'd rather be %s.", best, strings.TrimSuffix(hopeWords[want], ", whatever they do")))
+	}
+	w.rememberChildhood(p, 0, "began to want to be "+strings.TrimSuffix(hopeWords[want], ", whatever they do"))
+	for _, par := range w.playerParents() {
+		if hope := w.hopesOf(par); hope != "" && hope != want && hope != "happy" {
+			par.Say(fmt.Sprintf("%s? We'll see. There's time.", strings.TrimSuffix(hopeWords[want], ", whatever they do")), 4)
+		}
 	}
 }

@@ -20,6 +20,8 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	if offer := w.offerOptions(npc); offer != nil {
 		o = append(o, offer...) // a parent's offer, answered first (family_time.go)
 	}
+	o = append(o, w.childQuestions(npc)...) // a child's questions (family_time.go)
+	o = append(o, w.askOptions(npc)...)     // and asking to go places
 	if bornInWorld(p) && !w.can(p, CapConverse) {
 		return append(o, g.littleTalk(npc)...) // words, not conversations, yet (infant_play.go)
 	}

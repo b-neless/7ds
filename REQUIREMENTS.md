@@ -6,9 +6,9 @@ Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in t
 
 Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
 
-Totals: Done 501, Ongoing 4, Open 2105, Partial 1596.
+Totals: Done 515, Ongoing 4, Open 2094, Partial 1593.
 
-By level: Designed 2105, Partially implemented 1600, Functional 185, Tested 316.
+By level: Designed 2094, Partially implemented 1597, Functional 185, Tested 330.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4813,7 +4813,7 @@ By level: Designed 2105, Partially implemented 1600, Functional 185, Tested 316.
 | BIRTH | 90. Multilingual childhood | Partial | Partially implemented | Only the common tongue is learnt by hearing so far |
 | BIRTH | 91. Language reflects individual experience | Done | Functional | The words you know are the ones you heard (Practice heard:) |
 | BIRTH | 92. Reading and writing are learned skills | Done | Tested | Reading and journals need letters learnt at lessons, about twenty-five mornings (TestLettersAreLearned) |
-| BIRTH | 93. Learning through questions | Open | Designed | Not yet |
+| BIRTH | 93. Learning through questions | Done | Tested | A child with sentences can ask who someone is (and is told their name) or what something is: the nearest animal goes in the bestiary, the nearest building in the codex, answered by what the person knows (TestChildAsksAndRemembers) |
 | | **VOLUME X — THE WORLD IS DISCOVERED, NOT GIVEN** | | | |
 | BIRTH | 94. No fully revealed map at birth | Done | Tested | A newborn knows almost none of the map; what you see is added (TestAnotherLifeIsABirth) |
 | BIRTH | 95. Home familiarity | Partial | Partially implemented | The home is what you see first and most; no separate home familiarity |
@@ -4848,14 +4848,14 @@ By level: Designed 2105, Partially implemented 1600, Functional 185, Tested 316.
 | BIRTH | 122. Home changes | Open | Designed | Not yet |
 | | **VOLUME XIII — EDUCATION AND GROWING INDEPENDENCE** | | | |
 | BIRTH | 123. Education depends on circumstances | Partial | Partially implemented | The schoolroom lessons; not dependent on the family yet |
-| BIRTH | 124. School attendance is genuine | Partial | Partially implemented | Lessons are a morning that passes with a summary, not a walked school day |
-| BIRTH | 125. Parents organise education | Open | Designed | Not yet |
+| BIRTH | 124. School attendance is genuine | Done | Tested | On working mornings a child born in the world who is actually in the room with the teacher, eight till eleven, learns minute by minute: letters, a tongue the teacher knows, a little arcana. It counts as being there, and the children beside them become friends. Sitting out the morning with time passing is still possible (TestSchooling) |
+| BIRTH | 125. Parents organise education | Done | Tested | Parents see to lessons. On working mornings a parent who is up and free walks a child under nine to the schoolroom and tells an older one to go; a strict parent hears if lessons were skipped (TestSchooling) |
 | BIRTH | 126. Different subjects | Partial | Partially implemented | Letters, a tongue and some arcana at lessons |
 | BIRTH | 127. Teachers possess actual knowledge | Partial | Partially implemented | The teacher teaches tongues she knows |
 | BIRTH | 128. Apprenticeships | Partial | Partially implemented | Existing apprenticeships and guild terms (LEGACY) |
-| BIRTH | 129. Asking for permission | Open | Designed | Not yet |
+| BIRTH | 129. Asking for permission | Done | Tested | A child can ask a parent whether they may go to a friend's, the river, the market, the woods or another town. The parent weighs distance from home, danger (deep water for a non-swimmer, wolves), age, whether the child knows the way, a friend's company, unfinished chores, the hour, the weather and recent behaviour, tipped by their own nature (TestAskingAndAmbitions) |
 | BIRTH | 130. Gradual autonomy | Done | Tested | A growing body does only what it is old enough for, refused where it is tried: fighting, jumping, running, swimming the deep river, riding, climbing, building, opening heavy lids, whistling for a horse. Time-menu routines too (TestAGrowingBody, TestABabysTime) |
-| BIRTH | 131. Teenage ambitions | Open | Designed | Not yet |
+| BIRTH | 131. Teenage ambitions | Done | Tested | From about twelve, what a child spends their days on turns into something they would like to be. It is reconsidered each season, parents react, and it is settled when they come of age (TestAskingAndAmbitions) |
 | BIRTH | 132. Independence is not a reset | Done | Functional | One continuous life: growing up keeps everything |
 | | **VOLUME XIV — MAGICAL POTENTIAL MUST BE DISCOVERED** | | | |
 | BIRTH | 133. Never reveal innate magic at character creation | Done | Tested | Nothing about magic is chosen or shown at the start (TestBornIntoTheWorld, TestMagicIsFoundNotGiven) |
@@ -4914,10 +4914,10 @@ By level: Designed 2105, Partially implemented 1600, Functional 185, Tested 316.
 | BIRTH | 181. Attachment develops through care | Done | Functional | Familiarity grows through care |
 | BIRTH | 182. Early memory limitations | Done | Tested | Childhood memories are kept in the journal. Those from before about three survive only as a feeling (TestFamilyTime) |
 | BIRTH | 183. Parents remember more than the baby | Done | Functional | Parents remember milestones, games, outings and assessments they shared |
-| BIRTH | 184. Family stories | Open | Designed | Not yet |
+| BIRTH | 184. Family stories | Done | Tested | A parent telling a story sometimes tells a true one from the chronicle: something they or the grandparents did (TestChildAsksAndRemembers) |
 | BIRTH | 185. Childhood sentimental possessions | Partial | Partially implemented | Toys given and kept stay with you as ordinary belongings. Nothing yet marks them as keepsakes |
 | BIRTH | 186. Remembering childhood friends | Partial | Partially implemented | Childhood friends are ordinary friendships |
-| BIRTH | 187. Returning to childhood locations | Open | Designed | Not yet |
+| BIRTH | 187. Returning to childhood locations | Done | Tested | Childhood memories keep where they happened. A grown-up coming back there years later remembers it, once (TestChildAsksAndRemembers) |
 | BIRTH | 188. Becoming a parent later | Partial | Partially implemented | A grown life can marry and have children in the existing ways |
 | | **VOLUME XX — DEATH AND BEGINNING ANOTHER LIFE** | | | |
 | BIRTH | 189. One continuous identity per lifetime | Done | Functional | One identity for the whole life |
@@ -4941,11 +4941,11 @@ By level: Designed 2105, Partially implemented 1600, Functional 185, Tested 316.
 | BIRTH | 206. Existing save compatibility | Done | Functional | Older saves have no birth minute and load as before |
 | BIRTH | 207. Remove conflicting code paths | Done | Functional | The hero creation screen is reachable only through SIN; ordinary new games and new lives go through birth |
 | | **VOLUME XXII — SIN INSPECTION AND DEVELOPMENT TOOLS** | | | |
-| BIRTH | 208. Newborn and child inspection | Partial | Partially implemented | The infant HUD and sheet; no SIN child inspector yet |
-| BIRTH | 209. Family inspection | Open | Designed | Not yet |
-| BIRTH | 210. Caregiving debug information | Open | Designed | Not yet |
-| BIRTH | 211. Development inspection | Open | Designed | Not yet |
-| BIRTH | 212. Population childhood statistics | Open | Designed | Not yet |
+| BIRTH | 208. Newborn and child inspection | Done | Tested | SIN /child shows a newborn or child: stage, abilities and when the rest come, developmental pace, care, words and hidden magic (TestSinSeesChildhood) |
+| BIRTH | 209. Family inspection | Done | Tested | SIN /household shows parents, grandparents, siblings, home and cradle; /family now also shows a born life's family line (TestSinSeesChildhood) |
+| BIRTH | 210. Caregiving debug information | Done | Tested | SIN /care shows every baby: where they are, their needs, crying, who is coming, and each carer's practice (TestSinSeesChildhood) |
+| BIRTH | 211. Development inspection | Done | Tested | SIN /child shows the abilities to come and when, the pace, words and letters (TestSinSeesChildhood) |
+| BIRTH | 212. Population childhood statistics | Done | Tested | SIN /childhood shows the valley's children by age band, those cared for, orphaned and of school age, and the births and infant deaths on record (TestSinSeesChildhood) |
 | | **VOLUME XXIII — MANDATORY ACCEPTANCE TESTS** | | | |
 | BIRTH | 213. New-game interface test | Done | Tested | TestNewGameAsksOnlyAboutTheWorld |
 | BIRTH | 214. Literal birth test | Done | Tested | TestBornIntoTheWorld |
@@ -4963,7 +4963,7 @@ By level: Designed 2105, Partially implemented 1600, Functional 185, Tested 316.
 | BIRTH | 226. Distant parenting test | Partial | Partially implemented | A villager's baby has care (TestBabiesAreCaredFor); distant care untested |
 | BIRTH | 227. Physical progression test | Done | Tested | TestAGrowingBody |
 | BIRTH | 228. Language development test | Done | Tested | TestABabyLearnsByHearing |
-| BIRTH | 229. Schooling test | Open | Designed | Not yet |
+| BIRTH | 229. Schooling test | Done | Tested | TestSchooling |
 | BIRTH | 230. Family outing test | Done | Tested | TestFamilyOuting |
 | BIRTH | 231. Travelling prodigy family test | Open | Designed | Not yet |
 | BIRTH | 232. Ordinary happy childhood test | Partial | Partially implemented | Toys, play with parents, birthdays and outings are tested (TestFamilyTime, TestFamilyOuting). A whole childhood is not yet run end to end |
@@ -4995,7 +4995,7 @@ By level: Designed 2105, Partially implemented 1600, Functional 185, Tested 316.
 | CAMERA | 4. Stable environmental geometry | Done | Tested | Shimmer against a 2560x1440 reference fell from 7.05 to 1.35 grey levels over paving, floorboards, stone walls, roofs, fences, trees and grass, panned slow and fast in eight directions (TestCameraShimmer) |
 | CAMERA | 5. Stable texture sampling | Done | Tested | Sharp anti-aliased texel sampling: each texel keeps its exact colour inside and blends with its neighbour only over one pixel at the boundary. No mipmaps are needed because texels never shrink below a pixel at 640x360 or above; where they would, the sampler blends evenly. Supersampling is offered as Fine and Finest (TestCameraShimmer) |
 | CAMERA | 6. Main menu camera | Done | Tested | The title camera drifts along a continuous eased path and every frame shows its true position for that moment (TestFramesShowTheirMoment) |
-| CAMERA | 7. Gameplay camera | Partial | Partially implemented | Every mode uses the same camera, follow (tightened to about an eighth of a second) and interpolation. Walking and running are recorded and measured. Riding, sailing, climbing, being carried, following someone and SIN observation share that code but are not measured one by one |
+| CAMERA | 7. Gameplay camera | Done | Tested | Every mode uses the same camera, follow (tightened to about an eighth of a second) and interpolation. Walking, running, diagonals, horseback, being carried as a baby and following someone (SIN observation) were each measured at 75 Hz: frame-to-frame unevenness fell from 49% to 4%. Sailing and climbing use the same code (TestCameraFollowsEveryWay) |
 | CAMERA | 8. Separate sprite animation from physical movement | Done | Tested | Walk cycles keep their few frames while positions are interpolated every frame (TestSpritesMoveSmoothly, TestFramesShowTheirMoment) |
 | CAMERA | 9. Consistent positioning | Done | Functional | Characters, blob shadows, held items, carried children, mounts, particles and birds all go through one projection, are rounded only at the physical pixel, and are drawn from the same interpolated moment. Name tags and speech bubbles sit on the screen layer at its pixels |
 | CAMERA | 10. Performance and renderer evaluation | Done | Tested | Profiled. Draws run in parallel bands across cores, with exact row spans and stepped attributes. Update plus render takes 8.2 ms at 640x360 on two cores (TestFrameBudget), so a GPU renderer was not needed and the program stays a single offline exe. The Windows self-test reports render cost at every resolution and the frame pacing on that machine |

@@ -29,6 +29,8 @@ Not causes: the camera's coordinates were already unrounded floats, and the wind
 
 **Cost of drawing the world** (the square; Linux container, two cores, parallel bands): 320x180 about 2 ms, 640x360 about 6 to 8 ms, 960x540 about 18 to 22 ms, 1280x720 about 18 to 25 ms. 1920x1080 measured 70 to 95 ms, too slow for software. Update plus render at the default is 8.2 ms in the tavern at night and 6.9 ms in a storm (`TestFrameBudget`). The Windows self-test prints the same figures, and the frame pacing, for the machine it runs on.
 
+**On Windows** (the build's self-test, a hosted Windows VM without a graphics card): world render 1.6 ms at 320x180, 5.1 ms at 640x360, 15.3 ms at 960x540 and 18.5 ms at 1280x720. Frame pacing on that VM measured 22.5 ms mean, 7.8 ms deviation, worst 33.8 ms, because its desktop composition isn't a real 60 Hz display. The figure that matters is from your own machine: turn on Show FPS and it shows the mean, spread and worst frame live.
+
 **Recording.** `TestRecordCameraComparison` records 12 seconds at 60 fps, before above and now below, on a 60 Hz display with timing wobble: the title camera drifting, then walking and running across the square.
 
 ## Lifetime pacing (BIRTH §40)
@@ -342,6 +344,11 @@ Visual checks come from scripted screenshots of the 3D renderer (measured at abo
 | Not put up by a near stranger or at midday; a friend lays a pallet and asks how you sleep, moves it by the fire when told, through a save; a night as you like it rests you fully, woken at first light through the real sleep menu; a hot sleeper by the fire sleeps badly | `TestStayingTheNight` | **Passed** |
 | A friend lends the cloak off their back and goes without until it's back (handed back while you wear it); a hood you lend is worn and returned | `TestLendingClothes` | **Passed** |
 | Hiring Gil's horse: the fee, whose it is and until when, riding it, through a save, returned only where he can see it, free to a friend, minded when kept too long | `TestBorrowingAHorse` | **Passed** |
+| The camera in every mode: walking, running, diagonally, on horseback, observing someone and carried as a baby, at 75 Hz with timing wobble. Frame-to-frame unevenness fell from 49% to 4% in each | `TestCameraFollowsEveryWay` | **Passed** |
+| Asking and ambitions: a ten-year-old may play at a friend's by day but not go to another town alone, nor out at dusk after skipping lessons; asking through talk is recorded; at twelve, years of fishing make them want to be a fisher | `TestAskingAndAmbitions` | **Passed** |
+| Lessons attended: on a working morning a parent walks a six-year-old to lessons; in the room with the teacher the child learns minute by minute and counts as present | `TestSchooling` | **Passed** |
+| SIN sees childhood: /child, /household, /family, /care and /childhood show a newborn's stage, abilities to come, care and hidden magic, their family and home, every baby's carers, and the valley's children by age | `TestSinSeesChildhood` | **Passed** |
+| A child asks and remembers: a four-year-old asks a stranger's name and learns it, and asks what something is and is told; a parent's story can be a true one from the chronicle; a grown-up back where a childhood memory happened remembers it, but not from across the square | `TestChildAsksAndRemembers` | **Passed** |
 | A growing body: at three, no fighting, riding, climbing, swimming the deep river or tools. An attack key does nothing, a tree and a horse refuse, the deep river stops you, and talk is words, not conversation. By nine it has all come | `TestAGrowingBody` | **Passed** |
 | Family time: every toy can be made and bought; playing with one is remembered; a parent's story, once accepted, really happens and leaves a memory and closeness; a parent with coin gives a birthday toy and the birthday is remembered; memories from before three come back only as a feeling | `TestFamilyTime` | **Passed** |
 | Outings: a baby is carried. A six-year-old walks to the river and back, is lent a rod there, hands it back, and remembers the day. A child who runs off is gone back for, and the outing is called off | `TestFamilyOuting` | **Passed** |

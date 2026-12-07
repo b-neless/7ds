@@ -441,6 +441,9 @@ func (w *World) Step(dt float64) {
 		w.cuddleTick()
 		w.careTick() // little ones' needs, crying and who comes (infancy.go)
 		w.outingTick()
+		w.rememberPlaceTick()
+		w.schoolRun()
+		w.lessonTick()
 		w.hearingTick()
 		if int(w.Clock)%10 == 0 {
 			w.minderCheck()

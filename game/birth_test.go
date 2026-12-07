@@ -743,3 +743,243 @@ func TestFamilyOuting(t *testing.T) {
 		t.Fatalf("a child who won't come: fetched %v, outing still on %v", fetched, w.Outing != nil)
 	}
 }
+
+// SIN can see childhood whole (BIRTH §208-212): a child's stage,
+// abilities and when the rest will come, their care and hidden magic; a
+// family; every baby's carers; the valley's children in numbers. None of
+// it shows in ordinary play.
+func TestSinSeesChildhood(t *testing.T) {
+	g := bornGame(t, 777)
+	w := g.W
+	p := w.Player
+	mo := w.actorByID(p.P.Parents[0])
+	for cmd, want := range map[string][]string{
+		"child me":                    {"newborn", "Not yet:", "walk at about", "Care:", "[hidden] magic"},
+		"household me":                {"Parent: " + mo.Name, "Home:"},
+		"family me":                   {"parent: " + mo.Name},
+		"care":                        {p.Name, "carer"},
+		"childhood":                   {"Children in the valley", "under 1", "Births on record"},
+		"child " + firstName(mo.Name): {"[hidden] magic"},
+	} {
+		out, err := g.SinExec(cmd)
+		if err != nil {
+			t.Fatalf("/%s: %v", cmd, err)
+		}
+		for _, s := range want {
+			if !strings.Contains(out, s) {
+				t.Fatalf("/%s doesn't show %q:\n%s", cmd, s, out)
+			}
+		}
+	}
+}
+
+// A child asks (BIRTH §93), hears true family stories (§184), and as a
+// grown-up comes back to where a childhood memory happened (§187).
+func TestChildAsksAndRemembers(t *testing.T) {
+	g := bornGame(t, 777)
+	w := g.W
+	p := w.Player
+	if p.CarriedBy != nil {
+		p.CarriedBy.CarryingActor = nil
+		p.CarriedBy, p.Cuddled = nil, false
+	}
+	p.P.BornAt -= 4 * DaysPerYear * 1440 * growScale(p)
+	p.P.Langs[common] = 0.5
+	// someone they don't know yet
+	var stranger *Actor
+	for _, a := range w.Actors {
+		if a.NPC != nil && !a.NPC.Dead && !a.Removed && a.Map == w.Over && !hasStr(w.devOf(p).Words, firstName(a.Name)) && !w.isParentOf(a, p) && w.AgeOf(a) > 20 {
+			stranger = a
+			break
+		}
+	}
+	if stranger == nil {
+		t.Fatal("nobody unknown in the valley")
+	}
+	w.Teleport(p, w.Over, stranger.X+TS, stranger.Y)
+	stranger.Sleeping = false
+	var who, what *wheelOpt
+	opts := g.talkOptions(stranger)
+	for i := range opts {
+		switch opts[i].label {
+		case "Who are you?":
+			who = &opts[i]
+		case "What's that?":
+			what = &opts[i]
+		}
+	}
+	if who == nil || what == nil {
+		t.Fatal("a four-year-old with words can't ask")
+	}
+	who.fn()
+	if !w.knowsName(p, stranger) {
+		t.Fatal("being told a name didn't teach it")
+	}
+	if ans := what.fn(); !strings.HasPrefix(ans, "That") && !strings.Contains(ans, "That's") {
+		t.Fatalf("no answer: %q", ans)
+	}
+	// a true family story
+	par := w.actorByID(p.P.Parents[0])
+	w.ChronicleKind(HGeneral, 1, par.Name+" won the bread contest at the Harvest Fair.", par.ID)
+	if fs := w.familyStory(par); !strings.Contains(fs, "This really happened") {
+		t.Fatalf("no true family story: %q", fs)
+	}
+	// grown, back where it happened
+	w.rememberChildhood(p, par.ID, "skimmed stones with")
+	d := w.devOf(p)
+	m := &d.Memories[len(d.Memories)-1]
+	m.Day -= 5 * DaysPerYear
+	x, y := m.X, m.Y
+	p.P.BornAt -= 20 * DaysPerYear * 1440 * growScale(p)
+	p.P.Age = w.ageYears(p)
+	w.Teleport(p, w.Over, x+TS*6, y)
+	w.rememberPlaceTick()
+	if m.Recalled {
+		t.Fatal("remembered from too far away")
+	}
+	w.Teleport(p, w.Over, x+TS, y)
+	w.rememberPlaceTick()
+	if !m.Recalled {
+		t.Fatal("coming back to the place brought nothing back")
+	}
+}
+
+// Lessons, really attended (BIRTH §123-126, §229): on a working morning a
+// parent walks a six-year-old to lessons; in the room with the teacher the
+// child learns minute by minute and counts as present; the morning's
+// friends are made.
+func TestSchooling(t *testing.T) {
+	g := bornGame(t, 777)
+	w := g.W
+	p := w.Player
+	if p.CarriedBy != nil {
+		p.CarriedBy.CarryingActor = nil
+		p.CarriedBy, p.Cuddled = nil, false
+	}
+	p.P.BornAt -= 6 * DaysPerYear * 1440 * growScale(p)
+	// the next working morning, just before half past seven
+	for w.IsRestDay() || w.Hour() >= 7.3 {
+		runMinutes(w, 30)
+	}
+	for w.Hour() < 7.3 {
+		w.Step(tick)
+	}
+	home := w.homeOfParents(p)
+	dx, dy := home.DoorTile(0)
+	x, y := tileCenter(dx, dy+1)
+	w.Teleport(p, w.Over, x, y)
+	w.LyingIn = nil // (the years were skipped by hand: the mother is long up)
+	for _, par := range w.playerParents() {
+		par.Sleeping = false
+		par.NPC.Act = nil
+		w.Teleport(par, w.Over, x+TS, y)
+	}
+	for w.Hour() < 7.55 {
+		w.Step(tick)
+	}
+	// (this family keeps late hours: wake one, as a parent with a school
+	// child would be)
+	p.P.SchoolRunDay = 0
+	for _, par := range w.playerParents() {
+		par.Sleeping = false
+		par.NPC.Act = nil
+	}
+	w.schoolRun()
+	walking := false
+	for _, par := range w.playerParents() {
+		walking = walking || par.NPC.Act != nil && strings.Contains(par.NPC.Act.Label, "to lessons")
+	}
+	if !walking {
+		t.Fatal("nobody walked the six-year-old to lessons")
+	}
+	// in the room with the teacher, through the morning
+	teacher, school := w.teacher()
+	for w.Hour() < 8.2 {
+		w.Step(tick)
+	}
+	tx, ty := tileCenter(school.X+school.W/2, school.Y+school.H/2)
+	w.Teleport(teacher, school.Map, tx, ty)
+	teacher.NPC.Act = nil
+	w.Teleport(p, school.Map, tx+TS, ty)
+	l0 := w.devOf(p).Letters
+	for i := 0; i < 90; i++ {
+		w.Teleport(teacher, school.Map, tx, ty) // keep her at the front
+		w.lessonTick()
+		w.Clock++
+	}
+	if w.devOf(p).Letters <= l0 || p.P.SchoolDay != w.dayIndex()+1 {
+		t.Fatal("sitting through the lesson taught nothing, or didn't count")
+	}
+}
+
+// Asking (BIRTH §129, §130) and growing ambitions (§131): a parent weighs
+// where, how far, how dangerous, the hour and the child's behaviour, so
+// playing at a friend's by day is not the same as going to another town
+// or out after dark; and a child's pastimes turn into something they'd
+// like to be.
+func TestAskingAndAmbitions(t *testing.T) {
+	g := bornGame(t, 777)
+	w := g.W
+	p := w.Player
+	if p.CarriedBy != nil {
+		p.CarriedBy.CarryingActor = nil
+		p.CarriedBy, p.Cuddled = nil, false
+	}
+	p.P.BornAt -= 10 * DaysPerYear * 1440 * growScale(p)
+	p.P.Langs[common] = 0.8
+	par := w.actorByID(p.P.Parents[0])
+	// a friend
+	var friend *Actor
+	for _, a := range w.Actors {
+		if a.NPC != nil && !a.NPC.Dead && !a.Removed && w.isChildNPC(a) && a.NPC.Home != nil {
+			friend = a
+			break
+		}
+	}
+	if friend == nil {
+		t.Skip("no children in this valley")
+	}
+	friend.NPC.R(p.ID).Fam = 60
+	places := map[string]askPlace{}
+	for _, pl := range w.askPlaces(p) {
+		places[pl.key] = pl
+	}
+	for w.IsNight() || w.Hour() < 9 || w.Hour() > 15 {
+		runMinutes(w, 30)
+	}
+	w.SetWeather(WClear)
+	if ok, why := w.mayGo(par, p, places["town"]); ok {
+		t.Fatalf("a ten-year-old let go to another town alone: %q", why)
+	}
+	okDay, whyDay := w.mayGo(par, p, places["friend"])
+	if !okDay {
+		t.Fatalf("a ten-year-old can't play at a friend's by day: %q", whyDay)
+	}
+	// the same ask after skipping lessons, at dusk
+	p.P.TruantDay = w.dayIndex()
+	for w.Hour() < 19.5 {
+		w.Step(tick)
+	}
+	if ok, why := w.mayGo(par, p, places["friend"]); ok {
+		t.Fatalf("let out at dusk the day lessons were skipped: %q", why)
+	}
+	// asking through talk works and is remembered
+	opts := w.askOptions(par)
+	if len(opts) == 0 || !strings.HasPrefix(opts[0].label, "Can I go") {
+		t.Fatal("a child can't ask their parent")
+	}
+	opts[0].fn()
+	if len(p.P.Asked) == 0 {
+		t.Fatal("the asking left no record")
+	}
+	// twelve, and all that fishing
+	p.P.BornAt -= 2 * DaysPerYear * 1440 * growScale(p)
+	p.P.Hobbies = map[string]float64{"fishing": 9, "books": 3}
+	for w.dayIndex()%DaysPerSeason != 0 {
+		runMinutes(w, 1440)
+	}
+	w.teenAmbition()
+	if p.P.Ambition != "fisher" {
+		t.Fatalf("all that fishing came to nothing: ambition %q", p.P.Ambition)
+	}
+}

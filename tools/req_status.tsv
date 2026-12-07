@@ -92,7 +92,7 @@ BIRTH	^89\.	Done	Before a child can hold a conversation, talking to someone offe
 BIRTH	^90\.	Partial	Only the common tongue is learnt by hearing so far
 BIRTH	^91\.	Done	The words you know are the ones you heard (Practice heard:)
 BIRTH	^92\.	Done	Reading and journals need letters learnt at lessons, about twenty-five mornings (TestLettersAreLearned)
-BIRTH	^93\.	Open	Not yet
+BIRTH	^93\.	Done	A child with sentences can ask who someone is (and is told their name) or what something is: the nearest animal goes in the bestiary, the nearest building in the codex, answered by what the person knows (TestChildAsksAndRemembers)
 BIRTH	^94\.	Done	A newborn knows almost none of the map; what you see is added (TestAnotherLifeIsABirth)
 BIRTH	^95\.	Partial	The home is what you see first and most; no separate home familiarity
 BIRTH	^96\.	Partial	Seen as it happens when you are carried out; no special first-outing moment
@@ -123,14 +123,14 @@ BIRTH	^120\.	Done	The same care reaches villagers' babies as you (TestBabiesAreC
 BIRTH	^121\.	Partial	The existing grief system applies to any death; nothing particular to childhood
 BIRTH	^122\.	Open	Not yet
 BIRTH	^123\.	Partial	The schoolroom lessons; not dependent on the family yet
-BIRTH	^124\.	Partial	Lessons are a morning that passes with a summary, not a walked school day
-BIRTH	^125\.	Open	Not yet
+BIRTH	^124\.	Done	On working mornings a child born in the world who is actually in the room with the teacher, eight till eleven, learns minute by minute: letters, a tongue the teacher knows, a little arcana. It counts as being there, and the children beside them become friends. Sitting out the morning with time passing is still possible (TestSchooling)
+BIRTH	^125\.	Done	Parents see to lessons. On working mornings a parent who is up and free walks a child under nine to the schoolroom and tells an older one to go; a strict parent hears if lessons were skipped (TestSchooling)
 BIRTH	^126\.	Partial	Letters, a tongue and some arcana at lessons
 BIRTH	^127\.	Partial	The teacher teaches tongues she knows
 BIRTH	^128\.	Partial	Existing apprenticeships and guild terms (LEGACY)
-BIRTH	^129\.	Open	Not yet
+BIRTH	^129\.	Done	A child can ask a parent whether they may go to a friend's, the river, the market, the woods or another town. The parent weighs distance from home, danger (deep water for a non-swimmer, wolves), age, whether the child knows the way, a friend's company, unfinished chores, the hour, the weather and recent behaviour, tipped by their own nature (TestAskingAndAmbitions)
 BIRTH	^130\.	Done	A growing body does only what it is old enough for, refused where it is tried: fighting, jumping, running, swimming the deep river, riding, climbing, building, opening heavy lids, whistling for a horse. Time-menu routines too (TestAGrowingBody, TestABabysTime)
-BIRTH	^131\.	Open	Not yet
+BIRTH	^131\.	Done	From about twelve, what a child spends their days on turns into something they would like to be. It is reconsidered each season, parents react, and it is settled when they come of age (TestAskingAndAmbitions)
 BIRTH	^132\.	Done	One continuous life: growing up keeps everything
 BIRTH	^133\.	Done	Nothing about magic is chosen or shown at the start (TestBornIntoTheWorld, TestMagicIsFoundNotGiven)
 BIRTH	^134\.	Done	Potential and thread inherited from the parents' magic, often none (life.go Birth, bindNewborn)
@@ -183,10 +183,10 @@ BIRTH	^180\.	Done	A baby left without food weakens; there is no protection beyon
 BIRTH	^181\.	Done	Familiarity grows through care
 BIRTH	^182\.	Done	Childhood memories are kept in the journal. Those from before about three survive only as a feeling (TestFamilyTime)
 BIRTH	^183\.	Done	Parents remember milestones, games, outings and assessments they shared
-BIRTH	^184\.	Open	Not yet
+BIRTH	^184\.	Done	A parent telling a story sometimes tells a true one from the chronicle: something they or the grandparents did (TestChildAsksAndRemembers)
 BIRTH	^185\.	Partial	Toys given and kept stay with you as ordinary belongings. Nothing yet marks them as keepsakes
 BIRTH	^186\.	Partial	Childhood friends are ordinary friendships
-BIRTH	^187\.	Open	Not yet
+BIRTH	^187\.	Done	Childhood memories keep where they happened. A grown-up coming back there years later remembers it, once (TestChildAsksAndRemembers)
 BIRTH	^188\.	Partial	A grown life can marry and have children in the existing ways
 BIRTH	^189\.	Done	One identity for the whole life
 BIRTH	^190\.	Done	Death leaves the world and its people as they are (TestAnotherLifeIsABirth)
@@ -207,11 +207,11 @@ BIRTH	^204\.	Done	Birth time, care, development and carrying survive saving and 
 BIRTH	^205\.	Partial	Rewind is a SIN tool; infancy state saves with the rest
 BIRTH	^206\.	Done	Older saves have no birth minute and load as before
 BIRTH	^207\.	Done	The hero creation screen is reachable only through SIN; ordinary new games and new lives go through birth
-BIRTH	^208\.	Partial	The infant HUD and sheet; no SIN child inspector yet
-BIRTH	^209\.	Open	Not yet
-BIRTH	^210\.	Open	Not yet
-BIRTH	^211\.	Open	Not yet
-BIRTH	^212\.	Open	Not yet
+BIRTH	^208\.	Done	SIN /child shows a newborn or child: stage, abilities and when the rest come, developmental pace, care, words and hidden magic (TestSinSeesChildhood)
+BIRTH	^209\.	Done	SIN /household shows parents, grandparents, siblings, home and cradle; /family now also shows a born life's family line (TestSinSeesChildhood)
+BIRTH	^210\.	Done	SIN /care shows every baby: where they are, their needs, crying, who is coming, and each carer's practice (TestSinSeesChildhood)
+BIRTH	^211\.	Done	SIN /child shows the abilities to come and when, the pace, words and letters (TestSinSeesChildhood)
+BIRTH	^212\.	Done	SIN /childhood shows the valley's children by age band, those cared for, orphaned and of school age, and the births and infant deaths on record (TestSinSeesChildhood)
 BIRTH	^213\.	Done	TestNewGameAsksOnlyAboutTheWorld
 BIRTH	^214\.	Done	TestBornIntoTheWorld
 BIRTH	^215\.	Done	TestBornIntoTheWorld
@@ -228,7 +228,7 @@ BIRTH	^225\.	Open	Not yet
 BIRTH	^226\.	Partial	A villager's baby has care (TestBabiesAreCaredFor); distant care untested
 BIRTH	^227\.	Done	TestAGrowingBody
 BIRTH	^228\.	Done	TestABabyLearnsByHearing
-BIRTH	^229\.	Open	Not yet
+BIRTH	^229\.	Done	TestSchooling
 BIRTH	^230\.	Done	TestFamilyOuting
 BIRTH	^231\.	Open	Not yet
 BIRTH	^232\.	Partial	Toys, play with parents, birthdays and outings are tested (TestFamilyTime, TestFamilyOuting). A whole childhood is not yet run end to end
@@ -252,7 +252,7 @@ CAMERA	^3\.	Done	Camera and object positions stay unrounded through projection. 
 CAMERA	^4\.	Done	Shimmer against a 2560x1440 reference fell from 7.05 to 1.35 grey levels over paving, floorboards, stone walls, roofs, fences, trees and grass, panned slow and fast in eight directions (TestCameraShimmer)
 CAMERA	^5\.	Done	Sharp anti-aliased texel sampling: each texel keeps its exact colour inside and blends with its neighbour only over one pixel at the boundary. No mipmaps are needed because texels never shrink below a pixel at 640x360 or above; where they would, the sampler blends evenly. Supersampling is offered as Fine and Finest (TestCameraShimmer)
 CAMERA	^6\.	Done	The title camera drifts along a continuous eased path and every frame shows its true position for that moment (TestFramesShowTheirMoment)
-CAMERA	^7\.	Partial	Every mode uses the same camera, follow (tightened to about an eighth of a second) and interpolation. Walking and running are recorded and measured. Riding, sailing, climbing, being carried, following someone and SIN observation share that code but are not measured one by one
+CAMERA	^7\.	Done	Every mode uses the same camera, follow (tightened to about an eighth of a second) and interpolation. Walking, running, diagonals, horseback, being carried as a baby and following someone (SIN observation) were each measured at 75 Hz: frame-to-frame unevenness fell from 49% to 4%. Sailing and climbing use the same code (TestCameraFollowsEveryWay)
 CAMERA	^8\.	Done	Walk cycles keep their few frames while positions are interpolated every frame (TestSpritesMoveSmoothly, TestFramesShowTheirMoment)
 CAMERA	^9\.	Done	Characters, blob shadows, held items, carried children, mounts, particles and birds all go through one projection, are rounded only at the physical pixel, and are drawn from the same interpolated moment. Name tags and speech bubbles sit on the screen layer at its pixels
 CAMERA	^10\.	Done	Profiled. Draws run in parallel bands across cores, with exact row spans and stepped attributes. Update plus render takes 8.2 ms at 640x360 on two cores (TestFrameBudget), so a GPU renderer was not needed and the program stays a single offline exe. The Windows self-test reports render cost at every resolution and the frame pacing on that machine

@@ -1022,6 +1022,16 @@ func (w *World) personRec(id int) (name string, parents [2]int, children []int, 
 	if a := w.actorByID(id); a != nil && a.NPC != nil {
 		return a.Name, a.NPC.Parents, a.NPC.Children, true
 	}
+	if p := w.Player; p != nil && p.ID == id && p.P != nil && bornInWorld(p) {
+		// a life born in the world: its parents, and any children since
+		var kids []int
+		for _, a := range w.Actors {
+			if a.NPC != nil && (a.NPC.Parents[0] == id || a.NPC.Parents[1] == id) {
+				kids = append(kids, a.ID)
+			}
+		}
+		return p.Name, p.P.Parents, kids, true
+	}
 	if r := w.Lineage[id]; r != nil {
 		return r.Name, r.Parents, r.Children, true
 	}

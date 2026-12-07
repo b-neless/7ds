@@ -297,3 +297,113 @@ func TestFramesShowTheirMoment(t *testing.T) {
 		}
 	}
 }
+
+// Every way the camera moves is as even (CAMERA §7): walking, running,
+// on the diagonal, on horseback, carried as a baby in someone's arms, and
+// following someone else (as SIN's observation does). On a 75 Hz display
+// with timing wobble, how unevenly the view moves from frame to frame,
+// before (frames showing the latest tick) and now.
+func TestCameraFollowsEveryWay(t *testing.T) {
+	type mode struct {
+		name  string
+		setup func(t *testing.T) *Game
+		hold  []e.Action
+	}
+	walker := func(t *testing.T) *Game {
+		g := newTestGame(t)
+		w := g.W
+		x, y := tileCenter(50, 44)
+		w.Teleport(w.Player, w.Over, x, y)
+		return g
+	}
+	modes := []mode{
+		{"walking", walker, []e.Action{e.ARight}},
+		{"running", walker, []e.Action{e.ARight, e.ARun}},
+		{"diagonally", walker, []e.Action{e.ARight, e.ADown}},
+		{"on horseback", func(t *testing.T) *Game {
+			g := walker(t)
+			w := g.W
+			p := w.Player
+			p.Coins = horsePrice
+			w.BuyHorse(w.ByName["Gil Barrow"])
+			h := w.myHorse()
+			h.X, h.Y = p.X+20, p.Y
+			if msg := w.Mount(p, h); msg != "" {
+				t.Fatalf("couldn't mount: %q", msg)
+			}
+			return g
+		}, []e.Action{e.ARight}},
+		{"following someone (observing)", func(t *testing.T) *Game {
+			g := walker(t)
+			w := g.W
+			npc := w.ByName["Gil Barrow"]
+			x, y := tileCenter(40, 44)
+			w.Teleport(npc, w.Over, x, y)
+			tx, ty := tileCenter(70, 44)
+			act := newAct(ActWork, "walking", goTo(w.Over, tx, ty))
+			act.Interruptible = false
+			w.SetActivity(npc, act)
+			g.observe = npc
+			return g
+		}, nil},
+		{"carried as a baby", func(t *testing.T) *Game {
+			g := bornGame(t, 777)
+			w := g.W
+			p := w.Player
+			mo := w.actorByID(p.P.Parents[0])
+			x, y := tileCenter(40, 44)
+			w.Teleport(mo, w.Over, x, y)
+			w.takeChild(mo, p)
+			tx, ty := tileCenter(70, 44)
+			act := newAct(ActWork, "walking", goTo(w.Over, tx, ty))
+			act.Interruptible = false
+			w.SetActivity(mo, act)
+			return g
+		}, nil},
+	}
+	for _, m := range modes {
+		run := func(interp bool) float64 {
+			g := m.setup(t)
+			g.UI.reset()
+			for _, a := range m.hold {
+				g.In.SetAction(a, true)
+			}
+			for i := 0; i < 90; i++ {
+				g.Update() // up to speed
+			}
+			g.Interp = interp
+			step, frame := 1.0/60, 1.0/75
+			acc, prevX, prevD := 0.0, math.NaN(), math.NaN()
+			var dd, d1 float64
+			n := 0
+			for f := 0; f < 150; f++ {
+				acc += frame + 0.0006*math.Sin(float64(f)*1.7)
+				for acc >= step {
+					g.Update()
+					acc -= step
+				}
+				g.RenderAlpha = acc / step
+				x, _ := g.ViewCamera()
+				if !math.IsNaN(prevX) {
+					d := x - prevX
+					if !math.IsNaN(prevD) {
+						dd += math.Abs(d - prevD)
+						d1 += math.Abs(d)
+						n++
+					}
+					prevD = d
+				}
+				prevX = x
+			}
+			if d1 < 1e-6 {
+				t.Fatalf("%s: the camera never moved", m.name)
+			}
+			return dd / d1 // jerk against movement: 0 is perfectly even
+		}
+		before, now := run(false), run(true)
+		t.Logf("%s: unevenness %.0f%% before, %.0f%% now", m.name, before*100, now*100)
+		if now > 0.15 || now > before*0.5 {
+			t.Fatalf("%s: the camera still moves unevenly (%.0f%%)", m.name, now*100)
+		}
+	}
+}

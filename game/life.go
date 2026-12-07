@@ -278,6 +278,7 @@ func (w *World) lifeDay() {
 			p.P.Age = w.ageYears(p) // from the calendar, never a counter of its own
 			w.developDay()
 			w.playerBirthday() // family_time.go
+			w.teenAmbition()
 		} else {
 			p.P.Age += 1.0 / DaysPerYear
 		}
