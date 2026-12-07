@@ -81,6 +81,7 @@ type PlayerSave struct {
 	Inv                 map[ItemID]int
 	Fx                  map[string]*magicFx `json:",omitempty"` // magic at work on you (threads.go)
 	MoveCD              [3]float64          `json:",omitempty"`
+	LawCD               [3]float64          `json:",omitempty"`
 }
 
 type ObjSave struct {
@@ -137,6 +138,7 @@ type SaveData struct {
 	LyingIn                     map[int]int            `json:",omitempty"`
 	Outing                      *Outing                `json:",omitempty"` // outing.go
 	Threads                     *ThreadsState          `json:",omitempty"` // threads_npc.go
+	Laws                        *LawState              `json:",omitempty"` // threads_laws.go
 	Horses                      []HorseSave            `json:",omitempty"`
 	Pets                        []PetSave              `json:",omitempty"`
 	Cases                       []*Case                `json:",omitempty"`
@@ -247,7 +249,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 		place = b.Name
 	}
 	sd.Meta = SaveMeta{Name: p.Name, Day: w.Day(), Time: w.TimeString(), Place: place, Saved: time.Now().Format("2006-01-02 15:04")}
-	sd.Player = PlayerSave{ID: p.ID, Name: p.Name, PD: p.P, Map: p.Map.ID, X: p.X, Y: p.Y, HP: p.HP, St: p.St, MP: p.MP, MaxHP: p.MaxHP, MaxSt: p.MaxSt, MaxMP: p.MaxMP, Coins: p.Coins, Inv: p.Inv.Items, Fx: p.Fx, MoveCD: p.Cb.MoveCD}
+	sd.Player = PlayerSave{ID: p.ID, Name: p.Name, PD: p.P, Map: p.Map.ID, X: p.X, Y: p.Y, HP: p.HP, St: p.St, MP: p.MP, MaxHP: p.MaxHP, MaxSt: p.MaxSt, MaxMP: p.MaxMP, Coins: p.Coins, Inv: p.Inv.Items, Fx: p.Fx, MoveCD: p.Cb.MoveCD, LawCD: p.Cb.LawCD}
 	if w.walkingTown() {
 		// out in a town's streets: kept as being in the town, with where you
 		// stood; the streets are laid out again on loading
@@ -384,6 +386,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Care, sd.CareXP, sd.LyingIn = w.Care, w.CareXP, w.LyingIn
 	sd.Outing = w.Outing
 	sd.Threads = w.Threads
+	sd.Laws = w.LawState
 	sd.RelicState = w.Relics
 	for _, rl := range w.Relics {
 		if rl.Found {
@@ -567,7 +570,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 		p.Map = m
 	}
 	p.X, p.Y, p.HP, p.St, p.MP, p.Coins = ps.X, ps.Y, ps.HP, ps.St, ps.MP, ps.Coins
-	p.Fx, p.Cb.MoveCD = ps.Fx, ps.MoveCD
+	p.Fx, p.Cb.MoveCD, p.Cb.LawCD = ps.Fx, ps.MoveCD, ps.LawCD
 	if ps.MaxHP > 0 {
 		p.MaxHP, p.MaxSt, p.MaxMP = ps.MaxHP, ps.MaxSt, ps.MaxMP
 	}
@@ -731,6 +734,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.Care, w.CareXP, w.LyingIn = sd.Care, sd.CareXP, sd.LyingIn
 	w.Outing = sd.Outing // the parent picks it up again where it was
 	w.Threads = sd.Threads
+	w.LawState = sd.Laws
 	w.settleThreads() // an older save: the Seven Threads settled now, once
 	w.loadHorses(sd.Horses)
 	if sd.PetsSaved {

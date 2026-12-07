@@ -77,18 +77,26 @@ func (w *World) npcMagic(a *Actor, dt float64) {
 	}
 	n.magicT = 0.8 + 0.4*hash01(fmt.Sprintf("mt:%d:%d", a.ID, w.Tick))
 	pw := powerByID[n.Magic.Power]
-	if pw == nil || a.hasFx("nulled") || a.hasFx("silence") {
+	if pw == nil || a.hasFx("nulled") || a.hasFx("silence") || a.hasFx("sealed") {
+		n.magicWhy = "can't: no power, or it's stilled"
 		return
 	}
 	if foe := w.magicFoe(a); foe != nil {
 		w.npcFightMagic(a, pw, foe)
 		return
 	}
-	if w.Clock-n.magicUsed < 60 || a.MP < a.MaxMP*0.3 {
-		return // once an hour at most, and never down to the last of it
+	switch {
+	case w.Clock-n.magicUsed < 60:
+		n.magicWhy = fmt.Sprintf("used it %.0f minutes ago: not again within the hour", w.Clock-n.magicUsed)
+		return
+	case a.MP < a.MaxMP*0.3:
+		n.magicWhy = fmt.Sprintf("reserve %.0f of %.0f: keeping it", a.MP, a.MaxMP)
+		return
 	}
 	if w.npcEverydayMagic(a, pw) {
 		n.magicUsed = w.Clock
+	} else {
+		n.magicWhy = "nothing here their power is good for"
 	}
 }
 
@@ -151,9 +159,11 @@ func (w *World) npcFightMagic(a *Actor, pw *PowerDef, foe *Actor) {
 		}
 	}
 	if best == 0 {
+		a.NPC.magicWhy = fmt.Sprintf("fighting %s: no move ready, in reach or worth it", firstName(foe.Name))
 		return
 	}
 	mv := &pw.Moves[best-1]
+	a.NPC.magicWhy = fmt.Sprintf("fighting %s, %.1f tiles off, health %.0f%%: %s (scored %.1f)", firstName(foe.Name), d, hurt*100, mv.Name, bs)
 	ax, ay := foe.X-a.X, foe.Y-a.Y
 	if mv.Kit == "blink" || mv.Kit == "dash" || mv.Kit == "leap" {
 		ax, ay = -ax, -ay // getting away
@@ -182,6 +192,7 @@ func (w *World) npcEverydayMagic(a *Actor, pw *PowerDef) bool {
 			if words != "" && a.BubbleT <= 0 {
 				a.Say(words, 3)
 			}
+			a.NPC.magicWhy = "used " + mv.Name + " for an everyday need"
 			return true
 		}
 		switch mv.Kit {

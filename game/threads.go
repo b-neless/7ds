@@ -226,9 +226,15 @@ func (a *Actor) hasFx(st string) bool { return a.fx(st) != nil }
 // at a time (taken in a fixed order, so a world plays the same each time).
 func (w *World) fxTick(dt float64) {
 	for _, a := range w.Actors {
+		if a.castWind != nil {
+			w.windTick(a, dt)
+		}
 		for i := range a.Cb.MoveCD {
 			if a.Cb.MoveCD[i] > 0 {
 				a.Cb.MoveCD[i] -= dt
+			}
+			if a.Cb.LawCD[i] > 0 {
+				a.Cb.LawCD[i] -= dt
 			}
 		}
 		if len(a.Fx) == 0 {
@@ -270,6 +276,8 @@ func (w *World) fxTick(dt float64) {
 				a.Cb.Slow = math.Max(a.Cb.Slow, 0.1)
 			case "steady":
 				a.Cb.Stun = 0 // Unbroken Will: nothing stuns you
+			case "lifeless":
+				a.HP = math.Min(a.HP, a.MaxHP*0.25) // Peace's Judgement
 			case "fear":
 				if a.NPC != nil && tick {
 					a.NPC.Emo.Fear = math.Min(1, a.NPC.Emo.Fear+0.2)
@@ -361,6 +369,12 @@ func fxSpeed(a *Actor) float64 {
 	if a.hasFx("heavy") {
 		k *= 0.55
 	}
+	if a.hasFx("agony") {
+		k *= 0.6
+	}
+	if a.hasFx("stone") {
+		k = 0
+	}
 	if f := a.fx("skin"); f != nil && f.Mag >= 0.5 {
 		k *= 0.85 // stone and iron are heavy
 	}
@@ -388,8 +402,11 @@ func (w *World) fxMight(a *Actor) float64 {
 	if f := a.fx("edge"); f != nil {
 		k *= 1 + f.Mag
 	}
-	if a.hasFx("weaken") || a.hasFx("hex") || a.hasFx("curse") || a.hasFx("malediction") {
+	if a.hasFx("weaken") || a.hasFx("hex") || a.hasFx("curse") || a.hasFx("malediction") || a.hasFx("hollowsick") || a.hasFx("agony") {
 		k *= 0.7
+	}
+	if a.hasFx("oathcurse") {
+		k *= 0.6
 	}
 	if a.MaxHP > 0 {
 		hurt := 1 - a.HP/a.MaxHP
@@ -499,7 +516,7 @@ func (w *World) CastMove(a *Actor, k int, ax, ay float64) string {
 			if a.Cb.MoveCD[k-1] > 0 {
 				return ""
 			}
-			if a.hasFx("nulled") || a.hasFx("silence") {
+			if a.hasFx("nulled") || a.hasFx("silence") || a.hasFx("sealed") || a.hasFx("stone") {
 				return "The magic won't come together here."
 			}
 			mp := a.MP
@@ -527,7 +544,7 @@ func (w *World) CastMove(a *Actor, k int, ax, ay float64) string {
 		}
 		w.hobby("magic", 0.2)
 	}
-	if a.hasFx("nulled") || a.hasFx("silence") || a.hasFx("silence2") {
+	if a.hasFx("nulled") || a.hasFx("silence") || a.hasFx("silence2") || a.hasFx("sealed") || a.hasFx("stone") {
 		return "The magic won't come together here."
 	}
 	if k > w.moveStage(a) {
@@ -543,6 +560,14 @@ func (w *World) CastMove(a *Actor, k int, ax, ay float64) string {
 	if a.Cb.MoveCD[k-1] > 0 {
 		return ""
 	}
+	if a.P != nil && !a.P.Codex["first-move:"+mv.Name] {
+		defer func() {
+			if a.Cb.MoveCD[k-1] > 0 && !a.P.Codex["first-move:"+mv.Name] {
+				a.P.Codex["first-move:"+mv.Name] = true
+				w.magicLog(a, "First used "+mv.Name+".")
+			}
+		}()
+	}
 	if a.MP < cost {
 		w.Float(a.Map, a.X, a.Y-40, "Not enough mana", 0x80a0ff)
 		return ""
@@ -556,11 +581,24 @@ func (w *World) CastMove(a *Actor, k int, ax, ay float64) string {
 		l = 1
 	}
 	ax, ay = ax/l, ay/l
+	if k == 3 && !a.castReady {
+		// a mastery move takes a moment to gather; a blow before it's
+		// cast breaks it (THREADS §29)
+		if a.castWind == nil {
+			a.castWind = &pendingCast{K: k, AX: ax, AY: ay, T: 0.5, At: a.castAt, Foe: a.castFoe, Cost: cost}
+			a.PlayAnim(AnCast, HNone, 0.5)
+			w.Emit(a.Map, PMagic, a.X, a.Y-16, 8, 10, AffColor[pw.Aff[0]])
+		}
+		return ""
+	}
 	msg, ok := w.castKit(a, pw, mv, ax, ay)
 	if !ok {
 		return msg
 	}
 	a.MP -= cost
+	if a.MaxMP > 0 && a.MP < a.MaxMP*0.15 {
+		w.lawEvent("overexert", a, nil) // the Law of Rest (threads_laws.go)
+	}
 	if a.P != nil {
 		w.spendMana(a)
 		w.Grow(a, "arcana", 0.02, 0)
@@ -570,6 +608,8 @@ func (w *World) CastMove(a *Actor, k int, ax, ay float64) string {
 	a.Cb.MoveCD[k-1] = mv.CD
 	if a.NPC != nil {
 		w.sawCast(a, mv) // seen, it's known (threads_talk.go)
+	} else if a == w.Player {
+		w.seenCasting(a)
 	}
 	a.FaceToward(a.X+ax, a.Y+ay)
 	a.PlayAnim(AnCast, HNone, 0.35)
@@ -1221,6 +1261,8 @@ var fxNames = map[string]string{
 	"truth": "Lie Sense", "truth2": "Discernment", "antivenom": "Venom sense", "disguise": "Disguised", "marked": "Marked",
 	"revealed": "Revealed", "tamed": "Tamed", "steady": "Unshakeable", "carry": "Strong back", "exhaust": "Overdrive",
 	"warmth": "Warmth", "burst": "Burst", "form:wolf": "Wolf form", "form:bear": "Bear form",
+	"stone": "Turned to stone", "lifeless": "Deathly weak", "stayed": "Stayed hand", "oathcurse": "Oath-cursed",
+	"sealed": "Magic sealed", "mute": "No voice", "bound": "Bound", "agony": "Agony", "hollowsick": "Hollow sickness", "content": "Content",
 }
 
 // fxName: a status's name.
@@ -1247,5 +1289,64 @@ func fxHarmful(k string) bool {
 	case "burn", "poison", "corrode", "bleed", "weaken", "hex", "curse", "malediction", "fear", "blind", "silence", "nulled", "root", "heavy", "marked", "exhaust", "revealed":
 		return true
 	}
-	return false
+	return lawPenaltyKey(k)
+}
+
+// pendingCast: a mastery move gathering.
+type pendingCast struct {
+	K      int
+	AX, AY float64
+	T      float64
+	At     *[2]float64
+	Foe    *Actor
+	Cost   float64
+}
+
+// windTick: a gathering move is cast when it's ready.
+func (w *World) windTick(a *Actor, dt float64) {
+	pc := a.castWind
+	if pc == nil {
+		return
+	}
+	pc.T -= dt
+	if a.KO || a.Removed || a.Cb.Stun > 0 {
+		a.castWind = nil
+		return
+	}
+	if pc.T > 0 {
+		return
+	}
+	a.castWind = nil
+	a.castReady, a.castAt, a.castFoe = true, pc.At, pc.Foe
+	msg := w.CastMove(a, pc.K, pc.AX, pc.AY)
+	a.castReady, a.castAt, a.castFoe = false, nil, nil
+	if msg != "" && a == w.Player {
+		w.Toast(msg, 0xb0c0ff)
+	}
+}
+
+// breakCast: a blow breaks a gathering move, and half of what it would
+// have cost is lost.
+func (w *World) breakCast(a *Actor) {
+	pc := a.castWind
+	if pc == nil {
+		return
+	}
+	a.castWind = nil
+	a.MP = math.Max(0, a.MP-pc.Cost/2)
+	w.Float(a.Map, a.X, a.Y-44, "Broken", 0x9080c0)
+	if a == w.Player {
+		w.Toast("The blow breaks your concentration, and the magic slips away.", 0x9080c0)
+	}
+}
+
+// magicLog: a line in your own story with magic (the journal's Skills).
+func (w *World) magicLog(a *Actor, s string) {
+	if a == nil || a.P == nil {
+		return
+	}
+	a.P.MagicLog = append(a.P.MagicLog, w.DateString()+": "+s)
+	if len(a.P.MagicLog) > 60 {
+		a.P.MagicLog = a.P.MagicLog[len(a.P.MagicLog)-60:]
+	}
 }

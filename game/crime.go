@@ -54,6 +54,14 @@ func (w *World) CrimeEvent(p *Actor, kind CrimeKind, obj *Object, victim *Actor)
 	if p == nil || p != w.Player || w.Admin.On(CheatNoCrime) {
 		return
 	}
+	// what the Laws watch for (threads_laws.go)
+	w.lawEvent("crime", p, victim)
+	if kind == CrimeTheft {
+		w.lawEvent("acquire", p, victim)
+	}
+	if victim != nil && kind != CrimeTrespass {
+		w.lawEvent("betray", p, victim)
+	}
 	var owner *Actor
 	if obj != nil && obj.Bld >= 0 && obj.Bld < len(w.Buildings) {
 		owner = w.Buildings[obj.Bld].Owner

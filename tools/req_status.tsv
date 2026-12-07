@@ -289,8 +289,19 @@ THREADS	^Teleporter	Partial	Can be asked to take you home, with your horse
 THREADS	^Frost practitioner	Open	
 THREADS	^Animal specialist	Partial	Calms or scatters a wild animal that comes for them
 THREADS	^Enchanter	Open	
-THREADS	^LEGENDARY LAW	Open	
-THREADS	^Ability I	Open	
+THREADS	^LEGENDARY LAW 121	Done	Truthmark notes deliberate lies only (Veracity VLie: never a mistake, a guess or a silence); Stone Judgement turns the liar to stone for a day: still, untouchable, kept, not removed; Dominion of Truth over a place for a day (TestLegendaryLaws)
+THREADS	^LEGENDARY LAW 122	Done	A killing by their own hand only (KillActor with them as the killer): never a death they didn't cause; the judgement leaves them deathly weak for three days (TestLawsJudgeRealDeeds)
+THREADS	^LEGENDARY LAW 123	Done	A blow struck in hatred: at someone they truly hate (a real grudge) or someone already down or fleeing; the judgement takes the blow out of their hands and stays them a while
+THREADS	^LEGENDARY LAW 124	Done	The oath is set out when sworn: to break none of the valley's laws; a real crime breaks it; the curse saps them for days
+THREADS	^LEGENDARY LAW 125	Done	Magic forced from a reserve near empty; walking, work and living never count; their magic is sealed for a day
+THREADS	^LEGENDARY LAW 126	Done	Telling of the holder's own deeds; the voice goes for a day, and signs still work (TestLawsJudgeRealDeeds)
+THREADS	^LEGENDARY LAW 127	Done	A blow or a crime against the holder; they are bound for a day from harming the holder, and stay themselves
+THREADS	^LEGENDARY LAW 128	Done	Striking the first blow; an abstract pain (stunned, slowed, weakened) for a while; answering a blow never counts (TestLegendaryLaws)
+THREADS	^LEGENDARY LAW 129	Done	Keeping a Hollow shard (fictional magical corruption only); the Hollow sickness for three days (TestLawsJudgeRealDeeds)
+THREADS	^LEGENDARY LAW 130	Done	Taking what's another's, or selling their magic; for three days they won't take, and won't charge; nothing of who they are is lost
+THREADS	^Ability I — 	Done	The mark: placed on the person in front of the holder; the Law then notes every real breach and the holder feels it
+THREADS	^Ability II — 	Done	The judgement: pronounced on someone marked; a breach on record is judged at once, the next one when it comes
+THREADS	^Ability III — 	Done	The Dominion: for a day, everyone within ten paces of where it was cast is under the Law, judgement already pronounced
 THREADS	^1\.	Done	The seven threads are Flame, Frost, Wind, Stone, Lightning, Radiance and Unthread (Unthread added); each power belongs to one or two of them (TestSevenThreadsCatalogue)
 THREADS	^2\.	Partial	Potential, thread, personal power, reserve, output, control and mastery are kept apart; a gift is not a power until it wakes. Still to do: secondary affinities as a person's own, learned techniques beyond the first spells, and separate efficiency and recovery figures
 THREADS	^3\.	Partial	Everyone awake has exactly one personal power, chosen from those their thread can give, by how common each is; none can be learned like a skill tree. Still to do: compatible secondary techniques through long study
@@ -303,7 +314,7 @@ THREADS	^9\.	Partial	Thistledown has Mira at the Archive (the valley's one train
 THREADS	^10\.	Open	
 THREADS	^11\.	Open	
 THREADS	^12\.	Open	
-THREADS	^13\.	Partial	No Legendary Law exists naturally (none is implemented yet); the Awakening is unique
+THREADS	^13\.	Done	No Legendary Law exists naturally: none is held when a world is made, none can be woken, inherited, taught or found (TestLegendaryLaws); the Awakening is unique
 THREADS	^14\.	Done	Nobody is made awake to keep a number up; the Awakening is never replaced when its holder dies (TestAwakeningRegistryHolds)
 THREADS	^15\.	Partial	Potential is heavy-tailed, from parents and people, and hidden until someone who knows looks (BIRTH); awakening needs real potential
 THREADS	^16\.	Partial	A sleeping gift needs lessons with Mira to wake; mastery grows only by real casting
@@ -319,16 +330,16 @@ THREADS	^25\.	Partial	Weaker gifts cost more; a staff makes casting cheaper
 THREADS	^26\.	Partial	Costs and recoveries per move from the catalogue
 THREADS	^27\.	Partial	Your reserve refills over time; villagers' too, faster asleep
 THREADS	^28\.	Partial	Spending everything leaves you spent for a minute (no casting); Maximum Drive leaves you drained when it ends
-THREADS	^29\.	Open	
+THREADS	^29\.	Done	A mastery move (Move III) gathers for half a second; a blow in that time breaks it, and half its cost is lost; left alone it is cast (TestMasteryMovesCanBeBroken)
 THREADS	^30\.	Partial	Moves refuse with a reason: nobody in front, no sun, no sky indoors, nowhere clear to blink to, nowhere known to go, not hurt enough for Crisis, nothing to dispel, not willing to be woken
 THREADS	^31\.	Partial	Fire, ice, water, crops, stone, weather, light, smoke, lamps and hearths all respond to the moves that touch them
 THREADS	^32\.	Partial	Your area magic hurts villagers in it (and is assault); snatching someone's things by magic is theft; in the ring it disqualifies you
 THREADS	^33\.	Partial	Wards, reversals, absorption, stone skin, null fields and dispelling act on each other; water puts out burning; reversals can't loop (TestWardsReversalsAndSkin)
-THREADS	^34\.	Open	
-THREADS	^35\.	Open	
-THREADS	^36\.	Open	
-THREADS	^37\.	Open	
-THREADS	^38\.	Open	
+THREADS	^34\.	Done	The ten Laws are given only by the keeper (/law grant), to you or anyone chosen; never by training, birth, inheritance, awakening, enchantment, killing, world-making or study; nobody holds one by default (TestLegendaryLaws)
+THREADS	^35\.	Partial	Those who see a Law worked are amazed or afraid and remember it; nobody else learns of it. Still to do: the Laws in the realm's lore and books
+THREADS	^36\.	Partial	One framework for all ten (threads_laws.go): a condition, its scope (a marked person, or everyone in a Dominion), duration, the real events that break it, the judgement, revocation and the keeper's provenance. Still to do: resistance and exemptions
+THREADS	^37\.	Partial	/law grant, /law remove (its marks go with it), /law clear, /laws (holders and grants), /laws marks, /laws domains, /laws events (each judgement with its cause). Still to do: adjusting a Law's parameters
+THREADS	^38\.	Done	Overlapping Laws are taken in a fixed order, each at most once for one deed; a judgement never sets off another; every activation records its source
 THREADS	^39\.	Partial	Every awakened villager knows their own moves and uses them as they judge (threads_ai.go): in a fight, the move that best fits the moment by range, health and what is already on them; at home and work, what it is good for. Mira uses Discrimination when she looks at you (TestVillagersUseTheirPowers)
 THREADS	^40\.	Done	One cast path (CastMove) validates and applies every move for you and for villagers alike; villagers call it themselves when they fight, work or are asked
 THREADS	^41\.	Partial	A villager fighting looks for the move that does most good now: strike if in reach, heal when badly hurt, ward or strengthen when close, hinder the foe, get away when nearly down. Still to do: longer plans and goals
@@ -345,7 +356,7 @@ THREADS	^51\.	Done	They refuse if they dislike you, if they have nothing left to
 THREADS	^52\.	Partial	A price, or a favour between friends. Still to do: haggling
 THREADS	^53\.	Done	A favour done is owed (kept in your standing with them) until a gift squares it; owing two, they won't do another
 THREADS	^54\.	Open	
-THREADS	^55\.	Open	
+THREADS	^55\.	Partial	An awakened villager who sees you use your power comes over once, says what they saw and owns to their own (TestFellowPractitionersApproach). Still to do: offers of teaching, rivalry
 THREADS	^56\.	Open	
 THREADS	^57\.	Partial	A service's price follows its cost and how rare the power is (common 1x, rare 2.5x, exceptional 6x)
 THREADS	^58\.	Open	
@@ -371,7 +382,7 @@ THREADS	^77\.	Partial	A cast animation for every move; wolf and bear forms drawn
 THREADS	^78\.	Partial	Illuminate casts a real light pool at night; creatures revealed by the Life Survey glow faintly to you
 THREADS	^79\.	Partial	Each thread's moves use a fitting sound from the game's set
 THREADS	^80\.	Partial	Great moves shake the screen and flash
-THREADS	^81\.	Open	
+THREADS	^81\.	Partial	Your own story with magic is kept and shown in the journal's Skills: who found your gift, when it woke, each move's first use, each mastery level, a Law given, a Law's judgement. Still to do: villagers' stories
 THREADS	^82\.	Open	
 THREADS	^83\.	Partial	The Awakening holder may know and hide what they have; Fade, Transparency and Minor Transformation hide you
 THREADS	^84\.	Partial	Word of the Awakening holder reaches the valley if they wake enough gifts, and their death is news
@@ -379,10 +390,10 @@ THREADS	^85\.	Open
 THREADS	^86\.	Done	/powers lists the 69 by thread, or one power's three moves in full
 THREADS	^87\.	Done	/grant gives anyone a power at a stage; the Awakening only by /awakening make
 THREADS	^88\.	Done	/awakening shows the registry: the natural holder (who, where, living or not, how they use it, gifts woken) and any the keeper made
-THREADS	^89\.	Open	
+THREADS	^89\.	Partial	As 37
 THREADS	^90\.	Partial	/power shows anyone's whole magical profile, hidden parts included; /threads and /magic users count and list the valley's magic
 THREADS	^91\.	Partial	/player mana and /power
-THREADS	^92\.	Open	
+THREADS	^92\.	Done	/magicwhy shows what an awakened villager last thought about their power and why: the move chosen in a fight and its score, an everyday use, or why not (the hour, their reserve)
 THREADS	^93\.	Done	One catalogue of powers (threads_cat.go) used by everything
 THREADS	^94\.	Done	One move definition per move, with its effect, numbers, status and tags
 THREADS	^95\.	Done	Every cast is checked: woken, known, stage, recovery, reserve, silence and null fields, the ring, a born life's knowledge
@@ -394,7 +405,7 @@ THREADS	^100\.	Partial	Fire, ice and burnt ground persist by the world's own rul
 THREADS	^101\.	Partial	You see only what you have found; SIN sees everything
 THREADS	^102\.	Partial	The Awakening holder's life abroad is lived a day at a time with the realm
 THREADS	^103\.	Done	Older saves load: the threads are settled once, older lives keep their first spells as their thread's first power
-THREADS	^104\.	Open	
+THREADS	^104\.	Done	A SIN rewind restores everyone's powers, statuses, enchantments, Laws and the registry with the rest of the world; rewinding again and again never adds a holder (TestMagicRewinds)
 THREADS	^105\.	Done	TestSevenThreadsCatalogue: 69 powers, 207 distinct moves, one unique power, icons all different, nothing chooses the Awakening
 THREADS	^106\.	Done	TestEveryMoveCasts casts all 207; specific tests for fire, water and growth, wards, statuses, weather, blink, forms, memory, detection and dispelling
 THREADS	^107\.	Done	The player casts every move through the real keys and hotbar path
@@ -402,7 +413,7 @@ THREADS	^108\.	Partial	Villagers use their power on a wolf that comes for them a
 THREADS	^109\.	Done	Asking whether someone has magic, asking for healing, a favour owed and squared, a refusal, and a request in your own words (TestAskingForMagic, TestAskingForMagicInYourOwnWords)
 THREADS	^110\.	Done	Lie Sense and Clear Discernment work through the valley's truthsense: while they last, every statement is read as the gift reads it, at no further cost; a culprit's own story is a lie and a wrongly blamed story a mistake (TestLieSense)
 THREADS	^111\.	Done	One natural holder, kept through save and load, not replaced on death, not grantable, only made by SIN (TestAwakeningRegistryHolds)
-THREADS	^112\.	Open	
+THREADS	^112\.	Done	No Law at the start; none woken or granted as a power; only the keeper grants; marks, judgements and records as above (TestLegendaryLaws, TestLawsJudgeRealDeeds)
 THREADS	^113\.	Done	TestMagicIsRare over eight worlds
 THREADS	^114\.	Open	
 THREADS	^115\.	Partial	In most worlds the only magic in the valley is Mira's

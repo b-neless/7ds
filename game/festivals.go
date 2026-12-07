@@ -145,7 +145,7 @@ func (w *World) EnterContest(judge *Actor) string {
 		best, bv := INone, 0.0
 		for id, c := range p.Inv.Items {
 			it := Items[id]
-			if c > 0 && it != nil && it.Cat == CatFood && float64(it.Price) > bv {
+			if c > 0 && it != nil && it.Cat == CatFood && (float64(it.Price) > bv || float64(it.Price) == bv && bv > 0 && id < best) {
 				best, bv = id, float64(it.Price)
 			}
 		}

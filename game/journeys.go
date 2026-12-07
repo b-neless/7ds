@@ -641,8 +641,8 @@ func (w *World) journeyOptions(g *Game, j *Journey, add func(string, func(*Game)
 func bestFood(p *Actor) ItemID {
 	best, bv := INone, 0.0
 	for id, c := range p.Inv.Items {
-		if it := Items[id]; c > 0 && it != nil && it.Cat == CatFood && it.Food > bv && !strings.HasPrefix(it.Name, "Raw") {
-			best, bv = id, it.Food
+		if it := Items[id]; c > 0 && it != nil && it.Cat == CatFood && (it.Food > bv || it.Food == bv && bv > 0 && id < best) && !strings.HasPrefix(it.Name, "Raw") {
+			best, bv = id, it.Food // ties to the lower number: the map's order never decides
 		}
 	}
 	return best

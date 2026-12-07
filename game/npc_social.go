@@ -479,6 +479,9 @@ func (w *World) actorByID(id int) *Actor {
 }
 
 func (w *World) eventText(ev *Event, teller *Actor) string {
+	if ev != nil && ev.Who != 0 && teller != nil && ev.Who != teller.ID {
+		w.lawEvent("speak", teller, w.actorByID(ev.Who)) // the Law of Silence (threads_laws.go)
+	}
 	return w.distort(ev, teller, w.plainEventText(ev, teller))
 }
 

@@ -195,7 +195,9 @@ func (w *World) askService(npc *Actor, k, fee int, favour bool, prep func() stri
 	npc.castFoe = p
 	npc.castAt = &[2]float64{p.X, p.Y}
 	before := npc.Cb.MoveCD[k-1]
+	npc.castReady = true // a service, done calmly and at once
 	msg := w.CastMove(npc, k, p.X-npc.X, p.Y-npc.Y)
+	npc.castReady = false
 	npc.castFoe, npc.castAt, npc.passTo, npc.passWith = nil, nil, "", nil
 	if npc.Cb.MoveCD[k-1] <= before {
 		if msg == "" {
@@ -206,13 +208,49 @@ func (w *World) askService(npc *Actor, k, fee int, favour bool, prep func() stri
 	if favour {
 		r.Owed++
 		r.Aff = math.Max(-100, r.Aff-1)
-	} else {
+	} else if fee > 0 && !npc.hasFx("content") {
 		p.Coins -= fee
 		npc.Coins += fee
+		w.lawEvent("acquire", npc, p) // selling their magic (threads_laws.go)
 	}
 	n.magicUsed = w.Clock
 	if msg != "" {
 		return msg
 	}
 	return pickStr(w, "There. Done.", "That's it. You'll feel it.", "There you are.")
+}
+
+// seenCasting: awakened villagers who see you use your power take note,
+// and may come over to talk about it, one practitioner to another.
+func (w *World) seenCasting(p *Actor) {
+	for _, a := range w.Actors {
+		n := a.NPC
+		if n == nil || !n.Magic.Awake || n.Magic.SawYourMagic || a.Map != p.Map || a.Sleeping || dist(a.X, a.Y, p.X, p.Y) > 9*TS {
+			continue
+		}
+		if w.LineOfSight(a.Map, a.X, a.Y-14, p.X, p.Y-14) {
+			n.Magic.SawYourMagic = true
+		}
+	}
+}
+
+// fellowPractitioner: what someone with a power of their own says, having
+// seen yours; they own to theirs.
+func (w *World) fellowPractitioner(a *Actor) string {
+	n := a.NPC
+	p := w.Player
+	n.Magic.SpokeOfMagic = true
+	r := n.R(p.ID)
+	r.Fam = math.Min(100, r.Fam+5)
+	r.Respect = math.Min(100, r.Respect+5)
+	pw := powerByID[n.Magic.Power]
+	mine := ""
+	if pp := w.knownPower(p); pp != nil {
+		mine = " That was " + pp.Name + ", wasn't it?"
+	}
+	if pw == nil {
+		return "I saw what you did." + mine + " Not many can."
+	}
+	w.learnPowerOf(a)
+	return fmt.Sprintf("I saw what you did back there.%s There aren't many of us. Mine's %s, since you've shown me yours. If you ever want to talk about it, you know where I am.", mine, pw.Name)
 }

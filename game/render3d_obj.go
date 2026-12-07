@@ -325,6 +325,10 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 		if a.Invisible > 0 {
 			opt.Alpha = 70
 		}
+		if a.hasFx("stone") {
+			// turned to stone by the Law of Truth: grey and still
+			opt.Flash, opt.Light = 110, [3]float32{0.62, 0.62, 0.66}
+		}
 		if a.P != nil && a.P.Sneaking && opt.Alpha == 0 {
 			opt.Alpha = 175 // hugging the shadows
 		}

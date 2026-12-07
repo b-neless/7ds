@@ -1376,6 +1376,10 @@ func (m *TalkPanel) ask(g *Game, text string) bool {
 		return false
 	}
 	m.log = append(m.log, "You: "+text)
+	if w.Player.hasFx("mute") {
+		m.log = append(m.log, "(No sound comes: the Law of Silence has your voice. Signs, or the written word, will have to do.)")
+		return false
+	}
 	reply, act := w.Converse(m.NPC, text)
 	if reply != "" {
 		m.log = append(m.log, firstName(m.NPC.Name)+": "+reply+w.senseClaim(m.NPC))

@@ -72,6 +72,9 @@ func (w *World) putDown(m *Map, x, y float64, id ItemID, n int) *Object {
 // PickUpItem: what was put down.
 func (w *World) PickUpItem(a *Actor, o *Object) string {
 	id := ItemID(o.Var)
+	if o.Owner != nil && o.Owner != a && a.hasFx("content") {
+		return "You find you don't want it. It isn't yours." // the Law of Selflessness
+	}
 	if id == IJournal && o.HP > 0 && a.P != nil {
 		w.heldJournals(a)
 		a.P.Journals = append(a.P.Journals, int(o.HP))

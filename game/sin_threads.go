@@ -57,6 +57,64 @@ func init() {
 		}
 		return c.w.awakeningText(), nil
 	})
+	reg("Magic", "laws", "laws [marks|domains|events]", "The ten Legendary Laws: who holds each and the keeper's grants; or the marks and dominions in force; or the last judgements, each with its cause.", false, func(c *sinCtx, a []string) (string, error) {
+		what := ""
+		if len(a) > 0 {
+			what = norm(a[0])
+		}
+		return c.w.lawsText(what), nil
+	})
+	reg("Magic", "law", "law grant <name|me> <law> | law remove <name|me> | law clear <name|me|all>", "Give someone a Legendary Law, take it back (and every mark of it), or clear the Laws' judgements from someone or everyone.", true, func(c *sinCtx, a []string) (string, error) {
+		if err := need(a, 2); err != nil {
+			return "", err
+		}
+		switch norm(a[0]) {
+		case "grant":
+			for i := 2; i < len(a)+1; i++ {
+				q := strings.ToLower(strings.Join(a[i:], " "))
+				for _, l := range Laws {
+					if q != "" && (strconv.Itoa(l.ID) == q || strings.Contains(strings.ToLower(l.Name), q)) {
+						x, err := c.findActor(strings.Join(a[1:i], " "))
+						if err != nil {
+							return "", err
+						}
+						return c.w.grantLaw(x, l)
+					}
+				}
+			}
+			return "", fmt.Errorf("which Law? (see /laws)")
+		case "remove":
+			x, err := c.findActor(strings.Join(a[1:], " "))
+			if err != nil {
+				return "", err
+			}
+			return c.w.removeLaw(x)
+		case "clear":
+			if norm(a[1]) == "all" {
+				return fmt.Sprintf("Cleared %d judgements.", c.w.clearLaw(nil)), nil
+			}
+			x, err := c.findActor(strings.Join(a[1:], " "))
+			if err != nil {
+				return "", err
+			}
+			return fmt.Sprintf("Cleared %d judgements from %s.", c.w.clearLaw(x), x.Name), nil
+		}
+		return "", fmt.Errorf("grant, remove or clear")
+	})
+	reg("Magic", "magicwhy", "magicwhy <name>", "What an awakened villager last thought about using their power, and why.", false, func(c *sinCtx, a []string) (string, error) {
+		x, err := c.findActor(strings.Join(a, " "))
+		if err != nil {
+			return "", err
+		}
+		if x.NPC == nil || !x.NPC.Magic.Awake {
+			return x.Name + " has no woken power.", nil
+		}
+		why := x.NPC.magicWhy
+		if why == "" {
+			why = "nothing yet"
+		}
+		return fmt.Sprintf("%s (%s, reserve %.0f/%.0f): %s.", x.Name, powerByID[x.NPC.Magic.Power].Name, x.MP, x.MaxMP, why), nil
+	})
 	reg("Magic", "threads", "threads", "How many of the valley's grown people can work magic, how far they've taken it, and who.", false, func(c *sinCtx, a []string) (string, error) {
 		return c.w.threadsText(), nil
 	})
@@ -177,6 +235,9 @@ func fxList(x *Actor) string {
 func (w *World) grantPower(x *Actor, pw *PowerDef, stage int) (string, error) {
 	if pw.ID == 147 {
 		return "", fmt.Errorf("the Awakening is given only through /awakening make")
+	}
+	if lawByID[pw.ID] != nil {
+		return "", fmt.Errorf("a Law is given only through /law grant")
 	}
 	switch {
 	case x.P != nil:

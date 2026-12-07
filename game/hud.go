@@ -268,9 +268,9 @@ func (g *Game) drawHUD(fb *Img) {
 		fb.RectLine(x, yy, sw, sw, bc)
 		id := pd.Hotbar[i]
 		if k := hotMove(id); k > 0 {
-			if pw := g.W.knownPower(p); pw != nil {
-				fb.Draw(moveIcon(pw, k-1), x+4, yy+4)
-				if p.Cb.MoveCD[k-1] > 0 || p.MP < pw.Moves[k-1].Cost || k > g.W.moveStage(p) {
+			if pw, mv, cd := g.W.hotMoveDef(p, k); pw != nil {
+				fb.Draw(moveIcon(pw, mv.Index), x+4, yy+4)
+				if cd > 0 || p.MP < mv.Cost || k <= 3 && k > g.W.moveStage(p) {
 					fb.BlendRect(x+4, yy+4, 16, 16, 0xa0101018) // not ready
 				}
 			}
@@ -289,8 +289,7 @@ func (g *Game) drawHUD(fb *Img) {
 	g.drawBuildButton(fb)
 	// tooltip for the selected slot
 	if k := hotMove(pd.Hotbar[pd.HotSel]); k > 0 {
-		if pw := g.W.knownPower(p); pw != nil {
-			mv := pw.Moves[k-1]
+		if pw, mv, _ := g.W.hotMoveDef(p, k); pw != nil {
 			s := fmt.Sprintf("%s · cost %.0f · R or %d to cast", mv.Name, mv.Cost, (pd.HotSel+1)%10)
 			fb.TextShadow(ScreenW/2-e.TextWidth(s)/2, hy-14, s, e.Hex(0xf0e8d0), e.Hex(0x140e14), 1)
 		}

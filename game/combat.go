@@ -13,6 +13,7 @@ import (
 
 type Combat struct {
 	MoveCD    [3]float64 // each power move's recovery (threads.go)
+	LawCD     [3]float64 // a Law's abilities' (threads_laws.go)
 	Reload    float64    // a bow's nock, a crossbow's crank
 	AtkT      float64
 	AtkDur    float64
@@ -445,7 +446,14 @@ func (w *World) Damage(src, t *Actor, dmg, dx, dy, knock float64, magic bool) {
 	}
 	// the Seven Threads: wards, reversals, stone skin, and the attacker's
 	// strength (threads.go)
+	if t.hasFx("stone") {
+		return // stone, under the Law of Truth: nothing reaches them
+	}
 	if len(t.Fx) > 0 && w.fxGuard(src, t, &dmg, magic) {
+		return
+	}
+	if !w.lawHarm(src, t, magic) {
+		w.Float(t.Map, t.X, t.Y-36, "Stayed", 0xf2c45a) // a Law takes the blow out of their hands
 		return
 	}
 	if src != nil && !magic && src.hasFx("blind") && w.Rng.Chance(0.6) {
@@ -536,6 +544,12 @@ func (w *World) Damage(src, t *Actor, dmg, dx, dy, knock float64, magic bool) {
 		return
 	}
 	t.HP -= dmg
+	if src != nil {
+		t.lastStruckBy, t.lastStruckAt = src.ID, w.Clock
+	}
+	if t.castWind != nil && dmg > 0 {
+		w.breakCast(t) // a gathering mastery move is broken (threads.go)
+	}
 	if t.P != nil {
 		w.woundPlayer(t, src, dmg, magic)
 	}

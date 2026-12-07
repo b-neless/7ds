@@ -24,6 +24,7 @@ const (
 	whyRequest
 	whyChild
 	whyGift
+	whyMagic // an awakened villager who saw you use yours (threads_talk.go)
 )
 
 // playerApproachable: you're somewhere and doing something people might
@@ -69,6 +70,9 @@ func (w *World) approachReason(a *Actor) approachWhy {
 			return whyChild
 		}
 		return whyNone
+	}
+	if n.Magic.Awake && n.Magic.SawYourMagic && !n.Magic.SpokeOfMagic {
+		return whyMagic
 	}
 	if r.Aff > 70 && (n.GiftedDay == 0 || w.today1()-n.GiftedDay >= 7) && len(n.Likes) > 0 {
 		return whyGift
@@ -143,6 +147,8 @@ func (w *World) arriveWith(a *Actor, why approachWhy) {
 	case whyRequest:
 		line = pickAmb(w, "Have you a moment? I could use a hand with something.", "Oh good, it's you. I need a favour, if you're willing.", name+"! Just the person. Can I ask you something?")
 		w.Toast(firstName(a.Name)+" would like a word.", 0xf0e0a0)
+	case whyMagic:
+		line = w.fellowPractitioner(a)
 	case whyChild:
 		line = pickAmb(w, "Are you the one everyone's talking about?", "Is it true you fought a wolf? Did it bite you?", "Can I see your sword? Just for a second?", "My nan says you're a hero. Are you?")
 		r.Fam = math.Min(100, r.Fam+3)

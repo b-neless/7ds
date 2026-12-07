@@ -688,7 +688,7 @@ func (g *Game) routineEat() bool {
 	r := g.routine
 	best, bv := INone, 0.0
 	for id, c := range p.Inv.Items {
-		if it := Items[id]; c > 0 && it != nil && it.Cat == CatFood && it.Food > bv && !strings.HasPrefix(it.Name, "Raw") {
+		if it := Items[id]; c > 0 && it != nil && it.Cat == CatFood && (it.Food > bv || it.Food == bv && bv > 0 && id < best) && !strings.HasPrefix(it.Name, "Raw") {
 			best, bv = id, it.Food
 		}
 	}

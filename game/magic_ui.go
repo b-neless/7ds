@@ -33,22 +33,30 @@ func (m *MagicMenu) Update(g *Game) bool {
 		in.Consume(e.ACharacter)
 		return true
 	}
+	n := 3
+	if lawOf(a) != nil {
+		n = 6 // and a Law's three abilities below
+	}
 	if in.Pressed(e.AUp) {
 		in.Consume(e.AUp)
-		m.sel = (m.sel + 2) % 3
+		m.sel = (m.sel + n - 1) % n
 	}
 	if in.Pressed(e.ADown) {
 		in.Consume(e.ADown)
-		m.sel = (m.sel + 1) % 3
+		m.sel = (m.sel + 1) % n
 	}
-	if g.W.knownPower(a) == nil {
+	if m.sel >= n {
+		m.sel = 0
+	}
+	_, mv, _ := g.W.hotMoveDef(a, m.sel+1)
+	if mv == nil {
 		return false
 	}
 	for i, act := range hotActions {
 		if in.Pressed(act) {
 			in.Consume(act)
 			a.P.Hotbar[i] = moveHot(m.sel + 1)
-			g.W.Toast(fmt.Sprintf("%s on the hotbar, slot %d.", g.W.knownPower(a).Moves[m.sel].Name, (i+1)%10), 0xe0e0e0)
+			g.W.Toast(fmt.Sprintf("%s on the hotbar, slot %d.", mv.Name, (i+1)%10), 0xe0e0e0)
 		}
 	}
 	return false
@@ -125,6 +133,9 @@ func (m *MagicMenu) Draw(g *Game, fb *Img) {
 	// --- right: the power and its three moves
 	pw := w.knownPower(a)
 	x0 := 240
+	if law := lawOf(a); law != nil {
+		m.drawLaw(g, fb, law, x0)
+	}
 	if pw == nil {
 		if p.Gift != giftNone && p.MagicKnown && !p.awake() {
 			text(x0, 46, "Your gift hasn't woken, so it hasn't taken a shape yet: nobody can say what your own power will be until it does.", uiInk, 360)
@@ -133,11 +144,17 @@ func (m *MagicMenu) Draw(g *Game, fb *Img) {
 	}
 	fb.Text(x0, 46, pw.Name, uiSel, 2)
 	yy := text(x0, 66, pw.Class+". Used for "+pw.Uses+". Limited by "+pw.Limits+".", uiInk2, 370) + 4
+	if lawOf(a) != nil {
+		yy = 46 + 22 // compact, with the Law beneath
+	}
 	keys := []string{g.keyName(e.ACast3), g.keyName(e.ACast), g.keyName(e.ACast2)}
 	stage := w.moveStage(a)
 	for i := range pw.Moves {
 		mv := &pw.Moves[i]
 		h := 62
+		if lawOf(a) != nil {
+			h = 40
+		}
 		bg := uiParch2
 		if i == m.sel {
 			bg = uiGold
@@ -216,12 +233,27 @@ func fxColour(k string) uint32 {
 // moveHot: the hotbar entry for move k (1-3).
 func moveHot(k int) ItemID { return ItemID(-k) }
 
-// hotMove: which move a hotbar entry is (0 if it's an item).
+// hotMove: which move a hotbar entry is (0 if it's an item): 1-3 your
+// power's, 4-6 a Law's abilities.
 func hotMove(id ItemID) int {
-	if id <= -1 && id >= -3 {
+	if id <= -1 && id >= -6 {
 		return int(-id)
 	}
 	return 0
+}
+
+// hotMoveDef: the power (or Law) and move a hotbar entry stands for.
+func (w *World) hotMoveDef(a *Actor, k int) (*PowerDef, *MoveDef, float64) {
+	if k >= 4 {
+		if law := lawOf(a); law != nil {
+			return law, &law.Moves[k-4], a.Cb.LawCD[k-4]
+		}
+		return nil, nil, 0
+	}
+	if pw := w.knownPower(a); pw != nil {
+		return pw, &pw.Moves[k-1], a.Cb.MoveCD[k-1]
+	}
+	return nil, nil, 0
 }
 
 // castMoveAimed: a move cast as the keys and hotbar cast it, aimed by the
@@ -238,7 +270,13 @@ func (g *Game) castMoveAimed(k int) {
 			a.castAt = &[2]float64{wx, wy + 8}
 		}
 	}
-	if msg := w.CastMove(a, k, ax, ay); msg != "" {
+	var msg string
+	if k >= 4 {
+		msg = w.CastLaw(a, k-3, ax, ay) // a Legendary Law's ability
+	} else {
+		msg = w.CastMove(a, k, ax, ay)
+	}
+	if msg != "" {
 		w.Toast(msg, 0xb0c0ff)
 	}
 	a.castAt = nil
@@ -285,6 +323,8 @@ var iconGlyphs = map[string][]string{
 	"slash":     {"#........", ".#.......", "..#..#...", "...#..#..", "....#..#.", ".....#..#", "......#..", ".......#.", "........#"},
 	"mask":      {".........", "..#...#..", ".#######.", "##..#..##", "##..#..##", ".#######.", "..#...#..", ".........", "........."},
 	"curse":     {"#########", ".#######.", "..#####..", "...###...", "....#....", "..#...#..", "..#...#..", ".........", "..#...#.."},
+	"seal":      {"..#####..", ".#.....#.", "#..#.#..#", "#...#...#", "#..###..#", "#...#...#", "#..#.#..#", ".#.....#.", "..#####.."},
+	"gavel":     {"..###....", "..###....", "..###....", "...#.....", "....#....", ".....#...", "......#..", "#########", "#########"},
 	"chain":     {".###.....", "#...#....", "#..###...", ".###..#..", "...#...#.", "....###.#", ".....#..#", "......###", "........."},
 }
 
@@ -412,12 +452,18 @@ func kitGlyph(mv *MoveDef, aff Affinity) string {
 // moveIcon: a move's 16x16 icon.
 func moveIcon(pw *PowerDef, i int) *Img {
 	key := [2]int{pw.ID, i}
+	if pw.Tier < 0 {
+		key[0] += 10000 // a Law, not a power
+	}
 	if im := moveIcons[key]; im != nil {
 		return im
 	}
 	mv := &pw.Moves[i]
 	aff := pw.Aff[0]
 	col := AffColor[aff]
+	if pw.Tier < 0 {
+		col = 0xf2c45a // a Law's seal is gold
+	}
 	h := fnv.New32a()
 	h.Write([]byte(pw.Name + mv.Name))
 	hv := h.Sum32()
@@ -459,6 +505,9 @@ func moveIcon(pw *PowerDef, i int) *Img {
 		}
 	}
 	g := iconGlyphs[kitGlyph(mv, aff)]
+	if pw.Tier < 0 {
+		g = iconGlyphs[[]string{"seal", "gavel", "ring"}[i]]
+	}
 	if g == nil {
 		g = iconGlyphs["star"]
 	}
@@ -537,4 +586,33 @@ func iconsShared() int {
 		}
 	}
 	return n
+}
+
+// drawLaw: a held Law's three abilities, under your power's moves (or
+// alone, if you have no power).
+func (m *MagicMenu) drawLaw(g *Game, fb *Img, law *PowerDef, x0 int) {
+	w := g.W
+	a := w.Player
+	y := 46 + 22 + 3*44 + 6
+	if w.knownPower(a) == nil {
+		y = 46
+	}
+	fb.Text(x0, y, law.Name+": a Legendary Law, by the keeper's hand", e.Hex(0xf2c45a), 1)
+	y += 12
+	for i := range law.Moves {
+		mv := &law.Moves[i]
+		bg := uiParch2
+		if m.sel == 3+i {
+			bg = uiGold
+		}
+		fb.FillRect(x0, y, 370, 30, bg)
+		fb.Draw(moveIcon(law, i), x0+4, y+7)
+		fb.Text(x0+24, y+3, fmt.Sprintf("%s  ·  cost %.0f  ·  hotbar only", mv.Name, mv.Cost), uiSel, 1)
+		desc := mv.Desc
+		if len(e.Wrap(desc, 340)) > 1 {
+			desc = e.Wrap(desc, 340)[0] + "..."
+		}
+		fb.Text(x0+24, y+15, desc, uiInk, 1)
+		y += 32
+	}
 }

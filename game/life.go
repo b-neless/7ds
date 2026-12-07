@@ -28,6 +28,11 @@ type MagicProfile struct {
 	Power int  `json:",omitempty"` // the personal power (a PowerDef ID), once awake
 	Awake bool `json:",omitempty"`
 	Stage int  `json:",omitempty"` // 1..3: how many of its moves are theirs
+	Law   int  `json:",omitempty"` // a Legendary Law, only ever by the keeper's hand (threads_laws.go)
+	// an awakened villager who saw you cast, and whether they've come to
+	// talk about it (threads_talk.go)
+	SawYourMagic bool `json:",omitempty"`
+	SpokeOfMagic bool `json:",omitempty"`
 }
 
 // Fate is a destiny set by SIN's fate editor. It nudges the simulation

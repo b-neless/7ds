@@ -28,6 +28,12 @@ Environment:
 | A farmer with Blaze sets about a wolf that comes for him with his fire; with Ocean he waters the rows by day, once in half an hour | `TestVillagersUseTheirPowers` | **Passed** |
 | You can't ask for magic you don't know of; a friend owns to Healing Star; asked, he heals you and is paid; as a favour, it's owed and a gift squares it; someone who dislikes you refuses; seeing someone cast is knowing | `TestAskingForMagic` | **Passed** |
 | Asked in your own words, a villager owns to a power and offers what it can do for you | `TestAskingForMagicInYourOwnWords` | **Passed** |
+| Nobody holds a Law at the start; none can be woken or granted as a power; the keeper grants Truth; a mistake isn't a lie; a lie under a mark is noted, then judged when judgement is pronounced; stone stays still and takes no blow; dispelling can't undo it but the keeper can; Patience's dominion judges the first blow and not the answer; removing the Law takes its marks; the record is saved | `TestLegendaryLaws` | **Passed** |
+| Peace ignores a death he didn't cause and judges one by his own hand; Silence ignores another's deed and takes his voice for telling yours; Purity judges a kept Hollow shard | `TestLawsJudgeRealDeeds` | **Passed** |
+| A mastery move gathers; a blow breaks it and costs half; left alone it's cast, and it's in your story with magic | `TestMasteryMovesCanBeBroken` | **Passed** |
+| An awakened villager who sees you cast comes over and owns to their power | `TestFellowPractitionersApproach` | **Passed** |
+| Rewinding three times undoes a made holder, a Law, an enchantment and a status, and leaves the one natural holder | `TestMagicRewinds` | **Passed** |
+| One seed, one world for a fortnight: two worlds of the same seed, compared every day for fourteen days, match in every person's place, health, coins and belongings and every shop's stock | `TestOneSeedOneFortnight` | **Passed** |
 
 ## Camera and rendering stability (CAMERA)
 

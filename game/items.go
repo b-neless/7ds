@@ -697,8 +697,8 @@ func (v *Inventory) Sorted(cat int) []ItemID {
 func (v *Inventory) FirstFood() ItemID {
 	best, bv := INone, 0.0
 	for id, n := range v.Items {
-		if n > 0 && Items[id].Food > bv && id != IAle {
-			best, bv = id, Items[id].Food
+		if n > 0 && (Items[id].Food > bv || Items[id].Food == bv && bv > 0 && id < best) && id != IAle {
+			best, bv = id, Items[id].Food // ties to the lower number: the map's order never decides
 		}
 	}
 	return best

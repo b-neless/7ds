@@ -103,13 +103,17 @@ type Actor struct {
 	passTo         string              // a place chosen for Passage
 	castFoe        *Actor              // whom a villager's magic is meant for (threads_ai.go)
 	passWith       *Actor              // someone a Passage takes along, asked
-	Swimming       bool                // in the water up to the shoulders
-	hopFX, hopFY   float64             // a leap (over the Midsummer fire): from
-	hopTX, hopTY   float64             // to
-	hopT, hopDur   float64             // how far through it, in real seconds
-	jumpDrop       float64             // how far below the take-off the landing is (jump.go)
-	InTree         int                 // the tree they're up (climb.go)
-	Sink           float64             // how deep in sinking mud, 0..1 (hazards.go)
+	lastStruckBy   int                 // who last struck them, and when (threads_laws.go)
+	castWind       *pendingCast        // a mastery move gathering (threads.go)
+	castReady      bool
+	lastStruckAt   float64
+	Swimming       bool    // in the water up to the shoulders
+	hopFX, hopFY   float64 // a leap (over the Midsummer fire): from
+	hopTX, hopTY   float64 // to
+	hopT, hopDur   float64 // how far through it, in real seconds
+	jumpDrop       float64 // how far below the take-off the landing is (jump.go)
+	InTree         int     // the tree they're up (climb.go)
+	Sink           float64 // how deep in sinking mud, 0..1 (hazards.go)
 	stuckTold      bool
 	treeH          float64
 	treeFX, treeFY float64
@@ -188,6 +192,9 @@ func dirVec(d int) (float64, float64) {
 }
 
 func (a *Actor) Say(s string, secs float64) {
+	if a.hasFx("mute") && len(s) > 0 && s[0] != '*' {
+		s = "*mouths the words, but no sound comes*" // the Law of Silence
+	}
 	a.Bubble = s
 	a.BubbleT = secs
 }

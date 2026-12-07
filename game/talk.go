@@ -25,6 +25,14 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	if bornInWorld(p) && !w.can(p, CapConverse) {
 		return append(o, g.littleTalk(npc)...) // words, not conversations, yet (infant_play.go)
 	}
+	if p.hasFx("mute") {
+		// the Law of Silence took your voice: you can sign, and nod
+		add("Make yourself understood by signs", func() string {
+			return pickStr(w, "*watches your hands, frowning, then nods* ...I think I follow.", "*tilts their head* You can't speak? ...Write it down, then.")
+		})
+		add("Goodbye", nil)
+		return o
+	}
 	if formOf(p) == "wolf" {
 		// Beast Form is wordless
 		add("Growl", func() string {

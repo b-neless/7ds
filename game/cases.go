@@ -404,6 +404,10 @@ func (w *World) caseSuspects(cs *Case, wardens bool) []*Actor {
 
 // PettyTheft: a desperate villager takes food from a shop at night.
 func (w *World) PettyTheft(c *Actor, b *Building) *Case {
+	if c.hasFx("content") {
+		return nil // the Law of Selflessness: they don't want it
+	}
+
 	var items []ItemID
 	for id, n := range b.Stock {
 		if n > 0 && Items[id].Cat == CatFood {
@@ -433,6 +437,8 @@ func (w *World) PettyTheft(c *Actor, b *Building) *Case {
 	w.Say("Case %d: %s stole %d %s from %s", cs.ID, c.Name, n, Items[it].Name, b.Name)
 	w.PostNotice(fmt.Sprintf("Day %d: Thieves at %s in the night: %s gone. The Wardens will pay %d coins to whoever names the culprit. Speak to a Warden.",
 		cs.Day, b.Name, itemCount(it, n), cs.Reward))
+	w.lawEvent("crime", c, nil) // what the Laws watch for (threads_laws.go)
+	w.lawEvent("acquire", c, nil)
 	return cs
 }
 

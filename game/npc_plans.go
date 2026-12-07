@@ -159,7 +159,9 @@ func (w *World) pantryOf(b *Building) *Object {
 func foodIn(items map[ItemID]int) ItemID {
 	best, bv := INone, 0.0
 	for id, n := range items {
-		if n > 0 && Items[id] != nil && Items[id].Food > bv && id != IAle && id != IFish {
+		// equal food goes to the lower item number, so the map's order
+		// never decides (one seed, one world)
+		if n > 0 && Items[id] != nil && id != IAle && id != IFish && (Items[id].Food > bv || Items[id].Food == bv && bv > 0 && id < best) {
 			best, bv = id, Items[id].Food
 		}
 	}

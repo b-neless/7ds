@@ -255,7 +255,7 @@ func (w *World) threadsCensus() (adults, awake, advanced, masters int) {
 // npcMagicMinute: an awakened person's reserve comes back as they rest.
 func (w *World) npcMagicMinute() {
 	for _, a := range w.Actors {
-		if a.NPC == nil || !a.NPC.Magic.Awake || a.MP >= a.MaxMP {
+		if a.NPC == nil || !a.NPC.Magic.Awake || a.MP >= a.MaxMP || a.hasFx("hollowsick") {
 			continue
 		}
 		k := 0.6

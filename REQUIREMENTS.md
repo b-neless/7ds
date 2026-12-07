@@ -6,9 +6,9 @@ Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in t
 
 Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
 
-Totals: Done 557, Ongoing 4, Open 1817, Partial 1828.
+Totals: Done 604, Ongoing 4, Open 1765, Partial 1833.
 
-By level: Designed 1817, Partially implemented 1832, Functional 204, Tested 353.
+By level: Designed 1765, Partially implemented 1837, Functional 241, Tested 363.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -3192,7 +3192,7 @@ By level: Designed 1817, Partially implemented 1832, Functional 204, Tested 353.
 | THREADS | 10. Kingdoms and magical knights | Open | Designed |  |
 | THREADS | 11. Magical academies | Open | Designed |  |
 | THREADS | 12. Regional variation | Open | Designed |  |
-| THREADS | 13. Legendary power rarity | Partial | Partially implemented | No Legendary Law exists naturally (none is implemented yet); the Awakening is unique |
+| THREADS | 13. Legendary power rarity | Done | Tested | No Legendary Law exists naturally: none is held when a world is made, none can be woken, inherited, taught or found (TestLegendaryLaws); the Awakening is unique |
 | THREADS | 14. No automatic magical respawning | Done | Tested | Nobody is made awake to keep a number up; the Awakening is never replaced when its holder dies (TestAwakeningRegistryHolds) |
 | | **VOLUME III — MAGICAL AWAKENING, TRAINING AND MASTERY** | | | |
 | THREADS | 15. Natural potential | Partial | Partially implemented | Potential is heavy-tailed, from parents and people, and hidden until someone who knows looks (BIRTH); awakening needs real potential |
@@ -3210,7 +3210,7 @@ By level: Designed 1817, Partially implemented 1832, Functional 204, Tested 353.
 | THREADS | 26. Initial casting balance | Partial | Partially implemented | Costs and recoveries per move from the catalogue |
 | THREADS | 27. Magical recovery | Partial | Partially implemented | Your reserve refills over time; villagers' too, faster asleep |
 | THREADS | 28. Magical exhaustion | Partial | Partially implemented | Spending everything leaves you spent for a minute (no casting); Maximum Drive leaves you drained when it ends |
-| THREADS | 29. Casting interruption | Open | Designed |  |
+| THREADS | 29. Casting interruption | Done | Tested | A mastery move (Move III) gathers for half a second; a blow in that time breaks it, and half its cost is lost; left alone it is cast (TestMasteryMovesCanBeBroken) |
 | THREADS | 30. Target validation | Partial | Partially implemented | Moves refuse with a reason: nobody in front, no sun, no sky indoors, nowhere clear to blink to, nowhere known to go, not hurt enough for Crisis, nothing to dispel, not willing to be woken |
 | THREADS | 31. Environmental integration | Partial | Partially implemented | Fire, ice, water, crops, stone, weather, light, smoke, lamps and hearths all respond to the moves that touch them |
 | THREADS | 32. Friendly fire and collateral consequences | Partial | Partially implemented | Your area magic hurts villagers in it (and is assault); snatching someone's things by magic is theft; in the ring it disqualifies you |
@@ -3505,51 +3505,51 @@ By level: Designed 1817, Partially implemented 1832, Functional 204, Tested 353.
 | THREADS | Move II — Greater Enchantment | Partial | Partially implemented | Implemented: your weapon (or armour) takes an enchantment that strengthens it, for a while or for good; the great ones need a crystal shard. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
 | THREADS | Move III — Master Imprint | Partial | Partially implemented | Implemented: your weapon (or armour) takes an enchantment that strengthens it, for a while or for good; the great ones need a crystal shard. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
 | | **VOLUME XIII — THE TEN LEGENDARY LAWS** | | | |
-| THREADS | 34. SIN-exclusive supernatural authority | Open | Designed |  |
-| THREADS | 35. Legendary Laws must be recognised as extraordinary | Open | Designed |  |
-| THREADS | 36. Law implementation architecture | Open | Designed |  |
-| THREADS | LEGENDARY LAW 121 — LAW OF TRUTH | Open | Designed |  |
-| THREADS | Ability I — Truthmark | Open | Designed |  |
-| THREADS | Ability II — Stone Judgement | Open | Designed |  |
-| THREADS | Ability III — Dominion of Truth | Open | Designed |  |
-| THREADS | LEGENDARY LAW 122 — LAW OF PEACE | Open | Designed |  |
-| THREADS | Ability I — Peace Mark | Open | Designed |  |
-| THREADS | Ability II — Peace's Judgement | Open | Designed |  |
-| THREADS | Ability III — Dominion of Peace | Open | Designed |  |
-| THREADS | LEGENDARY LAW 123 — LAW OF COMPASSION | Open | Designed |  |
-| THREADS | Ability I — Compassion Mark | Open | Designed |  |
-| THREADS | Ability II — Hostility Suppression | Open | Designed |  |
-| THREADS | Ability III — Dominion of Compassion | Open | Designed |  |
-| THREADS | LEGENDARY LAW 124 — LAW OF FAITH | Open | Designed |  |
-| THREADS | Ability I — Sacred Oath | Open | Designed |  |
-| THREADS | Ability II — Oath Judgement | Open | Designed |  |
-| THREADS | Ability III — Dominion of Faith | Open | Designed |  |
-| THREADS | LEGENDARY LAW 125 — LAW OF REST | Open | Designed |  |
-| THREADS | Ability I — Rest Mark | Open | Designed |  |
-| THREADS | Ability II — Sealed Exhaustion | Open | Designed |  |
-| THREADS | Ability III — Dominion of Rest | Open | Designed |  |
-| THREADS | LEGENDARY LAW 126 — LAW OF SILENCE | Open | Designed |  |
-| THREADS | Ability I — Silence Mark | Open | Designed |  |
-| THREADS | Ability II — Stolen Voice | Open | Designed |  |
-| THREADS | Ability III — Dominion of Silence | Open | Designed |  |
-| THREADS | LEGENDARY LAW 127 — LAW OF ALLEGIANCE | Open | Designed |  |
-| THREADS | Ability I — Allegiance Mark | Open | Designed |  |
-| THREADS | Ability II — Allegiance Judgement | Open | Designed |  |
-| THREADS | Ability III — Dominion of Allegiance | Open | Designed |  |
-| THREADS | LEGENDARY LAW 128 — LAW OF PATIENCE | Open | Designed |  |
-| THREADS | Ability I — Patience Mark | Open | Designed |  |
-| THREADS | Ability II — Agony Judgement | Open | Designed |  |
-| THREADS | Ability III — Dominion of Patience | Open | Designed |  |
-| THREADS | LEGENDARY LAW 129 — LAW OF PURITY | Open | Designed |  |
-| THREADS | Ability I — Purity Mark | Open | Designed |  |
-| THREADS | Ability II — Affliction | Open | Designed |  |
-| THREADS | Ability III — Dominion of Purity | Open | Designed |  |
-| THREADS | LEGENDARY LAW 130 — LAW OF SELFLESSNESS | Open | Designed |  |
-| THREADS | Ability I — Desire Mark | Open | Designed |  |
-| THREADS | Ability II — Desire Suppression | Open | Designed |  |
-| THREADS | Ability III — Dominion of Selflessness | Open | Designed |  |
-| THREADS | 37. Legendary Law administration | Open | Designed |  |
-| THREADS | 38. Legendary Law conflicts | Open | Designed |  |
+| THREADS | 34. SIN-exclusive supernatural authority | Done | Tested | The ten Laws are given only by the keeper (/law grant), to you or anyone chosen; never by training, birth, inheritance, awakening, enchantment, killing, world-making or study; nobody holds one by default (TestLegendaryLaws) |
+| THREADS | 35. Legendary Laws must be recognised as extraordinary | Partial | Partially implemented | Those who see a Law worked are amazed or afraid and remember it; nobody else learns of it. Still to do: the Laws in the realm's lore and books |
+| THREADS | 36. Law implementation architecture | Partial | Partially implemented | One framework for all ten (threads_laws.go): a condition, its scope (a marked person, or everyone in a Dominion), duration, the real events that break it, the judgement, revocation and the keeper's provenance. Still to do: resistance and exemptions |
+| THREADS | LEGENDARY LAW 121 — LAW OF TRUTH | Done | Tested | Truthmark notes deliberate lies only (Veracity VLie: never a mistake, a guess or a silence); Stone Judgement turns the liar to stone for a day: still, untouchable, kept, not removed; Dominion of Truth over a place for a day (TestLegendaryLaws) |
+| THREADS | Ability I — Truthmark | Done | Functional | The mark: placed on the person in front of the holder; the Law then notes every real breach and the holder feels it |
+| THREADS | Ability II — Stone Judgement | Done | Functional | The judgement: pronounced on someone marked; a breach on record is judged at once, the next one when it comes |
+| THREADS | Ability III — Dominion of Truth | Done | Functional | The Dominion: for a day, everyone within ten paces of where it was cast is under the Law, judgement already pronounced |
+| THREADS | LEGENDARY LAW 122 — LAW OF PEACE | Done | Tested | A killing by their own hand only (KillActor with them as the killer): never a death they didn't cause; the judgement leaves them deathly weak for three days (TestLawsJudgeRealDeeds) |
+| THREADS | Ability I — Peace Mark | Done | Functional | The mark: placed on the person in front of the holder; the Law then notes every real breach and the holder feels it |
+| THREADS | Ability II — Peace's Judgement | Done | Functional | The judgement: pronounced on someone marked; a breach on record is judged at once, the next one when it comes |
+| THREADS | Ability III — Dominion of Peace | Done | Functional | The Dominion: for a day, everyone within ten paces of where it was cast is under the Law, judgement already pronounced |
+| THREADS | LEGENDARY LAW 123 — LAW OF COMPASSION | Done | Functional | A blow struck in hatred: at someone they truly hate (a real grudge) or someone already down or fleeing; the judgement takes the blow out of their hands and stays them a while |
+| THREADS | Ability I — Compassion Mark | Done | Functional | The mark: placed on the person in front of the holder; the Law then notes every real breach and the holder feels it |
+| THREADS | Ability II — Hostility Suppression | Done | Functional | The judgement: pronounced on someone marked; a breach on record is judged at once, the next one when it comes |
+| THREADS | Ability III — Dominion of Compassion | Done | Functional | The Dominion: for a day, everyone within ten paces of where it was cast is under the Law, judgement already pronounced |
+| THREADS | LEGENDARY LAW 124 — LAW OF FAITH | Done | Functional | The oath is set out when sworn: to break none of the valley's laws; a real crime breaks it; the curse saps them for days |
+| THREADS | Ability I — Sacred Oath | Done | Functional | The mark: placed on the person in front of the holder; the Law then notes every real breach and the holder feels it |
+| THREADS | Ability II — Oath Judgement | Done | Functional | The judgement: pronounced on someone marked; a breach on record is judged at once, the next one when it comes |
+| THREADS | Ability III — Dominion of Faith | Done | Functional | The Dominion: for a day, everyone within ten paces of where it was cast is under the Law, judgement already pronounced |
+| THREADS | LEGENDARY LAW 125 — LAW OF REST | Done | Functional | Magic forced from a reserve near empty; walking, work and living never count; their magic is sealed for a day |
+| THREADS | Ability I — Rest Mark | Done | Functional | The mark: placed on the person in front of the holder; the Law then notes every real breach and the holder feels it |
+| THREADS | Ability II — Sealed Exhaustion | Done | Functional | The judgement: pronounced on someone marked; a breach on record is judged at once, the next one when it comes |
+| THREADS | Ability III — Dominion of Rest | Done | Functional | The Dominion: for a day, everyone within ten paces of where it was cast is under the Law, judgement already pronounced |
+| THREADS | LEGENDARY LAW 126 — LAW OF SILENCE | Done | Tested | Telling of the holder's own deeds; the voice goes for a day, and signs still work (TestLawsJudgeRealDeeds) |
+| THREADS | Ability I — Silence Mark | Done | Functional | The mark: placed on the person in front of the holder; the Law then notes every real breach and the holder feels it |
+| THREADS | Ability II — Stolen Voice | Done | Functional | The judgement: pronounced on someone marked; a breach on record is judged at once, the next one when it comes |
+| THREADS | Ability III — Dominion of Silence | Done | Functional | The Dominion: for a day, everyone within ten paces of where it was cast is under the Law, judgement already pronounced |
+| THREADS | LEGENDARY LAW 127 — LAW OF ALLEGIANCE | Done | Functional | A blow or a crime against the holder; they are bound for a day from harming the holder, and stay themselves |
+| THREADS | Ability I — Allegiance Mark | Done | Functional | The mark: placed on the person in front of the holder; the Law then notes every real breach and the holder feels it |
+| THREADS | Ability II — Allegiance Judgement | Done | Functional | The judgement: pronounced on someone marked; a breach on record is judged at once, the next one when it comes |
+| THREADS | Ability III — Dominion of Allegiance | Done | Functional | The Dominion: for a day, everyone within ten paces of where it was cast is under the Law, judgement already pronounced |
+| THREADS | LEGENDARY LAW 128 — LAW OF PATIENCE | Done | Tested | Striking the first blow; an abstract pain (stunned, slowed, weakened) for a while; answering a blow never counts (TestLegendaryLaws) |
+| THREADS | Ability I — Patience Mark | Done | Functional | The mark: placed on the person in front of the holder; the Law then notes every real breach and the holder feels it |
+| THREADS | Ability II — Agony Judgement | Done | Functional | The judgement: pronounced on someone marked; a breach on record is judged at once, the next one when it comes |
+| THREADS | Ability III — Dominion of Patience | Done | Functional | The Dominion: for a day, everyone within ten paces of where it was cast is under the Law, judgement already pronounced |
+| THREADS | LEGENDARY LAW 129 — LAW OF PURITY | Done | Tested | Keeping a Hollow shard (fictional magical corruption only); the Hollow sickness for three days (TestLawsJudgeRealDeeds) |
+| THREADS | Ability I — Purity Mark | Done | Functional | The mark: placed on the person in front of the holder; the Law then notes every real breach and the holder feels it |
+| THREADS | Ability II — Affliction | Done | Functional | The judgement: pronounced on someone marked; a breach on record is judged at once, the next one when it comes |
+| THREADS | Ability III — Dominion of Purity | Done | Functional | The Dominion: for a day, everyone within ten paces of where it was cast is under the Law, judgement already pronounced |
+| THREADS | LEGENDARY LAW 130 — LAW OF SELFLESSNESS | Done | Functional | Taking what's another's, or selling their magic; for three days they won't take, and won't charge; nothing of who they are is lost |
+| THREADS | Ability I — Desire Mark | Done | Functional | The mark: placed on the person in front of the holder; the Law then notes every real breach and the holder feels it |
+| THREADS | Ability II — Desire Suppression | Done | Functional | The judgement: pronounced on someone marked; a breach on record is judged at once, the next one when it comes |
+| THREADS | Ability III — Dominion of Selflessness | Done | Functional | The Dominion: for a day, everyone within ten paces of where it was cast is under the Law, judgement already pronounced |
+| THREADS | 37. Legendary Law administration | Partial | Partially implemented | /law grant, /law remove (its marks go with it), /law clear, /laws (holders and grants), /laws marks, /laws domains, /laws events (each judgement with its cause). Still to do: adjusting a Law's parameters |
+| THREADS | 38. Legendary Law conflicts | Done | Functional | Overlapping Laws are taken in a fixed order, each at most once for one deed; a judgement never sets off another; every activation records its source |
 | | **VOLUME XIV — AUTONOMOUS NPC MAGIC** | | | |
 | THREADS | 39. NPCs must understand their powers | Partial | Partially implemented | Every awakened villager knows their own moves and uses them as they judge (threads_ai.go): in a fight, the move that best fits the moment by range, health and what is already on them; at home and work, what it is good for. Mira uses Discrimination when she looks at you (TestVillagersUseTheirPowers) |
 | THREADS | 40. Shared magic execution | Done | Functional | One cast path (CastMove) validates and applies every move for you and for villagers alike; villagers call it themselves when they fight, work or are asked |
@@ -3576,7 +3576,7 @@ By level: Designed 1817, Partially implemented 1832, Functional 204, Tested 353.
 | THREADS | 52. Negotiation | Partial | Partially implemented | A price, or a favour between friends. Still to do: haggling |
 | THREADS | 53. Favours | Done | Functional | A favour done is owed (kept in your standing with them) until a gift squares it; owing two, they won't do another |
 | THREADS | 54. Scheduled services | Open | Designed |  |
-| THREADS | 55. Magic users approaching the player | Open | Designed |  |
+| THREADS | 55. Magic users approaching the player | Partial | Partially implemented | An awakened villager who sees you use your power comes over once, says what they saw and owns to their own (TestFellowPractitionersApproach). Still to do: offers of teaching, rivalry |
 | | **VOLUME XVI — MAGIC, ECONOMY AND MEDIEVAL SOCIETY** | | | |
 | THREADS | 56. Magical occupations | Open | Designed |  |
 | THREADS | 57. Rare services affect prices | Partial | Partially implemented | A service's price follows its cost and how rare the power is (common 1x, rare 2.5x, exceptional 6x) |
@@ -3607,7 +3607,7 @@ By level: Designed 1817, Partially implemented 1832, Functional 204, Tested 353.
 | THREADS | 79. Magical sound | Partial | Partially implemented | Each thread's moves use a fitting sound from the game's set |
 | THREADS | 80. Rare magic should look impressive | Partial | Partially implemented | Great moves shake the screen and flash |
 | | **VOLUME XX — MAGICAL HISTORY, KNOWLEDGE AND REPUTATION** | | | |
-| THREADS | 81. Personal magical history | Open | Designed |  |
+| THREADS | 81. Personal magical history | Partial | Partially implemented | Your own story with magic is kept and shown in the journal's Skills: who found your gift, when it woke, each move's first use, each mastery level, a Law given, a Law's judgement. Still to do: villagers' stories |
 | THREADS | 82. Famous magical individuals | Open | Designed |  |
 | THREADS | 83. Concealed abilities | Partial | Partially implemented | The Awakening holder may know and hide what they have; Fade, Transparency and Minor Transformation hide you |
 | THREADS | 84. Magic discoveries and legends | Partial | Partially implemented | Word of the Awakening holder reaches the valley if they wake enough gifts, and their death is news |
@@ -3616,10 +3616,10 @@ By level: Designed 1817, Partially implemented 1832, Functional 204, Tested 353.
 | THREADS | 86. Magic catalogue | Done | Functional | /powers lists the 69 by thread, or one power's three moves in full |
 | THREADS | 87. Grant magical powers | Done | Functional | /grant gives anyone a power at a stage; the Awakening only by /awakening make |
 | THREADS | 88. Unique Awakening registry | Done | Functional | /awakening shows the registry: the natural holder (who, where, living or not, how they use it, gifts woken) and any the keeper made |
-| THREADS | 89. Legendary Law controls | Open | Designed |  |
+| THREADS | 89. Legendary Law controls | Partial | Partially implemented | As 37 |
 | THREADS | 90. Magic ESP | Partial | Partially implemented | /power shows anyone's whole magical profile, hidden parts included; /threads and /magic users count and list the valley's magic |
 | THREADS | 91. Energy administration | Partial | Partially implemented | /player mana and /power |
-| THREADS | 92. Magic decision debugging | Open | Designed |  |
+| THREADS | 92. Magic decision debugging | Done | Functional | /magicwhy shows what an awakened villager last thought about their power and why: the move chosen in a fight and its score, an everyday use, or why not (the hour, their reserve) |
 | | **VOLUME XXII — TECHNICAL IMPLEMENTATION REQUIREMENTS** | | | |
 | THREADS | 93. Shared power definitions | Done | Functional | One catalogue of powers (threads_cat.go) used by everything |
 | THREADS | 94. Shared move definitions | Done | Functional | One move definition per move, with its effect, numbers, status and tags |
@@ -3632,7 +3632,7 @@ By level: Designed 1817, Partially implemented 1832, Functional 204, Tested 353.
 | THREADS | 101. Information integrity | Partial | Partially implemented | You see only what you have found; SIN sees everything |
 | THREADS | 102. Local and distant magic simulation | Partial | Partially implemented | The Awakening holder's life abroad is lived a day at a time with the realm |
 | THREADS | 103. Save compatibility | Done | Functional | Older saves load: the threads are settled once, older lives keep their first spells as their thread's first power |
-| THREADS | 104. Rewind compatibility | Open | Designed |  |
+| THREADS | 104. Rewind compatibility | Done | Tested | A SIN rewind restores everyone's powers, statuses, enchantments, Laws and the registry with the rest of the world; rewinding again and again never adds a holder (TestMagicRewinds) |
 | | **VOLUME XXIII — MANDATORY FUNCTIONAL VALIDATION** | | | |
 | THREADS | 105. Complete catalogue verification | Done | Tested | TestSevenThreadsCatalogue: 69 powers, 207 distinct moves, one unique power, icons all different, nothing chooses the Awakening |
 | THREADS | 106. Individual move tests | Done | Tested | TestEveryMoveCasts casts all 207; specific tests for fire, water and growth, wards, statuses, weather, blink, forms, memory, detection and dispelling |
@@ -3641,7 +3641,7 @@ By level: Designed 1817, Partially implemented 1832, Functional 204, Tested 353.
 | THREADS | 109. Conversation magic test | Done | Tested | Asking whether someone has magic, asking for healing, a favour owed and squared, a refusal, and a request in your own words (TestAskingForMagic, TestAskingForMagicInYourOwnWords) |
 | THREADS | 110. Truthsense test | Done | Tested | Lie Sense and Clear Discernment work through the valley's truthsense: while they last, every statement is read as the gift reads it, at no further cost; a culprit's own story is a lie and a wrongly blamed story a mistake (TestLieSense) |
 | THREADS | 111. Awakening uniqueness test | Done | Tested | One natural holder, kept through save and load, not replaced on death, not grantable, only made by SIN (TestAwakeningRegistryHolds) |
-| THREADS | 112. Legendary Law exclusivity test | Open | Designed |  |
+| THREADS | 112. Legendary Law exclusivity test | Done | Tested | No Law at the start; none woken or granted as a power; only the keeper grants; marks, judgements and records as above (TestLegendaryLaws, TestLawsJudgeRealDeeds) |
 | THREADS | 113. Magical rarity testing | Done | Tested | TestMagicIsRare over eight worlds |
 | THREADS | 114. Long-term magical stability | Open | Designed |  |
 | THREADS | 115. Ordinary village experience test | Partial | Partially implemented | In most worlds the only magic in the valley is Mira's |

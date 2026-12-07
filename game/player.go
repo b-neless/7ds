@@ -152,6 +152,8 @@ type PlayerData struct {
 	ColdKept                                        int                    `json:",omitempty"` // food you carry kept cold until this day
 	Awakener                                        bool                   `json:",omitempty"` // you hold the Awakening (threads_npc.go)
 	KnownMagic                                      map[int]bool           `json:",omitempty"` // people you know have a power (threads_talk.go)
+	Law                                             int                    `json:",omitempty"` // a Legendary Law the keeper gave you (threads_laws.go)
+	MagicLog                                        []string               `json:",omitempty"` // your own story with magic (threads.go)
 	GuildOffer                                      string                 `json:",omitempty"` // a guild's place, offered for a contest won (guild_tourneys.go)
 	GuildOfferDay                                   int                    `json:",omitempty"`
 	WalkX, WalkY                                    float64                `json:",omitempty"`
@@ -380,6 +382,7 @@ func (w *World) Grow(a *Actor, stat string, amt float64, targetValor float64) {
 		p.Mastery += amt
 		if after := masteryLevel(p.Mastery); after > before {
 			w.Toast(fmt.Sprintf("%s mastery rose to level %d! %s", AffNames[p.Aff], after, w.masteryUnlockFor(a, after)), AffColor[p.Aff])
+			w.magicLog(a, fmt.Sprintf("Mastery of the %s reached level %d.", AffNames[p.Aff], after))
 			w.Sound("levelup", a)
 			w.Emit(a.Map, PStar, a.X, a.Y-16, 10, 24, AffColor[p.Aff])
 		}
@@ -1382,6 +1385,9 @@ func (w *World) updatePlayerStats(a *Actor, dt float64) {
 	regen := 1.4
 	if p.Race == Sylph {
 		regen = 2.2
+	}
+	if a.hasFx("hollowsick") {
+		regen = 0 // the Law of Purity's affliction
 	}
 	a.MP = math.Min(a.MaxMP, a.MP+dt*regen)
 	hpRegen := 0.25

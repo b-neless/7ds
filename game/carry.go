@@ -421,6 +421,9 @@ func (w *World) KillActor(t *Actor, cause string, by *Actor) {
 	n.DeathCause = cause
 	n.DeathDay = w.dayIndex()
 	w.holderDied(t) // the Awakening goes with them (threads_npc.go)
+	if by != nil && by != t && (by.P != nil || by.NPC != nil) {
+		w.lawEvent("kill", by, t) // by their own hand (threads_laws.go)
+	}
 	n.Act = nil
 	w.leaveRemains(t)
 	byID := []int{t.ID}

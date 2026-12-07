@@ -184,6 +184,7 @@ type NPC struct {
 	Forgot      []Memory `json:",omitempty"` // memories veiled by magic (threads_fx.go)
 	magicT      float64  // until they next think about their power (threads_ai.go)
 	magicUsed   float64  // when they last put it to an ordinary use
+	magicWhy    string   // their last thought about it, for SIN
 	Knows       map[int]bool
 	Src         map[int]*Hearsay // where they heard it, and their version
 	lastTold    int              // the last event they told the player about

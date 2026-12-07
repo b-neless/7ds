@@ -40,6 +40,9 @@ func (w *World) claim(a *Actor, v Veracity) {
 		w.said = map[int]Veracity{}
 	}
 	w.said[a.ID] = v
+	if v == VLie {
+		w.lawEvent("lie", a, nil) // the Law of Truth watches for a deliberate lie (threads_laws.go)
+	}
 }
 
 func (w *World) lastClaim(a *Actor) Veracity {

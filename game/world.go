@@ -595,9 +595,11 @@ type World struct {
 	LyingIn        map[int]int         // mothers resting after a birth, until the day
 	Outing         *Outing             // a family outing under way today (outing.go)
 	Threads        *ThreadsState       // the Seven Threads' world record (threads_npc.go)
-	magicSkyT      float64             // game minutes the sky stays as magic made it (threads_fx.go)
-	fxDepth        int                 // inside a magical reversal (threads.go)
-	youngNoteT     int                 // the last refusal of a young body (lifestage.go)
+	LawState       *LawState           // the Legendary Laws' marks, grants and judgements (threads_laws.go)
+	lawDepth       int
+	magicSkyT      float64 // game minutes the sky stays as magic made it (threads_fx.go)
+	fxDepth        int     // inside a magical reversal (threads.go)
+	youngNoteT     int     // the last refusal of a young body (lifestage.go)
 	youngNoteMsg   string
 	heard          map[int]string // the last line each person said near a baby (infant_play.go)
 	tspots         map[string][]pt

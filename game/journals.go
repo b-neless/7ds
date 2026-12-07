@@ -420,6 +420,9 @@ func (w *World) skillRows() []string {
 	if pd.Rank > 0 {
 		out = append(out, "Warden: "+RankNames[pd.Rank])
 	}
+	for _, l := range pd.MagicLog {
+		out = append(out, "Magic, "+l) // your own story with magic (threads.go)
+	}
 	if len(out) == 0 {
 		out = append(out, "(nothing much yet)")
 	}

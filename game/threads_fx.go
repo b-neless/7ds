@@ -595,6 +595,9 @@ func (w *World) dispelNear(a *Actor, x, y, r float64, skip *Actor) int {
 			continue
 		}
 		for k := range t.Fx {
+			if lawPenaltyKey(k) {
+				continue // a Law's judgement isn't undone by ordinary magic
+			}
 			delete(t.Fx, k)
 			n++
 		}
@@ -840,6 +843,7 @@ func (w *World) awakenBy(a *Actor, mv *MoveDef, ax, ay float64) (string, bool) {
 	case t.P != nil:
 		t.P.WakeLessons = 99
 		t.P.MagicKnown = true
+		w.magicLog(t, fmt.Sprintf("%s woke your gift with the Awakening.", firstName(a.Name)))
 		if t.P.Power == 0 {
 			t.P.Power = choosePower(aff, fmt.Sprint("p", t.ID))
 		}

@@ -447,6 +447,7 @@ func (w *World) Step(dt float64) {
 		w.helpTick()
 		w.magicSkyTick(1) // weather magic made fades (threads_fx.go)
 		w.npcMagicMinute()
+		w.lawMinute()
 		w.hearingTick()
 		if int(w.Clock)%10 == 0 {
 			w.minderCheck()
@@ -589,6 +590,10 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 	}
 	if w.infantPlayer() {
 		g.updateInfant(dt, modal) // a baby's own actions (infant_play.go)
+		return
+	}
+	if a.hasFx("stone") {
+		a.Moving = false // turned to stone by the Law of Truth: nothing moves until it passes
 		return
 	}
 	if !modal {

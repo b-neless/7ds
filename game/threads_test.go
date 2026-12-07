@@ -117,7 +117,7 @@ func TestEveryMoveCasts(t *testing.T) {
 			p.P.Weapon = ISword
 			p.Inv.Add(ISword, 1)
 			mp := p.MP
-			msg := w.CastMove(p, k, 1, 0)
+			msg := castFull(w, p, k, 1, 0)
 			if strings.Contains(msg, "hasn't been worked out") || strings.Contains(msg, "You have no power to call on") {
 				t.Fatalf("%s %s: %q", pw.Name, pw.Moves[k-1].Name, msg)
 			}
@@ -334,7 +334,7 @@ func TestMemoryVeilAndRestoration(t *testing.T) {
 	if len(n.NPC.Forgot) == 0 {
 		t.Fatal("a veiled memory is lost, not kept")
 	}
-	w.CastMove(p, 3, 1, 0)
+	castFull(w, p, 3, 1, 0)
 	found := false
 	for _, m := range n.NPC.Mem {
 		found = found || m.Kind == MemTheft && m.Who == p.ID
@@ -700,5 +700,275 @@ func TestAskingForMagicInYourOwnWords(t *testing.T) {
 	p.HP = p.MaxHP / 2
 	if _, act := w.Converse(gil, "Please heal me"); act != "#magic" {
 		t.Fatal("no services offered when asked in words")
+	}
+}
+
+// The Legendary Laws: nobody has one, nothing makes one but the keeper,
+// and a Law judges only what someone really did (THREADS §34-38, 112).
+func TestLegendaryLaws(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	for _, a := range w.Actors {
+		if lawOf(a) != nil {
+			t.Fatalf("%s holds a Law nobody gave", a.Name)
+		}
+	}
+	if len(Laws) != 10 {
+		t.Fatal("ten Laws")
+	}
+	for _, l := range Laws {
+		for af := Affinity(0); af < NumAff; af++ {
+			for _, pw := range compatiblePowers(af) {
+				if pw.ID == l.ID {
+					t.Fatal("a Law can be woken")
+				}
+			}
+		}
+		if _, err := w.grantPower(p, l, 3); err == nil {
+			t.Fatal("a Law granted as a power")
+		}
+	}
+	x, y := tileCenter(40, 52)
+	w.Teleport(p, w.Over, x, y)
+	p.Dir, p.AimX, p.AimY = DirRight, 1, 0
+	if _, err := w.grantLaw(p, lawByID[LawTruth]); err != nil {
+		t.Fatal(err)
+	}
+	thief := w.ByName["Marta Hollis"]
+	w.Teleport(thief, w.Over, p.X+TS, p.Y)
+	thief.NPC.Act = nil
+	// a mark: a lie is noted, not judged
+	if msg := w.CastLaw(p, 1, 1, 0); !strings.Contains(msg, "Law of Truth") {
+		t.Fatalf("Truthmark: %q", msg)
+	}
+	w.claim(thief, VMistaken) // an honest mistake is no lie
+	if thief.hasFx("stone") || w.markOn(thief, LawTruth, p.ID).Breaches != 0 {
+		t.Fatal("a mistake counted as a lie")
+	}
+	w.claim(thief, VLie)
+	if thief.hasFx("stone") || w.markOn(thief, LawTruth, p.ID).Breaches != 1 {
+		t.Fatal("a lie under a mark alone should be noted, not judged")
+	}
+	// judgement: the lie on record is judged at once; she's stone, not gone
+	p.Cb.LawCD = [3]float64{}
+	w.CastLaw(p, 2, 1, 0)
+	if !thief.hasFx("stone") || thief.Removed {
+		t.Fatal("Stone Judgement")
+	}
+	tx := thief.X
+	hp := thief.HP
+	for i := 0; i < 120; i++ {
+		w.Step(tick)
+	}
+	if thief.X != tx || thief.HP != hp {
+		t.Fatal("stone moved, or was hurt")
+	}
+	w.Damage(p, thief, 30, 1, 0, 0, false)
+	if thief.HP != hp {
+		t.Fatal("stone took a blow")
+	}
+	// ordinary magic can't undo a Law's judgement; the keeper can
+	w.dispelNear(p, thief.X, thief.Y, TS, nil)
+	if !thief.hasFx("stone") {
+		t.Fatal("dispelled a Law")
+	}
+	if w.clearLaw(thief) != 1 || thief.hasFx("stone") {
+		t.Fatal("the keeper couldn't clear it")
+	}
+	// every activation is recorded with its cause
+	ls := w.laws()
+	if len(ls.Events) < 2 || !strings.Contains(ls.Events[len(ls.Events)-1].Source, "mark") {
+		t.Fatalf("events: %+v", ls.Events)
+	}
+	// Patience, in a dominion: the first blow brings the pain, and the
+	// pain never sets itself off again
+	if _, err := w.grantLaw(p, lawByID[LawPatience]); err != nil {
+		t.Fatal(err)
+	}
+	p.Cb.LawCD = [3]float64{}
+	p.MP = p.MaxMP
+	w.CastLaw(p, 3, 1, 0)
+	gil := w.ByName["Gil Barrow"]
+	w.Teleport(gil, w.Over, p.X+TS, p.Y+TS)
+	w.Teleport(thief, w.Over, p.X-TS, p.Y)
+	n := len(ls.Events)
+	w.Damage(gil, thief, 5, 1, 0, 0, false)
+	if !gil.hasFx("agony") || len(ls.Events) != n+1 {
+		t.Fatalf("the first blow wasn't judged (%d events)", len(ls.Events)-n)
+	}
+	// struck back, she isn't striking first
+	w.Damage(thief, gil, 5, 1, 0, 0, false)
+	if thief.hasFx("agony") {
+		t.Fatal("answering a blow counted as striking first")
+	}
+	// the keeper takes it back, and its marks go with it
+	if _, err := w.removeLaw(p); err != nil {
+		t.Fatal(err)
+	}
+	for _, m := range ls.Marks {
+		if m.Holder == p.ID {
+			t.Fatal("a mark outlived its Law")
+		}
+	}
+	if len(ls.Grants) != 2 || ls.Grants[1].Removed == 0 {
+		t.Fatal("provenance")
+	}
+	// it all survives a save
+	sd, err := g.buildSave()
+	if err != nil {
+		t.Fatal(err)
+	}
+	b, _ := json.Marshal(sd)
+	var back SaveData
+	if err := json.Unmarshal(b, &back); err != nil {
+		t.Fatal(err)
+	}
+	if back.Laws == nil || len(back.Laws.Events) != len(ls.Events) || len(back.Laws.Grants) != 2 {
+		t.Fatal("the Laws' record wasn't saved")
+	}
+}
+
+// Peace: only a killing by one's own hand; Silence: only telling of the
+// holder's deed; Purity: a kept Hollow shard.
+func TestLawsJudgeRealDeeds(t *testing.T) {
+	w, p := threadsWorld(t)
+	gil := w.ByName["Gil Barrow"]
+	w.Teleport(gil, w.Over, p.X+TS, p.Y)
+	for _, id := range []int{LawPeace, LawSilence, LawPurity} {
+		w.grantLaw(p, lawByID[id])
+		p.Cb.LawCD = [3]float64{}
+		p.MP = p.MaxMP
+		w.CastLaw(p, 1, 1, 0)
+		p.Cb.LawCD = [3]float64{}
+		w.CastLaw(p, 2, 1, 0)
+	}
+	// a death he didn't cause is nothing to him
+	other := w.ByName["Brother Aldo"]
+	w.KillActor(other, "a fever", nil)
+	if gil.hasFx("lifeless") {
+		t.Fatal("judged for a death he didn't cause")
+	}
+	w.KillActor(w.ByName["Wen Lo"], "struck down", gil)
+	if !gil.hasFx("lifeless") || gil.HP > gil.MaxHP*0.25+0.01 {
+		t.Fatal("a killing by his own hand went unjudged")
+	}
+	// telling of something someone else did isn't speaking of yours
+	ev := w.NewEvent(EvTheft, w.ByName["Marta Hollis"], nil, "the square", 0.5, true)
+	w.eventText(ev, gil)
+	if gil.hasFx("mute") {
+		t.Fatal("silenced for another's deed")
+	}
+	ev2 := w.NewEvent(EvTheft, p, nil, "the square", 0.5, true)
+	w.eventText(ev2, gil)
+	if !gil.hasFx("mute") {
+		t.Fatal("spoke of the holder's deed, and kept his voice")
+	}
+	gil.Say("Hello there", 2)
+	if !strings.Contains(gil.Bubble, "no sound") {
+		t.Fatal("a stolen voice still speaks")
+	}
+	// a Hollow shard kept
+	gil.Inv.Add(IShard, 1)
+	w.Clock = float64(int(w.Clock)/30*30 + 30)
+	w.lawMinute()
+	if !gil.hasFx("hollowsick") {
+		t.Fatal("kept a shard under the Law of Purity, unjudged")
+	}
+}
+
+// A SIN rewind takes the magic back with everything else, and rewinding
+// again and again never makes another Awakening holder (THREADS §104).
+func TestMagicRewinds(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	holder := w.Threads.Holder.Name
+	s := g.snapshot("before")
+	p := w.Player
+	if _, err := w.makeAwakener(p); err != nil {
+		t.Fatal(err)
+	}
+	w.grantLaw(p, lawByID[LawTruth])
+	p.Inv.Add(ISword, 1)
+	p.P.Weapon = ISword
+	p.P.Enchant = &Enchant{Item: ISword, Bonus: 0.4}
+	w.addFx(p, "might", 60, 0.3, p)
+	for i := 0; i < 3; i++ {
+		if err := g.restore(s); err != nil {
+			t.Fatal(err)
+		}
+	}
+	w = g.W
+	p = w.Player
+	if p.P.Power == 147 || p.P.Law != 0 || p.P.Enchant != nil || p.hasFx("might") {
+		t.Fatal("the rewind kept magic made after it")
+	}
+	if len(w.awakeningHolders()) != 1 || w.Threads.Holder.Name != holder || len(w.Threads.Made) != 0 {
+		t.Fatal("rewinding made or lost a holder")
+	}
+}
+
+// castFull: a move cast and, if it's a mastery move that gathers, seen
+// through to its casting.
+func castFull(w *World, a *Actor, k int, ax, ay float64) string {
+	msg := w.CastMove(a, k, ax, ay)
+	if pc := a.castWind; pc != nil {
+		// as windTick casts it once it's gathered, with its answer kept
+		a.castWind = nil
+		a.castReady, a.castAt, a.castFoe = true, pc.At, pc.Foe
+		msg = w.CastMove(a, pc.K, pc.AX, pc.AY)
+		a.castReady, a.castAt, a.castFoe = false, nil, nil
+	}
+	return msg
+}
+
+// A mastery move gathers for a moment, and a blow breaks it (THREADS §29).
+func TestMasteryMovesCanBeBroken(t *testing.T) {
+	w, p := threadsWorld(t)
+	grantFull(t, w, p, 4) // Blizzard: Winter Dominion
+	mp := p.MP
+	w.CastMove(p, 3, 1, 0)
+	if p.castWind == nil || p.MP != mp {
+		t.Fatal("a mastery move went off at once")
+	}
+	foe := w.ByName["Kael Dunmore"]
+	p.Iframe = 0
+	w.Damage(foe, p, 3, 1, 0, 0, false)
+	if p.castWind != nil || p.MP >= mp || p.Cb.MoveCD[2] > 0 {
+		t.Fatal("the blow didn't break it, or it still went off")
+	}
+	// left alone, it's cast
+	p.MP = mp
+	w.CastMove(p, 3, 1, 0)
+	for i := 0; i < 40; i++ {
+		w.fxTick(tick)
+	}
+	if p.Cb.MoveCD[2] <= 0 || w.Weather.Kind != WRain && !w.Weather.ForceSnow {
+		t.Fatal("left alone, it never came")
+	}
+	if len(p.P.MagicLog) == 0 || !strings.Contains(strings.Join(p.P.MagicLog, " "), "Winter Dominion") {
+		t.Fatalf("your story with magic: %v", p.P.MagicLog)
+	}
+}
+
+// An awakened villager who sees you cast comes over, one practitioner to
+// another, and owns to theirs (THREADS §55).
+func TestFellowPractitionersApproach(t *testing.T) {
+	w, p := threadsWorld(t)
+	grantFull(t, w, p, 1)
+	gil := w.ByName["Gil Barrow"]
+	grantFull(t, w, gil, 9)
+	w.Teleport(gil, w.Over, p.X+4*TS, p.Y)
+	gil.NPC.Act = nil
+	if w.approachReason(gil) == whyMagic {
+		t.Fatal("he knows of your magic without seeing it")
+	}
+	w.CastMove(p, 1, 1, 0)
+	if !gil.NPC.Magic.SawYourMagic || w.approachReason(gil) != whyMagic {
+		t.Fatal("he saw you cast and has nothing to say")
+	}
+	w.arriveWith(gil, whyMagic)
+	if !strings.Contains(gil.Bubble, "Ocean") || !w.knowsPowerOf(gil) || w.approachReason(gil) == whyMagic {
+		t.Fatalf("he came over: %q", gil.Bubble)
 	}
 }

@@ -91,6 +91,7 @@ func (w *World) wakeLesson(p *Actor) string {
 	pd.WakeLessons++
 	need := lessonsToWake(pd.Gift)
 	if pd.WakeLessons >= need {
+		w.magicLog(p, fmt.Sprintf("The %s woke in you, at the Archive.", AffNames[pd.Aff]))
 		w.Toast(fmt.Sprintf("Your %s is awake. You can cast.", AffNames[pd.Aff]), AffColor[pd.Aff])
 		w.Emit(p.Map, PStar, p.X, p.Y-16, 10, 20, AffColor[pd.Aff])
 		return fmt.Sprintf("There. Do you feel it answer? It's yours now: the %s, awake. Go gently with it.", AffNames[pd.Aff])
@@ -155,6 +156,7 @@ func (w *World) assessMagic(npc, p *Actor) string {
 	}
 	pd.MagicKnown = true
 	delete(pd.Codex, "assessed-none")
+	w.magicLog(p, fmt.Sprintf("%s found the %s in you.", firstName(npc.Name), AffNames[pd.Aff]))
 	w.Emit(p.Map, PStar, p.X, p.Y-16, 6, 14, AffColor[pd.Aff])
 	w.Toast(fmt.Sprintf("Mira felt a gift in you: the %s.", AffNames[pd.Aff]), AffColor[pd.Aff])
 	for _, id := range pd.Parents {
