@@ -478,7 +478,7 @@ func authoredOK(l *Look) bool {
 	if sdvFigures {
 		// the built-in hand-drawn heads were drawn for the old big-headed
 		// figures: only heads someone has supplied themselves are used
-		return sp != nil && sp.src != ""
+		return sp != nil && strings.HasSuffix(sp.src, ".png")
 	}
 	return sp != nil
 }

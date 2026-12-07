@@ -24,7 +24,7 @@ type cmetrics struct {
 // torso, arms and legs, two tiles tall; children, toddlers and babies each
 // their own build, not a grown-up shrunk. Every frame is painted to the one
 // set of proportions (the old hand-drawn big heads are set aside).
-var sdvFigures = true
+var sdvFigures = false // (on once the new heads and bodies are drawn: see ART_BIBLE)
 
 func chibiMetrics(l *Look) cmetrics {
 	if sdvFigures {
@@ -83,6 +83,19 @@ func sc(v int) int {
 		return (v + 1) / 2
 	}
 	return -((-v + 1) / 2)
+}
+
+// lsc: a limb's swing, scaled to the figure: the new figures' longer arms
+// and legs take three quarters of the painted stride, the old stubby ones
+// half.
+func lsc(v int) int {
+	if !sdvFigures {
+		return sc(v)
+	}
+	if v >= 0 {
+		return (v*3 + 2) / 4
+	}
+	return -((-v*3 + 2) / 4)
 }
 
 func paintChibi(l *Look, dir int, p Pose) *Img {
@@ -168,7 +181,7 @@ func paintChibi(l *Look, dir int, p Pose) *Img {
 	}
 	if side && !l.NoArmL {
 		sx, sy := cx+1, shoulderY+1
-		hx, hy := sx+sc(p.HandL[0]), hipY+sc(p.HandL[1])
+		hx, hy := sx+lsc(p.HandL[0]), hipY+lsc(p.HandL[1])
 		img.ThickLine(sx, sy, hx, hy, 2, e.Shade(armC(l.IronArmL, sleeve), 0.7))
 		img.FillRect(hx, hy, 2, 2, e.Shade(armC(l.IronArmL, skin), 0.8))
 	}
@@ -179,10 +192,10 @@ func paintChibi(l *Look, dir int, p Pose) *Img {
 	} else {
 		// boots peek under the hem
 		if side {
-			img.FillRect(cx-2+sc(p.LegA), feet-1, 3, 2, boots)
+			img.FillRect(cx-2+lsc(p.LegA), feet-1, 3, 2, boots)
 		} else {
-			img.FillRect(tx0+1, feet-1-sc(p.LegA), tw/2-1, 2, boots)
-			img.FillRect(cx+1, feet-1-sc(p.LegB), tw/2-1, 2, e.Shade(boots, 0.85))
+			img.FillRect(tx0+1, feet-1-lsc(p.LegA), tw/2-1, 2, boots)
+			img.FillRect(cx+1, feet-1-lsc(p.LegB), tw/2-1, 2, e.Shade(boots, 0.85))
 		}
 	}
 
@@ -193,7 +206,7 @@ func paintChibi(l *Look, dir int, p Pose) *Img {
 	if side {
 		if !l.NoArmR {
 			sx, sy := cx-1, shoulderY+1
-			hx, hy := sx+sc(p.HandR[0]), hipY+sc(p.HandR[1])
+			hx, hy := sx+lsc(p.HandR[0]), hipY+lsc(p.HandR[1])
 			img.ThickLine(sx, sy, hx, hy, 2, armC(l.IronArmR, sleeve))
 			img.FillRect(hx, hy, 2, 2, armC(l.IronArmR, skin))
 			if p.Held != HNone {
@@ -203,10 +216,10 @@ func paintChibi(l *Look, dir int, p Pose) *Img {
 	} else {
 		lsx, rsx := tx0-2, tx1+1
 		sy := shoulderY + 1
-		lhx, lhy := lsx+sc(p.HandL[0]), hipY+sc(p.HandL[1])
-		rhx, rhy := rsx+sc(p.HandR[0]), hipY+sc(p.HandR[1])
+		lhx, lhy := lsx+lsc(p.HandL[0]), hipY+lsc(p.HandL[1])
+		rhx, rhy := rsx+lsc(p.HandR[0]), hipY+lsc(p.HandR[1])
 		if dir == DirUp {
-			lhx, rhx = rsx-sc(p.HandL[0]), lsx-sc(p.HandR[0])
+			lhx, rhx = rsx-lsc(p.HandL[0]), lsx-lsc(p.HandR[0])
 			lsx, rsx = rsx, lsx
 		}
 		if !l.NoArmL {
@@ -325,7 +338,7 @@ func chibiLegs(img *Img, m cmetrics, dir int, p Pose, cx, tx0, tx1, hipY, feet i
 	}
 	if dir == DirLeft {
 		// far leg darker, then near leg; LegA/LegB are forward offsets
-		far, near := sc(p.LegB), sc(p.LegA)
+		far, near := lsc(p.LegB), lsc(p.LegA)
 		for i, off := range []int{far, near} {
 			pc, bc := pants, boots
 			if i == 0 {
@@ -339,7 +352,7 @@ func chibiLegs(img *Img, m cmetrics, dir int, p Pose, cx, tx0, tx1, hipY, feet i
 	}
 	// two legs with a dark parting between them
 	lw := (tx1 - tx0 - 2) / 2
-	liftL, liftR := sc(p.LegA), sc(p.LegB)
+	liftL, liftR := lsc(p.LegA), lsc(p.LegB)
 	if dir == DirUp {
 		liftL, liftR = liftR, liftL
 	}
@@ -1392,7 +1405,7 @@ func chibiLyingHead(l *Look) *Img {
 func sdvMetrics(l *Look) cmetrics {
 	// a grown person: 13-wide head 12 tall (hair included), shoulders and a
 	// body of 8, legs of 7: feet on row 30 of the 32-pixel frame
-	m := cmetrics{fw: 32, fh: 32, headW: 13, headH: 12, torsoW: 9, torsoH: 8, legH: 7}
+	m := cmetrics{fw: 32, fh: 32, headW: 13, headH: 12, torsoW: 9, torsoH: 8, legH: 8}
 	switch l.Build {
 	case 0:
 		m.torsoW = 8
@@ -1403,9 +1416,9 @@ func sdvMetrics(l *Look) cmetrics {
 	}
 	switch l.Height {
 	case 0:
-		m.legH, m.torsoH = 6, 7
+		m.legH, m.torsoH = 7, 7
 	case 2:
-		m.legH, m.torsoH = 8, 9
+		m.legH, m.torsoH = 9, 9
 	}
 	if l.Baby == 3 {
 		// a toddler: a round head, a small soft body, short legs

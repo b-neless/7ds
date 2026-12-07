@@ -2009,13 +2009,16 @@ func (m *InventoryMenu) Draw(g *Game, fb *Img) {
 	}
 	ids := a.Inv.Sorted(m.cat - 1)
 	cols := 8
+	// the bag's slots: a full grid of wells, filled or not (SDV §76)
+	rows := max(6, (len(ids)+cols-1)/cols)
+	for i := 0; i < rows*cols && 70+(i/cols)*36 < 300; i++ {
+		x, y := 40+(i%cols)*36, 70+(i/cols)*36
+		invSlot(fb, x, y, i == m.sel && i < len(ids))
+	}
 	for i, id := range ids {
 		x, y := 40+(i%cols)*36, 70+(i/cols)*36
-		fb.FillRect(x, y, 32, 32, uiParch2)
-		fb.RectLine(x, y, 32, 32, uiInk2)
-		if i == m.sel {
-			fb.RectLine(x-1, y-1, 34, 34, uiSel)
-			fb.RectLine(x, y, 32, 32, uiSel)
+		if y >= 300 {
+			break
 		}
 		fb.DrawScaled(Items[id].Icon, x, y, 2)
 		if c := a.Inv.Count(id); c > 1 {
@@ -3152,4 +3155,18 @@ func (m *ArrestMenu) Draw(g *Game, fb *Img) {
 	fb.Text(ScreenW/2-108, 132, name+": \"You're under arrest.\"", uiSel, 1)
 	fb.Text(ScreenW/2-108, 148, "Crimes: "+itoa(g.W.Crime.Offences)+" · Bounty "+itoa(g.W.Crime.Bounty), uiInk2, 1)
 	m.l.draw(fb, uiInk)
+}
+
+// invSlot: one slot of a bag or a chest: a well set into the page, its top
+// and left edges in shadow, ringed in gold when chosen.
+func invSlot(fb *Img, x, y int, sel bool) {
+	fb.FillRect(x, y, 32, 32, uiFrameD)
+	fb.FillRect(x+1, y+1, 30, 30, e.Mix(uiParch, uiParch2, 0.55))
+	fb.FillRect(x+1, y+1, 30, 2, e.Mix(uiParch2, uiFrameD, 0.35))
+	fb.FillRect(x+1, y+1, 2, 30, e.Mix(uiParch2, uiFrameD, 0.25))
+	fb.FillRect(x+1, y+30, 30, 1, e.Mix(uiParch, 0xffffff, 0.3))
+	if sel {
+		fb.RectLine(x-1, y-1, 34, 34, e.Hex(0xffd860))
+		fb.RectLine(x-2, y-2, 36, 36, uiSel)
+	}
 }

@@ -5142,15 +5142,15 @@ By level: Designed 1917, Partially implemented 2162, Functional 267, Tested 411.
 | SDV | 9. Rendering resolution | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | SDV | 10. Smooth camera movement | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | | **VOLUME III — COMPLETE CHARACTER ART RECONSTRUCTION** | | | |
-| SDV | 11. Replace existing character artwork | Partial | Partially implemented | Every figure is painted to new proportions: a head about two fifths of the height (13 wide, 12 tall with the hair), a real torso, arms and legs of 7, two tiles tall; the built-in hand-drawn big heads are set aside (heads someone supplies are still used). The painter is the same parametric one, so faces, hair, clothes and races carry over; it isn't hand-authored art yet |
-| SDV | 12. Character proportions | Partial | Partially implemented | Separate templates by age: toddler (round head, short legs), little child, child, nearly grown, adult (short, middling, tall; slight to broad), the big-boned peoples larger; a child is always shorter than a grown person (TestChildrenGrowYearByYear) |
+| SDV | 11. Replace existing character artwork | Partial | Partially implemented | Templates for the new proportions are written (a head about two fifths of the height on a real body with arms and legs, two tiles tall: sdvMetrics), but switched off: with the code-drawn heads at the new size the faces came out cruder than the hand-drawn ones, so the figures stay as they were until the new heads and bodies are drawn by hand. Not done yet |
+| SDV | 12. Character proportions | Partial | Partially implemented | Age templates exist (toddler, little child, child, nearly grown, adult by height and build) for the new figures, waiting on their art; the current figures keep their own age stages |
 | SDV | 13. Hair catalogue | Open | Designed |  |
 | SDV | 14. Facial variation | Open | Designed |  |
 | SDV | 15. Natural inheritance | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
 | SDV | 16. Fantasy races | Open | Designed |  |
 | SDV | 17. Medieval clothing | Open | Designed |  |
 | SDV | 18. Layered clothing | Open | Designed |  |
-| SDV | 19. Physical age development | Partial | Partially implemented | Newborn (swaddled), sitting and crawling baby, toddler, three childhood stages and adults are each drawn to their own build; the elderly keep the stoop. Adolescents use the nearly-grown build |
+| SDV | 19. Physical age development | Partial | Partially implemented | Newborn (swaddled), sitting and crawling baby, toddler, three childhood stages, adults and the stooped elderly each drawn to their own build in the current figures; the new-proportion set is waiting on its art |
 | | **VOLUME IV — CHARACTER ANIMATION RECONSTRUCTION** | | | |
 | SDV | 20. Complete animation library | Partial | Partially implemented | Books and libraries |
 | SDV | 21. Directional animation | Open | Designed |  |
@@ -5223,7 +5223,7 @@ By level: Designed 1917, Partially implemented 2162, Functional 267, Tested 411.
 | SDV | 74. Fish icons | Partial | Partially implemented | Fishing, species, traps, ice fishing, derby, legendary fish |
 | SDV | 75. Magical items | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
 | | **VOLUME XIV — COMPLETE USER INTERFACE REDESIGN** | | | |
-| SDV | 76. Replace the bulky dark interface | Partial | Partially implemented | The ordinary menus are redrawn warm: a wooden frame lit along its top and left round a cream page with a faint grain, brass corners, dark brown lettering, russet for what's selected on a soft gold ground. Every panel uses it (82 checked by screenshot); the HUD frames are dark walnut with a wooden edge. Item icons and the inventory grid aren't redrawn yet |
+| SDV | 76. Replace the bulky dark interface | Partial | Partially implemented | The ordinary menus are redrawn warm: a wooden frame lit along its top and left round a cream page with a faint grain, brass corners, dark brown lettering, russet for what's selected on a soft gold ground; the bag is a full grid of slots, filled or not. Every panel uses it (82 checked by screenshot); the HUD frames are dark walnut with a wooden edge. Item icons aren't redrawn yet |
 | SDV | 77. Interface materials and colours | Partial | Partially implemented | Parchment cream, warm wood, muted gold, dark brown outlines, small brass corner pieces; high contrast swaps to white on near-black |
 | SDV | 78. Hotbar | Partial | Partially implemented | Ten slots set in a wooden bar, cream wells, the chosen one raised and ringed in gold, counts and key numbers readable on them. Durability isn't shown |
 | SDV | 79. Crafting menu | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
