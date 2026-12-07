@@ -519,6 +519,9 @@ func (w *World) bindNewborn(c, mother *Actor) *Actor {
 		pd.Gift = giftNone
 	}
 	pd.Potential = cn.Magic.Potential
+	// some faint gifts lie too deep for lessons: only the Awakening reaches
+	// them (threads_search.go)
+	pd.DeepGift = pd.Gift == giftFaint && hash01(fmt.Sprintf("deep:%d:%d", w.Seed, c.ID)) < 0.3
 	pd.Hotbar = [10]ItemID{}
 	// the child's place in the world becomes yours
 	for i, a := range w.Actors {

@@ -289,6 +289,7 @@ func (w *World) lifeDay() {
 			p.P.Age = w.ageYears(p) // from the calendar, never a counter of its own
 			w.developDay()
 			w.playerBirthday() // family_time.go
+			w.searchDay()      // a family's search for the Awakening (threads_search.go)
 			w.teenAmbition()
 			w.lessonPurseDay()
 			w.homeTiesDay()

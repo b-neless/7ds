@@ -2,6 +2,7 @@ package game
 
 import (
 	"encoding/json"
+	"fmt"
 	"strings"
 	"testing"
 
@@ -970,5 +971,112 @@ func TestFellowPractitionersApproach(t *testing.T) {
 	w.arriveWith(gil, whyMagic)
 	if !strings.Contains(gil.Bubble, "Ocean") || !w.knowsPowerOf(gil) || w.approachReason(gil) == whyMagic {
 		t.Fatalf("he came over: %q", gil.Bubble)
+	}
+}
+
+// The search for the Awakening (BIRTH §142-143): a gift too deep for
+// lessons; a parent who asks, saves and takes the child along the real
+// roads; and what's found is what is.
+func TestTheSearchForTheAwakening(t *testing.T) {
+	g := bornGame(t, 777)
+	w := g.W
+	p := w.Player
+	p.P.BornAt = w.absMinute() - 9*DaysPerYear*1440*growScale(p)
+	p.P.Gift, p.P.DeepGift, p.P.MagicKnown, p.P.Aff, p.P.Potential = giftFaint, true, true, AffFrost, 0.4
+	p.Coins = 500
+	mira := w.ByName["Mira Venn"]
+	for i := 0; i < 8; i++ {
+		delete(p.P.Codex, fmt.Sprintf("lesson:%d", w.Day()))
+		w.magicLesson(mira, p, mira.NPC.R(p.ID))
+	}
+	if p.P.awake() || !p.P.Codex["deep-gift"] {
+		t.Fatal("lessons woke a deep gift, or Mira never said")
+	}
+	coins := p.Coins
+	delete(p.P.Codex, fmt.Sprintf("lesson:%d", w.Day()))
+	if msg := w.magicLesson(mira, p, mira.NPC.R(p.ID)); !strings.Contains(msg, "won't take your coin") || p.Coins != coins {
+		t.Fatalf("charged for a futile lesson: %q", msg)
+	}
+	// a parent set on it begins
+	var par *Actor
+	for _, id := range p.P.Parents {
+		if a := w.actorByID(id); a != nil && a.NPC != nil && !a.NPC.Dead {
+			par = a
+		}
+	}
+	if par == nil {
+		t.Skip("no parent in this world")
+	}
+	par.NPC.Hopes = "mage"
+	par.Coins = 400
+	w.searchDay()
+	s := p.P.Search
+	if s == nil || s.State != "asking" {
+		t.Fatal("no search begun")
+	}
+	par = w.actorByID(s.Parent) // whichever parent set their heart on it
+	par.Coins = 400
+	// word of the holder: put them somewhere the roads reach, known
+	h := w.Threads.Holder
+	home := w.Realm.Home().Name
+	var town string
+	for _, st := range w.Realm.Settlements {
+		if !st.Home && len(w.legsTo(home, st.Name)) >= 2 && len(w.legsTo(st.Name, home)) > 0 {
+			town = st.Name
+			break
+		}
+	}
+	if town == "" {
+		t.Skip("no town two legs away")
+	}
+	h.Settlement, h.ID, h.Died, h.Known, h.Way, h.Aware = town, 0, 0, true, "freely", true
+	for i := 0; i < 200 && s.State != "travelling"; i++ {
+		w.DayOffset++
+		w.searchDay()
+	}
+	if s.State != "travelling" || p.P.Booking == nil || !p.P.Booking.Family || p.P.Booking.Guardian != par.ID {
+		t.Fatalf("the family never set out (%s, %v)", s.State, s.Clues)
+	}
+	// the first leg: the parent walks you down and you're off
+	first := w.service(p.P.Booking.Passage)
+	if first.From != home {
+		t.Fatal("the first leg doesn't leave from home")
+	}
+	// arriving somewhere on the way: they book on toward the lead
+	p.P.Booking = nil
+	p.P.Away = first.To
+	if first.To != town {
+		w.searchArrived(first.To)
+		if p.P.Booking == nil || w.service(p.P.Booking.Passage).From != first.To {
+			t.Fatal("didn't book on toward the lead")
+		}
+		p.P.Booking = nil
+	}
+	// there: the holder wakes it, as the child's own power
+	p.P.Away = town
+	msg := w.searchArrived(town)
+	if !p.P.awake() || s.State != "found" || powerByID[p.P.Power] == nil || !strings.Contains(msg, "awake") {
+		t.Fatalf("not woken in %s: %q (%s)", town, msg, s.State)
+	}
+	if p.P.Booking == nil {
+		t.Fatal("no passage home")
+	}
+	// another time, another world: the holder doesn't know what they have
+	p.P.WakeLessons, p.P.Power = 0, 0
+	s.State, s.Tried = "travelling", nil
+	h.Way, h.Aware = "unaware", false
+	p.P.Booking = nil
+	if msg := w.askAfterAwakening(town, par); !strings.Contains(msg, "no idea") || s.State != "failed" {
+		t.Fatalf("an unaware holder: %q", msg)
+	}
+	// or they're dead, and there's nobody else
+	s.State = "travelling"
+	h.Died = w.dayIndex() - 30
+	if msg := w.askAfterAwakening(town, par); !strings.Contains(msg, "too late") || s.State != "failed" {
+		t.Fatalf("a dead holder: %q", msg)
+	}
+	// and in a town where they aren't, nobody's heard
+	if msg := w.askAfterAwakening(home+"x", par); !strings.Contains(msg, "Nobody here") {
+		t.Fatalf("a wrong town: %q", msg)
 	}
 }

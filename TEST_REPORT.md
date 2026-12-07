@@ -33,6 +33,7 @@ Environment:
 | A mastery move gathers; a blow breaks it and costs half; left alone it's cast, and it's in your story with magic | `TestMasteryMovesCanBeBroken` | **Passed** |
 | An awakened villager who sees you cast comes over and owns to their power | `TestFellowPractitionersApproach` | **Passed** |
 | Rewinding three times undoes a made holder, a Law, an enchantment and a status, and leaves the one natural holder | `TestMagicRewinds` | **Passed** |
+| The search for the Awakening: a deep gift lessons can't wake, Mira stops charging, a parent begins, hears where, saves and books the first leg from home, books on toward the lead, and there the holder wakes it as the child's own power, with a passage home booked; an unaware holder, a dead one and a wrong town each end it differently | `TestTheSearchForTheAwakening` | **Passed** |
 | One seed, one world for a fortnight: two worlds of the same seed, compared every day for fourteen days, match in every person's place, health, coins and belongings and every shop's stock | `TestOneSeedOneFortnight` | **Passed** |
 
 ## Camera and rendering stability (CAMERA)

@@ -278,7 +278,7 @@ THREADS	^SUPREME MASTER SPECIFICATION	Partial	The magic expansion's first phase:
 THREADS	^69 MAGICAL POWERS	Partial	69 powers and 207 moves are in; the 10 Legendary Laws and 30 abilities are not yet
 THREADS	^Important teleportation persistence	Done	Blink and Passage move the same person with everything they carry and their health; a carried child and those travelling with you go too; nothing is copied
 THREADS	^PERMANENT RULE	Done	Exactly one natural holder; never a second, never succeeded, inherited or replaced; only SIN can make another, recorded as made (TestAwakeningRegistryHolds)
-THREADS	^Unique holder\'s life	Partial	They live their own life abroad: grow up, may find out what they have, use it freely, for a fee, as a scholar, hide it or refuse, wake gifts, become known, and die of old age. Still to do: meeting them as a person
+THREADS	^Unique holder\'s life	Partial	They live their own life abroad: grow up, may find out what they have, use it freely, for a fee, as a scholar, hide it or refuse, wake gifts, become known, and die of old age. Anyone can ask after them in a town, and a family searching for them can find them there, with whatever they turn out to be (threads_search.go). Still to do: meeting them walking the town's streets
 THREADS	^World generation	Done	Chosen from the whole world's people when the world is made and kept in the registry; loading never makes another
 THREADS	^NPC autonomy	Partial	The holder wakes gifts abroad as they choose; Awaken needs a willing, awake person with real potential and wakes their own power
 THREADS	^Agricultural mage	Partial	Waters and brings on the crops about them by day, at most once an hour; can be asked to see to the crops by you
@@ -566,8 +566,8 @@ BIRTH	^138\.	Done	Parents know only what they saw or were told: a sign nobody no
 BIRTH	^139\.	Done	Mira can feel a gift and its thread, not its depth, and may miss a faint one (assessMagic; TestMagicIsFoundNotGiven)
 BIRTH	^140\.	Done	Waking takes lessons, then mastery grows with practice (potential.go)
 BIRTH	^141\.	Done	A parent told of a gift may set their heart on it if they care about schooling or have some gift themselves. They then hope for a mage and put twenty coins aside each week for Mira's lessons while the purse allows, or say so when it does not (TestParentsActOnASign)
-BIRTH	^142\.	Open	Not yet
-BIRTH	^143\.	Open	Not yet
+BIRTH	^142\.	Partial	A faint gift may lie too deep for lessons (fixed at birth); Mira says so and stops taking coin for lessons. A parent who hopes for it begins a search: asks Mira, travellers, merchants and the innkeeper (true word only if the holder's name has really got about, otherwise rumour, often wrong), puts coin aside each day, and when there's a lead with roads there and back books two seats and walks the child down to the caravan; town by town they go on by real passages, ask after the holder on arrival, and book the way home (threads_search.go; TestTheSearchForTheAwakening). Still to do: books, academies, buying a mount, arranging childcare
+BIRTH	^143\.	Done	The holder may be far off, unknown (rumours send the family to the wrong towns), unwilling (hidden or refusing), unable (too little potential), unaware of their power, or dead; the family can give up after four years of asking. The holder is never moved nearer (TestTheSearchForTheAwakening)
 BIRTH	^144\.	Done	The existing magic system is unchanged; a born gift wakes and grows the same way
 BIRTH	^145\.	Partial	Childhood follows whichever family you are born to; few circumstance-specific things yet
 BIRTH	^146\.	Partial	A farmer's child is asked to help in the fields and goes on meadow outings; there are no farm-specific seasons of childhood yet
@@ -578,7 +578,7 @@ BIRTH	^150\.	Open	Not yet
 BIRTH	^151\.	Open	Not yet
 BIRTH	^152\.	Open	Not yet
 BIRTH	^153\.	Open	Not yet
-BIRTH	^154\.	Open	Not yet
+BIRTH	^154\.	Partial	Each town a child reaches on the road is kept as a childhood memory, with who they were with. Still to do: memories of the road itself
 BIRTH	^155\.	Done	The infant HUD replaces the adult one (drawInfantHUD)
 BIRTH	^156\.	Done	Hunger, comfort, cleanliness and tiredness shown as a baby feels them
 BIRTH	^157\.	Done	Who is holding you and who is near, by what you know of them
@@ -655,7 +655,7 @@ BIRTH	^227\.	Done	TestAGrowingBody
 BIRTH	^228\.	Done	TestABabyLearnsByHearing
 BIRTH	^229\.	Done	TestSchooling
 BIRTH	^230\.	Done	TestFamilyOuting
-BIRTH	^231\.	Open	Not yet
+BIRTH	^231\.	Done	TestTheSearchForTheAwakening: the deep gift, the futile lessons, the search begun, word heard, coin saved, the first leg booked from home, on toward the lead, woken there as the child's own power and a passage home booked; and an unaware holder, a dead one and a wrong town
 BIRTH	^232\.	Partial	Toys, play with parents, birthdays and outings are tested (TestFamilyTime, TestFamilyOuting). A whole childhood is not yet run end to end
 BIRTH	^233\.	Done	TestFamilyTime, TestFamilyOuting
 BIRTH	^234\.	Done	TestAnotherLifeIsABirth

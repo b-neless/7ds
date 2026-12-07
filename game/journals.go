@@ -423,6 +423,7 @@ func (w *World) skillRows() []string {
 	for _, l := range pd.MagicLog {
 		out = append(out, "Magic, "+l) // your own story with magic (threads.go)
 	}
+	out = append(out, w.searchText()...)
 	if len(out) == 0 {
 		out = append(out, "(nothing much yet)")
 	}

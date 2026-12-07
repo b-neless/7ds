@@ -45,7 +45,8 @@ type Passage struct {
 type Booking struct {
 	Passage, Day int
 	Paid         int
-	Guardian     int `json:",omitempty"` // the parent who's taking a child along (and paid)
+	Guardian     int  `json:",omitempty"` // the parent who's taking a child along (and paid)
+	Family       bool `json:",omitempty"` // a family trip: the parent walks the child down to it (threads_search.go)
 }
 
 // Journey: on the road.
@@ -319,6 +320,12 @@ func (g *Game) departureTick() {
 			w.Toast(fmt.Sprintf("The %s isn't running: the road at %s is shut (%s). Your fare is returned.", serviceKinds[s.Kind], end.Name, end.RoadsWhy), 0xffc080)
 			return
 		}
+	}
+	if pd.Away == "" && b.Family && guardian != nil {
+		// the parent walks the child down to the road
+		ex, ey := tileCenter(OverW-6, 45)
+		w.Teleport(p, w.Over, ex, ey)
+		w.Toast(fmt.Sprintf("%s takes your hand and walks you down to the east road.", firstName(guardian.Name)), 0xf0e0c0)
 	}
 	if pd.Away == "" {
 		// at home: you have to be at the east road, or near Corin
@@ -787,6 +794,9 @@ func (w *World) arrive(j *Journey) string {
 		}
 	}
 	if j.To == w.Realm.Home().Name {
+		if s := p.P.Search; s != nil && s.State == "travelling" {
+			s.State = "asking" // home, to ask again (threads_search.go)
+		}
 		w.homeAgain()
 		w.ChronicleKind(HPlayer, 1, fmt.Sprintf("%s came home to Thistledown from %s.", p.Name, j.From), p.ID)
 		return "Home: the smell of Thistledown's chimneys, and the east road under your feet."
@@ -801,7 +811,14 @@ func (w *World) arrive(j *Journey) string {
 		s.Known = true
 	}
 	w.ChronicleKind(HPlayer, 1, fmt.Sprintf("%s travelled to %s.", p.Name, j.To), p.ID)
-	return "You've arrived in " + j.To + "." + w.recognised(j.To)
+	if w.isMinor(p) {
+		w.rememberChildhood(p, p.P.Escort, "came to "+j.To+" on the road") // a child's memory of travel
+	}
+	msg := "You've arrived in " + j.To + "." + w.recognised(j.To)
+	if l := w.searchArrived(j.To); l != "" {
+		msg += " " + l // the family's search (threads_search.go)
+	}
+	return msg
 }
 
 // ---------------------------------------------------------------------------
@@ -966,6 +983,10 @@ func (w *World) townOptions(g *Game, add func(string, func(*Game) bool), m *Jour
 		} else {
 			m.msg = strings.Join(ls, " ")
 		}
+		return false
+	})
+	at("inn")("Ask after anyone who can wake a sleeping gift", func(g *Game) bool {
+		m.msg = w.askAfterAwakening(town, p) // the Awakening holder, if they're here (threads_search.go)
 		return false
 	})
 	at("physician")(fmt.Sprintf("See a physician at the %s", careNames[min(max(s.Care, 0), 3)]), func(g *Game) bool {

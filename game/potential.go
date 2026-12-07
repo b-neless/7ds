@@ -90,6 +90,17 @@ func (w *World) wakeLesson(p *Actor) string {
 	pd := p.P
 	pd.WakeLessons++
 	need := lessonsToWake(pd.Gift)
+	if deepGift(p) && pd.WakeLessons >= need {
+		// too deep for lessons: only the Awakening could reach it
+		// (threads_search.go)
+		pd.WakeLessons = need - 1
+		if !pd.Codex["deep-gift"] {
+			pd.Codex["deep-gift"] = true
+			w.magicLog(p, "Mira found your gift lies deeper than lessons reach.")
+			return "*a long silence* ...It's there. I can feel it. But it's down so deep my lessons can't reach it, and I don't think anyone's could. There is one person in the world, they say, who can wake a gift like that. Nobody I know has ever found them."
+		}
+		return "It's still there, and still out of reach. I'm sorry. Lessons won't do it."
+	}
 	if pd.WakeLessons >= need {
 		w.magicLog(p, fmt.Sprintf("The %s woke in you, at the Archive.", AffNames[pd.Aff]))
 		w.Toast(fmt.Sprintf("Your %s is awake. You can cast.", AffNames[pd.Aff]), AffColor[pd.Aff])
@@ -104,6 +115,9 @@ func (w *World) wakeLesson(p *Actor) string {
 func (w *World) magicLesson(npc, p *Actor, r *Rel) string {
 	if p.P.Gift == giftNone {
 		return "I'm sorry. There's nothing there to wake. Some are born without it, and they're none the worse for it."
+	}
+	if p.P.Codex["deep-gift"] && !p.P.awake() {
+		return "I won't take your coin for lessons that can't reach it. If anyone can help you, it's the one with the Awakening, wherever they are."
 	}
 	if p.Coins < 20 {
 		return "Lessons are twenty coins. Books don't buy themselves."

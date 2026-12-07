@@ -6,9 +6,9 @@ Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in t
 
 Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
 
-Totals: Done 604, Ongoing 4, Open 1765, Partial 1833.
+Totals: Done 606, Ongoing 4, Open 1761, Partial 1835.
 
-By level: Designed 1765, Partially implemented 1837, Functional 241, Tested 363.
+By level: Designed 1761, Partially implemented 1839, Functional 241, Tested 365.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -3473,7 +3473,7 @@ By level: Designed 1765, Partially implemented 1837, Functional 241, Tested 363.
 | THREADS | Move I — Potential Sight | Partial | Partially implemented | Implemented: reads someone's strength, their power, their potential and limits. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
 | THREADS | Move II — Awaken | Partial | Partially implemented | Implemented: wakes a sleeping gift in someone willing, as their own power. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
 | THREADS | Move III — Greater Awakening | Partial | Partially implemented | Implemented: wakes a sleeping gift in someone willing, as their own power. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
-| THREADS | Unique holder's life | Partial | Partially implemented | They live their own life abroad: grow up, may find out what they have, use it freely, for a fee, as a scholar, hide it or refuse, wake gifts, become known, and die of old age. Still to do: meeting them as a person |
+| THREADS | Unique holder's life | Partial | Partially implemented | They live their own life abroad: grow up, may find out what they have, use it freely, for a fee, as a scholar, hide it or refuse, wake gifts, become known, and die of old age. Anyone can ask after them in a town, and a family searching for them can find them there, with whatever they turn out to be (threads_search.go). Still to do: meeting them walking the town's streets |
 | THREADS | World generation | Done | Functional | Chosen from the whole world's people when the world is made and kept in the registry; loading never makes another |
 | THREADS | NPC autonomy | Partial | Partially implemented | The holder wakes gifts abroad as they choose; Awaken needs a willing, awake person with real potential and wakes their own power |
 | THREADS | POWER 148 — LIFE DETECTION | Partial | Partially implemented | Life Detection: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
@@ -4867,8 +4867,8 @@ By level: Designed 1765, Partially implemented 1837, Functional 241, Tested 363.
 | BIRTH | 139. Magical assessment | Done | Tested | Mira can feel a gift and its thread, not its depth, and may miss a faint one (assessMagic; TestMagicIsFoundNotGiven) |
 | BIRTH | 140. Magical training takes time | Done | Functional | Waking takes lessons, then mastery grows with practice (potential.go) |
 | BIRTH | 141. Parents with magical ambitions | Done | Tested | A parent told of a gift may set their heart on it if they care about schooling or have some gift themselves. They then hope for a mage and put twenty coins aside each week for Mira's lessons while the purse allows, or say so when it does not (TestParentsActOnASign) |
-| BIRTH | 142. The travelling family searching for Awakening | Open | Designed | Not yet |
-| BIRTH | 143. Searching does not guarantee success | Open | Designed | Not yet |
+| BIRTH | 142. The travelling family searching for Awakening | Partial | Partially implemented | A faint gift may lie too deep for lessons (fixed at birth); Mira says so and stops taking coin for lessons. A parent who hopes for it begins a search: asks Mira, travellers, merchants and the innkeeper (true word only if the holder's name has really got about, otherwise rumour, often wrong), puts coin aside each day, and when there's a lead with roads there and back books two seats and walks the child down to the caravan; town by town they go on by real passages, ask after the holder on arrival, and book the way home (threads_search.go; TestTheSearchForTheAwakening). Still to do: books, academies, buying a mount, arranging childcare |
+| BIRTH | 143. Searching does not guarantee success | Done | Tested | The holder may be far off, unknown (rumours send the family to the wrong towns), unwilling (hidden or refusing), unable (too little potential), unaware of their power, or dead; the family can give up after four years of asking. The holder is never moved nearer (TestTheSearchForTheAwakening) |
 | BIRTH | 144. Preserve the approved magic system | Done | Functional | The existing magic system is unchanged; a born gift wakes and grows the same way |
 | | **VOLUME XV — FAMILY TRAVEL AND DIFFERENT CHILDHOODS** | | | |
 | BIRTH | 145. Childhood circumstances emerge naturally | Partial | Partially implemented | Childhood follows whichever family you are born to; few circumstance-specific things yet |
@@ -4880,7 +4880,7 @@ By level: Designed 1765, Partially implemented 1837, Functional 241, Tested 363.
 | BIRTH | 151. Adventurer family | Open | Designed | Not yet |
 | BIRTH | 152. A family moves home | Open | Designed | Not yet |
 | BIRTH | 153. Shared mounts | Open | Designed | Not yet |
-| BIRTH | 154. Childhood memories of travel | Open | Designed | Not yet |
+| BIRTH | 154. Childhood memories of travel | Partial | Partially implemented | Each town a child reaches on the road is kept as a childhood memory, with who they were with. Still to do: memories of the road itself |
 | | **VOLUME XVI — INFANT AND CHILD INTERFACE DESIGN** | | | |
 | BIRTH | 155. Replace the adult interface when inappropriate | Done | Functional | The infant HUD replaces the adult one (drawInfantHUD) |
 | BIRTH | 156. Essential needs presentation | Done | Functional | Hunger, comfort, cleanliness and tiredness shown as a baby feels them |
@@ -4965,7 +4965,7 @@ By level: Designed 1765, Partially implemented 1837, Functional 241, Tested 363.
 | BIRTH | 228. Language development test | Done | Tested | TestABabyLearnsByHearing |
 | BIRTH | 229. Schooling test | Done | Tested | TestSchooling |
 | BIRTH | 230. Family outing test | Done | Tested | TestFamilyOuting |
-| BIRTH | 231. Travelling prodigy family test | Open | Designed | Not yet |
+| BIRTH | 231. Travelling prodigy family test | Done | Tested | TestTheSearchForTheAwakening: the deep gift, the futile lessons, the search begun, word heard, coin saved, the first leg booked from home, on toward the lead, woken there as the child's own power and a passage home booked; and an unaware holder, a dead one and a wrong town |
 | BIRTH | 232. Ordinary happy childhood test | Partial | Partially implemented | Toys, play with parents, birthdays and outings are tested (TestFamilyTime, TestFamilyOuting). A whole childhood is not yet run end to end |
 | BIRTH | 233. Family memories test | Done | Tested | TestFamilyTime, TestFamilyOuting |
 | BIRTH | 234. Death and new-life test | Done | Tested | TestAnotherLifeIsABirth |
