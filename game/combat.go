@@ -99,6 +99,10 @@ func (g *Game) updatePlayerCombat(a *Actor, dt float64) {
 		}
 		return
 	}
+	if in.Pressed(e.ADodge) && a.St < dst && cb.AtkT <= 0 {
+		in.Consume(e.ADodge)
+		w.Toast("You're too winded to throw yourself aside. Catch your breath.", 0xd0d0d0)
+	}
 	if in.Pressed(e.ADodge) && a.St >= dst && cb.AtkT <= 0 {
 		in.Consume(e.ADodge)
 		mx, my := in.MoveVector()

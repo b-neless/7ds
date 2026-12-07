@@ -23,6 +23,7 @@ type townFolkState struct {
 	r     *e.Rand
 	wait  float64 // seconds to stand where they are
 	asked int     // the day you last asked them something
+	who   int     // the townsperson they are (world_folk.go), 0 if none
 }
 
 // folkBand: how busy the streets are at this hour (0 night, 1 evening,
@@ -52,7 +53,34 @@ func (w *World) peopleTheTown(m *Map, s *Settlement) {
 	if len(spots) == 0 {
 		return
 	}
-	for i := 0; i < n; i++ {
+	// the town's own people, as many as are out at this hour: by day
+	// children too; at night only the grown (WORLD BIRTH §17, §2)
+	day := w.dayIndex()
+	var pool []*Folk
+	for _, f := range w.folkIdx().living(s.Name) {
+		if w.folkBandNow == 2 || w.folkAge(f, day) >= adultAge(f.Race) {
+			pool = append(pool, f)
+		}
+	}
+	for i := 0; i < n && len(pool) > 0; i++ {
+		k := r.Intn(len(pool))
+		f := pool[k]
+		pool[k] = pool[len(pool)-1]
+		pool = pool[:len(pool)-1]
+		l := w.folkLook(f, day)
+		if w.folkBandNow == 0 || w.Weather.Rain > 0.3 {
+			l.Cape, l.CapeC = true, []uint32{0x3a3a42, 0x4a3a2a, 0x2e3a4c}[r.Intn(3)]
+		}
+		sp := spots[r.Intn(len(spots))]
+		x, y := tileCenter(sp.X, sp.Y)
+		a := &Actor{ID: -1 - i, Kind: KNPC, Name: f.Name, Map: m, X: x, Y: y, Dir: r.Intn(4), Sheet: NewSheet(l), Anim: AnIdle}
+		a.folk = &townFolkState{r: e.NewRand(uint64(r.Intn(1<<30)) + 1), wait: r.Float() * 6, who: f.ID}
+		w.townFolk = append(w.townFolk, a)
+	}
+	if len(w.townFolk) > 0 {
+		return
+	}
+	for i := 0; i < n; i++ { // a place whose people aren't kept (an older save)
 		race := w.cond().newcomerRace(r)
 		skins := RaceSkins(race)
 		if len(skins) == 0 {
@@ -200,6 +228,9 @@ func (w *World) AskFolk(a, f *Actor) string {
 	f.folk.asked = day
 	k := w.Realm.K(s.Kingdom)
 	var says []string
+	if fk := w.folkIdx().byID[f.folk.who]; f.folk.who != 0 && fk != nil {
+		says = append(says, w.folkIntro(fk))
+	}
 	// the news, as it's reached them
 	for i := len(w.Realm.News) - 1; i >= 0 && len(says) < 1; i-- {
 		if nw := w.Realm.News[i]; nw.Where == s.Name && nw.Day <= w.Day() && w.Day()-nw.Day < 2*DaysPerYear/4 {
@@ -248,4 +279,69 @@ func (w *World) AskFolk(a, f *Actor) string {
 	}
 	pick := says[int(hash01(fmt.Sprintf("ask:%s:%d:%d", s.Name, f.ID, day))*float64(len(says)))%len(says)]
 	return capFirst(f.Name) + ": " + pick
+}
+
+// folkLook: how a townsperson looks, the same every time: from who they
+// are (their people, sex and age), not drawn afresh each visit.
+func (w *World) folkLook(f *Folk, day int) Look {
+	r := e.NewRand(uint64(f.ID)*7919 + 3)
+	race := f.Race
+	skins := RaceSkins(race)
+	if len(skins) == 0 {
+		race, skins = Human, RaceSkins(Human)
+	}
+	age := w.folkAge(f, day)
+	top := []int{TopTunic, TopVest, TopJerkin}[r.Intn(3)]
+	if f.Fem {
+		top = TopDress
+	}
+	l := Look{Race: race, Build: r.Intn(4), Height: r.Intn(3), Skin: skins[r.Intn(len(skins))], Hair: r.Intn(int(NumHair)),
+		HairC: HairColors[r.Intn(len(HairColors))], Eye: EyeColors[r.Intn(len(EyeColors))], Top: top,
+		C1: ClothColors[r.Intn(len(ClothColors))], C2: ClothColors[r.Intn(len(ClothColors))], Pants: 0x4a3a2e, Boots: 0x2e2220}
+	switch {
+	case age < adultAge(race):
+		l.Child = true
+		l.Grow = 1 + int(3*age/adultAge(race))
+		if l.Grow > 3 {
+			l.Grow = 3
+		}
+	case age/lifespan(race) > 0.68:
+		l.Elder, l.HairC = true, 0x9a9a9e
+	}
+	return l
+}
+
+// folkIntro: who a townsperson is, in their own words, true of the record.
+func (w *World) folkIntro(f *Folk) string {
+	day := w.dayIndex()
+	if w.folkAge(f, day) < adultAge(f.Race) {
+		return fmt.Sprintf("\"I'm %s.\" A child, out on some errand of their own.", firstName(f.Name))
+	}
+	work := f.Work
+	switch work {
+	case "", "none":
+		work = "out of work just now"
+	default:
+		work = "a " + work
+	}
+	home := map[string]string{"house": "we've a house", "rooms": "we take rooms", "camp": "we're camped", "none": "we've no roof of our own"}[f.Lodging]
+	if home == "" {
+		home = "we live"
+	}
+	kids, wed := 0, f.Spouse != 0
+	for _, o := range w.folkIdx().living(f.At) {
+		if o.House == f.House && o != f && w.folkAge(o, day) < adultAge(o.Race) {
+			kids++
+		}
+	}
+	family := "on my own"
+	switch {
+	case wed && kids > 0:
+		family = fmt.Sprintf("with my %s and %d children", map[bool]string{true: "husband", false: "wife"}[f.Fem], kids)
+	case wed:
+		family = "with my " + map[bool]string{true: "husband", false: "wife"}[f.Fem]
+	case kids > 0:
+		family = fmt.Sprintf("with my %d children", kids)
+	}
+	return fmt.Sprintf("\"I'm %s, %s; %s here, %s.\"", f.Name, work, home, family)
 }

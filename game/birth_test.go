@@ -143,12 +143,24 @@ func TestABabyCantDoWhatAGrownUpCan(t *testing.T) {
 	if p.Cb.AtkT > 0 {
 		t.Fatal("a baby swung a weapon")
 	}
+	// the pack opens to be looked at (FIXES §41: the menus are the
+	// player's at any age), but nothing in it can be used
+	p.Inv.Add(IBread, 1)
 	g.In.SetAction(e.AInventory, true)
 	g.Update()
 	g.In.SetAction(e.AInventory, false)
-	if g.UI.TopIs("inventory") {
-		t.Fatal("a baby opened a bag")
+	g.Update()
+	if !g.UI.TopIs("inventory") {
+		t.Fatal("a baby couldn't look in their pack")
 	}
+	g.In.SetAction(e.AConfirm, true)
+	g.Update()
+	g.In.SetAction(e.AConfirm, false)
+	g.Update()
+	if p.Inv.Count(IBread) != 1 {
+		t.Fatal("a baby used something from their pack")
+	}
+	g.UI.reset()
 	// the baby's own actions do something
 	if msg := w.infantDo("Look"); msg == "" {
 		t.Fatal("looking showed nothing")

@@ -124,7 +124,11 @@ func (w *World) familyMoveDay() {
 	w.claimChildBed(p, to)
 	// the walk down the lane, if you're at the old place
 	walked := ""
-	if p.Map == from.Map && (w.BuildingAt(p.Map, p.X, p.Y) == from || dist2b(p, from) < 8*TS) || from.Upstairs != nil && p.Map == from.Upstairs {
+	if w.careAge(p) {
+		// a little one is carried: picked up and taken down the lane
+		w.SetActivity(a, w.planCarryHome(a, p, to))
+		walked = fmt.Sprintf("%s picks you up to carry you down the lane to %s. ", firstName(a.Name), to.Name)
+	} else if p.Map == from.Map && (w.BuildingAt(p.Map, p.X, p.Y) == from || dist2b(p, from) < 8*TS) || from.Upstairs != nil && p.Map == from.Upstairs {
 		dx, dy := to.DoorTile(0)
 		x, y := tileCenter(dx, dy+1)
 		w.Teleport(p, to.Map, x, y)

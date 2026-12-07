@@ -37,6 +37,8 @@ type Game struct {
 	photoT               float64 // how long the photo-mode hint still shows
 	W                    *World
 	In                   *e.Input
+	keyLog               []KeyEvent // the last keys pressed and what came of them (controls.go)
+	idleT                float64    // seconds the player has stood still (for the key hints)
 	Mix                  *e.Mixer
 	Set                  *Settings
 	Cam                  Camera
@@ -150,7 +152,8 @@ func (g *Game) StartNew(name string, pd *PlayerData, seed uint64) {
 	g.UI.reset()
 	g.fade = 1
 	g.tutorial = 1
-	controls := "\n\nWASD move · E interact · J attack · Space dodge · Q magic · I inventory · U journal · Esc menu"
+	controls := keyText("\n\n{Move} move · {Interact} interact · {Attack} attack · {Dodge} dodge · {Move2} magic · {Inventory} inventory · {Journal} journal · {Time} time · {Map} map · {Menu} menu")
+	controls = strings.Replace(controls, "{Move}", keyOf(e.AUp)+keyOf(e.ALeft)+keyOf(e.ADown)+keyOf(e.ARight), 1)
 	if startMsg != "" {
 		w.Toast("Day 1. "+StartNames[pd.Start]+".", 0xffe0a0)
 		g.UI.Say(nil, "", startMsg+controls)
@@ -195,10 +198,12 @@ func (g *Game) Update() {
 	g.snapshotMotion() // where everything was, for frames drawn before the next tick
 	g.Time += dt
 	in := g.In
+	curSet = g.Set
 	if g.W != nil {
 		g.W.NoSpread = !g.Set.FireSpread
 	}
 	defer in.EndTick()
+	defer g.logKeys(g.watchKeys()) // runs before EndTick: what each key did
 	if g.fade > 0 {
 		g.fade = math.Max(0, g.fade-dt*1.5)
 	}
@@ -275,8 +280,12 @@ func (g *Game) Update() {
 		w.pendingSign = nil
 		g.UI.open(&SignMenu{Obj: o}) // letter the sign just put up
 	}
+	hadPanel := g.UI.Modal()
 	g.UI.Update()
 	modal := g.UI.Modal()
+	if hadPanel && !modal {
+		g.spendKeys() // the key that closed a panel goes no further
+	}
 	if w.Hitstop > 0 {
 		w.Hitstop--
 		return
@@ -583,6 +592,14 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 	w := g.W
 	a := w.Player
 	in := g.In
+	if !modal && g.universalKeys() {
+		return // the journal, the map, the time, pause: at any age, in any state (controls.go)
+	}
+	if a.Moving || modal {
+		g.idleT = 0
+	} else {
+		g.idleT += dt
+	}
 	if a.KO {
 		a.KOT -= dt
 		if a.KOT <= 0 && g.skipTo == 0 {
@@ -628,7 +645,7 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		in.Consume(e.ACast2)
 		in.Consume(e.ACast3)
 		in.Consume(e.ABlock)
-		w.Toast("Your arms are full. Set them down first (G).", 0xe0d0b0)
+		w.Toast("Your arms are full. Set them down first ({Grip}).", 0xe0d0b0)
 	}
 	g.updatePlayerCombat(a, dt)
 	busy := a.Cb.AtkT > 0 || a.Cb.Dodge > 0 || a.Cb.Charging || a.Cb.Stun > 0 || a.hopDur > 0 || a.InTree != 0
@@ -825,10 +842,6 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		in.Consume(e.ASneak)
 		w.ToggleSneak(a)
 	}
-	if in.Pressed(e.APhoto) {
-		in.Consume(e.APhoto)
-		g.togglePhoto()
-	}
 	bx, by, bw, bh := buildButtonRect()
 	clicked := in.UsingMouse && in.MouseClicked(0) && in.MouseX >= bx && in.MouseX < bx+bw && in.MouseY >= by && in.MouseY < by+bh
 	if (in.Pressed(e.ABuild) || clicked) && !modal {
@@ -847,10 +860,6 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		if a.Riding == nil && a.Seat == nil && a.InBoat == nil {
 			g.UI.open(&GestureMenu{})
 		}
-	}
-	if in.Pressed(e.ATime) {
-		in.Consume(e.ATime)
-		g.UI.open(&TimeMenu{})
 	}
 	if in.Pressed(e.AWhistle) {
 		in.Consume(e.AWhistle)
@@ -876,7 +885,8 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 	a.P.Insight = in.Held(e.AInsight)
 	for i, act := range hotActions {
 		if in.Pressed(act) {
-			g.selectHot(i, true)
+			in.Consume(act)
+			g.selectHot(i, true) // the slot lights up on the hotbar, empty or not
 		}
 	}
 	if in.Wheel != 0 && !in.Held(e.ARun) {
@@ -884,7 +894,9 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		g.selectHot(n, false)
 	}
 	if in.Pressed(e.AUse) {
-		if a.Hauling != nil && a.Hauling.Placed {
+		if id := a.P.Hotbar[a.P.HotSel]; a.Hauling == nil && hotMove(id) == 0 && (id == INone || a.Inv.Count(id) == 0) {
+			w.Toast("Hotbar slot "+keyOf(hotActions[a.P.HotSel])+" is empty. Put something there from your inventory ("+keyOf(e.AInventory)+").", 0xd0d0d0)
+		} else if a.Hauling != nil && a.Hauling.Placed {
 			o := a.Hauling
 			a.Hauling = nil
 			w.ShowObject(o)
@@ -895,38 +907,8 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 			g.UseItem(a.P.Hotbar[a.P.HotSel])
 		}
 	}
-	if in.Pressed(e.AInventory) {
-		in.Consume(e.AInventory)
-		g.UI.open(&InventoryMenu{})
-	}
 	if g.quietFrame && !modal && sayKeyed(in) {
 		g.UI.open(&SayBar{}) // speak aloud
-	}
-	if in.Pressed(e.AJournal) {
-		in.Consume(e.AJournal)
-		g.UI.open(&JournalMenu{})
-	}
-	if in.Pressed(e.ACharacter) {
-		in.Consume(e.ACharacter)
-		g.UI.open(&CharacterMenu{})
-	}
-	if in.Pressed(e.AMap) {
-		in.Consume(e.AMap)
-		g.UI.open(&MapMenu{})
-	}
-	if in.Pressed(e.AMenu) {
-		in.Consume(e.AMenu)
-		g.UI.open(&PauseMenu{})
-	}
-	if in.Pressed(e.AZoom) || (in.Wheel != 0 && in.Held(e.ARun)) {
-		if g.Cam.TZoom < 1.5 && (in.Wheel >= 0) {
-			g.Cam.TZoom = 2
-		} else {
-			g.Cam.TZoom = 1
-		}
-		if in.Wheel < 0 {
-			g.Cam.TZoom = 1
-		}
 	}
 }
 

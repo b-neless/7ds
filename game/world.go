@@ -752,6 +752,7 @@ type World struct {
 	Ancestors      []Ancestor
 	Captions       []Caption
 	Messages       []Toast
+	toastN         int // toasts ever shown, for the input log (controls.go)
 	Spawns         float64
 	wolfT          float64
 	thaw           []thawCell
@@ -863,6 +864,8 @@ func (w *World) Say(format string, a ...any) {
 }
 
 func (w *World) Toast(s string, col uint32) {
+	w.toastN++
+	s = keyText(s) // hints name the keys as they're bound now (controls.go)
 	w.Messages = append(w.Messages, Toast{Text: s, T: 4, Col: col})
 	if len(w.Messages) > 5 {
 		w.Messages = w.Messages[1:]

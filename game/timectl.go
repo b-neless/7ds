@@ -254,7 +254,7 @@ func (m *TimeMenu) Update(g *Game) bool {
 		}
 		add("Back", func(g *Game) bool { m.page = 0; m.l.sel = 0; return false })
 	}
-	m.l.x, m.l.y, m.l.w, m.l.rowH, m.l.max = ScreenW/2-130, 104, 260, 14, 14
+	m.l.x, m.l.y, m.l.w, m.l.rowH, m.l.max = ScreenW/2-130, 82+len(g.timeInfo())*10, 260, 14, 14
 	c := m.l.update(g)
 	if c == -2 {
 		if m.page != 0 {
@@ -270,12 +270,15 @@ func (m *TimeMenu) Update(g *Game) bool {
 }
 
 func (m *TimeMenu) Draw(g *Game, fb *Img) {
-	w := g.W
-	h := 50 + min(len(m.l.items), 14)*14
-	panel(fb, ScreenW/2-140, 70, 280, h+20)
+	info := g.timeInfo()
+	top := 70
+	h := 50 + min(len(m.l.items), 14)*14 + (len(info)-1)*10
+	panel(fb, ScreenW/2-140, top-24, 280, h+44)
 	title := map[int]string{0: "Time", 1: "Keep at something", 2: "Stop passing time for..."}[m.page]
-	header(fb, ScreenW/2-130, 78, title)
-	fb.Text(ScreenW/2-130, 92, fmt.Sprintf("%s, %d %s %d AE, %s", WeekDays[w.WeekDay()], w.SeasonDay(), MonthNames[w.Season()], w.Year(), w.TimeString()), uiInk2, 1)
+	header(fb, ScreenW/2-130, top-16, title)
+	for i, l := range info {
+		fb.Text(ScreenW/2-130, top+8+i*10, l, uiInk2, 1)
+	}
 	m.l.draw(fb, uiInk)
 	for i, l := range e.Wrap(m.msg, 250) {
 		fb.Text(ScreenW/2-130, 70+h+i*10, l, uiSel, 1)
@@ -793,4 +796,29 @@ func (g *Game) endRoutine(why string) {
 	}
 	g.routineReport = msg
 	w.Message(routineNames[r.Kind], msg)
+}
+
+// timeInfo: what the time panel tells the player (FIXES §32, §33): the
+// hour, the day of the week, the date, the season and the weather, your
+// age, and how fast the world is going. It's the player's to see at any
+// age; a newborn doesn't know the calendar, but the one playing does.
+func (g *Game) timeInfo() []string {
+	w := g.W
+	speed := "normal"
+	if g.FastMult > 1 {
+		speed = fmt.Sprintf("%d times normal", g.FastMult)
+	}
+	out := []string{
+		fmt.Sprintf("%s, %s", w.TimeString(), WeekDays[w.WeekDay()]),
+		fmt.Sprintf("%d %s, year %d AE", w.SeasonDay(), MonthNames[w.Season()], w.Year()),
+		fmt.Sprintf("%s · %s", SeasonNames[w.Season()], WeatherNames[w.Weather.Kind]),
+	}
+	if p := w.Player; p != nil && p.P != nil {
+		if bornInWorld(p) {
+			out = append(out, "You: "+w.ageWords(p))
+		} else {
+			out = append(out, fmt.Sprintf("You: %d years old", int(p.P.Age)))
+		}
+	}
+	return append(out, "The world's pace: "+speed)
 }

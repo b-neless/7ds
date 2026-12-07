@@ -2,6 +2,20 @@
 
 ## 0.3.0-pre — the living realm
 
+Keys, menus and the minimap (master correction, in progress)
+- The time menu is on T, as the game always said. T was a second sneak key and the time menu was on O. Sneaking is Ctrl. An old settings file is moved over once, unless you'd chosen a key yourself.
+- The journal, map, time, character sheet, pack and pause menu open at any age and in any state. Before, they were read at the end of the player's turn, after a dozen early exits: as a baby, knocked out, holding someone, fishing or in a fight, they did nothing. Camera zoom and the photo view work at any age too.
+- A baby has a journal from the first day: age and birthday, today's date, how you are and who's holding you; the faces you know, by what you call them (never by names you haven't learned); the words you understand and have said; the things you've first seen; what your body can do and what it's trying to; the moments that stayed; and your keys. It shows nothing you couldn't know.
+- A baby can open the map (what they've seen of the world), their character sheet and their pack, which can be looked at but not used.
+- The time panel shows the time, weekday, date, month, year, season, weather, your age and the world's pace.
+- The key that closes a panel goes no further. Esc closing a conversation no longer opens the pause menu behind it, and Enter closing a message no longer opens the speech bar. The key that opens the time menu, map, character sheet or baby's journal also closes it.
+- Every key that can't be used says why: a dodge when you're winded, an empty hotbar slot, nothing to take hold of, the keys a baby can't use yet. Stand still a moment and the keys that mean something here are shown, by what your age can do.
+- The controls page is built from the key bindings themselves, grouped by what keys are for. Rebinding a key that another action uses moves it off that action and tells you. Hints across the game (the baby's actions, carrying, fishing, the hotbar, tips) name the keys as you've bound them.
+- Inside a building, the minimap shows the rooms (floors, walls, doorways, stairs) instead of a solid roof. Checked in a house, the inn's rooms, the mine, a town abroad and in a mother's arms, where it follows her every step.
+- SIN: /keys shows the last keys pressed, where each went and what came of it. /attach shows who carries someone, what they ride, the bed or seat they're in, and the offsets.
+- Babies no longer jump to bed. A carer settling a tired baby laid them in the cradle from anywhere in the house, so the baby jumped there; a carer could lift a baby from three tiles away; and a baby taken in, given up or moving house simply appeared at the new door. Now a tired baby falls asleep in the carer's arms and stays there until the carer walks to the cradle and lays them in it. Picking up and putting down need arm's reach. A baby going to a new home is fetched and carried.
+- A baby worn right out with nobody about falls asleep where they lie. Nobody is summoned and they aren't moved.
+
 The realm is people (new, in progress)
 - Why every life began in the valley: it was the only place with individual people. Everywhere else was a count. Now every settlement in the realm is its people, about 47,000 of them. Each is named, of one of the world's peoples, aged by that people's own years, and part of a household. They live in a house, in rooms, in a founding's camp, or with no roof of their own, as their place's means allow.
 - They marry within their people and never close kin. Married women conceive and give birth eight days later, wherever they then are: in their settlement, or in the camp of a new settlement their family has set out to found. Each birth is recorded where it happened.

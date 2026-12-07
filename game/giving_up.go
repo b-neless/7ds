@@ -112,9 +112,6 @@ func (w *World) giveUp(mother, c, taker *Actor) {
 	}
 	c.NPC.Guardian = taker.ID
 	w.MoveHouse(c, taker.NPC.Home)
-	if c.CarriedBy != nil {
-		c.CarriedBy.CarryingActor = nil
-		c.CarriedBy = nil
-	}
+	w.SetActivity(taker, w.planCarryHome(taker, c, taker.NPC.Home)) // they come for the baby and carry them home
 	w.ChronicleKind(HGeneral, 1, fmt.Sprintf("%s, at the end of her means, left her baby %s at %s; %s took them in.", mother.Name, firstName(c.Name), where, taker.Name), mother.ID, taker.ID, c.ID)
 }

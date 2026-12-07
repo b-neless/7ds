@@ -220,9 +220,10 @@ func (w *World) careNeeds(a *Actor, c *InfantCare) {
 		c.Comfort = math.Max(0, c.Comfort-0.35*k)
 	}
 	c.Thrive = math.Max(0, math.Min(1, c.Thrive+(c.Hunger/100-0.4)*0.0005))
-	// sleep comes when tired and held or lying down; they wake hungry or rested
+	// sleep comes when tired and held or lying down; worn right out, wherever
+	// they are (FIXES §13); they wake hungry or rested
 	switch {
-	case !a.Sleeping && c.Energy < 25 && (carrier != nil || c.Cradle) && c.Hunger > 20 && c.Asked <= 0:
+	case !a.Sleeping && (c.Energy < 25 && (carrier != nil || c.Cradle) || c.Energy < 8) && c.Hunger > 20 && c.Asked <= 0:
 		a.Sleeping = true
 		c.Crying = false
 	case a.Sleeping && (c.Energy >= 98 || c.Hunger < 18 || c.Clean < 8):
@@ -412,7 +413,7 @@ func (w *World) planTend(x, a *Actor) *Activity {
 	c := w.ensureCare(a)
 	steps := []*Step{}
 	if cr := w.cradleOf(a); a.CarriedBy != x && c.Cradle && cr != nil && cr.Map == a.Map {
-		// to the side of the cradle
+		// to the side of the cradle, and reach in
 		steps = append(steps, goTo(cr.Map, cr.X, cr.Y+14))
 		steps = append(steps, fxS(func(w *World, x *Actor) bool {
 			w.takeChild(x, a)
@@ -464,9 +465,8 @@ func (w *World) remedyStep(x, a *Actor, r string) *Step {
 		case "settle":
 			c.Comfort = math.Min(100, c.Comfort+20)
 			if c.Energy < 60 {
-				a.Sleeping = true
+				a.Sleeping = true // asleep in their arms; laid down when the carer takes them to the cradle
 				c.Crying = false
-				w.layDown(x, a)
 			}
 		}
 		if !c.Crying || w.needSettled(c) {
@@ -487,11 +487,16 @@ func (w *World) needSettled(c *InfantCare) bool {
 }
 
 // takeChild: into someone's arms (from wherever they are: the cradle, the
-// floor, or another's arms, handed over).
+// floor, or another's arms, handed over), by someone within arm's reach of
+// them (FIXES §16): nobody is lifted from across a room.
 func (w *World) takeChild(x, a *Actor) bool {
 	if x.CarryingActor != nil && x.CarryingActor != a || x.Hauling != nil {
 		return false
 	}
+	if a.CarriedBy != x && !w.inArmsReach(x, a) {
+		return false
+	}
+
 	if from := a.CarriedBy; from != nil && from != x {
 		from.CarryingActor = nil // handed over
 	}
@@ -657,7 +662,7 @@ func (w *World) handTo(from, a, to *Actor) bool {
 	if to.Map != from.Map && w.portalRoute(from.Map, to.Map) == nil {
 		return false
 	}
-	if to.Map != from.Map || dist(to.X, to.Y, from.X, from.Y) > 3*TS {
+	if to.Map != from.Map || dist(to.X, to.Y, from.X, from.Y) > armsReach {
 		// they come over for them: down the stairs, across the room (once, a
 		// carer took a hungry baby upstairs to a mother resting after the
 		// birth, couldn't reach her bed, and the baby went unfed for hours;
@@ -704,11 +709,16 @@ func (w *World) cradleOf(a *Actor) *Object {
 	return nil
 }
 
-// layDown: a sleeping child into the cradle, if the carer's at home.
+// layDown: a child from the carer's arms into the cradle, by a carer
+// standing at its side (FIXES §10-12). A carer anywhere else has to walk
+// there first: nobody is put to bed from across the room.
 func (w *World) layDown(x, a *Actor) bool {
 	cr := w.cradleOf(a)
-	if cr == nil || cr.Map != x.Map || dist(cr.X, cr.Y, x.X, x.Y) > 10*TS {
+	if cr == nil || cr.Map != x.Map || dist(cr.X, cr.Y, x.X, x.Y) > layDownReach {
 		return false
+	}
+	if a.CarriedBy != nil && a.CarriedBy != x {
+		return false // in someone else's arms
 	}
 	if x.CarryingActor == a {
 		x.CarryingActor = nil
@@ -722,6 +732,34 @@ func (w *World) layDown(x, a *Actor) bool {
 	c := w.ensureCare(a)
 	c.Carrier, c.Cradle = 0, true
 	return true
+}
+
+// layDownReach: how near the cradle a carer must stand to lay a child in
+// it (arm's length, and the bed's own size).
+const layDownReach = 2.2 * TS
+
+// armsReach: how near someone must be to take a child into their arms.
+const armsReach = 1.7 * TS
+
+// inArmsReach: near enough to pick a child up: beside them, or beside the
+// one holding them (a handing over).
+func (w *World) inArmsReach(x, a *Actor) bool {
+	if x.Map != a.Map {
+		return false
+	}
+	if c := a.CarriedBy; c != nil {
+		return c.Map == x.Map && dist(x.X, x.Y, c.X, c.Y) <= armsReach
+	}
+	if d := dist(x.X, x.Y, a.X, a.Y); d <= armsReach {
+		return true
+	}
+	// lying in a cradle or a bed: reached across it from its side
+	if cc := w.careOf(a); cc != nil && cc.Cradle {
+		if cr := w.cradleOf(a); cr != nil && cr.Map == x.Map {
+			return dist(x.X, x.Y, cr.X, cr.Y) <= armsReach+float64(max(cr.TW, cr.TH))*TS/2 && dist(x.X, x.Y, a.X, a.Y) <= 3*TS
+		}
+	}
+	return false
 }
 
 // familiarTo: how well a little one knows someone (faces and voices learnt
@@ -774,6 +812,10 @@ func (w *World) carePlan(a *Actor, blk ActKind) *Activity {
 				return act
 			}
 		}
+		// asleep in your arms at home: carried to the cradle and laid down
+		if act := w.planPutDown(a, c); act != nil {
+			return act
+		}
 	}
 	if d, ok := w.LyingIn[a.ID]; ok {
 		if w.dayIndex() > d {
@@ -794,6 +836,30 @@ func (w *World) carePlan(a *Actor, blk ActKind) *Activity {
 		}
 	}
 	return nil
+}
+
+// planPutDown: a baby who's fallen asleep in a carer's arms, at home, is
+// carried to their cradle and laid in it: walked there, put down, tucked in.
+// Away from home (out, at work, travelling) they stay in the carer's arms.
+func (w *World) planPutDown(x, c *Actor) *Activity {
+	if !c.Sleeping {
+		return nil
+	}
+	cr := w.cradleOf(c)
+	if cr == nil || cr.Map != x.Map || dist(cr.X, cr.Y, x.X, x.Y) > 14*TS {
+		return nil
+	}
+	if home := w.homeOfChild(c); home == nil || w.BuildingAt(x.Map, x.X, x.Y) != home {
+		return nil
+	}
+	return newAct(ActRespond, "putting "+littleName(c)+" down to sleep",
+		goTo(cr.Map, cr.X, cr.Y+14),
+		fxS(func(w *World, x *Actor) bool {
+			if w.layDown(x, c) {
+				x.Say(w.bedtimeWords(x, c), 4)
+			}
+			return true
+		}))
 }
 
 // planHandOn: before going off, the child goes to someone who'll mind

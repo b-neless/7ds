@@ -62,6 +62,12 @@ Environment:
 | A ward inherits: a woman with no husband or children who raised a child leaves her house to that child | `TestWardsInherit` | **Passed** |
 | The realm is people: every settlement's count is its living people, before and after three years; people are born out in the realm to mothers on record, each birth with its place; a family moves whole; settlers on a founding camp; the people survive a save | `TestTheRealmIsPeople` | **Passed** |
 | The realm's size, people or counts: the same world over 150 years gives the same populations as before (46,615 → 44,985 → 46,692 → 47,649); over 20 years 37,240 births, 25,137 deaths of age, 6,321 arrivals and 4,009 hard-times deaths squared off | measurement | **Measured** |
+| Every key at every age: each action pressed through the player's own bindings as a newborn, a toddler, a child, an adult and an elder; the journal, map, time, pack, character sheet and pause open and close (Esc, and their own key) without the next menu opening; every other key does something or says why not; the player moves afterwards | `TestEveryKeyAtEveryAge` | **Passed** |
+| Keys after a save and a load: T, U and M open the time menu, the baby's journal and the map | `TestKeysAfterSaveAndLoad` | **Passed** |
+| Rebinding: T is time, not sneaking; a key taken from another action moves off it with a message; no two actions in play share a default key; an old settings file is brought up to date once; a key the player chose is kept | `TestRebindingKeys` | **Passed** |
+| Focus comes back: after speaking aloud, the time menu, the build menu and the pack, the player moves again | `TestFocusComesBack` | **Passed** |
+| A baby carried to bed: two days at home watched tick by tick; the baby moves only in someone's arms, is picked up and laid down only within reach, and is laid in the cradle by someone at its side (about thirty times each way) | `TestBabyCarriedToBed` | **Passed** |
+| A baby with nobody: not moved, not carried, not put in a cradle, nobody made up; asleep where they lie when worn out | `TestBabyWithNobody` | **Passed** |
 | One seed, one world for a fortnight: two worlds of the same seed, compared every day for fourteen days, match in every person's place, health, coins and belongings and every shop's stock | `TestOneSeedOneFortnight` | **Passed** |
 
 ## Camera and rendering stability (CAMERA)

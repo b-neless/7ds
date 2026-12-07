@@ -88,35 +88,35 @@ func (g *Game) updateGrip(dt float64) {
 	g.gripHint = ""
 	switch {
 	case a.Pillion != nil:
-		g.gripHint = "[G] Let " + firstName(a.Pillion.Name) + " down"
+		g.gripHint = "[" + keyOf(e.AGrip) + "] Let " + firstName(a.Pillion.Name) + " down"
 	case a.Hauling != nil:
-		g.gripHint = "[G] Set down · [J] Throw"
+		g.gripHint = "[" + keyOf(e.AGrip) + "] Set down · [J] Throw"
 		if a.Hauling.Placed {
-			g.gripHint += " · [R] Pack up"
+			g.gripHint += " · [" + keyOf(e.AUse) + "] Pack up"
 		}
 	case a.CarryingActor != nil:
-		g.gripHint = "[G] Put " + firstName(a.CarryingActor.Name) + " down"
+		g.gripHint = "[" + keyOf(e.AGrip) + "] Put " + firstName(a.CarryingActor.Name) + " down"
 		if carryingLittle(a) {
-			g.gripHint = "[G] Set " + littleName(a.CarryingActor) + " down"
+			g.gripHint = "[" + keyOf(e.AGrip) + "] Set " + littleName(a.CarryingActor) + " down"
 		}
 	default:
 		fx, fy := dirVec(a.Dir)
 		px, py := a.X+fx*18, a.Y+fy*14
 		for _, t := range w.Actors {
 			if t != a && t.Map == a.Map && !t.Removed && t.KO && t.CarriedBy == nil && t.Sheet != nil && dist(px, py, t.X, t.Y) < 40 {
-				g.gripHint = "[G] Hold to grip " + firstName(t.Name)
+				g.gripHint = "[" + keyOf(e.AGrip) + "] Hold to grip " + firstName(t.Name)
 				break
 			}
 		}
 		if g.gripHint == "" {
 			if t := w.littleAhead(a); t != nil {
-				g.gripHint = "[G] Pick up " + littleName(t)
+				g.gripHint = "[" + keyOf(e.AGrip) + "] Pick up " + littleName(t)
 			}
 		}
 		if g.gripHint == "" {
 			for _, o := range a.Map.Objects {
 				if carriable(o) && dist(px, py, o.X, o.Y-6) < 34 {
-					g.gripHint = "[G] Pick up " + strings.ToLower(o.Label())
+					g.gripHint = "[" + keyOf(e.AGrip) + "] Pick up " + strings.ToLower(o.Label())
 					break
 				}
 			}
@@ -181,7 +181,9 @@ func (g *Game) updateGrip(dt float64) {
 	}
 	if prop != nil {
 		w.PickUpProp(a, prop)
+		return
 	}
+	w.Toast("There's nobody and nothing here to take hold of.", 0xd0d0d0)
 }
 
 func (w *World) PickUpProp(a *Actor, o *Object) {

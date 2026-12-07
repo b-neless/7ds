@@ -50,6 +50,8 @@ ORDER = [  # (file id, short key, when it was sent) in the order received
     ("e11f550d", "LIFE", "The Ultimate Life and Immersion Expansion (hand crafting, emotes, dancing, bodily needs, looting, arenas, tournaments, childhood, time, journals, generations)"),
     ("18c8f213", "BIRTH", "The Beginning of Life: supreme corrective (natural birth instead of hero creation, genetics, infancy, childhood, parenting, one clock for a whole life)"),
     ("cae03e2d", "CAMERA", "Urgent camera jitter and rendering quality correction (subpixel camera, render resolution, stable sampling, frame pacing)"),
+    ("7435fec0", "FIXES", "Master correction: sleeping, furniture, animations, infant movement, broken keybinds, interface functionality and wildlife realism"),
+    ("b3aabafb", "SDV", "Definitive Stardew Valley-inspired visual reconstruction: art direction, rendering, sprites, environments, furniture, architecture, animation and UI"),
     ("6910e83d", "WBIRTH", "World generation and unrestricted birth location: no starting region, births selected from the whole living world, the mother's real location"),
     ("b16f10aa", "NOPLOT", "No Predetermined Life: emergent childhoods, changing family circumstances, survival, adoption, disappearances, no plot armour"),
 ]

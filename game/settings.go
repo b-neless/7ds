@@ -47,6 +47,7 @@ type Settings struct {
 	SimpleTiming  bool // timing games forgive more (accessibility.go)
 	NoTips        bool // turn off the first-time tips (accessibility.go)
 	Bind          [e.NumActions][]int
+	BindVer       int // the default keys' layout this file has (controls.go)
 	path          string
 }
 
@@ -104,12 +105,12 @@ func DefaultBindings() [e.NumActions][]int {
 	b[e.ACharacter] = []int{'C'}
 	b[e.AWhistle] = []int{'H'}
 	b[e.ARacePower] = []int{'X'}
-	b[e.ASneak] = []int{VKCtrl, 'T'}
+	b[e.ASneak] = []int{VKCtrl}
 	b[e.AGesture] = []int{'B'}
 	b[e.APhoto] = []int{'P'}
 	b[e.ABuild] = []int{'K'}
 	b[e.AJump] = []int{'Y'}
-	b[e.ATime] = []int{'O'}
+	b[e.ATime] = []int{'T'}
 	b[e.ACast3] = []int{'N'}
 	return b
 }
@@ -149,7 +150,7 @@ func KeyName(k int) string {
 }
 
 func DefaultSettings() *Settings {
-	return &Settings{Scale: 0, VSync: true, FPSCap: 60, Master: 0.8, Music: 0.6, Sfx: 0.8, Amb: 0.7, Shake: 1, NameTags: true, TextSpeed: 1, DayLen: 24, FireSpread: true, Bind: DefaultBindings(), Survival: 1, SurvivalSet: true, TextScale: 1}
+	return &Settings{Scale: 0, VSync: true, FPSCap: 60, BindVer: bindVersion, Master: 0.8, Music: 0.6, Sfx: 0.8, Amb: 0.7, Shake: 1, NameTags: true, TextSpeed: 1, DayLen: 24, FireSpread: true, Bind: DefaultBindings(), Survival: 1, SurvivalSet: true, TextScale: 1}
 }
 
 // LoadSettings reads settings.json from dir (defaults if missing).
@@ -157,6 +158,7 @@ func LoadSettings(dir string) *Settings {
 	s := DefaultSettings()
 	s.path = filepath.Join(dir, "settings.json")
 	if b, err := os.ReadFile(s.path); err == nil {
+		s.BindVer = 0 // a file without it predates the layout's versions
 		_ = json.Unmarshal(b, s)
 	}
 	for a := range s.Bind {
@@ -164,6 +166,7 @@ func LoadSettings(dir string) *Settings {
 			s.Bind[a] = DefaultBindings()[a]
 		}
 	}
+	s.migrateBindings()
 	if s.DayLen < 12 {
 		s.DayLen = 24
 	}
@@ -203,4 +206,16 @@ func atomicWrite(path string, data []byte) error {
 		return err
 	}
 	return os.Rename(tmp, path)
+}
+
+// Held: whether an action's key is down, by the player's own bindings. The
+// one path every key takes, from the window (main_windows.go) and in the
+// tests alike.
+func (s *Settings) Held(a e.Action, keys *[256]bool) bool {
+	for _, k := range s.Bind[a] {
+		if k >= 0 && k < 256 && keys[k] {
+			return true
+		}
+	}
+	return false
 }

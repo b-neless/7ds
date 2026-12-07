@@ -84,26 +84,22 @@ func (g *Game) updateInfant(dt float64, modal bool) {
 			}
 		}
 	}
+	if sayKeyed(in) {
+		in.Text = in.Text[:0]
+		if w.can(a, CapWords) {
+			w.Toast(keyText("Words come one at a time yet: say them with {Babble}."), 0xc8c0b0)
+		} else {
+			w.Toast(keyText("No words come yet, only sounds. Babble ({Babble}); people answer, and words come."), 0xc8c0b0)
+		}
+	}
 	// what isn't for babies is refused where it would happen
-	for _, act := range []e.Action{e.AAttack, e.ACast, e.ACast2, e.ACast3, e.ABlock, e.ADodge, e.AJump, e.AInventory, e.ACharacter, e.AMap, e.ABuild, e.AUse, e.AInteract, e.AGesture} {
+	for _, act := range []e.Action{e.AAttack, e.ACast, e.ACast2, e.ACast3, e.ABlock, e.ADodge, e.AJump, e.ABuild, e.AUse, e.AInteract, e.AGesture, e.AGrip, e.AWhistle, e.ARacePower, e.ASneak, e.AInsight, e.AHot6, e.AHot7, e.AHot8, e.AHot9, e.AHot10} {
 		if in.Pressed(act) {
 			in.Consume(act)
 			if msg := w.infantRefusal(act); msg != "" {
 				w.Toast(msg, 0xc8c0b0)
 			}
 		}
-	}
-	if in.Pressed(e.AJournal) {
-		in.Consume(e.AJournal)
-		g.UI.open(&InfantGuide{})
-	}
-	if in.Pressed(e.ATime) {
-		in.Consume(e.ATime)
-		g.UI.open(&TimeMenu{})
-	}
-	if in.Pressed(e.AMenu) {
-		in.Consume(e.AMenu)
-		g.UI.open(&PauseMenu{})
 	}
 }
 
@@ -119,14 +115,26 @@ func (w *World) infantRefusal(act e.Action) string {
 		if !w.can(p, CapJump) {
 			return "Your legs aren't ready for that."
 		}
-	case e.AInventory, e.ACharacter, e.AUse:
-		return "You've nothing of your own yet, and no hands for it."
-	case e.AMap:
-		return "You don't know anywhere yet but here."
+	case e.AUse:
+		return "You've no hands for using things yet."
+	case e.AGrip:
+		return "Your fingers close on nothing. Holding on comes later."
+	case e.AWhistle:
+		return "You blow a bubble. That's not a whistle yet."
+	case e.ARacePower:
+		return "Whatever your people can do, it's a long way off yet."
+	case e.ASneak:
+		return "You go where you're taken."
+	case e.AGesture:
+		return "You wave your arms. Someone may take it to mean you want picking up."
+	case e.AHot6, e.AHot7, e.AHot8, e.AHot9, e.AHot10:
+		return keyText("What a baby can do is on {Cry} to {Rest}: cry, look, reach, babble, rest.")
+	case e.AInsight:
+		return "You stare, very hard. Faces are what you read for now."
 	case e.ABuild:
 		return "Not for a long while yet."
 	case e.AInteract:
-		return "You can't reach. Try reaching (3)."
+		return "You can't reach. Try reaching ({Reach})."
 	}
 	return ""
 }
@@ -158,7 +166,7 @@ func (w *World) infantDo(what string) string {
 			return "You close your eyes, but you're wide awake."
 		}
 		p.Sleeping = true
-		return "You drift off to sleep. (The time menu, T, lets time pass faster, as it does for anyone.)"
+		return "You drift off to sleep. (The time menu, {Time}, lets time pass faster, as it does for anyone.)"
 	}
 	return ""
 }
@@ -473,7 +481,7 @@ func (g *Game) drawInfantHUD(fb *Img) {
 	for i, a := range acts {
 		bx := x + i*68
 		darkPanel(fb, bx, ScreenH-28, 64, 20)
-		fb.TextShadow(bx+6, ScreenH-22, fmt.Sprintf("%d %s", i+1, a), uiInk, uiDark, 1)
+		fb.TextShadow(bx+6, ScreenH-22, keyOf(hotActions[i])+" "+a, uiInk, uiDark, 1)
 	}
 	hint := "Move: look about"
 	switch {
@@ -482,7 +490,7 @@ func (g *Game) drawInfantHUD(fb *Img) {
 	case w.can(p, CapCrawl) && p.CarriedBy == nil:
 		hint = "Move: crawl"
 	}
-	fb.TextShadow(8, ScreenH-38, hint+" · U: what you can do · T: time", e.Hex(0xc8c0b0), uiDark, 1)
+	fb.TextShadow(8, ScreenH-38, hint+keyText(" · {Journal}: journal · {Map}: map · {Time}: time"), e.Hex(0xc8c0b0), uiDark, 1)
 }
 
 // babyOwnName: what you'd answer to (once you know it).
@@ -536,53 +544,6 @@ func (w *World) babyWhere(p *Actor, c *InfantCare) string {
 		return "On the floor"
 	}
 	return "Lying down"
-}
-
-// InfantGuide: what you can do now, in a few lines (BIRTH §161).
-type InfantGuide struct{}
-
-func (m *InfantGuide) Name() string { return "infantguide" }
-
-func (m *InfantGuide) Update(g *Game) bool {
-	in := g.In
-	if in.Pressed(e.AConfirm) || in.Pressed(e.ACancel) || in.Pressed(e.AJournal) || in.Pressed(e.AMenu) || in.MouseClicked(0) {
-		in.Consume(e.AConfirm)
-		in.Consume(e.ACancel)
-		in.Consume(e.AJournal)
-		in.Consume(e.AMenu)
-		in.ConsumeMouse(0)
-		return true
-	}
-	return false
-}
-
-func (m *InfantGuide) Draw(g *Game, fb *Img) {
-	w := g.W
-	p := w.Player
-	fb.BlendRect(0, 0, ScreenW, ScreenH, 0x80000000)
-	panel(fb, 110, 60, 420, 240)
-	header(fb, 126, 70, "What you can do")
-	lines := []string{
-		"1 Cry: someone who hears you will come and see what's the matter.",
-		"2 Look: at whoever or whatever is in front of you.",
-		"3 Reach: for a face, a toy, whatever's near.",
-		"4 Babble: make sounds; people answer, and that's how words come.",
-		"5 Rest: close your eyes when you're tired.",
-		"Move: turn your head and look about from where you are.",
-	}
-	if w.can(p, CapCrawl) {
-		lines = append(lines, "You can crawl when you're put down: the movement keys move you.")
-	} else if w.ageYears(p) > 0.4*growScale(p) {
-		lines = append(lines, "Try moving when you're put down: you're getting stronger.")
-	}
-	lines = append(lines, "", "Time goes as it does for anyone; the time menu (T) passes it faster.", fmt.Sprintf("You've understood %d words.", len(w.devOf(p).Words)))
-	y := 92
-	for _, l := range lines {
-		for _, ll := range e.Wrap(l, 390) {
-			fb.Text(126, y, ll, uiInk, 1)
-			y += 11
-		}
-	}
 }
 
 // knowsName: whether a little one has a name (or Mama, Papa) for someone.

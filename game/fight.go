@@ -275,7 +275,7 @@ func (g *Game) drawFishing(fb *Img) {
 	bx, by := ScreenW/2-80, ScreenH-104
 	switch f.Phase {
 	case fightBite:
-		fb.TextCentered(ScreenW/2, by, "It's under! Strike (E)!", e.Hex(0xffe080), 1)
+		fb.TextCentered(ScreenW/2, by, keyText("It's under! Strike ({Interact})!"), e.Hex(0xffe080), 1)
 	case fightPlay:
 		fb.FillRect(bx-2, by-2, 164, 24, e.WithAlpha(0x101018, 200))
 		col := e.Hex(0x6ac06a)
@@ -288,7 +288,7 @@ func (g *Game) drawFishing(fb *Img) {
 		fb.FillRect(bx, by, int(160*math.Min(1, f.Tension/snapAt(a, tackleOf(a)))), 6, col)
 		fb.RectLine(bx, by, 160, 6, e.Hex(0xd8d0b8))
 		fb.FillRect(bx, by+9, int(160*math.Min(1, f.Dist/1.5)), 3, e.Hex(0x7ab0d8))
-		hint := "Hold E to reel in"
+		hint := keyText("Hold {Interact} to reel in")
 		if f.Run > 0 {
 			hint = "It's running! Ease off"
 		}

@@ -441,13 +441,7 @@ func (p *platform) mapInput() {
 	}
 	playing := g.State == game.StPlay && !g.UI.Modal()
 	for a := e.Action(0); a < e.NumActions; a++ {
-		down := false
-		for _, k := range g.Set.Bind[a] {
-			if k >= 0 && k < 256 && p.keys[k] {
-				down = true
-			}
-		}
-		down = down || pad.action(a)
+		down := g.Set.Held(a, &p.keys) || pad.action(a)
 		if playing && a == e.AAttack && in.MouseHeld(0) {
 			down = true
 		}

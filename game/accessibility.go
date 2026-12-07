@@ -34,17 +34,17 @@ type tip struct {
 }
 
 var tips = []tip{
-	{"stove", func(g *Game) bool { return g.near(OStove) }, "A stove: cook here (E). You can work out a dish of your own here too."},
+	{"stove", func(g *Game) bool { return g.near(OStove) }, "A stove: cook here ({Interact}). You can work out a dish of your own here too."},
 	{"anvil", func(g *Game) bool { return g.near(OAnvil) }, "An anvil: forge here with iron and a hammer. A tool of your own design is worked out here too."},
 	{"bench", func(g *Game) bool { return g.near(OWorkbench) }, "A workbench: make furniture kits, tools and gear. Strike when the marker crosses the gold."},
 	{"rain", func(g *Game) bool { return g.W.Weather.Raining() && g.W.Player.Map == g.W.Over }, "Rain soaks you through. A hood and cloak help; shelter keeps it off."},
 	{"dark", func(g *Game) bool { return g.W.IsNight() && g.W.Player.Map == g.W.Over }, "Night: wolves come closer, and people go to bed. A torch lights the way; sleep in a bed (rent one at the Kettle)."},
-	{"hungry", func(g *Game) bool { return g.W.Player.P.Needs.Hunger < 30 }, "You're hungry. Eat something from your pack (I), or buy a meal at the Kettle."},
+	{"hungry", func(g *Game) bool { return g.W.Player.P.Needs.Hunger < 30 }, "You're hungry. Eat something from your pack ({Inventory}), or buy a meal at the Kettle."},
 	{"tired", func(g *Game) bool { return g.W.Player.P.Needs.Energy < 25 }, "You're tired. Sleep in a bed, or on a bedroll out of doors."},
 	{"wanted", func(g *Game) bool { return g.W.Crime.Level >= 1 }, "The Wardens want a word with you. Pay the fine at the Warden Post, or make amends with whoever you wronged."},
 	{"notice", func(g *Game) bool { return g.near(ONotice) }, "The notice board: news, hearings, the moot, showings at the well and what folk want done."},
-	{"talk", func(g *Game) bool { return g.nearPerson() }, "Talk to people (E): ask, help, trade, teach, learn. You can also say things in your own words."},
-	{"journal", func(g *Game) bool { return g.W.Day() >= 2 }, "Your journal (U) keeps people, places, deeds, letters and the things you invent."},
+	{"talk", func(g *Game) bool { return g.nearPerson() }, "Talk to people ({Interact}): ask, help, trade, teach, learn. You can also say things in your own words."},
+	{"journal", func(g *Game) bool { return g.W.Day() >= 2 }, "Your journal ({Journal}) keeps people, places, deeds, letters and the things you invent."},
 }
 
 // near: within a step of a kind of thing.

@@ -6,9 +6,9 @@ Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in t
 
 Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
 
-Totals: Done 620, Ongoing 4, Open 1862, Partial 2046.
+Totals: Done 641, Ongoing 4, Open 1962, Partial 2150.
 
-By level: Designed 1862, Partially implemented 2050, Functional 242, Tested 378.
+By level: Designed 1962, Partially implemented 2154, Functional 246, Tested 395.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -5001,6 +5001,273 @@ By level: Designed 1862, Partially implemented 2050, Functional 242, Tested 378.
 | CAMERA | 10. Performance and renderer evaluation | Done | Tested | Profiled. Draws run in parallel bands across cores, with exact row spans and stepped attributes. Update plus render takes 8.2 ms at 640x360 on two cores (TestFrameBudget), so a GPU renderer was not needed and the program stays a single offline exe. The Windows self-test reports render cost at every resolution and the frame pacing on that machine |
 | CAMERA | 11. Actual visual acceptance tests | Done | Tested | Controlled pans over the square, the inn upstairs and the chapel, in eight directions at two speeds, cover floorboards, stone walls, roofs, fences, grass, paths, trees, furniture, people and shadows. A 60 fps before/after recording is made by TestRecordCameraComparison. Frame pacing is measured at 60, 59.94, 75 and 144 Hz and on Windows |
 | CAMERA | 12. Final visual requirement | Partial | Partially implemented | Measured much steadier, as set out above; whether it now looks solid is the player's eye to judge |
+
+## FIXES: Master correction: sleeping, furniture, animations, infant movement, broken keybinds, interface functionality and wildlife realism
+
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| FIXES | MASTER CORRECTION — SLEEPING, FURNITURE, ANIMATIONS, INFANT MOVEMENT, BROKEN KEYBINDS, INTERFACE FUNCTIONALITY AND WILDLIFE REALISM | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| | **VOLUME I — COMPLETELY REWORK SLEEPING** | | | |
+| FIXES | 1. Sleeping must look like sleeping | Open | Designed |  |
+| FIXES | 2. Proper bed construction | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| FIXES | 3. Different bed types | Open | Designed |  |
+| FIXES | 4. Correct sleeping alignment | Open | Designed |  |
+| FIXES | 5. Actual sleeping poses | Open | Designed |  |
+| FIXES | 6. Bed entry animation | Open | Designed |  |
+| FIXES | 7. Waking up | Open | Designed |  |
+| FIXES | 8. Sleeping together | Open | Designed |  |
+| FIXES | 9. Sleeping sounds and effects | Partial | Partially implemented | Synthesised sound effects and captions, songs |
+| | **VOLUME II — INFANT SLEEPING AND TELEPORTATION BUGS** | | | |
+| FIXES | 10. Babies must not teleport to bed | Done | Tested | Found: a carer settling a tired baby laid them in the cradle from anywhere within ten tiles, so the baby jumped there; a carer could lift a baby from three tiles off; being taken in, given up or moving house put a baby at the new door. Now a baby is only ever moved in someone's arms, and only by someone within arm's reach (TestBabyCarriedToBed, TestBabyWithNobody) |
+| FIXES | 11. Correct infant bedtime sequence | Done | Tested | Tired: cries; a carer comes, lifts the baby from where they are, rocks and settles them; asleep in their arms, carried to the cradle, laid in it by someone standing at its side, with the household's own goodnight; in two days about thirty times each way (TestBabyCarriedToBed, TestBabyWithNobody) |
+| FIXES | 12. No automatic relocation | Done | Tested | Tiredness, sleep, a carer's decision, the walk, laying down and lying in the cradle are separate steps; nothing sets a baby's position to a bed (TestBabyCarriedToBed, TestBabyWithNobody) |
+| FIXES | 13. Sleeping outside a bed | Done | Tested | A baby falls asleep in arms and stays there; away from home (out, at work, travelling) they stay in the carer's arms. Worn right out, a baby alone falls asleep where they lie (TestBabyCarriedToBed, TestBabyWithNobody) |
+| FIXES | 14. Caregivers may be unavailable | Done | Tested | A baby with nobody stays where they are: nobody appears, nobody is summoned, they aren't moved, and they sleep where they lie when worn out (TestBabyCarriedToBed, TestBabyWithNobody) |
+| FIXES | 15. Infant carrying visuals | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| FIXES | 16. Physical attachment integrity | Partial | Partially implemented | A carried baby's position is the carrier's every tick; picking up and laying down need arm's reach; being taken in or moving house as a baby means being fetched and carried. Checked tick by tick over two days. A child taken by a stranger (taken.go) still goes to the hiding place in one step |
+| FIXES | 17. Preserve unpredictable childhoods | Done | Tested | Nothing was added to rescue a baby: with nobody, nobody comes (TestBabyCarriedToBed, TestBabyWithNobody) |
+| | **VOLUME III — COMPLETE FURNITURE GRAPHICAL CORRECTION** | | | |
+| FIXES | 18. Furniture currently looks inconsistent | Open | Designed |  |
+| FIXES | 19. Substantial furniture requires proper volume | Open | Designed |  |
+| FIXES | 20. Chairs | Open | Designed |  |
+| FIXES | 21. Tables | Open | Designed |  |
+| FIXES | 22. Bookshelves and cabinets | Partial | Partially implemented | Books and libraries |
+| FIXES | 23. Barrels and containers | Open | Designed |  |
+| FIXES | 24. Investigate incorrect fence and cage rendering | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| FIXES | 25. Furniture placement validation | Open | Designed |  |
+| FIXES | 26. Furniture rotation | Open | Designed |  |
+| FIXES | 27. Depth sorting | Open | Designed |  |
+| FIXES | 28. Shadows and contact | Open | Designed |  |
+| FIXES | 29. Consistent texture scale | Open | Designed |  |
+| FIXES | 30. Improve floor and wall textures | Open | Designed |  |
+| | **VOLUME IV — ALL KEYBINDS MUST WORK** | | | |
+| FIXES | 31. Perform a complete keybind audit | Done | Tested | Every action pressed as the window presses it, through the player's own bindings (one shared path, Settings.Held), at five ages (newborn, toddler, child, adult, elder), indoors and carried, and after a save and a load. Found: the time menu was on O while the game told you T, and T was a second sneak key; the journal, map, time and pause keys were handled after a dozen early returns, so they did nothing while knocked out, as a baby, holding someone, fishing or in a fight; a key that closed a panel went on into the game in the same frame (Esc closing a conversation opened the pause menu); a dozen keys failed silently (TestEveryKeyAtEveryAge, TestKeysAfterSaveAndLoad, TestRebindingKeys, TestFocusComesBack) |
+| FIXES | 32. Time menu | Done | Tested | T opens the time panel: the time, weekday, date, month, year, season, weather, your age and the world's pace, with speeds, waiting and routines. Old settings files are moved from O to T once, unless the player chose a key themselves (TestEveryKeyAtEveryAge, TestKeysAfterSaveAndLoad, TestRebindingKeys, TestFocusComesBack) |
+| FIXES | 33. Time menu during infancy | Done | Tested | The time panel opens as a baby like at any age; the clock is the same clock all life, and nothing speeds it up by itself (TestEveryKeyAtEveryAge, TestKeysAfterSaveAndLoad, TestRebindingKeys, TestFocusComesBack) |
+| FIXES | 34. Repair the minimap | Partial | Partially implemented | Checked in the valley, a house, the inn's rooms, the mine and a town abroad: the minimap draws where the player actually is, from the map they're on, explored ground only. Births are still only in the valley (WBIRTH, next), so it still always starts there |
+| FIXES | 35. Minimap while being carried | Partial | Partially implemented | A carried baby's position follows the carrier's every step, so the minimap marker moves with her, in and out of the house. Ships and wagons not yet checked |
+| FIXES | 36. Preserve geographical discovery | Done | Functional | Only ground you've seen is drawn (a baby sees a small circle around them, growing with age); the whole map is SIN's |
+| FIXES | 37. Interior minimaps | Partial | Partially implemented | Inside a building, the minimap shows its rooms: floor, walls, doorways and stairs, for the building you're in; every other building shows its roof. Rooms you haven't seen stay dark. Upper floors and cellars show their own maps |
+| FIXES | 38. Journal functionality | Done | Tested | The journal key opens a journal from the first day (TestEveryKeyAtEveryAge, TestKeysAfterSaveAndLoad, TestRebindingKeys, TestFocusComesBack) |
+| FIXES | 39. Infant journal | Done | Tested | A baby's journal: age and birthday, today's date, how you are and who holds you; the faces you know, by what you call them (Mama, a face you know well), never by names you haven't learned; words understood and said; things first seen, with the day; what your body can do and is trying to; moments that stayed; the keys. Nothing hidden: no ancestry, no gift (TestEveryKeyAtEveryAge, TestKeysAfterSaveAndLoad, TestRebindingKeys, TestFocusComesBack) |
+| FIXES | 40. Gradually expanding journal | Partial | Partially implemented | The baby's journal until a child can carry their own things; then the full journal. Its tabs don't yet appear one by one with age |
+| FIXES | 41. Separate opening menus from performing actions | Done | Tested | Menus that manage the game open at any age; the character's knowledge decides what's in them, their body what they can do with it (a baby's pack can be looked at, not used) (TestEveryKeyAtEveryAge, TestKeysAfterSaveAndLoad, TestRebindingKeys, TestFocusComesBack) |
+| FIXES | 42. Universal controls | Done | Tested | Pause (and from it settings, save, load, controls, exit), time, map, journal, character, inventory, camera zoom, photo view and SIN's key work at any age and in any state, carried, knocked out, fishing or fighting (TestEveryKeyAtEveryAge, TestKeysAfterSaveAndLoad, TestRebindingKeys, TestFocusComesBack) |
+| FIXES | 43. Complete controls reference | Done | Functional | The controls page is built from the binding registry, grouped (moving, doing, fighting and magic, hotbar, menus, camera, in menus, talking, mouse); hints across the game name keys from the live bindings ({Grip} becomes G, or whatever it's bound to). SIN's way in isn't listed |
+| FIXES | 44. Rebindable controls | Done | Tested | Any key can be rebound; a key already used by another action in play is taken off it and the player told which (and if that leaves it with no key); Esc leaves a key as it was; reset to defaults; saved (TestEveryKeyAtEveryAge, TestKeysAfterSaveAndLoad, TestRebindingKeys, TestFocusComesBack) |
+| FIXES | 45. Contextual control hints | Done | Tested | A baby sees their five actions and the journal, map and time keys. Standing still a moment with nothing ahead, anyone sees the keys that mean something now, minus what their age can't do yet. Every key that can't be used says why (TestEveryKeyAtEveryAge, TestKeysAfterSaveAndLoad, TestRebindingKeys, TestFocusComesBack) |
+| FIXES | 46. Input focus | Done | Tested | Tested: speaking aloud, the time menu, the build menu and the pack each close and give movement back; the key that closes a panel goes no further (TestEveryKeyAtEveryAge, TestKeysAfterSaveAndLoad, TestRebindingKeys, TestFocusComesBack) |
+| | **VOLUME V — BIRDS MUST LOOK AND BEHAVE LIKE BIRDS** | | | |
+| FIXES | 47. Current birds look like floating images | Open | Designed |  |
+| FIXES | 48. Birds may remain pixel-art sprites | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| FIXES | 49. Bird animation catalogue | Open | Designed |  |
+| FIXES | 50. Actual flight altitude | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| FIXES | 51. Bird shadows | Open | Designed |  |
+| FIXES | 52. Takeoff and landing | Open | Designed |  |
+| FIXES | 53. Perching | Open | Designed |  |
+| FIXES | 54. Species-specific movement | Open | Designed |  |
+| FIXES | 55. Birds on the ground | Open | Designed |  |
+| FIXES | 56. Bird nests | Open | Designed |  |
+| FIXES | 57. Tree interaction | Open | Designed |  |
+| FIXES | 58. Bird calls | Open | Designed |  |
+| FIXES | 59. Natural flocking | Open | Designed |  |
+| FIXES | 60. Flying collision | Open | Designed |  |
+| | **VOLUME VI — TOO MANY ANIMALS** | | | |
+| FIXES | 61. Investigate excessive wildlife density | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FIXES | 62. No player-centred wildlife generation | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FIXES | 63. Appropriate animal habitats | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FIXES | 64. Population carrying capacity | Open | Designed |  |
+| FIXES | 65. Animal territories | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FIXES | 66. Wildlife should sometimes be difficult to find | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FIXES | 67. Small animals versus large animals | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FIXES | 68. Seasonal changes | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| FIXES | 69. Animal reproduction | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FIXES | 70. Never conceal population problems through despawning | Open | Designed |  |
+| | **VOLUME VII — ANIMALS MUST FEAR PEOPLE** | | | |
+| FIXES | 71. Wild animals should not behave like pets | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FIXES | 72. Animal fear progression | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FIXES | 73. Species-specific fear | Open | Designed |  |
+| FIXES | 74. Running should disturb animals | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FIXES | 75. Human and NPC equality | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| FIXES | 76. Feeding wildlife | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FIXES | 77. Gradual familiarity | Open | Designed |  |
+| FIXES | 78. Animals remember negative experiences | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FIXES | 79. Animal body language | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FIXES | 80. Animal curiosity | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FIXES | 81. Animals need peaceful routines | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| | **VOLUME VIII — COMPLETE ANIMATION AND PRESENTATION AUDIT** | | | |
+| FIXES | 82. Inspect every major character animation | Open | Designed |  |
+| FIXES | 83. Correct object interaction alignment | Open | Designed |  |
+| FIXES | 84. Smooth movement | Open | Designed |  |
+| FIXES | 85. No visual placeholders presented as finished assets | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| | **VOLUME IX — SIN DEBUGGING AND INSPECTION** | | | |
+| FIXES | 86. Furniture inspector | Open | Designed |  |
+| FIXES | 87. Character attachment inspector | Done | Functional | SIN /attach <name|me>: position and tile, the carrier and the offset from them (or a warning if on another map), carrying, riding, pillion, the seat or bed and spot, asleep, moving, animation, care state (cradle, carrier, minder, who's coming), and a warning if they're in the world twice |
+| FIXES | 88. Wildlife census | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FIXES | 89. Animal behaviour inspector | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FIXES | 90. Input debugging | Done | Functional | SIN /keys: the last 80 keys pressed, the action each is bound to, where it went (play, a baby's turn, carried, knocked out, fishing, a panel) and what came of it: a panel opened or closed, something said, moved, swung, blocked, handled, or nothing took it |
+| | **VOLUME X — MANDATORY ACTUAL GAMEPLAY TESTING** | | | |
+| FIXES | 91. Sleeping graphical test | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| FIXES | 92. Furniture graphical test | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| FIXES | 93. Infant bedtime test | Partial | Partially implemented | Watched tick by tick for two days at home: picked up, carried, laid down, never moved otherwise (TestBabyCarriedToBed, TestBabyWithNobody). Travelling and another carer's turn are covered by the hand-over code but not this test |
+| FIXES | 94. Missing caregiver test | Done | Tested | A baby with nobody: not moved, not carried, no cradle, nobody made up (TestBabyCarriedToBed, TestBabyWithNobody) |
+| FIXES | 95. Keybind test | Partial | Partially implemented | Every key at five ages, indoors and carried, through the real binding path; outdoors and travelling not yet in the test (TestEveryKeyAtEveryAge, TestKeysAfterSaveAndLoad, TestRebindingKeys, TestFocusComesBack) |
+| FIXES | 96. Menu test | Partial | Partially implemented | Time, journal (both kinds), map, inventory, character and pause opened and closed by key and Esc at five ages; speaking aloud, the build menu and the pack in the focus test; crafting, settings, emotes and SIN by their own tests |
+| FIXES | 97. Minimap test | Partial | Partially implemented | World map with fog of war and minimap |
+| FIXES | 98. Bird animation test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| FIXES | 99. Wildlife fear test | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FIXES | 100. Wildlife density test | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FIXES | 101. Save and load regression test | Partial | Partially implemented | Keys after a save and a load, as a baby. Sleeping, furniture, wildlife and travel not yet in this test |
+| FIXES | 102. Actual visual evidence | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| FIXES | 103. Truthful implementation register | Open | Designed |  |
+| | **EVERYWOVEN MUST LOOK, FEEL AND FUNCTION LIKE A COHERENT LIVING WORLD.** | | | |
+
+## SDV: Definitive Stardew Valley-inspired visual reconstruction: art direction, rendering, sprites, environments, furniture, architecture, animation and UI
+
+| § | Requirement | Status | Level | Notes |
+|---|---|---|---|---|
+| | **DEFINITIVE STARDEW VALLEY VISUAL RECONSTRUCTION** | | | |
+| SDV | COMPLETE ART DIRECTION, RENDERING, SPRITES, ENVIRONMENTS, FURNITURE, ARCHITECTURE, ANIMATION AND USER INTERFACE MASTER SPECIFICATION | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| | **CRITICAL ART DIRECTION CHANGE** | | | |
+| | **VOLUME I — REFERENCE ANALYSIS AND ARTISTIC CONSISTENCY** | | | |
+| SDV | 1. Official references | Open | Designed |  |
+| SDV | 2. Actually analyse the artwork | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| SDV | 3. Permanent art bible | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| SDV | 4. One coherent visual world | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| | **VOLUME II — REPLACE THE CURRENT INCONSISTENT 3D PRESENTATION** | | | |
+| SDV | 5. Primary graphical presentation | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| SDV | 6. Do not make crude 3D objects | Open | Designed |  |
+| SDV | 7. Consistent viewing angle | Open | Designed |  |
+| SDV | 8. Pixel dimensions | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| SDV | 9. Rendering resolution | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| SDV | 10. Smooth camera movement | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| | **VOLUME III — COMPLETE CHARACTER ART RECONSTRUCTION** | | | |
+| SDV | 11. Replace existing character artwork | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| SDV | 12. Character proportions | Open | Designed |  |
+| SDV | 13. Hair catalogue | Open | Designed |  |
+| SDV | 14. Facial variation | Open | Designed |  |
+| SDV | 15. Natural inheritance | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| SDV | 16. Fantasy races | Open | Designed |  |
+| SDV | 17. Medieval clothing | Open | Designed |  |
+| SDV | 18. Layered clothing | Open | Designed |  |
+| SDV | 19. Physical age development | Open | Designed |  |
+| | **VOLUME IV — CHARACTER ANIMATION RECONSTRUCTION** | | | |
+| SDV | 20. Complete animation library | Partial | Partially implemented | Books and libraries |
+| SDV | 21. Directional animation | Open | Designed |  |
+| SDV | 22. Animation timing | Open | Designed |  |
+| SDV | 23. Held objects | Open | Designed |  |
+| SDV | 24. Character emotions | Open | Designed |  |
+| | **VOLUME V — SLEEPING MUST FINALLY LOOK CORRECT** | | | |
+| SDV | 25. Completely replace the current sleeping presentation | Open | Designed |  |
+| SDV | 26. Bed artwork | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| SDV | 27. Layered sleeping artwork | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| SDV | 28. Bed variations | Open | Designed |  |
+| SDV | 29. Infant sleeping | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| SDV | 30. Waking and entering beds | Open | Designed |  |
+| | **VOLUME VI — FURNITURE AND HOUSEHOLD OBJECTS** | | | |
+| SDV | 31. Furniture needs intentionally drawn artwork | Partial | Partially implemented | Survival needs (hunger, thirst, energy, hygiene), heat |
+| SDV | 32. Furniture catalogue | Open | Designed |  |
+| SDV | Seating | Open | Designed |  |
+| SDV | Tables | Open | Designed |  |
+| SDV | Storage | Open | Designed |  |
+| SDV | Household decorations | Open | Designed |  |
+| SDV | Functional equipment | Open | Designed |  |
+| SDV | 33. Furniture interaction points | Open | Designed |  |
+| SDV | 34. Furniture rotation | Open | Designed |  |
+| SDV | 35. Furniture placement | Open | Designed |  |
+| | **VOLUME VII — INTERIOR DESIGN** | | | |
+| SDV | 36. Beautiful inhabited interiors | Open | Designed |  |
+| SDV | 37. Floor textures | Open | Designed |  |
+| SDV | 38. Wall textures | Open | Designed |  |
+| SDV | 39. Windows | Open | Designed |  |
+| SDV | 40. Interior composition | Open | Designed |  |
+| | **VOLUME VIII — BUILDINGS AND MEDIEVAL ARCHITECTURE** | | | |
+| SDV | 41. Stardew-inspired architecture | Open | Designed |  |
+| SDV | 42. Building catalogue | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| SDV | 43. Large architecture | Open | Designed |  |
+| SDV | 44. Magical academies | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| SDV | 45. Cultural architecture | Open | Designed |  |
+| | **VOLUME IX — MODULAR CONSTRUCTION ARTWORK** | | | |
+| SDV | 46. Building components | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| SDV | 47. Correct modular connections | Open | Designed |  |
+| SDV | 48. Fences must finally look good | Open | Designed |  |
+| SDV | 49. Physical fence height | Open | Designed |  |
+| SDV | 50. Construction interface | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| | **VOLUME X — NATURAL ENVIRONMENT RECONSTRUCTION** | | | |
+| SDV | 51. Ground textures | Open | Designed |  |
+| SDV | 52. Terrain transitions | Open | Designed |  |
+| SDV | 53. Grass and vegetation | Open | Designed |  |
+| SDV | 54. Trees | Open | Designed |  |
+| SDV | 55. Tree diversity | Open | Designed |  |
+| SDV | 56. Tree animations | Open | Designed |  |
+| SDV | 57. Rocks and mountains | Partial | Partially implemented | Horse care, trust and riding |
+| SDV | 58. Monumental landmarks | Open | Designed |  |
+| | **VOLUME XI — WATER, WEATHER AND SEASONS** | | | |
+| SDV | 59. Water artwork | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| SDV | 60. Water transitions | Open | Designed |  |
+| SDV | 61. Water interaction effects | Open | Designed |  |
+| SDV | 62. Seasonal palettes | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| SDV | 63. Weather | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| SDV | 64. Day and night | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
+| | **VOLUME XII — ANIMAL AND WILDLIFE ART** | | | |
+| SDV | 65. Animal proportions | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| SDV | 66. Domestic animals | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| SDV | 67. Wild animals | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| SDV | 68. Animal animations | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| SDV | 69. Birds | Open | Designed |  |
+| SDV | 70. Wildlife density | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| | **VOLUME XIII — ITEMS AND INVENTORY ICONS** | | | |
+| SDV | 71. Original item artwork | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| SDV | 72. Item categories | Open | Designed |  |
+| SDV | 73. Food icons | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| SDV | 74. Fish icons | Partial | Partially implemented | Fishing, species, traps, ice fishing, derby, legendary fish |
+| SDV | 75. Magical items | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| | **VOLUME XIV — COMPLETE USER INTERFACE REDESIGN** | | | |
+| SDV | 76. Replace the bulky dark interface | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| SDV | 77. Interface materials and colours | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| SDV | 78. Hotbar | Open | Designed |  |
+| SDV | 79. Crafting menu | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| SDV | 80. Time interface | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| SDV | 81. Journal | Partial | Partially implemented | Journal: quests, people, calendar, cases, codex, bestiary, chronicle, rumours, family, deeds, letters |
+| SDV | 82. Map | Partial | Partially implemented | World map with fog of war and minimap |
+| SDV | 83. Minimap | Partial | Partially implemented | World map with fog of war and minimap |
+| SDV | 84. Dialogue interface | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| SDV | 85. Character portraits | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| SDV | 86. SIN remains visually distinct | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| | **VOLUME XV — MAIN MENU AND BEGINNING A LIFE** | | | |
+| SDV | 87. Main menu reconstruction | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| SDV | 88. Smooth title-screen animation | Open | Designed |  |
+| SDV | 89. No conventional character creation | Open | Designed |  |
+| SDV | 90. No mandatory starting region | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| | **VOLUME XVI — MAGICAL EFFECTS AND COMBAT PRESENTATION** | | | |
+| SDV | 91. Original magical artwork | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| SDV | 92. Magical effects | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| SDV | 93. Combat animations | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
+| SDV | 94. Magical rarity | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| | **VOLUME XVII — TECHNICAL ASSET PIPELINE** | | | |
+| SDV | 95. Inspect the existing renderer | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| SDV | 96. External original artwork | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| SDV | 97. Data-driven animation definitions | Open | Designed |  |
+| SDV | 98. Separate artwork from simulation | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| SDV | 99. Draw ordering | Open | Designed |  |
+| SDV | 100. Interior transitions | Open | Designed |  |
+| SDV | 101. Large world efficiency | Open | Designed |  |
+| SDV | 102. Offline operation | Open | Designed |  |
+| | **VOLUME XVIII — VISUAL ACCEPTANCE SCENES** | | | |
+| SDV | 103. Peaceful village benchmark | Open | Designed |  |
+| SDV | 104. Furnished home benchmark | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
+| SDV | 105. Sleeping benchmark | Open | Designed |  |
+| SDV | 106. Forest benchmark | Open | Designed |  |
+| SDV | 107. Kingdom benchmark | Open | Designed |  |
+| SDV | 108. Magical academy benchmark | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| SDV | 109. Animal benchmark | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| SDV | 110. Seasonal benchmark | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| SDV | 111. Interface benchmark | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
+| SDV | 112. Performance benchmark | Open | Designed |  |
+| | **VOLUME XIX — QUALITY CONTROL** | | | |
+| SDV | 113. No more placeholder artwork presented as complete | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| SDV | 114. Actual visual comparison | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
+| SDV | 115. Preserve every previous compatible gameplay requirement | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
 
 ## WBIRTH: World generation and unrestricted birth location: no starting region, births selected from the whole living world, the mother's real location
 

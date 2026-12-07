@@ -149,7 +149,7 @@ func (w *World) BuyMount(seller *Actor, kind int) string {
 	case mMule:
 		return "This is " + name + ". Steady as a wall and never tires. Halter-broken: work her on the rein a few days before you ride."
 	}
-	return "This is " + name + ". Gentle, sure-footed, eats like a bishop. Whistle (H) and she'll come."
+	return keyText("This is " + name + ". Gentle, sure-footed, eats like a bishop. Whistle ({Whistle}) and she'll come.")
 }
 
 // BuyTack: Gil's tack.

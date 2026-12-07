@@ -418,7 +418,7 @@ func masteryLevel(m float64) int {
 
 func masteryUnlock(a Affinity, lvl int) string {
 	if lvl == 2 {
-		return "Unlocked: " + spellName(a, true) + " (F)."
+		return keyText("Unlocked: " + spellName(a, true) + " ({Move3}).")
 	}
 	return spellName(a, false) + " is empowered."
 }

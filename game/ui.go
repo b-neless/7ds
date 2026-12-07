@@ -48,6 +48,11 @@ func (u *UI) Update() {
 	if t == nil {
 		return
 	}
+	if ck, ok := t.(closeKeyed); ok && u.g.In != nil && u.g.In.Pressed(ck.closeKey()) {
+		u.g.In.Consume(ck.closeKey())
+		u.close(t) // the key that opened it closes it (controls.go)
+		return
+	}
 	if t.Update(u.g) {
 		u.close(t)
 	}
@@ -1703,6 +1708,24 @@ func (g *Game) drawControl(fb *Img, x, y int, v string, sel bool) {
 type ControlsMenu struct {
 	l       list
 	waiting bool
+	rows    []e.Action // the action on each row (-1: a heading or a fixed line)
+	msg     string
+}
+
+// controlGroups: the controls page, by what the keys are for (FIXES §43).
+// Every row reads the keys as they're bound now; nothing here is a
+// separate list to fall out of date. The secret way in to SIN isn't shown.
+var controlGroups = []struct {
+	Name string
+	Acts []e.Action
+}{
+	{"Moving", []e.Action{e.AUp, e.ADown, e.ALeft, e.ARight, e.ARun, e.ASneak, e.AJump, e.ADodge}},
+	{"Doing", []e.Action{e.AInteract, e.AGrip, e.AUse, e.AGesture, e.AWhistle}},
+	{"Fighting and magic", []e.Action{e.AAttack, e.ABlock, e.ACast3, e.ACast, e.ACast2, e.ARacePower, e.AInsight}},
+	{"Hotbar", []e.Action{e.AHot1, e.AHot2, e.AHot3, e.AHot4, e.AHot5, e.AHot6, e.AHot7, e.AHot8, e.AHot9, e.AHot10}},
+	{"Menus (at any age)", []e.Action{e.AMenu, e.AJournal, e.AMap, e.ATime, e.AInventory, e.ACharacter, e.ABuild}},
+	{"Camera", []e.Action{e.AZoom, e.APhoto}},
+	{"In menus", []e.Action{e.AConfirm, e.ACancel}},
 }
 
 func (m *ControlsMenu) Name() string { return "controls" }
@@ -1710,47 +1733,83 @@ func (m *ControlsMenu) Update(g *Game) bool {
 	in := g.In
 	if m.waiting {
 		if in.LastKey != 0 {
-			a := e.Action(m.l.sel)
-			g.Set.Bind[a] = []int{in.LastKey}
+			a := m.rows[m.l.sel]
+			if in.LastKey == VKEsc && a != e.AMenu && a != e.ACancel {
+				m.msg = "Left as it was."
+			} else {
+				m.msg = g.Set.rebind(a, in.LastKey)
+				g.Set.Save()
+			}
 			m.waiting = false
-			g.Set.Save()
 			in.ReleaseAll()
+			g.spendKeys()
 		}
 		return false
 	}
-	m.l.items = nil
-	for a := e.Action(0); a < e.NumActions; a++ {
-		var keys []string
-		for _, k := range g.Set.Bind[a] {
-			keys = append(keys, KeyName(k))
-		}
-		m.l.items = append(m.l.items, fmt.Sprintf("%-22s %s", e.ActionNames[a], strings.Join(keys, ", ")))
+	m.l.items, m.l.off, m.rows = nil, nil, nil
+	row := func(label string, a e.Action, off bool) {
+		m.l.items = append(m.l.items, label)
+		m.l.off = append(m.l.off, off)
+		m.rows = append(m.rows, a)
 	}
-	m.l.items = append(m.l.items, "Reset to defaults", "Back")
-	m.l.x, m.l.y, m.l.w, m.l.rowH, m.l.max = 120, 60, 400, 12, 21
+	for _, grp := range controlGroups {
+		row("- "+grp.Name+" -", -1, true)
+		for _, a := range grp.Acts {
+			var keys []string
+			for _, k := range g.Set.Bind[a] {
+				keys = append(keys, KeyName(k))
+			}
+			if len(keys) == 0 {
+				keys = []string{"(no key)"}
+			}
+			label := fmt.Sprintf("  %-30s %s", e.ActionNames[a], strings.Join(keys, ", "))
+			if a == e.AHot1 {
+				label += "   (as a baby: Cry, Look, Reach, Babble, Rest on 1-5)"
+			}
+			row(label, a, false)
+		}
+	}
+	row("- Talking -", -1, true)
+	row("  Speak aloud, in your own words    Enter or /", -1, true)
+	row("  Louder or quieter as you speak    Tab", -1, true)
+	row("- Mouse -", -1, true)
+	row("  Attack, block, zoom               Left, right, Shift+wheel", -1, true)
+	row("Reset to defaults", -1, false)
+	row("Back", -1, false)
+	if m.l.off[m.l.sel] {
+		m.l.sel++ // never rest on a heading
+	}
+	m.l.x, m.l.y, m.l.w, m.l.rowH, m.l.max = 120, 52, 400, 12, 22
 	c := m.l.update(g)
 	switch {
 	case c == -2 || c == len(m.l.items)-1:
 		return true
 	case c == len(m.l.items)-2:
 		g.Set.Bind = DefaultBindings()
+		g.Set.BindVer = bindVersion
 		g.Set.Save()
-	case c >= 0:
+		m.msg = "All keys back as they came."
+	case c >= 0 && m.rows[c] >= 0:
 		m.waiting = true
+		m.msg = ""
 		in.ReleaseAll()
 	}
 	return false
 }
 func (m *ControlsMenu) Draw(g *Game, fb *Img) {
 	fb.BlendRect(0, 0, ScreenW, ScreenH, 0x90000000)
-	panel(fb, 100, 20, 440, 320)
+	panel(fb, 100, 20, 440, 330)
 	header(fb, 116, 28, "Controls")
 	m.l.draw(fb, uiInk)
-	msg := "Enter: rebind · Mouse: left attack, right block, wheel zoom · Gamepad supported"
+	msg := "Enter: change a key · Esc: back · Gamepad supported"
 	if m.waiting {
-		msg = "Press a key for: " + e.ActionNames[m.l.sel]
+		msg = "Press a key for: " + e.ActionNames[m.rows[m.l.sel]] + " (Esc: leave it)"
+	} else if m.msg != "" {
+		msg = m.msg
 	}
-	fb.Text(116, 324, msg, uiSel, 1)
+	for i, l := range e.Wrap(msg, 410) {
+		fb.Text(116, 320+i*10, l, uiSel, 1)
+	}
 }
 
 type CreditsMenu struct{}
@@ -1794,6 +1853,7 @@ func (m *CreditsMenu) Draw(g *Game, fb *Img) {
 type InventoryMenu struct {
 	cat int
 	sel int
+	msg string
 }
 
 func (m *InventoryMenu) Name() string { return "inventory" }
@@ -1806,6 +1866,20 @@ func (m *InventoryMenu) Update(g *Game) bool {
 		in.Consume(e.ACancel)
 		in.Consume(e.AMenu)
 		return true
+	}
+	if g.W.infantPlayer() {
+		// a baby's things: there to see, not to use (FIXES §41)
+		for _, act := range append([]e.Action{e.AConfirm, e.AInteract, e.ABuild, e.ABlock}, hotActions...) {
+			if in.Pressed(act) {
+				in.Consume(act)
+				m.msg = "These are yours, but your hands can't do anything with them yet."
+			}
+		}
+		if in.MouseClicked(0) {
+			in.ConsumeMouse(0)
+			m.msg = "These are yours, but your hands can't do anything with them yet."
+		}
+		in.Text = in.Text[:0]
 	}
 	cols := 8
 	if in.Pressed(e.ARight) {
@@ -1892,9 +1966,17 @@ func (m *InventoryMenu) Draw(g *Game, fb *Img) {
 	panel(fb, 24, 16, 592, 328)
 	header(fb, 40, 24, "Inventory")
 	fb.Text(470, 28, fmt.Sprintf("%c %d coins", e.GlyphCoin, a.Coins), uiInk, 1)
-	fb.BlendRect(380, 26, 84, 13, e.WithAlpha(0x9a3a2a, 40))
-	fb.Text(384, 29, "Make by hand (K)", uiSel, 1)
-	fb.Text(470, 40, "X: put down", uiInk2, 1)
+	if g.W.infantPlayer() {
+		msg := m.msg
+		if msg == "" {
+			msg = "What's yours. You can look; you can't use things yet."
+		}
+		fb.Text(40, 330, msg, uiInk2, 1)
+	} else {
+		fb.BlendRect(380, 26, 84, 13, e.WithAlpha(0x9a3a2a, 40))
+		fb.Text(384, 29, "Make by hand ("+keyOf(e.ABuild)+")", uiSel, 1)
+		fb.Text(470, 40, "X: put down", uiInk2, 1)
+	}
 	cats := append([]string{"All"}, CatNames...)
 	for i, c := range cats {
 		col := uiInk2

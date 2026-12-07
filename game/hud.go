@@ -290,7 +290,7 @@ func (g *Game) drawHUD(fb *Img) {
 	// tooltip for the selected slot
 	if k := hotMove(pd.Hotbar[pd.HotSel]); k > 0 {
 		if pw, mv, _ := g.W.hotMoveDef(p, k); pw != nil {
-			s := fmt.Sprintf("%s · cost %.0f · R or %d to cast", mv.Name, mv.Cost, (pd.HotSel+1)%10)
+			s := fmt.Sprintf("%s · cost %.0f · %s or %s to cast", mv.Name, mv.Cost, keyOf(e.AUse), keyOf(hotActions[pd.HotSel]))
 			fb.TextShadow(ScreenW/2-e.TextWidth(s)/2, hy-14, s, e.Hex(0xf0e8d0), e.Hex(0x140e14), 1)
 		}
 	} else if id := pd.Hotbar[pd.HotSel]; id > 0 && Items[id] != nil && p.Inv.Count(id) > 0 {
@@ -300,9 +300,9 @@ func (g *Game) drawHUD(fb *Img) {
 		case it.Weapon != nil:
 			s += fmt.Sprintf(" · %s · dmg %.0f", it.Weapon.Style, it.Weapon.Dmg)
 		case it.Slot != SlotNone:
-			s += fmt.Sprintf(" · %s · armour %.0f · press %d to wear", SlotNames[it.Slot], it.Armour, (pd.HotSel+1)%10)
+			s += fmt.Sprintf(" · %s · armour %.0f · press %s to wear", SlotNames[it.Slot], it.Armour, keyOf(hotActions[pd.HotSel]))
 		case it.Food > 0 || it.Drink > 0 || it.Heal > 0:
-			s += " · R or " + itoa((pd.HotSel+1)%10) + " to use"
+			s += " · " + keyOf(e.AUse) + " or " + keyOf(hotActions[pd.HotSel]) + " to use"
 		}
 		tw := e.TextWidth(s)
 		fb.TextShadow(ScreenW/2-tw/2, hy-14, s, e.Hex(0xf0e8d0), e.Hex(0x140e14), 1)
@@ -343,11 +343,17 @@ func (g *Game) drawHUD(fb *Img) {
 	}
 	// interaction prompt
 	if g.interact != nil && !g.UI.Modal() {
-		s := "[E] " + g.interact.Label
+		s := "[" + keyOf(e.AInteract) + "] " + g.interact.Label
 		tw := e.TextWidth(s) + 10
 		x := ScreenW/2 - tw/2
 		darkPanel(fb, x, hy-30, tw, 14)
 		fb.Text(x+5, hy-27, s, e.Hex(0xfff0c0), 1)
+	}
+	// when you've stood a moment with nothing in front of you, what your
+	// keys do here and now, as far as your age allows (FIXES §45)
+	if g.interact == nil && g.gripHint == "" && !g.UI.Modal() && g.idleT > 2.5 {
+		s := g.contextHint()
+		fb.TextShadow(ScreenW/2-e.TextWidth(s)/2, hy-27, s, e.WithAlpha(0xd8d0c0, uint8(min(200, (g.idleT-2.5)*200))), uiDark, 1)
 	}
 	// boss bar
 	for _, a := range w.Actors {
@@ -422,6 +428,16 @@ func (g *Game) drawMinimap(fb *Img, x, y, w, h int) {
 		BakeGround(m)
 	}
 	gr := m.Ground
+	// inside a building, its rooms: floor, walls, doors and stairs, for the
+	// building you're in only (FIXES §37); every other one shows its roof
+	inB := -1
+	if bi := m.BldAt(ptx, pty); bi >= 0 && !m.Indoor {
+		inB = bi
+	}
+	if inB >= 0 || m.Indoor {
+		sc = 3
+		tw, th = w/sc, h/sc
+	}
 	for j := 0; j < th; j++ {
 		for i := 0; i < tw; i++ {
 			tx, ty := ptx-tw/2+i, pty-th/2+j
@@ -434,7 +450,11 @@ func (g *Game) drawMinimap(fb *Img, x, y, w, h int) {
 					gx := tx*AS + 3 + sx*(AS-6)/max(1, sc-1)
 					gy := ty*AS + 3 + sy*(AS-6)/max(1, sc-1)
 					c := gr.Pix[gy*gr.W+gx]
-					if bi >= 0 && !m.Indoor {
+					if bi >= 0 && (bi == inB || m.Indoor) {
+						c = interiorMiniColour(m, tx, ty, c)
+					} else if m.Indoor {
+						c = interiorMiniColour(m, tx, ty, c)
+					} else if bi >= 0 {
 						b := W.Buildings[bi]
 						c = e.Hex(b.Style.RoofC)
 						if tx == b.X || ty == b.Y || tx == b.X+b.W-1 || ty == b.Y+b.H-1 {
@@ -477,6 +497,16 @@ func (g *Game) drawMinimap(fb *Img, x, y, w, h int) {
 		}
 		if col != 0 && !g.hiddenInside(m, a.X, a.Y) {
 			fb.FillRect(x+i*sc, y+j*sc, 2, 2, e.Hex(col))
+		}
+	}
+	if inB >= 0 {
+		// its doors, as gaps of light in the walls
+		b := W.Buildings[inB]
+		for i := range b.Doors {
+			dx, dy := b.DoorTile(i)
+			if i, j := dx-ptx+tw/2, dy-pty+th/2; i >= 0 && j >= 0 && i < tw && j < th && m.Explored[dy*m.W+dx] {
+				fb.FillRect(x+i*sc, y+j*sc, sc, sc, e.Hex(0xe8c070))
+			}
 		}
 	}
 	g.drawMarkersMini(fb, x, y, w, h, sc, ptx, pty)
@@ -663,4 +693,25 @@ func (g *Game) drawHUDPortrait(fb *Img, x, y int) {
 	}
 	face := p.Sheet.PortraitSmall()
 	fb.DrawRegion(face, 4, 4, 32, 32, x+1, y+1)
+}
+
+// interiorMiniColour: a room's tile on the minimap: walls dark, stairs and
+// doorways marked, floors as their own floor.
+func interiorMiniColour(m *Map, tx, ty int, ground uint32) uint32 {
+	switch m.At(tx, ty) {
+	case TWall:
+		return e.Hex(0x3a2c24)
+	case TStairs:
+		return e.Hex(0xc8b088)
+	case TDoorway:
+		return e.Hex(0xe8c070)
+	case TFloorWood:
+		return e.Hex(0x9a6a3e)
+	case TFloorStone:
+		return e.Hex(0x8a8478)
+	}
+	if !m.Walkable(tx, ty) {
+		return e.Hex(0x3a2c24)
+	}
+	return ground
 }

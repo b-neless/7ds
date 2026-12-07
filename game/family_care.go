@@ -83,17 +83,48 @@ func (w *World) takeInPlayer(g *Actor) {
 		r.Aff, r.Fam = math.Max(r.Aff, 45), math.Max(r.Fam, 60)
 	}
 	g.NPC.Remember(w, MemChild, p.ID, 0.6, "took in "+firstName(p.Name))
-	if old != nil && p.Map == old.Map && (w.BuildingAt(p.Map, p.X, p.Y) == old || dist2b(p, old) < 8*TS) && len(to.Doors) > 0 {
+	if w.careAge(p) {
+		// a little one is fetched: they come, pick you up, and carry you
+		// home (FIXES §10-16); nobody is moved by the telling
+		w.SetActivity(g, w.planCarryHome(g, p, to))
+		w.Toast(firstName(g.Name)+" is coming for you, to take you home with them.", 0xf0e0c0)
+	} else if old != nil && p.Map == old.Map && (w.BuildingAt(p.Map, p.X, p.Y) == old || dist2b(p, old) < 8*TS) && len(to.Doors) > 0 {
 		dx, dy := to.DoorTile(0)
 		x, y := tileCenter(dx, dy+1)
 		w.Teleport(p, to.Map, x, y)
 	}
 	if w.careAge(p) {
-		w.Toast(firstName(g.Name)+" holds you now, and takes you home with them.", 0xf0e0c0)
 	} else {
 		w.Message("A new home", fmt.Sprintf("%s has taken you in. You'll live at %s now.", g.Name, to.Name))
 	}
 	w.ChronicleKind(HPlayer, 1, fmt.Sprintf("%s, with no parent left to raise them, was taken in by %s.", p.Name, g.Name), p.ID, g.ID)
+}
+
+// planCarryHome: someone going to a little one, wherever they are, picking
+// them up, and carrying them home to their own house.
+func (w *World) planCarryHome(x, c *Actor, to *Building) *Activity {
+	var steps []*Step
+	if c.CarriedBy != x {
+		steps = append(steps, &Step{Kind: SFollow, Who: c, Dur: 240, Fx: func(w *World, x *Actor) bool {
+			return dist(x.X, x.Y, c.X, c.Y) < 1.2*TS && x.Map == c.Map
+		}}, fxS(func(w *World, x *Actor) bool {
+			if c.CarriedBy != nil && c.CarriedBy != x {
+				w.handTo(c.CarriedBy, c, x)
+			} else {
+				w.takeChild(x, c)
+			}
+			return true
+		}))
+	}
+	if to != nil {
+		hx, hy := to.Center()
+		steps = append(steps, goTo(to.Map, hx, hy))
+	}
+	act := newAct(ActRespond, "fetching "+littleName(c)+" home", steps...)
+	act.Target = c
+	act.Interruptible = false
+	act.Until = w.Clock + 300
+	return act
 }
 
 // livingParent: a parent still alive, here or away (a parent off on an
@@ -228,6 +259,9 @@ func (w *World) takeInChild(g, c *Actor) {
 	n := c.NPC
 	n.Guardian = g.ID
 	w.MoveHouse(c, g.NPC.Home)
+	if w.careAge(c) && !w.can(c, CapWalk) {
+		w.SetActivity(g, w.planCarryHome(g, c, g.NPC.Home)) // fetched and carried, not moved by the telling
+	}
 	for _, x := range []*Actor{g, w.actorByID(g.NPC.Spouse)} {
 		if x == nil || x.NPC == nil {
 			continue
