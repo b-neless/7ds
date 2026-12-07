@@ -78,7 +78,7 @@ func (w *World) realmMagic() []*MagicTradition {
 				mt.Knights = append(mt.Knights, w.newKnight(rng, day))
 			}
 		}
-		if !k.Fallen && k.Wealth > 60 && mt.Knowledge > 0.55 && k.Capital != "" {
+		if academyCan(k, mt) {
 			mt.Academy = w.newAcademy(rng, k, day-int(rng.Float()*80)*DaysPerYear)
 		}
 		ts.Realm = append(ts.Realm, mt)
@@ -103,6 +103,12 @@ func (w *World) newAcademy(rng *e.Rand, k *Kingdom, founded int) *Academy {
 		ac.Masters = append(ac.Masters, fmt.Sprintf("Magister %s (%s)", surname(w.envoyName(rng)), pw.Name))
 	}
 	return ac
+}
+
+// academyCan: whether a kingdom has the money and the knowledge to keep an
+// academy: both, together.
+func academyCan(k *Kingdom, mt *MagicTradition) bool {
+	return !k.Fallen && k.Capital != "" && k.Wealth > 50 && mt.Knowledge*k.Wealth >= 26
 }
 
 // traditionOf: a kingdom's magic.
@@ -186,7 +192,7 @@ func (w *World) realmMagicDay(day int) {
 		if ac := mt.Academy; ac != nil && ac.Closed == 0 && (k.Fallen || k.Wealth < 30 || mt.Knowledge < 0.25) {
 			ac.Closed = day
 			w.realmNews(day, w.Realm.S(ac.Town), 0.6, HDisaster, fmt.Sprintf("The academy at %s has shut its doors: %s.", ac.Town, map[bool]string{true: "the kingdom is gone", false: "there's no money to keep it"}[k.Fallen]))
-		} else if (mt.Academy == nil || mt.Academy.Closed != 0) && !k.Fallen && k.Wealth > 65 && mt.Knowledge > 0.6 && k.Capital != "" && hash01(key+":found") < 0.05/float64(DaysPerYear) {
+		} else if (mt.Academy == nil || mt.Academy.Closed != 0) && academyCan(k, mt) && k.Wealth > 55 && hash01(key+":found") < 0.05/float64(DaysPerYear) {
 			mt.Academy = w.newAcademy(e.NewRand(uint64(hash01(key+"a")*1e9)+1), k, day)
 			w.realmNews(day, w.Realm.S(k.Capital), 0.6, HDiscovery, fmt.Sprintf("An academy of the threads has opened in %s.", k.Capital))
 		}

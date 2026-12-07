@@ -150,6 +150,7 @@ type PlayerData struct {
 	Power                                           int                    `json:",omitempty"` // your personal power (threads.go); 0: your thread's first
 	Enchant                                         *Enchant               `json:",omitempty"` // an enchantment on what you carry
 	ColdKept                                        int                    `json:",omitempty"` // food you carry kept cold until this day
+	HomeCold                                        int                    `json:",omitempty"` // your house's stores kept cold until this day
 	Awakener                                        bool                   `json:",omitempty"` // you hold the Awakening (threads_npc.go)
 	KnownMagic                                      map[int]bool           `json:",omitempty"` // people you know have a power (threads_talk.go)
 	Law                                             int                    `json:",omitempty"` // a Legendary Law the keeper gave you (threads_laws.go)

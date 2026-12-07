@@ -142,6 +142,30 @@ func stabilitySample(g *Game, year int, took time.Duration) string {
 			}
 		}
 	}
+	awake, adv, holders, laws := 0, 0, 0, 0
+	for _, a := range w.Actors {
+		if a.NPC != nil && !a.NPC.Dead && !a.Removed && a.NPC.Magic.Awake {
+			awake++
+			if a.NPC.Magic.Stage >= 2 {
+				adv++
+			}
+		}
+		if lawOf(a) != nil {
+			laws++
+		}
+	}
+	holders = len(w.awakeningHolders())
+	knights, academies := 0, 0
+	for _, mt := range w.realmMagic() {
+		for _, kn := range mt.Knights {
+			if kn.Died == 0 {
+				knights++
+			}
+		}
+		if mt.Academy != nil && mt.Academy.Closed == 0 {
+			academies++
+		}
+	}
 	marriages := 0
 	for _, a := range w.Actors {
 		if a.NPC != nil && !a.NPC.Dead && !a.Removed && a.NPC.Spouse != 0 {
@@ -152,8 +176,8 @@ func stabilitySample(g *Game, year int, took time.Duration) string {
 	runtime.ReadMemStats(&ms)
 	sd, _ := g.buildSave()
 	b, _ := json.Marshal(sd)
-	return fmt.Sprintf("people %d (children %d, mean age %.0f, married %d), gifted %d (%.0f%%, rare %d), coins in purses %d, tills %d, lying about %d; realm %d people, %d kingdoms, wealth %.0f; wildlife %d (%d species extinct) [%s]; actors %d, chronicle %d, inventions %d; save %d KB, heap %d MB; %v for the stretch",
-		people, kids, meanAge, marriages, gifted, 100*float64(gifted)/float64(max(1, people)), rare, coins, tills, lying,
+	return fmt.Sprintf("magic: awake %d (advanced %d), Awakening holders %d, Law holders %d, realm knights %d, academies %d; people %d (children %d, mean age %.0f, married %d), gifted %d (%.0f%%, rare %d), coins in purses %d, tills %d, lying about %d; realm %d people, %d kingdoms, wealth %.0f; wildlife %d (%d species extinct) [%s]; actors %d, chronicle %d, inventions %d; save %d KB, heap %d MB; %v for the stretch",
+		awake, adv, holders, laws, knights, academies, people, kids, meanAge, marriages, gifted, 100*float64(gifted)/float64(max(1, people)), rare, coins, tills, lying,
 		realmPop, standing, wealth, animals, extinct, strings.Join(top, ", "),
 		len(w.Actors), len(w.History), len(w.Inventions), len(b)/1024, ms.HeapAlloc>>20, took.Round(time.Millisecond))
 }

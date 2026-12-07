@@ -6,9 +6,9 @@ Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in t
 
 Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
 
-Totals: Done 607, Ongoing 4, Open 1748, Partial 1847.
+Totals: Done 610, Ongoing 4, Open 1742, Partial 1850.
 
-By level: Designed 1748, Partially implemented 1851, Functional 241, Tested 366.
+By level: Designed 1742, Partially implemented 1854, Functional 241, Tested 369.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -3561,9 +3561,9 @@ By level: Designed 1748, Partially implemented 1851, Functional 241, Tested 366.
 | THREADS | Healer | Partial | Partially implemented | Heals the hurt near them, and you when asked, for a fee or as a favour |
 | THREADS | Magical sailor | Open | Designed |  |
 | THREADS | Teleporter | Partial | Partially implemented | Can be asked to take you home, with your horse |
-| THREADS | Frost practitioner | Open | Designed |  |
+| THREADS | Frost practitioner | Partial | Partially implemented | Keeps your food (and your house's stores, cast there) cold a few days as a service or by your own Freeze Touch, and it really spoils less (TestMagicalEconomy) |
 | THREADS | Animal specialist | Partial | Partially implemented | Calms or scatters a wild animal that comes for them |
-| THREADS | Enchanter | Open | Designed |  |
+| THREADS | Enchanter | Partial | Partially implemented | Enchants the weapon in your hand for a fee, or as a favour |
 | THREADS | 44. Magical self-interest | Partial | Partially implemented | They charge for their power (a rare one dearer), decline people they dislike, and keep a favour owed in mind until you make it up to them |
 | THREADS | 45. Magical exhaustion awareness | Partial | Partially implemented | Never an ordinary use below about a third of their reserve, never a chore that leaves less than a fifth; their reserve comes back as they rest |
 | THREADS | 46. Magical practice outside combat | Partial | Partially implemented | Everyday use as above, at most once an hour |
@@ -3575,7 +3575,7 @@ By level: Designed 1748, Partially implemented 1851, Functional 241, Tested 366.
 | THREADS | 51. Refusals | Done | Functional | They refuse if they dislike you, if they have nothing left today, if you can't pay, if a favour is too much to ask, or if you already owe them two |
 | THREADS | 52. Negotiation | Partial | Partially implemented | A price, or a favour between friends. Still to do: haggling |
 | THREADS | 53. Favours | Done | Functional | A favour done is owed (kept in your standing with them) until a gift squares it; owing two, they won't do another |
-| THREADS | 54. Scheduled services | Open | Designed |  |
+| THREADS | 54. Scheduled services | Done | Tested | Ask someone with a power to meet you at a place and time and use it there ("meet me at the well tomorrow at noon and heal me"): it becomes a real meeting with the service in it; they set off in time, can be held up or kept away like any meeting, and do it when they arrive and it's ready, for the fee agreed or as a favour (TestScheduledMagicService) |
 | THREADS | 55. Magic users approaching the player | Partial | Partially implemented | An awakened villager who sees you use your power comes over once, says what they saw and owns to their own (TestFellowPractitionersApproach). Still to do: offers of teaching, rivalry |
 | | **VOLUME XVI — MAGIC, ECONOMY AND MEDIEVAL SOCIETY** | | | |
 | THREADS | 56. Magical occupations | Partial | Partially implemented | Healers, farmers with growth or water, fire-workers and teleporters practise for pay (threads_ai.go, threads_talk.go); knights serve orders for a wage; academies employ masters. Still to do: couriers, enchanters and researchers with customers |
@@ -3643,11 +3643,11 @@ By level: Designed 1748, Partially implemented 1851, Functional 241, Tested 366.
 | THREADS | 111. Awakening uniqueness test | Done | Tested | One natural holder, kept through save and load, not replaced on death, not grantable, only made by SIN (TestAwakeningRegistryHolds) |
 | THREADS | 112. Legendary Law exclusivity test | Done | Tested | No Law at the start; none woken or granted as a power; only the keeper grants; marks, judgements and records as above (TestLegendaryLaws, TestLawsJudgeRealDeeds) |
 | THREADS | 113. Magical rarity testing | Done | Tested | TestMagicIsRare over eight worlds |
-| THREADS | 114. Long-term magical stability | Open | Designed |  |
+| THREADS | 114. Long-term magical stability | Done | Tested | Measured to a thousand years (seeds 7 and 8, EW_STABILITY): the valley's woken people stay at none to one, the Awakening's holder dies and is never replaced, no Law appears, the realm keeps a few knights. Gifts now also wake at coming of age, at the world's own rarity and more surely after lessons, so magic doesn't simply die out; nobody is removed or stripped of a power to balance it. TestMagicStaysRareOverTheYears runs sixty years in the ordinary suite |
 | THREADS | 115. Ordinary village experience test | Partial | Partially implemented | In most worlds the only magic in the valley is Mira's |
 | THREADS | 116. Academy experience test | Partial | Partially implemented | Joining an order, training, drawing a wage, and a season at an academy that wakes a gift but not a deep one (TestMagicAcrossTheRealm) |
-| THREADS | 117. Magical economy test | Open | Designed |  |
-| THREADS | 118. Combat fairness test | Open | Designed |  |
+| THREADS | 117. Magical economy test | Done | Tested | A frost practitioner's service keeps your food cold: it costs their reserve and your coin, can't be had again at once or from an empty reserve, and really slows spoilage; magic stays uncommon and the herbalist and the carriers stay in business (TestMagicalEconomy, TestAskingForMagic) |
+| THREADS | 118. Combat fairness test | Partial | Partially implemented | Fights between villagers follow the same rules for all: a warden beats a beginner with a candle-flame; an advanced practitioner of a fighting power with a full reserve gets the better of him; the same power with an empty reserve doesn't (TestCombatFairness). Still to do: styles and environments compared |
 | THREADS | 119. Strict medieval setting validation | Done | Tested | TestStaysMedieval covers the new texts |
 | THREADS | 120. Performance validation | Partial | Partially implemented | Statuses are a small map per person, ticked in a fixed order |
 | THREADS | 121. Actual development evidence | Partial | Partially implemented | Tests and the requirement notes above |

@@ -40,6 +40,9 @@ type Meeting struct {
 	Reminded bool   `json:",omitempty"` // you've had the hour's reminder
 	Invite   bool   `json:",omitempty"` // they asked you (prefs.go): missing it is a pity, not a broken promise
 	What     string `json:",omitempty"` // what they asked you to
+	Service  int    `json:",omitempty"` // a move of their power they'll use for you there (threads_talk.go)
+	Fee      int    `json:",omitempty"` // what you agreed to pay (0: a favour)
+	Served   bool   `json:",omitempty"`
 }
 
 // clockOfDay: a dayIndex and hour as the world clock.
@@ -300,6 +303,11 @@ func (w *World) planMeeting(a *Actor, m *Meeting) *Activity {
 				a.NPC.Needs[NSocial] = math.Min(100, a.NPC.Needs[NSocial]+20)
 				a.Say(pickAmb(w, "There you are!", "You came! Good.", "Right on time.", "Ah, I was hoping you'd come."), 3.5)
 				w.Toast(firstName(a.Name)+" is here to meet you.", 0xf0e0b0)
+			}
+			if m.State == meetMet && m.Service > 0 && !m.Served && a.Cb.MoveCD[m.Service-1] <= 0 {
+				// what they came to do, as soon as it's ready (threads_talk.go)
+				m.Served = true
+				w.Toast(firstName(a.Name)+": "+w.askService(a, m.Service, m.Fee, m.Fee == 0, nil), 0xf0e0b0)
 			}
 		}, nil))
 	act.Until = start + 70

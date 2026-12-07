@@ -23,14 +23,16 @@ func moveRange(mv *MoveDef) float64 {
 		return math.Max(mv.B, 1.5)
 	case "legacy2":
 		return 3
-	case "touch", "flurry":
+	case "touch", "flurry", "freeze":
 		return 1.5
+	case "ignite":
+		return mv.B*0.6 + 0.4 // a held flame: only close
 	}
 	return 0
 }
 
 // harmful kits: those that strike someone
-var strikeKits = map[string]bool{"bolt": true, "fan": true, "cone": true, "nova": true, "orbit": true, "blast": true, "cloud": true, "storm": true, "beam": true, "touch": true, "swarm": true, "pull": true, "push": true, "flurry": true, "legacy": true, "legacy2": true}
+var strikeKits = map[string]bool{"bolt": true, "fan": true, "cone": true, "nova": true, "orbit": true, "blast": true, "cloud": true, "storm": true, "beam": true, "touch": true, "swarm": true, "pull": true, "push": true, "flurry": true, "legacy": true, "legacy2": true, "ignite": true, "freeze": true}
 
 // spares: whether a villager's magic leaves someone untouched: people on
 // their side, but never the one they're fighting.
@@ -184,8 +186,11 @@ func (w *World) npcEverydayMagic(a *Actor, pw *PowerDef) bool {
 		if a.Cb.MoveCD[k-1] > 0 || a.MP < mv.Cost+a.MaxMP*0.2 {
 			continue
 		}
+		var for_ *Actor // whom it's for, if not themselves
 		cast := func(ax, ay float64, words string) bool {
+			a.castFoe = for_
 			w.CastMove(a, k, ax, ay)
+			a.castFoe = nil
 			if a.Cb.MoveCD[k-1] <= 0 {
 				return false // it didn't take
 			}
@@ -200,6 +205,7 @@ func (w *World) npcEverydayMagic(a *Actor, pw *PowerDef) bool {
 			// someone near is hurt: they see to them
 			for _, t := range w.targetsIn(a, a.X, a.Y, math.Max(mv.B, 1)*TS+TS) {
 				if t.MaxHP > 0 && t.HP < t.MaxHP*0.6 && allyOf(a, t) {
+					for_ = t
 					return cast(t.X-a.X, t.Y-a.Y, pickStr(w, "Hold still. This'll help.", "Let me see to that.", "There. Better?"))
 				}
 			}

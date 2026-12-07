@@ -296,3 +296,25 @@ func (w *World) discernBy(npc *Actor, mv int) bool {
 	w.Emit(npc.Map, PStar, npc.X, npc.Y-20, 6, 10, AffColor[Affinity(max(0, m.Affinity))%NumAff])
 	return true
 }
+
+// wakeAtComingOfAge: as a gifted young person grows up their gift may
+// wake of itself, at the same rarity as the world began with, and more
+// surely if they've had lessons (their control). Nobody is woken to keep
+// a number up (THREADS §14, §114).
+func (w *World) wakeAtComingOfAge(a *Actor) {
+	m := &a.NPC.Magic
+	if m.Awake || m.Affinity < 0 || m.Potential < 0.35 {
+		return
+	}
+	chance := 0.11 * math.Pow(m.Potential, 4) * (1 + 2*m.Control)
+	key := fmt.Sprintf("%d:%d", w.Seed, a.ID)
+	if hash01("grown-awake:"+key) >= chance {
+		return
+	}
+	m.Awake = true
+	m.Power = choosePower(Affinity(m.Affinity), "npc:"+key)
+	m.Stage = 1
+	m.Capacity = math.Max(m.Capacity, 20+m.Potential*180)
+	a.MaxMP, a.MP = m.Capacity, m.Capacity
+	w.ChronicleKind(HDiscovery, 1, fmt.Sprintf("%s's gift woke as they came of age: %s.", a.Name, powerByID[m.Power].Name), a.ID)
+}

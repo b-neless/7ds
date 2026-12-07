@@ -421,6 +421,11 @@ func (w *World) converseCore(npc *Actor, said string) (string, string) {
 	if u.any("teach me your gift", "your gift", "teach me that gift", "teach me your power", "share your gift") {
 		return say(w.giftLesson(npc))
 	}
+	// asking them to use their power at a time and place: a meeting with
+	// the service in it (threads_talk.go)
+	if in == IMeet && w.knowsPowerOf(npc) && u.any("heal", "wounds", "magic", "power", "light the fire", "crops") {
+		return say(w.scheduleService(npc, u))
+	}
 	// asking them to use their power, in your own words (threads_talk.go)
 	if u.any("use your magic", "use your power", "with your magic", "your magic for", "heal me", "see to my wounds", "take me home", "light the fire", "light my fire", "water the crops", "read my magic", "what magic do i have", "wake my gift", "lay it on me") {
 		if !w.knowsPowerOf(npc) {

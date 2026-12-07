@@ -167,11 +167,18 @@ func (w *World) spoilDay() {
 		}
 		return spoilt
 	}
-	if n := turn(p.Inv.Items, 1); n > 0 {
+	bag, store := 1.0, 0.5
+	if p.P.ColdKept != 0 && p.P.ColdKept >= w.dayIndex() {
+		bag = 0.15 // kept cold by frost magic (threads_fx.go)
+	}
+	if p.P.HomeCold != 0 && p.P.HomeCold >= w.dayIndex() {
+		store = 0.08
+	}
+	if n := turn(p.Inv.Items, bag); n > 0 {
 		p.Inv.Add(ISpoiled, n)
 	}
 	for _, o := range w.homeStores() {
-		if n := turn(o.Items, 0.5); n > 0 {
+		if n := turn(o.Items, store); n > 0 {
 			o.Items[ISpoiled] += n
 		}
 	}

@@ -365,6 +365,7 @@ func (w *World) comeOfAge(a *Actor) {
 	n.Sched = schedFor(role, 0, false)
 	n.Ambition = pickAmbition(w, role)
 	w.comeOfAgeHopes(a)
+	w.wakeAtComingOfAge(a) // a gift may wake as they grow up, more surely for lessons (threads_npc.go)
 	w.ChronicleKind(HGeneral, 1, a.Name+" came of age and took up work as a "+strings.ToLower(RoleTitles[role])+".", a.ID)
 }
 

@@ -1101,7 +1101,7 @@ func TestMagicAcrossTheRealm(t *testing.T) {
 		if len(mt.Knights) > 8 {
 			t.Fatalf("%s: %d magical knights is not uncommon", mt.Kingdom, len(mt.Knights))
 		}
-		if mt.Academy != nil && (k.Wealth <= 60 || mt.Knowledge <= 0.55) {
+		if mt.Academy != nil && !academyCan(k, mt) {
 			t.Fatalf("an academy in %s without the wealth or the knowledge", mt.Kingdom)
 		}
 	}
@@ -1172,5 +1172,192 @@ func TestMagicAcrossTheRealm(t *testing.T) {
 	w.DayOffset += DaysPerSeason
 	if msg := w.studyAtAcademy(g, ac); p.P.awake() || !strings.Contains(msg, "too deep") {
 		t.Fatalf("an academy woke a deep gift: %q", msg)
+	}
+}
+
+// Sixty years of the valley without you: magic doesn't spread, nothing
+// unique is duplicated, nobody gains a Law, and the Awakening, once its
+// holder dies, stays gone (THREADS §14, §114). Longer runs, to a thousand
+// years, are measured by TestLongTermStability (EW_STABILITY).
+func TestMagicStaysRareOverTheYears(t *testing.T) {
+	g := NewGame(DefaultSettings(), t.TempDir(), nil)
+	pd := NewPlayerData()
+	g.StartNew("Measure", pd, 7)
+	w := g.W
+	w.PlayerDies("measure")
+	w.beginReturn()
+	holder := w.Threads.Holder
+	for y := 0; y < 60; y += 20 {
+		w.PassYears(20)
+		adults, awake, _, _ := w.threadsCensus()
+		if awake > max(2, adults/20) {
+			t.Fatalf("year %d: %d of %d grown people awake", y+20, awake, adults)
+		}
+		if w.Threads.Holder != holder || len(w.Threads.Made) != 0 || len(w.awakeningHolders()) > 1 {
+			t.Fatal("the Awakening was duplicated or replaced")
+		}
+		for _, a := range w.Actors {
+			if lawOf(a) != nil {
+				t.Fatalf("%s holds a Law nobody gave", a.Name)
+			}
+			if a.NPC != nil && a.NPC.Magic.Power == 147 && holder.ID != a.ID {
+				t.Fatalf("%s has the Awakening", a.Name)
+			}
+		}
+	}
+}
+
+// Combat fairness (THREADS §118): the same rules for everyone decide it.
+// A skilled warrior beats a beginner with a candle-flame; an advanced
+// practitioner with a fighting power and a full reserve gets the better of
+// the same warrior; the same power with an empty reserve doesn't.
+func TestCombatFairness(t *testing.T) {
+	fight := func(power, stage int, mp float64) (gilLeft, kaelLeft float64) {
+		w, _ := threadsWorld(t)
+		kael := w.ByName["Kael Dunmore"]
+		gil := w.ByName["Gil Barrow"]
+		grantFull(t, w, gil, power)
+		gil.NPC.Magic.Stage = stage
+		gil.MaxMP, gil.MP = math.Max(mp, 1), mp
+		x, y := tileCenter(44, 52)
+		w.Teleport(gil, w.Over, x, y)
+		w.Teleport(kael, w.Over, x+3*TS, y)
+		w.SetActivity(gil, w.planRespond(gil, kael))
+		w.SetActivity(kael, w.planRespond(kael, gil))
+		for i := 0; i < 60*90 && !gil.KO && !kael.KO; i++ {
+			w.Step(tick)
+		}
+		g, k := gil.HP/gil.MaxHP, kael.HP/kael.MaxHP
+		if gil.KO {
+			g = 0
+		}
+		if kael.KO {
+			k = 0
+		}
+		return g, k
+	}
+	if g, k := fight(1, 1, 30); g > 0 || k < 0.5 {
+		t.Fatalf("a beginner with Flame Touch held off a warden (%.2f vs %.2f)", g, k)
+	}
+	g, k := fight(6, 3, 300)
+	if g <= k {
+		t.Fatalf("an advanced practitioner of Great Thunder with a full reserve didn't get the better of him (%.2f vs %.2f)", g, k)
+	}
+	if g2, _ := fight(6, 3, 0); g2 >= g {
+		t.Fatalf("an empty reserve made no difference (%.2f vs %.2f)", g2, g)
+	}
+}
+
+// A service booked for later: "Meet me at the well tomorrow at noon and
+// heal me": they come at the time and do it there (THREADS §54).
+func TestScheduledMagicService(t *testing.T) {
+	w, p := threadsWorld(t)
+	gil := w.ByName["Gil Barrow"]
+	grantFull(t, w, gil, 109)
+	r := gil.NPC.R(p.ID)
+	r.Fam, r.Trust, r.Aff = 40, 40, 20
+	w.learnPowerOf(gil)
+	p.Coins = 200
+	reply, _ := w.Converse(gil, "Meet me at the well tomorrow at noon and heal me")
+	if len(w.Meetings) == 0 || w.Meetings[len(w.Meetings)-1].Service == 0 {
+		t.Fatalf("no service booked: %q", reply)
+	}
+	m := w.Meetings[len(w.Meetings)-1]
+	mp := w.Maps[m.Map]
+	if mp == nil {
+		mp = w.Over
+	}
+	// be there, hurt, at the time
+	for w.Clock < w.clockOfDay(m.Day, m.Hour)-30 {
+		w.Step(tick * 8)
+	}
+	w.Teleport(p, mp, m.X+TS, m.Y)
+	p.HP = p.MaxHP * 0.4
+	hp, coins := p.HP, p.Coins
+	for i := 0; i < 60*120 && m.State < meetMet; i++ {
+		w.Teleport(p, mp, m.X+TS, m.Y)
+		w.Step(tick)
+	}
+	if m.State != meetMet {
+		t.Fatalf("he never came (state %d)", m.State)
+	}
+	for i := 0; i < 60*10 && !m.Served; i++ {
+		w.Teleport(p, mp, m.X+TS, m.Y)
+		w.Step(tick)
+	}
+	if !m.Served {
+		t.Fatal("he came, and never did what he came for")
+	}
+	if p.HP <= hp+10 || m.Fee > 0 && p.Coins != coins-m.Fee {
+		var said []string
+		for _, ms := range w.Messages {
+			said = append(said, ms.Text)
+		}
+		t.Fatalf("met, but no healing or no payment (hp %.0f->%.0f, coins %d->%d, fee %d, gil mp %.0f/%.0f cd %v why %q): %v", hp, p.HP, coins, p.Coins, m.Fee, gil.MP, gil.MaxMP, gil.Cb.MoveCD, gil.NPC.magicWhy, said)
+	}
+}
+
+// The magical economy (THREADS §117): services are real (they cost the
+// practitioner reserve and the customer coin), they can be refused, they
+// have limits, they do something nobody else could (frost keeps food), and
+// they stay uncommon: ordinary healers, carriers and farmers still matter.
+func TestMagicalEconomy(t *testing.T) {
+	w, p := threadsWorld(t)
+	gil := w.ByName["Gil Barrow"]
+	grantFull(t, w, gil, 3) // Frost Fang: Freeze Touch keeps food
+	w.Teleport(gil, w.Over, p.X+TS, p.Y)
+	gil.NPC.R(p.ID).Aff = 10
+	w.learnPowerOf(gil)
+	p.Coins = 100
+	var keep *wheelOpt
+	for _, o := range w.magicServices(gil) {
+		if strings.HasPrefix(o.label, "Keep your food cold") && !strings.HasSuffix(o.label, "favour") {
+			o := o
+			keep = &o
+		}
+	}
+	if keep == nil {
+		t.Fatal("no frost service")
+	}
+	mp := gil.MP
+	keep.fn()
+	if p.P.ColdKept == 0 || p.P.ColdKept < w.dayIndex() || p.Coins >= 100 || gil.MP >= mp || gil.Coins == 0 {
+		t.Fatal("the service didn't happen, cost nothing, or wasn't paid")
+	}
+	// limits: not again at once; not on an empty reserve
+	if reply := keep.fn(); !strings.Contains(reply, "moment") {
+		t.Fatalf("again at once: %q", reply)
+	}
+	gil.Cb.MoveCD = [3]float64{}
+	gil.MP = 2
+	if reply := keep.fn(); !strings.Contains(reply, "nothing left") {
+		t.Fatalf("on an empty reserve: %q", reply)
+	}
+	// what it does: food carried cold spoils far less
+	w.Survival = 2
+	spoiled := func(cold bool) int {
+		p.Inv.Items[IFish] = 400
+		p.Inv.Items[ISpoiled] = 0
+		p.P.ColdKept = 0
+		if cold {
+			p.P.ColdKept = w.dayIndex() + 2
+		}
+		w.spoilDay()
+		return 400 - p.Inv.Count(IFish)
+	}
+	warm, cold := spoiled(false), spoiled(true)
+	if warm == 0 || cold*3 > warm {
+		t.Fatalf("frost kept nothing (%d went off warm, %d cold)", warm, cold)
+	}
+	// and it stays uncommon: the ordinary trades remain
+	if _, awake, _, _ := w.threadsCensus(); awake > 3 {
+		t.Fatalf("%d awake in one valley", awake)
+	}
+	herb := false
+	for _, a := range w.Actors {
+		herb = herb || a.NPC != nil && a.NPC.Role == RoleHerbalist
+	}
+	if !herb || len(w.services()) == 0 {
+		t.Fatal("no herbalist or no ordinary passage left")
 	}
 }

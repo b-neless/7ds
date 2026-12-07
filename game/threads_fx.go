@@ -282,10 +282,20 @@ func (w *World) lightNear(a *Actor, x, y float64) string {
 	return what
 }
 
-// preserveFood: cold keeps what you carry from turning.
+// preserveFood: cold keeps what you carry from turning for a few days, and
+// the stores of your house too if it's cast there (spoilage.go). A
+// practitioner asked to do it does it for you.
 func (w *World) preserveFood(a *Actor) {
-	if a.P != nil {
-		a.P.ColdKept = w.dayIndex() + 2
+	t := a
+	if a.castFoe != nil && a.castFoe.P != nil {
+		t = a.castFoe
+	}
+	if t.P == nil {
+		return
+	}
+	t.P.ColdKept = w.dayIndex() + 2
+	if h := w.playerHouse(); t == w.Player && h != nil && w.BuildingAt(a.Map, a.X, a.Y) == h {
+		t.P.HomeCold = w.dayIndex() + 3
 	}
 }
 
@@ -613,6 +623,21 @@ func (w *World) dispelNear(a *Actor, x, y, r float64, skip *Actor) int {
 
 // enchantHeld: your weapon (or, failing that, armour) imbued.
 func (w *World) enchantHeld(a *Actor, mv *MoveDef) (string, bool) {
+	if a.P == nil && a.castFoe != nil && a.castFoe.P != nil {
+		// an enchanter's service: what the customer holds
+		c := a.castFoe
+		id := c.P.Weapon
+		if id == INone || c.Inv.Count(id) == 0 {
+			return "There's nothing in your hand to enchant.", false
+		}
+		until := 0.0
+		if !mv.has("permanent") {
+			until = w.absMinute() + math.Max(mv.Dur, 600)
+		}
+		c.P.Enchant = &Enchant{Item: id, Bonus: mv.A, Until: until}
+		w.Emit(c.Map, PStar, c.X, c.Y-16, 6, 14, 0xd0b0ff)
+		return fmt.Sprintf("Your %s takes the enchantment.", lower(Items[id].Name)), true
+	}
 	if a.P == nil {
 		return "", false
 	}

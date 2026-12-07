@@ -144,6 +144,12 @@ func (w *World) magicServices(npc *Actor) []wheelOpt {
 			}
 		case "detect":
 			add(k, "Say what lives about here", nil)
+		case "freeze":
+			add(k, "Keep your food cold a few days", nil)
+		case "enchant":
+			if p.P.Weapon != INone && p.Inv.Count(p.P.Weapon) > 0 {
+				add(k, "Enchant your "+lower(Items[p.P.Weapon].Name), nil)
+			}
 		case "water", "grow":
 			for _, ob := range p.Map.Objects {
 				if ob.Kind == OCrop && !ob.Hidden && dist(ob.X, ob.Y, npc.X, npc.Y) < 3*TS {
@@ -179,7 +185,9 @@ func (w *World) askService(npc *Actor, k, fee int, favour bool, prep func() stri
 	switch {
 	case r.Aff < 0:
 		return pickStr(w, "No. Not for you.", "I don't think so.")
-	case npc.MP < mv.Cost+npc.MaxMP*0.1 || npc.Cb.MoveCD[k-1] > 0:
+	case npc.Cb.MoveCD[k-1] > 0:
+		return "Give me a moment: it takes a little while to come back."
+	case npc.MP < mv.Cost+npc.MaxMP*0.1:
 		return "I've nothing left in me for that today. Ask me tomorrow."
 	case favour && r.Owed >= 2:
 		return "You've two favours of mine owing already. Square those first."
@@ -253,4 +261,46 @@ func (w *World) fellowPractitioner(a *Actor) string {
 	}
 	w.learnPowerOf(a)
 	return fmt.Sprintf("I saw what you did back there.%s There aren't many of us. Mine's %s, since you've shown me yours. If you ever want to talk about it, you know where I am.", mine, pw.Name)
+}
+
+// scheduleService: "Meet me at the well tomorrow at noon and heal me": a
+// real meeting, kept like any other, where they'll do it. They may be
+// held up, or unable, as with any meeting (meetings.go).
+func (w *World) scheduleService(npc *Actor, u *utter) string {
+	n := npc.NPC
+	pw := powerByID[n.Magic.Power]
+	if pw == nil || !n.Magic.Awake {
+		return "I've nothing to bring you."
+	}
+	k := 0
+	for i := 1; i <= w.moveStage(npc); i++ {
+		mv := &pw.Moves[i-1]
+		switch {
+		case u.any("heal", "wounds") && mv.Kit == "heal",
+			u.any("light the fire") && mv.Kit == "ignite",
+			u.any("crops") && (mv.Kit == "water" || mv.Kit == "grow"):
+			k = i
+		}
+		if k == 0 && u.any("magic", "power") && (mv.Kit == "allybuff" || mv.Kit == "heal") {
+			k = i
+		}
+		if k != 0 {
+			break
+		}
+	}
+	if k == 0 {
+		return "My power can't do that, I'm afraid."
+	}
+	before := len(w.Meetings)
+	reply := w.ArrangeMeeting(npc, u)
+	if len(w.Meetings) == before {
+		return reply // no meeting made: why not
+	}
+	m := w.Meetings[len(w.Meetings)-1]
+	m.Service = k
+	if n.R(w.Player.ID).Aff < 35 {
+		m.Fee = serviceFee(pw, &pw.Moves[k-1])
+		return reply + fmt.Sprintf(" Bring %d for the %s.", m.Fee, pw.Moves[k-1].Name)
+	}
+	return reply + " And I'll bring my " + pw.Name + "."
 }

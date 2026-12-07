@@ -35,6 +35,10 @@ Environment:
 | Rewinding three times undoes a made holder, a Law, an enchantment and a status, and leaves the one natural holder | `TestMagicRewinds` | **Passed** |
 | The search for the Awakening: a deep gift lessons can't wake, Mira stops charging, a parent begins, hears where, saves and books the first leg from home, books on toward the lead, and there the holder wakes it as the child's own power, with a passage home booked; an unaware holder, a dead one and a wrong town each end it differently | `TestTheSearchForTheAwakening` | **Passed** |
 | The kingdoms' magic is uneven, with few knights and academies only where wealth and knowledge are; a woken villager is offered a place; you're offered one, join in the capital and draw one wage a season; a season at an academy wakes a gift but not a deep one | `TestMagicAcrossTheRealm` | **Passed** |
+| A healer booked to meet you at the well comes at the time and heals you there, for the agreed fee | `TestScheduledMagicService` | **Passed** |
+| A frost service costs the practitioner reserve and you coin, can't be had again at once or from an empty reserve, and food kept cold spoils far less; magic stays uncommon and the herbalist and the passages remain | `TestMagicalEconomy` | **Passed** |
+| A warden beats a beginner with Flame Touch; an advanced practitioner of Great Thunder with a full reserve gets the better of him; with an empty reserve, not | `TestCombatFairness` | **Passed** |
+| Sixty years without you: woken people stay few, the Awakening isn't duplicated or replaced, nobody gains a Law | `TestMagicStaysRareOverTheYears` | **Passed** |
 | One seed, one world for a fortnight: two worlds of the same seed, compared every day for fourteen days, match in every person's place, health, coins and belongings and every shop's stock | `TestOneSeedOneFortnight` | **Passed** |
 
 ## Camera and rendering stability (CAMERA)

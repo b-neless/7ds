@@ -286,9 +286,9 @@ THREADS	^Magical builder	Open
 THREADS	^Healer	Partial	Heals the hurt near them, and you when asked, for a fee or as a favour
 THREADS	^Magical sailor	Open	
 THREADS	^Teleporter	Partial	Can be asked to take you home, with your horse
-THREADS	^Frost practitioner	Open	
+THREADS	^Frost practitioner	Partial	Keeps your food (and your house's stores, cast there) cold a few days as a service or by your own Freeze Touch, and it really spoils less (TestMagicalEconomy)
 THREADS	^Animal specialist	Partial	Calms or scatters a wild animal that comes for them
-THREADS	^Enchanter	Open	
+THREADS	^Enchanter	Partial	Enchants the weapon in your hand for a fee, or as a favour
 THREADS	^LEGENDARY LAW 121	Done	Truthmark notes deliberate lies only (Veracity VLie: never a mistake, a guess or a silence); Stone Judgement turns the liar to stone for a day: still, untouchable, kept, not removed; Dominion of Truth over a place for a day (TestLegendaryLaws)
 THREADS	^LEGENDARY LAW 122	Done	A killing by their own hand only (KillActor with them as the killer): never a death they didn't cause; the judgement leaves them deathly weak for three days (TestLawsJudgeRealDeeds)
 THREADS	^LEGENDARY LAW 123	Done	A blow struck in hatred: at someone they truly hate (a real grudge) or someone already down or fleeing; the judgement takes the blow out of their hands and stays them a while
@@ -355,7 +355,7 @@ THREADS	^50\.	Partial	Someone with Teleportation can be asked to take you home: 
 THREADS	^51\.	Done	They refuse if they dislike you, if they have nothing left today, if you can't pay, if a favour is too much to ask, or if you already owe them two
 THREADS	^52\.	Partial	A price, or a favour between friends. Still to do: haggling
 THREADS	^53\.	Done	A favour done is owed (kept in your standing with them) until a gift squares it; owing two, they won't do another
-THREADS	^54\.	Open	
+THREADS	^54\.	Done	Ask someone with a power to meet you at a place and time and use it there ("meet me at the well tomorrow at noon and heal me"): it becomes a real meeting with the service in it; they set off in time, can be held up or kept away like any meeting, and do it when they arrive and it's ready, for the fee agreed or as a favour (TestScheduledMagicService)
 THREADS	^55\.	Partial	An awakened villager who sees you use your power comes over once, says what they saw and owns to their own (TestFellowPractitionersApproach). Still to do: offers of teaching, rivalry
 THREADS	^56\.	Partial	Healers, farmers with growth or water, fire-workers and teleporters practise for pay (threads_ai.go, threads_talk.go); knights serve orders for a wage; academies employ masters. Still to do: couriers, enchanters and researchers with customers
 THREADS	^57\.	Partial	A service's price follows its cost and how rare the power is (common 1x, rare 2.5x, exceptional 6x)
@@ -415,11 +415,11 @@ THREADS	^110\.	Done	Lie Sense and Clear Discernment work through the valley's tr
 THREADS	^111\.	Done	One natural holder, kept through save and load, not replaced on death, not grantable, only made by SIN (TestAwakeningRegistryHolds)
 THREADS	^112\.	Done	No Law at the start; none woken or granted as a power; only the keeper grants; marks, judgements and records as above (TestLegendaryLaws, TestLawsJudgeRealDeeds)
 THREADS	^113\.	Done	TestMagicIsRare over eight worlds
-THREADS	^114\.	Open	
+THREADS	^114\.	Done	Measured to a thousand years (seeds 7 and 8, EW_STABILITY): the valley's woken people stay at none to one, the Awakening's holder dies and is never replaced, no Law appears, the realm keeps a few knights. Gifts now also wake at coming of age, at the world's own rarity and more surely after lessons, so magic doesn't simply die out; nobody is removed or stripped of a power to balance it. TestMagicStaysRareOverTheYears runs sixty years in the ordinary suite
 THREADS	^115\.	Partial	In most worlds the only magic in the valley is Mira's
 THREADS	^116\.	Partial	Joining an order, training, drawing a wage, and a season at an academy that wakes a gift but not a deep one (TestMagicAcrossTheRealm)
-THREADS	^117\.	Open	
-THREADS	^118\.	Open	
+THREADS	^117\.	Done	A frost practitioner's service keeps your food cold: it costs their reserve and your coin, can't be had again at once or from an empty reserve, and really slows spoilage; magic stays uncommon and the herbalist and the carriers stay in business (TestMagicalEconomy, TestAskingForMagic)
+THREADS	^118\.	Partial	Fights between villagers follow the same rules for all: a warden beats a beginner with a candle-flame; an advanced practitioner of a fighting power with a full reserve gets the better of him; the same power with an empty reserve doesn't (TestCombatFairness). Still to do: styles and environments compared
 THREADS	^119\.	Done	TestStaysMedieval covers the new texts
 THREADS	^120\.	Partial	Statuses are a small map per person, ticked in a fixed order
 THREADS	^121\.	Partial	Tests and the requirement notes above
