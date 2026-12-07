@@ -156,6 +156,8 @@ type PlayerData struct {
 	MagicLog                                        []string               `json:",omitempty"` // your own story with magic (threads.go)
 	Search                                          *AwakeningSearch       `json:",omitempty"` // a family's search for the Awakening (threads_search.go)
 	DeepGift                                        bool                   `json:",omitempty"` // a gift too deep for lessons (threads_search.go)
+	Order                                           string                 `json:",omitempty"` // the kingdom whose order of magical knights you serve (threads_realm.go)
+	OrderOffer                                      string                 `json:",omitempty"` // an order's standing offer
 	GuildOffer                                      string                 `json:",omitempty"` // a guild's place, offered for a contest won (guild_tourneys.go)
 	GuildOfferDay                                   int                    `json:",omitempty"`
 	WalkX, WalkY                                    float64                `json:",omitempty"`

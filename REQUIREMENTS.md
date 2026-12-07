@@ -6,9 +6,9 @@ Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in t
 
 Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
 
-Totals: Done 606, Ongoing 4, Open 1761, Partial 1835.
+Totals: Done 607, Ongoing 4, Open 1748, Partial 1847.
 
-By level: Designed 1761, Partially implemented 1839, Functional 241, Tested 365.
+By level: Designed 1748, Partially implemented 1851, Functional 241, Tested 366.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -3189,9 +3189,9 @@ By level: Designed 1761, Partially implemented 1839, Functional 241, Tested 365.
 | | **VOLUME II — MAGICAL RARITY AND DISTRIBUTION** | | | |
 | THREADS | 8. Default population balancing | Partial | Partially implemented | Measured over twelve worlds: about 0.5% of the valley's grown people have woken magic besides Mira (target 0.2-0.8%); advanced practitioners are a subset; exactly one natural Awakening holder in the world (TestMagicIsRare). The realm abroad is counted only through its one holder |
 | THREADS | 9. Ordinary villages | Partial | Partially implemented | Thistledown has Mira at the Archive (the valley's one trained practitioner) and in most worlds nobody else; the other villages of the realm are not yet peopled one by one |
-| THREADS | 10. Kingdoms and magical knights | Open | Designed |  |
-| THREADS | 11. Magical academies | Open | Designed |  |
-| THREADS | 12. Regional variation | Open | Designed |  |
+| THREADS | 10. Kingdoms and magical knights | Partial | Partially implemented | Each kingdom keeps more or less of the knowledge; a rich one with enough of it keeps an order of magical knights, a handful at most, each with a power of their own and a name; a kingdom may have none. Knights age, die, win fame in songs, and are replaced only as the order can pay (threads_realm.go; TestMagicAcrossTheRealm). Still to do: knights as people you can meet, and armies using them |
+| THREADS | 11. Magical academies | Partial | Partially implemented | A kingdom with wealth and knowledge keeps an academy in its capital, gathering students from all over (so it is no measure of how common magic is), with named masters and a fee; it closes when the money or the knowledge goes, and one may open where both are. You can study there a season at a time: it wakes a sleeping gift (never a deep one) and deepens a woken one, and its healer mends anything for a price |
+| THREADS | 12. Regional variation | Partial | Partially implemented | Knowledge differs widely between kingdoms (some almost none, some a great deal); war wears it down and collapse loses it; wealth and an academy keep it. Still to do: monasteries, bloodlines |
 | THREADS | 13. Legendary power rarity | Done | Tested | No Legendary Law exists naturally: none is held when a world is made, none can be woken, inherited, taught or found (TestLegendaryLaws); the Awakening is unique |
 | THREADS | 14. No automatic magical respawning | Done | Tested | Nobody is made awake to keep a number up; the Awakening is never replaced when its holder dies (TestAwakeningRegistryHolds) |
 | | **VOLUME III — MAGICAL AWAKENING, TRAINING AND MASTERY** | | | |
@@ -3202,7 +3202,7 @@ By level: Designed 1761, Partially implemented 1839, Functional 241, Tested 365.
 | THREADS | 19. Instructors | Partial | Partially implemented | Mira teaches; the magic page lists who could teach you. Still to do: teachers per power |
 | THREADS | 20. Practice must affect actual performance | Partial | Partially implemented | Mastery from casting raises spell power and unlocks Move III |
 | THREADS | 21. Magical inheritance | Partial | Partially implemented | Potential and thread pass from parents (life.go); a power is never inherited, and the Awakening never |
-| THREADS | 22. Magical knowledge can disappear | Open | Designed |  |
+| THREADS | 22. Magical knowledge can disappear | Partial | Partially implemented | A kingdom at war or fallen loses its magical knowledge over the years, and its academy closes |
 | | **VOLUME IV — COMPLETE MAGIC RESOURCE AND EFFECT ARCHITECTURE** | | | |
 | THREADS | 23. Magical reserves | Partial | Partially implemented | Reserves for you and every awakened villager, shown on the HUD and magic page; villagers' reserves come back with rest |
 | THREADS | 24. Magical output | Partial | Partially implemented | Output scales with mastery, arcana and gift for you, potential and control for villagers |
@@ -3578,17 +3578,17 @@ By level: Designed 1761, Partially implemented 1839, Functional 241, Tested 365.
 | THREADS | 54. Scheduled services | Open | Designed |  |
 | THREADS | 55. Magic users approaching the player | Partial | Partially implemented | An awakened villager who sees you use your power comes over once, says what they saw and owns to their own (TestFellowPractitionersApproach). Still to do: offers of teaching, rivalry |
 | | **VOLUME XVI — MAGIC, ECONOMY AND MEDIEVAL SOCIETY** | | | |
-| THREADS | 56. Magical occupations | Open | Designed |  |
+| THREADS | 56. Magical occupations | Partial | Partially implemented | Healers, farmers with growth or water, fire-workers and teleporters practise for pay (threads_ai.go, threads_talk.go); knights serve orders for a wage; academies employ masters. Still to do: couriers, enchanters and researchers with customers |
 | THREADS | 57. Rare services affect prices | Partial | Partially implemented | A service's price follows its cost and how rare the power is (common 1x, rare 2.5x, exceptional 6x) |
-| THREADS | 58. Kingdom recruitment | Open | Designed |  |
-| THREADS | 59. Regional magical development | Open | Designed |  |
-| THREADS | 60. Magical knowledge and trade | Open | Designed |  |
-| THREADS | 61. Magical inequality | Open | Designed |  |
+| THREADS | 58. Kingdom recruitment | Done | Tested | An order of the home kingdom offers a woken villager a place: wages, training and a roof in the capital; they take it (and move there, where you can call on them) or turn it down, by courage, diligence and what holds them. You get the order's letter once your mastery is enough, and take it up or not in the capital (TestMagicAcrossTheRealm) |
+| THREADS | 59. Regional magical development | Partial | Partially implemented | Only real work: villagers' magic waters and brings on real crops, lights real hearths, heals real wounds. Still to do: a kingdom's building or harvests changed by its practitioners |
+| THREADS | 60. Magical knowledge and trade | Partial | Partially implemented | Magical services and academy study are paid for; order wages; a rare power charges more. Still to do: books of magic and enchanted goods as trade |
+| THREADS | 61. Magical inequality | Partial | Partially implemented | A village may have no magic at all while a rich capital has an academy, a healer who mends anything and an order of knights; some kingdoms have almost nothing |
 | THREADS | 62. Magic never causes modernisation | Done | Tested | No move makes or implies machines; the medieval word check covers every new text (TestStaysMedieval) |
 | | **VOLUME XVII — MAGIC IN COMBAT AND WARFARE** | | | |
 | THREADS | 63. Fair combat rules | Partial | Partially implemented | Using magic in the tournament ring is a foul that disqualifies you |
 | THREADS | 64. NPC spell selection | Partial | Partially implemented | As 41-42: villagers fighting choose among their moves each second |
-| THREADS | 65. Magical knights | Open | Designed |  |
+| THREADS | 65. Magical knights | Partial | Partially implemented | Each knight has their own power (not the same three moves), and an order trains its members in magic and steel together. Still to do: knights fighting in person |
 | THREADS | 66. Magical teamwork | Open | Designed |  |
 | THREADS | 67. Magical self-preservation | Partial | Partially implemented | Badly hurt, a villager heals themselves if they can, or blinks or dashes away |
 | | **VOLUME XVIII — MAGIC INTERFACE AND HOTBAR** | | | |
@@ -3608,10 +3608,10 @@ By level: Designed 1761, Partially implemented 1839, Functional 241, Tested 365.
 | THREADS | 80. Rare magic should look impressive | Partial | Partially implemented | Great moves shake the screen and flash |
 | | **VOLUME XX — MAGICAL HISTORY, KNOWLEDGE AND REPUTATION** | | | |
 | THREADS | 81. Personal magical history | Partial | Partially implemented | Your own story with magic is kept and shown in the journal's Skills: who found your gift, when it woke, each move's first use, each mastery level, a Law given, a Law's judgement. Still to do: villagers' stories |
-| THREADS | 82. Famous magical individuals | Open | Designed |  |
+| THREADS | 82. Famous magical individuals | Partial | Partially implemented | Knights win fame and songs, and their deaths are news; the Awakening holder becomes known by what they do. Still to do: famous scholars and healers |
 | THREADS | 83. Concealed abilities | Partial | Partially implemented | The Awakening holder may know and hide what they have; Fade, Transparency and Minor Transformation hide you |
 | THREADS | 84. Magic discoveries and legends | Partial | Partially implemented | Word of the Awakening holder reaches the valley if they wake enough gifts, and their death is news |
-| THREADS | 85. Magical institutions | Open | Designed |  |
+| THREADS | 85. Magical institutions | Partial | Partially implemented | Orders of magical knights and academies, each with its own life (founded, kept, closed); SIN /realmmagic |
 | | **VOLUME XXI — COMPLETE SIN MAGIC ADMINISTRATION** | | | |
 | THREADS | 86. Magic catalogue | Done | Functional | /powers lists the 69 by thread, or one power's three moves in full |
 | THREADS | 87. Grant magical powers | Done | Functional | /grant gives anyone a power at a stage; the Awakening only by /awakening make |
@@ -3645,7 +3645,7 @@ By level: Designed 1761, Partially implemented 1839, Functional 241, Tested 365.
 | THREADS | 113. Magical rarity testing | Done | Tested | TestMagicIsRare over eight worlds |
 | THREADS | 114. Long-term magical stability | Open | Designed |  |
 | THREADS | 115. Ordinary village experience test | Partial | Partially implemented | In most worlds the only magic in the valley is Mira's |
-| THREADS | 116. Academy experience test | Open | Designed |  |
+| THREADS | 116. Academy experience test | Partial | Partially implemented | Joining an order, training, drawing a wage, and a season at an academy that wakes a gift but not a deep one (TestMagicAcrossTheRealm) |
 | THREADS | 117. Magical economy test | Open | Designed |  |
 | THREADS | 118. Combat fairness test | Open | Designed |  |
 | THREADS | 119. Strict medieval setting validation | Done | Tested | TestStaysMedieval covers the new texts |

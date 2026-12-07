@@ -41,6 +41,7 @@ type ThreadsState struct {
 	Set    bool
 	Holder *AwakeningHolder   `json:",omitempty"` // the one natural holder
 	Made   []*AwakeningHolder `json:",omitempty"` // any the realm's keeper has made since
+	Realm  []*MagicTradition  `json:",omitempty"` // the kingdoms' magic (threads_realm.go)
 }
 
 var awakeningWays = []string{"unaware", "unaware", "unaware", "hidden", "freely", "for a fee", "refuses", "scholar"}
@@ -177,6 +178,7 @@ func (w *World) threadsRealmDay(day int) {
 	if ts == nil || ts.Holder == nil {
 		return
 	}
+	w.realmMagicDay(day) // the kingdoms' traditions, academies and knights (threads_realm.go)
 	for _, h := range append([]*AwakeningHolder{ts.Holder}, ts.Made...) {
 		if h.Died != 0 || h.ID != 0 || day < h.Born {
 			continue

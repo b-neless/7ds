@@ -311,9 +311,9 @@ THREADS	^6\.	Partial	Many moves are for daily life: lighting a hearth, filling f
 THREADS	^7\.	Partial	Magic is rare (below), costs reserve and fades; nothing about ordinary work, food, building or travel is replaced by it
 THREADS	^8\.	Partial	Measured over twelve worlds: about 0.5% of the valley's grown people have woken magic besides Mira (target 0.2-0.8%); advanced practitioners are a subset; exactly one natural Awakening holder in the world (TestMagicIsRare). The realm abroad is counted only through its one holder
 THREADS	^9\.	Partial	Thistledown has Mira at the Archive (the valley's one trained practitioner) and in most worlds nobody else; the other villages of the realm are not yet peopled one by one
-THREADS	^10\.	Open	
-THREADS	^11\.	Open	
-THREADS	^12\.	Open	
+THREADS	^10\.	Partial	Each kingdom keeps more or less of the knowledge; a rich one with enough of it keeps an order of magical knights, a handful at most, each with a power of their own and a name; a kingdom may have none. Knights age, die, win fame in songs, and are replaced only as the order can pay (threads_realm.go; TestMagicAcrossTheRealm). Still to do: knights as people you can meet, and armies using them
+THREADS	^11\.	Partial	A kingdom with wealth and knowledge keeps an academy in its capital, gathering students from all over (so it is no measure of how common magic is), with named masters and a fee; it closes when the money or the knowledge goes, and one may open where both are. You can study there a season at a time: it wakes a sleeping gift (never a deep one) and deepens a woken one, and its healer mends anything for a price
+THREADS	^12\.	Partial	Knowledge differs widely between kingdoms (some almost none, some a great deal); war wears it down and collapse loses it; wealth and an academy keep it. Still to do: monasteries, bloodlines
 THREADS	^13\.	Done	No Legendary Law exists naturally: none is held when a world is made, none can be woken, inherited, taught or found (TestLegendaryLaws); the Awakening is unique
 THREADS	^14\.	Done	Nobody is made awake to keep a number up; the Awakening is never replaced when its holder dies (TestAwakeningRegistryHolds)
 THREADS	^15\.	Partial	Potential is heavy-tailed, from parents and people, and hidden until someone who knows looks (BIRTH); awakening needs real potential
@@ -323,7 +323,7 @@ THREADS	^18\.	Partial	Mastery levels open the third move and strengthen the powe
 THREADS	^19\.	Partial	Mira teaches; the magic page lists who could teach you. Still to do: teachers per power
 THREADS	^20\.	Partial	Mastery from casting raises spell power and unlocks Move III
 THREADS	^21\.	Partial	Potential and thread pass from parents (life.go); a power is never inherited, and the Awakening never
-THREADS	^22\.	Open	
+THREADS	^22\.	Partial	A kingdom at war or fallen loses its magical knowledge over the years, and its academy closes
 THREADS	^23\.	Partial	Reserves for you and every awakened villager, shown on the HUD and magic page; villagers' reserves come back with rest
 THREADS	^24\.	Partial	Output scales with mastery, arcana and gift for you, potential and control for villagers
 THREADS	^25\.	Partial	Weaker gifts cost more; a staff makes casting cheaper
@@ -357,16 +357,16 @@ THREADS	^52\.	Partial	A price, or a favour between friends. Still to do: hagglin
 THREADS	^53\.	Done	A favour done is owed (kept in your standing with them) until a gift squares it; owing two, they won't do another
 THREADS	^54\.	Open	
 THREADS	^55\.	Partial	An awakened villager who sees you use your power comes over once, says what they saw and owns to their own (TestFellowPractitionersApproach). Still to do: offers of teaching, rivalry
-THREADS	^56\.	Open	
+THREADS	^56\.	Partial	Healers, farmers with growth or water, fire-workers and teleporters practise for pay (threads_ai.go, threads_talk.go); knights serve orders for a wage; academies employ masters. Still to do: couriers, enchanters and researchers with customers
 THREADS	^57\.	Partial	A service's price follows its cost and how rare the power is (common 1x, rare 2.5x, exceptional 6x)
-THREADS	^58\.	Open	
-THREADS	^59\.	Open	
-THREADS	^60\.	Open	
-THREADS	^61\.	Open	
+THREADS	^58\.	Done	An order of the home kingdom offers a woken villager a place: wages, training and a roof in the capital; they take it (and move there, where you can call on them) or turn it down, by courage, diligence and what holds them. You get the order's letter once your mastery is enough, and take it up or not in the capital (TestMagicAcrossTheRealm)
+THREADS	^59\.	Partial	Only real work: villagers' magic waters and brings on real crops, lights real hearths, heals real wounds. Still to do: a kingdom's building or harvests changed by its practitioners
+THREADS	^60\.	Partial	Magical services and academy study are paid for; order wages; a rare power charges more. Still to do: books of magic and enchanted goods as trade
+THREADS	^61\.	Partial	A village may have no magic at all while a rich capital has an academy, a healer who mends anything and an order of knights; some kingdoms have almost nothing
 THREADS	^62\.	Done	No move makes or implies machines; the medieval word check covers every new text (TestStaysMedieval)
 THREADS	^63\.	Partial	Using magic in the tournament ring is a foul that disqualifies you
 THREADS	^64\.	Partial	As 41-42: villagers fighting choose among their moves each second
-THREADS	^65\.	Open	
+THREADS	^65\.	Partial	Each knight has their own power (not the same three moves), and an order trains its members in magic and steel together. Still to do: knights fighting in person
 THREADS	^66\.	Open	
 THREADS	^67\.	Partial	Badly hurt, a villager heals themselves if they can, or blinks or dashes away
 THREADS	^68\.	Done	The magic page (C, then M): thread, gift, reserve, mastery and its progress, waking lessons, who could teach you, and what magic is at work on you. What you haven't found about yourself stays hidden
@@ -383,10 +383,10 @@ THREADS	^78\.	Partial	Illuminate casts a real light pool at night; creatures rev
 THREADS	^79\.	Partial	Each thread's moves use a fitting sound from the game's set
 THREADS	^80\.	Partial	Great moves shake the screen and flash
 THREADS	^81\.	Partial	Your own story with magic is kept and shown in the journal's Skills: who found your gift, when it woke, each move's first use, each mastery level, a Law given, a Law's judgement. Still to do: villagers' stories
-THREADS	^82\.	Open	
+THREADS	^82\.	Partial	Knights win fame and songs, and their deaths are news; the Awakening holder becomes known by what they do. Still to do: famous scholars and healers
 THREADS	^83\.	Partial	The Awakening holder may know and hide what they have; Fade, Transparency and Minor Transformation hide you
 THREADS	^84\.	Partial	Word of the Awakening holder reaches the valley if they wake enough gifts, and their death is news
-THREADS	^85\.	Open	
+THREADS	^85\.	Partial	Orders of magical knights and academies, each with its own life (founded, kept, closed); SIN /realmmagic
 THREADS	^86\.	Done	/powers lists the 69 by thread, or one power's three moves in full
 THREADS	^87\.	Done	/grant gives anyone a power at a stage; the Awakening only by /awakening make
 THREADS	^88\.	Done	/awakening shows the registry: the natural holder (who, where, living or not, how they use it, gifts woken) and any the keeper made
@@ -417,7 +417,7 @@ THREADS	^112\.	Done	No Law at the start; none woken or granted as a power; only 
 THREADS	^113\.	Done	TestMagicIsRare over eight worlds
 THREADS	^114\.	Open	
 THREADS	^115\.	Partial	In most worlds the only magic in the valley is Mira's
-THREADS	^116\.	Open	
+THREADS	^116\.	Partial	Joining an order, training, drawing a wage, and a season at an academy that wakes a gift but not a deep one (TestMagicAcrossTheRealm)
 THREADS	^117\.	Open	
 THREADS	^118\.	Open	
 THREADS	^119\.	Done	TestStaysMedieval covers the new texts

@@ -33,6 +33,7 @@ type MagicProfile struct {
 	// talk about it (threads_talk.go)
 	SawYourMagic bool `json:",omitempty"`
 	SpokeOfMagic bool `json:",omitempty"`
+	Recruited    bool `json:",omitempty"` // an order has made them its offer (threads_realm.go)
 }
 
 // Fate is a destiny set by SIN's fate editor. It nudges the simulation

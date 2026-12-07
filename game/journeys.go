@@ -985,6 +985,7 @@ func (w *World) townOptions(g *Game, add func(string, func(*Game) bool), m *Jour
 		}
 		return false
 	})
+	w.realmMagicOptions(g, town, at("court"), m) // orders and academies (threads_realm.go)
 	at("inn")("Ask after anyone who can wake a sleeping gift", func(g *Game) bool {
 		m.msg = w.askAfterAwakening(town, p) // the Awakening holder, if they're here (threads_search.go)
 		return false

@@ -115,6 +115,9 @@ func init() {
 		}
 		return fmt.Sprintf("%s (%s, reserve %.0f/%.0f): %s.", x.Name, powerByID[x.NPC.Magic.Power].Name, x.MP, x.MaxMP, why), nil
 	})
+	reg("Magic", "realmmagic", "realmmagic", "The kingdoms' magic: what each has kept of the knowledge, its order of magical knights and their powers, its academy.", false, func(c *sinCtx, a []string) (string, error) {
+		return c.w.realmMagicText(), nil
+	})
 	reg("Magic", "threads", "threads", "How many of the valley's grown people can work magic, how far they've taken it, and who.", false, func(c *sinCtx, a []string) (string, error) {
 		return c.w.threadsText(), nil
 	})

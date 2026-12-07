@@ -3,6 +3,7 @@ package game
 import (
 	"encoding/json"
 	"fmt"
+	"math"
 	"strings"
 	"testing"
 
@@ -1078,5 +1079,98 @@ func TestTheSearchForTheAwakening(t *testing.T) {
 	// and in a town where they aren't, nobody's heard
 	if msg := w.askAfterAwakening(home+"x", par); !strings.Contains(msg, "Nobody here") {
 		t.Fatalf("a wrong town: %q", msg)
+	}
+}
+
+// Magic across the realm (THREADS §10-12, 56-61, 65, 85): uneven
+// traditions, academies only where wealth and knowledge are, a few
+// magical knights, orders that offer a place to the gifted, and real
+// study and service.
+func TestMagicAcrossTheRealm(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	trads := w.realmMagic()
+	if len(trads) == 0 {
+		t.Fatal("no kingdoms' magic")
+	}
+	lo, hi := 1.0, 0.0
+	for _, mt := range trads {
+		lo, hi = math.Min(lo, mt.Knowledge), math.Max(hi, mt.Knowledge)
+		k := w.Realm.K(mt.Kingdom)
+		if len(mt.Knights) > 8 {
+			t.Fatalf("%s: %d magical knights is not uncommon", mt.Kingdom, len(mt.Knights))
+		}
+		if mt.Academy != nil && (k.Wealth <= 60 || mt.Knowledge <= 0.55) {
+			t.Fatalf("an academy in %s without the wealth or the knowledge", mt.Kingdom)
+		}
+	}
+	if hi-lo < 0.2 {
+		t.Fatalf("magic is spread evenly (%.2f-%.2f)", lo, hi)
+	}
+	// the home kingdom's order, for the rest of this
+	home := w.Realm.Home()
+	mt := w.traditionOf(home.Kingdom)
+	k := w.Realm.K(home.Kingdom)
+	if mt.Order == "" {
+		mt.Order = "the Order of the Test Lance"
+	}
+	// a woken villager is offered a place, and takes it or doesn't
+	gil := w.ByName["Gil Barrow"]
+	grantFull(t, w, gil, 1)
+	for d := w.dayIndex(); d < w.dayIndex()+6000 && !gil.NPC.Magic.Recruited; d++ {
+		w.recruitDay(d)
+	}
+	if !gil.NPC.Magic.Recruited {
+		t.Fatal("no order ever looked at him")
+	}
+	if gil.Removed && gil.NPC.Away != k.Capital {
+		t.Fatal("went somewhere other than the order")
+	}
+	// you, woken and with some mastery
+	p.P.Gift, p.P.WakeLessons, p.P.Mastery = giftModest, 99, 30
+	w.ensurePower(p)
+	for d := w.dayIndex(); d < w.dayIndex()+2000 && p.P.OrderOffer == ""; d++ {
+		w.recruitDay(d)
+	}
+	if p.P.OrderOffer != home.Kingdom {
+		t.Fatal("no offer for you")
+	}
+	// at the capital: join, train, draw a wage
+	p.P.Away = k.Capital
+	m := &JourneyMenu{}
+	opts := map[string]func(*Game) bool{}
+	add := func(l string, f func(*Game) bool) { opts[l] = f }
+	w.realmMagicOptions(g, k.Capital, add, m)
+	join := opts["Take up "+mt.Order+"'s offer"]
+	if join == nil {
+		t.Fatalf("no way to join at the capital: %v", opts)
+	}
+	join(g)
+	if p.P.Order != home.Kingdom {
+		t.Fatal("didn't join")
+	}
+	opts = map[string]func(*Game) bool{}
+	w.realmMagicOptions(g, k.Capital, add, m)
+	coins := p.Coins
+	opts[fmt.Sprintf("Draw your wage (%d, once a season)", orderWage)](g)
+	if p.Coins != coins+orderWage {
+		t.Fatal("no wage")
+	}
+	opts[fmt.Sprintf("Draw your wage (%d, once a season)", orderWage)](g)
+	if p.Coins != coins+orderWage {
+		t.Fatal("two wages in a season")
+	}
+	// an academy wakes a sleeping gift with real study, but not a deep one
+	ac := &Academy{Town: k.Capital, Founded: 0, Students: 30, Masters: []string{"Magister Test (Blaze)"}, Fee: 50}
+	p.P.Gift, p.P.WakeLessons, p.P.Power, p.P.MagicKnown = giftFaint, 0, 0, true
+	p.Coins = 500
+	if msg := w.studyAtAcademy(g, ac); !p.P.awake() || !strings.Contains(msg, "awake") {
+		t.Fatalf("a season's study didn't wake it: %q", msg)
+	}
+	p.P.WakeLessons, p.P.DeepGift = 0, true
+	w.DayOffset += DaysPerSeason
+	if msg := w.studyAtAcademy(g, ac); p.P.awake() || !strings.Contains(msg, "too deep") {
+		t.Fatalf("an academy woke a deep gift: %q", msg)
 	}
 }

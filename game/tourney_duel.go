@@ -13,7 +13,10 @@ import (
 // between the Archive's ward stones and weave at each other's ward in
 // turn; a ward that takes more than its weaver can hold breaks, and that
 // duel's lost. Nobody is harmed: the stones take the force, and that's
-// the whole of the rules. Each weave really comes from the duellist: their
+// the whole of the rules. The stones are what make it possible: a gift
+// still asleep can push at them, though it could cast nowhere else (the
+// Seven Threads keep magic itself rare, threads_npc.go). Each weave really
+// comes from the duellist: their
 // gift's strength and their control for a villager; your own arcana, gift
 // and mana for you (and a weave you've no mana left for falters). A bracket
 // like the Bouts, winners through.
@@ -27,7 +30,7 @@ func init() {
 	tourneyDefs = append(tourneyDefs,
 		&tourneyDef{Key: "duel", Name: "the Archive's Weaving Duel", What: "the duel", Kind: "weaving duel", Season: 2, Day: 9, Hour: 15, Fee: 2, Max: 8, MaxGold: 15,
 			Venue: "square", Where: "the square, between the Archive's ward stones",
-			Rules:    "Two stand between the Archive's ward stones and weave in turn at each other's ward. The stones take the force: no weave touches a person. A ward that breaks loses the duel; if neither has broken after fourteen weaves each, the stronger ward wins. Step away from your stone and you've given it up.",
+			Rules:    "Two stand between the Archive's ward stones and weave in turn at each other's ward. The stones take the force: no weave touches a person. The stones are old and do the work: even a gift still asleep can push at them, though only a woken one could cast anywhere else. A ward that breaks loses the duel; if neither has broken after fourteen weaves each, the stronger ward wins. Step away from your stone and you've given it up.",
 			Eligible: "Anyone sixteen or older with a gift for the weave.",
 			orgRole:  RoleScholar,
 			prize: func(w *World) (ItemID, int, *Building) {
