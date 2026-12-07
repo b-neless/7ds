@@ -38,12 +38,19 @@ var outingWords = map[string][2]string{
 	"meadow":       {"It's a fine day for a walk. Come on!", "went for a walk on the meadow with"},
 	"grandparents": {"We're going to see your grandparents. Best behaviour!", "visited the grandparents with"},
 	"tourney":      {"There's a tournament today! Let's go and watch.", "watched the tournament with"},
+	"archive":      {"We're going to see Mira at the Archive. She'll know what that was.", "was taken to Mira at the Archive by"},
 }
 
 // outingPlan, each morning: on a rest day, a parent may decide on one.
 func (w *World) outingPlan() {
 	p := w.Player
-	if w.Outing != nil || p == nil || !bornInWorld(p) || p.Removed || !w.IsRestDay() || w.Over == nil {
+	if w.Outing != nil || p == nil || !bornInWorld(p) || p.Removed || w.Over == nil {
+		return
+	}
+	if w.archiveVisit(p) {
+		return // a parent who saw something odd wants it looked at, any day
+	}
+	if !w.IsRestDay() {
 		return
 	}
 	age := w.ageYears(p) / growScale(p)
@@ -277,6 +284,22 @@ func (w *World) outingThere(par, child *Actor) {
 			}
 			return true
 		}))
+	case "archive":
+		mira := w.actorByID(o.Who)
+		if mira != nil && mira.NPC != nil && dist(mira.X, mira.Y, child.X, child.Y) < 12*TS && !mira.Sleeping {
+			msg := w.assessMagic(mira, child)
+			mira.Say(msg, 6)
+			if child == w.Player {
+				w.Toast("Mira: "+msg, 0xd0d8ff)
+			}
+			child.P.SignSeenBy = 0
+			if child.P.MagicKnown {
+				w.magicAmbition(par, child)
+			}
+		} else {
+			par.Say("She's not here. Another day.", 3)
+		}
+		act = newAct(ActSocial, "outing: at the Archive", use(AnIdle, HNone, 15, nil))
 	case "grandparents":
 		g := w.actorByID(o.Who)
 		if g != nil && g.NPC != nil && !g.NPC.Dead && dist(g.X, g.Y, child.X, child.Y) < 10*TS {
@@ -372,4 +395,23 @@ func (w *World) endOuting(par *Actor, done bool) {
 		w.hobby("fighting", 0.6)
 	}
 	par.Say(pickStr(w, "That was a good day.", "Did you enjoy that?", "We'll do that again."), 3)
+}
+
+// archiveVisit: a parent who saw a sign of magic takes the child to Mira
+// at the Archive, an afternoon when she's at her work (BIRTH §137-141).
+func (w *World) archiveVisit(p *Actor) bool {
+	mira := w.ByName["Mira Venn"]
+	if mira == nil || mira.NPC == nil || mira.NPC.Work == nil || p.P.SignSeenBy == 0 || p.P.MagicKnown || w.IsRestDay() ||
+		p.P.Codex[fmt.Sprintf("assess:%d", w.dayIndex()/DaysPerSeason)] {
+		return false
+	}
+	s := w.actorByID(p.P.SignSeenBy)
+	if s == nil || s.NPC == nil || s.NPC.Dead || s.NPC.Home == nil {
+		return false
+	}
+	o := &Outing{Parent: s.ID, Child: p.ID, Kind: "archive", Day: w.dayIndex(), Hour: 14.5, Who: mira.ID}
+	dx, dy := mira.NPC.Work.DoorTile(0)
+	o.X, o.Y = tileCenter(dx, dy+1)
+	w.Outing = o
+	return true
 }

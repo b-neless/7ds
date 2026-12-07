@@ -136,11 +136,11 @@ BIRTH	^133\.	Done	Nothing about magic is chosen or shown at the start (TestBornI
 BIRTH	^134\.	Done	Potential and thread inherited from the parents' magic, often none (life.go Birth, bindNewborn)
 BIRTH	^135\.	Done	No gift is common; a whole life can pass without magic
 BIRTH	^136\.	Done	The sheet says none that you know of; casting is impossible until found (TestMagicIsFoundNotGiven)
-BIRTH	^137\.	Done	A gifted child may once show a small sign that a parent notices; it reveals nothing (magicSign; TestMagicIsFoundNotGiven)
-BIRTH	^138\.	Done	Parents know only what they see or are told
+BIRTH	^137\.	Done	A gifted child may once show a small sign. A parent who notices it remembers, and later takes the child to Mira at the Archive one afternoon to have it looked at; if that parent is Mira herself, she looks there and then. The sign alone reveals nothing (magicSign; TestMagicIsFoundNotGiven, TestParentsActOnASign)
+BIRTH	^138\.	Done	Parents know only what they saw or were told: a sign nobody noticed leads nowhere, and a child no practitioner looks at may never learn of a gift
 BIRTH	^139\.	Done	Mira can feel a gift and its thread, not its depth, and may miss a faint one (assessMagic; TestMagicIsFoundNotGiven)
 BIRTH	^140\.	Done	Waking takes lessons, then mastery grows with practice (potential.go)
-BIRTH	^141\.	Open	Not yet
+BIRTH	^141\.	Done	A parent told of a gift may set their heart on it if they care about schooling or have some gift themselves. They then hope for a mage and put twenty coins aside each week for Mira's lessons while the purse allows, or say so when it does not (TestParentsActOnASign)
 BIRTH	^142\.	Open	Not yet
 BIRTH	^143\.	Open	Not yet
 BIRTH	^144\.	Done	The existing magic system is unchanged; a born gift wakes and grows the same way
@@ -224,7 +224,7 @@ BIRTH	^221\.	Done	TestBabiesAreCaredFor
 BIRTH	^222\.	Done	TestBabiesAreCaredFor
 BIRTH	^223\.	Done	TestBornIntoTheWorld, TestBabiesAreCaredFor
 BIRTH	^224\.	Partial	Handovers run in TestBabiesAreCaredFor; no test on its own
-BIRTH	^225\.	Open	Not yet
+BIRTH	^225\.	Done	A smith holding the baby as work begins hands them to someone at home who can mind them; with nobody at home, the baby goes along to the work (TestWorkAndParenting)
 BIRTH	^226\.	Partial	A villager's baby has care (TestBabiesAreCaredFor); distant care untested
 BIRTH	^227\.	Done	TestAGrowingBody
 BIRTH	^228\.	Done	TestABabyLearnsByHearing
@@ -236,7 +236,7 @@ BIRTH	^233\.	Done	TestFamilyTime, TestFamilyOuting
 BIRTH	^234\.	Done	TestAnotherLifeIsABirth
 BIRTH	^235\.	Done	TestABabyLearnsByHearing
 BIRTH	^236\.	Open	Not yet
-BIRTH	^237\.	Open	Not yet
+BIRTH	^237\.	Done	TestRecordInfancy records 24 seconds of a new life as played: the night of the birth at home, a hungry baby crying and a carer coming on foot to feed them, and being laid in the family cradle. The skipped stretches between are captioned with how long
 BIRTH	^238\.	Done	Every section has an honest status and level here; nothing untested is marked Tested
 BIRTH	^239\.	Partial	The birth itself works this way; the childhood after it is partial
 BIRTH	^240\.	Open	Not yet

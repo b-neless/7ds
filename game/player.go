@@ -119,6 +119,8 @@ type PlayerData struct {
 	Offer                                           *FamilyOffer           `json:",omitempty"` // a parent's offer to play, waiting on an answer (family_time.go)
 	SchoolRunDay, LessonFriendsDay                  int                    `json:",omitempty"` // family_time.go
 	Asked                                           []Permission           `json:",omitempty"` // what a child asked their parents, and the answers
+	SignSeenBy                                      int                    `json:",omitempty"` // the parent who saw a sign of magic in the child (potential.go)
+	LessonPurse                                     int                    `json:",omitempty"` // the parent putting coin aside for magic lessons
 	Savings                                         int                    `json:",omitempty"` // put by by your parents
 	Ambition                                        string                 `json:",omitempty"` // what you want from life, once grown
 	Stakes                                          []int                  `json:",omitempty"` // trade runs come back, to be paid out

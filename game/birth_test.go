@@ -983,3 +983,118 @@ func TestAskingAndAmbitions(t *testing.T) {
 		t.Fatalf("all that fishing came to nothing: ambition %q", p.P.Ambition)
 	}
 }
+
+// Parents act on what they see (BIRTH §137, §138, §141): a parent who
+// saw something odd takes the child to Mira at the Archive, on foot, an
+// afternoon she's at her work; she looks; if she finds a gift, a parent
+// who cares about schooling may set their heart on it.
+func TestParentsActOnASign(t *testing.T) {
+	g := bornGame(t, 777)
+	w := g.W
+	p := w.Player
+	if p.CarriedBy != nil {
+		p.CarriedBy.CarryingActor = nil
+		p.CarriedBy, p.Cuddled = nil, false
+	}
+	mira := w.ByName["Mira Venn"]
+	if mira == nil {
+		t.Skip("no Mira")
+	}
+	p.P.BornAt -= 7 * DaysPerYear * 1440 * growScale(p)
+	p.P.Gift, p.P.Aff = giftStrong, AffGale
+	var seer *Actor
+	for _, id := range p.P.Parents {
+		if a := w.actorByID(id); a != nil && a != mira && a.NPC != nil && !a.NPC.Dead {
+			seer = a
+		}
+	}
+	if seer == nil {
+		t.Skip("Mira is the only parent")
+	}
+	p.P.SignSeenBy = seer.ID
+	for w.IsRestDay() {
+		runMinutes(w, 1440)
+	}
+	w.Outing = nil
+	w.outingPlan()
+	o := w.Outing
+	if o == nil || o.Kind != "archive" || o.Parent != seer.ID {
+		t.Fatal("the parent who saw it didn't plan to take the child to Mira")
+	}
+	o.Hour = w.Hour()
+	w.LyingIn = nil
+	seer.Sleeping, seer.NPC.Act = false, nil
+	hx, hy := seer.NPC.Home.DoorTile(0)
+	x, y := tileCenter(hx, hy+1)
+	w.Teleport(seer, w.Over, x, y)
+	w.Teleport(p, w.Over, x+TS, y)
+	for i := 0; i < 60*60*4 && w.Outing != nil && !p.P.MagicKnown; i++ {
+		if dist(seer.X, seer.Y, p.X, p.Y) > 2*TS && seer.Map == w.Over {
+			w.Teleport(p, w.Over, seer.X+TS, seer.Y)
+		}
+		if o.Stage == 2 && dist(mira.X, mira.Y, p.X, p.Y) > 6*TS {
+			w.Teleport(mira, w.Over, p.X+2*TS, p.Y) // at her door, as she would be by day
+			mira.Sleeping, mira.NPC.Act = false, nil
+		}
+		w.Step(tick)
+	}
+	if !p.P.MagicKnown {
+		t.Fatalf("the visit didn't find a strong gift (stage %d)", o.Stage)
+	}
+}
+
+// Work and parenting (BIRTH §62, §63, §225): when the one holding the
+// baby has to go to work, the baby goes to someone at home who can mind
+// them; with nobody at home, the baby comes along to the work.
+func TestWorkAndParenting(t *testing.T) {
+	g := bornGame(t, 5) // a smith's baby: the forge is down the lane
+	w := g.W
+	p := w.Player
+	w.LyingIn = nil
+	// a carer whose work is away from home, holding the baby just before it starts
+	var worker *Actor
+	var start float64
+	for _, x := range w.carersOf(p) {
+		if x.NPC.Work == nil || x.NPC.Work == w.homeOfChild(p) {
+			continue
+		}
+		for h := 5.0; h < 14; h += 0.25 {
+			if x.NPC.BlockAt(h) == ActWork && x.NPC.BlockAt(h-0.5) != ActWork {
+				worker, start = x, h
+				break
+			}
+		}
+		if worker != nil {
+			break
+		}
+	}
+	if worker == nil {
+		t.Skip("no carer here works away from home")
+	}
+	for w.Hour() < start-0.6 || w.Hour() > start-0.4 {
+		w.Step(tick)
+	}
+	if p.CarriedBy != worker {
+		if p.CarriedBy != nil {
+			p.CarriedBy.CarryingActor = nil
+		}
+		w.SetActivity(worker, nil)
+		worker.Sleeping = false
+		w.Teleport(worker, p.Map, p.X, p.Y)
+		w.takeChild(worker, p)
+	}
+	handed, along := false, false
+	for i := 0; i < 60*60*2 && !handed && !along; i++ {
+		w.Step(tick)
+		if p.CarriedBy != nil && p.CarriedBy != worker || p.CarriedBy == nil && w.careOf(p).Cradle {
+			handed = true
+		}
+		if p.CarriedBy == worker && w.BuildingAt(worker.Map, worker.X, worker.Y) == worker.NPC.Work {
+			along = true
+		}
+	}
+	if !handed && !along {
+		t.Fatalf("%s went to work and the baby went nowhere: carried by %v", worker.Name, p.CarriedBy != nil)
+	}
+	t.Logf("handed to a minder: %v; taken along to work: %v", handed, along)
+}

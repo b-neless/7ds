@@ -190,8 +190,61 @@ func (w *World) magicSign(p *Actor) {
 		if par == nil || par.NPC == nil || par.NPC.Dead || par.Map != p.Map || dist(par.X, par.Y, p.X, p.Y) > 8*TS {
 			continue
 		}
+		if par.Name == "Mira Venn" && par.NPC.Work != nil {
+			// she knows the threads herself: she looks then and there
+			par.Say("...Did you see that? Come here. Let me look at you properly.", 4)
+			if msg := w.assessMagic(par, p); msg != "" {
+				w.Toast("Mira: "+msg, 0xd0d8ff)
+			}
+			if pd.MagicKnown {
+				w.magicAmbition(par, p)
+			}
+			break
+		}
 		par.Say("...Did you see that? Mira at the Archive would know what to make of it.", 4)
 		par.NPC.Remember(w, MemWitnessed, p.ID, 0.4, fmt.Sprintf("saw something odd happen around %s, on %s", firstName(p.Name), w.DateString()))
+		pd.SignSeenBy = par.ID // they may take the child to be looked at (outing.go)
 		break
 	}
+}
+
+// magicAmbition: a parent told their child has a gift may set their heart
+// on it (BIRTH §141): from what they were told, not from the child's
+// hidden measure. One who cares about schooling, or has some gift
+// themselves, hopes for a mage, and puts coin aside each week for Mira's
+// lessons, as far as the purse allows.
+func (w *World) magicAmbition(par, child *Actor) {
+	if par == nil || par.NPC == nil {
+		return
+	}
+	pa := parentingOf(par.NPC)
+	if pa.Invest < 0.45 && par.NPC.Magic.Potential < 0.3 {
+		par.Say("Well. Magic. I don't know what we'll do with that.", 3)
+		return
+	}
+	par.NPC.Hopes = "mage"
+	par.Say(fmt.Sprintf("A gift! Our %s! You'll have lessons, I'll see to it.", firstName(child.Name)), 4)
+	par.NPC.Remember(w, MemChild, child.ID, 0.6, fmt.Sprintf("set my heart on %s learning magic", firstName(child.Name)))
+	child.P.LessonPurse = par.ID
+}
+
+// lessonPurseDay, each week: the coin a hopeful parent puts aside for
+// their child's lessons, if they have it.
+func (w *World) lessonPurseDay() {
+	p := w.Player
+	if p == nil || p.P == nil || p.P.LessonPurse == 0 || !w.isMinor(p) || w.WeekDay() != 0 {
+		return
+	}
+	par := w.actorByID(p.P.LessonPurse)
+	if par == nil || par.NPC == nil || par.NPC.Dead {
+		p.P.LessonPurse = 0
+		return
+	}
+	if par.Coins < 30 {
+		w.Message("Lessons", fmt.Sprintf("%s: \"No lesson money this week, love. Next week, maybe.\"", firstName(par.Name)))
+		return
+	}
+	par.Coins -= 20
+	p.Coins += 20
+	w.Message("Lessons", fmt.Sprintf("%s presses twenty coins into your hand. \"For Mira. Don't spend it on sweets.\"", firstName(par.Name)))
 }

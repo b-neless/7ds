@@ -6,9 +6,9 @@ Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in t
 
 Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
 
-Totals: Done 515, Ongoing 4, Open 2094, Partial 1593.
+Totals: Done 518, Ongoing 4, Open 2091, Partial 1593.
 
-By level: Designed 2094, Partially implemented 1597, Functional 185, Tested 330.
+By level: Designed 2091, Partially implemented 1597, Functional 185, Tested 333.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4862,11 +4862,11 @@ By level: Designed 2094, Partially implemented 1597, Functional 185, Tested 330.
 | BIRTH | 134. Natural magical predisposition | Done | Functional | Potential and thread inherited from the parents' magic, often none (life.go Birth, bindNewborn) |
 | BIRTH | 135. No guaranteed magical progression | Done | Functional | No gift is common; a whole life can pass without magic |
 | BIRTH | 136. Hidden magical information | Done | Tested | The sheet says none that you know of; casting is impossible until found (TestMagicIsFoundNotGiven) |
-| BIRTH | 137. Early signs are not guarantees | Done | Tested | A gifted child may once show a small sign that a parent notices; it reveals nothing (magicSign; TestMagicIsFoundNotGiven) |
-| BIRTH | 138. Parents may remain unaware | Done | Functional | Parents know only what they see or are told |
+| BIRTH | 137. Early signs are not guarantees | Done | Tested | A gifted child may once show a small sign. A parent who notices it remembers, and later takes the child to Mira at the Archive one afternoon to have it looked at; if that parent is Mira herself, she looks there and then. The sign alone reveals nothing (magicSign; TestMagicIsFoundNotGiven, TestParentsActOnASign) |
+| BIRTH | 138. Parents may remain unaware | Done | Functional | Parents know only what they saw or were told: a sign nobody noticed leads nowhere, and a child no practitioner looks at may never learn of a gift |
 | BIRTH | 139. Magical assessment | Done | Tested | Mira can feel a gift and its thread, not its depth, and may miss a faint one (assessMagic; TestMagicIsFoundNotGiven) |
 | BIRTH | 140. Magical training takes time | Done | Functional | Waking takes lessons, then mastery grows with practice (potential.go) |
-| BIRTH | 141. Parents with magical ambitions | Open | Designed | Not yet |
+| BIRTH | 141. Parents with magical ambitions | Done | Tested | A parent told of a gift may set their heart on it if they care about schooling or have some gift themselves. They then hope for a mage and put twenty coins aside each week for Mira's lessons while the purse allows, or say so when it does not (TestParentsActOnASign) |
 | BIRTH | 142. The travelling family searching for Awakening | Open | Designed | Not yet |
 | BIRTH | 143. Searching does not guarantee success | Open | Designed | Not yet |
 | BIRTH | 144. Preserve the approved magic system | Done | Functional | The existing magic system is unchanged; a born gift wakes and grows the same way |
@@ -4959,7 +4959,7 @@ By level: Designed 2094, Partially implemented 1597, Functional 185, Tested 330.
 | BIRTH | 222. Crying test | Done | Tested | TestBabiesAreCaredFor |
 | BIRTH | 223. Carrying test | Done | Tested | TestBornIntoTheWorld, TestBabiesAreCaredFor |
 | BIRTH | 224. Caregiver transfer test | Partial | Partially implemented | Handovers run in TestBabiesAreCaredFor; no test on its own |
-| BIRTH | 225. Work and parenting test | Open | Designed | Not yet |
+| BIRTH | 225. Work and parenting test | Done | Tested | A smith holding the baby as work begins hands them to someone at home who can mind them; with nobody at home, the baby goes along to the work (TestWorkAndParenting) |
 | BIRTH | 226. Distant parenting test | Partial | Partially implemented | A villager's baby has care (TestBabiesAreCaredFor); distant care untested |
 | BIRTH | 227. Physical progression test | Done | Tested | TestAGrowingBody |
 | BIRTH | 228. Language development test | Done | Tested | TestABabyLearnsByHearing |
@@ -4971,7 +4971,7 @@ By level: Designed 2094, Partially implemented 1597, Functional 185, Tested 330.
 | BIRTH | 234. Death and new-life test | Done | Tested | TestAnotherLifeIsABirth |
 | BIRTH | 235. Save and load test | Done | Tested | TestABabyLearnsByHearing |
 | BIRTH | 236. Long-term population test | Open | Designed | Not yet |
-| BIRTH | 237. Actual gameplay demonstration | Open | Designed | Not yet |
+| BIRTH | 237. Actual gameplay demonstration | Done | Tested | TestRecordInfancy records 24 seconds of a new life as played: the night of the birth at home, a hungry baby crying and a carer coming on foot to feed them, and being laid in the family cradle. The skipped stretches between are captioned with how long |
 | BIRTH | 238. Honest implementation reporting | Done | Functional | Every section has an honest status and level here; nothing untested is marked Tested |
 | | **VOLUME XXIV — EXAMPLES OF THE INTENDED GAMEPLAY EXPERIENCE** | | | |
 | BIRTH | 239. An ordinary village birth | Partial | Partially implemented | The birth itself works this way; the childhood after it is partial |
