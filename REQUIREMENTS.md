@@ -6,9 +6,9 @@ Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in t
 
 Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
 
-Totals: Done 616, Ongoing 4, Open 1787, Partial 1912.
+Totals: Done 616, Ongoing 4, Open 1784, Partial 1915.
 
-By level: Designed 1787, Partially implemented 1916, Functional 242, Tested 374.
+By level: Designed 1784, Partially implemented 1919, Functional 242, Tested 374.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -5019,7 +5019,7 @@ By level: Designed 1787, Partially implemented 1916, Functional 242, Tested 374.
 | NOPLOT | 6. Parents can die | Partial | Partially implemented | Parents die of illness, old age, accidents, journeys and expeditions through the world's own events, and the household is told and grieves. Not every listed cause can kill yet (war and disasters mostly don't reach the valley's people) |
 | NOPLOT | 7. Losing one parent | Open | Designed |  |
 | NOPLOT | 8. Losing both parents | Partial | Partially implemented | With both parents dead and nobody grown at home: grandparents, aunts and uncles or grown brothers and sisters take the child in, else a willing household; brothers and sisters stay together; a child nobody will take waits alone, needs continuing. A religious house taking children, and siblings parted, not yet (TestYouCanBeOrphaned, TestChildrenAreTakenIn) |
-| NOPLOT | 9. Parents can disappear | Open | Designed |  |
+| NOPLOT | 9. Parents can disappear | Partial | Partially implemented | An expedition can lose someone nobody saw die: they come home missing, not dead. Some died out there; some lived and walk home two to fifteen years later with where they really were, children grown. The family doesn't know which. Missing from other journeys, war or disaster, not yet (TestMissingPeople) |
 | NOPLOT | 10. Parents may separate | Open | Designed |  |
 | NOPLOT | 11. Household wealth can change | Open | Designed |  |
 | NOPLOT | 12. Parents can change occupations | Open | Designed |  |
@@ -5031,7 +5031,7 @@ By level: Designed 1787, Partially implemented 1916, Functional 242, Tested 374.
 | NOPLOT | 17. Captors are independent individuals | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
 | NOPLOT | 18. Being raised by different people | Open | Designed |  |
 | NOPLOT | 19. The original family continues existing | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
-| NOPLOT | 20. Missing children are not automatically confirmed dead | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| NOPLOT | 20. Missing children are not automatically confirmed dead | Partial | Partially implemented | Missing, taken for dead after seven years without word, and dead are kept apart: the spouse stays married while there's hope, and the family's belief differs from the truth, which SIN alone sees (/missing). Different people knowing different things isn't kept per person yet (TestMissingPeople) |
 | NOPLOT | 21. Discovering biological origins later | Open | Designed |  |
 | NOPLOT | 22. Reunion after decades | Open | Designed |  |
 | NOPLOT | 23. Crime rarity | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
@@ -5071,7 +5071,7 @@ By level: Designed 1787, Partially implemented 1916, Functional 242, Tested 374.
 | NOPLOT | 53. The wandering household | Open | Designed |  |
 | NOPLOT | 54. The struggling family | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
 | NOPLOT | 55. The rescued infant | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
-| NOPLOT | 56. The missing mother | Open | Designed |  |
+| NOPLOT | 56. The missing mother | Partial | Partially implemented | As above: a parent lost on an expedition may come home after years with an account of where they were, to find their spouse married again (TestMissingPeople) |
 | NOPLOT | 57. The unfamiliar language | Open | Designed |  |
 | NOPLOT | 58. The ordinary gifted child | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
 | NOPLOT | 59. The childhood companion | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
@@ -5114,7 +5114,7 @@ By level: Designed 1787, Partially implemented 1916, Functional 242, Tested 374.
 | NOPLOT | 92. Peaceful childhoods remain common | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
 | | **VOLUME XII — SIN CHILDHOOD AND FAMILY INSPECTION** | | | |
 | NOPLOT | 93. Complete family history | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
-| NOPLOT | 94. Missing-person directory | Open | Designed |  |
+| NOPLOT | 94. Missing-person directory | Partial | Partially implemented | SIN /missing lists everyone missing or taken for dead, what their families believe and the truth, and every child raised by a guardian or minded while parents are away. Displaced families and separated relatives aren't kept yet |
 | NOPLOT | 95. Current dependency inspection | Open | Designed |  |
 | NOPLOT | 96. Observe an entire upbringing | Open | Designed |  |
 | NOPLOT | 97. Childhood statistics | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |

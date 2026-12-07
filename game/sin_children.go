@@ -37,6 +37,58 @@ func init() {
 	reg("Life", "childhood", "childhood", "The valley's children: how many at each age, cared for, at lessons, orphaned; births and infant deaths on record.", false, func(c *sinCtx, a []string) (string, error) {
 		return c.w.childhoodStats(), nil
 	})
+	reg("Life", "missing", "missing", "Everyone missing or taken for dead, what their families know, and the truth (missing.go); children taken in or minded, and by whom.", false, func(c *sinCtx, a []string) (string, error) {
+		return c.w.missingDirectory(), nil
+	})
+}
+
+// missingDirectory (NO PREDETERMINED LIFE §94): the truth, for SIN only.
+func (w *World) missingDirectory() string {
+	var b strings.Builder
+	n := 0
+	for _, a := range w.Actors {
+		mi := a.NPC
+		if mi == nil {
+			continue
+		}
+		if m := mi.Missing; m != nil || mi.Dead && strings.Contains(mi.DeathCause, "where nobody saw") {
+			n++
+			if m == nil {
+				fmt.Fprintf(&b, "%s: taken for dead. Truth: %s.\n", a.Name, mi.DeathCause)
+				continue
+			}
+			known := "missing"
+			if m.Believed {
+				known = "taken for dead"
+			}
+			truth := "died out there: " + m.Story
+			if m.Back > 0 {
+				truth = fmt.Sprintf("alive, %s; home %s", m.Story, dateOfDay(m.Back))
+			}
+			fmt.Fprintf(&b, "%s: %s since %s (%s). Truth: %s.\n", a.Name, known, dateOfDay(m.Since), m.Where, truth)
+		}
+	}
+	if n == 0 {
+		b.WriteString("Nobody is missing.\n")
+	}
+	for _, a := range w.Actors {
+		c := a.NPC
+		if c == nil || c.Dead || a.Removed {
+			continue
+		}
+		if g := w.actorByID(c.Guardian); c.Guardian != 0 && g != nil {
+			fmt.Fprintf(&b, "%s: raised by %s (guardian); birth parents kept.\n", a.Name, g.Name)
+		}
+		if m := w.actorByID(c.MindedBy); c.MindedBy != 0 && m != nil {
+			fmt.Fprintf(&b, "%s: minded by %s while their parents are away.\n", a.Name, m.Name)
+		}
+	}
+	if p := w.Player; p != nil && p.P != nil && p.P.Guardian != 0 {
+		if g := w.actorByID(p.P.Guardian); g != nil {
+			fmt.Fprintf(&b, "%s (you): raised by %s (guardian); birth parents kept.\n", p.Name, g.Name)
+		}
+	}
+	return strings.TrimSpace(b.String())
 }
 
 // inspectChild: everything about one child.

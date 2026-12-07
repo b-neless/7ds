@@ -3,6 +3,8 @@
 ## 0.3.0-pre — the living realm
 
 Families over the years (new)
+- An expedition can lose someone nobody saw die. They come home missing, not dead: the spouse is still married, and the children's parent is still living. Some did die out there. Some lived, and walk home years later with a real account of where they were. Nobody but SIN knows which. After seven years without word, the family takes them for dead and a spouse is free to marry again. Anyone who comes back finds the valley as it now is. SIN: /missing.
+- Fixed: someone who died far from home left their spouse still married to them, so the spouse could never marry again.
 - A child whose parents have both died, with nobody grown left at home, is taken in that day. Kin come first (a grandparent, an aunt or uncle, a grown brother or sister), then a household that knows the child. Whoever takes them in stands as their parent.
 - An old widowed parent living alone goes, in time, to live with a grown child's family.
 - The same holds for you. If both your parents die while you're a child and nobody grown is left at home, someone real takes you in if anyone will, kin first. They stand in for your parents, their house is your home, and your birth parents stay your parents. If nobody would, nobody is made up and nobody appears.

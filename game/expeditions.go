@@ -52,6 +52,7 @@ type ExpMember struct {
 	Dead  bool   `json:",omitempty"`
 	Fate  string `json:",omitempty"`
 	Stays string `json:",omitempty"` // where they chose to stay
+	Lost  bool   `json:",omitempty"` // lost sight of, not seen to die (missing.go)
 }
 
 type Expedition struct {
@@ -605,6 +606,12 @@ func (w *World) expMemberAt(x *Expedition, key string) *ExpMember {
 
 func (w *World) loseMember(x *Expedition, how, key string) {
 	if m := w.expMemberAt(x, "lose:"+key); m != nil {
+		if hash01("unseen:"+key) < 0.3 {
+			// nobody saw them die: they're lost, and missing (missing.go)
+			m.Dead, m.Lost, m.Fate = true, true, "lost "+how
+			x.note(w, m.Name+" was lost "+how+": nobody saw what became of them.")
+			return
+		}
 		m.Dead, m.Fate = true, how
 		x.note(w, m.Name+" died "+how+".")
 	}
@@ -832,7 +839,11 @@ func (w *World) expeditionHome(x *Expedition) {
 	for _, m := range x.Members {
 		if m.Dead {
 			if a := w.actorByID(m.ID); a != nil && a.NPC != nil && !a.NPC.Dead {
-				w.diedAway(a, m.Fate+" on "+x.Name)
+				if m.Lost {
+					w.goneMissing(a, x, m) // missing.go
+				} else {
+					w.diedAway(a, m.Fate+" on "+x.Name)
+				}
 			}
 			continue
 		}
@@ -943,6 +954,9 @@ func (w *World) diedAway(t *Actor, cause string) {
 		if r != nil && (r.Aff > 30 || r.Family) || o.NPC.Spouse == t.ID {
 			o.NPC.Remember(w, MemGrief, t.ID, 1, "lost "+firstName(t.Name)+" far from home")
 			o.NPC.Emo.Sad = math.Min(1, o.NPC.Emo.Sad+0.8)
+		}
+		if o.NPC.Spouse == t.ID {
+			o.NPC.Spouse = 0 // widowed: free to marry again in time (once, never)
 		}
 	}
 	if n.Home != nil {
