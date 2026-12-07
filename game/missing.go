@@ -29,6 +29,7 @@ type Missing struct {
 	Back     int    // the day they'll walk home (0: never, they died out there)
 	Story    string // where they really were, or how they really died
 	Believed bool   // the family has taken them for dead
+	Alive    bool   // alive elsewhere, not coming home (a child taken away, taken.go)
 }
 
 // missingYears: how long before a family stops hoping.
@@ -90,7 +91,7 @@ func (w *World) missingDay() {
 				sp.NPC.Remember(w, MemGrief, t.ID, 0.6, "gave up hoping "+firstName(t.Name)+" would come home")
 			}
 			w.ChronicleKind(HDeath, 1, fmt.Sprintf("%s, missing these %d years, is taken for dead.", t.Name, missingYears), t.ID)
-			if mi.Back == 0 {
+			if mi.Back == 0 && !mi.Alive {
 				// truly gone: counted dead from now, the day itself never known
 				n.Dead, n.DeathCause, n.DeathDay = true, mi.Story, mi.Since
 				w.childrenBackHome(t)

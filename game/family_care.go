@@ -60,6 +60,9 @@ func (w *World) fosterDay(alive []*Actor) {
 // parents; they become your guardian, and their house your home.
 func (w *World) takeInPlayer(g *Actor) {
 	p := w.Player
+	if p.P.Origin == "" {
+		p.P.Origin = "orphaned" // both your parents died (giving_up.go overrides)
+	}
 	old := w.homeOfChild(p)
 	p.P.Guardian = g.ID
 	to := g.NPC.Home

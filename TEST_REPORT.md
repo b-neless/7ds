@@ -56,6 +56,10 @@ Environment:
 | Parents separate: a bad season that mends ends nothing; a soured year does; the owner stays, the other moves out, the child stays home with both parents on record, the history kept, both free to marry | `TestParentsCanSeparate` | **Passed** |
 | Trades change hands: a kept bakery stays kept; the baker dies, the bakery stands vacant and her grown heir takes it up; with only a child heir and nobody else it waits; someone poor a year takes it; nobody invented | `TestTradesChangeHands` | **Passed** |
 | A child given up: a mother alone with bread in the house keeps her baby; with nothing and nobody to take the baby she keeps them; with the chapel's priest one who'd take a foundling, the baby is left there and raised by him, her motherhood on record | `TestAChildGivenUp` | **Passed** |
+| A child taken: a decent person in the same straits never takes one; a hard one does; the child stays themselves; an outcome follows from the world (in the test world, the family paid and the child came home) | `TestAChildTaken` | **Passed** |
+| You can be taken: the same chance if you're out alone; pulled back in at the door while your taker is awake and near; you slip out while they sleep | `TestYouCanBeTaken` | **Passed** |
+| Asking where you came from: given up at the chapel door as a baby, you can't ask until about eight; a stranger can't say; the priest knows only the door; your mother tells you | `TestAskingWhereYouCameFrom` | **Passed** |
+| A ward inherits: a woman with no husband or children who raised a child leaves her house to that child | `TestWardsInherit` | **Passed** |
 | One seed, one world for a fortnight: two worlds of the same seed, compared every day for fourteen days, match in every person's place, health, coins and belongings and every shop's stock | `TestOneSeedOneFortnight` | **Passed** |
 
 ## Camera and rendering stability (CAMERA)

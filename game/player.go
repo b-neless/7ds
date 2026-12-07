@@ -159,6 +159,10 @@ type PlayerData struct {
 	DeepGift                                        bool                   `json:",omitempty"` // a gift too deep for lessons (threads_search.go)
 	FamilyMove                                      *FamilyMove            `json:",omitempty"` // your family moving house (family_move.go)
 	Guardian                                        int                    `json:",omitempty"` // who took you in with no parent left (family_care.go); Parents stay your birth parents
+	Held                                            *HeldChild             `json:",omitempty"` // taken and kept from home (taken.go)
+	Origin                                          string                 `json:",omitempty"` // why you were raised by others: the truth, not what you know (origins.go)
+	OriginAnon                                      bool                   `json:",omitempty"` // left with nobody knowing whose
+	KnowsOrigin                                     bool                   `json:",omitempty"` // whether you've been told
 	Greeters                                        map[int]string         `json:",omitempty"` // who'll come to say goodbye, or hello
 	Order                                           string                 `json:",omitempty"` // the kingdom whose order of magical knights you serve (threads_realm.go)
 	OrderOffer                                      string                 `json:",omitempty"` // an order's standing offer

@@ -62,6 +62,9 @@ func (w *World) missingDirectory() string {
 				known = "taken for dead"
 			}
 			truth := "died out there: " + m.Story
+			if m.Alive {
+				truth = "alive, " + m.Story
+			}
 			if m.Back > 0 {
 				truth = fmt.Sprintf("alive, %s; home %s", m.Story, dateOfDay(m.Back))
 			}
@@ -319,5 +322,6 @@ func (w *World) childhoodStats() string {
 		fmt.Fprintf(&b, "  %s: %d\n", bd.name, counts[i])
 	}
 	fmt.Fprintf(&b, "With a care record (babies and toddlers): %d\nOrphaned: %d\nOf school age, in the children's round: %d\nBirths on record: %d; infant deaths: %d", cared, orphans, schooled, births, infantDeaths)
+	fmt.Fprintf(&b, "\nSince the world began (seed %d, %d days), %s.", w.Seed, w.dayIndex(), fc)
 	return b.String()
 }

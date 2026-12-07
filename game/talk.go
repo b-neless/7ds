@@ -726,8 +726,9 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 		}
 		return pickStr(w, "Please, I don't want trouble!", "Leave me alone!", "I'll scream!")
 	})
-	o = append(o, g.magicTalk(npc)...)   // their magic, if you know of it (threads_talk.go)
-	o = append(o, w.rideOptions(npc)...) // a ride on your horse (ride_double.go)
+	o = append(o, g.magicTalk(npc)...)     // their magic, if you know of it (threads_talk.go)
+	o = append(o, w.rideOptions(npc)...)   // a ride on your horse (ride_double.go)
+	o = append(o, w.originOptions(npc)...) // where you came from (origins.go)
 	add("Goodbye", nil)
 	return o
 }

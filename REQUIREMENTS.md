@@ -6,9 +6,9 @@ Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in t
 
 Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
 
-Totals: Done 616, Ongoing 4, Open 1778, Partial 1921.
+Totals: Done 619, Ongoing 4, Open 1773, Partial 1923.
 
-By level: Designed 1778, Partially implemented 1925, Functional 242, Tested 374.
+By level: Designed 1773, Partially implemented 1927, Functional 242, Tested 377.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -5025,21 +5025,21 @@ By level: Designed 1778, Partially implemented 1925, Functional 242, Tested 374.
 | NOPLOT | 12. Parents can change occupations | Partial | Partially implemented | A grown villager's trade can change: an heir takes up the family bakery or forge, a struggling farmer the empty shop, and what they kept before stands vacant in turn. Retiring and settling down are not yet (TestTradesChangeHands) |
 | NOPLOT | 13. Family homes can change | Partial | Partially implemented | A family moves out of a crowded house into one of its own, or one let to it, and your own family does too while you're a child, played out with goodbyes and new neighbours (TestYourFamilyMoves, TestHouseholdsChange). Moving for work, marriage, money or politics, and moving to another settlement, not yet |
 | | **VOLUME III — FICTIONAL KIDNAPPING, CAPTIVITY AND DISAPPEARANCES** | | | |
-| NOPLOT | 14. Childhood crime must connect to the actual world | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| NOPLOT | 15. Persistent identity during captivity | Open | Designed |  |
-| NOPLOT | 16. Different possible outcomes | Open | Designed |  |
-| NOPLOT | 17. Captors are independent individuals | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
+| NOPLOT | 14. Childhood crime must connect to the actual world | Partial | Partially implemented | A child can be taken only by a real person in real straits: grown, hard by nature, poor a whole year, childless, with a house to keep a child out of sight, and only a child of three to twelve out alone from a family with coin; even then a small chance on any day. Nothing graphic, no sexual harm, no methods described; it can happen to you as to any child (TestAChildTaken, TestYouCanBeTaken) |
+| NOPLOT | 15. Persistent identity during captivity | Done | Tested | A child held stays the same person: name, parents, age, memories and potential unchanged; only where they are and who keeps them changes (TestAChildTaken, TestYouCanBeTaken) |
+| NOPLOT | 16. Different possible outcomes | Partial | Partially implemented | Outcomes aren't settled: found by the warden searching (the taker to the cells), coin paid by a family that has it, the taker relenting and letting them go, or taken away from the valley and raised far off, missing to the family; you can slip out while your taker sleeps. Rescue by relatives or travellers, not yet (TestAChildTaken, TestYouCanBeTaken) |
+| NOPLOT | 17. Captors are independent individuals | Partial | Partially implemented | The taker is a villager with their own life and traits: harder ones hold on, softer ones may relent, any of them may be caught and gaoled (TestAChildTaken, TestYouCanBeTaken) |
 | NOPLOT | 18. Being raised by different people | Open | Designed |  |
-| NOPLOT | 19. The original family continues existing | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| NOPLOT | 19. The original family continues existing | Partial | Partially implemented | The family misses the child by nightfall, grieves, raises the alarm and the warden searches; they pay if they can. Searching themselves and hoping on after a child is taken away, not yet (TestAChildTaken, TestYouCanBeTaken) |
 | NOPLOT | 20. Missing children are not automatically confirmed dead | Partial | Partially implemented | Missing, taken for dead after seven years without word, and dead are kept apart: the spouse stays married while there's hope, and the family's belief differs from the truth, which SIN alone sees (/missing). Different people knowing different things isn't kept per person yet (TestMissingPeople) |
-| NOPLOT | 21. Discovering biological origins later | Open | Designed |  |
+| NOPLOT | 21. Discovering biological origins later | Partial | Partially implemented | Raised by others, from about eight you can ask where you came from, and only those who really know can tell you: your birth mother or father, whoever took you in (unless you were left at the chapel door unseen), your birth family's kin; anyone else can't (TestAskingWhereYouCameFrom). Letters, records and heirlooms, not yet |
 | NOPLOT | 22. Reunion after decades | Open | Designed |  |
-| NOPLOT | 23. Crime rarity | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| NOPLOT | 23. Crime rarity | Done | Tested | Taking a child needs a hard, desperate, childless person with a place to hide them and a child out alone from a family with coin, then a small daily chance; a decent person in the same straits never does (TestAChildTaken) |
 | | **VOLUME IV — RESCUE, ADOPTION AND ALTERNATIVE UPBRINGINGS** | | | |
 | NOPLOT | 24. Discovering an abandoned or lost child | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
 | NOPLOT | 25. Rescue must involve actual care | Open | Designed |  |
 | NOPLOT | 26. Temporary guardianship | Partial | Partially implemented | Children of parents away on an expedition are minded by kin or a trusted household and go home when a parent does, never made permanent while a parent lives (TestParentsOnExpeditions) |
-| NOPLOT | 27. Permanent adoption | Open | Designed |  |
+| NOPLOT | 27. Permanent adoption | Partial | Partially implemented | A child taken in has a guardian kept apart from their birth parents, lives in the household, is cared for there, asks their leave as a child would, and inherits from a guardian with no spouse or children of their own (TestWardsInherit, TestYouCanBeOrphaned). A formal adoption distinct from guardianship, not yet |
 | NOPLOT | 28. Adoption by different households | Partial | Partially implemented | Children are taken in by real existing households: grandparents, kin, a farming or trade household willing to, or the chapel as a religious house that takes foundlings. Never a household made for the purpose (TestYouCanBeOrphaned, TestAChildGivenUp) |
 | NOPLOT | 29. Adoption across cultures and races | Open | Designed |  |
 | NOPLOT | 30. Genuine adoptive attachment | Open | Designed |  |
@@ -5097,7 +5097,7 @@ By level: Designed 1778, Partially implemented 1925, Functional 242, Tested 374.
 | NOPLOT | 77. Dynamic caregiving responsibility | Open | Designed |  |
 | NOPLOT | 78. Orphaned does not mean invisible | Done | Tested | An orphaned child stays in the world wherever they are: their home, needs and identity carry on, whether or not anyone takes them in (TestYouCanBeOrphaned, TestChildrenAreTakenIn) |
 | NOPLOT | 79. No mandatory family questline | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
-| NOPLOT | 80. Knowledge boundaries | Open | Designed |  |
+| NOPLOT | 80. Knowledge boundaries | Partial | Partially implemented | You don't know why you were raised by others until someone who knows tells you; what each person can tell you depends on what they really know (TestAskingWhereYouCameFrom). SIN sees the truth (/missing). The chronicle still names it |
 | NOPLOT | 81. All childhood rules apply to NPCs | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
 | NOPLOT | 82. Preserve one normal timescale | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
 | | **VOLUME X — EMERGENT EVENTS, NOT RANDOM STORY GENERATION** | | | |
@@ -5117,13 +5117,13 @@ By level: Designed 1778, Partially implemented 1925, Functional 242, Tested 374.
 | NOPLOT | 94. Missing-person directory | Partial | Partially implemented | SIN /missing lists everyone missing or taken for dead, what their families believe and the truth, and every child raised by a guardian or minded while parents are away. Displaced families and separated relatives aren't kept yet |
 | NOPLOT | 95. Current dependency inspection | Open | Designed |  |
 | NOPLOT | 96. Observe an entire upbringing | Open | Designed |  |
-| NOPLOT | 97. Childhood statistics | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| NOPLOT | 97. Childhood statistics | Partial | Partially implemented | SIN /childhood and the long-run measurement (EW_STABILITY) count, from the people themselves, with the seed and the period: births, deaths in infancy and childhood, orphaned children and any left alone, children raised by a guardian (orphaned or given up), minded while parents are away, held, schooling, households, family lines, marriages parted, people missing. Reunions and naturally occurring versus forced scenarios aren't told apart yet |
 | | **VOLUME XIII — MANDATORY VALIDATION** | | | |
 | NOPLOT | 98. Ordinary childhood test | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
 | NOPLOT | 99. Single-parent test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
 | NOPLOT | 100. Orphanhood test | Done | Tested | A child whose parents both die stays in the world: taken in by kin when there are kin, by a willing household when there's one, and left waiting when nobody will (TestYouCanBeOrphaned, TestChildrenAreTakenIn) |
 | NOPLOT | 101. Adoption test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
-| NOPLOT | 102. Fictional captivity test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
+| NOPLOT | 102. Fictional captivity test | Done | Tested | A controlled scenario: the same circumstances with a decent person never lead to a taking; with a hard one the child is taken, stays themselves, the family misses them, and the outcome follows from the world; you can be taken, held at the door, and slip out while the taker sleeps (TestAChildTaken, TestYouCanBeTaken) |
 | NOPLOT | 103. Failed rescue test | Done | Tested | With no kin and nobody willing, nobody takes the child in and nobody new appears (TestYouCanBeOrphaned) |
 | NOPLOT | 104. Biological vulnerability test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
 | NOPLOT | 105. Reunion test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
@@ -5151,4 +5151,4 @@ By level: Designed 1778, Partially implemented 1925, Functional 242, Tested 374.
 | CHAT-8 | Permanent world setting restriction, strict medieval fantasy: no industrial, modern, steampunk or futuristic age however many years pass; no electrical technology, firearms, engines, vehicles, electronics; lightning stays magic; magic never disguises modern technology; applies to generation, NPC research, history and all future content | Done | Tested | Permanent constraint, enforced by TestStaysMedieval; recorded in GAME_DESIGN.md |
 | CHAT-9 | The hero creation screen had no button to begin and text stacked on top of each other: fix it | Done | Tested | The list scrolls inside its panel and the Begin button is pinned on screen (TestCreateScreenFits); the hero screen itself is being replaced by a real birth (BIRTH §1) |
 | CHAT-10 | A button to check for a new version that updates the game automatically from the public GitHub | Done | Tested | Title screen: Check for updates asks the public release page, downloads a newer build, checks it, swaps it in and restarts; saves carry over (TestCheckForUpdates) |
-| CHAT-11 | Anything that can happen in life should have a chance of happening, at any age: parents abandoning you at birth, being kidnapped as a child, parents dying (agreed: never sexual harm of a child, in any form) | Partial | Partially implemented | All as real chances, never rolled from a list. Parents die of illness, age, accidents and journeys; a parent can go missing and come home years later, or be taken for dead; a marriage can end; a mother alone at the end of her means may give up her baby to a household or the chapel; you or any child left with nobody is taken in by someone real if anyone will, or waits. Not yet: a child taken by a real character, war and disaster separating families. Sexual harm of a child is excluded, as agreed; all child harm stays non-graphic (NO PREDETERMINED LIFE §14) |
+| CHAT-11 | Anything that can happen in life should have a chance of happening, at any age: parents abandoning you at birth, being kidnapped as a child, parents dying (agreed: never sexual harm of a child, in any form) | Partial | Partially implemented | All as real chances, never rolled from a list. Parents die of illness, age, accidents and journeys; a parent can go missing and come home years later, or be taken for dead; a marriage can end; a mother alone at the end of her means may give up her baby to a household or the chapel; you or any child left with nobody is taken in by someone real if anyone will, or waits; a hard, desperate person may take a child (you too), with outcomes from rescue to ransom to being raised far away. Not yet: war and disaster separating families. Sexual harm of a child is excluded, as agreed; all child harm stays non-graphic (NO PREDETERMINED LIFE §14) |

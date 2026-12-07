@@ -14,6 +14,8 @@ type FamilyCensus struct {
 	Schooled, SchoolAge               int // children of five and over with lessons behind them
 	Households, Lines                 int // homes with people in them; surnames still living
 	Adults, Awake                     int
+	TakenIn, GivenUp, Minded          int // children raised by a guardian (orphaned / given up), or minded while parents are away
+	Missing, Held, Parted             int // people missing; children held; marriages that ended
 }
 
 func (w *World) familyCensus(since int) FamilyCensus {
@@ -47,6 +49,13 @@ func (w *World) familyCensus(since int) FamilyCensus {
 			died(n.Born, n.DeathDay, raceOf(a))
 			continue
 		}
+		if n.Missing != nil {
+			c.Missing++
+		}
+		if n.Held != nil {
+			c.Held++
+		}
+		c.Parted += len(n.Former) // counted from both sides; halved below
 		if a.Removed {
 			continue // gone away, not dead
 		}
@@ -65,6 +74,15 @@ func (w *World) familyCensus(since int) FamilyCensus {
 			continue
 		}
 		c.Children++
+		switch {
+		case n.Guardian != 0 && w.livingParent(a):
+			c.GivenUp++
+		case n.Guardian != 0:
+			c.TakenIn++
+		}
+		if n.MindedBy != 0 {
+			c.Minded++
+		}
 		if age < 2 {
 			c.Babies++
 		}
@@ -96,6 +114,7 @@ func (w *World) familyCensus(since int) FamilyCensus {
 			c.AloneOrphans++
 		}
 	}
+	c.Parted /= 2
 	c.Households = len(homes)
 	c.Lines = len(lines)
 	return c
@@ -106,6 +125,6 @@ func (c FamilyCensus) String() string {
 	if c.SchoolAge > 0 {
 		school = 100 * float64(c.Schooled) / float64(c.SchoolAge)
 	}
-	return fmt.Sprintf("families: births %d, died in infancy %d, in childhood %d; children %d (babies %d, orphaned %d, %d with no grown person at home), schooled %.0f%% of %d, households %d, family lines %d, awake %d of %d grown",
-		c.Births, c.InfantDeaths, c.ChildDeaths, c.Children, c.Babies, c.Orphans, c.AloneOrphans, school, c.SchoolAge, c.Households, c.Lines, c.Awake, c.Adults)
+	return fmt.Sprintf("families: births %d, died in infancy %d, in childhood %d; children %d (babies %d, orphaned %d, %d with no grown person at home; raised by a guardian %d orphaned + %d given up; minded %d; held %d), schooled %.0f%% of %d, households %d, family lines %d, marriages parted %d, missing %d, awake %d of %d grown",
+		c.Births, c.InfantDeaths, c.ChildDeaths, c.Children, c.Babies, c.Orphans, c.AloneOrphans, c.TakenIn, c.GivenUp, c.Minded, c.Held, school, c.SchoolAge, c.Households, c.Lines, c.Parted, c.Missing, c.Awake, c.Adults)
 }

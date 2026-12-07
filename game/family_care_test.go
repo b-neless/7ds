@@ -380,3 +380,41 @@ func TestYouCanBeOrphaned(t *testing.T) {
 		t.Fatal("the guardian lost in a load")
 	}
 }
+
+// A ward inherits (NO PREDETERMINED LIFE §27): a woman with no husband or
+// children of her own who took in a child leaves her house to that child.
+func TestWardsInherit(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	var owner *Actor
+	var house *Building
+	for _, b := range w.Buildings {
+		if isDwelling(b) && len(b.Residents) > 0 && b.Residents[0].NPC != nil && !isChild(b.Residents[0]) {
+			owner, house = b.Residents[0], b
+			house.Owner = owner // her own house
+			break
+		}
+	}
+	if owner == nil {
+		t.Fatal("nobody grown living in a house")
+	}
+	if sp := w.actorByID(owner.NPC.Spouse); sp != nil {
+		sp.NPC.Spouse = 0
+	}
+	owner.NPC.Spouse, owner.NPC.Children = 0, nil
+	var ward *Actor
+	for _, a := range w.Actors {
+		if a.NPC != nil && isChild(a) && !a.NPC.Dead {
+			ward = a
+			break
+		}
+	}
+	if ward == nil {
+		t.Fatal("no child")
+	}
+	ward.NPC.Guardian = owner.ID
+	w.Inherit(owner, house)
+	if house.Owner != ward {
+		t.Fatalf("the house went to %v, not the child she raised", house.Owner)
+	}
+}

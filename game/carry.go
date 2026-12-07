@@ -483,6 +483,19 @@ func (w *World) Inherit(dead *Actor, b *Building) {
 			}
 		}
 	}
+	if heir == nil {
+		// a child they took in and raised inherits as their own would
+		// (NO PREDETERMINED LIFE §27); their birth family stays theirs too
+		for _, a := range w.Actors {
+			if a.NPC != nil && a.NPC.Guardian == dead.ID && !a.Removed && !a.NPC.Dead {
+				heir = a
+				break
+			}
+		}
+		if p := w.Player; heir == nil && p != nil && p.P != nil && p.P.Guardian == dead.ID {
+			heir = p
+		}
+	}
 	b.Owner = heir
 	if heir != nil {
 		heir.Coins += dead.Coins

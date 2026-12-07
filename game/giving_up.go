@@ -93,6 +93,8 @@ func (w *World) giveUp(mother, c, taker *Actor) {
 	r := taker.NPC.R(c.ID)
 	r.Family, r.Aff, r.Fam = true, 50, 60
 	if c.P != nil {
+		c.P.Origin = "given up"
+		c.P.OriginAnon = taker.NPC.Role == RolePriest // left at the door: nobody saw whose
 		w.takeInPlayer(taker)
 		w.ChronicleKind(HPlayer, 1, fmt.Sprintf("%s, at the end of her means, left her baby at %s; %s took them in.", mother.Name, where, taker.Name), mother.ID, taker.ID, c.ID)
 		return
