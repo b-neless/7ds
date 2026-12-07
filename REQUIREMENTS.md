@@ -6,9 +6,9 @@ Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in t
 
 Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
 
-Totals: Done 489, Ongoing 4, Open 2113, Partial 1600.
+Totals: Done 501, Ongoing 4, Open 2105, Partial 1596.
 
-By level: Designed 2113, Partially implemented 1604, Functional 184, Tested 305.
+By level: Designed 2105, Partially implemented 1600, Functional 185, Tested 316.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -4809,7 +4809,7 @@ By level: Designed 2113, Partially implemented 1604, Functional 184, Tested 305.
 | BIRTH | 86. Learning names | Done | Tested | Names are learnt by hearing them (TestABabyLearnsByHearing) |
 | BIRTH | 87. Babbling | Done | Functional | Babbling, which parents answer |
 | BIRTH | 88. Early words | Done | Functional | First words from what has been heard most (firstWords) |
-| BIRTH | 89. Gradual natural conversation | Partial | Partially implemented | Conversation opens when understanding allows; there is no simpler child dialogue in between |
+| BIRTH | 89. Gradual natural conversation | Done | Tested | Before a child can hold a conversation, talking to someone offers what they can do: say their words, hold up their arms to a carer to be picked up, or wriggle down. Conversation opens when understanding allows (littleTalk; TestAGrowingBody) |
 | BIRTH | 90. Multilingual childhood | Partial | Partially implemented | Only the common tongue is learnt by hearing so far |
 | BIRTH | 91. Language reflects individual experience | Done | Functional | The words you know are the ones you heard (Practice heard:) |
 | BIRTH | 92. Reading and writing are learned skills | Done | Tested | Reading and journals need letters learnt at lessons, about twenty-five mornings (TestLettersAreLearned) |
@@ -4823,20 +4823,20 @@ By level: Designed 2113, Partially implemented 1604, Functional 184, Tested 305.
 | BIRTH | 99. Knowledge and UI boundaries | Partial | Partially implemented | Names, map and magic are bounded by what you know; codex and bestiary are not yet checked |
 | BIRTH | 100. SIN knowledge remains separate | Done | Functional | SIN keeps its full view, apart from ordinary play |
 | | **VOLUME XI — CHILDHOOD MUST BE ENJOYABLE** | | | |
-| BIRTH | 101. Childhood is not a waiting room | Partial | Partially implemented | Infant actions, then the existing childhood lessons, play and chores; toys and much of early childhood are still to come |
+| BIRTH | 101. Childhood is not a waiting room | Partial | Partially implemented | Baby actions, then toys, parents offering to play, outings, birthdays, and the existing lessons, play and chores. Sibling play and many later activities are still to come |
 | BIRTH | 102. Toddler exploration | Partial | Partially implemented | Toddlers crawl and toddle about and see more; no toddler-specific things to get into |
-| BIRTH | 103. Childhood toys | Open | Designed | Not yet |
-| BIRTH | 104. Playing with parents | Partial | Partially implemented | Parents answer babbling; no games with parents yet |
+| BIRTH | 103. Childhood toys | Done | Tested | Rag doll, spinning top, woven ball and little cart, alongside the carved wooden animals friends whittle. Each is made at a bench, bought from Oswin, given by a parent for a birthday, or inherited with a house. Played with, they leave a memory (family_time.go; TestFamilyTime) |
+| BIRTH | 104. Playing with parents | Done | Tested | A parent with time free sometimes offers catch, a story, a song, a look at an animal close by, hide and seek, drawing, a walk round the garden, or letters. The child says yes by talking to them, or lets it pass. Saying yes gives twenty real minutes together; a baby is sung to or told stories in arms (TestFamilyTime) |
 | BIRTH | 105. Playing with siblings | Partial | Partially implemented | Play with other children (PlayWith) includes siblings; nothing sibling-specific |
 | BIRTH | 106. Making childhood friends | Partial | Partially implemented | Friends from lessons and play (lessonFriends, PlayWith) |
-| BIRTH | 107. Family outings | Open | Designed | Not yet |
-| BIRTH | 108. Going fishing with a parent | Open | Designed | Not yet |
-| BIRTH | 109. Visiting a parent's workplace | Partial | Partially implemented | A parent at work may bring the baby along; nothing more yet |
+| BIRTH | 107. Family outings | Done | Tested | On rest days a parent may take the child fishing, round the market, for a walk on the meadow, to the grandparents, or to watch a tournament. They walk there and back, a little one carried and an older one waiting for. A child who will not come gets the outing called off (outing.go; TestFamilyOuting) |
+| BIRTH | 108. Going fishing with a parent | Done | Tested | Needs a rod in the house. The parent walks to a real bank and fishes the real water, and a child old enough is lent a rod to try and hands it back. Fishing becomes a hobby and a memory (TestFamilyOuting) |
+| BIRTH | 109. Visiting a parent's workplace | Partial | Partially implemented | A parent at work may take the baby along, and outings go to the market. Watching a parent work is not yet its own activity |
 | BIRTH | 110. Learning practical skills | Partial | Partially implemented | Existing childhood chores; not taught by parents yet |
 | BIRTH | 111. Developing preferences | Partial | Partially implemented | What a child spends time on grows into hobbies (hobby) |
-| BIRTH | 112. Birthdays | Partial | Partially implemented | Birthdays pass on the calendar; nothing is held for them yet |
+| BIRTH | 112. Birthdays | Done | Tested | Your birthday comes on the calendar. Parents wish you well, give a toy of their own or one bought from the shelf if they can afford it, and share something sweet if the larder has it. Friends wish you well and the notice board says so. Age changes regardless (TestFamilyTime) |
 | BIRTH | 113. Household conversations | Partial | Partially implemented | Household talk goes on around you and is heard as words or sounds (hearingTick) |
-| BIRTH | 114. Bedtime routines | Partial | Partially implemented | Babies are put down in the cradle at bedtime; no stories or songs |
+| BIRTH | 114. Bedtime routines | Done | Functional | Putting a little one down, each household has its own way: a lullaby, a story, a plain goodnight, or tucking in and checking the shutters. A baby hears the words |
 | | **VOLUME XII — FAMILY STRUCTURE AND PERSONAL RELATIONSHIPS** | | | |
 | BIRTH | 115. Actual extended families | Partial | Partially implemented | Grandparents and kin are real people through the family records |
 | BIRTH | 116. Older siblings already have lives | Done | Functional | Older siblings are villagers with their own lives |
@@ -4854,7 +4854,7 @@ By level: Designed 2113, Partially implemented 1604, Functional 184, Tested 305.
 | BIRTH | 127. Teachers possess actual knowledge | Partial | Partially implemented | The teacher teaches tongues she knows |
 | BIRTH | 128. Apprenticeships | Partial | Partially implemented | Existing apprenticeships and guild terms (LEGACY) |
 | BIRTH | 129. Asking for permission | Open | Designed | Not yet |
-| BIRTH | 130. Gradual autonomy | Partial | Partially implemented | What you can do comes with age; parents fetch a child out after dark; routines are kept to what you can do (TestABabysTime) |
+| BIRTH | 130. Gradual autonomy | Done | Tested | A growing body does only what it is old enough for, refused where it is tried: fighting, jumping, running, swimming the deep river, riding, climbing, building, opening heavy lids, whistling for a horse. Time-menu routines too (TestAGrowingBody, TestABabysTime) |
 | BIRTH | 131. Teenage ambitions | Open | Designed | Not yet |
 | BIRTH | 132. Independence is not a reset | Done | Functional | One continuous life: growing up keeps everything |
 | | **VOLUME XIV — MAGICAL POTENTIAL MUST BE DISCOVERED** | | | |
@@ -4889,7 +4889,7 @@ By level: Designed 2113, Partially implemented 1604, Functional 184, Tested 305.
 | BIRTH | 159. Developmental unlock feedback | Done | Functional | A note when you first sit, crawl, stand, walk or speak |
 | BIRTH | 160. Gradual interface expansion | Partial | Partially implemented | The adult interface returns when you can use it; not yet piece by piece |
 | BIRTH | 161. Discoverable controls | Done | Functional | The baby guide (U) lists what you can do now |
-| BIRTH | 162. No hidden adult powers | Done | Tested | No hidden adult powers: every adult action asks can() (TestABabyCantDoWhatAGrownUpCan) |
+| BIRTH | 162. No hidden adult powers | Done | Tested | No hidden adult powers: every adult action asks can(), from infancy through childhood (TestABabyCantDoWhatAGrownUpCan, TestAGrowingBody) |
 | | **VOLUME XVII — VISUAL DEVELOPMENT AND ANIMATIONS** | | | |
 | BIRTH | 163. Distinct infant sprites | Done | Functional | Swaddled newborn, sitter and crawler figures (baby_art.go) |
 | BIRTH | 164. Distinct toddler sprites | Done | Functional | Toddler proportions |
@@ -4912,10 +4912,10 @@ By level: Designed 2113, Partially implemented 1604, Functional 184, Tested 305.
 | BIRTH | 180. Fair protection without plot armour | Done | Functional | A baby left without food weakens; there is no protection beyond real care |
 | | **VOLUME XIX — MEMORIES, ATTACHMENT AND HUMANISM** | | | |
 | BIRTH | 181. Attachment develops through care | Done | Functional | Familiarity grows through care |
-| BIRTH | 182. Early memory limitations | Partial | Partially implemented | Babies do not keep journals; early memories are not yet faded |
-| BIRTH | 183. Parents remember more than the baby | Done | Functional | Parents remember milestones they saw |
+| BIRTH | 182. Early memory limitations | Done | Tested | Childhood memories are kept in the journal. Those from before about three survive only as a feeling (TestFamilyTime) |
+| BIRTH | 183. Parents remember more than the baby | Done | Functional | Parents remember milestones, games, outings and assessments they shared |
 | BIRTH | 184. Family stories | Open | Designed | Not yet |
-| BIRTH | 185. Childhood sentimental possessions | Open | Designed | Not yet |
+| BIRTH | 185. Childhood sentimental possessions | Partial | Partially implemented | Toys given and kept stay with you as ordinary belongings. Nothing yet marks them as keepsakes |
 | BIRTH | 186. Remembering childhood friends | Partial | Partially implemented | Childhood friends are ordinary friendships |
 | BIRTH | 187. Returning to childhood locations | Open | Designed | Not yet |
 | BIRTH | 188. Becoming a parent later | Partial | Partially implemented | A grown life can marry and have children in the existing ways |
@@ -4961,13 +4961,13 @@ By level: Designed 2113, Partially implemented 1604, Functional 184, Tested 305.
 | BIRTH | 224. Caregiver transfer test | Partial | Partially implemented | Handovers run in TestBabiesAreCaredFor; no test on its own |
 | BIRTH | 225. Work and parenting test | Open | Designed | Not yet |
 | BIRTH | 226. Distant parenting test | Partial | Partially implemented | A villager's baby has care (TestBabiesAreCaredFor); distant care untested |
-| BIRTH | 227. Physical progression test | Open | Designed | Not yet |
+| BIRTH | 227. Physical progression test | Done | Tested | TestAGrowingBody |
 | BIRTH | 228. Language development test | Done | Tested | TestABabyLearnsByHearing |
 | BIRTH | 229. Schooling test | Open | Designed | Not yet |
-| BIRTH | 230. Family outing test | Open | Designed | Not yet |
+| BIRTH | 230. Family outing test | Done | Tested | TestFamilyOuting |
 | BIRTH | 231. Travelling prodigy family test | Open | Designed | Not yet |
-| BIRTH | 232. Ordinary happy childhood test | Open | Designed | Not yet |
-| BIRTH | 233. Family memories test | Open | Designed | Not yet |
+| BIRTH | 232. Ordinary happy childhood test | Partial | Partially implemented | Toys, play with parents, birthdays and outings are tested (TestFamilyTime, TestFamilyOuting). A whole childhood is not yet run end to end |
+| BIRTH | 233. Family memories test | Done | Tested | TestFamilyTime, TestFamilyOuting |
 | BIRTH | 234. Death and new-life test | Done | Tested | TestAnotherLifeIsABirth |
 | BIRTH | 235. Save and load test | Done | Tested | TestABabyLearnsByHearing |
 | BIRTH | 236. Long-term population test | Open | Designed | Not yet |
@@ -4976,7 +4976,7 @@ By level: Designed 2113, Partially implemented 1604, Functional 184, Tested 305.
 | | **VOLUME XXIV — EXAMPLES OF THE INTENDED GAMEPLAY EXPERIENCE** | | | |
 | BIRTH | 239. An ordinary village birth | Partial | Partially implemented | The birth itself works this way; the childhood after it is partial |
 | BIRTH | 240. A travelling merchant's child | Open | Designed | Not yet |
-| BIRTH | 241. A loving ordinary household | Partial | Partially implemented | Infancy in a caring household works; later childhood is partial |
+| BIRTH | 241. A loving ordinary household | Partial | Partially implemented | A caring household plays, celebrates and goes out together. Later childhood is partial |
 | BIRTH | 242. A magical ambition | Partial | Partially implemented | Magic can be found by assessment; parents with ambitions are not yet simulated |
 | BIRTH | 243. An isolated childhood | Open | Designed | Not yet |
 | BIRTH | 244. Childhood friends growing older | Open | Designed | Not yet |

@@ -593,7 +593,10 @@ type World struct {
 	Care           map[int]*InfantCare // every little one's needs and carers (infancy.go)
 	CareXP         map[int]float64     // how practised each carer is
 	LyingIn        map[int]int         // mothers resting after a birth, until the day
-	heard          map[int]string      // the last line each person said near a baby (infant_play.go)
+	Outing         *Outing             // a family outing under way today (outing.go)
+	youngNoteT     int                 // the last refusal of a young body (lifestage.go)
+	youngNoteMsg   string
+	heard          map[int]string // the last line each person said near a baby (infant_play.go)
 	tspots         map[string][]pt
 	DayOffset      int // calendar day the game started on
 	History        []*HistEntry

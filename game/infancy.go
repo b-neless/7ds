@@ -801,6 +801,10 @@ func (w *World) planHandOn(x, c *Actor, blk ActKind) *Activity {
 				goTo(cr.Map, cr.X, cr.Y+14),
 				fxS(func(w *World, x *Actor) bool {
 					w.layDown(x, c)
+					x.Say(w.bedtimeWords(x, c), 4) // each household its own way (family_time.go)
+					if c == w.Player {
+						w.hearLine(c, x, "Goodnight, little one. Sleep now.", 1)
+					}
 					return true
 				}))
 		}

@@ -221,6 +221,8 @@ func pickAmbition(w *World, r Role) string {
 func (w *World) lifeDay() {
 	today := w.dayIndex()
 	defer w.readyForBaby() // a cradle made for a baby on the way (cradle.go)
+	defer w.toysInStore()  // a few toys on Oswin's shelf (family_time.go)
+	defer w.outingPlan()   // a rest-day outing, perhaps (outing.go)
 	defer w.babyLooksDay() // little ones drawn as the age they are (lifestage.go)
 	var alive []*Actor
 	for _, a := range w.Actors {
@@ -275,6 +277,7 @@ func (w *World) lifeDay() {
 		if bornInWorld(p) {
 			p.P.Age = w.ageYears(p) // from the calendar, never a counter of its own
 			w.developDay()
+			w.playerBirthday() // family_time.go
 		} else {
 			p.P.Age += 1.0 / DaysPerYear
 		}

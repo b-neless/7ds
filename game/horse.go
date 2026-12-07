@@ -191,6 +191,9 @@ func (w *World) myHorse() *Actor {
 
 // Mount and Dismount.
 func (w *World) Mount(p, h *Actor) string {
+	if !w.can(p, CapRide) {
+		return "You can't get up there on your own yet. A grown-up would have to lift you."
+	}
 	if p.Hauling != nil || p.CarryingActor != nil || p.Swimming || p.InBoat != nil || p.Pushing != nil {
 		return "You can't climb up with your hands full."
 	}

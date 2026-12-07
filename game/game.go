@@ -440,9 +440,11 @@ func (w *World) Step(dt float64) {
 		w.pilgrimTick()
 		w.cuddleTick()
 		w.careTick() // little ones' needs, crying and who comes (infancy.go)
+		w.outingTick()
 		w.hearingTick()
 		if int(w.Clock)%10 == 0 {
 			w.minderCheck()
+			w.offerTick() // a parent's offer to play (family_time.go)
 		}
 		w.hawkMinute()
 		if int(w.Clock)%60 == 0 {
@@ -582,6 +584,9 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		g.updateInfant(dt, modal) // a baby's own actions (infant_play.go)
 		return
 	}
+	if !modal {
+		g.youngLimits(a) // what a growing body can't do yet (lifestage.go)
+	}
 	w.applyKnockback(a, dt)
 	w.spentTick(a, dt)
 	g.presence = w.presenceDrain(a, dt)
@@ -689,7 +694,7 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		mx, my = veer(a.P, g.Time, mx, my)
 		w.stumble(a, dt)
 		speed := a.Speed
-		running := in.Held(e.ARun) && a.St > 1 && !a.P.Sneaking
+		running := in.Held(e.ARun) && a.St > 1 && !a.P.Sneaking && w.can(a, CapRun)
 		if running {
 			speed *= 1.6
 			a.St = math.Max(0, a.St-dt*14*stickEase(a))
@@ -933,6 +938,10 @@ func (w *World) movePlayer(a *Actor, dx, dy float64) {
 					if !free {
 						return false
 					}
+					if t == TDeep && !w.can(a, CapSwim) {
+						w.youngNote(a, "The water's too deep for you. You've not learnt to swim.")
+						return false
+					}
 					continue
 				}
 				if !t.Walkable() {
@@ -1098,6 +1107,10 @@ func (g *Game) doInteract(it *Interactable) {
 	case "sleep":
 		g.UI.open(&SleepMenu{Bed: o})
 	case "container":
+		if !w.can(a, CapOpen) {
+			w.Toast("You tug at the lid. It's too heavy for you yet.", 0xe0d0c0)
+			break
+		}
 		g.UI.open(&ContainerMenu{Obj: o})
 	case "notices":
 		g.UI.open(&NoticeMenu{})
@@ -1177,8 +1190,11 @@ func (g *Game) UseItem(id ItemID) {
 	case id == ITreasureMap:
 		w.Toast(w.ReadTreasureMap(a), 0xf0e0b0)
 		return
-	case id == ICarving:
+	case id == ICarving && !w.isMinor(a):
 		w.Toast(w.LookAtKeepsakes(a), 0xf0e0c0)
+		return
+	case isToy(id):
+		w.Toast(w.PlayWithToy(a, id), 0xf0e0c0) // family_time.go
 		return
 	case id == IGauntlet:
 		if a.P.Hawk == nil || a.P.Hawk.Gone != "" {

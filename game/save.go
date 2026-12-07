@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"sort"
 	"time"
 )
 
@@ -130,6 +131,7 @@ type SaveData struct {
 	Care                        map[int]*InfantCare    `json:",omitempty"` // infancy.go
 	CareXP                      map[int]float64        `json:",omitempty"`
 	LyingIn                     map[int]int            `json:",omitempty"`
+	Outing                      *Outing                `json:",omitempty"` // outing.go
 	Horses                      []HorseSave            `json:",omitempty"`
 	Pets                        []PetSave              `json:",omitempty"`
 	Cases                       []*Case                `json:",omitempty"`
@@ -320,6 +322,11 @@ func (g *Game) buildSave() (*SaveData, error) {
 	for c, v := range w.Muck {
 		sd.Muck = append(sd.Muck, MuckSave{X: c[0], Y: c[1], N: v})
 	}
+	// in a fixed order, so the same world always saves the same file
+	sort.Slice(sd.Muck, func(i, j int) bool {
+		a, b := sd.Muck[i], sd.Muck[j]
+		return a.Y < b.Y || a.Y == b.Y && a.X < b.X
+	})
 	sd.Carts, sd.CartsSaved = w.saveCarts(), true
 	sd.Plots = w.savePlots()
 	sd.Ceremonies = w.Ceremonies
@@ -369,6 +376,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	}
 	sd.Furniture = w.saveFurniture()
 	sd.Care, sd.CareXP, sd.LyingIn = w.Care, w.CareXP, w.LyingIn
+	sd.Outing = w.Outing
 	sd.RelicState = w.Relics
 	for _, rl := range w.Relics {
 		if rl.Found {
@@ -712,6 +720,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 	}
 	w.loadFurniture(sd.Furniture, p)
 	w.Care, w.CareXP, w.LyingIn = sd.Care, sd.CareXP, sd.LyingIn
+	w.Outing = sd.Outing // the parent picks it up again where it was
 	w.loadHorses(sd.Horses)
 	if sd.PetsSaved {
 		w.loadPets(sd.Pets)

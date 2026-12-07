@@ -116,6 +116,7 @@ type PlayerData struct {
 	FedMorning, FedEvening, CurfewDay               int                    `json:",omitempty"`
 	SchoolDay, TruantDay                            int                    `json:",omitempty"`
 	Hobbies                                         map[string]float64     `json:",omitempty"` // what a child spends their time on
+	Offer                                           *FamilyOffer           `json:",omitempty"` // a parent's offer to play, waiting on an answer (family_time.go)
 	Savings                                         int                    `json:",omitempty"` // put by by your parents
 	Ambition                                        string                 `json:",omitempty"` // what you want from life, once grown
 	Stakes                                          []int                  `json:",omitempty"` // trade runs come back, to be paid out

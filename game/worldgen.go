@@ -535,7 +535,7 @@ func (w *World) furnishStore(m *Map, b *Building) {
 	w.container(m, OCrate, 65, 32, PaintCrate(), map[ItemID]int{IIronOre: 2})
 	w.container(m, OPantry, 69, 31, PaintBarrel(false), map[ItemID]int{IApple: 4, IBread: 1})
 	w.wallLamp(m, 70, 28)
-	for id, n := range map[ItemID]int{IApple: 10, ICarrot: 6, ISeeds: 10, ISeedPumpkin: 4, ISeedStrawberry: 4, ISeedBean: 6, ITorch: 6, IPotion: 2, IFlowers: 3, IFlour: 4, IMilk: 4, IHoney: 2, IBook: 2, IRing: 1, IStaff: 1, IBedroll: 1, IRodHazel: 2, IHooks: 4, IKeepnet: 1, ILandingNet: 1, IBirdSeed: 8, IEmptyFlask: 3, INeedle: 2, IFleece: 2, ICookingPot: 1, IJournal: 2, IArrow: 30} {
+	for id, n := range map[ItemID]int{IApple: 10, ICarrot: 6, ISeeds: 10, ISeedPumpkin: 4, ISeedStrawberry: 4, ISeedBean: 6, ITorch: 6, IPotion: 2, IFlowers: 3, IFlour: 4, IMilk: 4, IHoney: 2, IBook: 2, IRing: 1, IStaff: 1, IBedroll: 1, IRodHazel: 2, IHooks: 4, IKeepnet: 1, ILandingNet: 1, IBirdSeed: 8, IEmptyFlask: 3, INeedle: 2, IFleece: 2, ICookingPot: 1, IJournal: 2, IArrow: 30, IRagDoll: 1, ISpinTop: 2, IToyBall: 2, IToyCart: 1} {
 		b.Stock[id] = n
 		b.StockTarget[id] = n
 	}

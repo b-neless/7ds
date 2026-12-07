@@ -2,6 +2,7 @@ package game
 
 import (
 	"encoding/json"
+	"math"
 	"strconv"
 	"strings"
 	"testing"
@@ -500,5 +501,245 @@ func TestOneSeedOneWorld(t *testing.T) {
 			n++
 		}
 		t.Fatalf("the same seed lived differently, from: ...%s...", a[max(0, n-120):min(len(a), n+60)])
+	}
+}
+
+// A growing body (BIRTH §73-81, §130, §162, §227): what a child can do
+// comes with age, refused where it's tried until then. A three-year-old
+// toddles and hops but can't fight, ride, climb or swim the deep river, and
+// says words rather than holding conversations; by nine those have come.
+func TestAGrowingBody(t *testing.T) {
+	g := bornGame(t, 777)
+	w := g.W
+	p := w.Player
+	if p.CarriedBy != nil {
+		p.CarriedBy.CarryingActor = nil
+		p.CarriedBy, p.Cuddled = nil, false
+	}
+	p.P.BornAt -= 3 * DaysPerYear * 1440 * growScale(p)
+	if w.infantPlayer() {
+		t.Fatal("a three-year-old is still played as a baby")
+	}
+	for _, c := range []Cap{CapFight, CapRide, CapClimb, CapSwim, CapTools} {
+		if w.can(p, c) {
+			t.Fatalf("a three-year-old can %s", capNames[c])
+		}
+	}
+	if !w.can(p, CapWalk) || !w.can(p, CapRun) {
+		t.Fatal("a three-year-old can't walk and run")
+	}
+	g.In.SetAction(e.AAttack, true)
+	g.Update()
+	g.In.SetAction(e.AAttack, false)
+	if p.Cb.AtkT > 0 {
+		t.Fatal("a toddler swung at something")
+	}
+	for _, o := range w.Over.Objects {
+		if o.Kind == OTree && !o.Hidden {
+			if msg := w.ClimbTree(p, o); !strings.Contains(msg, "too high") {
+				t.Fatalf("a toddler climbed: %q", msg)
+			}
+			break
+		}
+	}
+	for _, a := range w.Actors {
+		if a.Horse != nil {
+			if msg := w.Mount(p, a); !strings.Contains(msg, "lift you") {
+				t.Fatalf("a toddler mounted a horse: %q", msg)
+			}
+			break
+		}
+	}
+	// the deep river stops them
+	for ty := 0; ty < w.Over.H; ty++ {
+		for tx := 0; tx < w.Over.W-1; tx++ {
+			if w.Over.At(tx, ty) == TDeep && w.Over.At(tx-1, ty).Walkable() && w.Over.Block[ty*w.Over.W+tx-1] == 0 {
+				x, y := tileCenter(tx-1, ty)
+				w.Teleport(p, w.Over, x, y)
+				for i := 0; i < 60; i++ {
+					w.movePlayer(p, 2, 0)
+				}
+				if w.Over.At(int(p.X)/TS, int(p.Y-2)/TS) == TDeep {
+					t.Fatal("a toddler waded into the deep river")
+				}
+				goto swum
+			}
+		}
+	}
+swum:
+	if w.profOf(p, common) < 0.65 {
+		opts := g.talkOptions(w.actorByID(p.P.Parents[0]))
+		if len(opts) > 4 || opts[0].label != "Say something" {
+			t.Fatalf("a toddler without the words for it has a full conversation: %d options", len(opts))
+		}
+	}
+	// nine years old: it has all come
+	p.P.BornAt -= 6 * DaysPerYear * 1440 * growScale(p)
+	for _, c := range []Cap{CapFight, CapJump, CapRide, CapClimb, CapSwim, CapTools} {
+		if !w.can(p, c) {
+			t.Fatalf("a nine-year-old still can't %s", capNames[c])
+		}
+	}
+}
+
+// Family time (BIRTH §103, §104, §112, §114, §182): toys are made, sold
+// and played with; a parent offers something to do together and, if the
+// child says yes, spends the time at their side; a birthday comes round
+// and the family marks it as they can; memories are kept, the earliest
+// only as a feeling.
+func TestFamilyTime(t *testing.T) {
+	g := bornGame(t, 777)
+	w := g.W
+	p := w.Player
+	if p.CarriedBy != nil {
+		p.CarriedBy.CarryingActor = nil
+		p.CarriedBy, p.Cuddled = nil, false
+	}
+	// toys: a bench recipe for each, and a few on Oswin's shelf
+	w.toysInStore()
+	store := w.BuildingByKind(BStore)
+	for _, id := range toyKinds {
+		found := false
+		for _, r := range Recipes {
+			found = found || r.Out == id
+		}
+		if !found || store.StockTarget[id] == 0 {
+			t.Fatalf("%s can't be made or bought", Items[id].Name)
+		}
+	}
+	// a five-year-old plays with a top
+	p.P.BornAt -= 5 * DaysPerYear * 1440 * growScale(p)
+	p.Inv.Add(ISpinTop, 1)
+	g.UseItem(ISpinTop)
+	d := w.devOf(p)
+	if len(d.Memories) == 0 || !strings.Contains(d.Memories[len(d.Memories)-1].Text, "spinning top") || d.Memories[len(d.Memories)-1].Faint {
+		t.Fatal("playing with a new toy left no memory")
+	}
+	// a parent offers; the child says yes; they spend the time together
+	par := w.actorByID(p.P.Parents[0])
+	w.Teleport(par, p.Map, p.X+20, p.Y)
+	par.NPC.Act = nil
+	p.P.Offer = &FamilyOffer{From: par.ID, Kind: "story", Until: w.absMinute() + 30}
+	opts := g.talkOptions(par)
+	if len(opts) == 0 || !strings.HasPrefix(opts[0].label, "Yes!") {
+		t.Fatal("the parent's offer can't be answered")
+	}
+	fam0 := d.Familiar[par.ID]
+	opts[0].fn()
+	if par.NPC.Act == nil || !strings.Contains(par.NPC.Act.Label, "story") {
+		t.Fatal("saying yes didn't start the story")
+	}
+	mem0 := len(d.Memories)
+	for i := 0; i < 60*40 && len(d.Memories) == mem0; i++ {
+		w.Step(tick)
+	}
+	if len(d.Memories) == mem0 || d.Familiar[par.ID] <= fam0 {
+		t.Fatal("the story left nothing behind")
+	}
+	// birthday: the morning it comes round
+	days := int(math.Floor(w.absMinute()/1440)) - int(math.Floor(p.P.BornAt/1440))
+	p.P.BornAt -= float64((DaysPerYear-days%DaysPerYear)%DaysPerYear) * 1440
+	par.Coins = 200
+	before := p.Inv.Count(IRagDoll) + p.Inv.Count(ISpinTop) + p.Inv.Count(IToyBall) + p.Inv.Count(IToyCart)
+	w.playerBirthday()
+	after := p.Inv.Count(IRagDoll) + p.Inv.Count(ISpinTop) + p.Inv.Count(IToyBall) + p.Inv.Count(IToyCart)
+	if after <= before {
+		t.Fatal("a parent with coin to spare gave nothing on a birthday")
+	}
+	if last := d.Memories[len(d.Memories)-1].Text; !strings.HasPrefix(last, "turned ") {
+		t.Fatalf("the birthday wasn't remembered: %q", last)
+	}
+	// memories from before three are only a feeling
+	d.Memories = append([]ChildMemory{{Day: 0, Text: "was rocked", Faint: true}}, d.Memories...)
+	rows := w.childhoodMemories(p)
+	if !strings.Contains(rows[0], "blurred") || strings.Contains(strings.Join(rows, "|"), "was rocked") {
+		t.Fatal("a baby's memory came back word for word")
+	}
+}
+
+// Family outings (BIRTH §107, §108): a parent really takes the child out
+// and back. A six-year-old who keeps up goes fishing at the river, is
+// lent a rod to try and hands it back, and both remember it; a little
+// one is carried; a child who won't come along gets the outing called
+// off rather than summed up.
+func TestFamilyOuting(t *testing.T) {
+	g := bornGame(t, 777)
+	w := g.W
+	p := w.Player
+	par := w.actorByID(p.P.Parents[0])
+	if p.CarriedBy != nil {
+		p.CarriedBy.CarryingActor = nil
+		p.CarriedBy, p.Cuddled = nil, false
+	}
+	start := func(kind string) *Outing {
+		hx, hy := par.NPC.Home.DoorTile(0)
+		x, y := tileCenter(hx, hy+1)
+		w.Teleport(par, w.Over, x, y)
+		w.Teleport(p, w.Over, x+TS, y)
+		par.NPC.Act, par.Sleeping = nil, false
+		at := &Actor{Map: w.Over, X: x, Y: y}
+		o := &Outing{Parent: par.ID, Child: p.ID, Kind: kind, Day: w.dayIndex(), Hour: w.Hour()}
+		var ok bool
+		o.X, o.Y, _, ok = w.bankSpot(at)
+		if !ok {
+			t.Fatal("no riverbank")
+		}
+		w.Outing = o
+		return o
+	}
+	// a little one: carried there
+	p.P.BornAt -= 0.5 * DaysPerYear * 1440 * growScale(p)
+	o := start("fishing")
+	for i := 0; i < 60*20 && p.CarriedBy != par && w.Outing != nil; i++ {
+		w.Step(tick)
+	}
+	if p.CarriedBy != par {
+		t.Fatal("the baby wasn't carried on the outing")
+	}
+	w.endOuting(par, false)
+	p.CarriedBy, par.CarryingActor, p.Cuddled = nil, nil, false
+	// six: walks there alongside, keeping up
+	p.P.BornAt -= 5.5 * DaysPerYear * 1440 * growScale(p)
+	par.Inv.Add(IRodHazel, 1)
+	o = start("fishing")
+	sawThere, lent := false, false
+	for i := 0; i < 60*60*4 && w.Outing != nil; i++ {
+		// the child keeps close by
+		if par.Map == w.Over && dist(par.X, par.Y, p.X, p.Y) > 2*TS {
+			w.Teleport(p, w.Over, par.X+TS, par.Y)
+		}
+		w.Step(tick)
+		sawThere = sawThere || o.Stage == 2
+		lent = lent || o.Lent
+	}
+	if !sawThere || !lent {
+		t.Fatalf("the outing never got there (stage %d) or no rod was lent", o.Stage)
+	}
+	if w.Outing != nil {
+		t.Fatalf("the outing never came home (stage %d)", o.Stage)
+	}
+	if p.Inv.Count(IRodHazel) != 0 {
+		t.Fatal("the lent rod wasn't handed back")
+	}
+	d := w.devOf(p)
+	if last := d.Memories[len(d.Memories)-1].Text; !strings.Contains(last, "went fishing") {
+		t.Fatalf("the outing wasn't remembered: %q", last)
+	}
+	// a child who won't come: the parent goes back for them, then calls it off
+	o = start("fishing")
+	w.Teleport(p, w.Over, p.X, p.Y)
+	fetched := false
+	for i := 0; i < 60*60*3 && w.Outing != nil; i++ {
+		// the child runs off the other way
+		if dist(par.X, par.Y, p.X, p.Y) < 4*TS {
+			w.Teleport(p, w.Over, p.X+12*TS*float64(1-2*(i/600%2)), p.Y)
+		}
+		w.Step(tick)
+		if par.NPC.Act != nil && par.NPC.Act.Label == "outing: fetching" {
+			fetched = true
+		}
+	}
+	if !fetched || w.Outing != nil {
+		t.Fatalf("a child who won't come: fetched %v, outing still on %v", fetched, w.Outing != nil)
 	}
 }

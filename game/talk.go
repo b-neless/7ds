@@ -17,6 +17,12 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	r := n.R(p.ID)
 	var o []wheelOpt
 	add := func(l string, f func() string) { o = append(o, wheelOpt{l, f}) }
+	if offer := w.offerOptions(npc); offer != nil {
+		o = append(o, offer...) // a parent's offer, answered first (family_time.go)
+	}
+	if bornInWorld(p) && !w.can(p, CapConverse) {
+		return append(o, g.littleTalk(npc)...) // words, not conversations, yet (infant_play.go)
+	}
 	if npc.Sleeping {
 		add("Wake them up", func() string {
 			w.StandUp(npc)

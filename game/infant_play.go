@@ -590,3 +590,36 @@ func (w *World) knowsName(p, x *Actor) bool {
 	n := w.babyNameFor(p, x)
 	return !strings.Contains(n, "face")
 }
+
+// littleTalk: what a small child can do with someone before they can hold
+// a conversation (BIRTH §88, §89): say the words they have, hold up their
+// arms to be picked up, or wander off.
+func (g *Game) littleTalk(npc *Actor) []wheelOpt {
+	w := g.W
+	p := w.Player
+	var o []wheelOpt
+	o = append(o, wheelOpt{"Say something", func() string { return w.babble(p) }})
+	carer := false
+	for _, x := range w.carersOf(p) {
+		carer = carer || x == npc
+	}
+	if carer && p.CarriedBy == nil && !npc.Sleeping {
+		o = append(o, wheelOpt{"Hold up your arms", func() string {
+			if npc.CarryingActor != nil || npc.Hauling != nil || npc.NPC.Act != nil && !npc.NPC.Act.Interruptible {
+				return "*" + w.babyNameFor(p, npc) + " is busy, and pats your head instead*"
+			}
+			if w.takeChild(npc, p) {
+				return "Up you go! *" + w.babyNameFor(p, npc) + " lifts you onto a hip*"
+			}
+			return ""
+		}})
+	}
+	if p.CarriedBy == npc {
+		o = append(o, wheelOpt{"Wriggle to be put down", func() string {
+			npc.CarryingActor, p.CarriedBy, p.Cuddled = nil, nil, false
+			return "Down you go, then."
+		}})
+	}
+	o = append(o, wheelOpt{"Goodbye", nil})
+	return o
+}

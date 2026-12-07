@@ -329,6 +329,10 @@ const (
 	IShears       // shears.go
 	ITiltLance    // tilt.go
 	ICradleKit    // cradle.go
+	IRagDoll      // family_time.go: toys
+	ISpinTop
+	IToyBall
+	IToyCart
 	NumItems
 )
 
@@ -466,6 +470,8 @@ func paintIcon(id ItemID) *Img {
 	switch id {
 	case ICradleKit:
 		paintCradleKitIcon(m) // cradle.go
+	case IRagDoll, ISpinTop, IToyBall, IToyCart:
+		paintToyIcon(m, id) // family_time.go
 	case IBread:
 		m.FillEllipse(1, 5, 14, 9, e.Hex(0xc8883a))
 		m.FillEllipse(3, 5, 10, 4, e.Hex(0xe0a858))

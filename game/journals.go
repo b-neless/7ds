@@ -353,6 +353,9 @@ func (m *NoteMenu) Draw(g *Game, fb *Img) {
 // memoryRows: your own life, as you remember it.
 func (w *World) memoryRows() []string {
 	var out []string
+	if bornInWorld(w.Player) {
+		out = append(out, w.childhoodMemories(w.Player)...) // growing up (family_time.go)
+	}
 	for i := len(w.History) - 1; i >= 0 && len(out) < 60; i-- {
 		h := w.History[i]
 		for _, id := range h.Who {

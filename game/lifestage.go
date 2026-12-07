@@ -2,6 +2,7 @@ package game
 
 import (
 	"fmt"
+	e "github.com/b-neless/7ds/engine"
 	"math"
 )
 
@@ -232,6 +233,7 @@ type Development struct {
 	Familiar map[int]float64    `json:",omitempty"` // faces and voices known (0..1)
 	Seen     map[string]int     `json:",omitempty"` // first sights: the day you first saw a horse, the snow...
 	Letters  float64            `json:",omitempty"` // reading, as taught
+	Memories []ChildMemory      `json:",omitempty"` // what's remembered of growing up (family_time.go)
 }
 
 func (w *World) devOf(a *Actor) *Development {
@@ -334,4 +336,41 @@ func (w *World) learnLetters(a *Actor, hours float64) {
 	if before < 0.5 && d.Letters >= 0.5 && a == w.Player {
 		w.Toast("The letters have turned into words. You can read.", 0xd0e0f0)
 	}
+}
+
+// youngLimits: a child born in the world can only do what their body has
+// come to (BIRTH §41, §130, §162). What they can't yet is refused here,
+// where the keys are read, before anything acts on them; each refusal
+// says why.
+func (g *Game) youngLimits(a *Actor) {
+	w := g.W
+	if !bornInWorld(a) {
+		return
+	}
+	in := g.In
+	refuse := func(act e.Action, c Cap, msg string) {
+		if in.Pressed(act) && !w.can(a, c) {
+			in.Consume(act)
+			w.youngNote(a, msg)
+		}
+	}
+	refuse(e.AAttack, CapFight, "You swing a little fist at the air. Nobody's going to let you fight anything yet.")
+	refuse(e.ABlock, CapFight, "You hide behind your hands. It's the best you can do for now.")
+	refuse(e.ADodge, CapJump, "You try to dive aside and sit down hard instead.")
+	refuse(e.AJump, CapJump, "You bend your knees and bounce. Your feet don't leave the ground yet.")
+	refuse(e.ABuild, CapTools, "Building wants bigger hands than yours, for now.")
+	refuse(e.AWhistle, CapRide, "You put two fingers in your mouth and blow. Only spit comes out.")
+	refuse(e.ARacePower, CapFight, "Whatever your people can do, you're far too small to call on it yet.")
+}
+
+// youngNote: a refusal shown, but not every frame it's tried.
+func (w *World) youngNote(a *Actor, msg string) {
+	if a != w.Player {
+		return
+	}
+	if w.Tick-w.youngNoteT < 90 && w.youngNoteMsg == msg {
+		return
+	}
+	w.youngNoteT, w.youngNoteMsg = w.Tick, msg
+	w.Toast(msg, 0xe0d0c0)
 }

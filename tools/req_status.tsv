@@ -1,15 +1,3 @@
-CAMERA	^1\.	Done	Causes found and measured. The world was drawn at 320x180 and doubled. Texels were sampled nearest-neighbour at about one per pixel, so their edges jumped whole pixels as the camera slid. Characters, shadows and props were rounded to whole art pixels while the ground moved finely under them. The fixed 60 ticks a second were drawn as they stood, so frames moved by one tick, none or two. Not causes: camera coordinates were already unrounded, and the window is integer-scaled. Written up in render_quality.go and TEST_REPORT.md (TestCameraShimmer, TestSpritesMoveSmoothly, TestFramesShowTheirMoment)
-CAMERA	^2\.	Done	The world is rasterised at 640x360 by default, with 320x180, 960x540 and 1280x720 in Settings, all measured for shimmer and cost. 1920x1080 was measured too slow for software rendering. The art stays low-resolution (TestCameraShimmer)
-CAMERA	^3\.	Done	Camera and object positions stay unrounded through projection. Sprites, shadows, particles and birds are placed at their fractional positions and rounded only when rasterised (TestSpritesMoveSmoothly)
-CAMERA	^4\.	Done	Shimmer against a 2560x1440 reference fell from 7.05 to 1.35 grey levels over paving, floorboards, stone walls, roofs, fences, trees and grass, panned slow and fast in eight directions (TestCameraShimmer)
-CAMERA	^5\.	Done	Sharp anti-aliased texel sampling: each texel keeps its exact colour inside and blends with its neighbour only over one pixel at the boundary. No mipmaps are needed because texels never shrink below a pixel at 640x360 or above; where they would, the sampler blends evenly. Supersampling is offered as Fine and Finest (TestCameraShimmer)
-CAMERA	^6\.	Done	The title camera drifts along a continuous eased path and every frame shows its true position for that moment (TestFramesShowTheirMoment)
-CAMERA	^7\.	Partial	Every mode uses the same camera, follow (tightened to about an eighth of a second) and interpolation. Walking and running are recorded and measured. Riding, sailing, climbing, being carried, following someone and SIN observation share that code but are not measured one by one
-CAMERA	^8\.	Done	Walk cycles keep their few frames while positions are interpolated every frame (TestSpritesMoveSmoothly, TestFramesShowTheirMoment)
-CAMERA	^9\.	Done	Characters, blob shadows, held items, carried children, mounts, particles and birds all go through one projection, are rounded only at the physical pixel, and are drawn from the same interpolated moment. Name tags and speech bubbles sit on the screen layer at its pixels
-CAMERA	^10\.	Done	Profiled. Draws run in parallel bands across cores, with exact row spans and stepped attributes. Update plus render takes 8.2 ms at 640x360 on two cores (TestFrameBudget), so a GPU renderer was not needed and the program stays a single offline exe. The Windows self-test reports render cost at every resolution and the frame pacing on that machine
-CAMERA	^11\.	Done	Controlled pans over the square, the inn upstairs and the chapel, in eight directions at two speeds, cover floorboards, stone walls, roofs, fences, grass, paths, trees, furniture, people and shadows. A 60 fps before/after recording is made by TestRecordCameraComparison. Frame pacing is measured at 60, 59.94, 75 and 144 Hz and on Windows
-CAMERA	^12\.	Partial	Measured much steadier, as set out above; whether it now looks solid is the player's eye to judge
 BIRTH	^SUPREME CORRECTIVE	Partial	The numbered sections below say what is in and what is not
 BIRTH	^NATURAL BIRTH, GENETICS	Partial	Birth, infancy, care, development, language, hidden magic and the next life are in; much of later childhood, family outings and travel is still to come (see the numbered sections)
 BIRTH	^1\.	Done	The title offers Begin a New World, then a world-only screen, then the world is lived until a real birth (birth.go; TestNewGameAsksOnlyAboutTheWorld, TestBornIntoTheWorld)
@@ -100,7 +88,7 @@ BIRTH	^85\.	Done	Speech is sounds until enough is heard (TestABabyLearnsByHearin
 BIRTH	^86\.	Done	Names are learnt by hearing them (TestABabyLearnsByHearing)
 BIRTH	^87\.	Done	Babbling, which parents answer
 BIRTH	^88\.	Done	First words from what has been heard most (firstWords)
-BIRTH	^89\.	Partial	Conversation opens when understanding allows; there is no simpler child dialogue in between
+BIRTH	^89\.	Done	Before a child can hold a conversation, talking to someone offers what they can do: say their words, hold up their arms to a carer to be picked up, or wriggle down. Conversation opens when understanding allows (littleTalk; TestAGrowingBody)
 BIRTH	^90\.	Partial	Only the common tongue is learnt by hearing so far
 BIRTH	^91\.	Done	The words you know are the ones you heard (Practice heard:)
 BIRTH	^92\.	Done	Reading and journals need letters learnt at lessons, about twenty-five mornings (TestLettersAreLearned)
@@ -112,20 +100,20 @@ BIRTH	^97\.	Done	Name tags only for people whose names you know (TestABabyLearns
 BIRTH	^98\.	Partial	First sights are noticed; meeting people is not yet marked
 BIRTH	^99\.	Partial	Names, map and magic are bounded by what you know; codex and bestiary are not yet checked
 BIRTH	^100\.	Done	SIN keeps its full view, apart from ordinary play
-BIRTH	^101\.	Partial	Infant actions, then the existing childhood lessons, play and chores; toys and much of early childhood are still to come
+BIRTH	^101\.	Partial	Baby actions, then toys, parents offering to play, outings, birthdays, and the existing lessons, play and chores. Sibling play and many later activities are still to come
 BIRTH	^102\.	Partial	Toddlers crawl and toddle about and see more; no toddler-specific things to get into
-BIRTH	^103\.	Open	Not yet
-BIRTH	^104\.	Partial	Parents answer babbling; no games with parents yet
+BIRTH	^103\.	Done	Rag doll, spinning top, woven ball and little cart, alongside the carved wooden animals friends whittle. Each is made at a bench, bought from Oswin, given by a parent for a birthday, or inherited with a house. Played with, they leave a memory (family_time.go; TestFamilyTime)
+BIRTH	^104\.	Done	A parent with time free sometimes offers catch, a story, a song, a look at an animal close by, hide and seek, drawing, a walk round the garden, or letters. The child says yes by talking to them, or lets it pass. Saying yes gives twenty real minutes together; a baby is sung to or told stories in arms (TestFamilyTime)
 BIRTH	^105\.	Partial	Play with other children (PlayWith) includes siblings; nothing sibling-specific
 BIRTH	^106\.	Partial	Friends from lessons and play (lessonFriends, PlayWith)
-BIRTH	^107\.	Open	Not yet
-BIRTH	^108\.	Open	Not yet
-BIRTH	^109\.	Partial	A parent at work may bring the baby along; nothing more yet
+BIRTH	^107\.	Done	On rest days a parent may take the child fishing, round the market, for a walk on the meadow, to the grandparents, or to watch a tournament. They walk there and back, a little one carried and an older one waiting for. A child who will not come gets the outing called off (outing.go; TestFamilyOuting)
+BIRTH	^108\.	Done	Needs a rod in the house. The parent walks to a real bank and fishes the real water, and a child old enough is lent a rod to try and hands it back. Fishing becomes a hobby and a memory (TestFamilyOuting)
+BIRTH	^109\.	Partial	A parent at work may take the baby along, and outings go to the market. Watching a parent work is not yet its own activity
 BIRTH	^110\.	Partial	Existing childhood chores; not taught by parents yet
 BIRTH	^111\.	Partial	What a child spends time on grows into hobbies (hobby)
-BIRTH	^112\.	Partial	Birthdays pass on the calendar; nothing is held for them yet
+BIRTH	^112\.	Done	Your birthday comes on the calendar. Parents wish you well, give a toy of their own or one bought from the shelf if they can afford it, and share something sweet if the larder has it. Friends wish you well and the notice board says so. Age changes regardless (TestFamilyTime)
 BIRTH	^113\.	Partial	Household talk goes on around you and is heard as words or sounds (hearingTick)
-BIRTH	^114\.	Partial	Babies are put down in the cradle at bedtime; no stories or songs
+BIRTH	^114\.	Done	Putting a little one down, each household has its own way: a lullaby, a story, a plain goodnight, or tucking in and checking the shutters. A baby hears the words
 BIRTH	^115\.	Partial	Grandparents and kin are real people through the family records
 BIRTH	^116\.	Done	Older siblings are villagers with their own lives
 BIRTH	^117\.	Done	The family can have more children in the ordinary way
@@ -141,7 +129,7 @@ BIRTH	^126\.	Partial	Letters, a tongue and some arcana at lessons
 BIRTH	^127\.	Partial	The teacher teaches tongues she knows
 BIRTH	^128\.	Partial	Existing apprenticeships and guild terms (LEGACY)
 BIRTH	^129\.	Open	Not yet
-BIRTH	^130\.	Partial	What you can do comes with age; parents fetch a child out after dark; routines are kept to what you can do (TestABabysTime)
+BIRTH	^130\.	Done	A growing body does only what it is old enough for, refused where it is tried: fighting, jumping, running, swimming the deep river, riding, climbing, building, opening heavy lids, whistling for a horse. Time-menu routines too (TestAGrowingBody, TestABabysTime)
 BIRTH	^131\.	Open	Not yet
 BIRTH	^132\.	Done	One continuous life: growing up keeps everything
 BIRTH	^133\.	Done	Nothing about magic is chosen or shown at the start (TestBornIntoTheWorld, TestMagicIsFoundNotGiven)
@@ -173,7 +161,7 @@ BIRTH	^158\.	Done	Look shows what is around
 BIRTH	^159\.	Done	A note when you first sit, crawl, stand, walk or speak
 BIRTH	^160\.	Partial	The adult interface returns when you can use it; not yet piece by piece
 BIRTH	^161\.	Done	The baby guide (U) lists what you can do now
-BIRTH	^162\.	Done	No hidden adult powers: every adult action asks can() (TestABabyCantDoWhatAGrownUpCan)
+BIRTH	^162\.	Done	No hidden adult powers: every adult action asks can(), from infancy through childhood (TestABabyCantDoWhatAGrownUpCan, TestAGrowingBody)
 BIRTH	^163\.	Done	Swaddled newborn, sitter and crawler figures (baby_art.go)
 BIRTH	^164\.	Done	Toddler proportions
 BIRTH	^165\.	Partial	The child figure grows in steps
@@ -193,10 +181,10 @@ BIRTH	^178\.	Partial	Babies away from the valley's live map are cared for by the
 BIRTH	^179\.	Done	No player-only care: the same code for everyone (TestBabiesAreCaredFor)
 BIRTH	^180\.	Done	A baby left without food weakens; there is no protection beyond real care
 BIRTH	^181\.	Done	Familiarity grows through care
-BIRTH	^182\.	Partial	Babies do not keep journals; early memories are not yet faded
-BIRTH	^183\.	Done	Parents remember milestones they saw
+BIRTH	^182\.	Done	Childhood memories are kept in the journal. Those from before about three survive only as a feeling (TestFamilyTime)
+BIRTH	^183\.	Done	Parents remember milestones, games, outings and assessments they shared
 BIRTH	^184\.	Open	Not yet
-BIRTH	^185\.	Open	Not yet
+BIRTH	^185\.	Partial	Toys given and kept stay with you as ordinary belongings. Nothing yet marks them as keepsakes
 BIRTH	^186\.	Partial	Childhood friends are ordinary friendships
 BIRTH	^187\.	Open	Not yet
 BIRTH	^188\.	Partial	A grown life can marry and have children in the existing ways
@@ -238,13 +226,13 @@ BIRTH	^223\.	Done	TestBornIntoTheWorld, TestBabiesAreCaredFor
 BIRTH	^224\.	Partial	Handovers run in TestBabiesAreCaredFor; no test on its own
 BIRTH	^225\.	Open	Not yet
 BIRTH	^226\.	Partial	A villager's baby has care (TestBabiesAreCaredFor); distant care untested
-BIRTH	^227\.	Open	Not yet
+BIRTH	^227\.	Done	TestAGrowingBody
 BIRTH	^228\.	Done	TestABabyLearnsByHearing
 BIRTH	^229\.	Open	Not yet
-BIRTH	^230\.	Open	Not yet
+BIRTH	^230\.	Done	TestFamilyOuting
 BIRTH	^231\.	Open	Not yet
-BIRTH	^232\.	Open	Not yet
-BIRTH	^233\.	Open	Not yet
+BIRTH	^232\.	Partial	Toys, play with parents, birthdays and outings are tested (TestFamilyTime, TestFamilyOuting). A whole childhood is not yet run end to end
+BIRTH	^233\.	Done	TestFamilyTime, TestFamilyOuting
 BIRTH	^234\.	Done	TestAnotherLifeIsABirth
 BIRTH	^235\.	Done	TestABabyLearnsByHearing
 BIRTH	^236\.	Open	Not yet
@@ -252,12 +240,24 @@ BIRTH	^237\.	Open	Not yet
 BIRTH	^238\.	Done	Every section has an honest status and level here; nothing untested is marked Tested
 BIRTH	^239\.	Partial	The birth itself works this way; the childhood after it is partial
 BIRTH	^240\.	Open	Not yet
-BIRTH	^241\.	Partial	Infancy in a caring household works; later childhood is partial
+BIRTH	^241\.	Partial	A caring household plays, celebrates and goes out together. Later childhood is partial
 BIRTH	^242\.	Partial	Magic can be found by assessment; parents with ambitions are not yet simulated
 BIRTH	^243\.	Open	Not yet
 BIRTH	^244\.	Open	Not yet
 BIRTH	^245\.	Open	Not yet
 BIRTH	^246\.	Open	Not yet
+CAMERA	^1\.	Done	Causes found and measured. The world was drawn at 320x180 and doubled. Texels were sampled nearest-neighbour at about one per pixel, so their edges jumped whole pixels as the camera slid. Characters, shadows and props were rounded to whole art pixels while the ground moved finely under them. The fixed 60 ticks a second were drawn as they stood, so frames moved by one tick, none or two. Not causes: camera coordinates were already unrounded, and the window is integer-scaled. Written up in render_quality.go and TEST_REPORT.md (TestCameraShimmer, TestSpritesMoveSmoothly, TestFramesShowTheirMoment)
+CAMERA	^2\.	Done	The world is rasterised at 640x360 by default, with 320x180, 960x540 and 1280x720 in Settings, all measured for shimmer and cost. 1920x1080 was measured too slow for software rendering. The art stays low-resolution (TestCameraShimmer)
+CAMERA	^3\.	Done	Camera and object positions stay unrounded through projection. Sprites, shadows, particles and birds are placed at their fractional positions and rounded only when rasterised (TestSpritesMoveSmoothly)
+CAMERA	^4\.	Done	Shimmer against a 2560x1440 reference fell from 7.05 to 1.35 grey levels over paving, floorboards, stone walls, roofs, fences, trees and grass, panned slow and fast in eight directions (TestCameraShimmer)
+CAMERA	^5\.	Done	Sharp anti-aliased texel sampling: each texel keeps its exact colour inside and blends with its neighbour only over one pixel at the boundary. No mipmaps are needed because texels never shrink below a pixel at 640x360 or above; where they would, the sampler blends evenly. Supersampling is offered as Fine and Finest (TestCameraShimmer)
+CAMERA	^6\.	Done	The title camera drifts along a continuous eased path and every frame shows its true position for that moment (TestFramesShowTheirMoment)
+CAMERA	^7\.	Partial	Every mode uses the same camera, follow (tightened to about an eighth of a second) and interpolation. Walking and running are recorded and measured. Riding, sailing, climbing, being carried, following someone and SIN observation share that code but are not measured one by one
+CAMERA	^8\.	Done	Walk cycles keep their few frames while positions are interpolated every frame (TestSpritesMoveSmoothly, TestFramesShowTheirMoment)
+CAMERA	^9\.	Done	Characters, blob shadows, held items, carried children, mounts, particles and birds all go through one projection, are rounded only at the physical pixel, and are drawn from the same interpolated moment. Name tags and speech bubbles sit on the screen layer at its pixels
+CAMERA	^10\.	Done	Profiled. Draws run in parallel bands across cores, with exact row spans and stepped attributes. Update plus render takes 8.2 ms at 640x360 on two cores (TestFrameBudget), so a GPU renderer was not needed and the program stays a single offline exe. The Windows self-test reports render cost at every resolution and the frame pacing on that machine
+CAMERA	^11\.	Done	Controlled pans over the square, the inn upstairs and the chapel, in eight directions at two speeds, cover floorboards, stone walls, roofs, fences, grass, paths, trees, furniture, people and shadows. A 60 fps before/after recording is made by TestRecordCameraComparison. Frame pacing is measured at 60, 59.94, 75 and 144 Hz and on Windows
+CAMERA	^12\.	Partial	Measured much steadier, as set out above; whether it now looks solid is the player's eye to judge
 # key	pattern (regex on the section title)	status	note
 # --- specific documents first (first match wins)
 ECO	Individual animal existence	Done	Every wild animal is a record: ID, species, sex, birthday, parents, home, condition, injuries, illness, caution, pack, six inherited traits (ecology.go)
