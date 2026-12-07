@@ -262,6 +262,7 @@ type NPCLife struct {
 	Settler      bool     `json:",omitempty"` // came to live here from beyond the valley (life.go migration), not a visitor
 	Missing      *Missing `json:",omitempty"` // lost, and nobody knows what became of them (missing.go)
 	SourDays     int      `json:",omitempty"` // days the marriage has been sour (separation.go)
+	PoorDays     int      `json:",omitempty"` // days under five coins (work_change.go)
 	Former       []int    `json:",omitempty"` // husbands and wives they parted from
 	MindedFrom   int      `json:",omitempty"` // and the home they came from, by building ID (+1)
 	Courting     int

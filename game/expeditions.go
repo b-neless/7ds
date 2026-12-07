@@ -960,6 +960,7 @@ func (w *World) diedAway(t *Actor, cause string) {
 		}
 	}
 	defer w.bereavementHelp(t) // bereavement.go
+	defer w.keeperGone(t)      // work_change.go
 	if n.Home != nil {
 		for i, r := range n.Home.Residents {
 			if r == t {

@@ -54,6 +54,8 @@ Environment:
 | Missing people: lost unseen, missing not dead, spouse still married; six years still hoping, seven taken for dead (the drowned counted dead then, the spouse freed); one who lived walks home after ten years to a spouse married again; SIN /missing shows the truth; dying far from home widows the spouse | `TestMissingPeople` | **Passed** |
 | Help after a death: a father dies leaving a little one; the widow's mother sends coin and, widowed and alone, moves in; a neighbour brings bread from her pantry | `TestHelpAfterADeath` | **Passed** |
 | Parents separate: a bad season that mends ends nothing; a soured year does; the owner stays, the other moves out, the child stays home with both parents on record, the history kept, both free to marry | `TestParentsCanSeparate` | **Passed** |
+| Trades change hands: a kept bakery stays kept; the baker dies, the bakery stands vacant and her grown heir takes it up; with only a child heir and nobody else it waits; someone poor a year takes it; nobody invented | `TestTradesChangeHands` | **Passed** |
+| A child given up: a mother alone with bread in the house keeps her baby; with nothing and nobody to take the baby she keeps them; with the chapel's priest one who'd take a foundling, the baby is left there and raised by him, her motherhood on record | `TestAChildGivenUp` | **Passed** |
 | One seed, one world for a fortnight: two worlds of the same seed, compared every day for fourteen days, match in every person's place, health, coins and belongings and every shop's stock | `TestOneSeedOneFortnight` | **Passed** |
 
 ## Camera and rendering stability (CAMERA)

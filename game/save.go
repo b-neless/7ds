@@ -113,6 +113,7 @@ type BldSave struct {
 	Ledger *Ledger `json:",omitempty"`
 	Dirt   float64 `json:",omitempty"` // mud on the floor
 	Wear   float64 `json:",omitempty"` // weathering (upkeep.go)
+	Vacant int     `json:",omitempty"` // its keeper gone (work_change.go)
 }
 
 type SaveData struct {
@@ -315,7 +316,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 		if b.Owner != nil {
 			owner = b.Owner.ID
 		}
-		sd.Blds = append(sd.Blds, BldSave{Name: b.Name, Map: b.Map.ID, Stock: b.Stock, Back: b.Back, Locked: b.Locked, Till: b.Till, Owner: owner, Title: b.Title, Ledger: b.Ledger, Dirt: b.Dirt, Wear: b.Wear})
+		sd.Blds = append(sd.Blds, BldSave{Name: b.Name, Map: b.Map.ID, Stock: b.Stock, Back: b.Back, Locked: b.Locked, Till: b.Till, Owner: owner, Title: b.Title, Ledger: b.Ledger, Dirt: b.Dirt, Wear: b.Wear, Vacant: b.Vacant})
 	}
 	sd.Stars = w.FallenStars
 	sd.Ancestors = w.Ancestors
@@ -643,6 +644,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 				b.Locked, b.Till = bs.Locked, bs.Till
 				b.Dirt = bs.Dirt
 				b.Wear = bs.Wear
+				b.Vacant = bs.Vacant
 				if bs.Ledger != nil {
 					b.Ledger = bs.Ledger
 				}

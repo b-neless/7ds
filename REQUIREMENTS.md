@@ -6,9 +6,9 @@ Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in t
 
 Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
 
-Totals: Done 616, Ongoing 4, Open 1781, Partial 1918.
+Totals: Done 616, Ongoing 4, Open 1778, Partial 1921.
 
-By level: Designed 1781, Partially implemented 1922, Functional 242, Tested 374.
+By level: Designed 1778, Partially implemented 1925, Functional 242, Tested 374.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -5018,11 +5018,11 @@ By level: Designed 1781, Partially implemented 1922, Functional 242, Tested 374.
 | | **VOLUME II — CHANGING FAMILY CIRCUMSTANCES** | | | |
 | NOPLOT | 6. Parents can die | Partial | Partially implemented | Parents die of illness, old age, accidents, journeys and expeditions through the world's own events, and the household is told and grieves. Not every listed cause can kill yet (war and disasters mostly don't reach the valley's people) |
 | NOPLOT | 7. Losing one parent | Partial | Partially implemented | A parent's death with young children at home brings help from real people: kin send a tenth of their coin, neighbours who knew the dead bring food from their own pantries or a little coin, a widowed grandparent living alone may move in to help with the little ones; the widowed one grieves and is free to marry again. Changes of work and ambitions not yet (TestHelpAfterADeath) |
-| NOPLOT | 8. Losing both parents | Partial | Partially implemented | With both parents dead and nobody grown at home: grandparents, aunts and uncles or grown brothers and sisters take the child in, else a willing household; brothers and sisters stay together; a child nobody will take waits alone, needs continuing. A religious house taking children, and siblings parted, not yet (TestYouCanBeOrphaned, TestChildrenAreTakenIn) |
+| NOPLOT | 8. Losing both parents | Partial | Partially implemented | With both parents dead and nobody grown at home: grandparents, aunts and uncles or grown brothers and sisters take the child in, else a willing household, else the chapel's priest if one who would; brothers and sisters stay together; a child nobody will take waits alone, needs continuing. Siblings parted, not yet (TestYouCanBeOrphaned, TestChildrenAreTakenIn) |
 | NOPLOT | 9. Parents can disappear | Partial | Partially implemented | An expedition can lose someone nobody saw die: they come home missing, not dead. Some died out there; some lived and walk home two to fifteen years later with where they really were, children grown. The family doesn't know which. Missing from other journeys, war or disaster, not yet (TestMissingPeople) |
 | NOPLOT | 10. Parents may separate | Partial | Partially implemented | A marriage gone sour on both sides (or bitter on one) for a whole year ends: the one who doesn't own the house moves to their own, an empty one, their family's or the inn; the children stay at home and both remain their parents; the parting is remembered and chronicled; both may marry again, so step-families can follow. A bad season that mends doesn't count. Children spending time between households, or a parent leaving the valley, not yet (TestParentsCanSeparate) |
-| NOPLOT | 11. Household wealth can change | Open | Designed |  |
-| NOPLOT | 12. Parents can change occupations | Open | Designed |  |
+| NOPLOT | 11. Household wealth can change | Partial | Partially implemented | Household fortunes follow the work: a workplace whose keeper dies, leaves or goes missing stands vacant and is taken up by its grown heir, the keeper's household, or someone struggling, whose fortunes change with it; someone poor for a year takes up a vacant workplace if there is one; families inherit houses and businesses. Lost work, failing businesses and new ones founded are not yet (TestTradesChangeHands) |
+| NOPLOT | 12. Parents can change occupations | Partial | Partially implemented | A grown villager's trade can change: an heir takes up the family bakery or forge, a struggling farmer the empty shop, and what they kept before stands vacant in turn. Retiring and settling down are not yet (TestTradesChangeHands) |
 | NOPLOT | 13. Family homes can change | Partial | Partially implemented | A family moves out of a crowded house into one of its own, or one let to it, and your own family does too while you're a child, played out with goodbyes and new neighbours (TestYourFamilyMoves, TestHouseholdsChange). Moving for work, marriage, money or politics, and moving to another settlement, not yet |
 | | **VOLUME III — FICTIONAL KIDNAPPING, CAPTIVITY AND DISAPPEARANCES** | | | |
 | NOPLOT | 14. Childhood crime must connect to the actual world | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
@@ -5040,7 +5040,7 @@ By level: Designed 1781, Partially implemented 1922, Functional 242, Tested 374.
 | NOPLOT | 25. Rescue must involve actual care | Open | Designed |  |
 | NOPLOT | 26. Temporary guardianship | Partial | Partially implemented | Children of parents away on an expedition are minded by kin or a trusted household and go home when a parent does, never made permanent while a parent lives (TestParentsOnExpeditions) |
 | NOPLOT | 27. Permanent adoption | Open | Designed |  |
-| NOPLOT | 28. Adoption by different households | Open | Designed |  |
+| NOPLOT | 28. Adoption by different households | Partial | Partially implemented | Children are taken in by real existing households: grandparents, kin, a farming or trade household willing to, or the chapel as a religious house that takes foundlings. Never a household made for the purpose (TestYouCanBeOrphaned, TestAChildGivenUp) |
 | NOPLOT | 29. Adoption across cultures and races | Open | Designed |  |
 | NOPLOT | 30. Genuine adoptive attachment | Open | Designed |  |
 | NOPLOT | 31. Changing names | Open | Designed |  |
@@ -5048,7 +5048,7 @@ By level: Designed 1781, Partially implemented 1922, Functional 242, Tested 374.
 | NOPLOT | 33. Multiple caregiver changes | Open | Designed |  |
 | NOPLOT | 34. Reuniting siblings | Open | Designed |  |
 | | **VOLUME V — BEING ALONE AND VULNERABLE** | | | |
-| NOPLOT | 35. A child can become genuinely alone | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
+| NOPLOT | 35. A child can become genuinely alone | Partial | Partially implemented | A child can be left with nobody: both parents dead, nobody grown at home, nobody willing; or given up by a mother alone at the end of her means (TestYouCanBeOrphaned, TestAChildGivenUp). Disaster, displacement and journeys parting children from family, not yet |
 | NOPLOT | 36. Age determines independence | Open | Designed |  |
 | NOPLOT | 37. Biological needs continue | Partial | Partially implemented | Survival needs (hunger, thirst, energy, hygiene), heat |
 | NOPLOT | 38. Discovery is uncertain | Open | Designed |  |
@@ -5067,7 +5067,7 @@ By level: Designed 1781, Partially implemented 1922, Functional 242, Tested 374.
 | | **VOLUME VII — ADDITIONAL EMERGENT CHILDHOOD POSSIBILITIES** | | | |
 | NOPLOT | 50. The elderly guardians | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
 | NOPLOT | 51. The separated siblings | Open | Designed |  |
-| NOPLOT | 52. The unexpected inheritance | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
+| NOPLOT | 52. The unexpected inheritance | Partial | Partially implemented | A child who inherits a workplace can't keep it until grown; it stands vacant meanwhile, and anyone grown in the household or someone in need may take it up (TestTradesChangeHands). The guardian managing it for the child is not yet |
 | NOPLOT | 53. The wandering household | Open | Designed |  |
 | NOPLOT | 54. The struggling family | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
 | NOPLOT | 55. The rescued infant | Partial | Partially implemented | Villager births, naming days, children's games; no playable childhood yet |
@@ -5151,4 +5151,4 @@ By level: Designed 1781, Partially implemented 1922, Functional 242, Tested 374.
 | CHAT-8 | Permanent world setting restriction, strict medieval fantasy: no industrial, modern, steampunk or futuristic age however many years pass; no electrical technology, firearms, engines, vehicles, electronics; lightning stays magic; magic never disguises modern technology; applies to generation, NPC research, history and all future content | Done | Tested | Permanent constraint, enforced by TestStaysMedieval; recorded in GAME_DESIGN.md |
 | CHAT-9 | The hero creation screen had no button to begin and text stacked on top of each other: fix it | Done | Tested | The list scrolls inside its panel and the Begin button is pinned on screen (TestCreateScreenFits); the hero screen itself is being replaced by a real birth (BIRTH §1) |
 | CHAT-10 | A button to check for a new version that updates the game automatically from the public GitHub | Done | Tested | Title screen: Check for updates asks the public release page, downloads a newer build, checks it, swaps it in and restarts; saves carry over (TestCheckForUpdates) |
-| CHAT-11 | Anything that can happen in life should have a chance of happening, at any age: parents abandoning you at birth, being kidnapped as a child, parents dying (agreed: never sexual harm of a child, in any form) | Partial | Partially implemented | Parents can die of illness, old age, accidents and journeys; a villager's child left with nobody is taken in by kin or a household that knows them; a parent on an expedition arranges care or stays; a foundling start exists. Not yet: what happens to you if you're orphaned, a parent giving up a newborn, a child taken by a real character, missing parents, separations, changes of fortune. Sexual harm of a child is excluded, as agreed; all child harm stays non-graphic (NO PREDETERMINED LIFE §14) |
+| CHAT-11 | Anything that can happen in life should have a chance of happening, at any age: parents abandoning you at birth, being kidnapped as a child, parents dying (agreed: never sexual harm of a child, in any form) | Partial | Partially implemented | All as real chances, never rolled from a list. Parents die of illness, age, accidents and journeys; a parent can go missing and come home years later, or be taken for dead; a marriage can end; a mother alone at the end of her means may give up her baby to a household or the chapel; you or any child left with nobody is taken in by someone real if anyone will, or waits. Not yet: a child taken by a real character, war and disaster separating families. Sexual harm of a child is excluded, as agreed; all child harm stays non-graphic (NO PREDETERMINED LIFE §14) |

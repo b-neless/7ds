@@ -431,6 +431,7 @@ func (w *World) KillActor(t *Actor, cause string, by *Actor) {
 	n.DeathDay = w.dayIndex()
 	w.leaveHome(t)       // no longer one of the household (family_care.go)
 	w.bereavementHelp(t) // kin and neighbours help those left with young children (bereavement.go)
+	w.keeperGone(t)      // their workplace stands vacant (work_change.go)
 	w.holderDied(t)      // the Awakening goes with them (threads_npc.go)
 	if by != nil && by != t && (by.P != nil || by.NPC != nil) {
 		w.lawEvent("kill", by, t) // by their own hand (threads_laws.go)

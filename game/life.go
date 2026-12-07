@@ -312,6 +312,8 @@ func (w *World) lifeDay() {
 	w.familyMoveDay()        // and your own family's move, on its day (family_move.go)
 	w.missingDay()           // the missing: given up for dead, or home at last (missing.go)
 	w.marriagesDay(alive)    // a marriage gone sour for a year ends (separation.go)
+	w.workDay(alive)         // workplaces taken up, trades changed for want (work_change.go)
+	w.givingUpDay(alive)     // a mother at the end of her means gives up her baby (giving_up.go)
 	w.fosterDay(alive)       // a child left with nobody is taken in
 	w.eldersMoveInDay(alive) // and an old widowed parent goes to their children
 	w.births(alive, today)

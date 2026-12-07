@@ -53,6 +53,7 @@ func (w *World) goneMissing(t *Actor, x *Expedition, m *ExpMember) {
 	}
 	n.Missing = mi
 	n.Expedition = 0
+	w.keeperGone(t) // their workplace stands vacant (work_change.go)
 	t.Removed = true
 	n.Away = "missing"
 	w.leaveHome(t)

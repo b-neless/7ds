@@ -95,6 +95,7 @@ func (w *World) emigration(alive []*Actor) {
 // MoveAway sends someone off to live elsewhere.
 func (w *World) MoveAway(a *Actor, place string) {
 	n := a.NPC
+	w.keeperGone(a) // their workplace stands vacant (work_change.go)
 	n.Away = place
 	a.Removed = true
 	w.carryAway(a, place) // what they know goes with them (inventions.go)

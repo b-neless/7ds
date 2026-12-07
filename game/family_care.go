@@ -34,6 +34,9 @@ func (w *World) fosterDay(alive []*Actor) {
 		}
 		g := w.fosterer(c, alive)
 		if g == nil {
+			g = w.chapelKeeper() // the chapel takes in foundlings (giving_up.go)
+		}
+		if g == nil {
 			continue // nobody: tried again tomorrow
 		}
 		w.takeInChild(g, c)
@@ -43,7 +46,11 @@ func (w *World) fosterDay(alive []*Actor) {
 		if g := w.actorByID(p.P.Guardian); p.P.Guardian != 0 && g != nil && g.NPC != nil && !g.NPC.Dead {
 			return
 		}
-		if g := w.fosterer(p, alive); g != nil {
+		g := w.fosterer(p, alive)
+		if g == nil {
+			g = w.chapelKeeper()
+		}
+		if g != nil {
 			w.takeInPlayer(g)
 		}
 	}
