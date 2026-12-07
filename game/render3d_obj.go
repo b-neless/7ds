@@ -87,8 +87,11 @@ func (g *Game) drawObjects3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 			}
 		}
 		art := o.Art.seasonal()
+		sortUp, furn := 0.0, false
 		if ov := objOverride(o); ov != nil {
 			art = ov
+		} else if fa, up := w.furnLook(o); fa != nil {
+			art, sortUp, furn = fa, up, true // redrawn furniture (furniture.go)
 		}
 		fr := 0
 		if len(art.Frames) > 1 {
@@ -101,7 +104,7 @@ func (g *Game) drawObjects3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 			}
 		}
 		img := art.Frames[fr]
-		if o.Flat {
+		if o.Flat && !furn {
 			g.decal3(s, m, img, o.X-float64(art.OX*RS), o.Y-float64(art.OY*RS))
 			continue
 		}
@@ -115,14 +118,14 @@ func (g *Game) drawObjects3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 				opt.Alpha = 130
 			}
 		}
-		by := o.Y + o.SortDY
+		by := o.Y + o.SortDY + sortUp
 		sx, sy, _ := s.cam.Project(o.X, m.GroundY(o.X, o.Y), o.Y)
 		d := s.cam.Depth(o.X, m.GroundY(o.X, o.Y), by)
-		if o.SortDY == 0 {
+		if o.SortDY == 0 && sortUp == 0 {
 			opt.Upright, opt.BaseRow = &s.cam, art.OY
 		}
 		s.r.Sprite(img, sx-float64(art.OX), sy-float64(art.OY), d, opt)
-		if o.Over != nil {
+		if o.Over != nil && !furn {
 			ov := halfImg(o.Over, art == o.Art)
 			s.r.Sprite(ov, sx-float64(art.OX), sy-float64(art.OY), d*0.999, e.SpriteOpt{})
 		}
@@ -262,7 +265,7 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 	Z0, Z1 := float64((z0-2)*TS), float64((z1+4)*TS)
 	// blob shadows first, so nobody is darkened by their own
 	for _, a := range w.actorsFor(m) {
-		if a.Map != m || a.Removed || a.Sleeping || a.CarriedBy != nil || a.X < X0 || a.X > X1 || a.Y < Z0 || a.Y > Z1 || g.hiddenInside(m, a.X, a.Y) {
+		if a.Map != m || a.Removed || a.Sleeping || a.CarriedBy != nil || a.X < X0 || a.X > X1 || a.Y < Z0 || a.Y > Z1 || g.hiddenInside(m, a.X, a.Y) || underground(a) {
 			continue
 		}
 		if a.Swimming || a.Boat != nil || a.InBoat != nil || a.Bug != nil || a.Hawk != nil {
@@ -297,7 +300,7 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 		if a.Map != m || a.Removed || a.CarriedBy != nil || a.X < X0 || a.X > X1 || a.Y < Z0 || a.Y > Z1 {
 			continue
 		}
-		if g.hiddenInside(m, a.X, a.Y) || w.inBedDrawn(a) || inCradleDrawn(a) {
+		if g.hiddenInside(m, a.X, a.Y) || w.inBedDrawn(a) || inCradleDrawn(a) || underground(a) {
 			continue // in bed: drawn with the bed (beds.go)
 		}
 		img := g.actorFrame(a)
@@ -349,7 +352,7 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 		if a.P != nil && a.P.flying() {
 			up += (7 + math.Sin(g.Time*6)*1.5) * 2 / math.Cos(camPitch)
 		}
-		up += a.hopLift() / math.Cos(camPitch)
+		up += (a.hopLift() + a.airLift()) / math.Cos(camPitch)
 		up += a.climbLift()
 		sunk := 0
 		if a.Sink > 0 && img.H > 8 {

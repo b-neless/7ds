@@ -553,12 +553,14 @@ func (w *World) registerNPCs(t *Tourney, daysLeft int) {
 		if a == org || a.NPC == nil || a.NPC.Away != "" || a.Removed || t.entered(a.ID) || w.eligible(t, a) != "" || a.NPC.Companion || a.NPC.Role == RoleTraveller {
 			continue
 		}
-		s := w.fightWill(t, a) + 0.3*hash01(fmt.Sprintf("%s%d:%d", t.Key, t.Year, a.ID))
+		// (by name, so that who fancies their chances doesn't hang on the order
+		// the world numbered everyone in)
+		s := w.fightWill(t, a) + 0.3*hash01(fmt.Sprintf("%s%d:%s", t.Key, t.Year, a.Name))
 		if s < 0.75 {
 			continue
 		}
 		// a few each day, not all at once
-		if daysLeft > 0 && hash01(fmt.Sprintf("reg%s%d:%d:%d", t.Key, t.Year, a.ID, daysLeft)) < 0.45 {
+		if daysLeft > 0 && hash01(fmt.Sprintf("reg%s%d:%s:%d", t.Key, t.Year, a.Name, daysLeft)) < 0.45 {
 			continue
 		}
 		cs = append(cs, cand{a, s})

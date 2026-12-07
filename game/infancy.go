@@ -48,6 +48,7 @@ type InfantCare struct {
 	Tender                         int  // who's coming to see to them now (0: nobody)
 	OldLinen                       bool // the household's old linen already cut up for them
 	LastSeen                       float64
+	HeldAt                         float64 // when they were last picked up
 }
 
 // careAge: young enough to need looking after like this.
@@ -511,6 +512,7 @@ func (w *World) takeChild(x, a *Actor) bool {
 	}
 	c := w.ensureCare(a)
 	c.Carrier, c.Cradle = x.ID, false
+	c.HeldAt = w.Clock
 	return true
 }
 
@@ -816,6 +818,10 @@ func (w *World) carePlan(a *Actor, blk ActKind) *Activity {
 		if act := w.planPutDown(a, c); act != nil {
 			return act
 		}
+		// awake, content and held a good while: set down to play
+		if act := w.planSetDown(a, c, blk); act != nil {
+			return act
+		}
 	}
 	if d, ok := w.LyingIn[a.ID]; ok {
 		if w.dayIndex() > d {
@@ -936,11 +942,18 @@ func (w *World) minderCheck() {
 		}
 		c.LastSeen = w.Clock
 		if !a.Sleeping {
+			// a look at them: content and somewhere safe, they're left to
+			// it (a baby isn't carried about all day); only if they've got
+			// somewhere they shouldn't be are they picked up
 			w.SetActivity(m, newAct(ActRespond, "looking in on "+littleName(a),
 				&Step{Kind: SFollow, Who: a, Dur: 30, Fx: func(w *World, x *Actor) bool { return dist(x.X, x.Y, a.X, a.Y) < 1.5*TS }},
 				fxS(func(w *World, x *Actor) bool {
 					if a.CarriedBy == nil && !a.Sleeping {
-						w.takeChild(x, a)
+						if !w.safeForBaby(a) || w.ensureCare(a).Crying {
+							w.takeChild(x, a)
+						} else if x.BubbleT <= 0 && w.amb().Chance(0.5) {
+							x.Say(pickAmb(w, "There you are. Busy, are we?", "Good, you're happy there.", "What've you found?"), 3)
+						}
 					}
 					return true
 				})))
@@ -1024,4 +1037,110 @@ func (w *World) careLine(x, a *Actor) string {
 		return name + "'ll want feeding again soon. Always hungry, this one."
 	}
 	return strings.TrimSpace(name + " is a good little thing, mostly.")
+}
+
+// planSetDown: a baby awake, content and held a good while is put down, at
+// home, to look about and kick and (when they can) roll, scoot and crawl:
+// on the floor once they're past the first weeks, in the cradle before
+// that. Babies aren't carried all day.
+func (w *World) planSetDown(x, c *Actor, blk ActKind) *Activity {
+	cc := w.careOf(c)
+	if cc == nil || c.Sleeping || cc.Crying || !w.needSettled(cc) || blk == ActWork || blk == ActSleep {
+		return nil
+	}
+	held := 25.0 + 20*hash01(fmtInt("held", c.ID+int(cc.HeldAt)))
+	if w.Clock-cc.HeldAt < held {
+		return nil
+	}
+	home := w.homeOfChild(c)
+	if home == nil || w.BuildingAt(x.Map, x.X, x.Y) != home {
+		return nil
+	}
+	if w.ageYears(c) < 0.12*growScale(c) && !w.can(c, CapSit) {
+		// still very small: into the cradle, awake
+		cr := w.cradleOf(c)
+		if cr == nil || cr.Map != x.Map {
+			return nil
+		}
+		return newAct(ActRespond, "putting "+littleName(c)+" down",
+			goTo(cr.Map, cr.X, cr.Y+14),
+			fxS(func(w *World, x *Actor) bool {
+				w.layDown(x, c)
+				return true
+			}))
+	}
+	return newAct(ActRespond, "putting "+littleName(c)+" down to play",
+		fxS(func(w *World, x *Actor) bool {
+			w.setDownToPlay(x, c)
+			if x.BubbleT <= 0 {
+				x.Say(pickAmb(w, "Down you go. Have a wriggle.", "There. Play a while.", "Off you go, then."), 3)
+			}
+			return true
+		}))
+}
+
+// setDownToPlay: on the floor beside the carer, somewhere safe.
+func (w *World) setDownToPlay(x, c *Actor) bool {
+	if x.CarryingActor != c {
+		return false
+	}
+	m := x.Map
+	tx, ty := int(x.X)/TS, int(x.Y)/TS
+	bx, by, ok := 0.0, 0.0, false
+	for r := 0; r <= 2 && !ok; r++ {
+		for dy := -r; dy <= r && !ok; dy++ {
+			for dx := -r; dx <= r && !ok; dx++ {
+				if m.Walkable(tx+dx, ty+dy) {
+					px, py := tileCenter(tx+dx, ty+dy)
+					probe := &Actor{Map: m, X: px, Y: py, Wild: nil}
+					if w.safeSpot(probe) {
+						bx, by, ok = px, py, true
+					}
+				}
+			}
+		}
+	}
+	if !ok {
+		return false
+	}
+	x.CarryingActor = nil
+	c.CarriedBy, c.Cuddled = nil, false
+	c.Map, c.X, c.Y = m, bx, by
+	cc := w.ensureCare(c)
+	cc.Carrier, cc.Cradle = 0, false
+	return true
+}
+
+// safeForBaby: a little one where they may be left: at home, clear of the
+// fire and of water.
+func (w *World) safeForBaby(a *Actor) bool {
+	if home := w.homeOfChild(a); home != nil && w.BuildingAt(a.Map, a.X, a.Y) != home && !(home.Upstairs != nil && a.Map == home.Upstairs) {
+		return false
+	}
+	return w.safeSpot(a)
+}
+
+// safeSpot: not by a fire, a stove or water.
+func (w *World) safeSpot(a *Actor) bool {
+	m := a.Map
+	if m == nil {
+		return false
+	}
+	tx, ty := int(a.X)/TS, int(a.Y)/TS
+	for dy := -1; dy <= 1; dy++ {
+		for dx := -1; dx <= 1; dx++ {
+			if m.At(tx+dx, ty+dy).IsWater() {
+				return false
+			}
+		}
+	}
+	for _, o := range m.Objects {
+		switch o.Kind {
+		case OHearth, OStove, OOven, OCampfire, OFurnace, OFireRing:
+			if !o.Hidden && dist(o.X, o.Y, a.X, a.Y) < 1.8*TS {
+				return false
+			}
+		}
+	}
+	return true
 }

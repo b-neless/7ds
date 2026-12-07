@@ -312,12 +312,14 @@ type lbFoodSpot struct {
 
 // lbFoods: the food and water put out about you that the birds know of.
 func (w *World) lbFoods() []lbFoodSpot {
-	p := w.Player
-	m := p.Map
-	var out []lbFoodSpot
-	R := float64(lbRange * TS)
+	if w.lbFoodsC != nil {
+		return w.lbFoodsC
+	}
+	m := w.Over
+	out := []lbFoodSpot{}
+	defer func() { w.lbFoodsC = out }()
 	for _, fp := range w.BirdFood {
-		if fp.Map != m.ID || fp.Left <= 0.01 || math.Abs(fp.X-p.X) > R || math.Abs(fp.Y-p.Y) > R {
+		if fp.Map != m.ID || fp.Left <= 0.01 {
 			continue
 		}
 		n, cu, _ := w.seedEatersAt(m, fp.X, fp.Y, false)
@@ -327,7 +329,7 @@ func (w *World) lbFoods() []lbFoodSpot {
 		out = append(out, lbFoodSpot{X: fp.X, Y: fp.Y, H: m.GroundY(fp.X, fp.Y), Pile: fp})
 	}
 	for _, o := range m.Objects {
-		if math.Abs(o.X-p.X) > R || math.Abs(o.Y-p.Y) > R || o.Hidden {
+		if o.Hidden {
 			continue
 		}
 		switch o.Kind {
@@ -357,17 +359,16 @@ func (w *World) lbFoods() []lbFoodSpot {
 	return out
 }
 
-// lbFoodsFound: the birds about you find what's put out while you watch.
+// lbFoodsFound: the valley's birds find what's put out, by day.
 func (w *World) lbFoodsFound(mins float64) {
-	p := w.Player
-	m := p.Map
+	m := w.Over
 	for _, fp := range w.BirdFood {
-		if fp.Map == m.ID && math.Abs(fp.X-p.X) < 20*TS && math.Abs(fp.Y-p.Y) < 15*TS && w.Daylight() >= 0.3 {
+		if fp.Map == m.ID && w.Daylight() >= 0.3 {
 			fp.Found += mins
 		}
 	}
 	for _, o := range m.Objects {
-		if (o.Kind == OBirdTable || o.Kind == OHangingFeeder) && o.Items[IBirdSeed] > 0 && math.Abs(o.X-p.X) < 20*TS && w.Daylight() >= 0.3 {
+		if (o.Kind == OBirdTable || o.Kind == OHangingFeeder) && o.Items[IBirdSeed] > 0 && w.Daylight() >= 0.3 {
 			w.setFeederFound(o.ID, w.feederFound[o.ID]+mins)
 		}
 	}
@@ -376,7 +377,7 @@ func (w *World) lbFoodsFound(mins float64) {
 // lbEat: a bird at the food takes a peck.
 func (w *World) lbEat(b *LiveBird, f *lbFoodSpot) bool {
 	bite := 0.4 + float64(Birds[b.Sp].Size)*0.3
-	ri := w.ecoRegionAt(w.Player.Map, b.X, b.Y)
+	ri := w.ecoRegionAt(w.Over, b.X, b.Y)
 	switch {
 	case f.Bath:
 		if f.Obj.Stage <= 0 {
@@ -387,7 +388,10 @@ func (w *World) lbEat(b *LiveBird, f *lbFoodSpot) bool {
 		if f.Obj.Hidden || f.Obj.Map == nil {
 			return false
 		}
-		f.Obj.Life -= bite * 20 // picked over, it goes sooner
+		// picked over, it goes sooner: a mouthful at a peck (a crow's
+		// meal is a few mouthfuls, a rabbit dozens of meals), so a dozen
+		// crows clear one in about a day
+		f.Obj.Life -= bite * 0.4
 		return true
 	case f.Pile != nil:
 		if f.Pile.Left <= 0.01 {

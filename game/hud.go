@@ -110,7 +110,7 @@ func (g *Game) drawHUD(fb *Img) {
 	// survival needs, gold and valor
 	darkPanel(fb, 4, 4, 184, 66)
 	g.drawHUDPortrait(fb, 8, 8)
-	fb.TextShadow(46, 8, firstName(p.Name), uiInk, uiDark, 1)
+	fb.TextShadow(46, 8, firstName(p.Name), hudInk, hudDark, 1)
 	needIcon(fb, 46, 18, 0)
 	bar(fb, 56, 18, 126, 6, p.HP, p.MaxHP, 0xd84848, fmt.Sprintf("%d/%d", int(p.HP), int(p.MaxHP)))
 	needIcon(fb, 46, 27, 2)
@@ -248,10 +248,12 @@ func (g *Game) drawHUD(fb *Img) {
 			fb.TextShadow(tx+4, ty+h+2, fmt.Sprintf("+%d request(s)", cnt), e.Hex(0xa0e090), e.Hex(0x140e14), 1)
 		}
 	}
-	// ---- Terraria-style hotbar: 10 numbered slots, selected slot raised
+	// ---- the hotbar: ten numbered slots set in a wooden bar (SDV §78), the
+	// selected one raised and ringed in gold
 	const sw, gap = 24, 2
 	hx := ScreenW/2 - (10*(sw+gap)+2*28+8)/2
 	hy := ScreenH - 30
+	hotbarWood(fb, hx-4, hy-4, 10*(sw+gap)+6, sw+8)
 	for i := 0; i < 10; i++ {
 		x := hx + i*(sw+gap)
 		yy := hy
@@ -259,13 +261,7 @@ func (g *Game) drawHUD(fb *Img) {
 		if sel {
 			yy -= 3
 		}
-		fb.BlendRect(x, yy, sw, sw, 0xd0201820)
-		bc := e.WithAlpha(0x8a7050, 230)
-		if sel {
-			bc = e.Hex(0xffd860)
-			fb.RectLine(x-1, yy-1, sw+2, sw+2, e.Hex(0x5a4010))
-		}
-		fb.RectLine(x, yy, sw, sw, bc)
+		hotSlot(fb, x, yy, sw, sel)
 		id := pd.Hotbar[i]
 		if k := hotMove(id); k > 0 {
 			if pw, mv, cd := g.W.hotMoveDef(p, k); pw != nil {
@@ -277,14 +273,14 @@ func (g *Game) drawHUD(fb *Img) {
 		} else if id != INone && id > 0 && Items[id] != nil && p.Inv.Count(id) > 0 {
 			fb.Draw(Items[id].Icon, x+4, yy+4)
 			if c := p.Inv.Count(id); c > 1 {
-				fb.TextShadow(x+sw-1-e.TextWidth(itoa(c)), yy+15, itoa(c), cWhite, e.Hex(0x140e14), 1)
+				fb.TextShadow(x+sw-1-e.TextWidth(itoa(c)), yy+15, itoa(c), cWhite, e.Hex(0x3a1e0e), 1)
 			}
 			if id == pd.Weapon || (Items[id].Slot != SlotNone && pd.Equip[Items[id].Slot] == id) {
 				fb.FillRect(x+2, yy+sw-3, sw-4, 1, e.Hex(0x80e0ff))
 			}
 		}
 		k := itoa((i + 1) % 10)
-		fb.TextShadow(x+2, yy+1, k, e.Hex(0xd8c8a8), e.Hex(0x140e14), 1)
+		fb.Text(x+2, yy+1, k, e.Hex(0x8a6040), 1)
 	}
 	g.drawBuildButton(fb)
 	// tooltip for the selected slot
@@ -309,7 +305,8 @@ func (g *Game) drawHUD(fb *Img) {
 	}
 	for i, sec := range []bool{false, true} {
 		x := hx + 10*(sw+gap) + 6 + i*28
-		fb.BlendRect(x, hy, 24, 24, 0xd0201820)
+		hotbarWood(fb, x-2, hy-2, 28, 28)
+		fb.BlendRect(x, hy, 24, 24, 0xe0301a10)
 		col := e.Hex(AffColor[pd.Aff])
 		locked := sec && masteryLevel(pd.Mastery) < 2
 		if locked {
@@ -602,12 +599,28 @@ func (g *Game) drawOverlays(fb *Img, m *Map, vx, vy, zoom float64) {
 		if side, ok := w.meleeSide(a); ok {
 			fb.FillRect(sx-4, sy-18, 8, 4, e.Hex(meleeColours[side])) // their side's ribbon (melee.go)
 		}
-		if g.Set.NameTags && a.NPC != nil && a != p && dist(a.X, a.Y, p.X, p.Y) < 4*TS && a.BubbleT <= 0 && (!w.infantPlayer() || w.knowsName(p, a)) {
+		// names over heads, at any age; your family marked as yours (Mum,
+		// Dad, your sister...) and shown from further off
+		kin := ""
+		if a.NPC != nil && !a.NPC.Dead {
+			kin = w.kinWord(p, a)
+		}
+		reach := 4.0 * TS
+		if closeKin(kin) {
+			reach = 9 * TS
+		}
+		if g.Set.NameTags && a.NPC != nil && a != p && dist(a.X, a.Y, p.X, p.Y) < reach && a.BubbleT <= 0 {
 			name := firstName(a.Name)
-			if w.infantPlayer() {
-				name = w.babyNameFor(p, a) // only what you know them as
+			col := e.Hex(0xf0e8d0)
+			if kin != "" {
+				name += " · " + kin
+				col = e.Hex(0xffd890)
 			}
-			fb.TextOutline(sx-e.TextWidth(name)/2, sy-10, name, e.Hex(0xf0e8d0), e.Hex(0x140e14), 1)
+			nx := sx - e.TextWidth(name)/2
+			if closeKin(kin) {
+				familyMark(fb, nx-9, sy-10)
+			}
+			fb.TextOutline(nx, sy-10, name, col, e.Hex(0x140e14), 1)
 		}
 		if a.NPC != nil && a.NPC.Quest != nil && a.NPC.Quest.State == QOffered && a.BubbleT <= 0 {
 			by := sy - 12 + int(math.Sin(g.Time*4)*2)
@@ -714,4 +727,45 @@ func interiorMiniColour(m *Map, tx, ty int, ground uint32) uint32 {
 		return e.Hex(0x3a2c24)
 	}
 	return ground
+}
+
+// hotbarWood: the wooden bar the hotbar's slots sit in.
+func hotbarWood(fb *Img, x, y, w, h int) {
+	fb.BlendRect(x+2, y+3, w, h, 0x50000000)
+	fb.FillRect(x, y, w, h, uiDark)
+	fb.FillRect(x+1, y+1, w-2, h-2, e.Hex(0xb46a34))
+	fb.FillRect(x+1, y+1, w-2, 1, e.Hex(0xdc9a52))
+	fb.FillRect(x+1, y+h-2, w-2, 1, e.Hex(0x7a4220))
+	for xx := x + 5; xx < x+w-5; xx += 9 {
+		fb.Set(xx, y+2, e.Hex(0x9a5428))
+	}
+}
+
+// hotSlot: one hotbar slot: a cream well, set into the wood; the chosen one
+// gold-ringed.
+func hotSlot(fb *Img, x, y, s int, sel bool) {
+	fb.FillRect(x, y, s, s, e.Hex(0x7a4220))
+	fb.FillRect(x+1, y+1, s-2, s-2, e.Hex(0xf2dcae))
+	fb.FillRect(x+1, y+1, s-2, 1, e.Hex(0xc8a470)) // the well's shadowed lip
+	fb.FillRect(x+1, y+1, 1, s-2, e.Hex(0xd8b884))
+	if sel {
+		fb.RectLine(x-1, y-1, s+2, s+2, e.Hex(0xffd860))
+		fb.RectLine(x-2, y-2, s+4, s+4, e.Hex(0x7a4a10))
+	}
+}
+
+// familyMark: a little house over the name of one of your own family.
+func familyMark(fb *Img, x, y int) {
+	ink := e.Hex(0x140e14)
+	roof, wall := e.Hex(0xe0603a), e.Hex(0xffe0a0)
+	fb.FillRect(x+1, y+3, 6, 4, ink)
+	fb.FillRect(x+2, y+4, 4, 3, wall)
+	for i := 0; i < 4; i++ {
+		fb.HLine(x+3-i, x+4+i, y+i, ink)
+		if i > 0 {
+			fb.HLine(x+4-i, x+3+i, y+i, roof)
+		}
+	}
+	fb.Set(x+3, y+5, ink) // the door
+	fb.Set(x+3, y+6, ink)
 }

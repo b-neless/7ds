@@ -693,7 +693,7 @@ func (m *BuildMenu) Draw(g *Game, fb *Img) {
 	fb.Text(buildPanelW-16, 46, ">", uiSel, 1)
 	fb.Text(10+(buildPanelW-16-e.TextWidth(cat))/2, 46, cat, uiSel, 1)
 	// search
-	fb.FillRect(10, 58, buildPanelW-16, 12, e.Hex(0x1a1f28))
+	fb.FillRect(10, 58, buildPanelW-16, 12, uiParch2)
 	q := m.search
 	if q == "" && !m.searching {
 		q = "Search (Tab)"
@@ -772,7 +772,7 @@ func (m *BuildMenu) Draw(g *Game, fb *Img) {
 	hint := "Arrows: move  E: build  R: turn  G: take down  Q/F: kind  V: favourite  Z: can build  K: done"
 	tw := e.TextWidth(hint) + 10
 	darkPanel(fb, ScreenW/2-tw/2+buildPanelW/2, ScreenH-46, tw, 13)
-	fb.Text(ScreenW/2-tw/2+buildPanelW/2+5, ScreenH-43, hint, uiInk, 1)
+	fb.Text(ScreenW/2-tw/2+buildPanelW/2+5, ScreenH-43, hint, hudInk, 1)
 }
 
 // needsLine: what a piece takes: kits in the bag, or materials and a tool

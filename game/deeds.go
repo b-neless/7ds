@@ -113,7 +113,20 @@ type famRow struct {
 func (w *World) familyRows() []famRow {
 	p := w.Player
 	var out []famRow
-	out = append(out, famRow{label: "You: " + p.Name, a: p, note: fmt.Sprintf("%s, %d", RaceNames[p.P.Race], int(p.P.Age))})
+	out = append(out, famRow{label: "You: " + p.Name, a: p, note: fmt.Sprintf("%s, %s", RaceNames[p.P.Race], w.ageLabel(p))})
+	// the family you were born into (the tree has them all: Enter)
+	for _, row := range w.familyTree(p) {
+		for _, n := range row {
+			if n.you || n.a == nil || n.a.ID == p.P.Spouse || hasParent(parentIDs(n.a), p.ID) {
+				continue
+			}
+			lbl := n.kin + ": " + n.a.Name
+			if n.a.NPC != nil && n.a.NPC.Dead {
+				lbl += " (died)"
+			}
+			out = append(out, famRow{label: lbl, a: n.a})
+		}
+	}
 	if sp := w.actorByID(p.P.Spouse); sp != nil {
 		out = append(out, famRow{label: "Spouse: " + sp.Name, a: sp})
 	}
@@ -161,6 +174,7 @@ func (m *JournalMenu) drawFamily(g *Game, fb *Img, dx int) {
 		fb.Draw(pt, dx, 66)
 	}
 	fb.Text(dx+90, 70, a.Name, uiSel, 1)
+	fb.Text(dx, 300, "Enter: the family tree", uiInk2, 1)
 	if a == w.Player {
 		fb.Text(dx+90, 82, r.note, uiInk2, 1)
 		return

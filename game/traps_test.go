@@ -21,7 +21,7 @@ func TestSnaresAndBeehives(t *testing.T) {
 			ok := true
 			for dy := -1; dy <= 1 && ok; dy++ {
 				for dx := -1; dx <= 2; dx++ {
-					if m.At(tx+dx, ty+dy) != TGrass || !m.Walkable(tx+dx, ty+dy) || m.BldAt(tx+dx, ty+dy) >= 0 || w.objAt(m, tx+dx, ty+dy) {
+					if m.At(tx+dx, ty+dy) != TGrass || !m.Walkable(tx+dx, ty+dy) || m.BldAt(tx+dx, ty+dy) >= 0 || w.objAt(m, tx+dx, ty+dy) || w.objAtTile(m, tx+dx, ty+dy) != nil {
 						ok = false
 						break
 					}

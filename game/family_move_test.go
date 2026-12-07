@@ -128,8 +128,16 @@ func TestYourFamilyMoves(t *testing.T) {
 	if !bed {
 		t.Fatal("no bed or cradle for you in the new house")
 	}
+	// a little one is carried there, on foot, down the lane (no jump)
+	for i := 0; i < 60*60*3 && dist2b(p, to) > 6*TS; i++ {
+		x0, y0 := p.X, p.Y
+		w.Step(tick)
+		if p.Map == to.Map && dist(p.X, p.Y, x0, y0) > 2*TS {
+			t.Fatalf("jumped %.1f tiles on the way", dist(p.X, p.Y, x0, y0)/TS)
+		}
+	}
 	if dist2b(p, to) > 6*TS {
-		t.Fatal("not walked to the new house")
+		t.Fatalf("not walked to the new house (care age %v, %.1f tiles off, carried %v)", w.careAge(p), dist2b(p, to)/TS, p.CarriedBy != nil)
 	}
 	stayed := 0
 	for _, x := range housemates {

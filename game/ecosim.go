@@ -254,6 +254,27 @@ func (c EcoClimate) Words() []string {
 // founding densities: animals per unit of suitable habitat
 var foundDensity = map[string]float64{"rabbit": 0.05, "deer": 0.012, "boar": 0.006, "fox": 0.0016, "hedgehog": 0.008, "duck": 0.025}
 
+// valleyRoom: in the valley's own map, how much closer than the country's
+// figures each kind can live (FIXES §61-67). The country's figures (Crowd,
+// foundDensity) were set as if each tile were a patch of country, so the
+// valley map, about 95 by 70 paces, held 490 rabbits, 45 roe deer, 43 boar
+// and 49 foxes. A tile is a pace (a grown person stands two tiles tall),
+// so here each kind keeps the room its home range needs: a rabbit's burrow
+// and grazing, a deer's patch of wood, a sounder's wallow and rooting, a
+// fox's territory, a hedgehog's beat round the gardens (a handful in the
+// whole valley, now that every one of them comes out at dusk). The lands
+// beyond the valley are measured in their own terms and keep the country's
+// figures.
+var valleyRoom = map[string]float64{"rabbit": 0.17, "deer": 0.08, "boar": 0.15, "fox": 0.12, "hedgehog": 0.08, "duck": 0.67}
+
+// crowdOf: the crowding figure for a kind in a region.
+func crowdOf(sp *SpeciesDef, rg *EcoRegion) float64 {
+	if f, ok := valleyRoom[sp.Key]; ok && rg.Valley {
+		return sp.Crowd * f
+	}
+	return sp.Crowd
+}
+
 // newEco: the country as it is when the story begins.
 func newEco(m *Map, trees []*Object, seed uint64, startDay int) *Eco {
 	return newEcoBurn(m, trees, seed, startDay, ecoBurnIn)
@@ -283,6 +304,9 @@ func newEcoBurn(m *Map, trees []*Object, seed uint64, startDay, burn int) *Eco {
 				continue // packs below
 			}
 			x := hab * foundDensity[s.Key] * r.FRange(0.7, 1.3)
+			if f, ok := valleyRoom[s.Key]; ok && rg.Valley {
+				x *= f
+			}
 			n := int(x)
 			if r.Chance(x - float64(n)) {
 				n++
@@ -305,6 +329,7 @@ func newEcoBurn(m *Map, trees []*Object, seed uint64, startDay, burn int) *Eco {
 		}
 	}
 	ec.index()
+	ec.allotBirds()
 	ec.stockBirds(seed) // after the voles and the carrion: the hawks need them
 	for ec.Day < startDay {
 		ec.Step()
@@ -416,6 +441,7 @@ func emod(a, b int) int {
 func (ec *Eco) Step() {
 	ec.Day++
 	day := ec.Day
+	ec.allotBirds()
 	s := ec.season(day)
 	if ec.byID == nil {
 		ec.index()
@@ -1121,7 +1147,7 @@ func (ec *Eco) breed(c *census, day, s int) {
 			list := c.in[ri][si]
 			// crowding: the more of them for the room, the fewer young
 			// (stress, fights over burrows and territory, poorer milk)
-			crowd := float64(len(list)) / math.Max(1, ec.Regions[ri].habitat(sp)*sp.Crowd)
+			crowd := float64(len(list)) / math.Max(1, ec.Regions[ri].habitat(sp)*crowdOf(sp, ec.Regions[ri]))
 			brake := math.Max(0, math.Min(1, 1.4-crowd))
 			if sp.OnlyAlphas {
 				// a pack's pair breeds whatever the crowd: the number of packs
@@ -1420,7 +1446,7 @@ func (ec *Eco) outbreaks(c *census, day int) {
 				continue
 			}
 			n := float64(len(c.in[ri][si]))
-			room := math.Max(1, rg.habitat(sp)*sp.Crowd)
+			room := math.Max(1, rg.habitat(sp)*crowdOf(sp, rg))
 			if over := n/room - 1; over > 0 && r.Chance(0.02*over) {
 				rg.Sick[si] = int32(day + 8 + r.Intn(10))
 				if rg.Valley {
@@ -1449,8 +1475,11 @@ func (ec *Eco) moveAbout(c *census, day, s int) {
 		mature := int(sp.Maturity * DaysPerYear)
 		switch {
 		case ageD == mature && r.Chance(sp.Disperse) && !(sp.OnlyAlphas && ec.packAdults(a.Pack) < 4):
-			// grown: off to find a place of its own
-			ec.leave(a, rg.Near[r.Intn(len(rg.Near))])
+			// grown: off to find a place of its own, where there's room for
+			// one more (a land full to its home ranges turns it away)
+			if to := rg.Near[r.Intn(len(rg.Near))]; ec.roomFor(c, sp, int(a.Sp), to) {
+				ec.leave(a, to)
+			}
 		case sp.Migrates && rg.Frozen:
 			// the water's frozen: make for open water
 			ec.leave(a, ec.towardOpenWater(rg))
@@ -1461,7 +1490,7 @@ func (ec *Eco) moveAbout(c *census, day, s int) {
 			}
 		case a.Fed < 0.3 && r.Chance(0.12) && !(sp.Hibernates && s == 3):
 			// hungry: somewhere with more to eat
-			if best := ec.betterFed(sp, rg); best >= 0 {
+			if best := ec.betterFed(sp, rg); best >= 0 && ec.roomFor(c, sp, int(a.Sp), best) {
 				ec.leave(a, best)
 			}
 		case sp.Key == "wolf" && a.Pack == 0 && ageD > mature && r.Chance(0.15):
@@ -1470,6 +1499,17 @@ func (ec *Eco) moveAbout(c *census, day, s int) {
 			ec.leave(a, rg.Near[r.Intn(len(rg.Near))]) // a big or hungry pack sheds its young adults
 		}
 	}
+}
+
+// roomFor: whether a land has a home range free for one more of a kind.
+// The valley's map is held to its kinds' home ranges (valleyRoom); the
+// lands beyond take whoever comes, as before.
+func (ec *Eco) roomFor(c *census, sp *SpeciesDef, si, to int) bool {
+	nr := ec.Regions[to]
+	if sp.OnlyAlphas || sp.Crowd <= 0 || !nr.Valley {
+		return true
+	}
+	return float64(len(c.in[to][si])) < nr.habitat(sp)*crowdOf(sp, nr)
 }
 
 // mayLeavePack: a young wolf, not one of the breeding pair, leaves a pack

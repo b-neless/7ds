@@ -23,8 +23,16 @@ func TestBirdsong(t *testing.T) {
 		}
 		x, y := tileCenter(60, 47)
 		w.Teleport(w.Player, w.Over, x, y)
+		w.Step(tick)
 		if prep != nil {
 			prep(w)
+		}
+		// the garden birds of the village about the square
+		for _, k := range []string{"robin", "blackbird", "chaffinch", "bluetit"} {
+			ri := w.ecoRegionAt(w.Over, x, y)
+			if w.Eco.Regions[ri].Birds[birdIdx(k)].count() > 0 || k != "blackbird" {
+				birdsLiveNear(w, k, 2)
+			}
 		}
 		heard := map[string]int{}
 		w.Sfx = func(name string, x, y float64, m *Map, vol float32) { heard[name]++ }
@@ -58,11 +66,21 @@ func TestBirdsong(t *testing.T) {
 	if wet := listen(0, 5, 120, true, nil); songs(wet)-wet["honk"] > 0 { // (geese fly over in any weather)
 		t.Fatalf("birds singing in the rain: %v", wet)
 	}
-	// the blackbirds gone from this part of the valley: none sing
+	// the blackbirds gone from the valley: none sing (each song is a bird's)
 	quiet := listen(0, 5, 120, false, func(w *World) {
-		ri := w.ecoRegionAt(w.Player.Map, w.Player.X, w.Player.Y)
-		st := &w.eco().Regions[ri].Birds[birdIdx("blackbird")]
-		st.Adult, st.Young = 0, 0
+		bi := birdIdx("blackbird")
+		for _, rg := range w.eco().Regions {
+			if rg.Valley {
+				rg.Birds[bi].Adult, rg.Birds[bi].Young = 0, 0
+			}
+		}
+		keep := w.Birdfolk[:0]
+		for _, b := range w.Birdfolk {
+			if b.Sp != bi {
+				keep = append(keep, b)
+			}
+		}
+		w.Birdfolk = keep
 	})
 	if quiet["blackbird"] > 0 || songs(quiet) == 0 {
 		t.Fatalf("with no blackbirds: %v", quiet)

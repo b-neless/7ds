@@ -71,6 +71,24 @@ Environment:
 | Sleeping in bed: every kind of bed, single and double, with sleepers drawn with the bed; a face on the pillow, nothing of the sleeper below the blanket's edge but their hands, two sleepers well apart, an empty bed empty | `TestSleepingInBed` | **Passed** |
 | Into bed and out: sitting on the edge, lying down, lying; sitting up awake; a stretch on getting up, standing still a moment before setting off | `TestIntoBedAndOut` | **Passed** |
 | A baby in the cradle: drawn lying in it, face on its pillow, not on their own; an empty cradle empty | `TestBabyInTheCradle` | **Passed** |
+| The valley's birds are the country's own count of them, each with its own place in its part of the valley; walking the valley end to end makes and takes away none | `TestBirdsAreTheValleys` | **Passed** |
+| Birds go up from anyone coming close, and grow used to someone about their place who leaves them be | `TestBirdsTakeFlight` | **Passed** |
+| Birds roost at dark and shelter in heavy rain; owls the other way round | `TestBirdsKeepHours` | **Passed** |
+| Water birds live on the valley's water | `TestWaterBirdsOnWater` | **Passed** |
+| The birds are saved: the same birds, homes and flocks after a load; a damaged save refuses to load | `TestBirdsAreKept` | **Passed** |
+| Birds fly up over roofs and tree crowns, not through them | `TestBirdsFlyOverThings` | **Passed** |
+| A flock lands spread out, and follows one of its own down to feed | `TestFlocksKeepTheirSpace` | **Passed** |
+| The valley isn't crowded: a few hundred birds in all, land animals within what it holds, about five birds on a screen | `TestTheValleyIsNotCrowded` | **Passed** |
+| An animal stops and watches before it runs, head up and facing you; standing still a way off, it settles | `TestAnimalsWatchBeforeTheyRun` | **Passed** |
+| Running puts animals up from further off than walking; creeping gets you nearer | `TestRunningScaresThemSooner` | **Passed** |
+| The villagers frighten animals as the player does | `TestOthersScareThemToo` | **Passed** |
+| Animals grow used to someone, and only to them; one that's been chased is warier | `TestAnimalsGetUsedToYou` | **Passed** |
+| Ducks are the valley's own; pressed, they fly to other water rather than vanishing; frozen water drives them off | `TestDucks` | **Passed** |
+| Hedgehogs come out of their own nests at dusk and go back into them at first light | `TestHedgehogsAtDusk` | **Passed** |
+| Furniture drawn at the game's own scale with shadows; chairs facing four ways; a candle on a table, on the wall or on a stand; something put down on a table lies on its top, and stays over a save | `TestFurniture` | **Passed** |
+| The furniture inspector notices a piece placed over another, and reports what it is, its footprint, whose it is and how it's placed | `TestFurnitureInspector` | **Passed** |
+| A baby knows their family: Mum and Dad named as such, in the family tree; their age reads in days, then months; the baby HUD and the family tree pages draw | `TestBabyKnowsTheirFamily` | **Passed** |
+| A content baby held a good while at home is put down to play, somewhere safe, on the floor; on the floor they can roll and scoot, and the next milestone shows | `TestBabyPutDownToPlay` | **Passed** |
 | One seed, one world for a fortnight: two worlds of the same seed, compared every day for fourteen days, match in every person's place, health, coins and belongings and every shop's stock | `TestOneSeedOneFortnight` | **Passed** |
 
 ## Camera and rendering stability (CAMERA)

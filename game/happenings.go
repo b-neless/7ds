@@ -143,7 +143,27 @@ func (w *World) catUpTree() {
 	t := trees[w.amb().Intn(len(trees))]
 	c := w.put(w.Over, OCatTree, t.TX, t.TY+1, 0, 0, single(paintCatInTree(), 7, 60))
 	c.Name = "A cat, stuck"
-	w.Happening = &Happening{Kind: "cat", Who: kid.ID, TX: c.TX, TY: c.TY, Until: w.Clock + 10*60}
+	// left be, a cat comes down by itself in a few hours
+	w.Happening = &Happening{Kind: "cat", Who: kid.ID, TX: c.TX, TY: c.TY, Until: w.Clock + float64(180+w.amb().Intn(150))}
+}
+
+// happeningTick, each game minute: a cat nobody fetched down climbs down on
+// its own when its time is up (the child stops calling then, so the cat
+// must not still be up there).
+func (w *World) happeningTick() {
+	h := w.Happening
+	if h == nil || h.Done || h.Kind != "cat" || w.Clock < h.Until {
+		return
+	}
+	for _, o := range append([]*Object(nil), w.Over.Objects...) {
+		if o.Kind == OCatTree {
+			w.RemoveObject(o)
+		}
+	}
+	h.Done = true
+	if kid := w.actorByID(h.Who); kid != nil && kid.NPC != nil && kid.Map == w.Over && dist(kid.X, kid.Y, float64(h.TX*TS), float64(h.TY*TS)) < 4*TS {
+		kid.Say(pickAmb(w, "You came down! Silly thing.", "There you are!", "Don't do that again."), 3)
+	}
 }
 
 // restoreHappening puts a saved trouble back in the world.

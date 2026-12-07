@@ -18,12 +18,15 @@ var forgivingTiming bool
 // applyContrast: the interface's colours, ordinary or high contrast.
 func applyContrast(on bool) {
 	if on {
+		// white on near-black, the frame bright
 		uiInk, uiInk2, uiSel = e.Hex(0xffffff), e.Hex(0xe0e0e0), e.Hex(0xffe066)
 		uiFrame, uiGold = e.Hex(0xffd070), e.Hex(0x5a4010)
+		uiParch, uiParch2, uiShadow = e.Hex(0x101010), e.Hex(0x2a2a2a), e.Hex(0x000000)
 		return
 	}
-	uiInk, uiInk2, uiSel = e.Hex(0xeee4cc), e.Hex(0xa8a294), e.Hex(0xf2c45a)
-	uiFrame, uiGold = e.Hex(0xb8964e), e.Hex(0x7a5e2a)
+	uiInk, uiInk2, uiSel = e.Hex(0x4a2a14), e.Hex(0x86603e), e.Hex(0xa83a14)
+	uiFrame, uiGold = e.Hex(0xb46a34), e.Hex(0xf6c66a)
+	uiParch, uiParch2, uiShadow = e.Hex(0xf2dcae), e.Hex(0xe2c088), e.Hex(0xd8b478)
 }
 
 // tip: a first-time explanation.

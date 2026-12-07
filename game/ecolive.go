@@ -25,10 +25,16 @@ type ecoShowRule struct {
 	cap int
 }
 
+// Every one of them, now (FIXES §61-70): the valley's numbers are kept to
+// what its land and the animals' home ranges hold (valleyRoom), so each
+// animal can be on the map as itself, where it lives, whether anyone's
+// looking or not. (Before, there were ten times as many, and one rabbit on
+// the map stood for twenty-five: the rest were somewhere out of sight, and
+// the ones you saw slipped away and came out again as others.)
 var ecoShowRules = map[string]ecoShowRule{
-	"rabbit": {25, 3},
-	"deer":   {4, 2},
-	"boar":   {8, 2},
+	"rabbit": {1, 999},
+	"deer":   {1, 999},
+	"boar":   {1, 999},
 	"wolf":   {1, 6},
 }
 
@@ -108,7 +114,19 @@ func (w *World) ecoSync() {
 			continue // raiders are out of their own country till dawn
 		}
 		if !gone && a.Map == w.Over {
-			if a.Wild != nil && int(an.Region) != a.Wild.recRegion || a.Mon != nil && int(an.Region) != a.Mon.recRegion {
+			if a.Wild != nil && int(an.Region) != a.Wild.recRegion {
+				if int(an.Region) < 9 {
+					// moved to another part of the valley: it goes there on
+					// its own feet, to settle (FIXES §65)
+					if x, y, ok := w.ecoSpot(Species[an.Sp], int(an.Region), uint64(an.ID)); ok {
+						a.Wild.HomeX, a.Wild.HomeY = x, y
+						a.Wild.tx, a.Wild.ty = x, y
+						a.Wild.recRegion = int(an.Region)
+					}
+				} else {
+					gone = true // out of the valley altogether: it goes when nobody's looking
+				}
+			} else if a.Mon != nil && int(an.Region) != a.Mon.recRegion {
 				gone = true // it has moved on to other country
 			}
 		}
@@ -305,6 +323,10 @@ func (w *World) materialise(an *Animal, region int) *Actor {
 		a.Wild.Rec = an.ID
 		a.Wild.recRegion = region
 		a.Wild.Wary = float64(an.Caution)
+		if h := w.Eco.HomeOf(an.Home); h != nil && h.TX >= 0 {
+			// its own burrow, den or form is home
+			a.Wild.HomeX, a.Wild.HomeY = tileCenter(int(h.TX), int(h.TY))
+		}
 		w.recLook(a, an)
 	}
 	an.X, an.Y = float32(x), float32(y)
@@ -549,8 +571,8 @@ func (w *World) homeSpot(h *AnimalHome) (int, int, bool) {
 		fromSquare := math.Hypot(float64(tx)-60, float64(ty)-45.5)
 		switch h.Kind {
 		case HomeWarren:
-			if fromSquare < 14 || w.treesNear(tx, ty, 3) == 0 && tries < 200 {
-				continue // a bank under the hedges and trees
+			if fromSquare < 17 || w.treesNear(tx, ty, 3) == 0 && tries < 200 {
+				continue // a bank under the hedges and trees, its grazing clear of the square
 			}
 		case HomeDen:
 			if fromSquare < 26 || w.treesNear(tx, ty, 4) < 4 || w.nearHouses(tx, ty, 14) {

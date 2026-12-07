@@ -479,6 +479,11 @@ func (g *gbake) pixel(px, py int) (uint32, bool) {
 		return g.naturalPixel(t, px, py)
 	}
 	n := e.Rnd01(px, py, g.sd+30)
+	if t == TFloorWood || t == TFloorStone {
+		if st, ok := m.FloorStyle[m.Bld[ty*m.W+tx]]; ok && st != fsPlain {
+			return floorPixel(st, px, py, g.sd), false
+		}
+	}
 	switch t {
 	case TFloorWood, TDoorway:
 		if t == TDoorway {

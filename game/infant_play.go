@@ -56,8 +56,13 @@ func (g *Game) updateInfant(dt float64, modal bool) {
 			a.Moving = true
 			w.tryCap(a, CapWalk, dt*0.0004)
 			w.tryCap(a, CapStand, dt*0.0004)
-		case !carried && w.ageYears(a) > 0.4*growScale(a) && !a.Sleeping:
-			// trying to get going: every try brings it nearer
+		case !carried && w.ageYears(a) > 0.25*growScale(a) && !a.Sleeping:
+			// trying to get going: on the floor, a roll and a scoot, a
+			// little way at a time; every try brings crawling nearer
+			if !c.Cradle {
+				w.movePlayer(a, mx/l*a.Speed*0.07*dt, my/l*a.Speed*0.07*dt)
+				a.Moving = true
+			}
 			w.tryCap(a, CapSit, dt*0.0008)
 			w.tryCap(a, CapCrawl, dt*0.0008)
 		}
@@ -470,18 +475,50 @@ func (g *Game) drawInfantHUD(fb *Img) {
 	if c == nil {
 		return
 	}
-	darkPanel(fb, 4, 4, 196, 46)
-	fb.TextShadow(10, 8, w.babyOwnName(p), uiInk, uiDark, 1)
+	// like anyone's: your face, your name and age, your health and how
+	// you're doing (fed, rested, clean, cosy, warm), and in words how you
+	// feel and where you are
+	darkPanel(fb, 4, 4, 214, 80)
+	g.drawHUDPortrait(fb, 8, 8)
+	fb.TextShadow(46, 8, firstName(p.Name), hudInk, hudDark, 1)
+	age := w.ageLabel(p)
+	fb.TextShadow(214-e.TextWidth(age), 8, age, e.Hex(0xffd890), hudDark, 1)
+	needIcon(fb, 46, 18, 0)
+	bar(fb, 56, 18, 154, 6, p.HP, p.MaxHP, 0xd84848, fmt.Sprintf("%d/%d", int(p.HP), int(p.MaxHP)))
+	warm := 100.0
+	if p.P != nil {
+		warm = p.P.Needs.Warmth
+	}
+	for i, st := range []struct {
+		icon int
+		v    float64
+		col  uint32
+	}{{3, c.Hunger, 0xe8a040}, {5, c.Energy, 0xe8d870}, {6, c.Clean, 0xa0d8f0}, {0, c.Comfort, 0xf08aa0}, {7, warm, 0xe87a40}} {
+		x := 46 + i*33
+		babyIcon(fb, x, 28, st.icon)
+		miniBar(fb, x+9, 30, 21, st.v, st.col)
+	}
 	feel := w.babyFeelings(p, c)
-	fb.TextShadow(10, 20, feel, e.Hex(0xffd8b0), uiDark, 1)
-	fb.TextShadow(10, 32, w.babyWhere(p, c), e.Hex(0xc8c0b0), uiDark, 1)
+	fb.TextShadow(46, 40, feel, e.Hex(0xffd8b0), hudDark, 1)
+	where := w.babyWhere(p, c)
+	if next, pct := w.nextMilestone(p); next != "" {
+		where += fmt.Sprintf(" · learning to %s %d%%", next, pct)
+	}
+	fb.TextShadow(46, 52, where, hudInk2, hudDark, 1)
+	if ps := w.playerParents(); len(ps) > 0 {
+		var ns []string
+		for _, x := range ps {
+			ns = append(ns, firstName(x.Name)+" ("+w.kinWord(p, x)+")")
+		}
+		fb.TextShadow(10, 66, "Family: "+strings.Join(ns, ", "), hudInk2, hudDark, 1)
+	}
 	// the actions, along the bottom
 	acts := w.infantActions()
 	x := ScreenW/2 - len(acts)*34
 	for i, a := range acts {
 		bx := x + i*68
 		darkPanel(fb, bx, ScreenH-28, 64, 20)
-		fb.TextShadow(bx+6, ScreenH-22, keyOf(hotActions[i])+" "+a, uiInk, uiDark, 1)
+		fb.TextShadow(bx+6, ScreenH-22, keyOf(hotActions[i])+" "+a, hudInk, hudDark, 1)
 	}
 	hint := "Move: look about"
 	switch {
@@ -490,7 +527,7 @@ func (g *Game) drawInfantHUD(fb *Img) {
 	case w.can(p, CapCrawl) && p.CarriedBy == nil:
 		hint = "Move: crawl"
 	}
-	fb.TextShadow(8, ScreenH-38, hint+keyText(" · {Journal}: journal · {Map}: map · {Time}: time"), e.Hex(0xc8c0b0), uiDark, 1)
+	fb.TextShadow(8, ScreenH-38, hint+keyText(" · {Journal}: journal and family tree · {Map}: map · {Time}: time"), e.Hex(0xc8c0b0), hudDark, 1)
 }
 
 // babyOwnName: what you'd answer to (once you know it).
@@ -583,4 +620,43 @@ func (g *Game) littleTalk(npc *Actor) []wheelOpt {
 	}
 	o = append(o, wheelOpt{"Goodbye", nil})
 	return o
+}
+
+// babyIcon: the need icons, with a hand-knitted look for comfort and a
+// little flame for warmth.
+func babyIcon(fb *Img, x, y, kind int) {
+	switch kind {
+	case 0: // held and cosy: a small pink heart
+		c := e.Hex(0xf08aa0)
+		fb.FillRect(x+1, y+1, 2, 2, c)
+		fb.FillRect(x+4, y+1, 2, 2, c)
+		fb.FillRect(x, y+2, 7, 2, c)
+		fb.FillRect(x+1, y+4, 5, 1, c)
+		fb.FillRect(x+2, y+5, 3, 1, c)
+		fb.Set(x+3, y+6, c)
+	case 7: // warm: a flame
+		fb.FillRect(x+2, y+3, 3, 4, e.Hex(0xe87a40))
+		fb.Set(x+3, y+1, e.Hex(0xe87a40))
+		fb.FillRect(x+3, y+2, 1, 1, e.Hex(0xe87a40))
+		fb.Set(x+3, y+5, e.Hex(0xffe070))
+	default:
+		needIcon(fb, x, y, kind)
+	}
+}
+
+// nextMilestone: the next way of getting about you're working towards, and
+// how near you are (your age against when you'll manage it, which practice
+// brings forward).
+func (w *World) nextMilestone(p *Actor) (string, int) {
+	for _, c := range []Cap{CapSit, CapCrawl, CapStand, CapWalk} {
+		if w.can(p, c) {
+			continue
+		}
+		ready := w.capReadyAge(p, c)
+		if ready <= 0 {
+			return "", 0
+		}
+		return practisable[c], min(99, int(w.ageYears(p)/ready*100))
+	}
+	return "", 0
 }

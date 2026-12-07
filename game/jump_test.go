@@ -45,8 +45,8 @@ func TestJumping(t *testing.T) {
 		t.Fatalf("landed at %d", tx)
 	}
 	w.RemoveObject(h)
-	// a palisade: no
-	standAt(t, w)
+	// a palisade: no (wherever there's open ground now)
+	x, y = standAt(t, w)
 	pal := w.makePenPiece(m, IPalisade, x+2, y+2)
 	if msg := w.Jump(p, false); p.hopDur > 0 || !strings.Contains(strings.ToLower(msg), "palisade") {
 		t.Fatalf("over a palisade: %q", msg)

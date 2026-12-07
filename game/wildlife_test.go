@@ -34,9 +34,10 @@ func TestWildlifeAndHunting(t *testing.T) {
 	for i := 0; i < 60; i++ {
 		w.updateWildlife(tick)
 	}
-	if d1 := dist(p.X, p.Y, rabbit.X, rabbit.Y); d1 < d0+40 {
-		t.Fatalf("the rabbit should run (%.0f -> %.0f)", d0, d1)
+	if d1 := dist(p.X, p.Y, rabbit.X, rabbit.Y); d1 < d0+40 && !rabbit.Wild.Under {
+		t.Fatalf("the rabbit should run, or go to ground (%.0f -> %.0f)", d0, d1)
 	}
+	rabbit.Wild.Under = false // (up again, for the hunting below)
 	// hunting
 	w.Damage(p, rabbit, 50, 1, 0, 0, false)
 	if !rabbit.Removed || p.Inv.Count(IRabbitMeat) != 1 || p.P.Caught[IRabbitMeat] != 1 {

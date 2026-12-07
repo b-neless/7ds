@@ -101,6 +101,7 @@ func ageTo(g *Game, years float64) {
 	}
 	p.P.BornAt = w.absMinute() - years*DaysPerYear*1440
 	p.P.Age = years
+	w.refreshBabyLook(p) // drawn at that age too
 }
 
 // Every key, at every age (FIXES §31, §41, §42, §95, §96): pressed as the

@@ -474,7 +474,13 @@ func authoredOK(l *Look) bool {
 	if raceBig(l.Race) || l.Child || l.NoArmL || l.NoArmR || l.IronArmL || l.IronArmR {
 		return false
 	}
-	return pxl("head_"+headStyle(l)+"_down") != nil
+	sp := pxl("head_" + headStyle(l) + "_down")
+	if sdvFigures {
+		// the built-in hand-drawn heads were drawn for the old big-headed
+		// figures: only heads someone has supplied themselves are used
+		return sp != nil && sp.src != ""
+	}
+	return sp != nil
 }
 
 // head overlay geometry matching the authored heads, for hats, beards and

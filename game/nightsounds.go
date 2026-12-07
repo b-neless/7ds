@@ -98,7 +98,10 @@ func (w *World) nightSounds() {
 			odds = 0.1 // autumn: the young owls are claiming ground
 		}
 		if owl := w.owlHere(p); owl != "" && r.Chance(odds) {
-			if t := w.treeAround(p, 5*TS, 15*TS); t != nil {
+			if ob := w.owlBird; ob != nil {
+				w.soundAt("owl", w.Over, ob.X, ob.Y-40) // from the owl itself
+				w.birdNoted(owl, "heard")
+			} else if t := w.treeAround(p, 5*TS, 15*TS); t != nil {
 				w.soundAt("owl", t.Map, t.X, t.Y-40)
 				w.birdNoted(owl, "heard")
 			}
@@ -187,15 +190,17 @@ func (w *World) owlHere(p *Actor) string {
 	if w.Eco == nil {
 		return "tawnyowl"
 	}
-	ri := w.ecoRegionAt(p.Map, p.X, p.Y)
-	if ri < 0 {
-		return ""
-	}
-	rg := w.Eco.Regions[ri]
-	for _, k := range []string{"tawnyowl", "barnowl"} {
-		if bi := birdIdx(k); bi >= 0 && bi < len(rg.Birds) && rg.Birds[bi].count() >= 0.5 {
-			return k
+	// a real owl within earshot (an owl's call carries a long way)
+	best, bd := "", 36.0*TS
+	w.owlBird = nil
+	for _, b := range w.Birdfolk {
+		k := Birds[b.Sp].Key
+		if k != "tawnyowl" && k != "barnowl" {
+			continue
+		}
+		if d := dist(b.X, b.Y, p.X, p.Y); d < bd || d < bd+8*TS && k == "tawnyowl" && best == "barnowl" {
+			best, bd, w.owlBird = k, d, b
 		}
 	}
-	return ""
+	return best
 }

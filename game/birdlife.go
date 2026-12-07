@@ -122,10 +122,29 @@ type LiveBird struct {
 	CX, CY, R  float64 // soaring circle, or a swimmer's water
 	Ang        float64
 	Flock      int
-	Seen       bool
-	Leaving    bool
-	Perch      int         // what it sits on: an object ID, -1-building index for a roof, 0 none
-	Food       *lbFoodSpot // the food or water it's at
+	Lift       float64 // how much higher this flight must go to clear what's between
+	// following its flock: after a moment, off to where the other went
+	FollowT                   float64
+	FollowX, FollowY, FollowH float64
+	FollowS                   int
+	follow                    bool
+	Seen                      bool
+	Leaving                   bool
+	Perch                     int         // what it sits on: an object ID, -1-building index for a roof, 0 none
+	Food                      *lbFoodSpot // the food or water it's at
+	// its own life (birdfolk.go): who it is, the part of the valley it
+	// lives in and the place it keeps to, whether it's roosting, and the
+	// people it has grown used to
+	ID           int32
+	Region       int
+	HomeX, HomeY float64
+	Roost        bool
+	Fam          []birdFam
+	Look         float64 // turning its head about, while > 0
+	Bathe        float64 // splashing in the water, while > 0
+	Twig         bool    // carrying nest stuff
+	scared       float64 // how recently something put it up
+	lastStep     float64 // the world's clock at its last coarse step
 }
 
 // lbSites: the places about you a bird might be.
@@ -142,197 +161,14 @@ func (w *World) liveBirdsActive() bool {
 	return p != nil && p.Map != nil && p.Map == w.Over && w.Eco != nil && !p.Map.Indoor && !p.Map.Under
 }
 
-// liveBirdsStep: every tick.
-func (w *World) liveBirdsStep(dt float64) {
-	if !w.liveBirdsActive() {
-		w.LiveBirds, w.lbFilled = nil, false
-		return
-	}
-	p := w.Player
-	if w.lbFilled && dist(p.X, p.Y, w.lbPX, w.lbPY) > 30*TS {
-		w.LiveBirds, w.lbFilled = nil, false // somewhere else entirely
-	}
-	if !w.lbFilled {
-		// coming out: the birds are already about
-		w.lbFilled, w.lbPX, w.lbPY = true, p.X, p.Y
-		for i := 0; i < 6; i++ {
-			w.liveBirdsCensus(true)
-		}
-	}
-	w.lbT -= dt
-	if w.lbT <= 0 {
-		w.lbT = 1.5
-		w.lbPX, w.lbPY = p.X, p.Y
-		if w.lbClock > 0 && w.Clock > w.lbClock {
-			w.lbFoodsFound(math.Min(30, w.Clock-w.lbClock))
-		}
-		w.lbClock = w.Clock
-		w.liveBirdsCensus(false)
-		w.liveBirdsSeen()
-	}
-	keep := w.LiveBirds[:0]
-	for _, b := range w.LiveBirds {
-		w.liveBirdUpdate(b, dt)
-		if b.Leaving && b.State == lbFly && b.T >= b.Dur {
-			continue
-		}
-		if math.Abs(b.X-p.X) > 26*TS || math.Abs(b.Y-p.Y) > 20*TS {
-			continue // out of sight behind you
-		}
-		keep = append(keep, b)
-	}
-	w.LiveBirds = keep
-	w.liveBirdsFlush()
-}
-
-// birdCountHere: how many of a kind live in the part of the valley you're
-// in (here, not away).
-func (w *World) birdCountHere(bi int) (float64, *EcoRegion) {
-	p := w.Player
-	ri := w.ecoRegionAt(p.Map, p.X, p.Y)
-	if ri < 0 {
-		return 0, nil
-	}
-	rg := w.Eco.Regions[ri]
-	if bi >= len(rg.Birds) {
-		return 0, rg
-	}
-	return rg.Birds[bi].count(), rg
-}
-
-// liveBirdsWant: how many of each kind you'd see about you now.
-func (w *World) liveBirdsWant() []float64 {
-	want := make([]float64, len(Birds))
-	p := w.Player
-	ri := w.ecoRegionAt(p.Map, p.X, p.Y)
-	if ri < 0 {
-		return want
-	}
-	rg := w.Eco.Regions[ri]
-	area := math.Max(400, float64((rg.X1-rg.X0)*(rg.Y1-rg.Y0)))
-	// what's in view, measured as the country measures a land: the birds
-	// are spread over their land by its woods, grass, water, gardens and
-	// crags, so the heron's at the river and the jay in the woods
-	m := p.Map
-	ptx, pty := p.TileXY()
-	loc := &EcoRegion{X0: ptx - 11, Y0: pty - 8, X1: ptx + 12, Y1: pty + 9}
-	var trees []*Object
-	for _, o := range m.Objects {
-		if o.Kind == OTree && o.TX >= loc.X0 && o.TX < loc.X1 && o.TY >= loc.Y0 && o.TY < loc.Y1 {
-			trees = append(trees, o)
-		}
-	}
-	loc.measure(m, trees)
-	view := float64((loc.X1 - loc.X0) * (loc.Y1 - loc.Y0))
-	foods := w.lbFoods()
-	day := w.Daylight()
-	wet := 1.0
-	if w.Weather.Rain > 0.5 || w.Weather.Kind == WStorm {
-		wet = 0.35 // sheltering
-	}
-	for bi, b := range Birds {
-		h, ok := birdHabits[b.Key]
-		if !ok || bi >= len(rg.Birds) {
-			continue
-		}
-		n := rg.Birds[bi].count()
-		if n <= 0 {
-			continue
-		}
-		active := day > 0.3
-		if h.Mode == bmNight {
-			active = day < 0.45
-		}
-		if !active {
-			continue
-		}
-		share := view / area
-		if hr := rg.birdHabitat(b); hr > 0 {
-			hl := loc.birdHabitat(b) / hr
-			if h.Mode == bmSoarer || h.Mode == bmHigh || h.Mode == bmHoverer {
-				hl = math.Max(hl, share) // they range over everything
-			}
-			share = hl
-		}
-		v := n * share * 0.5 * h.Seen * wet
-		// food put out draws the birds of the neighbourhood to it
-		for _, f := range foods {
-			if f.Bath && b.Size <= 1 || !f.Bath && !f.Carrion && seedEater(b) && (!f.SmallOnly || b.Size <= 1) || f.Carrion && b.Food[BFCarrion] >= 0.1 {
-				v += math.Min(n*0.03, 3)
-			}
-		}
-		cap := 4.0
-		if b.Flock {
-			cap = 10
-		}
-		if len(foods) > 0 && seedEater(b) {
-			cap += 4
-		}
-		if b.Size >= 3 {
-			cap = 2
-		}
-		want[bi] = math.Min(cap, math.Min(v, n))
-	}
-	return want
-}
-
-// liveBirdsCensus: birds arrive and leave so that what you see matches
-// what lives here. fill: the scene is new (you've just come out), so
-// they're already about rather than flying in.
-func (w *World) liveBirdsCensus(fill bool) {
-	want := w.liveBirdsWant()
-	have := make([]int, len(Birds))
-	for _, b := range w.LiveBirds {
-		if !b.Leaving {
-			have[b.Sp]++
-		}
-	}
-	r := w.lbRand()
-	rare := 0.12 // a scarce kind turns up now and then
-	if fill {
-		rare = 1.0 / 6 // (six passes on coming out)
-	}
-	var sites *lbSites
-	total := 0
-	for _, n := range have {
-		total += n
-	}
-	for bi, b := range Birds {
-		wt := want[bi]
-		switch {
-		case have[bi] > 0 && wt == 0:
-			// none here now (or it's their hour to roost): they all go
-			for k := 0; k < have[bi]; k++ {
-				w.liveBirdLeave(bi)
-			}
-		case have[bi] > 0 && float64(have[bi]) > wt+1.5:
-			w.liveBirdLeave(bi)
-		case wt < 1 && have[bi] > 0 && r.Chance((1-wt)*0.04):
-			w.liveBirdLeave(bi)
-		case total < 32 && (float64(have[bi]) < math.Floor(wt+0.5) || wt < 1 && have[bi] == 0 && r.Chance(wt*rare)):
-			if sites == nil {
-				sites = w.lbFindSites()
-			}
-			n := 1
-			if b.Flock {
-				h := birdHabits[b.Key]
-				n = h.Flock[0] + r.Intn(h.Flock[1]-h.Flock[0]+1)
-				n = max(1, min(n, int(math.Ceil(wt))-have[bi]))
-			}
-			total += w.liveBirdArrive(bi, n, sites, fill)
-		}
-	}
-}
-
-// lbFindSites: what's about you.
-func (w *World) lbFindSites() *lbSites {
-	p := w.Player
-	m := p.Map
-	ptx, pty := p.TileXY()
+// lbFindSitesAt: the places a bird might be about a point.
+func (w *World) lbFindSitesAt(cx, cy float64, rng int) *lbSites {
+	m := w.Over
+	ptx, pty := int(cx)/TS, int(cy)/TS
 	s := &lbSites{}
-	R := float64(lbRange * TS)
+	R := float64(rng * TS)
 	for _, o := range m.Objects {
-		if o.Hidden || math.Abs(o.X-p.X) > R || math.Abs(o.Y-p.Y) > R {
+		if o.Hidden || math.Abs(o.X-cx) > R || math.Abs(o.Y-cy) > R {
 			continue
 		}
 		switch o.Kind {
@@ -352,13 +188,13 @@ func (w *World) lbFindSites() *lbSites {
 		if b.Map != m {
 			continue
 		}
-		cx, cy := float64((b.X*2+b.W)*TS/2), float64((b.Y*2+b.H)*TS/2)
-		if math.Abs(cx-p.X) < R+float64(b.W*TS/2) && math.Abs(cy-p.Y) < R {
+		bx, by := float64((b.X*2+b.W)*TS/2), float64((b.Y*2+b.H)*TS/2)
+		if math.Abs(bx-cx) < R+float64(b.W*TS/2) && math.Abs(by-cy) < R {
 			s.roofs = append(s.roofs, b)
 		}
 	}
-	for ty := pty - lbRange; ty <= pty+lbRange; ty++ {
-		for tx := ptx - lbRange; tx <= ptx+lbRange; tx++ {
+	for ty := pty - rng; ty <= pty+rng; ty++ {
+		for tx := ptx - rng; tx <= ptx+rng; tx++ {
 			t := m.At(tx, ty)
 			switch {
 			case t.IsWater():
@@ -456,7 +292,7 @@ func (w *World) lbPickPerch(bi int, s *lbSites, nearX, nearY, avoidX, avoidY, av
 	b := Birds[bi]
 	hb := birdHabits[b.Key]
 	r := w.lbRand()
-	m := w.Player.Map
+	m := w.Over
 	type cand struct {
 		kind int
 		o    *Object
@@ -553,7 +389,7 @@ func (w *World) lbPickTile(list [][2]int, nearX, nearY, avoidX, avoidY, avoidR f
 func (w *World) lbPlace(bi int, s *lbSites, nearX, nearY, avoidX, avoidY, avoidR float64) (b LiveBird, ok bool) {
 	bd := Birds[bi]
 	hb := birdHabits[bd.Key]
-	m := w.Player.Map
+	m := w.Over
 	r := w.lbRand()
 	b.Sp = bi
 	b.Face = 1
@@ -700,52 +536,26 @@ func (w *World) lbPlace(bi int, s *lbSites, nearX, nearY, avoidX, avoidY, avoidR
 	return b, false
 }
 
-// liveBirdArrive: n birds of a kind come into sight (a flock together).
-func (w *World) liveBirdArrive(bi, n int, s *lbSites, fill bool) int {
-	p := w.Player
-	r := w.lbRand()
-	w.lbFlock++
-	nearX, nearY := p.X+r.FRange(-8, 8)*TS, p.Y+r.FRange(-5, 5)*TS
-	added := 0
-	for i := 0; i < n; i++ {
-		b, ok := w.lbPlace(bi, s, nearX, nearY, p.X, p.Y, birdHabits[Birds[bi].Key].Flush*TS*1.2)
-		if !ok {
-			break
-		}
-		if n > 1 {
-			b.Flock = w.lbFlock
-			nearX, nearY = b.X, b.Y
-		}
-		nb := b
-		if !fill {
-			// it flies in from out of sight
-			dx, dy := nb.X-p.X, nb.Y-p.Y
-			l := math.Max(1, math.Hypot(dx, dy))
-			sx, sy := p.X+dx/l*16*TS+r.FRange(-40, 40), p.Y+dy/l*11*TS+r.FRange(-40, 40)
-			w.lbFlyTo(&nb, sx, sy, nb.H+110, nb.X, nb.Y, nb.H, nb.State)
-		}
-		w.LiveBirds = append(w.LiveBirds, &nb)
-		added++
-	}
-	return added
-}
-
-// liveBirdLeave: one of a kind flies off out of sight.
-func (w *World) liveBirdLeave(bi int) {
-	for _, b := range w.LiveBirds {
-		if b.Sp == bi && !b.Leaving {
-			w.lbFlyOff(b, w.Player.X, w.Player.Y)
-			return
-		}
-	}
-}
-
 // lbFlyTo: off on a flight.
 func (w *World) lbFlyTo(b *LiveBird, fx, fy, fh, tx, ty, th float64, next int) {
 	sp := birdHabits[Birds[b.Sp].Key].Speed
+	if next == lbPerch && b.ID != 0 && w.buildingNest(b) && w.lbRand().Chance(0.5) {
+		b.Twig = true // back to the nest with stuff for it
+	}
+	if next == lbGround || next == lbSwim || next == lbWade {
+		tx, ty = w.flockSpace(b, tx, ty)
+	}
+	if (next == lbGround || next == lbPerch) && b.ID != 0 && w.Over != nil {
+		w.flockFollow(b, tx, ty, th, next)
+	}
 	b.FX, b.FY, b.FH = fx, fy, fh
 	b.TX, b.TY, b.TH = tx, ty, th
-	d := math.Hypot(tx-fx, ty-fy) + math.Abs(th-fh)*0.5
+	arc := math.Min(60, math.Hypot(tx-fx, ty-fy)*0.2)
+	b.Lift = 0
+	if w.Over != nil && b.ID != 0 {
+		b.Lift = w.flightLift(fx, fy, fh, tx, ty, th, arc)
+	}
+	d := math.Hypot(tx-fx, ty-fy) + math.Abs(th-fh)*0.5 + b.Lift
 	b.T, b.Dur = 0, math.Max(0.4, d/sp)
 	b.X, b.Y, b.H = fx, fy, fh
 	b.Next = next
@@ -764,7 +574,19 @@ func (w *World) lbFlyOff(b *LiveBird, fromX, fromY float64) {
 	if l < 1 {
 		dx, dy, l = 1, -0.3, 1.05
 	}
-	b.Leaving, b.Food = true, nil
+	b.Food = nil
+	if b.ID != 0 {
+		// one of the valley's own: away over the hedges to the far side of
+		// the place it keeps to, and down there
+		s := w.lbSitesFor(b)
+		ns, ok := w.lbPlace(b.Sp, s, b.HomeX+dx/l*6*TS, b.HomeY+dy/l*6*TS, fromX, fromY, 9*TS)
+		if ok {
+			w.lbFlyTo(b, b.X, b.Y, b.H, ns.X, ns.Y, ns.H, ns.State)
+			b.Perch, b.CX, b.CY, b.R, b.Ang = ns.Perch, ns.CX, ns.CY, ns.R, ns.Ang
+			return
+		}
+	}
+	b.Leaving = true
 	w.lbFlyTo(b, b.X, b.Y, b.H, b.X+dx/l*18*TS, b.Y+dy/l*12*TS, b.H+120, lbFly)
 }
 
@@ -773,12 +595,21 @@ func (w *World) lbFlyOff(b *LiveBird, fromX, fromY float64) {
 
 func (w *World) liveBirdUpdate(b *LiveBird, dt float64) {
 	r := w.lbRand()
-	m := w.Player.Map
+	m := w.Over
+	if w.birdRests(b, dt) {
+		return // roosting (birdfolk.go)
+	}
 	bd := Birds[b.Sp]
 	hb := birdHabits[bd.Key]
 	b.Flap += dt
 	if b.Peck > 0 {
 		b.Peck -= dt
+	}
+	if b.Look > 0 {
+		b.Look -= dt
+	}
+	if b.Bathe > 0 {
+		b.Bathe -= dt
 	}
 	switch b.State {
 	case lbFly:
@@ -787,11 +618,12 @@ func (w *World) liveBirdUpdate(b *LiveBird, dt float64) {
 		e := t * t * (3 - 2*t)
 		b.X = b.FX + (b.TX-b.FX)*e
 		b.Y = b.FY + (b.TY-b.FY)*e
-		arc := math.Min(60, math.Hypot(b.TX-b.FX, b.TY-b.FY)*0.2)
+		arc := math.Min(60, math.Hypot(b.TX-b.FX, b.TY-b.FY)*0.2) + b.Lift
 		b.H = b.FH + (b.TH-b.FH)*e + arc*math.Sin(math.Pi*t)
 		if t >= 1 && !b.Leaving {
 			b.State = b.Next
 			b.Wait = r.FRange(4, 16)
+			b.Twig = false // (left at the nest)
 			if b.State == lbStoop {
 				// over the spot: down on it
 				b.FH, b.TH, b.T = b.H, m.GroundY(b.X, b.Y), 0
@@ -828,8 +660,9 @@ func (w *World) liveBirdUpdate(b *LiveBird, dt float64) {
 		}
 		b.Wait -= dt
 		if b.Wait <= 0 && hb.Perch != 0 && r.Chance(0.35) {
-			s := w.lbFindSites()
-			if x, y, h, id, ok := w.lbPickPerch(b.Sp, s, b.X, b.Y, 0, 0, 0); ok {
+			s := w.lbSitesFor(b)
+			ax, ay := w.lbAnchor(b)
+			if x, y, h, id, ok := w.lbPickPerch(b.Sp, s, ax, ay, 0, 0, 0); ok {
 				b.Perch = id
 				w.lbFlyTo(b, b.X, b.Y, b.H, x, y, h, lbPerch)
 				return
@@ -893,10 +726,27 @@ func (w *World) liveBirdUpdate(b *LiveBird, dt float64) {
 		}
 		return
 	}
+	// its flock went: after it
+	if b.FollowT > 0 {
+		b.FollowT -= dt
+		if b.FollowT <= 0 {
+			b.follow = true
+			w.lbFlyTo(b, b.X, b.Y, b.H, b.FollowX, b.FollowY, b.FollowH, b.FollowS)
+			b.follow = false
+			return
+		}
+	}
+	// sitting about: now and then a look round
+	if b.Look <= 0 && r.Chance(dt*0.18) {
+		b.Look = 0.7
+	}
 	// at the food: a peck at a time, till it's gone
 	if b.Food != nil {
 		if b.Peck <= 0 && r.Chance(dt*0.9) {
 			b.Peck = 0.25
+			if b.Food.Bath && r.Chance(0.35) {
+				b.Bathe = 1.4 // in it, wings going
+			}
 			if !w.lbEat(b, b.Food) {
 				b.Food = nil
 				b.Wait = 0
@@ -949,7 +799,9 @@ func (w *World) liveBirdUpdate(b *LiveBird, dt float64) {
 			return
 		}
 	}
-	s := w.lbFindSites()
+	s := w.lbSitesFor(b)
+	ax, ay := w.lbAnchor(b) // it keeps to its own place
+	px, py, pr := w.birdWariest(b)
 	switch {
 	case hb.Mode == bmClimber:
 		// up the trunk a little, or to the next tree
@@ -973,12 +825,12 @@ func (w *World) liveBirdUpdate(b *LiveBird, dt float64) {
 			b.CX, b.CY, b.R = px, py, ph // the perch to come back to
 		}
 	case b.State == lbPerch && hb.Ground > 0 && r.Chance(0.45):
-		if x, y, ok := w.lbPickTile(s.grass, b.X, b.Y, w.Player.X, w.Player.Y, hb.Flush*TS*1.3); ok && dist(x, y, b.X, b.Y) < 8*TS {
+		if x, y, ok := w.lbPickTile(s.grass, ax, ay, px, py, pr); ok && dist(x, y, b.X, b.Y) < 8*TS {
 			w.lbFlyTo(b, b.X, b.Y, b.H, x, y, m.GroundY(x, y), lbGround)
 		}
 	case (b.State == lbGround && hb.Mode != bmWalker && hb.Mode != bmSwimmer) || (b.State == lbPerch && r.Chance(0.4)):
 		if hb.Mode == bmSoarer && r.Chance(0.5) {
-			ns, ok := w.lbPlace(b.Sp, s, b.X, b.Y, 0, 0, 0)
+			ns, ok := w.lbPlace(b.Sp, s, ax, ay, 0, 0, 0)
 			if ok && ns.State == lbSoar {
 				w.lbFlyTo(b, b.X, b.Y, b.H, ns.X, ns.Y, ns.H, lbSoar)
 				b.CX, b.CY, b.R = ns.CX, ns.CY, ns.R
@@ -986,13 +838,13 @@ func (w *World) liveBirdUpdate(b *LiveBird, dt float64) {
 			}
 		}
 		if hb.Mode == bmHoverer {
-			ns, ok := w.lbPlace(b.Sp, s, b.X, b.Y, 0, 0, 0)
+			ns, ok := w.lbPlace(b.Sp, s, ax, ay, 0, 0, 0)
 			if ok && ns.State == lbHover {
 				w.lbFlyTo(b, b.X, b.Y, b.H, ns.X, ns.Y, ns.H, lbHover)
 				return
 			}
 		}
-		if x, y, h, id, ok := w.lbPickPerch(b.Sp, s, b.X, b.Y, w.Player.X, w.Player.Y, hb.Flush*TS*1.3); ok && dist(x, y, b.X, b.Y) < 10*TS {
+		if x, y, h, id, ok := w.lbPickPerch(b.Sp, s, ax, ay, px, py, pr); ok && dist(x, y, b.X, b.Y) < 10*TS {
 			b.Perch = id
 			w.lbFlyTo(b, b.X, b.Y, b.H, x, y, h, lbPerch)
 		}
@@ -1004,65 +856,12 @@ func (w *World) liveBirdUpdate(b *LiveBird, dt float64) {
 	}
 }
 
-// liveBirdsFlush: anyone coming close puts the birds up: a flock goes
-// together, to somewhere further off, or away.
-func (w *World) liveBirdsFlush() {
-	if len(w.LiveBirds) == 0 {
-		return
-	}
-	var movers []*Actor
-	for _, a := range w.Actors {
-		if a.Map == w.Player.Map && !a.Removed && (a == w.Player || a.NPC != nil || a.Pet != nil) {
-			movers = append(movers, a)
-		}
-	}
-	var s *lbSites
-	flushed := map[int]bool{}
-	for _, b := range w.LiveBirds {
-		if b.Leaving || b.State == lbFly || b.State == lbSoar || b.State == lbSweep || b.State == lbHover && b.H-w.Player.Map.GroundY(b.X, b.Y) > 30 {
-			continue
-		}
-		hb := birdHabits[Birds[b.Sp].Key]
-		near := hb.Flush * TS
-		var by *Actor
-		for _, a := range movers {
-			d := dist(a.X, a.Y, b.X, b.Y)
-			if a != w.Player {
-				d *= 1.6 // the villagers go about the place; birds are used to them
-			}
-			if d < near {
-				by = a
-				break
-			}
-		}
-		if by == nil && !(b.Flock != 0 && flushed[b.Flock]) {
-			continue
-		}
-		if by == nil {
-			by = w.Player
-		}
-		if b.Flock != 0 {
-			flushed[b.Flock] = true
-		}
-		if s == nil {
-			s = w.lbFindSites()
-		}
-		w.lbFlush(b, s, by.X, by.Y)
-	}
-	// birds in a flock that was put up go with it
-	if len(flushed) > 0 {
-		for _, b := range w.LiveBirds {
-			if b.Flock != 0 && flushed[b.Flock] && !b.Leaving && b.State != lbFly {
-				w.lbFlush(b, s, w.Player.X, w.Player.Y)
-			}
-		}
-	}
-}
-
 func (w *World) lbFlush(b *LiveBird, s *lbSites, fx, fy float64) {
 	hb := birdHabits[Birds[b.Sp].Key]
 	r := w.lbRand()
-	m := w.Player.Map
+	m := w.Over
+	b.scared = w.Clock
+	b.Roost, b.Look, b.Bathe = false, 0, 0
 	if b.State == lbSwim {
 		// swimmers swim off, unless you're right on them
 		if dist(fx, fy, b.X, b.Y) > hb.Flush*TS*0.5 {
@@ -1111,8 +910,15 @@ func (w *World) liveBirdsSeen() {
 // liveBirdOf: a bird of the kind in sight, if there is one (for its song).
 func (w *World) liveBirdOf(key string) *LiveBird {
 	var best *LiveBird
-	for _, b := range w.LiveBirds {
-		if Birds[b.Sp].Key == key && !b.Leaving && (best == nil || b.State == lbPerch) {
+	p := w.Player
+	for _, b := range w.Birdfolk {
+		if Birds[b.Sp].Key != key || b.Leaving || b.Roost || p == nil {
+			continue
+		}
+		if math.Abs(b.X-p.X) > 16*TS || math.Abs(b.Y-p.Y) > 12*TS {
+			continue
+		}
+		if best == nil || b.State == lbPerch && best.State != lbPerch {
 			best = b
 		}
 	}

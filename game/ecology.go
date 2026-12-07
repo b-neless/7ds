@@ -154,29 +154,30 @@ type Genes struct {
 // Animal: one wild creature, alive or recently dead. (Short names in
 // saves: a country holds thousands of them.)
 type Animal struct {
-	ID       int32   `json:"i"`
-	Sp       uint8   `json:"s"`
-	Sex      uint8   `json:"x"` // 0 female, 1 male
-	Born     int32   `json:"b"` // the day index
-	Died     int32   `json:"d,omitempty"`
-	Cause    string  `json:"c,omitempty"`
-	Mother   int32   `json:"m,omitempty"`
-	Father   int32   `json:"f,omitempty"`
-	Region   uint8   `json:"r"`
-	Home     int32   `json:"h,omitempty"`
-	Fed      float32 `json:"e"`           // body condition 0..1
-	Due      int32   `json:"u,omitempty"` // the day her young are born (0: not carrying)
-	Sire     int32   `json:"q,omitempty"` // the father of what she carries
-	LastBred int32   `json:"l,omitempty"`
-	Genes    Genes   `json:"g"`
-	Caution  float32 `json:"w,omitempty"` // learned fear of people
-	Hurt     float32 `json:"t,omitempty"` // injury 0..1
-	Sick     int32   `json:"k,omitempty"` // the day an illness passes (0: well)
-	Pack     int32   `json:"p,omitempty"` // the home of the pack it belongs to (wolves)
-	Name     string  `json:"n,omitempty"`
-	X        float32 `json:"X,omitempty"` // last seen in the valley
-	Y        float32 `json:"Y,omitempty"`
-	stomach  float32 // a lone hunter's last kill
+	ID       int32     `json:"i"`
+	Sp       uint8     `json:"s"`
+	Sex      uint8     `json:"x"` // 0 female, 1 male
+	Born     int32     `json:"b"` // the day index
+	Died     int32     `json:"d,omitempty"`
+	Cause    string    `json:"c,omitempty"`
+	Mother   int32     `json:"m,omitempty"`
+	Father   int32     `json:"f,omitempty"`
+	Region   uint8     `json:"r"`
+	Home     int32     `json:"h,omitempty"`
+	Fed      float32   `json:"e"`           // body condition 0..1
+	Due      int32     `json:"u,omitempty"` // the day her young are born (0: not carrying)
+	Sire     int32     `json:"q,omitempty"` // the father of what she carries
+	LastBred int32     `json:"l,omitempty"`
+	Genes    Genes     `json:"g"`
+	Caution  float32   `json:"w,omitempty"` // learned fear of people
+	Fam      []birdFam `json:"F,omitempty"` // the people it's grown used to (wildfear.go)
+	Hurt     float32   `json:"t,omitempty"` // injury 0..1
+	Sick     int32     `json:"k,omitempty"` // the day an illness passes (0: well)
+	Pack     int32     `json:"p,omitempty"` // the home of the pack it belongs to (wolves)
+	Name     string    `json:"n,omitempty"`
+	X        float32   `json:"X,omitempty"` // last seen in the valley
+	Y        float32   `json:"Y,omitempty"`
+	stomach  float32   // a lone hunter's last kill
 }
 
 // (the cause of death says it: an animal can die on day 0, or before the
@@ -210,7 +211,8 @@ type EcoRegion struct {
 	Valley                        bool
 	X0, Y0, X1, Y1                int // tile bounds in the valley
 	Meadow, Forest, Water, Garden float64
-	Grass, Browse, Bugs, Pond     float64 // standing food
+	birdAllot                     []float64 // the pairs of each kind this part of the valley holds, of the valley's whole (birds.go)
+	Grass, Browse, Bugs, Pond     float64   // standing food
 	Agg                           []float64
 	Near                          []int
 	Frozen                        bool

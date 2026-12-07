@@ -478,6 +478,32 @@ func PaintBackWallDS(bw int, st BStyle, windows []int) *Img {
 				} else if e.Rnd01((x+off)/8, row, st.Seed) < 0.3 {
 					c = e.Shade(ic, 0.9)
 				}
+			case 3: // brick, in a running bond
+				row := y / 3
+				off := (row % 2) * 4
+				if y%3 == 2 || (x+off)%8 == 0 {
+					c = e.Shade(ic, 0.7)
+				} else if e.Rnd01((x+off)/8, row, st.Seed) < 0.35 {
+					c = e.Shade(ic, 0.88)
+				} else if y%3 == 0 {
+					c = e.Mix(ic, 0xf0c0a0, 0.2)
+				}
+			case 4: // plaster between dark timbers: posts, a rail, braces
+				tc := e.Hex(0x5a3a26)
+				lx := x % 24
+				switch {
+				case lx < 2:
+					c = tc // a post
+					if lx == 0 {
+						c = e.Mix(tc, 0x8a6040, 0.5)
+					}
+				case y >= 14 && y < 16:
+					c = tc // the middle rail
+				case y < 14 && (lx-2 == (13-y)*20/13 || lx-2 == (13-y)*20/13+1):
+					c = tc // a brace
+				case e.Rnd01(x/3, y/3, st.Seed) < 0.12:
+					c = e.Shade(ic, 0.95) // the plaster's unevenness
+				}
 			default: // plaster with a panelled dado
 				if y > H-11 {
 					c = e.Hex(0x8a5c38)

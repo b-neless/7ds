@@ -235,6 +235,7 @@ type SaveData struct {
 	History                     []*HistEntry
 	Realm                       *Realm
 	FolkZ                       []byte  `json:",omitempty"` // the realm's people, gzipped JSON (world_folk.go)
+	BirdsZ                      []byte  `json:",omitempty"` // every bird of the valley, gzipped JSON (birdfolk.go)
 	Books                       []*Book `json:",omitempty"`
 }
 
@@ -254,6 +255,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 		}
 		sd.FolkZ = z
 	}
+	sd.BirdsZ = packBirds(w.Birdfolk)
 	sd.Crime.Arrest = nil
 	place := p.Map.Name
 	if b := w.BuildingAt(p.Map, p.X, p.Y); b != nil {
@@ -450,6 +452,11 @@ func readSave(path string) (*SaveData, error) {
 	}
 	if len(sd.FolkZ) > 0 {
 		if _, err := unpackFolk(sd.FolkZ); err != nil {
+			return nil, fmt.Errorf("corrupt save: %w", err)
+		}
+	}
+	if len(sd.BirdsZ) > 0 {
+		if err := (&World{}).checkBirds(sd.BirdsZ); err != nil {
 			return nil, fmt.Errorf("corrupt save: %w", err)
 		}
 	}
@@ -849,6 +856,9 @@ func (g *Game) loadSave(sd *SaveData) error {
 		return err
 	}
 	w.loadEco(es)
+	if err := w.unpackBirds(sd.BirdsZ); err != nil {
+		return fmt.Errorf("corrupt save: %w", err) // never a quietly birdless valley
+	}
 	w.restoreCaptives() // the kept animals back in their pens
 	w.Ceremonies = sd.Ceremonies
 	w.Works = sd.Works

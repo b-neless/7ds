@@ -346,6 +346,9 @@ func (w *World) meleeOver(winner, loser *Actor) bool {
 		if how == "yielded" && winner.NPC != nil && w.amb().Chance(0.1*winner.NPC.Tr.Temper) {
 			w.boutHit(winner, loser, 3, 0, 0)
 			winner.Say("Take that!", 2)
+			if w.melee == nil {
+				return true // that blow settled it
+			}
 			w.meleeOut(t, loser, loser.ID, how)
 			w.meleeOut(t, winner, winner.ID, "struck after the yield")
 			w.meleeDecided(t)
@@ -354,7 +357,7 @@ func (w *World) meleeOver(winner, loser *Actor) bool {
 		winner.Cb.Spar = nil
 	}
 	w.meleeOut(t, loser, loser.ID, how)
-	if !w.meleeDecided(t) {
+	if w.melee != nil && !w.meleeDecided(t) {
 		w.meleePair(t)
 	}
 	return true
@@ -363,6 +366,9 @@ func (w *World) meleeOver(winner, loser *Actor) bool {
 // meleeOut: out of the mêlée, out of the ring.
 func (w *World) meleeOut(t *Tourney, a *Actor, id int, why string) {
 	ms := w.melee
+	if ms == nil {
+		return // (it was already decided: a blow after the yield can end it)
+	}
 	if ms.out[id] != "" {
 		return
 	}

@@ -88,18 +88,21 @@ func (w *World) birdsHeard(p *Actor, dawn, eve bool) (keys []string, wts []float
 	if w.Eco == nil {
 		return nil, nil
 	}
-	ri := w.ecoRegionAt(p.Map, p.X, p.Y)
-	if ri < 0 {
-		return nil, nil
+	// the birds about you, each of them a bird (birdfolk.go), awake and in
+	// earshot: the ones in the leaves are heard as well as the ones in sight
+	near := make([]float64, len(Birds))
+	for _, b := range w.Birdfolk {
+		if !b.Roost && math.Abs(b.X-p.X) < 16*TS && math.Abs(b.Y-p.Y) < 12*TS {
+			near[b.Sp]++
+		}
 	}
-	rg := w.Eco.Regions[ri]
 	s := w.Season()
 	for bi, b := range Birds {
 		v, ok := birdVoices[b.Key]
-		if !ok || bi >= len(rg.Birds) {
+		if !ok {
 			continue
 		}
-		n := rg.Birds[bi].count()
+		n := near[bi]
 		if n < 0.5 {
 			continue
 		}
@@ -170,13 +173,8 @@ func (w *World) birdsongTick() {
 	}
 	v := birdVoices[key]
 	if lb := w.liveBirdOf(key); lb != nil {
-		// the very bird you can see
+		// from the very bird that's singing (FIXES §58)
 		w.soundAt(v.Sound, p.Map, lb.X, lb.Y-(lb.H-p.Map.GroundY(lb.X, lb.Y))/kV)
-	} else if v.Overhead {
-		a := w.amb().Float() * 2 * math.Pi
-		w.soundAt(v.Sound, p.Map, p.X+math.Cos(a)*5*TS, p.Y+math.Sin(a)*5*TS-3*TS)
-	} else if t := w.treeAround(p, 2*TS, 14*TS); t != nil {
-		w.soundAt(v.Sound, t.Map, t.X, t.Y-40)
 	} else {
 		return
 	}

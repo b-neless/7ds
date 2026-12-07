@@ -1,6 +1,9 @@
 package game
 
-import "testing"
+import (
+	"math"
+	"testing"
+)
 
 func ducks(w *World) []*Actor {
 	var out []*Actor
@@ -57,7 +60,7 @@ func TestDucks(t *testing.T) {
 	for i := 0; i < 90*60; i++ {
 		w.Step(tick)
 		for _, d := range ducks(w) {
-			if !duckWater(d.Map, d.X, d.Y) {
+			if !duckWater(d.Map, d.X, d.Y) && d.Wild.Air <= 0 {
 				t.Fatalf("a duck at %.0f,%.0f is out of the water", d.X/TS, d.Y/TS)
 			}
 		}
@@ -70,18 +73,50 @@ func TestDucks(t *testing.T) {
 	if !moved {
 		t.Fatal("the ducks sat still for a minute and a half")
 	}
-	// walk up to one
-	d := ducks(w)[0]
+	// walk up to one: up it goes, and comes down on other water (it
+	// doesn't vanish: FIXES §70)
+	var d *Actor
+	for _, x := range ducks(w) {
+		if x.Wild.Air <= 0 {
+			d = x
+			break
+		}
+	}
 	p := w.Player
-	w.Teleport(p, d.Map, d.X, d.Y+30)
-	w.updateWildlife(tick)
-	if !d.Removed {
+	x0, y0 := d.X, d.Y
+	w.Teleport(p, d.Map, d.X, d.Y+5*TS)
+	for i := 0; i < 600 && d.Wild.flyDur <= 0 && p.Y > d.Y; i++ {
+		p.Y -= 60 * tick // walking up to it
+		p.Moving = true
+		w.updateWildlife(tick)
+	}
+	p.Moving = false
+	if d.Wild.flyDur <= 0 {
 		t.Fatal("the duck let you walk right up")
 	}
-	// winter
-	w.Clock += float64(2*DaysPerSeason) * 1440
+	up := 0.0
+	for i := 0; i < 60*20 && d.Wild.flyDur > 0; i++ {
+		w.updateWildlife(tick)
+		up = math.Max(up, d.Wild.Air)
+	}
+	if d.Removed || d.Wild.flyDur > 0 || !duckWater(d.Map, d.X, d.Y) || up < 20 || dist(d.X, d.Y, x0, y0) < 4*TS {
+		t.Fatalf("the duck should fly off and come down on water further along (removed %v, high %.0f, %.1f tiles)", d.Removed, up, dist(d.X, d.Y, x0, y0)/TS)
+	}
+	// every duck on the water is one of the valley's own
+	for _, x := range ducks(w) {
+		if an := w.Eco.Animal(x.Wild.Rec); an == nil || !an.alive() {
+			t.Fatal("a duck that isn't one of the valley's")
+		}
+	}
+	// winter: the water freezes and they're forced off it
+	for _, rg := range w.Eco.Regions {
+		if rg.Valley && rg.Water > 0 {
+			rg.Frozen = true
+		}
+	}
+	w.Teleport(p, w.Over, 2*TS, 2*TS)
 	w.ducksDay()
 	if len(ducks(w)) != 0 {
-		t.Fatal("ducks on the river in winter")
+		t.Fatal("ducks on frozen water")
 	}
 }

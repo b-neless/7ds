@@ -1348,7 +1348,7 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		}
 		for i, k := range []string{"houses", "meadow", "river", "woods"} {
 			sp := best[k]
-			w.LiveBirds, w.lbFilled = nil, false
+			w.LiveBirds = nil
 			w.Teleport(p, m, float64(sp.x*TS+TS/2), float64(sp.y*TS+TS/2))
 			p.Dir = DirUp
 			g.Cam.init = false
@@ -1374,7 +1374,7 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		// feeding: seed scattered, a table and a feeder by the houses
 		{
 			sp := best["meadow"]
-			w.LiveBirds, w.lbFilled = nil, false
+			w.LiveBirds = nil
 			w.Teleport(p, m, float64(sp.x*TS+TS/2), float64(sp.y*TS+TS/2))
 			tx, ty := p.TileXY()
 			var feeders []*Object
@@ -1403,7 +1403,7 @@ func RunScript(g *Game, name string, shot func(string)) error {
 		}
 		// dusk: the owls
 		w.Clock = float64(int(w.Clock/1440))*1440 + 21.5*60
-		w.LiveBirds, w.lbFilled = nil, false
+		w.LiveBirds = nil
 		sp := best["woods"]
 		w.Teleport(p, m, float64(sp.x*TS+TS/2), float64(sp.y*TS+TS/2))
 		ticks(200)

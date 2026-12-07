@@ -18,15 +18,34 @@ type lbDraw struct {
 	pen  e.Pen // art pixels on the scene, at the bird's true position
 	inv  float32
 	x, y int
-	f    int // facing: 1 right, -1 left
+	f    int  // facing: 1 right, -1 left
+	img  *Img // drawing straight onto a picture (the flat view)
 }
 
 func (d *lbDraw) set(dx, dy int, c uint32) {
 	x, y := d.x+dx*d.f, d.y+dy
+	if d.img != nil {
+		if c>>24 == 0xff {
+			d.img.Set(x, y, c)
+		} else {
+			d.img.Blend(x, y, c)
+		}
+		return
+	}
 	if d.pen.Behind(x, y, d.inv, 1.06) {
 		return // something nearer is in the way (or it's off the picture)
 	}
 	d.pen.Set(x, y, c)
+}
+
+// blend: a see-through pixel (a ripple, a splash).
+func (d *lbDraw) blend(dx, dy int, c uint32) {
+	x, y := d.x+dx*d.f, d.y+dy
+	if d.img != nil {
+		d.img.Blend(x, y, c)
+		return
+	}
+	d.pen.Blend(x, y, c)
 }
 
 func (d *lbDraw) row(dx0, dx1, dy int, c uint32) {
@@ -63,6 +82,9 @@ func (g *Game) drawLiveBirds3D(s *scene3, m *Map) {
 		}
 	}
 	for _, b := range w.LiveBirds {
+		if !w.birdVisible(b) {
+			continue // in the leaves (birdfolk.go)
+		}
 		sx, sy, dep := s.cam.Project(b.X, b.H, b.Y)
 		pn, x, y := r.PenAt(sx+0.5, sy+0.5) // (rounded to the nearest pixel before)
 		if x < -16 || y < -16 || x > r.LW+16 || y > r.LH+16 {
@@ -77,24 +99,103 @@ func (g *Game) drawLiveBirds3D(s *scene3, m *Map) {
 			// its shadow on the ground, while it's low
 			if gy := m.GroundY(b.X, b.Y); b.H-gy < 90 {
 				gx, gyy, _ := s.cam.Project(b.X, gy, b.Y)
-				sh := e.WithAlpha(0x10180c, uint8(70-int(b.H-gy)*2/3))
+				sh := e.WithAlpha(0x10180c, uint8(float64(70-int(b.H-gy)*2/3)*w.skyShadow()))
 				spn, px0, py := r.PenAt(gx, gyy)
 				for k := -1 - bd0(b).Size/2; k <= 1+bd0(b).Size/2; k++ {
 					spn.Blend(px0+k, py, sh)
 				}
 			}
 		}
-		switch b.State {
-		case lbFly, lbSweep, lbSoar, lbHover:
-			glide := b.State == lbSoar || (b.State == lbFly && bd.Size >= 3 && math.Sin(b.Flap*1.3) > 0.2)
-			drawBirdFlying(d, bd, b, glide)
-		case lbStoop:
-			drawBirdFlying(d, bd, b, true)
-		case lbSwim:
-			drawBirdSwimming(d, bd, b)
-		default:
-			drawBirdStanding(d, bd, b)
+		drawBird(d, bd, b)
+	}
+}
+
+// drawBird: a bird as it is just now (FIXES §49): standing, hopping,
+// pecking, looking about, its wings opening to take off, beating, gliding,
+// turning, its wings spread and legs down to land, perched, swimming,
+// bathing, carrying nest stuff, asleep on its roost.
+func drawBird(d *lbDraw, bd *BirdDef, b *LiveBird) {
+	switch {
+	case b.Roost && (b.State == lbPerch || b.State == lbGround):
+		drawBirdRoosting(d, bd, b)
+	case b.State == lbFly && b.T < 0.22 && b.FH < b.TH+40:
+		drawBirdWingsUp(d, bd, b, false) // taking off: wings up, legs still down
+	case b.State == lbFly && b.Dur-b.T < 0.28 && (b.Next == lbPerch || b.Next == lbGround || b.Next == lbWade):
+		drawBirdWingsUp(d, bd, b, true) // landing: wings spread, legs reaching
+	case b.State == lbFly || b.State == lbSweep || b.State == lbSoar || b.State == lbHover:
+		glide := b.State == lbSoar || (b.State == lbFly && bd.Size >= 3 && math.Sin(b.Flap*1.3) > 0.2)
+		drawBirdFlying(d, bd, b, glide)
+	case b.State == lbStoop:
+		drawBirdFlying(d, bd, b, true)
+	case b.State == lbSwim:
+		drawBirdSwimming(d, bd, b)
+	default:
+		if b.Look > 0 && int(b.Look*5)%2 == 0 {
+			d.f = -d.f // a quick look over its shoulder
 		}
+		drawBirdStanding(d, bd, b)
+		if b.Bathe > 0 {
+			drawBathing(d, b)
+		}
+	}
+	if b.Twig && b.State != lbSwim {
+		// a straw or twig for the nest, in its bill
+		d.set(3, -3-bd.Size, e.Hex(0x9a7a4a))
+		d.set(4, -4-bd.Size, e.Hex(0x9a7a4a))
+	}
+}
+
+// drawBirdRoosting: fluffed up into a ball, head sunk into its shoulders,
+// eyes shut.
+func drawBirdRoosting(d *lbDraw, bd *BirdDef, b *LiveBird) {
+	body, wing, belly := e.Hex(bd.Body), e.Hex(bd.Wing), e.Hex(bd.Belly)
+	L := []int{4, 5, 6, 7, 9}[bd.Size]
+	H := []int{3, 4, 4, 5, 6}[bd.Size]
+	for k := 0; k < H; k++ {
+		a, z := -L/2, L-L/2-1
+		if k == 0 || k == H-1 {
+			a, z = a+1, z-1
+		}
+		for x := a; x <= z; x++ {
+			c := body
+			switch {
+			case k == 0:
+				c = belly
+			case x < 0:
+				c = wing
+			}
+			d.set(x, -1-k, c)
+		}
+	}
+	d.set(L-L/2-2, -H+1, e.Shade(body, 0.6)) // the shut eye
+}
+
+// drawBirdWingsUp: wings raised over the back (taking off) or spread and
+// cupped (landing), the legs hanging.
+func drawBirdWingsUp(d *lbDraw, bd *BirdDef, b *LiveBird, landing bool) {
+	drawBirdStanding(d, bd, &LiveBird{Sp: b.Sp, State: lbPerch, Face: b.Face})
+	wing := e.Hex(bd.Wing)
+	span := []int{3, 4, 5, 6, 8}[bd.Size]
+	H := []int{3, 3, 4, 4, 5}[bd.Size]
+	top := -H - 1
+	for k := 1; k <= span; k++ {
+		y := top - k + 1
+		if landing {
+			y = top - k/2 // spread wide, cupped to brake
+		}
+		d.set(-k/2, y, wing)
+		d.set(k/2+1, y, e.Shade(wing, 0.85))
+	}
+}
+
+// drawBathing: splashing in the bath or the shallows, drops flying.
+func drawBathing(d *lbDraw, b *LiveBird) {
+	drop := e.WithAlpha(0xe8f4ff, 200)
+	ph := int(b.Flap*12) % 4
+	for k := 0; k < 3; k++ {
+		x := -3 + k*3 + (ph+k)%2
+		y := -2 - (ph+k*2)%4
+		d.set(x, y, drop)
 	}
 }
 
@@ -322,8 +423,47 @@ func drawBirdSwimming(d *lbDraw, bd *BirdDef, b *LiveBird) {
 		}
 		d.set(L-L/2, -1-neck, beak)
 	}
-	x, y := d.x, d.y+1
 	for k := -L / 2; k <= L-L/2; k++ {
-		d.pen.Blend(x+k, y, ripple)
+		d.blend(k, 1, ripple)
 	}
+}
+
+// drawBird2D: a bird in the flat view: its ground shadow while it flies
+// (smaller and fainter the higher it is), and the bird itself as high
+// above that as it really is.
+func (g *Game) drawBird2D(view *Img, b *LiveBird, vx0, vy0 int) {
+	m := g.W.Over
+	gy := m.GroundY(b.X, b.Y)
+	up := int((b.H - gy) / kV)
+	x, y := ap(b.X)-vx0, ap(b.Y)-vy0
+	bd := Birds[b.Sp]
+	if b.State == lbFly || b.State == lbSweep || b.State == lbHover || b.State == lbSoar || b.State == lbStoop {
+		if k := g.W.skyShadow(); up < 60 && k > 0.05 {
+			a := uint8(float64(max(10, 70-up)) * k)
+			w := 1 + bd.Size/2
+			if up < 20 {
+				w++
+			}
+			for k := -w; k <= w; k++ {
+				view.Blend(x+k, y, e.WithAlpha(0x10180c, a))
+			}
+		}
+	}
+	f := b.Face
+	if f == 0 {
+		f = 1
+	}
+	drawBird(&lbDraw{img: view, x: x, y: y - up, f: f}, bd, b)
+}
+
+// skyShadow: how dark a small shadow on the ground is just now (FIXES §51):
+// full in sunshine, faint under cloud or in rain or fog, gone at night.
+func (w *World) skyShadow() float64 {
+	k := e.Clamp(w.Daylight()*1.4-0.2, 0, 1)
+	if wt := w.Weather; wt != nil {
+		k *= 1 - 0.6*e.Clamp(wt.Cloud, 0, 1)
+		k *= 1 - 0.5*e.Clamp(wt.Rain, 0, 1)
+		k *= 1 - 0.7*e.Clamp(wt.Fog, 0, 1)
+	}
+	return k
 }

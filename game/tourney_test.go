@@ -266,6 +266,10 @@ func TestTournamentPlayerBouts(t *testing.T) {
 func TestTournamentVillagersAndCrowd(t *testing.T) {
 	w, tt := tourneyTomorrow(t)
 	if len(tt.Entrants) < 2 {
+		// a few put their names down each day; the rest on the morning
+		w.registerNPCs(tt, 0)
+	}
+	if len(tt.Entrants) < 2 {
 		t.Fatal("too few entrants")
 	}
 	// practice beforehand

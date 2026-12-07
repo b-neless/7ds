@@ -228,6 +228,7 @@ func (w *World) loadEco(s *EcoSave) {
 		// they'd be after long years left alone
 		ec.stockWaters(uint64(s.Day)*31 + uint64(s.NextID))
 	}
+	ec.allotBirds()
 	if len(ec.Regions) > 0 && len(ec.Regions[0].Birds) == len(Birds) {
 		ec.BirdRng.S, ec.Nests, ec.NextNest = s.BirdRng, s.Nests, s.NextNest
 	} else {

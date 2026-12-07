@@ -142,7 +142,7 @@ func practiceOf(a *Actor, c Cap) float64 {
 // capReadyAge: the age at which this person can do it.
 func (w *World) capReadyAge(a *Actor, c Cap) float64 {
 	base := capAge[c] * growScale(a) * w.devPace(a)
-	return base * (1 - 0.15*practiceOf(a, c))
+	return base * (1 - 0.35*practiceOf(a, c)) // practice brings it on a good deal
 }
 
 // can: whether someone can do something now. The one place every

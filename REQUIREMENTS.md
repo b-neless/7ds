@@ -6,9 +6,9 @@ Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in t
 
 Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
 
-Totals: Done 645, Ongoing 4, Open 1951, Partial 2157.
+Totals: Done 678, Ongoing 4, Open 1917, Partial 2158.
 
-By level: Designed 1951, Partially implemented 2161, Functional 247, Tested 398.
+By level: Designed 1917, Partially implemented 2162, Functional 267, Tested 411.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -5027,19 +5027,19 @@ By level: Designed 1951, Partially implemented 2161, Functional 247, Tested 398.
 | FIXES | 16. Physical attachment integrity | Partial | Partially implemented | A carried baby's position is the carrier's every tick; picking up and laying down need arm's reach; being taken in or moving house as a baby means being fetched and carried. Checked tick by tick over two days. A child taken by a stranger (taken.go) still goes to the hiding place in one step |
 | FIXES | 17. Preserve unpredictable childhoods | Done | Tested | Nothing was added to rescue a baby: with nobody, nobody comes (TestBabyCarriedToBed, TestBabyWithNobody) |
 | | **VOLUME III — COMPLETE FURNITURE GRAPHICAL CORRECTION** | | | |
-| FIXES | 18. Furniture currently looks inconsistent | Open | Designed |  |
-| FIXES | 19. Substantial furniture requires proper volume | Open | Designed |  |
-| FIXES | 20. Chairs | Open | Designed |  |
-| FIXES | 21. Tables | Open | Designed |  |
-| FIXES | 22. Bookshelves and cabinets | Partial | Partially implemented | Books and libraries |
-| FIXES | 23. Barrels and containers | Open | Designed |  |
+| FIXES | 18. Furniture currently looks inconsistent | Partial | Partially implemented | Found: every piece was painted at twice the size and halved when drawn, smearing its pixels, with black outlines of uneven weight; chairs and bookcases were side views. Now chairs, stools, tables, bookcases, shelves, barrels, crates, chests, wardrobes, desks, kegs, counters, hearths, stoves, bread ovens and candles are drawn at the game's scale in the one projection (TestFurniture, TestFurnitureInspector). Workshop pieces (anvil, furnace, loom, workbench), pews and the altar are still the old pictures |
+| FIXES | 19. Substantial furniture requires proper volume | Partial | Partially implemented | The pieces are pixel-art sprites in the 3/4 view the Stardew direction asks for, showing a top and a front where there's one to see, sorted with the characters by their foot. Hearths, ovens, workbenches, cages, stalls still to redraw |
+| FIXES | 20. Chairs | Partial | Partially implemented | A chair has a seat, legs and a back, a picture for each of the four ways it faces (from behind, the back is nearest us), and its sitting place; sitters use the sitting frame on it. The character art itself is still the old proportions |
+| FIXES | 21. Tables | Partial | Partially implemented | A table has a top and its legs (square) or a pedestal (round); a candle on a table stands on its top; something put down facing a table goes on its top, drawn at its height, and is still there after a load (TestFurniture, TestFurnitureInspector). Tables aren't laid for meals yet |
+| FIXES | 22. Bookshelves and cabinets | Partial | Partially implemented | Bookcases with every shelf different (tall and short books, a pile laid flat, a gap); shop shelves show jars and pots, bread and flour, or bolts of cloth by what the shop keeps. They don't yet show exactly what's in stock; cabinets aren't redrawn |
+| FIXES | 23. Barrels and containers | Partial | Partially implemented | Barrels round, with staves and hoops, a lid or water on top; crates of planks with a brace; chests with a curved lid, bands and a lock; kegs on their sides with a tap. Buckets, baskets and pots not yet |
 | FIXES | 24. Investigate incorrect fence and cage rendering | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| FIXES | 25. Furniture placement validation | Open | Designed |  |
+| FIXES | 25. Furniture placement validation | Partial | Partially implemented | SIN /furniture reports a piece that's off the floor, over another piece or with a place nobody can reach; candles stand on a table, the wall or a stand rather than hanging in the air (TestFurniture, TestFurnitureInspector). Generation doesn't yet refuse bad placements by itself |
 | FIXES | 26. Furniture rotation | Open | Designed |  |
-| FIXES | 27. Depth sorting | Open | Designed |  |
-| FIXES | 28. Shadows and contact | Open | Designed |  |
-| FIXES | 29. Consistent texture scale | Open | Designed |  |
-| FIXES | 30. Improve floor and wall textures | Open | Designed |  |
+| FIXES | 27. Depth sorting | Partial | Partially implemented | Pieces and characters are sorted together by their foot; things standing on a table are drawn after it. Birds over a building you're inside no longer show through its missing roof |
+| FIXES | 28. Shadows and contact | Partial | Partially implemented | A soft contact shadow under every redrawn piece |
+| FIXES | 29. Consistent texture scale | Partial | Partially implemented | The redrawn pieces are at the one scale, with outlines in their own darkest colour, no gradients. The pieces not yet redrawn are still halved paintings |
+| FIXES | 30. Improve floor and wall textures | Partial | Partially implemented | Floors by building: the tavern's long dark boards, the library's herringbone, clay tiles, cut stone with inlaid diamonds, rough flagstones, packed earth with rushes, rough planks; houses one of several. Walls by building, in both views: panelled wood, dressed stone, whitewashed stone, brick in a running bond (the bakery), plaster between dark timbers (timber-framed houses), plaster over a panelled dado |
 | | **VOLUME IV — ALL KEYBINDS MUST WORK** | | | |
 | FIXES | 31. Perform a complete keybind audit | Done | Tested | Every action pressed as the window presses it, through the player's own bindings (one shared path, Settings.Held), at five ages (newborn, toddler, child, adult, elder), indoors and carried, and after a save and a load. Found: the time menu was on O while the game told you T, and T was a second sneak key; the journal, map, time and pause keys were handled after a dozen early returns, so they did nothing while knocked out, as a baby, holding someone, fishing or in a fight; a key that closed a panel went on into the game in the same frame (Esc closing a conversation opened the pause menu); a dozen keys failed silently (TestEveryKeyAtEveryAge, TestKeysAfterSaveAndLoad, TestRebindingKeys, TestFocusComesBack) |
 | FIXES | 32. Time menu | Done | Tested | T opens the time panel: the time, weekday, date, month, year, season, weather, your age and the world's pace, with speeds, waiting and routines. Old settings files are moved from O to T once, unless the player chose a key themselves (TestEveryKeyAtEveryAge, TestKeysAfterSaveAndLoad, TestRebindingKeys, TestFocusComesBack) |
@@ -5058,53 +5058,53 @@ By level: Designed 1951, Partially implemented 2161, Functional 247, Tested 398.
 | FIXES | 45. Contextual control hints | Done | Tested | A baby sees their five actions and the journal, map and time keys. Standing still a moment with nothing ahead, anyone sees the keys that mean something now, minus what their age can't do yet. Every key that can't be used says why (TestEveryKeyAtEveryAge, TestKeysAfterSaveAndLoad, TestRebindingKeys, TestFocusComesBack) |
 | FIXES | 46. Input focus | Done | Tested | Tested: speaking aloud, the time menu, the build menu and the pack each close and give movement back; the key that closes a panel goes no further (TestEveryKeyAtEveryAge, TestKeysAfterSaveAndLoad, TestRebindingKeys, TestFocusComesBack) |
 | | **VOLUME V — BIRDS MUST LOOK AND BEHAVE LIKE BIRDS** | | | |
-| FIXES | 47. Current birds look like floating images | Open | Designed |  |
-| FIXES | 48. Birds may remain pixel-art sprites | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| FIXES | 49. Bird animation catalogue | Open | Designed |  |
-| FIXES | 50. Actual flight altitude | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
-| FIXES | 51. Bird shadows | Open | Designed |  |
-| FIXES | 52. Takeoff and landing | Open | Designed |  |
-| FIXES | 53. Perching | Open | Designed |  |
-| FIXES | 54. Species-specific movement | Open | Designed |  |
-| FIXES | 55. Birds on the ground | Open | Designed |  |
-| FIXES | 56. Bird nests | Open | Designed |  |
-| FIXES | 57. Tree interaction | Open | Designed |  |
-| FIXES | 58. Bird calls | Open | Designed |  |
-| FIXES | 59. Natural flocking | Open | Designed |  |
-| FIXES | 60. Flying collision | Open | Designed |  |
+| FIXES | 47. Current birds look like floating images | Done | Tested | Found: the birds were made up within a short distance of the player (32 at most) and replaced as you walked. Now every bird of the valley is one bird with its own place, its height in the world, its own behaviour by kind and hour, and saved with the game (TestBirdsAreTheValleys, TestBirdsTakeFlight, TestBirdsKeepHours, TestWaterBirdsOnWater, TestBirdsAreKept, TestBirdsFlyOverThings, TestFlocksKeepTheirSpace) |
+| FIXES | 48. Birds may remain pixel-art sprites | Done | Functional | Pixel-art birds drawn into the 3D scene at their real position and height, depth-tested against whatever stands in front; drawn in the flat view too |
+| FIXES | 49. Bird animation catalogue | Partial | Partially implemented | Standing, hopping, pecking, looking round, wings raised to take off, beating (fast for small birds, slow for big ones), gliding, turning to face the way it goes, wings spread to land, perched, feeding, drinking (pecking at a bath or the water's edge), bathing with splashes, carrying straw to a nest, fluffed up asleep on the roost. Timing differs by size and habit. Drawn by code, pixel by pixel, not authored frame by frame; walking and hopping share one step |
+| FIXES | 50. Actual flight altitude | Done | Tested | A bird's height is part of its state (H); flights rise over the roofs and tree crowns between (a height map of ridges and crowns), and both views draw it at that height (TestBirdsAreTheValleys, TestBirdsTakeFlight, TestBirdsKeepHours, TestWaterBirdsOnWater, TestBirdsAreKept, TestBirdsFlyOverThings, TestFlocksKeepTheirSpace) |
+| FIXES | 51. Bird shadows | Done | Functional | A shadow on the ground directly below a flying bird (and a flying duck), smaller and fainter the higher it is, on the ground's own height, and fainter under cloud, in rain or fog and at dusk; none at night. The sun's angle isn't used |
+| FIXES | 52. Takeoff and landing | Done | Functional | Flights are eased from where the bird sits to a real landing place, with an arc; taking off and landing have their own wing poses |
+| FIXES | 53. Perching | Partial | Partially implemented | Perches are real places: tree crowns (from the tree's own measures), roof ridges, fences, gates, signs, lamps, wells, rocks, nest boxes, bushes. Walls and statues aren't perches yet |
+| FIXES | 54. Species-specific movement | Done | Functional | Kinds move their own ways: perchers hop and make short flights; crows, pheasants and partridges walk; swallows sweep low; buzzards soar; kestrels hover; kingfishers dive; woodpeckers climb trunks; ducks and geese swim, herons wade; owls are about at night |
+| FIXES | 55. Birds on the ground | Done | Functional | Ground birds spend their time on the ground pecking, hopping and walking, drink and bathe, and stop to look round |
+| FIXES | 56. Bird nests | Done | Functional | Real nests with eggs, chicks and parents (nests.go, before); in spring the birds whose kind has a nest going up carry straw to it |
+| FIXES | 57. Tree interaction | Done | Functional | A felled tree brings its nests down with it, through the simulation (treeFelled) |
+| FIXES | 58. Bird calls | Done | Functional | Songs and calls come from the actual birds within hearing, placed at the bird; the night's owl is a real owl and its call comes from where it sits |
+| FIXES | 59. Natural flocking | Done | Tested | Flocks of their kind's size, kept with the save; one goes down to feed and the others follow a moment later (not all at once), landing a body's width or two apart; a flock put up goes together (TestBirdsAreTheValleys, TestBirdsTakeFlight, TestBirdsKeepHours, TestWaterBirdsOnWater, TestBirdsAreKept, TestBirdsFlyOverThings, TestFlocksKeepTheirSpace) |
+| FIXES | 60. Flying collision | Partial | Partially implemented | Flights clear roofs and tree crowns between. Indoors and underground there are no birds; cliffs and cages aren't in the height map yet |
 | | **VOLUME VI — TOO MANY ANIMALS** | | | |
-| FIXES | 61. Investigate excessive wildlife density | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FIXES | 62. No player-centred wildlife generation | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FIXES | 63. Appropriate animal habitats | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FIXES | 64. Population carrying capacity | Open | Designed |  |
-| FIXES | 65. Animal territories | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FIXES | 66. Wildlife should sometimes be difficult to find | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FIXES | 67. Small animals versus large animals | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FIXES | 68. Seasonal changes | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
-| FIXES | 69. Animal reproduction | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FIXES | 70. Never conceal population problems through despawning | Open | Designed |  |
+| FIXES | 61. Investigate excessive wildlife density | Done | Tested | Found: the valley (about 95 by 70 paces) held 3,545 birds and 738 land animals: the country's densities were set as if each tile were a patch of open country. Measured now: about 480 birds, 130-odd rabbits, 6 deer, 9 boar, 10 foxes, under 10 hedgehogs, 36 mallards; about 5 birds on a screen on average (TestTheValleyIsNotCrowded) |
+| FIXES | 62. No player-centred wildlife generation | Done | Functional | Nothing is made up around the player: the birds are the valley's own; every rabbit, deer and boar the country counts in the valley is on the map; every mallard is on the water; every hedgehog comes out of its own nest |
+| FIXES | 63. Appropriate animal habitats | Done | Functional | Each kind where it lives: birds allotted by the land's meadow, wood, water and gardens; warrens under hedges and well clear of the square, dens deep in the woods, hedgehog nests by the gardens, duck nests by the water |
+| FIXES | 64. Population carrying capacity | Done | Functional | Each kind keeps the room its home range needs in the valley (valleyRoom), births and arrivals stop at that, and crowding brings sickness; the lands beyond keep the country's own figures |
+| FIXES | 65. Animal territories | Partial | Partially implemented | Birds keep territories of their kind's size, and to their own place; land animals keep to home ranges round their dens and warrens. Territorial disputes aren't shown |
+| FIXES | 66. Wildlife should sometimes be difficult to find | Done | Functional | Birds in leaves are hidden until you're close; rabbits are below in the middle of the day; hedgehogs come out only at night; there are a handful of deer and boar in the whole valley |
+| FIXES | 67. Small animals versus large animals | Done | Functional | Small animals far outnumber large ones (about 130 rabbits to 6 deer) |
+| FIXES | 68. Seasonal changes | Partial | Partially implemented | Migrant birds go away for the season and come back; hedgehogs sleep through winter; ducks are driven off frozen water; breeding is seasonal. Winter coats and the like aren't drawn |
+| FIXES | 69. Animal reproduction | Done | Functional | Animals breed in their season, with real mothers and fathers on record, litters and clutches by kind, the young weaned at home before they're seen about; numbers come and go by births and deaths, never by being made up |
+| FIXES | 70. Never conceal population problems through despawning | Done | Tested | Nothing vanishes to keep numbers down: a startled duck flies to other water; a hedgehog walks home; a bird the country no longer counts goes only where nobody's watching; an animal the country moves walks off to its new place (TestBirdsAreTheValleys, TestBirdsTakeFlight, TestBirdsKeepHours, TestWaterBirdsOnWater, TestBirdsAreKept, TestBirdsFlyOverThings, TestFlocksKeepTheirSpace) |
 | | **VOLUME VII — ANIMALS MUST FEAR PEOPLE** | | | |
-| FIXES | 71. Wild animals should not behave like pets | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FIXES | 72. Animal fear progression | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FIXES | 73. Species-specific fear | Open | Designed |  |
-| FIXES | 74. Running should disturb animals | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FIXES | 75. Human and NPC equality | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| FIXES | 76. Feeding wildlife | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FIXES | 77. Gradual familiarity | Open | Designed |  |
-| FIXES | 78. Animals remember negative experiences | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FIXES | 79. Animal body language | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FIXES | 80. Animal curiosity | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FIXES | 81. Animals need peaceful routines | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FIXES | 71. Wild animals should not behave like pets | Done | Tested | Animals keep away from people; none comes to be petted; a bold one may come a little nearer to look, and goes if you move (TestAnimalsWatchBeforeTheyRun, TestRunningScaresThemSooner, TestOthersScareThemToo, TestAnimalsGetUsedToYou) |
+| FIXES | 72. Animal fear progression | Done | Tested | Relaxed, then alert (stops, head up, watching), then off; stand still and it settles again (TestAnimalsWatchBeforeTheyRun, TestRunningScaresThemSooner, TestOthersScareThemToo, TestAnimalsGetUsedToYou) |
+| FIXES | 73. Species-specific fear | Done | Functional | Each kind its own: a rabbit runs for its burrow and goes down it; a deer bounds off; a hedgehog freezes, then rolls up; a duck paddles away, then flies; a boar may charge |
+| FIXES | 74. Running should disturb animals | Done | Tested | Running, riding and dodging put animals up from much further off; sneaking gets you nearer; standing still nearer still (TestAnimalsWatchBeforeTheyRun, TestRunningScaresThemSooner, TestOthersScareThemToo, TestAnimalsGetUsedToYou) |
+| FIXES | 75. Human and NPC equality | Done | Tested | Villagers, riders, dogs and wolves frighten animals the same way the player does (TestAnimalsWatchBeforeTheyRun, TestRunningScaresThemSooner, TestOthersScareThemToo, TestAnimalsGetUsedToYou) |
+| FIXES | 76. Feeding wildlife | Partial | Partially implemented | Birds fed grow used to whoever feeds them faster (bird tables, crumbs). Land animals can't be fed yet |
+| FIXES | 77. Gradual familiarity | Done | Tested | Each animal and bird grows used to the people about its place who leave it be, and lets them nearer; kept with its record and the save (TestAnimalsWatchBeforeTheyRun, TestRunningScaresThemSooner, TestOthersScareThemToo, TestAnimalsGetUsedToYou) |
+| FIXES | 78. Animals remember negative experiences | Done | Tested | A fright sets it back; an animal chased or hurt grows warier, and remembers (TestAnimalsWatchBeforeTheyRun, TestRunningScaresThemSooner, TestOthersScareThemToo, TestAnimalsGetUsedToYou) |
+| FIXES | 79. Animal body language | Partial | Partially implemented | Alert: the head up and the neck stretched; curious: neck out and low, creeping; a deer's white tail flagged as it goes; a hedgehog rolled into a ball; birds look round and fluff up to roost. Made from the side-on frames; head-on and from behind the head is already up |
+| FIXES | 80. Animal curiosity | Done | Functional | A bold animal, watching someone who keeps still, creeps a little nearer to see; any movement and it's alert again |
+| FIXES | 81. Animals need peaceful routines | Partial | Partially implemented | Rabbits graze at dawn and dusk and lie up below at midday and in the dead of night; hedgehogs come out at dusk; birds roost at dark and shelter from heavy rain. Deer and boar don't yet keep resting hours |
 | | **VOLUME VIII — COMPLETE ANIMATION AND PRESENTATION AUDIT** | | | |
 | FIXES | 82. Inspect every major character animation | Open | Designed |  |
 | FIXES | 83. Correct object interaction alignment | Open | Designed |  |
 | FIXES | 84. Smooth movement | Open | Designed |  |
 | FIXES | 85. No visual placeholders presented as finished assets | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | | **VOLUME IX — SIN DEBUGGING AND INSPECTION** | | | |
-| FIXES | 86. Furniture inspector | Open | Designed |  |
+| FIXES | 86. Furniture inspector | Done | Functional | SIN /furniture: the nearest piece's identity, kind and model (bed kind, picture size), position, tile and turn, footprint and whether it blocks, every place to sit, lie or use it (and who has it), who's in it, its condition, whose it is, and anything wrong with how it stands (off the floor, over another piece, a place nobody can reach) |
 | FIXES | 87. Character attachment inspector | Done | Functional | SIN /attach <name|me>: position and tile, the carrier and the offset from them (or a warning if on another map), carrying, riding, pillion, the seat or bed and spot, asleep, moving, animation, care state (cradle, carrier, minder, who's coming), and a warning if they're in the world twice |
-| FIXES | 88. Wildlife census | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FIXES | 89. Animal behaviour inspector | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FIXES | 88. Wildlife census | Done | Functional | SIN /eco regions [species]: each part of the valley: its land, the food standing, each kind's living animals (grown and young), per 100 tiles and against what the land holds, how many are on the map, sickness; birds here and away for the season; this year's births and deaths by cause; those in people's keeping. Counts are of living animals |
+| FIXES | 89. Animal behaviour inspector | Done | Functional | SIN /eco why [id]: what it's doing and why, how fed and hurt, its fear (learned and by nature), everyone near and how far off it would run from each, who it's used to, its range and den, how it's moving, what it remembers. /eco bird: the nearest bird's place, state and destination, flock, nest, familiarity and visibility |
 | FIXES | 90. Input debugging | Done | Functional | SIN /keys: the last 80 keys pressed, the action each is bound to, where it went (play, a baby's turn, carried, knocked out, fishing, a panel) and what came of it: a panel opened or closed, something said, moved, swung, blocked, handled, or nothing took it |
 | | **VOLUME X — MANDATORY ACTUAL GAMEPLAY TESTING** | | | |
 | FIXES | 91. Sleeping graphical test | Partial | Partially implemented | Every bed kind, single and double, with sleepers checked pixel by pixel: a face on the pillow, nothing of the sleeper below the blanket but their hands, two sleepers apart; screenshots of a room of every bed in both views (TestSleepingInBed, TestIntoBedAndOut, TestBabyInTheCradle) |
@@ -5114,11 +5114,11 @@ By level: Designed 1951, Partially implemented 2161, Functional 247, Tested 398.
 | FIXES | 95. Keybind test | Partial | Partially implemented | Every key at five ages, indoors and carried, through the real binding path; outdoors and travelling not yet in the test (TestEveryKeyAtEveryAge, TestKeysAfterSaveAndLoad, TestRebindingKeys, TestFocusComesBack) |
 | FIXES | 96. Menu test | Partial | Partially implemented | Time, journal (both kinds), map, inventory, character and pause opened and closed by key and Esc at five ages; speaking aloud, the build menu and the pack in the focus test; crafting, settings, emotes and SIN by their own tests |
 | FIXES | 97. Minimap test | Partial | Partially implemented | World map with fog of war and minimap |
-| FIXES | 98. Bird animation test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
-| FIXES | 99. Wildlife fear test | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
-| FIXES | 100. Wildlife density test | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| FIXES | 98. Bird animation test | Partial | Partially implemented | Take-off, flight over obstacles, flocking, roosting and water birds tested; screenshots of birds in both views. Not every animation state is checked by test (TestBirdsAreTheValleys, TestBirdsTakeFlight, TestBirdsKeepHours, TestWaterBirdsOnWater, TestBirdsAreKept, TestBirdsFlyOverThings, TestFlocksKeepTheirSpace) |
+| FIXES | 99. Wildlife fear test | Done | Tested | Approached walking, running and creeping; by the player and by a villager; familiarity and wariness (TestAnimalsWatchBeforeTheyRun, TestRunningScaresThemSooner, TestOthersScareThemToo, TestAnimalsGetUsedToYou) |
+| FIXES | 100. Wildlife density test | Done | Tested | A few hundred birds in the valley, land animals within what it holds, about five birds on a screen across the whole valley (TestTheValleyIsNotCrowded) |
 | FIXES | 101. Save and load regression test | Partial | Partially implemented | Keys after a save and a load, as a baby. Sleeping, furniture, wildlife and travel not yet in this test |
-| FIXES | 102. Actual visual evidence | Partial | Partially implemented | In-engine screenshots of the sleeping and the beds (both views); keys and minimap checked in-engine. Furniture, birds and wildlife screenshots to come |
+| FIXES | 102. Actual visual evidence | Partial | Partially implemented | In-engine screenshots of the sleeping and the beds (both views), the birds in both views, the animals' poses, and the tavern, library, shop and a house with the new furniture and floors (both views); keys and minimap checked in-engine |
 | FIXES | 103. Truthful implementation register | Open | Designed |  |
 | | **EVERYWOVEN MUST LOOK, FEEL AND FUNCTION LIKE A COHERENT LIVING WORLD.** | | | |
 
@@ -5142,15 +5142,15 @@ By level: Designed 1951, Partially implemented 2161, Functional 247, Tested 398.
 | SDV | 9. Rendering resolution | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | SDV | 10. Smooth camera movement | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | | **VOLUME III — COMPLETE CHARACTER ART RECONSTRUCTION** | | | |
-| SDV | 11. Replace existing character artwork | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| SDV | 12. Character proportions | Open | Designed |  |
+| SDV | 11. Replace existing character artwork | Partial | Partially implemented | Every figure is painted to new proportions: a head about two fifths of the height (13 wide, 12 tall with the hair), a real torso, arms and legs of 7, two tiles tall; the built-in hand-drawn big heads are set aside (heads someone supplies are still used). The painter is the same parametric one, so faces, hair, clothes and races carry over; it isn't hand-authored art yet |
+| SDV | 12. Character proportions | Partial | Partially implemented | Separate templates by age: toddler (round head, short legs), little child, child, nearly grown, adult (short, middling, tall; slight to broad), the big-boned peoples larger; a child is always shorter than a grown person (TestChildrenGrowYearByYear) |
 | SDV | 13. Hair catalogue | Open | Designed |  |
 | SDV | 14. Facial variation | Open | Designed |  |
 | SDV | 15. Natural inheritance | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
 | SDV | 16. Fantasy races | Open | Designed |  |
 | SDV | 17. Medieval clothing | Open | Designed |  |
 | SDV | 18. Layered clothing | Open | Designed |  |
-| SDV | 19. Physical age development | Open | Designed |  |
+| SDV | 19. Physical age development | Partial | Partially implemented | Newborn (swaddled), sitting and crawling baby, toddler, three childhood stages and adults are each drawn to their own build; the elderly keep the stoop. Adolescents use the nearly-grown build |
 | | **VOLUME IV — CHARACTER ANIMATION RECONSTRUCTION** | | | |
 | SDV | 20. Complete animation library | Partial | Partially implemented | Books and libraries |
 | SDV | 21. Directional animation | Open | Designed |  |
@@ -5159,26 +5159,26 @@ By level: Designed 1951, Partially implemented 2161, Functional 247, Tested 398.
 | SDV | 24. Character emotions | Open | Designed |  |
 | | **VOLUME V — SLEEPING MUST FINALLY LOOK CORRECT** | | | |
 | SDV | 25. Completely replace the current sleeping presentation | Partial | Partially implemented | The floating-head sleeping is replaced: sleepers lie in their beds in layers (see FIXES 1-9), in both views (TestSleepingInBed) |
-| SDV | 26. Bed artwork | Partial | Partially implemented | Frame, headboard, footboard, mattress, pillow, blanket with a turned-down sheet, legs, wood shading, linen and wool texture (TestSleepingInBed) |
+| SDV | 26. Bed artwork | Partial | Partially implemented | Beds in six kinds, single and double, drawn at the game's scale with their sleepers (beds.go); see FIXES §1-9 |
 | SDV | 27. Layered sleeping artwork | Done | Tested | The five layers, in order: frame and mattress, pillow, sleeper, blanket, footboard; the head on the pillow, the body under the blanket (TestSleepingInBed) |
 | SDV | 28. Bed variations | Partial | Partially implemented | Straw bedding, simple wooden, single, double, children's, noble (carved), canopy, the infirmary's cot, and cradles; hammocks and dormitory bunks not yet (TestSleepingInBed) |
 | SDV | 29. Infant sleeping | Partial | Partially implemented | A baby in a cradle: face on its little pillow, eyes closed, blanket over them; a baby asleep in arms closes their eyes; carried by caregivers, never moved to bed (TestBabyInTheCradle, TestBabyCarriedToBed) |
 | SDV | 30. Waking and entering beds | Partial | Partially implemented | Sitting on the edge, lying down, sleeping, sitting up, stretching; one orientation (head to the wall) (TestIntoBedAndOut) |
 | | **VOLUME VI — FURNITURE AND HOUSEHOLD OBJECTS** | | | |
-| SDV | 31. Furniture needs intentionally drawn artwork | Partial | Partially implemented | Survival needs (hunger, thirst, energy, hygiene), heat |
-| SDV | 32. Furniture catalogue | Open | Designed |  |
+| SDV | 31. Furniture needs intentionally drawn artwork | Partial | Partially implemented | Furniture redrawn at the game's scale in the one projection: chairs four ways, stools, tables square and round, bookcases, shelves by goods, barrels, crates, chests, wardrobes, desks, kegs, counters, hearths, stoves, ovens, candles (furniture.go; TestFurniture). Workshop pieces, pews, the altar still the old halved paintings |
+| SDV | 32. Furniture catalogue | Partial | Partially implemented | Of the catalogue: beds, cradles, chairs, stools, tables, bookcases, shelves, barrels, crates, chests, wardrobes, desks, kegs, counters, fireplaces, stoves, ovens, candles and sconces done; benches, cabinets, looms, workbenches, anvils, cages, stalls and the rest still to draw |
 | SDV | Seating | Open | Designed |  |
 | SDV | Tables | Open | Designed |  |
 | SDV | Storage | Open | Designed |  |
 | SDV | Household decorations | Open | Designed |  |
 | SDV | Functional equipment | Open | Designed |  |
-| SDV | 33. Furniture interaction points | Open | Designed |  |
+| SDV | 33. Furniture interaction points | Partial | Partially implemented | Chairs keep their sitting places and face the way they're set; tables hold what's put on them, at their height; candles stand on tables, walls or stands |
 | SDV | 34. Furniture rotation | Open | Designed |  |
 | SDV | 35. Furniture placement | Open | Designed |  |
 | | **VOLUME VII — INTERIOR DESIGN** | | | |
 | SDV | 36. Beautiful inhabited interiors | Open | Designed |  |
-| SDV | 37. Floor textures | Open | Designed |  |
-| SDV | 38. Wall textures | Open | Designed |  |
+| SDV | 37. Floor textures | Partial | Partially implemented | Floors by building: long dark boards, herringbone, rough planks, packed earth with rushes, rough flagstones, clay tiles, cut stone with inlays, and the plain boards and stone (floors.go) |
+| SDV | 38. Wall textures | Partial | Partially implemented | Walls by building in both views: plaster between dark timbers, brick, whitewashed and dressed stone, panelled wood, plaster over a dado |
 | SDV | 39. Windows | Open | Designed |  |
 | SDV | 40. Interior composition | Open | Designed |  |
 | | **VOLUME VIII — BUILDINGS AND MEDIEVAL ARCHITECTURE** | | | |
@@ -5223,9 +5223,9 @@ By level: Designed 1951, Partially implemented 2161, Functional 247, Tested 398.
 | SDV | 74. Fish icons | Partial | Partially implemented | Fishing, species, traps, ice fishing, derby, legendary fish |
 | SDV | 75. Magical items | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
 | | **VOLUME XIV — COMPLETE USER INTERFACE REDESIGN** | | | |
-| SDV | 76. Replace the bulky dark interface | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
-| SDV | 77. Interface materials and colours | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
-| SDV | 78. Hotbar | Open | Designed |  |
+| SDV | 76. Replace the bulky dark interface | Partial | Partially implemented | The ordinary menus are redrawn warm: a wooden frame lit along its top and left round a cream page with a faint grain, brass corners, dark brown lettering, russet for what's selected on a soft gold ground. Every panel uses it (82 checked by screenshot); the HUD frames are dark walnut with a wooden edge. Item icons and the inventory grid aren't redrawn yet |
+| SDV | 77. Interface materials and colours | Partial | Partially implemented | Parchment cream, warm wood, muted gold, dark brown outlines, small brass corner pieces; high contrast swaps to white on near-black |
+| SDV | 78. Hotbar | Partial | Partially implemented | Ten slots set in a wooden bar, cream wells, the chosen one raised and ringed in gold, counts and key numbers readable on them. Durability isn't shown |
 | SDV | 79. Crafting menu | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
 | SDV | 80. Time interface | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
 | SDV | 81. Journal | Partial | Partially implemented | Journal: quests, people, calendar, cases, codex, bestiary, chronicle, rumours, family, deeds, letters |
@@ -5233,7 +5233,7 @@ By level: Designed 1951, Partially implemented 2161, Functional 247, Tested 398.
 | SDV | 83. Minimap | Partial | Partially implemented | World map with fog of war and minimap |
 | SDV | 84. Dialogue interface | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
 | SDV | 85. Character portraits | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| SDV | 86. SIN remains visually distinct | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
+| SDV | 86. SIN remains visually distinct | Done | Functional | SIN keeps its own dark purple look; only the ordinary menus changed |
 | | **VOLUME XV — MAIN MENU AND BEGINNING A LIFE** | | | |
 | SDV | 87. Main menu reconstruction | Partial | Partially implemented | Player house ownership, furniture placement, village works; hermits build their own dwellings; NPC construction otherwise still to do |
 | SDV | 88. Smooth title-screen animation | Open | Designed |  |

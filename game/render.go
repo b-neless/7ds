@@ -517,8 +517,11 @@ func (g *Game) DrawWorld(fb *Img) {
 			continue
 		}
 		art := o.Art.seasonal()
+		sortUp, furn := 0.0, false
 		if ov := objOverride(o); ov != nil {
 			art = ov
+		} else if fa, up := w.furnLook(o); fa != nil {
+			art, sortUp, furn = fa, up, true // redrawn furniture (furniture.go)
 		}
 		fr := 0
 		if len(art.Frames) > 1 {
@@ -539,7 +542,7 @@ func (g *Game) DrawWorld(fb *Img) {
 		if o.HitT > 0 {
 			opt.Flash = 160
 		}
-		if o.Flat {
+		if o.Flat && !furn {
 			view.DrawEx(img, x, y, opt)
 			continue
 		}
@@ -549,8 +552,8 @@ func (g *Game) DrawWorld(fb *Img) {
 				opt.Alpha = 120
 			}
 		}
-		R.draws = append(R.draws, drawable{y: o.Y + o.SortDY, o: o, img: img, x: x, iy: y, opt: opt})
-		if o.Over != nil {
+		R.draws = append(R.draws, drawable{y: o.Y + o.SortDY + sortUp, o: o, img: img, x: x, iy: y, opt: opt})
+		if o.Over != nil && !furn {
 			R.draws = append(R.draws, drawable{y: o.Y + 0.5, img: halfImg(o.Over, art == o.Art), x: x, iy: y})
 		}
 	}
@@ -581,7 +584,7 @@ func (g *Game) DrawWorld(fb *Img) {
 		if a.Map != m || a.Removed || a.CarriedBy != nil {
 			continue
 		}
-		if g.hiddenInside(m, a.X, a.Y) || w.inBedDrawn(a) || inCradleDrawn(a) {
+		if g.hiddenInside(m, a.X, a.Y) || w.inBedDrawn(a) || inCradleDrawn(a) || underground(a) {
 			continue // (someone in bed is drawn with the bed)
 		}
 		img := g.actorFrame(a)
@@ -624,6 +627,19 @@ func (g *Game) DrawWorld(fb *Img) {
 			opt.Alpha = 70
 		}
 		sy := a.Y
+		if air := a.airLift(); air > 0 {
+			// up in the air (a duck flying): its shadow on the ground below
+			up := int(air / kV)
+			y -= up
+			sw := img.W / 2
+			R.draws = append(R.draws, drawable{y: a.Y - 0.5, fn: func(view *Img) {
+				sx, sy := ap(a.X)-vx0, ap(a.Y)-vy0
+				al := uint8(float64(max(12, 60-up)) * w.skyShadow())
+				for k := -sw / 2; k <= sw/2; k++ {
+					view.Blend(sx+k, sy, e.WithAlpha(0x10180c, al))
+				}
+			}})
+		}
 		if a.P != nil && a.P.flying() {
 			y -= 7 + int(math.Sin(g.Time*6)*1.5)
 		}
@@ -639,6 +655,16 @@ func (g *Game) DrawWorld(fb *Img) {
 			sy = a.Seat.Y + a.Seat.SortDY - 0.5
 		}
 		R.draws = append(R.draws, drawable{y: sy, a: a, img: img, x: x, iy: y, opt: opt})
+	}
+	// the birds about, each where it really is and as high (birdfolk.go)
+	if p.Map == w.Over {
+		for _, b := range w.LiveBirds {
+			if !w.birdVisible(b) {
+				continue
+			}
+			b := b
+			R.draws = append(R.draws, drawable{y: b.Y + 0.2, fn: func(view *Img) { g.drawBird2D(view, b, vx0, vy0) }})
+		}
 	}
 	sort.SliceStable(R.draws, func(i, j int) bool { return R.draws[i].y < R.draws[j].y })
 	for _, d := range R.draws {

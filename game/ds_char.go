@@ -19,7 +19,17 @@ type cmetrics struct {
 	big                                bool
 }
 
+// sdvFigures: the Stardew-direction figures (SDV §11-12, §19): compact but
+// not big-headed: an adult's head about two fifths of their height, a real
+// torso, arms and legs, two tiles tall; children, toddlers and babies each
+// their own build, not a grown-up shrunk. Every frame is painted to the one
+// set of proportions (the old hand-drawn big heads are set aside).
+var sdvFigures = true
+
 func chibiMetrics(l *Look) cmetrics {
+	if sdvFigures {
+		return sdvMetrics(l)
+	}
 	// handheld-trainer proportions: a big round head on a sturdy little body
 	// measured against Diamond/Pearl captures: a short body under a big head
 	// (shoulders on row 20, feet on row 30)
@@ -1376,4 +1386,49 @@ func chibiLyingHead(l *Look) *Img {
 	sy := hipY - m.torsoH + 1
 	top := sy - m.headH - 4
 	return full.Sub(0, max(top, 0), m.fw, m.headH+5)
+}
+
+// sdvMetrics: the proportions of a figure, by build, height and age.
+func sdvMetrics(l *Look) cmetrics {
+	// a grown person: 13-wide head 12 tall (hair included), shoulders and a
+	// body of 8, legs of 7: feet on row 30 of the 32-pixel frame
+	m := cmetrics{fw: 32, fh: 32, headW: 13, headH: 12, torsoW: 9, torsoH: 8, legH: 7}
+	switch l.Build {
+	case 0:
+		m.torsoW = 8
+	case 2:
+		m.torsoW = 10
+	case 3:
+		m.torsoW = 11
+	}
+	switch l.Height {
+	case 0:
+		m.legH, m.torsoH = 6, 7
+	case 2:
+		m.legH, m.torsoH = 8, 9
+	}
+	if l.Baby == 3 {
+		// a toddler: a round head, a small soft body, short legs
+		m.headW, m.headH, m.torsoW, m.torsoH, m.legH = 11, 10, 6, 4, 2
+	} else if l.Child {
+		switch l.Grow {
+		case 1: // a little child
+			m.headW, m.headH, m.torsoW, m.torsoH, m.legH = 12, 11, 7, 5, 3
+		case 3: // nearly grown: longer in the leg (and still short of a grown one)
+			m.headW, m.headH, m.torsoW, m.torsoH, m.legH = 13, 12, 8, 6, 5
+		default:
+			m.headW, m.headH, m.torsoW, m.torsoH, m.legH = 12, 11, 7, 6, 4
+		}
+	}
+	if raceBig(l.Race) {
+		m.fw, m.fh = 40, 40
+		m.headW, m.headH = 15, 13
+		m.torsoW += 4
+		m.torsoH += 3
+		m.legH += 2
+		m.big = true
+	}
+	m.cx = m.fw / 2
+	m.feet = m.fh - 2
+	return m
 }

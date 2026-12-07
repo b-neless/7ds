@@ -2,6 +2,49 @@
 
 ## 0.3.0-pre — the living realm
 
+Growing up in the family (your requests)
+- Names over people's heads as a baby too, and your family marked as yours: "Elsie · Mum", "Bram · Dad", "Bea · Sister", with a little house beside the name, shown from further off than strangers'. At any age, aunts, uncles, cousins, grandparents, children and grandchildren are named as such.
+- A family tree: in the baby's journal (a new Family page) and from the grown-up journal's Family page (Enter). Grandparents, parents and their brothers and sisters, you with your brothers and sisters and whoever you married, and your children, each with their face, name, what they are to you and their age, or that they've died.
+- A baby's own HUD now shows what a grown-up's does: your face and name, your age ("4 months old"), your health, and bars for fed, rested, clean, cosy and warm, as well as how you feel, where you are, your family, and what you're learning to do next and how near you are ("learning to crawl 60%").
+- Carers don't keep you in their arms all day. Held a good while, awake and content at home, you're put down to play: on the floor once you're past the first weeks, in the cradle before that, somewhere safe away from the fire and water. Looking in on a baby who's happy and safe, they leave you be, and only pick you up if you're crying or somewhere you shouldn't be.
+- On the floor, before you can crawl, you can roll and scoot a little way at a time, and every try brings crawling nearer. Practice now brings sitting, crawling, standing and walking on by up to a third sooner.
+- The figures are redrawn to new proportions: a head about two fifths of the height on a real body with arms and legs, two tiles tall; toddlers, children and the nearly grown each with their own build.
+
+A warm interface (art direction, in progress)
+- The menus are redrawn: a wooden frame round a cream page, dark brown lettering, russet and soft gold for what's chosen, little brass corners. Every ordinary menu takes it; SIN keeps its own dark purple. High contrast still gives white on near-black.
+- The hotbar's ten slots sit in a wooden bar as cream wells, the chosen one raised and ringed in gold.
+- The HUD's frames are dark walnut with a wooden edge.
+
+Furniture and floors (master correction, in progress)
+- Furniture is redrawn at the game's own scale. The old pieces were painted at twice the size and halved when drawn, which smeared their pixels and gave them uneven black outlines; the chairs and bookcases were side views stood in a room seen from above. Chairs (each of the four ways they face), stools, tables (square and round, on a pedestal), bookcases with every shelf different, shop and pantry shelves by what they keep, barrels, crates, chests, wardrobes, desks with an open book and the ink, kegs: all drawn in the one projection, lit from the upper left, with outlines in their own darkest colour and a soft shadow underneath.
+- Candles stand where they really are: in a sconce on the wall, on a table's top, or on a tall iron stand on the floor. One put down in the middle of a room used to hang in the air.
+- Put something down facing a table, desk or counter, and it goes on top of it, drawn at the table's height. It's still there after a save.
+- Floors suit their buildings: the tavern's long dark boards, the library's herringbone, clay tiles in the bakery and the herbalist's, cut stone with an inlaid border in the chapel, rough flagstones in the forge and the Warden Post, packed earth strewn with rushes in a cabin, and in the houses one of several, by the house.
+- Hearths (a stone fireplace with a timber mantel, a pot on its hook and the fire burning), iron stoves, the baker's domed brick oven and counters are redrawn the same way.
+- Walls suit their buildings too: brick in the bakery, plaster between dark timbers in the timber-framed houses, whitewashed stone, panelled wood and plaster over a panelled dado.
+- Birds over a building you're inside no longer show through its missing roof.
+- A cat stuck up a tree comes down by itself after a few hours if nobody fetches it, rather than the child calling up to it all day long.
+
+Wildlife and birds (master correction, in progress)
+- Fewer animals, and every one of them real. The valley (about 95 by 70 paces) held 3,545 birds and 738 land animals, because the country's numbers had been worked out as if each tile were a patch of open country. Each kind now keeps the room its home range needs in the valley: about 480 birds in all, 130-odd rabbits, a handful of roe deer, boar and foxes, a few hedgehogs and some three dozen mallards. Walking about, a screen shows five or so birds on average, not a cloud of them.
+- Birds are no longer made up around you. They used to be spawned within a short distance of the player (32 at most) and replaced as you walked. Now every bird of the valley is one bird with its own place, the country's own count of them: a bird you saw by the mill is there when you come back, and the birds are saved with the game.
+- Birds have height, and fly over things: up over roofs and the crowns of trees rather than through them. Their shadows lie on the ground below them, smaller and fainter the higher they are, and faint under cloud, in rain or fog, and at dusk.
+- New bird movements: wings raised to take off, spread and cupped to land, a look over the shoulder, splashing in a bath, carrying straw to a nest in spring, and fluffed up asleep on the roost.
+- Flocks go about together: sparrows in sixes, starlings in tens. One goes down to feed and the others follow it a moment later, landing a little apart rather than on top of each other.
+- Birds in the leaves of a tree or deep in a bush are heard, and go up if you come near, but can't be seen until you're close. A walk through the woods shows a few birds, not every one in the canopy.
+- Songs and owl calls come from the actual birds. The night's owl is a real owl, and you hear it from where it sits.
+- The birds are drawn in the flat view too.
+- Animals see you before they run. Noticed, a deer stops, lifts its head and watches you; keep coming and it bolts with its white tail up; stand still and it settles. A bold one may creep a little closer, neck out, to see what you are. Running or riding puts animals up from much further off; creeping gets you nearer.
+- The villagers, riders, dogs and wolves frighten animals as you do.
+- Animals grow used to the people who are about and leave them be, and let them nearer; one that's been chased remembers.
+- Rabbits run for their burrows and go down them, come up again when all is quiet, and spend the middle of the day and the dead of night below.
+- Ducks are the valley's own mallards, all of them, each on the water of its part of the valley. Watched, they paddle away. Pressed, they take off and fly to another stretch of water, rather than vanishing. When the water freezes they're forced off it.
+- Hedgehogs come out of their own nests at dusk, one after another, and at first light make their way back and go in, rather than appearing and vanishing.
+- No animal disappears in front of you any more to keep numbers down.
+- SIN: /eco regions (the wildlife census, part by part of the valley), /eco why (why an animal is doing what it's doing), /eco bird (the nearest bird) and /furniture (everything about a piece of furniture, and anything wrong with how it's placed).
+- Only a rabbit with a warren of its own goes to ground; one met out in the open has to run for it.
+- A rabbit down its burrow is out of the world above: nothing can aim at it, trip over it or count it standing there. Aiming at someone with a rabbit at their feet reaches the person.
+
 Sleeping and beds (master correction, in progress)
 - Sleepers no longer look like floating heads. The old sleep frame was the character's head alone, laid on the pillow under a flat blanket; in the 3D view, a head drawn in front of the bed. Now a bed is drawn in layers with whoever's in it: the frame and mattress, the pillows, the sleeper's head (eyes closed) and shoulders, then the blanket shaped over their body (shoulders, the line of the body, the feet), their arms resting on the turned-down sheet, then the footboard in front. The blanket rises and falls with their breath. The same in both views.
 - People sleep on their back or on either side, each with their own habit, and turn over now and then in the night. Awake in bed, they sit up against the headboard.

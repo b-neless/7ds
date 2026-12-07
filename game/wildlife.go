@@ -72,6 +72,30 @@ type Wildlife struct {
 	Wary          float64 // its learned fear of people
 	Kept          int32   // the record of a kept animal (captivity.go); Rec is 0
 	Led           bool    // on a rope behind the player (keepers.go)
+	// what it makes of who's about (wildfear.go)
+	Mood   int     // relaxed, alert, curious, fleeing, hiding
+	Watch  *Actor  // whoever it's watching
+	alertT float64 // how long it's been watching them
+	lastD  float64 // how far off they were, a moment ago
+	Under  bool    // down its burrow, out of sight
+	underT float64 // till it comes up again
+	senseT float64
+	// a duck in the air (ducks.go), a hedgehog making for its nest
+	// (hedgehogs.go)
+	Air               float64 // how high it is
+	flyT, flyDur      float64
+	fromX, fromY      float64
+	duckGone, hogHome bool
+	hogHomeT          float64
+	below             *Map // the map above the burrow it's down (wildfear.go)
+}
+
+// airLift: how high above the ground a creature is just now.
+func (a *Actor) airLift() float64 {
+	if a.Wild != nil {
+		return a.Wild.Air
+	}
+	return 0
 }
 
 func init() {
@@ -221,6 +245,11 @@ func (w *World) updateWildlife(dt float64) {
 		if a.Wild == nil || a.Removed {
 			continue
 		}
+		if a.Wild.Under {
+			// down the burrow: up again when it's time and it's quiet above
+			w.underground(a, dt)
+			continue
+		}
 		if p != nil && a.Map != p.Map && (w.Tick+a.ID)%6 != 0 {
 			continue
 		}
@@ -248,14 +277,19 @@ func (w *World) updateWildlife(dt float64) {
 		if sp.Charge > 0 && w.boarTurn(a, p, sp, dt) {
 			continue
 		}
-		// bolt from anyone close (riding horses spook them too), or a wolf;
-		// an animal that has learned to fear people bolts sooner
-		if th := w.threatTo(a, sp.Flee*(1+0.8*wl.Wary)); th != nil {
+		// who's about, and what it makes of them (wildfear.go): it notices
+		// people (anyone, not only you) and wolves from further off than it
+		// runs, sooner if they come running or riding; it watches before it
+		// goes; some are curious; it grows used to those who leave it be
+		if th, mood := w.wildSense(a, sp, dt); th != nil && mood == wsFlee {
 			if wl.fleeT <= 0 && th == p {
 				w.ecoStartled(a)
 			}
 			wl.fleeT = 2.5
 			wl.from = th
+		}
+		if wl.fleeT <= 0 && w.wildMood(a, dt) {
+			continue // watching, or creeping closer to see
 		}
 		if wl.fleeT <= 0 {
 			wl.runT = math.Max(0, wl.runT-dt*0.5)
@@ -263,6 +297,9 @@ func (w *World) updateWildlife(dt float64) {
 		src := wl.from
 		if src == nil || src.Removed || src.Map != a.Map {
 			src = p
+		}
+		if wl.fleeT > 0 && src != nil && w.bolt(a, src, sp, dt) {
+			continue // to ground (wildfear.go)
 		}
 		if wl.fleeT > 0 && src != nil {
 			dx, dy := a.X-src.X, a.Y-src.Y
@@ -282,6 +319,21 @@ func (w *World) updateWildlife(dt float64) {
 				wl.HomeX, wl.HomeY = a.X, a.Y // settle wherever it ends up
 			}
 			continue
+		}
+		// a rabbit's resting hours: home, and down
+		if w.rabbitResting(a) && wl.Kept == 0 && !wl.Led && w.hasBurrow(a) {
+			d := dist(a.X, a.Y, wl.HomeX, wl.HomeY)
+			if d < 6 {
+				w.goBelow(a)
+				wl.underT = 20
+				continue
+			}
+			step := math.Min(d, sp.Walk*dt)
+			if w.moveBy(a, (wl.HomeX-a.X)/d*step, (wl.HomeY-a.Y)/d*step) {
+				a.Moving = true
+				a.Dir = dirFromVec(wl.HomeX-a.X, wl.HomeY-a.Y)
+				continue
+			}
 		}
 		// amble and graze
 		if wl.think <= 0 {
@@ -411,6 +463,9 @@ func pxlTrimmed(spr *pxlSprite, pal pxlPalette, flip bool) *Img {
 
 func wildFrame(a *Actor) *Img {
 	wl := a.Wild
+	if wl.Kind == WildDuck && wl.Air > 0 {
+		return duckFlyFrame(a)
+	}
 	sp := &wildSpeciesList[wl.Kind]
 	dn, flip := "left", false
 	switch a.Dir {
@@ -439,6 +494,35 @@ func wildFrame(a *Actor) *Img {
 	}
 	if wl.Kind == WildHedgehog && wl.fleeT > 0 {
 		dn, f, flip = "left", 3, false // rolled up
+	}
+	// how it holds itself (FIXES §79-80): head up and still, watching; neck
+	// out, creeping nearer to see; the deer's white tail up as it goes
+	pose := 0
+	switch {
+	case wl.Mood < 0: // (the plain frame the pose is made from)
+	case wl.Kind == WildHedgehog && wl.fleeT > 0:
+	case wl.Mood == wsAlert && !a.Moving:
+		pose = 1
+	case wl.Mood == wsCurious:
+		pose = 2
+	case wl.Kind == WildDeer && a.Moving && wl.fleeT > 0:
+		pose = 3
+	}
+	if pose != 0 && dn != "left" && pose != 3 {
+		pose = 0 // (seen head-on or from behind, the head's already up)
+	}
+	if pose != 0 {
+		key := fmt.Sprintf("%s/%s/%d/%v/p%d", sp.Noun, dn, f, flip, pose)
+		if img, ok := wildCache[key]; ok {
+			return img
+		}
+		a2 := *a
+		w2 := *wl
+		w2.Mood = -1
+		a2.Wild = &w2
+		img := wildPose(wildFrame(&a2), pose, flip, sp)
+		wildCache[key] = img
+		return img
 	}
 	key := fmt.Sprintf("%s/%s/%d/%v", sp.Noun, dn, f, flip)
 	if img, ok := wildCache[key]; ok {

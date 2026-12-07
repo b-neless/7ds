@@ -18,6 +18,8 @@ func nightAt(t *testing.T, season int, hour float64) (*World, map[string]int) {
 	s := w.ObjectsOf(w.Over, OFishSpot)[0]
 	x, y := s.SpotPos(0)
 	w.Teleport(w.Player, w.Over, x, y)
+	w.Step(tick)
+	birdsLiveNear(w, "tawnyowl", 2) // a pair of owls in the trees by the river
 	heard := map[string]int{}
 	w.Sfx = func(name string, x, y float64, m *Map, vol float32) { heard[name]++ }
 	return w, heard

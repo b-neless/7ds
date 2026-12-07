@@ -57,6 +57,9 @@ func sparks(o *Object) func(*World, *Actor, float64) {
 
 func (w *World) smithLoop(_ *World, a *Actor) []*Step {
 	b := a.NPC.Work
+	if b == nil {
+		return nil // no workplace now (it burned, or they left it): the day's work is over
+	}
 	if len(b.Waiting) > 0 {
 		return w.keeperSteps(b)
 	}
@@ -140,6 +143,9 @@ func (w *World) lowestStock(b *Building) ItemID {
 
 func (w *World) bakerLoop(_ *World, a *Actor) []*Step {
 	b := a.NPC.Work
+	if b == nil {
+		return nil // no workplace now (it burned, or they left it): the day's work is over
+	}
 	h := w.Hour()
 	if len(b.Waiting) > 0 {
 		return w.keeperSteps(b)
@@ -338,6 +344,9 @@ func (w *World) cleanOrders(b *Building) {
 
 func (w *World) innLoop(_ *World, a *Actor) []*Step {
 	b := a.NPC.Work
+	if b == nil {
+		return nil // no workplace now (it burned, or they left it): the day's work is over
+	}
 	w.cleanOrders(b)
 	if st := w.serveSteps(a, b); st != nil {
 		return st
@@ -382,6 +391,9 @@ func (w *World) innLoop(_ *World, a *Actor) []*Step {
 
 func (w *World) cookLoop(_ *World, a *Actor) []*Step {
 	b := a.NPC.Work
+	if b == nil {
+		return nil // no workplace now (it burned, or they left it): the day's work is over
+	}
 	w.cleanOrders(b)
 	pending := 0
 	for _, o := range b.Orders {
@@ -474,6 +486,9 @@ func (w *World) bardLoop(_ *World, a *Actor) []*Step {
 
 func (w *World) merchantLoop(_ *World, a *Actor) []*Step {
 	b := a.NPC.Work
+	if b == nil {
+		return nil // no workplace now (it burned, or they left it): the day's work is over
+	}
 	if len(b.Waiting) > 0 {
 		return w.keeperSteps(b)
 	}
@@ -501,6 +516,9 @@ func (w *World) merchantLoop(_ *World, a *Actor) []*Step {
 
 func (w *World) priestLoop(_ *World, a *Actor) []*Step {
 	b := a.NPC.Work
+	if b == nil {
+		return nil // no workplace now (it burned, or they left it): the day's work is over
+	}
 	h := w.Hour()
 	if w.IsRestDay() && h >= serviceStart-0.1 && h < serviceEnd-0.2 {
 		if st := w.sermonSteps(a); st != nil {
@@ -547,6 +565,9 @@ func (w *World) priestLoop(_ *World, a *Actor) []*Step {
 
 func (w *World) scholarLoop(_ *World, a *Actor) []*Step {
 	b := a.NPC.Work
+	if b == nil {
+		return nil // no workplace now (it burned, or they left it): the day's work is over
+	}
 	shelves := w.ObjectsIn(b, OBookshelf)
 	desk := w.objIn(b, OChair)
 	if len(shelves) == 0 || desk == nil {

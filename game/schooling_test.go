@@ -40,8 +40,8 @@ func TestLessonsAndApprenticeships(t *testing.T) {
 	if young.NPC.Lessons <= 0 {
 		t.Fatalf("the young child sat no lessons (doing: %v)", young.NPC.Act)
 	}
-	// later in the working day, when the master's hours come round
-	for i := 0; i < 42 && teen.NPC.Craft <= 0; i++ {
+	// later, when the master's hours come round (a bard's are the evening)
+	for i := 0; i < 150 && teen.NPC.Craft <= 0; i++ {
 		runMinutes(w, 10)
 	}
 	if teen.NPC.Craft <= 0 {

@@ -152,6 +152,7 @@ func TestTreeNests(t *testing.T) {
 	bi := birdIdx("woodpigeon")
 	st := &rg.Birds[bi]
 	st.Adult, st.Cond = 6, 1
+	rg.birdAllot[bi] = 3 // room for three pairs here (allotBirds)
 	ec.Nests = nil
 	ec.buildNests(rg, bi, Birds[bi], st, ec.Day)
 	if len(ec.Nests) == 0 {
@@ -216,6 +217,7 @@ func TestNestBox(t *testing.T) {
 	bi := birdIdx("bluetit")
 	st := &rg.Birds[bi]
 	st.Adult = 400
+	rg.birdAllot[bi] = 2 // room here for a pair or two of tits (allotBirds)
 	// the starlings have every hole in the trees already
 	ec.Nests = nil
 	si := birdIdx("starling")

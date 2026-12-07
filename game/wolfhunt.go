@@ -21,7 +21,7 @@ const (
 
 // prey kinds wolves take.
 func isPrey(a *Actor) bool {
-	return a.Wild != nil && !a.Removed && (a.Wild.Kind == WildRabbit || a.Wild.Kind == WildDeer)
+	return a.Wild != nil && !a.Removed && !a.Wild.Under && (a.Wild.Kind == WildRabbit || a.Wild.Kind == WildDeer)
 }
 
 // wolfHunts runs a wolf's hunting while it has no one to fight. Returns

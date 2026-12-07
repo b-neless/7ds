@@ -1024,10 +1024,13 @@ func TestAskingAndAmbitions(t *testing.T) {
 	}
 	// twelve, and all that fishing
 	p.P.BornAt -= 2 * DaysPerYear * 1440 * growScale(p)
-	p.P.Hobbies = map[string]float64{"fishing": 9, "books": 3}
 	for w.dayIndex()%DaysPerSeason != 0 {
 		runMinutes(w, 1440)
 	}
+	// (set on the day itself: days of lessons on the way there would add
+	// to the reading)
+	p.P.Hobbies = map[string]float64{"fishing": 9, "books": 3}
+	p.P.Ambition = ""
 	w.teenAmbition()
 	if p.P.Ambition != "fisher" {
 		t.Fatalf("all that fishing came to nothing: ambition %q", p.P.Ambition)

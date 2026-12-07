@@ -330,9 +330,122 @@ func (rg *EcoRegion) fliesK(s int) float64 {
 	return rg.birdFoodK(1) * [4]float64{1, 1.4, 0.9, 0.05}[s]
 }
 
-// birdHabitat: the pairs a region's land will hold of a kind.
+// birdHabitat: the pairs a region's land will hold of a kind: as many as
+// its land suits them, but no more than their territories leave room for
+// (birdTerritory). In the valley, a kind's pairs are reckoned over the
+// whole valley and shared out among its parts (allotBirds): a crow's or a
+// buzzard's territory is bigger than any one part, and a part that holds
+// three quarters of a pair of them holds one pair or none, not a fraction
+// that dwindles away.
 func (rg *EcoRegion) birdHabitat(b *BirdDef) float64 {
-	return rg.Meadow*b.Meadow + rg.Forest*b.Forest + rg.Water*b.Water + rg.Garden*b.Garden + rg.Cliff*b.Cliff
+	if rg.Valley && rg.birdAllot != nil {
+		if bi := birdIndex[b]; bi < len(rg.birdAllot) {
+			return rg.birdAllot[bi]
+		}
+	}
+	return rg.birdLand(b)
+}
+
+var birdIndex = map[*BirdDef]int{}
+
+func init() {
+	for i, b := range Birds {
+		birdIndex[b] = i
+	}
+}
+
+// allotBirds: each kind's pairs over the whole valley, shared among its
+// parts by how well each suits them (the largest shares first), whole pairs
+// to each.
+func (ec *Eco) allotBirds() {
+	var vr []*EcoRegion
+	for _, rg := range ec.Regions {
+		if rg.Valley {
+			vr = append(vr, rg)
+			if len(rg.birdAllot) != len(Birds) {
+				rg.birdAllot = make([]float64, len(Birds))
+			}
+		}
+	}
+	for bi, b := range Birds {
+		total := 0.0
+		land := make([]float64, len(vr))
+		for i, rg := range vr {
+			land[i] = rg.birdLand(b)
+			total += land[i]
+		}
+		pairs := int(math.Round(total))
+		type share struct {
+			i    int
+			rest float64
+		}
+		var rests []share
+		given := 0
+		for i := range vr {
+			exact := 0.0
+			if total > 0 {
+				exact = land[i] / total * float64(pairs)
+			}
+			whole := math.Floor(exact)
+			vr[i].birdAllot[bi] = whole
+			given += int(whole)
+			rests = append(rests, share{i, exact - whole})
+		}
+		sort.Slice(rests, func(a, c int) bool {
+			if rests[a].rest != rests[c].rest {
+				return rests[a].rest > rests[c].rest
+			}
+			return rests[a].i < rests[c].i
+		})
+		for k := 0; given < pairs && k < len(rests); k++ {
+			vr[rests[k].i].birdAllot[bi]++
+			given++
+		}
+	}
+}
+
+// birdLand: the pairs a part's own land would hold of a kind, by its
+// suitability and the kind's territory.
+func (rg *EcoRegion) birdLand(b *BirdDef) float64 {
+	t := birdTerritory(b)
+	if !rg.Valley {
+		t = 0 // the lands beyond are measured in their own, larger terms
+	}
+	c := func(d float64) float64 {
+		if t <= 0 {
+			return d
+		}
+		return math.Min(d, 1/t)
+	}
+	return rg.Meadow*c(b.Meadow) + rg.Forest*c(b.Forest) + rg.Water*c(b.Water) + rg.Garden*c(b.Garden) + rg.Cliff*c(b.Cliff)
+}
+
+// birdTerritory: the fewest tiles a pair of a kind holds as its own, by
+// its size (FIXES §61-67). The land's suitability (BirdDef's habitat
+// figures) says where a kind lives; its territory says how close together.
+// They were once one and the same, and a cottage garden held a pair of
+// sparrows to every fourteen tiles, the valley 3,500 birds, one to every
+// three square paces. Small birds now hold a few hundred tiles a pair (a
+// colony of sparrows or swallows, nesting together, half that), thrushes
+// more, pigeons and jays more again, crows and magpies most of a part of
+// the valley, and the great birds (herons, buzzards, ravens) the valley
+// and beyond. What the land feeds is unchanged: birds are held by their
+// territories, as real ones are, not starved down.
+func birdTerritory(b *BirdDef) float64 {
+	switch b.Size {
+	case 0:
+		if b.Flock {
+			return 1600
+		}
+		return 1200
+	case 1:
+		return 2500
+	case 2:
+		return 3500
+	case 3:
+		return 3500
+	}
+	return 9000 // the great birds: a pair to most of the valley
 }
 
 // outer lands' crags, in tiles

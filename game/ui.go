@@ -92,19 +92,27 @@ func (u *UI) Say(who *Actor, name, text string) *Dialogue {
 // ---------------------------------------------------------------------------
 // Drawing helpers
 
-// The EVERWOVEN interface: dark slate panels framed in antique gold, light
-// parchment-coloured text, gold for what's selected or important. Parchment
-// itself is kept for books, letters and notices (see the *P colours).
+// The EVERWOVEN interface (SDV §76-78): warm wooden frames round cream
+// pages, dark brown lettering, a deep russet for what's selected or
+// important on a soft gold ground. Our own, drawn for this game: no other
+// game's art. SIN keeps its own dark purple. High contrast swaps these for
+// white on near-black (accessibility.go).
 var (
-	uiParch  = e.Hex(0x262d3a) // panel fill
-	uiParch2 = e.Hex(0x343d4e) // raised fill: tabs, chips, input lines
-	uiInk    = e.Hex(0xeee4cc) // body text
-	uiInk2   = e.Hex(0xa8a294) // secondary text
-	uiGold   = e.Hex(0x7a5e2a) // selected fills behind text
-	uiDark   = e.Hex(0x0e1016)
-	uiSel    = e.Hex(0xf2c45a) // selected and important text
-	uiFrame  = e.Hex(0xb8964e) // antique gold borders
-	uiFrameD = e.Hex(0x6a5428)
+	uiParch  = e.Hex(0xf2dcae) // the page
+	uiParch2 = e.Hex(0xe2c088) // raised fill: tabs, chips, input lines
+	uiInk    = e.Hex(0x4a2a14) // body text
+	uiInk2   = e.Hex(0x86603e) // secondary text
+	uiGold   = e.Hex(0xf6c66a) // selected fills behind text
+	uiDark   = e.Hex(0x3a1e0e) // outlines
+	uiSel    = e.Hex(0xa83a14) // selected and important text
+	uiFrame  = e.Hex(0xb46a34) // the frame's wood
+	uiFrameD = e.Hex(0x7a4220)
+	uiFrameL = e.Hex(0xdc9a52) // the wood's lit edge
+	uiShadow = e.Hex(0xd8b478) // the soft shadow under lettering on a page
+	// lettering on the HUD's dark walnut frames
+	hudInk  = e.Hex(0xf4e6c8)
+	hudInk2 = e.Hex(0xc8b490)
+	hudDark = e.Hex(0x1e0e06)
 	// parchment surfaces
 	uiPaperP = e.Hex(0xf2e6c8)
 	uiInkP   = e.Hex(0x3a2a1e)
@@ -112,25 +120,37 @@ var (
 	uiSelP   = e.Hex(0x9a3a2a)
 )
 
-// panel: a slate window with a gold frame, corner studs and a soft shadow.
+// panel: a window: a wooden frame, lit along its top and left, round a
+// cream page with a faint grain, brass at the corners, a soft shadow.
 func panel(fb *Img, x, y, w, h int) {
-	fb.BlendRect(x+3, y+4, w, h, 0x70000000)
+	fb.BlendRect(x+3, y+4, w, h, 0x58000000)
 	fb.FillRect(x, y, w, h, uiDark)
-	fb.FillRect(x+1, y+1, w-2, h-2, uiFrameD)
-	fb.FillRect(x+2, y+2, w-4, h-4, uiFrame)
-	fb.FillRect(x+3, y+3, w-6, h-6, uiDark)
-	// slate fill, a little lighter at the top
-	for yy := y + 4; yy < y+h-4; yy++ {
-		t := float64(yy-y) / float64(h)
-		fb.FillRect(x+4, yy, w-8, 1, e.Mix(e.Hex(0x2c3442), e.Hex(0x1c222c), t))
+	// the frame: four pixels of wood
+	fb.FillRect(x+1, y+1, w-2, h-2, uiFrame)
+	fb.FillRect(x+1, y+1, w-2, 1, uiFrameL)
+	fb.FillRect(x+1, y+1, 1, h-2, uiFrameL)
+	fb.FillRect(x+1, y+h-2, w-2, 1, uiFrameD)
+	fb.FillRect(x+w-2, y+1, 1, h-2, uiFrameD)
+	for xx := x + 6; xx < x+w-6; xx += 7 {
+		fb.Set(xx, y+2+(xx/7)%2, uiFrameD) // grain in the wood
+		fb.Set(xx+3, y+h-3-(xx/7)%2, uiFrameD)
 	}
-	fb.FillRect(x+4, y+4, w-8, 1, e.Hex(0x3e4858))
-	studs := [][2]int{{x + 1, y + 1}, {x + w - 6, y + 1}, {x + 1, y + h - 6}, {x + w - 6, y + h - 6}}
-	for _, c := range studs {
-		fb.FillRect(c[0]+1, c[1], 3, 5, uiFrame)
-		fb.FillRect(c[0], c[1]+1, 5, 3, uiFrame)
-		fb.Set(c[0]+2, c[1]+2, e.Hex(0xf6e0a0))
-		fb.Set(c[0]+1, c[1]+1, e.Hex(0xe8cc84))
+	// the page, set in
+	fb.FillRect(x+4, y+4, w-8, h-8, uiFrameD)
+	fb.FillRect(x+5, y+5, w-10, h-10, uiParch)
+	fb.FillRect(x+5, y+5, w-10, 1, e.Mix(uiParch, uiFrameD, 0.25)) // its top edge in the frame's shadow
+	for yy := y + 9; yy < y+h-6; yy += 4 {
+		for xx := x + 7 + (yy/4)%3*5; xx < x+w-7; xx += 13 {
+			fb.Set(xx, yy, e.Mix(uiParch, uiParch2, 0.35)) // the paper's grain
+		}
+	}
+	// brass corners
+	for _, c := range [][2]int{{x + 1, y + 1}, {x + w - 6, y + 1}, {x + 1, y + h - 6}, {x + w - 6, y + h - 6}} {
+		fb.FillRect(c[0]+1, c[1], 3, 5, e.Hex(0xc8962e))
+		fb.FillRect(c[0], c[1]+1, 5, 3, e.Hex(0xc8962e))
+		fb.Set(c[0]+2, c[1]+2, e.Hex(0xfff0b0))
+		fb.Set(c[0]+1, c[1]+1, e.Hex(0xf0d070))
+		fb.Set(c[0]+3, c[1]+3, e.Hex(0x7a5418))
 	}
 }
 
@@ -138,13 +158,13 @@ func panel(fb *Img, x, y, w, h int) {
 // with dark grey lettering and a soft grey drop shadow. Conversations use
 // these so speech reads big and clean against the scene.
 var (
-	dsFill   = e.Hex(0xf8f8f4)
-	dsInk    = e.Hex(0x45454e)
-	dsShadow = e.Hex(0xc6c8c2)
-	dsBand   = e.Hex(0x8a9ab4)
-	dsEdge   = e.Hex(0x343c4e)
-	dsLight  = e.Hex(0xdce4ee)
-	dsAccent = e.Hex(0xd04838)
+	dsFill   = e.Hex(0xfaecc8)
+	dsInk    = e.Hex(0x4a2a14)
+	dsShadow = e.Hex(0xdcc08a)
+	dsBand   = e.Hex(0xb46a34)
+	dsEdge   = e.Hex(0x3a1e0e)
+	dsLight  = e.Hex(0xdc9a52)
+	dsAccent = e.Hex(0xb03a1a)
 )
 
 func dsBox(fb *Img, x, y, w, h int) {
@@ -159,28 +179,29 @@ func dsBox(fb *Img, x, y, w, h int) {
 	fb.FillRect(x+4, y+4, w-8, h-8, dsEdge)
 	fb.FillRect(x+5, y+5, w-10, h-10, dsFill)
 	// the frame's right end, like a scroll's rolled edge
-	fb.FillRect(x+w-12, y+5, 7, h-10, e.Hex(0xe4e8ec))
-	fb.FillRect(x+w-12, y+5, 1, h-10, e.Hex(0xc8ced8))
+	fb.FillRect(x+w-12, y+5, 7, h-10, e.Hex(0xf0dcb0))
+	fb.FillRect(x+w-12, y+5, 1, h-10, e.Hex(0xd8bc88))
 }
 
 func dsText(fb *Img, x, y int, s string, sc int) {
 	fb.TextShadow(x, y, s, dsInk, dsShadow, sc)
 }
 
-// darkPanel: the light-weight HUD frame.
+// darkPanel: the light-weight HUD frame: dark walnut, see-through, a
+// warm wooden edge (the HUD's lettering stays light on it).
 func darkPanel(fb *Img, x, y, w, h int) {
-	fb.BlendRect(x, y, w, h, 0xd8181c26)
-	fb.RectLine(x-1, y-1, w+2, h+2, e.WithAlpha(0x0e1016, 200))
-	fb.RectLine(x, y, w, h, e.WithAlpha(0xb8964e, 210))
-	fb.FillRect(x+1, y+1, w-2, 1, e.WithAlpha(0x5a6476, 120))
+	fb.BlendRect(x, y, w, h, 0xd8301a10)
+	fb.RectLine(x-1, y-1, w+2, h+2, e.WithAlpha(0x1e0e06, 210))
+	fb.RectLine(x, y, w, h, e.WithAlpha(0xb46a34, 230))
+	fb.FillRect(x+1, y+1, w-2, 1, e.WithAlpha(0xdc9a52, 120))
 	for _, c := range [][2]int{{x, y}, {x + w - 2, y}, {x, y + h - 2}, {x + w - 2, y + h - 2}} {
-		fb.FillRect(c[0], c[1], 2, 2, e.Hex(0xe8cc84))
+		fb.FillRect(c[0], c[1], 2, 2, e.Hex(0xf0d070))
 	}
 }
 
 // header: a gold title with a rule beneath it.
 func header(fb *Img, x, y int, s string) {
-	fb.TextShadow(x, y, s, uiSel, uiDark, 2)
+	fb.TextShadow(x, y, s, uiSel, uiShadow, 2)
 	tw := e.TextWidth(s) * 2
 	fb.FillRect(x, y+18, tw, 1, uiFrame)
 	fb.FillRect(x+tw, y+17, 3, 3, uiFrame)
@@ -284,7 +305,7 @@ func (l *list) draw(fb *Img, ink uint32) {
 			c = e.Mix(ink, uiParch2, 0.6)
 		}
 		if i == l.sel {
-			fb.BlendRect(l.x-4, y-2, l.w, l.rowH-1, e.WithAlpha(0x5a4a26, 150))
+			fb.FillRect(l.x-4, y-2, l.w, l.rowH-1, uiGold)
 			fb.FillRect(l.x-4, y-2, 2, l.rowH-1, uiFrame)
 			fb.Text(l.x-1, y, string(e.GlyphArrow), uiSel, 1)
 			fb.Text(l.x+6, y, s, uiSel, 1)
@@ -2347,6 +2368,8 @@ func (m *JournalMenu) Update(g *Game) bool {
 		} else if r < len(cs) {
 			g.UI.open(&InventionView{C: cs[r]})
 		}
+	case r >= 0 && m.tab == jtFamily:
+		g.UI.open(&FamilyTreeMenu{})
 	case r >= 0 && m.tab == jtArts:
 		if s := g.W.chooseStyle(r); s != "" {
 			g.W.Toast(s, 0xffe0a0)

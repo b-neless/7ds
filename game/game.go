@@ -486,6 +486,7 @@ func (w *World) Step(dt float64) {
 		w.watchTick()
 		w.grinderTick()
 		w.hedgehogTick()
+		w.happeningTick()
 		w.swallowsTick()
 		w.ecoTick()
 	}

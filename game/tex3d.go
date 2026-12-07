@@ -355,6 +355,31 @@ func innerWallTex(st BStyle) *Img {
 					if y%5 == 0 || (x+off)%8 == 0 {
 						c = e.Shade(ic, 0.78)
 					}
+				case 3: // brick, in a running bond
+					row := y / 3
+					off := (row % 2) * 4
+					if y%3 == 2 || (x+off)%8 == 0 {
+						c = e.Shade(ic, 0.7)
+					} else if e.Rnd01((x+off)/8, row, 55) < 0.35 {
+						c = e.Shade(ic, 0.88)
+					} else if y%3 == 0 {
+						c = e.Mix(ic, 0xf0c0a0, 0.2)
+					}
+				case 4: // plaster between dark timbers: studs, a rail, a brace
+					tc := e.Hex(0x5a3a26)
+					switch {
+					case x < 2:
+						c = tc
+						if x == 0 {
+							c = e.Mix(tc, 0x8a6040, 0.5)
+						}
+					case y >= 30 && y < 32:
+						c = tc
+					case y < 30 && (x-2 == (29-y)*13/29 || x-2 == (29-y)*13/29+1):
+						c = tc
+					case e.Rnd01(x, y, 54) > 0.9:
+						c = e.Shade(ic, 0.95)
+					}
 				default: // plaster over a skirting board
 					if e.Rnd01(x, y, 54) > 0.96 {
 						c = e.Shade(ic, 0.95)

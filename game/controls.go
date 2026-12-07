@@ -364,7 +364,7 @@ type InfantJournal struct {
 	l   list
 }
 
-var infantTabs = []string{"You", "People", "Words", "Things", "Growing", "Moments", "Keys"}
+var infantTabs = []string{"You", "People", "Family", "Words", "Things", "Growing", "Moments", "Keys"}
 
 func (m *InfantJournal) Name() string { return "infantjournal" }
 
@@ -384,7 +384,7 @@ func (m *InfantJournal) Update(g *Game) bool {
 		m.l.sel = 0
 	}
 	for i := range infantTabs {
-		if mouseIn(g, 120+i*58, 82, 56, 12) && in.MouseClicked(0) {
+		if mouseIn(g, 120+i*50, 82, 48, 12) && in.MouseClicked(0) {
 			in.ConsumeMouse(0)
 			m.tab = i
 			m.l.sel = 0
@@ -621,9 +621,14 @@ func (m *InfantJournal) Draw(g *Game, fb *Img) {
 		col := uiInk2
 		if i == m.tab {
 			col = uiSel
-			fb.FillRect(120+i*58, 94, 56, 1, uiSel)
+			fb.FillRect(120+i*50, 94, 46, 1, uiSel)
 		}
-		fb.Text(120+i*58, 82, t, col, 1)
+		fb.Text(120+i*50, 82, t, col, 1)
+	}
+	if infantTabs[m.tab] == "Family" {
+		g.drawFamilyTree(fb, 114, 102, 414, 196)
+		fb.Text(120, 306, fmt.Sprintf("Left/Right: page · %s or Esc: close", g.keyFor(e.AJournal)), uiInk2, 1)
+		return
 	}
 	y := 102
 	for _, l := range g.infantJournalRows(m.tab) {

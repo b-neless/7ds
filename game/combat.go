@@ -263,7 +263,7 @@ func (w *World) meleeSweep(a *Actor, wp *Weapon, heavy bool) {
 	}
 	cx, cy := a.X, a.Y-10
 	for _, t := range w.Actors {
-		if t == a || t.Map != a.Map || t.Removed || t.KO || cb.Hit[t] {
+		if t == a || t.Map != a.Map || t.Removed || t.KO || cb.Hit[t] || underground(t) {
 			continue
 		}
 		dx, dy := t.X-cx, t.Y-10-cy

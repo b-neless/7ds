@@ -127,8 +127,8 @@ func TestCarcassSmellAndCrows(t *testing.T) {
 		t.Fatal("no smell from a carcass")
 	}
 	rg := w.Eco.Regions[w.ecoRegionAt(p.Map, p.X, p.Y)]
-	rg.Birds[birdIdx("crow")].Adult = 200
-	w.LiveBirds, w.lbFilled = nil, false
+	rg.Birds[birdIdx("crow")].Adult = 12 // crows about this part of the valley
+	w.birdSyncDay = -1
 	at := false
 	for i := 0; i < 120 && !at; i++ {
 		runMinutes(w, 1)

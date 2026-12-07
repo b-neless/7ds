@@ -45,10 +45,20 @@ func (w *World) DropItem(a *Actor, id ItemID) string {
 	if a.P != nil && a.P.Weapon == id && a.Inv.Count(id) == 0 {
 		a.P.Weapon = INone
 	}
-	o := w.putDown(a.Map, a.X, a.Y+6, id, 1)
+	var o *Object
+	t := w.tableAhead(a)
+	if t != nil && jid == 0 {
+		o = w.putOnTable(t, id, 1) // on the table in front of you
+	} else {
+		t = nil
+		o = w.putDown(a.Map, a.X, a.Y+6, id, 1)
+	}
 	o.Owner = a // plainly whose it is
 	if jid != 0 {
 		o.HP = float64(jid) // which book it is
+	}
+	if t != nil {
+		return "You put the " + lower(Items[id].Name) + " on the " + lower(t.Label()) + "."
 	}
 	return "You put the " + lower(Items[id].Name) + " down."
 }
@@ -57,7 +67,7 @@ func (w *World) DropItem(a *Actor, id ItemID) string {
 // already lying there.
 func (w *World) putDown(m *Map, x, y float64, id ItemID, n int) *Object {
 	for _, o := range m.Objects {
-		if o.Kind == OItem && !o.Hidden && ItemID(o.Var) == id && id != IJournal && dist(o.X, o.Y, x, y) < 10 {
+		if o.Kind == OItem && !o.Hidden && o.Table == nil && ItemID(o.Var) == id && id != IJournal && dist(o.X, o.Y, x, y) < 10 {
 			o.Stage += n
 			return o
 		}
@@ -117,6 +127,7 @@ type DroppedSave struct {
 	X, Y float64
 	Item ItemID
 	N    int
+	On   bool `json:",omitempty"` // on a table's top
 }
 
 func (w *World) saveDropped() []DroppedSave {
@@ -124,7 +135,7 @@ func (w *World) saveDropped() []DroppedSave {
 	for _, m := range w.MapList {
 		for _, o := range m.Objects {
 			if o.Kind == OItem && !o.Hidden {
-				out = append(out, DroppedSave{Map: m.ID, X: o.X, Y: o.Y, Item: ItemID(o.Var), N: o.Stage})
+				out = append(out, DroppedSave{Map: m.ID, X: o.X, Y: o.Y, Item: ItemID(o.Var), N: o.Stage, On: o.Table != nil})
 			}
 		}
 	}
@@ -134,7 +145,14 @@ func (w *World) saveDropped() []DroppedSave {
 func (w *World) loadDropped(ds []DroppedSave) {
 	for _, d := range ds {
 		if m := w.Maps[d.Map]; m != nil && itemOK(d.Item) {
-			w.putDown(m, d.X, d.Y, d.Item, d.N)
+			o := w.putDown(m, d.X, d.Y, d.Item, d.N)
+			if d.On {
+				// back on its table (if the table's still there)
+				probe := &Object{Map: m, TX: int(d.X) / TS, TY: int(d.Y) / TS}
+				if t := w.under(probe); t != nil {
+					o.Table, o.Flat = t, false
+				}
+			}
 		}
 	}
 }

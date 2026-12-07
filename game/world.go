@@ -77,9 +77,11 @@ type Map struct {
 	Height    []uint8
 	ver       int        // bumped when a tile changes
 	mires     [][][2]int // patches of sinking mud (hazards.go)
-	miresVer  int
-	h3        []float32 // 3D: surface height of each tile
-	h3ver     int
+	// each building's floor (floors.go), by its index in Bld
+	FloorStyle map[int16]uint8 `json:"-"`
+	miresVer   int
+	h3         []float32 // 3D: surface height of each tile
+	h3ver      int
 	// the vaults' rooms: where beasts den and what guards the deepest
 	vaultRooms     int
 	guardX, guardY float64
@@ -485,6 +487,11 @@ type Object struct {
 	SortDY     float64
 	Steam      bool
 	bedKind    int8 // a bed of a set kind, plus one (0: by its household; beds.go)
+	// its redrawn picture, kept a moment (furniture.go)
+	furnA    *Art
+	furnUp   float64
+	furnTick int
+	furnNone bool
 }
 
 func (o *Object) Label() string {
@@ -531,7 +538,19 @@ type World struct {
 	MapList        []*Map
 	Buildings      []*Building
 	bugHaunt       *bugHaunts  // where the insects live (see insects.go)
-	LiveBirds      []*LiveBird // the birds in sight (birdlife.go)
+	LiveBirds      []*LiveBird // the birds near you, watched moment by moment (birdlife.go)
+	Birdfolk       []*LiveBird // every bird of the valley (birdfolk.go)
+	owlBird        *LiveBird   // the owl within earshot (nightsounds.go)
+	regionWet      map[int][][2]int
+	birdsMade      bool
+	birdSyncDay    int
+	birdSeq        int32
+	lbSiteCache    map[[2]int]*lbSites
+	lbSiteT        float64
+	sky            []float32 // the valley's roofs and crowns, for birds to fly over (birdfolk.go)
+	burrows        *Map      // below ground, where an animal down its burrow is (wildfear.go)
+	skyT           float64
+	lbFoodsC       []lbFoodSpot
 	BirdFood       []*FoodPile // food put out for the birds (birdfeed.go)
 	FeedSpots      map[int]*FeedSpot
 	feederFound    map[int]float64
@@ -545,7 +564,6 @@ type World struct {
 	mireWarned     float64
 	lbT            float64
 	lbFlock        int
-	lbFilled       bool
 	lbClock        float64
 	lbRng          *e.Rand
 	lbPX, lbPY     float64

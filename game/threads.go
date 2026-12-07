@@ -656,12 +656,18 @@ func (w *World) inCone(a *Actor, ax, ay, r, cosw float64) []*Actor {
 	return out
 }
 
-// nearestAhead: the nearest other in front of the caster.
+// nearestAhead: the nearest other in front of the caster. A creature at
+// someone's feet doesn't take what was meant for the person standing there:
+// between a person and an animal about as near, it's the person.
 func (w *World) nearestAhead(a *Actor, ax, ay, r float64) *Actor {
 	var best *Actor
-	bd := r
+	bd := r + 12
 	for _, t := range w.inCone(a, ax, ay, r, 0.5) {
-		if d := dist(t.X, t.Y, a.X, a.Y); d < bd {
+		d := dist(t.X, t.Y, a.X, a.Y)
+		if !allyOf(a, t) && t.Mon == nil {
+			d += 12 // a beast, a bird
+		}
+		if d < bd {
 			best, bd = t, d
 		}
 	}

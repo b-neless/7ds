@@ -65,6 +65,10 @@ func (w *World) addBuilding(m *Map, name string, kind BKind, x, y, bw, bh int, d
 	for _, d := range doors {
 		m.Set(x+d, y+bh-1, TDoorway)
 	}
+	if m.FloorStyle == nil {
+		m.FloorStyle = map[int16]uint8{}
+	}
+	m.FloorStyle[int16(b.ID)] = floorStyleFor(kind, b.ID)
 	b.Ext = PaintExteriorDS(bw, bh, doors, windows, st, false)
 	b.BackWall = PaintBackWallDS(bw-2, st, backWin)
 	b.BackNative = true
@@ -72,7 +76,18 @@ func (w *World) addBuilding(m *Map, name string, kind BKind, x, y, bw, bh int, d
 }
 
 func styleFor(seed uint32, wall int, wallC, roofC uint32, roof int) BStyle {
-	return BStyle{Wall: wall, WallC: wallC, TrimC: 0x5a3a24, Roof: roof, RoofC: roofC, Facade: 2, Chimney: -1, Seed: seed, Inner: 0, InnerC: 0xe8dcc0}
+	// inside: plaster over a panelled dado, plaster between dark timbers,
+	// whitewashed stone, or panelled throughout (FIXES §30)
+	inner, innerC := 0, uint32(0xe8dcc0)
+	switch seed % 5 {
+	case 1, 4:
+		inner, innerC = 4, 0xece2c8
+	case 2:
+		inner, innerC = 2, 0xd4cec2
+	case 3:
+		inner, innerC = 1, 0xb08458
+	}
+	return BStyle{Wall: wall, WallC: wallC, TrimC: 0x5a3a24, Roof: roof, RoofC: roofC, Facade: 2, Chimney: -1, Seed: seed, Inner: inner, InnerC: innerC}
 }
 
 // GenerateWorld builds Thistledown, its interiors, the tavern's upper floor,
@@ -184,7 +199,7 @@ func GenerateWorld(seed uint64) *World {
 		BStyle{Wall: 0, WallC: 0xeadfc4, TrimC: 0x5a3a24, Roof: 0, RoofC: 0xb4503c, Facade: 3, Chimney: 2, Sign: SignMug, Shutters: 0x3c6e5a, Flowers: true, Lanterns: true, Inner: 1, InnerC: 0xa8784a, Seed: sd + 1})
 	tav.Public, tav.OpenFrom, tav.OpenTo = true, 9, 1
 	bak := w.addBuilding(m, "Hettie's Ovens", BBakery, 34, 29, 9, 8, []int{4}, []int{1, 7}, []int{5},
-		BStyle{Wall: 3, WallC: 0xc0705a, Roof: 1, RoofC: 0xd0a85a, Facade: 2, Chimney: 1, Sign: SignBread, Flowers: true, Inner: 0, InnerC: 0xf0e4cc, Seed: sd + 2})
+		BStyle{Wall: 3, WallC: 0xc0705a, Roof: 1, RoofC: 0xd0a85a, Facade: 2, Chimney: 1, Sign: SignBread, Flowers: true, Inner: 3, InnerC: 0xb8664a, Seed: sd + 2})
 	bak.Public, bak.OpenFrom, bak.OpenTo = true, 7, 15
 	forge := w.addBuilding(m, "Ironvale Smithy", BForge, 72, 30, 9, 8, []int{2}, []int{5, 7}, nil,
 		BStyle{Wall: 1, WallC: 0x9a948a, Roof: 2, RoofC: 0x5a6274, Facade: 2, Chimney: 1, Sign: SignAnvil, Inner: 2, InnerC: 0x8a847c, Seed: sd + 3})
@@ -202,17 +217,17 @@ func GenerateWorld(seed uint64) *World {
 		BStyle{Wall: 1, WallC: 0xa8a090, Roof: 0, RoofC: 0x3c6eb8, Facade: 2, Chimney: 8, Sign: SignShield, Lanterns: true, Inner: 2, InnerC: 0x9a948a, Seed: sd + 7})
 	post.Public, post.OpenFrom, post.OpenTo = true, 0, 24
 	bram := w.addBuilding(m, "Ironvale House", BHouse, 82, 24, 8, 7, []int{4}, []int{1, 6}, []int{2},
-		BStyle{Wall: 0, WallC: 0xf0e6cc, TrimC: 0x6a4a2e, Roof: 0, RoofC: 0x8a5a3a, Facade: 2, Chimney: 5, Shutters: 0xb83c3c, Flowers: true, InnerC: 0xf0e0c0, Seed: sd + 8})
+		BStyle{Wall: 0, WallC: 0xf0e6cc, TrimC: 0x6a4a2e, Roof: 0, RoofC: 0x8a5a3a, Facade: 2, Chimney: 5, Shutters: 0xb83c3c, Flowers: true, Inner: 4, InnerC: 0xf0e0c0, Seed: sd + 8})
 	nan := w.addBuilding(m, "Fairweather Cottage", BHouse, 64, 56, 7, 6, []int{3}, []int{1, 5}, []int{2},
 		BStyle{Wall: 0, WallC: 0xf4ead8, TrimC: 0x5a3a24, Roof: 1, RoofC: 0xc8a050, Facade: 2, Chimney: 1, Shutters: 0x6a9ac0, Flowers: true, InnerC: 0xf4e4d4, Seed: sd + 9})
 	farm := w.addBuilding(m, "Barrow Farmhouse", BFarmhouse, 24, 54, 8, 7, []int{4}, []int{1, 6}, []int{3},
 		BStyle{Wall: 2, WallC: 0xa87a4a, Roof: 1, RoofC: 0xc09a4a, Facade: 2, Chimney: 2, Shutters: 0x4a7a3a, InnerC: 0xc89a68, Inner: 1, Seed: sd + 10})
 	wen := w.addBuilding(m, "Wen's Cottage", BHouse, 6, 36, 6, 6, []int{2}, []int{4}, []int{1},
-		BStyle{Wall: 2, WallC: 0x7a8a8a, Roof: 1, RoofC: 0xb09050, Facade: 2, Chimney: 3, Shutters: 0x3a6a9a, InnerC: 0xd0c4b0, Seed: sd + 11})
+		BStyle{Wall: 2, WallC: 0x7a8a8a, Roof: 1, RoofC: 0xb09050, Facade: 2, Chimney: 3, Shutters: 0x3a6a9a, Inner: 2, InnerC: 0xd8d2c6, Seed: sd + 11})
 	cabin := w.addBuilding(m, "Ashby Cabin", BCabin, 28, 10, 7, 6, []int{3}, []int{1, 5}, []int{2},
 		BStyle{Wall: 2, WallC: 0x8a5a32, Roof: 0, RoofC: 0x4a6a3a, Facade: 2, Chimney: 5, InnerC: 0x9a6a3a, Inner: 1, Seed: sd + 12})
 	empty := w.addBuilding(m, "Vacant Cottage", BHouse, 74, 56, 7, 6, []int{3}, []int{1, 5}, []int{2},
-		BStyle{Wall: 0, WallC: 0xe0d8c8, TrimC: 0x4a3a2a, Roof: 0, RoofC: 0x7a6a5a, Facade: 2, Chimney: 1, InnerC: 0xd8ccb8, Seed: sd + 13})
+		BStyle{Wall: 0, WallC: 0xe0d8c8, TrimC: 0x4a3a2a, Roof: 0, RoofC: 0x7a6a5a, Facade: 2, Chimney: 1, Inner: 4, InnerC: 0xd8ccb8, Seed: sd + 13})
 	empty.Locked = true
 
 	// --- tavern upstairs
