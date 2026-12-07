@@ -17,6 +17,7 @@ func spellName(a Affinity, secondary bool) string {
 		{"Stone Spike", "Earthen Wall"},
 		{"Chain Lightning", "Static Field"},
 		{"Light Lance", "Mending Light"},
+		{"Unravel", "Null Field"}, // Unthread has no first spells: its power's moves (threads.go)
 	}
 	i := 0
 	if secondary {
@@ -70,6 +71,14 @@ func (w *World) Cast(a *Actor, secondary bool, ax, ay float64) string {
 	if msg := w.castBlocked(a); msg != "" {
 		w.Float(a.Map, a.X, a.Y-40, "No answer", 0x9080c0)
 		return msg
+	}
+	if p.Aff == AffUnthread {
+		// the seventh thread has no first spells: its power's moves
+		k := 2
+		if secondary {
+			k = 3
+		}
+		return w.CastMove(a, k, ax, ay)
 	}
 	w.hobby("magic", 0.2)
 	lvl := masteryLevel(p.Mastery)
@@ -379,6 +388,9 @@ func (w *World) updateProjectiles(dt float64) {
 	n := 0
 	for _, pr := range w.Projs {
 		pr.Life -= dt
+		if pr.Seek && pr.Owner != nil {
+			w.steerProj(pr, dt) // threads_fx.go
+		}
 		pr.X += pr.VX * dt
 		pr.Y += pr.VY * dt
 		dead := pr.Life <= 0
@@ -409,6 +421,9 @@ func (w *World) updateProjectiles(dt float64) {
 				w.Damage(pr.Owner, a, dmg, pr.VX/l, pr.VY/l, 120, true)
 				if pr.Kind == 1 {
 					a.Cb.Slow = 2.5
+				}
+				if pr.St != "" && pr.StDur > 0 && !a.KO {
+					w.hitWith(pr.Owner, a, 0, &MoveDef{St: pr.St, Dur: pr.StDur, A: pr.Dmg}, 0, 0, 0)
 				}
 				if pr.Owner.P != nil {
 					w.spellHit(pr.Owner, a)

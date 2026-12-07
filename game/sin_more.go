@@ -413,6 +413,11 @@ func (w *World) magicUsers() []string {
 		if m.Rare != "" {
 			s += ", rare gift: " + m.Rare
 		}
+		if pw := powerByID[m.Power]; pw != nil && m.Awake {
+			s += fmt.Sprintf(", AWAKE: %s (%d of 3 moves)", pw.Name, m.Stage)
+		} else {
+			s += ", not awake"
+		}
 		l = append(l, s)
 	}
 	if p := w.Player; p != nil && p.P != nil && p.P.Gift < 3 {

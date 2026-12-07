@@ -1030,7 +1030,9 @@ func (m *Wheel) Update(g *Game) bool {
 			}
 			w.noteMet(npc)
 		}
-		m.opts = g.talkOptions(npc)
+		if !m.sub {
+			m.opts = g.talkOptions(npc)
+		}
 	}
 	if npc.Removed || npc.Map != w.Player.Map || dist(npc.X, npc.Y, w.Player.X, w.Player.Y) > 5*TS {
 		return true
@@ -1079,7 +1081,14 @@ func (m *Wheel) Update(g *Game) bool {
 
 func (m *Wheel) choose(g *Game, i int) bool {
 	o := m.opts[i]
-	if o.label == "Goodbye" {
+	if o.label == "Goodbye" || o.fn == nil {
+		return true
+	}
+	if m.sub {
+		// a choice among a few (threads_talk.go): made, answered, closed
+		if reply := o.fn(); reply != "" {
+			g.UI.Say(m.NPC, "", reply)
+		}
 		return true
 	}
 	g.W.claim(m.NPC, VHonest)

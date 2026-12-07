@@ -55,7 +55,7 @@ var auditFeatures = []auditFeature{
 		Test: "TestEvidenceAndAdvocates", NPC: "the Wardens bring a villager's case", NPCTest: "TestWardensBringCaseToHearing", Persist: "SaveData.Hearings", Failure: "The Wardens want a word with you."},
 	{Name: "Inventions", Discover: "tip:stove", Control: "Interact / Talk", Items: []ItemID{IFish, IHerb},
 		Test: "TestInventADish", NPC: "villagers invent and show it at the well", NPCTest: "TestNPCInventorsDemonstrate", Persist: "SaveData.Inventions", Failure: "It needs a name."},
-	{Name: "Magic", Discover: "teach me your gift", Control: "Cast spell",
+	{Name: "Magic", Discover: "teach me your gift", Control: "Magic: Move II",
 		Test: "TestMagicalGift", NPC: "the gifted use it in their work", NPCTest: "TestMagicTouchesTheWorld", Persist: "PlayerData.Mastery", Failure: "Not enough mana"},
 	{Name: "Paid passage", Discover: "book passage", Control: "Interact / Talk",
 		Test: "TestJourneyToKingsbridgeAndBack", Why: "villagers travel by the same passages in the realm's own reckoning", Persist: "SaveData.Travellers", Failure: "Full on the next one, I'm afraid. Try the one after."},

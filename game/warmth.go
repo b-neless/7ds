@@ -104,6 +104,9 @@ func (w *World) updateWarmth(a *Actor, dm float64) {
 	}
 	h := dm / 60
 	cold := w.ambientCold(a) - p.insulation() - w.shelterWarmth(a) - w.mealWarmth(a)
+	if f := a.fx("warmth"); f != nil {
+		cold -= f.Mag // warmth called up by magic (threads.go)
+	}
 	if p.powerActive(Cinderkin) {
 		cold -= 10
 	}

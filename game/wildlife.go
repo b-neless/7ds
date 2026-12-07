@@ -234,7 +234,7 @@ func (w *World) updateWildlife(dt float64) {
 		wl.fleeT -= dt
 		wl.think -= dt
 		a.Moving = false
-		if w.ledTick(a, dt) {
+		if w.ledTick(a, dt) || w.tamedTick(a, dt) {
 			continue
 		}
 		if wl.Kind == WildDuck {

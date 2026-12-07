@@ -421,6 +421,34 @@ func (w *World) converseCore(npc *Actor, said string) (string, string) {
 	if u.any("teach me your gift", "your gift", "teach me that gift", "teach me your power", "share your gift") {
 		return say(w.giftLesson(npc))
 	}
+	// asking them to use their power, in your own words (threads_talk.go)
+	if u.any("use your magic", "use your power", "with your magic", "your magic for", "heal me", "see to my wounds", "take me home", "light the fire", "light my fire", "water the crops", "read my magic", "what magic do i have", "wake my gift", "lay it on me") {
+		if !w.knowsPowerOf(npc) {
+			w.claim(npc, VHonest)
+			return say(pickStr(w, "My magic? What makes you think I've any?", "I'm not sure what you take me for."))
+		}
+		if len(w.magicServices(npc)) == 0 {
+			return say("There's nothing my magic could do for you just now, I think.")
+		}
+		r, _ := say(pickStr(w, "Maybe. What is it you want, exactly?", "I could. Tell me what."))
+		return r, "#magic"
+	}
+	if u.any("any magic", "have magic", "got magic", "do magic", "a mage", "use magic", "can you cast") && !w.knowsPowerOf(npc) {
+		r := n.R(p.ID)
+		if r.Fam >= 30 && n.Magic.Awake && (r.Trust >= 30 || r.Aff >= 40) {
+			w.learnPowerOf(npc)
+			w.claim(npc, VHonest)
+			if pw := powerByID[n.Magic.Power]; pw != nil {
+				return say(fmt.Sprintf("...Since you ask. %s: %s. Keep it to yourself.", pw.Name, lowerFirst(pw.Class)))
+			}
+		}
+		if n.Magic.Awake {
+			w.claim(npc, VLie)
+		} else {
+			w.claim(npc, VHonest)
+		}
+		return say(pickStr(w, "Me? No.", "Not a scrap. Most of us haven't.", "Magic? No more than the next person."))
+	}
 	if u.any("truthsense", "tell when people lie", "tell when someone lies", "hear lies", "sense lies", "sense a lie", "know when someone lies", "know when people lie", "detect lies", "hear a lie", "feel a lie") {
 		return say(w.truthsenseTalk(npc, u))
 	}
@@ -963,7 +991,7 @@ func (w *World) aboutPerson(npc, who *Actor) string {
 	}
 	if best != nil {
 		n.lastTold = best.ID
-		parts = append(parts, w.eventText(best, npc))
+		parts = append(parts, w.eventText(best, npc)+w.storyClaim(best, npc))
 	} else if wn.Ambition != "" && rel.Fam > 30 {
 		parts = append(parts, fmt.Sprintf("They've always wanted to %s.", wn.Ambition))
 	}
@@ -1150,7 +1178,7 @@ func (w *World) tellHistory(npc *Actor, u *utter) string {
 				p.P.LearnLore(h)
 			}
 		}
-		return w.eventText(ev, npc)
+		return w.eventText(ev, npc) + w.storyClaim(ev, npc)
 	}
 	if n.Role == RoleChild {
 		return "Nan tells stories about the old days. Ask her!"
@@ -1184,7 +1212,7 @@ func (w *World) crimeTalk(npc *Actor) string {
 	if len(crimes) > 0 {
 		sort.Slice(crimes, func(i, j int) bool { return crimes[i].Day > crimes[j].Day })
 		n.lastTold = crimes[0].ID
-		bits = append(bits, "Last I heard, "+lower(w.eventText(crimes[0], npc)))
+		bits = append(bits, "Last I heard, "+lower(w.eventText(crimes[0], npc))+w.storyClaim(crimes[0], npc))
 	}
 	if len(jailed) > 0 {
 		bits = append(bits, "In the cells right now: "+joinAnd(jailed)+".")
@@ -1363,6 +1391,11 @@ func (m *TalkPanel) ask(g *Game, text string) bool {
 	case "#give":
 		g.UI.close(m)
 		g.UI.open(&GiveMenu{NPC: m.NPC})
+		return true
+	case "#magic":
+		g.UI.close(m)
+		opts := g.W.magicServices(m.NPC)
+		g.UI.open(&Wheel{NPC: m.NPC, opts: append(opts, wheelOpt{"Never mind", nil}), sub: true, init: true})
 		return true
 	case "#bank":
 		g.UI.close(m)

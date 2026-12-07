@@ -655,6 +655,7 @@ func (w *World) realmDayAt(day int) {
 	w.roadsideDay(day)
 	w.politicsRealmDay(day)
 	w.governDay(day) // the place you founded, if you govern it (govern.go)
+	w.threadsRealmDay(day)
 
 	// rulers age, and die
 	for _, k := range r.Kingdoms {

@@ -32,6 +32,9 @@ func carriable(o *Object) bool {
 }
 
 func (w *World) carrySpeed(a *Actor) float64 {
+	if a.hasFx("carry") {
+		return 0.95 // Greater Strength: loads feel light
+	}
 	k := 0.72
 	if a.CarryingActor != nil {
 		k = 0.62
@@ -417,6 +420,7 @@ func (w *World) KillActor(t *Actor, cause string, by *Actor) {
 	n.Dead = true
 	n.DeathCause = cause
 	n.DeathDay = w.dayIndex()
+	w.holderDied(t) // the Awakening goes with them (threads_npc.go)
 	n.Act = nil
 	w.leaveRemains(t)
 	byID := []int{t.ID}

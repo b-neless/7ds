@@ -411,6 +411,9 @@ type Projectile struct {
 	Col      uint32
 	Pierce   int
 	hit      map[*Actor]bool
+	St       string // a status it leaves on whoever it hits (threads.go)
+	StDur    float64
+	Seek     bool // turns after a marked target (Homing)
 }
 
 // Stimulus is something NPCs can perceive: crimes, fires, monsters, magic.

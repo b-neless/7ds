@@ -5,6 +5,30 @@ Environment:
 - **Windows self-test** runs on a clean GitHub-hosted `windows-latest` runner, with no audio device and a 1024×768 desktop.
 - **Visual checks** come from headless screenshots of scripted scenarios (`go run ./cmd/everwoven -script tour|ui`).
 
+## The Seven Threads (THREADS)
+
+| What is checked | Test | Result |
+|---|---|---|
+| Seven threads with their names; 69 powers, 207 moves, each complete and none the same effect as another in its power; one unique power; nothing ever chooses the Awakening for someone; no two move icons alike | `TestSevenThreadsCatalogue` | **Passed** |
+| Every one of the 207 moves is cast by a player who has it, in front of a villager, a rabbit, a crop, a candle and water: each either works (and takes its cost) or refuses with a real reason. None is a placeholder | `TestEveryMoveCasts` | **Passed** |
+| Flame Touch lights a candle, warms you, and starts no grass fire | `TestFlameTouchLightsACandleNotTheGrass` | **Passed** |
+| Water Bend fills flasks and waters a crop; a growing move brings the crop on | `TestWaterAndGrowth` | **Passed** |
+| A ward stops a blow; stone skin takes part of it; a reversal sends magic back once; two counters don't loop | `TestWardsReversalsAndSkin` | **Passed** |
+| Haste and roots change speed; statuses run out; poison works over time | `TestStatusesChangeHowPeopleMove` | **Passed** |
+| Cloud Calling brings rain, and the sky goes its own way again after two hours | `TestWeatherMagicFades` | **Passed** |
+| Blink moves you; Passage goes home or says why not; Beast Form makes a wordless wolf that turns back | `TestBlinkPassageAndForms` | **Passed** |
+| Memory Veil takes a theft out of a villager's memory, kept aside; Deep Restoration puts it back | `TestMemoryVeilAndRestoration` | **Passed** |
+| Living Trace names a rabbit to the east; Dispel Touch takes magic off you | `TestLifeSenseAndDispel` | **Passed** |
+| Lie Sense: nothing without it; a culprit's own story felt as a lie with it | `TestLieSense` | **Passed** |
+| A made life of Flame has Blaze, and its Move II is the old firebolt; a born life's power is fixed from birth | `TestFirstSpellsKeepTheirKeys` | **Passed** |
+| A move put on the hotbar casts from it | `TestMovesOnTheHotbar` | **Passed** |
+| Over eight worlds Mira has Discrimination, exactly one Awakening holder exists, and awakened villagers stay rare (about 0.5% of grown people besides Mira, measured over twelve) | `TestMagicIsRare` | **Passed** |
+| The registry survives a save and load without a second holder; the Awakening can't be granted; its holder's death leaves nobody; SIN can make one, recorded as made; Awaken wakes a villager's own power | `TestAwakeningRegistryHolds` | **Passed** |
+| Statuses on you and on a villager, your power and Mira's survive a save and load | `TestThreadsSurviveASave` | **Passed** |
+| A farmer with Blaze sets about a wolf that comes for him with his fire; with Ocean he waters the rows by day, once in half an hour | `TestVillagersUseTheirPowers` | **Passed** |
+| You can't ask for magic you don't know of; a friend owns to Healing Star; asked, he heals you and is paid; as a favour, it's owed and a gift squares it; someone who dislikes you refuses; seeing someone cast is knowing | `TestAskingForMagic` | **Passed** |
+| Asked in your own words, a villager owns to a power and offers what it can do for you | `TestAskingForMagicInYourOwnWords` | **Passed** |
+
 ## Camera and rendering stability (CAMERA)
 
 **What caused the jitter**, found by measurement:

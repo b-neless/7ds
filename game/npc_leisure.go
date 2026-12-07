@@ -512,6 +512,9 @@ func (w *World) perceives(a *Actor, st *Stimulus) bool {
 	if st.Actor != nil && st.Actor == w.Player {
 		r *= w.sneakFactor(a, st.Actor)
 	}
+	if (st.Actor != nil && len(st.Actor.Fx) > 0 || len(a.Fx) > 0) && !a.hasFx("truth2") {
+		r *= fxNotice(a, st) // unseen, faded, hushed, or blinded by magic (threads_fx.go)
+	}
 	if dist(a.X, a.Y, st.X, st.Y) > r {
 		return false
 	}

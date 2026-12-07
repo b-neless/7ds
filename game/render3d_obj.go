@@ -825,6 +825,13 @@ func (g *Game) collectLights3D(s *scene3, m *Map) {
 		if a.P != nil && a.P.Equip[SlotOff] == IRelicLantern {
 			add(a.X, a.Y, 16*upK, 170, 0xb0e0ff, 0.9)
 		}
+		if f := a.fx("revealed"); f != nil && w.Player != nil && f.Src == w.Player.ID && night > 0.2 {
+			add(a.X, a.Y, 10*upK, 34, 0xc0ffc0, 0.5) // felt by Life Survey: a faint glow only you see
+		}
+		if f := a.fx("glow"); f != nil {
+			// a light called up by magic (Radiance's Light Weave and its like)
+			add(a.X, a.Y, 18*upK, 60+30*math.Min(6, math.Max(2, f.Mag)), 0xfff0c8, 0.95)
+		}
 	}
 	for _, p := range w.Parts {
 		if p.Glow && p.Map == m && len(R.lights) < 90 && p.Kind != PFirefly {

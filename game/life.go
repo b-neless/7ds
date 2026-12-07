@@ -23,6 +23,11 @@ type MagicProfile struct {
 	Control   float64 // 0..1
 	Affinity  int     // -1 none, else an Affinity
 	Rare      string  // a unique gift, if any
+	// The Seven Threads (threads.go): a potential is not a power. Only an
+	// awakened few have one, and use one, two or all three of its moves.
+	Power int  `json:",omitempty"` // the personal power (a PowerDef ID), once awake
+	Awake bool `json:",omitempty"`
+	Stage int  `json:",omitempty"` // 1..3: how many of its moves are theirs
 }
 
 // Fate is a destiny set by SIN's fate editor. It nudges the simulation
@@ -99,7 +104,7 @@ func (w *World) rollMagic(r Race, parents ...*MagicProfile) MagicProfile {
 		}
 	}
 	if p.Affinity < 0 && rng.Chance(0.25+p.Potential) {
-		p.Affinity = rng.Intn(int(NumAff))
+		p.Affinity = rng.Intn(int(NumClassicAff))
 		if lean := raceAffinity[r]; len(lean) > 0 && rng.Chance(0.6) {
 			p.Affinity = lean[rng.Intn(len(lean))]
 		}
@@ -180,6 +185,7 @@ func (w *World) initLife() {
 			}
 		}
 	}
+	w.settleThreads() // who has woken their gift, and the one Awakening (threads_npc.go)
 }
 
 func appendUnique(l []int, v int) []int {

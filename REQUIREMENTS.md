@@ -6,9 +6,9 @@ Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in t
 
 Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
 
-Totals: Done 523, Ongoing 4, Open 2085, Partial 1594.
+Totals: Done 557, Ongoing 4, Open 1817, Partial 1828.
 
-By level: Designed 2085, Partially implemented 1598, Functional 185, Tested 338.
+By level: Designed 1817, Partially implemented 1832, Functional 204, Tested 353.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -3175,482 +3175,482 @@ By level: Designed 2085, Partially implemented 1598, Functional 185, Tested 338.
 
 | § | Requirement | Status | Level | Notes |
 |---|---|---|---|---|
-| THREADS | SUPREME MASTER SPECIFICATION | Open | Designed |  |
-| THREADS | 69 MAGICAL POWERS • 207 MAGICAL MOVES • 10 LEGENDARY LAWS • 30 LEGENDARY ABILITIES | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | SUPREME MASTER SPECIFICATION | Partial | Partially implemented | The magic expansion's first phase: the catalogue, every move, statuses, rarity, the Awakening, the magic page and SIN. The numbered sections say what is in and what is not |
+| THREADS | 69 MAGICAL POWERS • 207 MAGICAL MOVES • 10 LEGENDARY LAWS • 30 LEGENDARY ABILITIES | Partial | Partially implemented | 69 powers and 207 moves are in; the 10 Legendary Laws and 30 abilities are not yet |
 | | **FOUNDATIONAL DEVELOPMENT DIRECTIVE** | | | |
 | | **VOLUME I — THE FUNDAMENTAL MAGICAL RULES** | | | |
-| THREADS | 1. Preserve the Seven Threads | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| THREADS | 2. Separate magical affinity from personal power | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 3. Personal magical expressions | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 4. Exactly three core moves per power | Open | Designed |  |
-| THREADS | 5. Three stages of magical development | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 6. No artificial combat-only restrictions | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
-| THREADS | 7. Ordinary physical life remains essential | Open | Designed |  |
+| THREADS | 1. Preserve the Seven Threads | Done | Tested | The seven threads are Flame, Frost, Wind, Stone, Lightning, Radiance and Unthread (Unthread added); each power belongs to one or two of them (TestSevenThreadsCatalogue) |
+| THREADS | 2. Separate magical affinity from personal power | Partial | Partially implemented | Potential, thread, personal power, reserve, output, control and mastery are kept apart; a gift is not a power until it wakes. Still to do: secondary affinities as a person's own, learned techniques beyond the first spells, and separate efficiency and recovery figures |
+| THREADS | 3. Personal magical expressions | Partial | Partially implemented | Everyone awake has exactly one personal power, chosen from those their thread can give, by how common each is; none can be learned like a skill tree. Still to do: compatible secondary techniques through long study |
+| THREADS | 4. Exactly three core moves per power | Partial | Partially implemented | 69 powers with three distinct moves each (207): name, original icon, real effect, targeting, cost, recovery, cast animation, effects, sound, world effects and saved state (TestEveryMoveCasts, TestSevenThreadsCatalogue). Still to do: villagers' rules for when to use each move, and training paths beyond mastery |
+| THREADS | 5. Three stages of magical development | Partial | Partially implemented | Move I and II are yours once the gift wakes; Move III needs the second level of mastery; villagers who are awake have one, two or three moves. Still to do: training each move separately |
+| THREADS | 6. No artificial combat-only restrictions | Partial | Partially implemented | Many moves are for daily life: lighting a hearth, filling flasks, watering and growing crops, lifting stone, drying clothes, calling rain, light in the dark, finding animals, going home. Still to do: villagers using them in their work |
+| THREADS | 7. Ordinary physical life remains essential | Partial | Partially implemented | Magic is rare (below), costs reserve and fades; nothing about ordinary work, food, building or travel is replaced by it |
 | | **VOLUME II — MAGICAL RARITY AND DISTRIBUTION** | | | |
-| THREADS | 8. Default population balancing | Open | Designed |  |
-| THREADS | 9. Ordinary villages | Open | Designed |  |
-| THREADS | 10. Kingdoms and magical knights | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 11. Magical academies | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 8. Default population balancing | Partial | Partially implemented | Measured over twelve worlds: about 0.5% of the valley's grown people have woken magic besides Mira (target 0.2-0.8%); advanced practitioners are a subset; exactly one natural Awakening holder in the world (TestMagicIsRare). The realm abroad is counted only through its one holder |
+| THREADS | 9. Ordinary villages | Partial | Partially implemented | Thistledown has Mira at the Archive (the valley's one trained practitioner) and in most worlds nobody else; the other villages of the realm are not yet peopled one by one |
+| THREADS | 10. Kingdoms and magical knights | Open | Designed |  |
+| THREADS | 11. Magical academies | Open | Designed |  |
 | THREADS | 12. Regional variation | Open | Designed |  |
-| THREADS | 13. Legendary power rarity | Open | Designed |  |
-| THREADS | 14. No automatic magical respawning | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 13. Legendary power rarity | Partial | Partially implemented | No Legendary Law exists naturally (none is implemented yet); the Awakening is unique |
+| THREADS | 14. No automatic magical respawning | Done | Tested | Nobody is made awake to keep a number up; the Awakening is never replaced when its holder dies (TestAwakeningRegistryHolds) |
 | | **VOLUME III — MAGICAL AWAKENING, TRAINING AND MASTERY** | | | |
-| THREADS | 15. Natural potential | Open | Designed |  |
-| THREADS | 16. Intense magical training | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 17. Different awakening circumstances | Open | Designed |  |
-| THREADS | 18. Training progression | Open | Designed |  |
-| THREADS | 19. Instructors | Open | Designed |  |
-| THREADS | 20. Practice must affect actual performance | Open | Designed |  |
-| THREADS | 21. Magical inheritance | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
-| THREADS | 22. Magical knowledge can disappear | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 15. Natural potential | Partial | Partially implemented | Potential is heavy-tailed, from parents and people, and hidden until someone who knows looks (BIRTH); awakening needs real potential |
+| THREADS | 16. Intense magical training | Partial | Partially implemented | A sleeping gift needs lessons with Mira to wake; mastery grows only by real casting |
+| THREADS | 17. Different awakening circumstances | Partial | Partially implemented | Woken by lessons, of itself (a few villagers when the world is made), or by the Awakening holder's Awaken. Still to do: waking by crisis, inheritance or study |
+| THREADS | 18. Training progression | Partial | Partially implemented | Mastery levels open the third move and strengthen the power |
+| THREADS | 19. Instructors | Partial | Partially implemented | Mira teaches; the magic page lists who could teach you. Still to do: teachers per power |
+| THREADS | 20. Practice must affect actual performance | Partial | Partially implemented | Mastery from casting raises spell power and unlocks Move III |
+| THREADS | 21. Magical inheritance | Partial | Partially implemented | Potential and thread pass from parents (life.go); a power is never inherited, and the Awakening never |
+| THREADS | 22. Magical knowledge can disappear | Open | Designed |  |
 | | **VOLUME IV — COMPLETE MAGIC RESOURCE AND EFFECT ARCHITECTURE** | | | |
-| THREADS | 23. Magical reserves | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 24. Magical output | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 25. Casting efficiency | Open | Designed |  |
-| THREADS | 26. Initial casting balance | Open | Designed |  |
-| THREADS | 27. Magical recovery | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 28. Magical exhaustion | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 23. Magical reserves | Partial | Partially implemented | Reserves for you and every awakened villager, shown on the HUD and magic page; villagers' reserves come back with rest |
+| THREADS | 24. Magical output | Partial | Partially implemented | Output scales with mastery, arcana and gift for you, potential and control for villagers |
+| THREADS | 25. Casting efficiency | Partial | Partially implemented | Weaker gifts cost more; a staff makes casting cheaper |
+| THREADS | 26. Initial casting balance | Partial | Partially implemented | Costs and recoveries per move from the catalogue |
+| THREADS | 27. Magical recovery | Partial | Partially implemented | Your reserve refills over time; villagers' too, faster asleep |
+| THREADS | 28. Magical exhaustion | Partial | Partially implemented | Spending everything leaves you spent for a minute (no casting); Maximum Drive leaves you drained when it ends |
 | THREADS | 29. Casting interruption | Open | Designed |  |
-| THREADS | 30. Target validation | Open | Designed |  |
-| THREADS | 31. Environmental integration | Open | Designed |  |
-| THREADS | 32. Friendly fire and collateral consequences | Open | Designed |  |
-| THREADS | 33. Magical interactions | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 30. Target validation | Partial | Partially implemented | Moves refuse with a reason: nobody in front, no sun, no sky indoors, nowhere clear to blink to, nowhere known to go, not hurt enough for Crisis, nothing to dispel, not willing to be woken |
+| THREADS | 31. Environmental integration | Partial | Partially implemented | Fire, ice, water, crops, stone, weather, light, smoke, lamps and hearths all respond to the moves that touch them |
+| THREADS | 32. Friendly fire and collateral consequences | Partial | Partially implemented | Your area magic hurts villagers in it (and is assault); snatching someone's things by magic is theft; in the ring it disqualifies you |
+| THREADS | 33. Magical interactions | Partial | Partially implemented | Wards, reversals, absorption, stone skin, null fields and dispelling act on each other; water puts out burning; reversals can't loop (TestWardsReversalsAndSkin) |
 | | **VOLUME V — THE COMPLETE 69-POWER CATALOGUE** | | | |
-| THREADS | POWER 1 — BLAZE | Open | Designed |  |
-| THREADS | Move I — Flame Touch | Open | Designed |  |
-| THREADS | Move II — Blazing Burst | Open | Designed |  |
-| THREADS | Move III — Inferno | Open | Designed |  |
-| THREADS | POWER 3 — FROST FANG | Open | Designed |  |
-| THREADS | Move I — Freeze Touch | Open | Designed |  |
-| THREADS | Move II — Ice Fang | Open | Designed |  |
-| THREADS | Move III — Frozen Domain | Open | Designed |  |
-| THREADS | POWER 4 — BLIZZARD | Open | Designed |  |
-| THREADS | Move I — Snowfall | Open | Designed |  |
-| THREADS | Move II — Whiteout | Open | Designed |  |
-| THREADS | Move III — Winter Dominion | Open | Designed |  |
-| THREADS | POWER 5 — THUNDERBOLT | Open | Designed |  |
-| THREADS | Move I — Arc Spark | Open | Designed |  |
-| THREADS | Move II — Thunderbolt | Open | Designed |  |
-| THREADS | Move III — Chain Thunder | Open | Designed |  |
-| THREADS | POWER 6 — GREAT THUNDER | Open | Designed |  |
-| THREADS | Move I — Thunder Pulse | Open | Designed |  |
-| THREADS | Move II — Heaven's Spear | Open | Designed |  |
-| THREADS | Move III — Thunderfall | Open | Designed |  |
-| THREADS | POWER 7 — TEMPEST | Open | Designed |  |
-| THREADS | Move I — Gale Push | Open | Designed |  |
-| THREADS | Move II — Cyclone | Open | Designed |  |
-| THREADS | Move III — Great Tempest | Open | Designed |  |
-| THREADS | POWER 8 — MIRACLE WIND | Open | Designed |  |
-| THREADS | Move I — Gentle Current | Open | Designed |  |
-| THREADS | Move II — Air Weave | Open | Designed |  |
-| THREADS | Move III — Wind Shepherd | Open | Designed |  |
-| THREADS | POWER 9 — OCEAN | Open | Designed |  |
-| THREADS | Move I — Water Bend | Open | Designed |  |
-| THREADS | Move II — Tidal Current | Open | Designed |  |
-| THREADS | Move III — Ocean Form | Open | Designed |  |
-| THREADS | POWER 10 — EARTH CREATION | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| THREADS | Move I — Earth Lift | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| THREADS | Move II — Stone Shaping | Open | Designed |  |
-| THREADS | Move III — Mountain Forge | Partial | Partially implemented | Horse care, trust and riding |
-| THREADS | POWER 11 — CALAMITY | Open | Designed |  |
-| THREADS | Move I — Cloud Calling | Open | Designed |  |
-| THREADS | Move II — Storm Command | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
-| THREADS | Move III — Calamity Dominion | Open | Designed |  |
-| THREADS | POWER 12 — DETONATION | Open | Designed |  |
-| THREADS | Move I — Force Pop | Open | Designed |  |
-| THREADS | Move II — Detonation Burst | Open | Designed |  |
-| THREADS | Move III — Rupture | Open | Designed |  |
-| THREADS | POWER 13 — PYRE | Open | Designed |  |
-| THREADS | Move I — Ember Orb | Open | Designed |  |
-| THREADS | Move II — Wandering Pyre | Open | Designed |  |
-| THREADS | Move III — Pyre Crown | Open | Designed |  |
-| THREADS | POWER 14 — ACID | Open | Designed |  |
-| THREADS | Move I — Corrode Touch | Open | Designed |  |
-| THREADS | Move II — Corrosive Orb | Open | Designed |  |
-| THREADS | Move III — Dissolution Field | Open | Designed |  |
-| THREADS | POWER 15 — IMPACT | Open | Designed |  |
-| THREADS | Move I — Pulse | Open | Designed |  |
-| THREADS | Move II — Shockwave | Open | Designed |  |
-| THREADS | Move III — Great Impact | Open | Designed |  |
-| THREADS | POWER 18 — DEATHMIST | Open | Designed |  |
-| THREADS | Move I — Dark Veil | Open | Designed |  |
-| THREADS | Move II — Dreadmist | Open | Designed |  |
-| THREADS | Move III — Withering Domain | Open | Designed |  |
-| THREADS | POWER 20 — MOON HAZE | Open | Designed |  |
-| THREADS | Move I — Lunar Pulse | Open | Designed |  |
-| THREADS | Move II — Crescent Haze | Open | Designed |  |
-| THREADS | Move III — Lunar Consumption | Open | Designed |  |
-| THREADS | POWER 21 — SOLAR DAWN | Open | Designed |  |
-| THREADS | Move I — Sunbeam | Open | Designed |  |
-| THREADS | Move II — Solar Mantle | Open | Designed |  |
-| THREADS | Move III — Dawn Star | Open | Designed |  |
+| THREADS | POWER 1 — BLAZE | Partial | Partially implemented | Blaze: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Flame Touch | Partial | Partially implemented | Implemented: a small held flame: lights candles, lamps, hearths and campfires and warms you, and never starts a grass fire. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Blazing Burst | Partial | Partially implemented | Implemented: one of the thread's first spells, cast exactly as before (magic.go): a bolt that burns, freezes, chains, lifts stone or burns corruption. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Inferno | Partial | Partially implemented | Implemented: one of the thread's first great spells, cast as before (magic.go): a ring of fire, an ice path, a stone wall, a stunning field, healing light or a wind dash. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 3 — FROST FANG | Partial | Partially implemented | Frost Fang: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Freeze Touch | Partial | Partially implemented | Implemented: freezes the water in front of you (walkable ice), chills and slows whoever is there, and keeps the food you carry cold. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Ice Fang | Partial | Partially implemented | Implemented: one of the thread's first spells, cast exactly as before (magic.go): a bolt that burns, freezes, chains, lifts stone or burns corruption. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Frozen Domain | Partial | Partially implemented | Implemented: one of the thread's first great spells, cast as before (magic.go): a ring of fire, an ice path, a stone wall, a stunning field, healing light or a wind dash. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 4 — BLIZZARD | Partial | Partially implemented | Blizzard: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Snowfall | Partial | Partially implemented | Implemented: really changes the weather (rain, a storm, snow, a blizzard, or turns a storm), puts out or freezes as it says, and fades back to the season's own after two hours. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Whiteout | Partial | Partially implemented | Implemented: everyone around you is hit and given the status, and the ground about you takes fire, ice or quenching as the move says. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Winter Dominion | Partial | Partially implemented | Implemented: really changes the weather (rain, a storm, snow, a blizzard, or turns a storm), puts out or freezes as it says, and fades back to the season's own after two hours. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 5 — THUNDERBOLT | Partial | Partially implemented | Thunderbolt: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Arc Spark | Partial | Partially implemented | Implemented: a projectile with a status: fire catches where it lands, ice freezes water, light burns corruption, plain force does neither; homing ones turn after a mark. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Thunderbolt | Partial | Partially implemented | Implemented: one of the thread's first spells, cast exactly as before (magic.go): a bolt that burns, freezes, chains, lifts stone or burns corruption. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Chain Thunder | Partial | Partially implemented | Implemented: one of the thread's first great spells, cast as before (magic.go): a ring of fire, an ice path, a stone wall, a stunning field, healing light or a wind dash. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 6 — GREAT THUNDER | Partial | Partially implemented | Great Thunder: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Thunder Pulse | Partial | Partially implemented | Implemented: a burst at the point you choose (or three tiles ahead): damage, a status, and fire, ice or broken stone there. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Heaven's Spear | Partial | Partially implemented | Implemented: a line ahead that hits all along it, sets dry ground alight or breaks stone where the move says. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Thunderfall | Partial | Partially implemented | Implemented: four strikes spread over an area, each hurting and stunning or slowing. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 7 — TEMPEST | Partial | Partially implemented | Tempest: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Gale Push | Partial | Partially implemented | Implemented: one of the thread's first spells, cast exactly as before (magic.go): a bolt that burns, freezes, chains, lifts stone or burns corruption. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Cyclone | Partial | Partially implemented | Implemented: drags everyone around a point in, battering them. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Great Tempest | Partial | Partially implemented | Implemented: everyone around you is hit and given the status, and the ground about you takes fire, ice or quenching as the move says. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 8 — MIRACLE WIND | Partial | Partially implemented | Miracle Wind: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Gentle Current | Partial | Partially implemented | Implemented: a steady current: dries and cools you and clears the smoke about you. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Air Weave | Partial | Partially implemented | Implemented: one of the thread's first great spells, cast as before (magic.go): a ring of fire, an ice path, a stone wall, a stunning field, healing light or a wind dash. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Wind Shepherd | Partial | Partially implemented | Implemented: the status on you and everyone beside you who is on your side. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 9 — OCEAN | Partial | Partially implemented | Ocean: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Water Bend | Partial | Partially implemented | Implemented: fills your empty flasks with clean water, waters the crops about you, puts out fires. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Tidal Current | Partial | Partially implemented | Implemented: everyone in a cone ahead is hit and given the status; fire, freezing and quenching act on the ground along it. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Ocean Form | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 10 — EARTH CREATION | Partial | Partially implemented | Earth Creation: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Earth Lift | Partial | Partially implemented | Implemented: lifts a rock or stone outcrop away as stone to carry, or turns earth for a stone. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Stone Shaping | Partial | Partially implemented | Implemented: one of the thread's first spells, cast exactly as before (magic.go): a bolt that burns, freezes, chains, lifts stone or burns corruption. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Mountain Forge | Partial | Partially implemented | Implemented: one of the thread's first great spells, cast as before (magic.go): a ring of fire, an ice path, a stone wall, a stunning field, healing light or a wind dash. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 11 — CALAMITY | Partial | Partially implemented | Calamity: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Cloud Calling | Partial | Partially implemented | Implemented: really changes the weather (rain, a storm, snow, a blizzard, or turns a storm), puts out or freezes as it says, and fades back to the season's own after two hours. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Storm Command | Partial | Partially implemented | Implemented: really changes the weather (rain, a storm, snow, a blizzard, or turns a storm), puts out or freezes as it says, and fades back to the season's own after two hours. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Calamity Dominion | Partial | Partially implemented | Implemented: really changes the weather (rain, a storm, snow, a blizzard, or turns a storm), puts out or freezes as it says, and fades back to the season's own after two hours. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 12 — DETONATION | Partial | Partially implemented | Detonation: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Force Pop | Partial | Partially implemented | Implemented: a burst at the point you choose (or three tiles ahead): damage, a status, and fire, ice or broken stone there. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Detonation Burst | Partial | Partially implemented | Implemented: a burst at the point you choose (or three tiles ahead): damage, a status, and fire, ice or broken stone there. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Rupture | Partial | Partially implemented | Implemented: a burst at the point you choose (or three tiles ahead): damage, a status, and fire, ice or broken stone there. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 13 — PYRE | Partial | Partially implemented | Pyre: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Ember Orb | Partial | Partially implemented | Implemented: a projectile with a status: fire catches where it lands, ice freezes water, light burns corruption, plain force does neither; homing ones turn after a mark. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Wandering Pyre | Partial | Partially implemented | Implemented: three projectiles in a spread, each with its status. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Pyre Crown | Partial | Partially implemented | Implemented: a ring around you that strikes those close and burns. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 14 — ACID | Partial | Partially implemented | Acid: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Corrode Touch | Partial | Partially implemented | Implemented: touches whoever is within reach with its harm and status. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Corrosive Orb | Partial | Partially implemented | Implemented: a projectile with a status: fire catches where it lands, ice freezes water, light burns corruption, plain force does neither; homing ones turn after a mark. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Dissolution Field | Partial | Partially implemented | Implemented: a burst at the point you choose (or three tiles ahead): damage, a status, and fire, ice or broken stone there. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 15 — IMPACT | Partial | Partially implemented | Impact: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Pulse | Partial | Partially implemented | Implemented: throws everyone around you back. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Shockwave | Partial | Partially implemented | Implemented: everyone in a cone ahead is hit and given the status; fire, freezing and quenching act on the ground along it. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Great Impact | Partial | Partially implemented | Implemented: a burst at the point you choose (or three tiles ahead): damage, a status, and fire, ice or broken stone there. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 18 — DEATHMIST | Partial | Partially implemented | Deathmist: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Dark Veil | Partial | Partially implemented | Implemented: a lingering cloud at a point: those in it are weakened, blinded or poisoned. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Dreadmist | Partial | Partially implemented | Implemented: a lingering cloud at a point: those in it are weakened, blinded or poisoned. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Withering Domain | Partial | Partially implemented | Implemented: a lingering cloud at a point: those in it are weakened, blinded or poisoned. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 20 — MOON HAZE | Partial | Partially implemented | Moon Haze: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Lunar Pulse | Partial | Partially implemented | Implemented: everyone in a cone ahead is hit and given the status; fire, freezing and quenching act on the ground along it. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Crescent Haze | Partial | Partially implemented | Implemented: three projectiles in a spread, each with its status. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Lunar Consumption | Partial | Partially implemented | Implemented: a magic aimed at you is taken into your reserve. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 21 — SOLAR DAWN | Partial | Partially implemented | Solar Dawn: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Sunbeam | Partial | Partially implemented | Implemented: one of the thread's first spells, cast exactly as before (magic.go): a bolt that burns, freezes, chains, lifts stone or burns corruption. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Solar Mantle | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Dawn Star | Partial | Partially implemented | Implemented: a burst at the point you choose (or three tiles ahead): damage, a status, and fire, ice or broken stone there. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
 | | **VOLUME VI — PHYSICAL AND COMBAT POWERS** | | | |
-| THREADS | POWER 23 — FULL REVERSAL | Open | Designed |  |
-| THREADS | Move I — Reversal Guard | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| THREADS | Move II — Amplified Reversal | Open | Designed |  |
-| THREADS | Move III — Perfect Reversal | Open | Designed |  |
-| THREADS | POWER 24 — PHYSICAL COUNTER | Open | Designed |  |
-| THREADS | Move I — Return Force | Open | Designed |  |
-| THREADS | Move II — Counterstrike | Open | Designed |  |
-| THREADS | Move III — Absolute Counter | Open | Designed |  |
-| THREADS | POWER 25 — SNATCH | Open | Designed |  |
-| THREADS | Move I — Object Snatch | Open | Designed |  |
-| THREADS | Move II — Strength Snatch | Open | Designed |  |
-| THREADS | Move III — Great Snatch | Open | Designed |  |
-| THREADS | POWER 26 — COMBO STAR | Open | Designed |  |
-| THREADS | Move I — Rising Rhythm | Open | Designed |  |
-| THREADS | Move II — Star Chain | Open | Designed |  |
-| THREADS | Move III — Grand Combo | Open | Designed |  |
-| THREADS | POWER 27 — CRITICAL OVERDRIVE | Open | Designed |  |
-| THREADS | Move I — Overdrive | Open | Designed |  |
-| THREADS | Move II — Critical Release | Open | Designed |  |
-| THREADS | Move III — Maximum Drive | Open | Designed |  |
-| THREADS | POWER 28 — CRISIS | Open | Designed |  |
-| THREADS | Move I — Crisis Instinct | Open | Designed |  |
-| THREADS | Move II — Rising Crisis | Open | Designed |  |
-| THREADS | Move III — Final Crisis | Open | Designed |  |
-| THREADS | POWER 29 — BREAK | Open | Designed |  |
-| THREADS | Move I — Resolve | Open | Designed |  |
-| THREADS | Move II — Breakthrough | Open | Designed |  |
-| THREADS | Move III — Unbroken Will | Open | Designed |  |
-| THREADS | POWER 30 — BOOST | Open | Designed |  |
-| THREADS | Move I — Quickstep | Open | Designed |  |
-| THREADS | Move II — Rush | Open | Designed |  |
-| THREADS | Move III — Burst Chain | Open | Designed |  |
-| THREADS | POWER 31 — HASTE | Open | Designed |  |
-| THREADS | Move I — Swift Pace | Open | Designed |  |
-| THREADS | Move II — Rapid Motion | Open | Designed |  |
-| THREADS | Move III — Greater Haste | Open | Designed |  |
-| THREADS | POWER 32 — FLASH | Open | Designed |  |
-| THREADS | Move I — Flicker Step | Open | Designed |  |
-| THREADS | Move II — Flash Crossing | Open | Designed |  |
-| THREADS | Move III — Vanishing Motion | Open | Designed |  |
-| THREADS | POWER 33 — GODSPEED | Open | Designed |  |
-| THREADS | Move I — Swift Draw | Open | Designed |  |
-| THREADS | Move II — Silver Flurry | Open | Designed |  |
-| THREADS | Move III — Godspeed Form | Open | Designed |  |
-| THREADS | POWER 35 — STRENGTHEN | Open | Designed |  |
-| THREADS | Move I — Reinforce | Open | Designed |  |
-| THREADS | Move II — Greater Strength | Open | Designed |  |
-| THREADS | Move III — Mighty Form | Open | Designed |  |
-| THREADS | POWER 36 — HEAVY METAL | Open | Designed |  |
-| THREADS | Move I — Iron Guard | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| THREADS | Move II — Metal Form | Open | Designed |  |
-| THREADS | Move III — Adamant State | Open | Designed |  |
-| THREADS | POWER 37 — SUNSHINE | Open | Designed |  |
-| THREADS | Move I — Rising Sun | Open | Designed |  |
-| THREADS | Move II — Solar Sovereignty | Open | Designed |  |
-| THREADS | Move III — High Noon | Open | Designed |  |
-| THREADS | POWER 38 — OMINOUS VORTEX | Open | Designed |  |
-| THREADS | Move I — Vortex Pull | Open | Designed |  |
-| THREADS | Move II — Spiral Guard | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| THREADS | Move III — Ominous Maelstrom | Open | Designed |  |
-| THREADS | POWER 39 — DESPAIR | Open | Designed |  |
-| THREADS | Move I — Dark Reprisal | Open | Designed |  |
-| THREADS | Move II — Despair Mantle | Open | Designed |  |
-| THREADS | Move III — Essence Claim | Open | Designed |  |
-| THREADS | POWER 40 — INVINCIBLE | Open | Designed |  |
-| THREADS | Move I — Physical Aegis | Open | Designed |  |
-| THREADS | Move II — Magical Aegis | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | Move III — Perfect Aegis | Open | Designed |  |
-| THREADS | POWER 41 — BLADE SEVERANCE | Open | Designed |  |
-| THREADS | Move I — Edge Infusion | Open | Designed |  |
-| THREADS | Move II — Severing Arc | Open | Designed |  |
-| THREADS | Move III — Great Severance | Open | Designed |  |
-| THREADS | POWER 42 — HOMING | Open | Designed |  |
-| THREADS | Move I — Guided Mark | Open | Designed |  |
-| THREADS | Move II — Seeking Projectile | Open | Designed |  |
-| THREADS | Move III — Guidance Web | Open | Designed |  |
-| THREADS | POWER 45 — GRAVITY | Open | Designed |  |
-| THREADS | Move I — Weight Alteration | Open | Designed |  |
-| THREADS | Move II — Gravity Bind | Open | Designed |  |
-| THREADS | Move III — Gravity Dominion | Open | Designed |  |
+| THREADS | POWER 23 — FULL REVERSAL | Partial | Partially implemented | Full Reversal: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Reversal Guard | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Amplified Reversal | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Perfect Reversal | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 24 — PHYSICAL COUNTER | Partial | Partially implemented | Physical Counter: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Return Force | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Counterstrike | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Absolute Counter | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 25 — SNATCH | Partial | Partially implemented | Snatch: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Object Snatch | Partial | Partially implemented | Implemented: a loose thing on the ground to your hand (still theft if it's someone else's). Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Strength Snatch | Partial | Partially implemented | Implemented: weakens those in front (one, all, or a beaten foe for Essence Claim) and gives you their strength for a while. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Great Snatch | Partial | Partially implemented | Implemented: weakens those in front (one, all, or a beaten foe for Essence Claim) and gives you their strength for a while. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 26 — COMBO STAR | Partial | Partially implemented | Combo Star: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Rising Rhythm | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Star Chain | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Grand Combo | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 27 — CRITICAL OVERDRIVE | Partial | Partially implemented | Critical Overdrive: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Overdrive | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Critical Release | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Maximum Drive | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 28 — CRISIS | Partial | Partially implemented | Crisis: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Crisis Instinct | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Rising Crisis | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Final Crisis | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 29 — BREAK | Partial | Partially implemented | Break: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Resolve | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Breakthrough | Partial | Partially implemented | Implemented: everyone in a cone ahead is hit and given the status; fire, freezing and quenching act on the ground along it. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Unbroken Will | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 30 — BOOST | Partial | Partially implemented | Boost: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Quickstep | Partial | Partially implemented | Implemented: a dash with a moment of untouchability. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Rush | Partial | Partially implemented | Implemented: a dash with a moment of untouchability. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Burst Chain | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 31 — HASTE | Partial | Partially implemented | Haste: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Swift Pace | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Rapid Motion | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Greater Haste | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 32 — FLASH | Partial | Partially implemented | Flash: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Flicker Step | Partial | Partially implemented | Implemented: a jump to the furthest clear spot ahead, never into water or walls. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Flash Crossing | Partial | Partially implemented | Implemented: a jump to the furthest clear spot ahead, never into water or walls. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Vanishing Motion | Partial | Partially implemented | Implemented: a jump to the furthest clear spot ahead, never into water or walls. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 33 — GODSPEED | Partial | Partially implemented | Godspeed: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Swift Draw | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Silver Flurry | Partial | Partially implemented | Implemented: three quick blows on everyone close. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Godspeed Form | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 35 — STRENGTHEN | Partial | Partially implemented | Strengthen: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Reinforce | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Greater Strength | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Mighty Form | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 36 — HEAVY METAL | Partial | Partially implemented | Heavy Metal: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Iron Guard | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Metal Form | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Adamant State | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 37 — SUNSHINE | Partial | Partially implemented | Sunshine: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Rising Sun | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Solar Sovereignty | Partial | Partially implemented | Implemented: everyone around you is hit and given the status, and the ground about you takes fire, ice or quenching as the move says. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — High Noon | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 38 — OMINOUS VORTEX | Partial | Partially implemented | Ominous Vortex: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Vortex Pull | Partial | Partially implemented | Implemented: drags everyone around a point in, battering them. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Spiral Guard | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Ominous Maelstrom | Partial | Partially implemented | Implemented: four strikes spread over an area, each hurting and stunning or slowing. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 39 — DESPAIR | Partial | Partially implemented | Despair: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Dark Reprisal | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Despair Mantle | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Essence Claim | Partial | Partially implemented | Implemented: weakens those in front (one, all, or a beaten foe for Essence Claim) and gives you their strength for a while. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 40 — INVINCIBLE | Partial | Partially implemented | Invincible: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Physical Aegis | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Magical Aegis | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Perfect Aegis | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 41 — BLADE SEVERANCE | Partial | Partially implemented | Blade Severance: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Edge Infusion | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Severing Arc | Partial | Partially implemented | Implemented: everyone in a cone ahead is hit and given the status; fire, freezing and quenching act on the ground along it. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Great Severance | Partial | Partially implemented | Implemented: a line ahead that hits all along it, sets dry ground alight or breaks stone where the move says. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 42 — HOMING | Partial | Partially implemented | Homing: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Guided Mark | Partial | Partially implemented | Implemented: marks someone: your homing magic follows them. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Seeking Projectile | Partial | Partially implemented | Implemented: a projectile with a status: fire catches where it lands, ice freezes water, light burns corruption, plain force does neither; homing ones turn after a mark. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Guidance Web | Partial | Partially implemented | Implemented: three projectiles in a spread, each with its status. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 45 — GRAVITY | Partial | Partially implemented | Gravity: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Weight Alteration | Partial | Partially implemented | Implemented: a status on the person in front of you: rooted, heavy, silenced, hexed, cursed. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Gravity Bind | Partial | Partially implemented | Implemented: a burst at the point you choose (or three tiles ahead): damage, a status, and fire, ice or broken stone there. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Gravity Dominion | Partial | Partially implemented | Implemented: four strikes spread over an area, each hurting and stunning or slowing. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
 | | **VOLUME VII — MENTAL, SENSORY AND PERCEPTION MAGIC** | | | |
-| THREADS | POWER 46 — TRUTHSENSE | Open | Designed |  |
-| THREADS | Move I — Lie Sense | Open | Designed |  |
-| THREADS | Move II — Clear Discernment | Open | Designed |  |
-| THREADS | Move III — Truth Binding | Open | Designed |  |
-| THREADS | POWER 48 — MEMORY REWRITE | Open | Designed |  |
-| THREADS | Move I — Memory Veil | Open | Designed |  |
-| THREADS | Move II — Memory Alteration | Open | Designed |  |
-| THREADS | Move III — Deep Restoration | Open | Designed |  |
-| THREADS | POWER 49 — DISCRIMINATION | Open | Designed |  |
-| THREADS | Move I — Presence Assessment | Open | Designed |  |
-| THREADS | Move II — Ability Reading | Open | Designed |  |
-| THREADS | Move III — Deep Discernment | Open | Designed |  |
-| THREADS | POWER 51 — OVERPOWER | Open | Designed |  |
-| THREADS | Move I — Presence | Open | Designed |  |
-| THREADS | Move II — Pressure | Open | Designed |  |
-| THREADS | Move III — Sovereign Pressure | Open | Designed |  |
-| THREADS | POWER 61 — HOLLOW SOUND | Partial | Partially implemented | Synthesised sound effects and captions, songs |
-| THREADS | Move I — Echo Call | Open | Designed |  |
-| THREADS | Move II — Sound Weave | Partial | Partially implemented | Synthesised sound effects and captions, songs |
-| THREADS | Move III — Phantom Chorus | Open | Designed |  |
+| THREADS | POWER 46 — TRUTHSENSE | Partial | Partially implemented | Truthsense: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Lie Sense | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Clear Discernment | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Truth Binding | Partial | Partially implemented | Implemented: a status on the person in front of you: rooted, heavy, silenced, hexed, cursed. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 48 — MEMORY REWRITE | Partial | Partially implemented | Memory Rewrite: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Memory Veil | Partial | Partially implemented | Implemented: presence that earns respect, pressure that may break someone's nerve (resisted by courage), or a memory of you veiled and restored. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Memory Alteration | Partial | Partially implemented | Implemented: presence that earns respect, pressure that may break someone's nerve (resisted by courage), or a memory of you veiled and restored. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Deep Restoration | Partial | Partially implemented | Implemented: presence that earns respect, pressure that may break someone's nerve (resisted by courage), or a memory of you veiled and restored. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 49 — DISCRIMINATION | Partial | Partially implemented | Discrimination: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Presence Assessment | Partial | Partially implemented | Implemented: reads someone's strength, their power, their potential and limits. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Ability Reading | Partial | Partially implemented | Implemented: reads someone's strength, their power, their potential and limits. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Deep Discernment | Partial | Partially implemented | Implemented: reads someone's strength, their power, their potential and limits. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 51 — OVERPOWER | Partial | Partially implemented | Overpower: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Presence | Partial | Partially implemented | Implemented: presence that earns respect, pressure that may break someone's nerve (resisted by courage), or a memory of you veiled and restored. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Pressure | Partial | Partially implemented | Implemented: presence that earns respect, pressure that may break someone's nerve (resisted by courage), or a memory of you veiled and restored. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Sovereign Pressure | Partial | Partially implemented | Implemented: presence that earns respect, pressure that may break someone's nerve (resisted by courage), or a memory of you veiled and restored. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 61 — HOLLOW SOUND | Partial | Partially implemented | Hollow Sound: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Echo Call | Partial | Partially implemented | Implemented: a sound thrown elsewhere that draws the watch to look, or a hush that quiets your steps, or silence that stops others casting. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Sound Weave | Partial | Partially implemented | Implemented: a sound thrown elsewhere that draws the watch to look, or a hush that quiets your steps, or silence that stops others casting. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Phantom Chorus | Partial | Partially implemented | Implemented: a sound thrown elsewhere that draws the watch to look, or a hush that quiets your steps, or silence that stops others casting. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
 | | **VOLUME VIII — CONCEALMENT AND ENVIRONMENTAL PERCEPTION** | | | |
-| THREADS | POWER 62 — TRANSPARENCY | Open | Designed |  |
-| THREADS | Move I — Fade | Open | Designed |  |
-| THREADS | Move II — True Transparency | Open | Designed |  |
-| THREADS | Move III — Extended Transparency | Open | Designed |  |
-| THREADS | POWER 68 — MONOCHROME | Open | Designed |  |
-| THREADS | Move I — Dim | Open | Designed |  |
-| THREADS | Move II — Illuminate | Open | Designed |  |
-| THREADS | Move III — Lightless Domain | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
-| THREADS | POWER 69 — SERENITY | Open | Designed |  |
-| THREADS | Move I — Hush | Open | Designed |  |
-| THREADS | Move II — Silent Field | Open | Designed |  |
-| THREADS | Move III — Absolute Silence | Open | Designed |  |
+| THREADS | POWER 62 — TRANSPARENCY | Partial | Partially implemented | Transparency: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Fade | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — True Transparency | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Extended Transparency | Partial | Partially implemented | Implemented: the status on you and everyone beside you who is on your side. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 68 — MONOCHROME | Partial | Partially implemented | Monochrome: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Dim | Partial | Partially implemented | Implemented: a light that goes with you, or a darkness that puts out lamps and candles and hides those in it (the widest blinds them). Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Illuminate | Partial | Partially implemented | Implemented: a light that goes with you, or a darkness that puts out lamps and candles and hides those in it (the widest blinds them). Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Lightless Domain | Partial | Partially implemented | Implemented: a light that goes with you, or a darkness that puts out lamps and candles and hides those in it (the widest blinds them). Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 69 — SERENITY | Partial | Partially implemented | Serenity: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Hush | Partial | Partially implemented | Implemented: a sound thrown elsewhere that draws the watch to look, or a hush that quiets your steps, or silence that stops others casting. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Silent Field | Partial | Partially implemented | Implemented: a sound thrown elsewhere that draws the watch to look, or a hush that quiets your steps, or silence that stops others casting. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Absolute Silence | Partial | Partially implemented | Implemented: a sound thrown elsewhere that draws the watch to look, or a hush that quiets your steps, or silence that stops others casting. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
 | | **VOLUME IX — NATURE, CREATURE AND LIFE MAGIC** | | | |
-| THREADS | POWER 73 — HOPE | Open | Designed |  |
-| THREADS | Move I — Hope Light | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
-| THREADS | Move II — Hope Shield | Open | Designed |  |
-| THREADS | Move III — Radiant Hope | Open | Designed |  |
-| THREADS | POWER 74 — VENOM SYNTHESIS | Open | Designed |  |
-| THREADS | Move I — Venom Sense | Open | Designed |  |
-| THREADS | Move II — Venom Imprint | Open | Designed |  |
-| THREADS | Move III — Venom Mastery | Open | Designed |  |
-| THREADS | POWER 78 — CREATURE COMMAND | Open | Designed |  |
-| THREADS | Move I — Gentle Command | Open | Designed |  |
-| THREADS | Move II — Creature Direction | Open | Designed |  |
-| THREADS | Move III — Master Command | Open | Designed |  |
-| THREADS | POWER 79 — SWARM CONTROL | Open | Designed |  |
-| THREADS | Move I — Swarm Call | Open | Designed |  |
-| THREADS | Move II — Swarm Direction | Open | Designed |  |
-| THREADS | Move III — Swarm Dominion | Open | Designed |  |
-| THREADS | POWER 85 — PLANT WHIP | Partial | Partially implemented | Gil's farm, player garden, seasonal crops, compost, haymaking; no plant breeding yet |
-| THREADS | Move I — Vine Reach | Open | Designed |  |
-| THREADS | Move II — Verdant Lash | Open | Designed |  |
-| THREADS | Move III — Living Grove | Open | Designed |  |
-| THREADS | POWER 86 — ASH MANIPULATION | Open | Designed |  |
-| THREADS | Move I — Ash Drift | Open | Designed |  |
-| THREADS | Move II — Cinder Veil | Open | Designed |  |
-| THREADS | Move III — Ashstorm | Partial | Partially implemented | Clear/cloudy/rain/storm/fog/snow/blizzard, forecasts, lore, seasons, floods, frost, gales, heat |
+| THREADS | POWER 73 — HOPE | Partial | Partially implemented | Hope: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Hope Light | Partial | Partially implemented | Implemented: heals you (and those beside you, for the wider ones), stops bleeding and burns; the greatest knit broken limbs; Hope Light also lifts spirits. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Hope Shield | Partial | Partially implemented | Implemented: the status on you and everyone beside you who is on your side. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Radiant Hope | Partial | Partially implemented | Implemented: heals you (and those beside you, for the wider ones), stops bleeding and burns; the greatest knit broken limbs; Hope Light also lifts spirits. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 74 — VENOM SYNTHESIS | Partial | Partially implemented | Venom Synthesis: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Venom Sense | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Venom Imprint | Partial | Partially implemented | Implemented: a projectile with a status: fire catches where it lands, ice freezes water, light burns corruption, plain force does neither; homing ones turn after a mark. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Venom Mastery | Partial | Partially implemented | Implemented: a burst at the point you choose (or three tiles ahead): damage, a status, and fire, ice or broken stone there. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 78 — CREATURE COMMAND | Partial | Partially implemented | Creature Command: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Gentle Command | Partial | Partially implemented | Implemented: small creatures calm and come close, scatter, or follow you for a while. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Creature Direction | Partial | Partially implemented | Implemented: small creatures calm and come close, scatter, or follow you for a while. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Master Command | Partial | Partially implemented | Implemented: small creatures calm and come close, scatter, or follow you for a while. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 79 — SWARM CONTROL | Partial | Partially implemented | Swarm Control: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Swarm Call | Partial | Partially implemented | Implemented: insects driven over a point that sting and drive animals off. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Swarm Direction | Partial | Partially implemented | Implemented: insects driven over a point that sting and drive animals off. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Swarm Dominion | Partial | Partially implemented | Implemented: insects driven over a point that sting and drive animals off. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 85 — PLANT WHIP | Partial | Partially implemented | Plant Whip: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Vine Reach | Partial | Partially implemented | Implemented: a status on the person in front of you: rooted, heavy, silenced, hexed, cursed. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Verdant Lash | Partial | Partially implemented | Implemented: everyone in a cone ahead is hit and given the status; fire, freezing and quenching act on the ground along it. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Living Grove | Partial | Partially implemented | Implemented: brings on the crops about you by days, watered and fed; the grove also roots foes. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 86 — ASH MANIPULATION | Partial | Partially implemented | Ash Manipulation: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Ash Drift | Partial | Partially implemented | Implemented: a lingering cloud at a point: those in it are weakened, blinded or poisoned. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Cinder Veil | Partial | Partially implemented | Implemented: a lingering cloud at a point: those in it are weakened, blinded or poisoned. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Ashstorm | Partial | Partially implemented | Implemented: four strikes spread over an area, each hurting and stunning or slowing. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
 | | **VOLUME X — ADVANCED MAGIC AND ANTI-MAGIC** | | | |
-| THREADS | POWER 89 — INFINITY | Open | Designed |  |
-| THREADS | Move I — Endless Duration | Open | Designed |  |
-| THREADS | Move II — Eternal Imprint | Open | Designed |  |
-| THREADS | Move III — Infinite Continuance | Open | Designed |  |
-| THREADS | POWER 91 — MAGIC NULLIFICATION | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | Move I — Dispel Touch | Open | Designed |  |
-| THREADS | Move II — Null Guard | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| THREADS | Move III — Null Dominion | Open | Designed |  |
-| THREADS | POWER 104 — MAGIC MELODY | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | Move I — Discord Note | Open | Designed |  |
-| THREADS | Move II — Counter Melody | Open | Designed |  |
-| THREADS | Move III — Grand Discord | Open | Designed |  |
-| THREADS | POWER 105 — CURSE | Open | Designed |  |
-| THREADS | Move I — Lesser Hex | Open | Designed |  |
-| THREADS | Move II — Binding Curse | Open | Designed |  |
-| THREADS | Move III — Great Malediction | Open | Designed |  |
+| THREADS | POWER 89 — INFINITY | Partial | Partially implemented | Infinity: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Endless Duration | Partial | Partially implemented | Implemented: the helpful magic on you lasts much longer. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Eternal Imprint | Partial | Partially implemented | Implemented: your weapon (or armour) takes an enchantment that strengthens it, for a while or for good; the great ones need a crystal shard. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Infinite Continuance | Partial | Partially implemented | Implemented: the helpful magic on you lasts much longer. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 91 — MAGIC NULLIFICATION | Partial | Partially implemented | Magic Nullification: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Dispel Touch | Partial | Partially implemented | Implemented: ends the magic on whoever is in front of you (or on you), or a field where nobody else's magic works. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Null Guard | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Null Dominion | Partial | Partially implemented | Implemented: ends the magic on whoever is in front of you (or on you), or a field where nobody else's magic works. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 104 — MAGIC MELODY | Partial | Partially implemented | Magic Melody: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Discord Note | Partial | Partially implemented | Implemented: ends the magic on whoever is in front of you (or on you), or a field where nobody else's magic works. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Counter Melody | Partial | Partially implemented | Implemented: a status on the person in front of you: rooted, heavy, silenced, hexed, cursed. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Grand Discord | Partial | Partially implemented | Implemented: ends the magic on whoever is in front of you (or on you), or a field where nobody else's magic works. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 105 — CURSE | Partial | Partially implemented | Curse: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Lesser Hex | Partial | Partially implemented | Implemented: a status on the person in front of you: rooted, heavy, silenced, hexed, cursed. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Binding Curse | Partial | Partially implemented | Implemented: a status on the person in front of you: rooted, heavy, silenced, hexed, cursed. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Great Malediction | Partial | Partially implemented | Implemented: a status on the person in front of you: rooted, heavy, silenced, hexed, cursed. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
 | | **VOLUME XI — HEALING AND TRANSPORTATION** | | | |
-| THREADS | POWER 109 — HEALING STAR | Open | Designed |  |
-| THREADS | Move I — Healing Touch | Open | Designed |  |
-| THREADS | Move II — Healing Star | Open | Designed |  |
-| THREADS | Move III — Greater Restoration | Open | Designed |  |
-| THREADS | POWER 113 — TELEPORTATION | Open | Designed |  |
-| THREADS | Move I — Blink | Open | Designed |  |
-| THREADS | Move II — Passage | Open | Designed |  |
-| THREADS | Move III — Mass Passage | Open | Designed |  |
-| THREADS | Important teleportation persistence | Open | Designed |  |
+| THREADS | POWER 109 — HEALING STAR | Partial | Partially implemented | Healing Star: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Healing Touch | Partial | Partially implemented | Implemented: heals you (and those beside you, for the wider ones), stops bleeding and burns; the greatest knit broken limbs; Hope Light also lifts spirits. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Healing Star | Partial | Partially implemented | Implemented: one of the thread's first great spells, cast as before (magic.go): a ring of fire, an ice path, a stone wall, a stunning field, healing light or a wind dash. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Greater Restoration | Partial | Partially implemented | Implemented: heals you (and those beside you, for the wider ones), stops bleeding and burns; the greatest knit broken limbs; Hope Light also lifts spirits. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 113 — TELEPORTATION | Partial | Partially implemented | Teleportation: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Blink | Partial | Partially implemented | Implemented: a jump to the furthest clear spot ahead, never into water or walls. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Passage | Partial | Partially implemented | Implemented: to your home (or your parents'), taking those beside you who trust you and your horse; refuses with nowhere known. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Mass Passage | Partial | Partially implemented | Implemented: to your home (or your parents'), taking those beside you who trust you and your horse; refuses with nowhere known. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Important teleportation persistence | Done | Functional | Blink and Passage move the same person with everything they carry and their health; a carried child and those travelling with you go too; nothing is copied |
 | | **VOLUME XII — ADDITIONAL SELECTED MAGICAL POWERS** | | | |
-| THREADS | POWER 133 — SHAPESHIFT | Open | Designed |  |
-| THREADS | Move I — Minor Transformation | Open | Designed |  |
-| THREADS | Move II — Beast Form | Open | Designed |  |
-| THREADS | Move III — Greater Shapeshift | Open | Designed |  |
-| THREADS | POWER 132 — UNDYING | Open | Designed |  |
-| THREADS | Move I — Rapid Renewal | Open | Designed |  |
-| THREADS | Move II — Flesh Restoration | Open | Designed |  |
-| THREADS | Move III — Undying State | Open | Designed |  |
-| THREADS | POWER 140 — WATER BREATHING | Open | Designed |  |
-| THREADS | Move I — Deep Breath | Open | Designed |  |
-| THREADS | Move II — Water Breathing | Open | Designed |  |
-| THREADS | Move III — Shared Breath | Open | Designed |  |
-| THREADS | POWER 141 — WINDWALK | Open | Designed |  |
-| THREADS | Move I — Featherstep | Open | Designed |  |
-| THREADS | Move II — Wind Leap | Open | Designed |  |
-| THREADS | Move III — Skywalk | Open | Designed |  |
-| THREADS | POWER 147 — AWAKENING | Open | Designed |  |
-| THREADS | PERMANENT RULE | Open | Designed |  |
-| THREADS | Move I — Potential Sight | Open | Designed |  |
-| THREADS | Move II — Awaken | Open | Designed |  |
-| THREADS | Move III — Greater Awakening | Open | Designed |  |
-| THREADS | Unique holder's life | Open | Designed |  |
-| THREADS | World generation | Open | Designed |  |
-| THREADS | NPC autonomy | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| THREADS | POWER 148 — LIFE DETECTION | Open | Designed |  |
-| THREADS | Move I — Life Pulse | Open | Designed |  |
-| THREADS | Move II — Living Trace | Open | Designed |  |
-| THREADS | Move III — Great Life Survey | Open | Designed |  |
-| THREADS | POWER 150 — HEALING RAIN | Open | Designed |  |
-| THREADS | Move I — Restorative Mist | Open | Designed |  |
-| THREADS | Move II — Healing Rain | Open | Designed |  |
-| THREADS | Move III — Sanctuary Rain | Open | Designed |  |
-| THREADS | POWER 151 — FERTILE EARTH | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
-| THREADS | Move I — Nourish | Open | Designed |  |
-| THREADS | Move II — Flourish | Open | Designed |  |
-| THREADS | Move III — Bountiful Field | Open | Designed |  |
-| THREADS | POWER 152 — WATER CREATION | Open | Designed |  |
-| THREADS | Move I — Water Vessel | Open | Designed |  |
-| THREADS | Move II — Fresh Spring | Open | Designed |  |
-| THREADS | Move III — Great Wellspring | Open | Designed |  |
-| THREADS | POWER 153 — STONE SKIN | Open | Designed |  |
-| THREADS | Move I — Stone Touch | Open | Designed |  |
-| THREADS | Move II — Stone Skin | Open | Designed |  |
-| THREADS | Move III — Mountain Body | Partial | Partially implemented | Horse care, trust and riding |
-| THREADS | POWER 154 — MAGICAL CHAINS | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | Move I — Binding Link | Open | Designed |  |
-| THREADS | Move II — Chain Binding | Open | Designed |  |
-| THREADS | Move III — Grand Binding | Open | Designed |  |
-| THREADS | POWER 157 — ENCHANTMENT | Open | Designed |  |
-| THREADS | Move I — Lesser Imbuement | Open | Designed |  |
-| THREADS | Move II — Greater Enchantment | Open | Designed |  |
-| THREADS | Move III — Master Imprint | Open | Designed |  |
+| THREADS | POWER 133 — SHAPESHIFT | Partial | Partially implemented | Shapeshift: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Minor Transformation | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Beast Form | Partial | Partially implemented | Implemented: you become a beast for a while: drawn as one, faster or stronger, and (as a wolf) without words. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Greater Shapeshift | Partial | Partially implemented | Implemented: you become a beast for a while: drawn as one, faster or stronger, and (as a wolf) without words. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 132 — UNDYING | Partial | Partially implemented | Undying: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Rapid Renewal | Partial | Partially implemented | Implemented: renewal: health comes back over the next seconds. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Flesh Restoration | Partial | Partially implemented | Implemented: heals you (and those beside you, for the wider ones), stops bleeding and burns; the greatest knit broken limbs; Hope Light also lifts spirits. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Undying State | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 140 — WATER BREATHING | Partial | Partially implemented | Water Breathing: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Deep Breath | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Water Breathing | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Shared Breath | Partial | Partially implemented | Implemented: the status on you and everyone beside you who is on your side. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 141 — WINDWALK | Partial | Partially implemented | Windwalk: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Featherstep | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Wind Leap | Partial | Partially implemented | Implemented: a wind-borne bound with soft landing. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Skywalk | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 147 — AWAKENING | Partial | Partially implemented | The Awakening: one natural holder, recorded in the registry, never replaced; Potential Sight, Awaken and Greater Awakening work (TestAwakeningRegistryHolds) |
+| THREADS | PERMANENT RULE | Done | Tested | Exactly one natural holder; never a second, never succeeded, inherited or replaced; only SIN can make another, recorded as made (TestAwakeningRegistryHolds) |
+| THREADS | Move I — Potential Sight | Partial | Partially implemented | Implemented: reads someone's strength, their power, their potential and limits. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Awaken | Partial | Partially implemented | Implemented: wakes a sleeping gift in someone willing, as their own power. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Greater Awakening | Partial | Partially implemented | Implemented: wakes a sleeping gift in someone willing, as their own power. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Unique holder's life | Partial | Partially implemented | They live their own life abroad: grow up, may find out what they have, use it freely, for a fee, as a scholar, hide it or refuse, wake gifts, become known, and die of old age. Still to do: meeting them as a person |
+| THREADS | World generation | Done | Functional | Chosen from the whole world's people when the world is made and kept in the registry; loading never makes another |
+| THREADS | NPC autonomy | Partial | Partially implemented | The holder wakes gifts abroad as they choose; Awaken needs a willing, awake person with real potential and wakes their own power |
+| THREADS | POWER 148 — LIFE DETECTION | Partial | Partially implemented | Life Detection: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Life Pulse | Partial | Partially implemented | Implemented: counts the living about you, or names what they are and which way the nearest lies, or reveals them for a while. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Living Trace | Partial | Partially implemented | Implemented: counts the living about you, or names what they are and which way the nearest lies, or reveals them for a while. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Great Life Survey | Partial | Partially implemented | Implemented: counts the living about you, or names what they are and which way the nearest lies, or reveals them for a while. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 150 — HEALING RAIN | Partial | Partially implemented | Healing Rain: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Restorative Mist | Partial | Partially implemented | Implemented: heals you (and those beside you, for the wider ones), stops bleeding and burns; the greatest knit broken limbs; Hope Light also lifts spirits. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Healing Rain | Partial | Partially implemented | Implemented: heals you (and those beside you, for the wider ones), stops bleeding and burns; the greatest knit broken limbs; Hope Light also lifts spirits. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Sanctuary Rain | Partial | Partially implemented | Implemented: heals you (and those beside you, for the wider ones), stops bleeding and burns; the greatest knit broken limbs; Hope Light also lifts spirits. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 151 — FERTILE EARTH | Partial | Partially implemented | Fertile Earth: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Nourish | Partial | Partially implemented | Implemented: brings on the crops about you by days, watered and fed; the grove also roots foes. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Flourish | Partial | Partially implemented | Implemented: brings on the crops about you by days, watered and fed; the grove also roots foes. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Bountiful Field | Partial | Partially implemented | Implemented: brings on the crops about you by days, watered and fed; the grove also roots foes. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 152 — WATER CREATION | Partial | Partially implemented | Water Creation: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Water Vessel | Partial | Partially implemented | Implemented: fills your empty flasks with clean water, waters the crops about you, puts out fires. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Fresh Spring | Partial | Partially implemented | Implemented: fills your empty flasks with clean water, waters the crops about you, puts out fires. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Great Wellspring | Partial | Partially implemented | Implemented: fills your empty flasks with clean water, waters the crops about you, puts out fires. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 153 — STONE SKIN | Partial | Partially implemented | Stone Skin: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Stone Touch | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Stone Skin | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Mountain Body | Partial | Partially implemented | Implemented: a status on you that really changes play (see the status list in the changelog). Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 154 — MAGICAL CHAINS | Partial | Partially implemented | Magical Chains: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Binding Link | Partial | Partially implemented | Implemented: a status on the person in front of you: rooted, heavy, silenced, hexed, cursed. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Chain Binding | Partial | Partially implemented | Implemented: a status on the person in front of you: rooted, heavy, silenced, hexed, cursed. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Grand Binding | Partial | Partially implemented | Implemented: a burst at the point you choose (or three tiles ahead): damage, a status, and fire, ice or broken stone there. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | POWER 157 — ENCHANTMENT | Partial | Partially implemented | Enchantment: three moves, each a different real effect (see its moves). A gift of its thread may wake as it, and a villager with it uses it in fights and, for the everyday moves, at work or when asked |
+| THREADS | Move I — Lesser Imbuement | Partial | Partially implemented | Implemented: your weapon (or armour) takes an enchantment that strengthens it, for a while or for good; the great ones need a crystal shard. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move II — Greater Enchantment | Partial | Partially implemented | Implemented: your weapon (or armour) takes an enchantment that strengthens it, for a while or for good; the great ones need a crystal shard. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
+| THREADS | Move III — Master Imprint | Partial | Partially implemented | Implemented: your weapon (or armour) takes an enchantment that strengthens it, for a while or for good; the great ones need a crystal shard. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own |
 | | **VOLUME XIII — THE TEN LEGENDARY LAWS** | | | |
-| THREADS | 34. SIN-exclusive supernatural authority | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| THREADS | 35. Legendary Laws must be recognised as extraordinary | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| THREADS | 36. Law implementation architecture | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| THREADS | LEGENDARY LAW 121 — LAW OF TRUTH | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | 34. SIN-exclusive supernatural authority | Open | Designed |  |
+| THREADS | 35. Legendary Laws must be recognised as extraordinary | Open | Designed |  |
+| THREADS | 36. Law implementation architecture | Open | Designed |  |
+| THREADS | LEGENDARY LAW 121 — LAW OF TRUTH | Open | Designed |  |
 | THREADS | Ability I — Truthmark | Open | Designed |  |
 | THREADS | Ability II — Stone Judgement | Open | Designed |  |
 | THREADS | Ability III — Dominion of Truth | Open | Designed |  |
-| THREADS | LEGENDARY LAW 122 — LAW OF PEACE | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | LEGENDARY LAW 122 — LAW OF PEACE | Open | Designed |  |
 | THREADS | Ability I — Peace Mark | Open | Designed |  |
 | THREADS | Ability II — Peace's Judgement | Open | Designed |  |
 | THREADS | Ability III — Dominion of Peace | Open | Designed |  |
-| THREADS | LEGENDARY LAW 123 — LAW OF COMPASSION | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | LEGENDARY LAW 123 — LAW OF COMPASSION | Open | Designed |  |
 | THREADS | Ability I — Compassion Mark | Open | Designed |  |
 | THREADS | Ability II — Hostility Suppression | Open | Designed |  |
 | THREADS | Ability III — Dominion of Compassion | Open | Designed |  |
-| THREADS | LEGENDARY LAW 124 — LAW OF FAITH | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | LEGENDARY LAW 124 — LAW OF FAITH | Open | Designed |  |
 | THREADS | Ability I — Sacred Oath | Open | Designed |  |
 | THREADS | Ability II — Oath Judgement | Open | Designed |  |
 | THREADS | Ability III — Dominion of Faith | Open | Designed |  |
-| THREADS | LEGENDARY LAW 125 — LAW OF REST | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | LEGENDARY LAW 125 — LAW OF REST | Open | Designed |  |
 | THREADS | Ability I — Rest Mark | Open | Designed |  |
 | THREADS | Ability II — Sealed Exhaustion | Open | Designed |  |
 | THREADS | Ability III — Dominion of Rest | Open | Designed |  |
-| THREADS | LEGENDARY LAW 126 — LAW OF SILENCE | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | LEGENDARY LAW 126 — LAW OF SILENCE | Open | Designed |  |
 | THREADS | Ability I — Silence Mark | Open | Designed |  |
 | THREADS | Ability II — Stolen Voice | Open | Designed |  |
 | THREADS | Ability III — Dominion of Silence | Open | Designed |  |
-| THREADS | LEGENDARY LAW 127 — LAW OF ALLEGIANCE | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | LEGENDARY LAW 127 — LAW OF ALLEGIANCE | Open | Designed |  |
 | THREADS | Ability I — Allegiance Mark | Open | Designed |  |
 | THREADS | Ability II — Allegiance Judgement | Open | Designed |  |
 | THREADS | Ability III — Dominion of Allegiance | Open | Designed |  |
-| THREADS | LEGENDARY LAW 128 — LAW OF PATIENCE | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | LEGENDARY LAW 128 — LAW OF PATIENCE | Open | Designed |  |
 | THREADS | Ability I — Patience Mark | Open | Designed |  |
 | THREADS | Ability II — Agony Judgement | Open | Designed |  |
 | THREADS | Ability III — Dominion of Patience | Open | Designed |  |
-| THREADS | LEGENDARY LAW 129 — LAW OF PURITY | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | LEGENDARY LAW 129 — LAW OF PURITY | Open | Designed |  |
 | THREADS | Ability I — Purity Mark | Open | Designed |  |
 | THREADS | Ability II — Affliction | Open | Designed |  |
 | THREADS | Ability III — Dominion of Purity | Open | Designed |  |
-| THREADS | LEGENDARY LAW 130 — LAW OF SELFLESSNESS | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | LEGENDARY LAW 130 — LAW OF SELFLESSNESS | Open | Designed |  |
 | THREADS | Ability I — Desire Mark | Open | Designed |  |
 | THREADS | Ability II — Desire Suppression | Open | Designed |  |
 | THREADS | Ability III — Dominion of Selflessness | Open | Designed |  |
-| THREADS | 37. Legendary Law administration | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| THREADS | 38. Legendary Law conflicts | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
+| THREADS | 37. Legendary Law administration | Open | Designed |  |
+| THREADS | 38. Legendary Law conflicts | Open | Designed |  |
 | | **VOLUME XIV — AUTONOMOUS NPC MAGIC** | | | |
-| THREADS | 39. NPCs must understand their powers | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| THREADS | 40. Shared magic execution | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 41. Goal-oriented magical reasoning | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 42. Utility scoring | Open | Designed |  |
-| THREADS | 43. Magic in ordinary work | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | Agricultural mage | Open | Designed |  |
-| THREADS | Magical builder | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | Healer | Open | Designed |  |
-| THREADS | Magical sailor | Partial | Partially implemented | Rowboats on the river; no ships or sea |
-| THREADS | Teleporter | Open | Designed |  |
+| THREADS | 39. NPCs must understand their powers | Partial | Partially implemented | Every awakened villager knows their own moves and uses them as they judge (threads_ai.go): in a fight, the move that best fits the moment by range, health and what is already on them; at home and work, what it is good for. Mira uses Discrimination when she looks at you (TestVillagersUseTheirPowers) |
+| THREADS | 40. Shared magic execution | Done | Functional | One cast path (CastMove) validates and applies every move for you and for villagers alike; villagers call it themselves when they fight, work or are asked |
+| THREADS | 41. Goal-oriented magical reasoning | Partial | Partially implemented | A villager fighting looks for the move that does most good now: strike if in reach, heal when badly hurt, ward or strengthen when close, hinder the foe, get away when nearly down. Still to do: longer plans and goals |
+| THREADS | 42. Utility scoring | Partial | Partially implemented | Each castable move is scored for the moment (reach, damage, the foe's state, their own health, what's already on them) and the best taken. Still to do: weighing cost against the reserve left in a long fight |
+| THREADS | 43. Magic in ordinary work | Partial | Partially implemented | A villager with water or growth sees to the crops about them by day (farmers and herbalists especially); a healer sees to anyone hurt near them; a fire-worker lights a cold hearth at night; light on the night road; a warm dry draught when soaked indoors. Still to do: many other trades |
+| THREADS | Agricultural mage | Partial | Partially implemented | Waters and brings on the crops about them by day, at most once an hour; can be asked to see to the crops by you |
+| THREADS | Magical builder | Open | Designed |  |
+| THREADS | Healer | Partial | Partially implemented | Heals the hurt near them, and you when asked, for a fee or as a favour |
+| THREADS | Magical sailor | Open | Designed |  |
+| THREADS | Teleporter | Partial | Partially implemented | Can be asked to take you home, with your horse |
 | THREADS | Frost practitioner | Open | Designed |  |
-| THREADS | Animal specialist | Partial | Partially implemented | Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO) |
+| THREADS | Animal specialist | Partial | Partially implemented | Calms or scatters a wild animal that comes for them |
 | THREADS | Enchanter | Open | Designed |  |
-| THREADS | 44. Magical self-interest | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 45. Magical exhaustion awareness | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 46. Magical practice outside combat | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 47. No magical visual spam | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 44. Magical self-interest | Partial | Partially implemented | They charge for their power (a rare one dearer), decline people they dislike, and keep a favour owed in mind until you make it up to them |
+| THREADS | 45. Magical exhaustion awareness | Partial | Partially implemented | Never an ordinary use below about a third of their reserve, never a chore that leaves less than a fifth; their reserve comes back as they rest |
+| THREADS | 46. Magical practice outside combat | Partial | Partially implemented | Everyday use as above, at most once an hour |
+| THREADS | 47. No magical visual spam | Done | Functional | An ordinary use at most once an hour per person; magic is rare, so a village seldom sees any |
 | | **VOLUME XV — REQUESTING MAGIC THROUGH NATURAL CONVERSATION** | | | |
-| THREADS | 48. Free-form magical requests | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 49. Conversation-to-action pipeline | Open | Designed |  |
-| THREADS | 50. Teleportation conversation example | Open | Designed |  |
-| THREADS | 51. Refusals | Open | Designed |  |
-| THREADS | 52. Negotiation | Open | Designed |  |
-| THREADS | 53. Favours | Open | Designed |  |
+| THREADS | 48. Free-form magical requests | Partial | Partially implemented | Ask in your own words ("could you heal me with your magic?", "take me home", "light the fire"): if they have owned to a power, they ask what you want and offer what it can do for you here. Still to do: understanding any request at all |
+| THREADS | 49. Conversation-to-action pipeline | Partial | Partially implemented | The request becomes the real cast, to you: healing, a move laid on you, a fire lit, your magic read, crops seen to, a gift woken, a Passage home that takes you along (TestAskingForMagic, TestAskingForMagicInYourOwnWords) |
+| THREADS | 50. Teleportation conversation example | Partial | Partially implemented | Someone with Teleportation can be asked to take you home: they agree or not, are paid or do it as a favour, and the two of you arrive at your door, with your horse |
+| THREADS | 51. Refusals | Done | Functional | They refuse if they dislike you, if they have nothing left today, if you can't pay, if a favour is too much to ask, or if you already owe them two |
+| THREADS | 52. Negotiation | Partial | Partially implemented | A price, or a favour between friends. Still to do: haggling |
+| THREADS | 53. Favours | Done | Functional | A favour done is owed (kept in your standing with them) until a gift squares it; owing two, they won't do another |
 | THREADS | 54. Scheduled services | Open | Designed |  |
-| THREADS | 55. Magic users approaching the player | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 55. Magic users approaching the player | Open | Designed |  |
 | | **VOLUME XVI — MAGIC, ECONOMY AND MEDIEVAL SOCIETY** | | | |
-| THREADS | 56. Magical occupations | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 57. Rare services affect prices | Open | Designed |  |
+| THREADS | 56. Magical occupations | Open | Designed |  |
+| THREADS | 57. Rare services affect prices | Partial | Partially implemented | A service's price follows its cost and how rare the power is (common 1x, rare 2.5x, exceptional 6x) |
 | THREADS | 58. Kingdom recruitment | Open | Designed |  |
-| THREADS | 59. Regional magical development | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 60. Magical knowledge and trade | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| THREADS | 61. Magical inequality | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 62. Magic never causes modernisation | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 59. Regional magical development | Open | Designed |  |
+| THREADS | 60. Magical knowledge and trade | Open | Designed |  |
+| THREADS | 61. Magical inequality | Open | Designed |  |
+| THREADS | 62. Magic never causes modernisation | Done | Tested | No move makes or implies machines; the medieval word check covers every new text (TestStaysMedieval) |
 | | **VOLUME XVII — MAGIC IN COMBAT AND WARFARE** | | | |
-| THREADS | 63. Fair combat rules | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
-| THREADS | 64. NPC spell selection | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 65. Magical knights | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 66. Magical teamwork | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 67. Magical self-preservation | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
+| THREADS | 63. Fair combat rules | Partial | Partially implemented | Using magic in the tournament ring is a foul that disqualifies you |
+| THREADS | 64. NPC spell selection | Partial | Partially implemented | As 41-42: villagers fighting choose among their moves each second |
+| THREADS | 65. Magical knights | Open | Designed |  |
+| THREADS | 66. Magical teamwork | Open | Designed |  |
+| THREADS | 67. Magical self-preservation | Partial | Partially implemented | Badly hurt, a villager heals themselves if they can, or blinks or dashes away |
 | | **VOLUME XVIII — MAGIC INTERFACE AND HOTBAR** | | | |
-| THREADS | 68. Dedicated magic interface | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 69. Three-move presentation | Open | Designed |  |
-| THREADS | 70. Ten-slot hotbar | Open | Designed |  |
-| THREADS | 71. Original magical icons | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 72. Targeting interface | Partial | Partially implemented | DS-style windows, HUD, dialogue, menus |
-| THREADS | 73. Controlled output | Open | Designed |  |
-| THREADS | 74. Active magical effects | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 68. Dedicated magic interface | Done | Functional | The magic page (C, then M): thread, gift, reserve, mastery and its progress, waking lessons, who could teach you, and what magic is at work on you. What you haven't found about yourself stays hidden |
+| THREADS | 69. Three-move presentation | Done | Functional | Your power's own three-move panel: icon, name, description, cost, recovery, requirement and whether it's ready |
+| THREADS | 70. Ten-slot hotbar | Done | Tested | Put any move on any of the ten hotbar slots from the magic page; pressing the slot casts it (TestMovesOnTheHotbar) |
+| THREADS | 71. Original magical icons | Partial | Partially implemented | Every move has its own generated pixel-art icon (a shape for what it does, its thread's colour, a sparkle for the second move and a gold halo for the mastery, and a mark of its own: no two alike, TestSevenThreadsCatalogue). Still to do: hand-drawn icons per ability, and seals for the Laws |
+| THREADS | 72. Targeting interface | Partial | Partially implemented | Aim by facing or the mouse; moves target yourself, the person in front, a point on the ground, a direction, an area or a known place. Still to do: range and area previews |
+| THREADS | 73. Controlled output | Partial | Partially implemented | Flame Touch lights a candle without starting a wildfire; Earth Lift moves one stone. Still to do: adjustable intensity |
+| THREADS | 74. Active magical effects | Done | Functional | The HUD lists every status on you with the seconds left; the magic page shows them in two colours (helpful, harmful) |
 | | **VOLUME XIX — GRAPHICS, ANIMATIONS AND SOUND** | | | |
-| THREADS | 75. Preserve the original visual direction | Partial | Partially implemented | Cooking, campfires, spoilage, preserves, brewing, meal buffs |
-| THREADS | 76. Distinct magical visual identity | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 77. Character animations | Open | Designed |  |
-| THREADS | 78. Environmental lighting | Partial | Partially implemented | Day/night lighting, lamps, fires, moon |
-| THREADS | 79. Magical sound | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 80. Rare magic should look impressive | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 75. Preserve the original visual direction | Done | Functional | Same low-resolution art and palette |
+| THREADS | 76. Distinct magical visual identity | Partial | Partially implemented | Each thread has its colour in particles, icons and forms |
+| THREADS | 77. Character animations | Partial | Partially implemented | A cast animation for every move; wolf and bear forms drawn as beasts |
+| THREADS | 78. Environmental lighting | Partial | Partially implemented | Illuminate casts a real light pool at night; creatures revealed by the Life Survey glow faintly to you |
+| THREADS | 79. Magical sound | Partial | Partially implemented | Each thread's moves use a fitting sound from the game's set |
+| THREADS | 80. Rare magic should look impressive | Partial | Partially implemented | Great moves shake the screen and flash |
 | | **VOLUME XX — MAGICAL HISTORY, KNOWLEDGE AND REPUTATION** | | | |
-| THREADS | 81. Personal magical history | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 82. Famous magical individuals | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 83. Concealed abilities | Open | Designed |  |
-| THREADS | 84. Magic discoveries and legends | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 85. Magical institutions | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 81. Personal magical history | Open | Designed |  |
+| THREADS | 82. Famous magical individuals | Open | Designed |  |
+| THREADS | 83. Concealed abilities | Partial | Partially implemented | The Awakening holder may know and hide what they have; Fade, Transparency and Minor Transformation hide you |
+| THREADS | 84. Magic discoveries and legends | Partial | Partially implemented | Word of the Awakening holder reaches the valley if they wake enough gifts, and their death is news |
+| THREADS | 85. Magical institutions | Open | Designed |  |
 | | **VOLUME XXI — COMPLETE SIN MAGIC ADMINISTRATION** | | | |
-| THREADS | 86. Magic catalogue | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 87. Grant magical powers | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 88. Unique Awakening registry | Open | Designed |  |
-| THREADS | 89. Legendary Law controls | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| THREADS | 90. Magic ESP | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 91. Energy administration | Partial | Partially implemented | SIN console with player, NPC, item, world, weather, time, history, save, crime and ecology commands |
-| THREADS | 92. Magic decision debugging | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
+| THREADS | 86. Magic catalogue | Done | Functional | /powers lists the 69 by thread, or one power's three moves in full |
+| THREADS | 87. Grant magical powers | Done | Functional | /grant gives anyone a power at a stage; the Awakening only by /awakening make |
+| THREADS | 88. Unique Awakening registry | Done | Functional | /awakening shows the registry: the natural holder (who, where, living or not, how they use it, gifts woken) and any the keeper made |
+| THREADS | 89. Legendary Law controls | Open | Designed |  |
+| THREADS | 90. Magic ESP | Partial | Partially implemented | /power shows anyone's whole magical profile, hidden parts included; /threads and /magic users count and list the valley's magic |
+| THREADS | 91. Energy administration | Partial | Partially implemented | /player mana and /power |
+| THREADS | 92. Magic decision debugging | Open | Designed |  |
 | | **VOLUME XXII — TECHNICAL IMPLEMENTATION REQUIREMENTS** | | | |
-| THREADS | 93. Shared power definitions | Open | Designed |  |
-| THREADS | 94. Shared move definitions | Open | Designed |  |
-| THREADS | 95. Validated magic actions | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 96. Atomic resource transactions | Open | Designed |  |
-| THREADS | 97. Persistent status effects | Open | Designed |  |
-| THREADS | 98. Effect stacking | Open | Designed |  |
-| THREADS | 99. Reflection and absorption loops | Open | Designed |  |
-| THREADS | 100. Environment persistence | Open | Designed |  |
-| THREADS | 101. Information integrity | Open | Designed |  |
-| THREADS | 102. Local and distant magic simulation | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 103. Save compatibility | Partial | Partially implemented | Three slots, versioned JSON, atomic writes, backup recovery |
+| THREADS | 93. Shared power definitions | Done | Functional | One catalogue of powers (threads_cat.go) used by everything |
+| THREADS | 94. Shared move definitions | Done | Functional | One move definition per move, with its effect, numbers, status and tags |
+| THREADS | 95. Validated magic actions | Done | Functional | Every cast is checked: woken, known, stage, recovery, reserve, silence and null fields, the ring, a born life's knowledge |
+| THREADS | 96. Atomic resource transactions | Done | Functional | The reserve is taken only when the effect actually happened |
+| THREADS | 97. Persistent status effects | Done | Tested | Statuses on you and on villagers are saved and loaded (TestThreadsSurviveASave) |
+| THREADS | 98. Effect stacking | Partial | Partially implemented | The same status refreshes to the longer and stronger; different ones combine |
+| THREADS | 99. Reflection and absorption loops | Done | Tested | A reversal or counter is never itself reversed or countered (TestWardsReversalsAndSkin) |
+| THREADS | 100. Environment persistence | Partial | Partially implemented | Fire, ice and burnt ground persist by the world's own rules; magical weather returns to the season's |
+| THREADS | 101. Information integrity | Partial | Partially implemented | You see only what you have found; SIN sees everything |
+| THREADS | 102. Local and distant magic simulation | Partial | Partially implemented | The Awakening holder's life abroad is lived a day at a time with the realm |
+| THREADS | 103. Save compatibility | Done | Functional | Older saves load: the threads are settled once, older lives keep their first spells as their thread's first power |
 | THREADS | 104. Rewind compatibility | Open | Designed |  |
 | | **VOLUME XXIII — MANDATORY FUNCTIONAL VALIDATION** | | | |
-| THREADS | 105. Complete catalogue verification | Open | Designed |  |
-| THREADS | 106. Individual move tests | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| THREADS | 107. Real player functionality | Open | Designed |  |
-| THREADS | 108. Real NPC functionality | Partial | Partially implemented | NPC simulation: needs, schedules, utility AI, work loops, conversations, memories, goals |
-| THREADS | 109. Conversation magic test | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 110. Truthsense test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
-| THREADS | 111. Awakening uniqueness test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
-| THREADS | 112. Legendary Law exclusivity test | Partial | Partially implemented | Theft, trespass, assault, vandalism, notoriety, fines, jail, investigations, cases, bounties; no organised crime yet |
-| THREADS | 113. Magical rarity testing | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 114. Long-term magical stability | Partial | Partially implemented | Innate magic: 6 affinities with environmental effects and mastery |
-| THREADS | 115. Ordinary village experience test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
-| THREADS | 116. Academy experience test | Partial | Partially implemented | Acceptance tests in TEST_REPORT.md |
-| THREADS | 117. Magical economy test | Partial | Partially implemented | Businesses with books, rise and fail, market day, caravan, own stall, dynamic prices |
-| THREADS | 118. Combat fairness test | Partial | Partially implemented | Real-time melee with combos, parry, weapons, sparring, brawls |
-| THREADS | 119. Strict medieval setting validation | Open | Designed |  |
-| THREADS | 120. Performance validation | Open | Designed |  |
-| THREADS | 121. Actual development evidence | Open | Designed |  |
+| THREADS | 105. Complete catalogue verification | Done | Tested | TestSevenThreadsCatalogue: 69 powers, 207 distinct moves, one unique power, icons all different, nothing chooses the Awakening |
+| THREADS | 106. Individual move tests | Done | Tested | TestEveryMoveCasts casts all 207; specific tests for fire, water and growth, wards, statuses, weather, blink, forms, memory, detection and dispelling |
+| THREADS | 107. Real player functionality | Done | Functional | The player casts every move through the real keys and hotbar path |
+| THREADS | 108. Real NPC functionality | Partial | Partially implemented | Villagers use their power on a wolf that comes for them and on the crops they tend (TestVillagersUseTheirPowers); Mira's assessment uses hers; asked, they really cast |
+| THREADS | 109. Conversation magic test | Done | Tested | Asking whether someone has magic, asking for healing, a favour owed and squared, a refusal, and a request in your own words (TestAskingForMagic, TestAskingForMagicInYourOwnWords) |
+| THREADS | 110. Truthsense test | Done | Tested | Lie Sense and Clear Discernment work through the valley's truthsense: while they last, every statement is read as the gift reads it, at no further cost; a culprit's own story is a lie and a wrongly blamed story a mistake (TestLieSense) |
+| THREADS | 111. Awakening uniqueness test | Done | Tested | One natural holder, kept through save and load, not replaced on death, not grantable, only made by SIN (TestAwakeningRegistryHolds) |
+| THREADS | 112. Legendary Law exclusivity test | Open | Designed |  |
+| THREADS | 113. Magical rarity testing | Done | Tested | TestMagicIsRare over eight worlds |
+| THREADS | 114. Long-term magical stability | Open | Designed |  |
+| THREADS | 115. Ordinary village experience test | Partial | Partially implemented | In most worlds the only magic in the valley is Mira's |
+| THREADS | 116. Academy experience test | Open | Designed |  |
+| THREADS | 117. Magical economy test | Open | Designed |  |
+| THREADS | 118. Combat fairness test | Open | Designed |  |
+| THREADS | 119. Strict medieval setting validation | Done | Tested | TestStaysMedieval covers the new texts |
+| THREADS | 120. Performance validation | Partial | Partially implemented | Statuses are a small map per person, ticked in a fixed order |
+| THREADS | 121. Actual development evidence | Partial | Partially implemented | Tests and the requirement notes above |
 
 ## HUMAN: The Human Experience (individual simulation, emotion, memory, knowledge, conversation, persuasion, family, play)
 
@@ -4536,7 +4536,7 @@ By level: Designed 2085, Partially implemented 1598, Functional 185, Tested 338.
 | LIFE | 59. Tournament social life | Done | Tested | Entrants practise together and pass techniques on, eat together at the Kettle on the eve, lodge together there if from away, talk about the opposition, and become friends or rivals; a travelling fighter you get on with plans the road out with you and travels with you (TestPlanJourneyTogether) |
 | | **VOLUME VII — COMPLETE CHARACTER CREATION AND CHILDHOOD** | | | |
 | LIFE | 60. Starting circumstances | Done | Tested | Character creation offers a newborn start (born to a real household, the first years chosen as remembered moments that shape the child, play from about four), a child of a village family, a village youth, an adult, one of the existing villagers, a custom character and Randomise across them all; what you may do follows your age (TestChildhoodStart, TestChildDays, TestGrowingUp, TestBecomeAVillager, TestNewbornFirstYears) |
-| LIFE | 61. Birth circumstances | Partial | Partially implemented | Choose to be born into a farming or fishing family, the smith's, the innkeeper's, a woodcutter's by the forest, a Warden's, or to be taken in as a foundling; always one of the valley's real households of that kind (TestBirthFamilies). Royal, underground, caravan, island and city births would need places that can be walked, and only the valley can |
+| LIFE | 61. Birth circumstances | Done | Tested | Superseded by BIRTH: an ordinary life is born to whichever of the valley's real households is expecting, picked fairly from the world's own pregnancies, never chosen. Farming, fishing, smithing, innkeeping and Warden families all occur that way, and their trade shapes the childhood (helping at work, outings). Choosing a family stays a SIN power through the hand-made person (TestBornIntoTheWorld, TestHelpingAtWork) |
 | LIFE | 62. Childhood gameplay | Done | Tested | Play with other children, lessons at the Archive, chores and meals with your family, hobbies that add up, friends, exploring the village, and journeys with a parent who pays and comes along (TestChildhoodStart, TestChildDays, TestGrowingUp, TestBecomeAVillager, TestChildTravelsWithAParent) |
 | LIFE | 63. Growing independence | Done | Tested | Capabilities come gradually: steel weapons at twelve (ten for a strong child), ale, a rented room, the Wardens and the Bouts at sixteen, property once grown, courting at eighteen; a child's look changes when they come of age (TestChildhoodStart, TestChildDays, TestGrowingUp, TestBecomeAVillager) |
 | LIFE | 64. Family ambitions | Done | Tested | Parents' hopes and ways of bringing up children; real spending on books, sword teachers and Mira's lessons, for villagers' children and for you; children (you included) form their own ambitions and may choose against their parents' hopes (TestParentsHopesAndChildrensLeanings, TestGrowingUp) |

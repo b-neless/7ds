@@ -1,0 +1,704 @@
+package game
+
+import (
+	"encoding/json"
+	"strings"
+	"testing"
+
+	e "github.com/b-neless/7ds/engine"
+)
+
+// A place set up for magic: the player on open grass with someone, a
+// rabbit, a crop, a candle and water near.
+func threadsWorld(t *testing.T) (*World, *Actor) {
+	t.Helper()
+	w := newTestWorld(t)
+	p := w.Player
+	w.Survival = 0
+	x, y := tileCenter(40, 52)
+	w.Teleport(p, w.Over, x, y)
+	p.Dir = DirRight
+	p.AimX, p.AimY = 1, 0
+	return w, p
+}
+
+// grantFull: a power with all three moves in reach and a full reserve.
+func grantFull(t *testing.T, w *World, a *Actor, id int) *PowerDef {
+	t.Helper()
+	pw := powerByID[id]
+	if pw == nil {
+		t.Fatalf("no power %d", id)
+	}
+	if id == 147 {
+		if _, err := w.makeAwakener(a); err != nil {
+			t.Fatal(err)
+		}
+	} else if _, err := w.grantPower(a, pw, 3); err != nil {
+		t.Fatal(err)
+	}
+	if a.P != nil {
+		a.P.Mastery = 90
+		a.P.Gift = giftStrong
+	}
+	a.MaxMP, a.MP = 500, 500
+	return pw
+}
+
+func TestSevenThreadsCatalogue(t *testing.T) {
+	if NumAff != 7 || AffNames[AffUnthread] != "Unthread" || AffNames[AffEmber] != "Flame" || AffNames[AffGale] != "Wind" || AffNames[AffSpark] != "Lightning" {
+		t.Fatalf("the seven threads: %v", AffNames)
+	}
+	if len(Powers) != 69 {
+		t.Fatalf("%d powers, want 69", len(Powers))
+	}
+	ids := map[int]bool{}
+	names := map[string]bool{}
+	unique := 0
+	for _, p := range Powers {
+		if ids[p.ID] {
+			t.Fatalf("power %d twice", p.ID)
+		}
+		ids[p.ID] = true
+		if p.Tier == 0 {
+			unique++
+		}
+		if len(p.Aff) == 0 {
+			t.Fatalf("%s has no thread", p.Name)
+		}
+		seen := map[string]bool{}
+		for i, mv := range p.Moves {
+			if mv.Name == "" || mv.Desc == "" || mv.Kit == "" || mv.Cost <= 0 && mv.Kit != "legacy" {
+				t.Fatalf("%s move %d is incomplete: %+v", p.Name, i, mv)
+			}
+			if names[p.Name+"/"+mv.Name] {
+				t.Fatalf("%s has %s twice", p.Name, mv.Name)
+			}
+			names[p.Name+"/"+mv.Name] = true
+			sig := mv.Kit + "/" + mv.St
+			if seen[sig] && mv.A == p.Moves[0].A {
+				t.Fatalf("%s: two moves are the same effect (%s)", p.Name, sig)
+			}
+			seen[sig] = true
+		}
+	}
+	if unique != 1 || powerByID[147].Name != "Awakening" {
+		t.Fatalf("the Awakening should be the one unique power (%d unique)", unique)
+	}
+	// nothing ever chooses the Awakening for someone
+	for af := Affinity(0); af < NumAff; af++ {
+		for i := 0; i < 400; i++ {
+			if id := choosePower(af, string(rune('a'+i%26))+itoa(i)); id == 147 {
+				t.Fatal("a gift woke as the Awakening")
+			}
+		}
+	}
+	if n := iconsShared(); n > 0 {
+		t.Fatalf("%d moves share their icon with another", n)
+	}
+}
+
+// Every one of the 207 moves can be cast, and does what it does: none is
+// a placeholder.
+func TestEveryMoveCasts(t *testing.T) {
+	for _, pw := range sortedPowers() {
+		for k := 1; k <= 3; k++ {
+			w, p := threadsWorld(t)
+			grantFull(t, w, p, pw.ID)
+			// someone, something and somewhere to cast at
+			if mara := w.ByName["Marta Hollis"]; mara != nil {
+				w.Teleport(mara, w.Over, p.X+TS*1.2, p.Y)
+			}
+			w.SpawnWild(w.Over, p.X+TS*2, p.Y+TS, WildRabbit)
+			c := w.put(w.Over, OCrop, int(p.X)/TS, int(p.Y)/TS+1, 0, 0, cropArt(1, 0))
+			c.Var = 1
+			w.put(w.Over, OCandle, int(p.X)/TS+1, int(p.Y)/TS-1, 0, 0, nil)
+			p.Inv.Add(IEmptyFlask, 2)
+			p.Inv.Add(IShard, 1)
+			p.P.Weapon = ISword
+			p.Inv.Add(ISword, 1)
+			mp := p.MP
+			msg := w.CastMove(p, k, 1, 0)
+			if strings.Contains(msg, "hasn't been worked out") || strings.Contains(msg, "You have no power to call on") {
+				t.Fatalf("%s %s: %q", pw.Name, pw.Moves[k-1].Name, msg)
+			}
+			if p.MP >= mp && !acceptableRefusal(msg) {
+				t.Fatalf("%s %s cast nothing: %q", pw.Name, pw.Moves[k-1].Name, msg)
+			}
+			for i := 0; i < 30; i++ {
+				w.Step(tick)
+			}
+		}
+	}
+}
+
+// refusals a move gives when the world in front of it lacks what it needs
+func acceptableRefusal(msg string) bool {
+	for _, s := range []string{"no sun", "nowhere clear", "don't know anywhere", "nothing loose", "no one there", "nothing within reach", "no creatures", "nothing to mark", "nothing of yours", "There's no sky", "no one beside", "already awake", "There's nothing in", "no one to draw", "not in danger", "Nothing of yours", "no one there to", "no beaten foe"} {
+		if strings.Contains(msg, s) {
+			return true
+		}
+	}
+	return false
+}
+
+func TestFlameTouchLightsACandleNotTheGrass(t *testing.T) {
+	w, p := threadsWorld(t)
+	grantFull(t, w, p, 1)
+	tx, ty := int(p.X)/TS+1, int(p.Y)/TS
+	cand := w.put(w.Over, OCandle, tx, ty, 0, 0, nil)
+	fires := len(w.Fires)
+	msg := w.CastMove(p, 1, 1, 0)
+	if !cand.Lit {
+		t.Fatalf("the candle didn't catch: %q", msg)
+	}
+	if len(w.Fires) != fires {
+		t.Fatal("Flame Touch set the grass going")
+	}
+	if !p.hasFx("warmth") {
+		t.Fatal("no warmth from a held flame")
+	}
+}
+
+func TestWaterAndGrowth(t *testing.T) {
+	w, p := threadsWorld(t)
+	grantFull(t, w, p, 9) // Ocean
+	p.Inv.Add(IEmptyFlask, 2)
+	c := w.put(w.Over, OCrop, int(p.X)/TS, int(p.Y)/TS+1, 0, 0, cropArt(1, 0))
+	c.Var = 1
+	w.CastMove(p, 1, 1, 0)
+	if p.Inv.Count(IWater) < 2 || !c.Lit {
+		t.Fatalf("Water Bend: %d water, crop watered %v", p.Inv.Count(IWater), c.Lit)
+	}
+	// a grower
+	var grow *PowerDef
+	for _, pw := range sortedPowers() {
+		if pw.Moves[1].Kit == "grow" && pw.Moves[1].A >= 1 {
+			grow = pw
+			break
+		}
+	}
+	if grow == nil {
+		t.Fatal("no power grows crops")
+	}
+	grantFull(t, w, p, grow.ID)
+	before := c.Stage
+	w.CastMove(p, 2, 1, 0)
+	if c.Stage <= before {
+		t.Fatalf("%s didn't bring the crop on (stage %d)", grow.Moves[1].Name, c.Stage)
+	}
+}
+
+func TestWardsReversalsAndSkin(t *testing.T) {
+	w, p := threadsWorld(t)
+	foe := w.ByName["Kael Dunmore"]
+	w.Teleport(foe, w.Over, p.X+20, p.Y)
+	hp := p.HP
+	w.addFx(p, "aegis_phys", 5, 1, p)
+	w.Damage(foe, p, 20, 1, 0, 0, false)
+	if p.HP != hp {
+		t.Fatal("the ward let a blow through")
+	}
+	delete(p.Fx, "aegis_phys")
+	w.addFx(p, "skin", 5, 0.5, p)
+	w.Damage(foe, p, 20, 1, 0, 0, false)
+	took := hp - p.HP
+	if took <= 0 || took >= 20 {
+		t.Fatalf("stone skin: took %.1f of 20", took)
+	}
+	delete(p.Fx, "skin")
+	// a reversal sends magic back
+	fhp := foe.HP
+	w.addFx(p, "reflect", 3, 1, p)
+	p.Iframe = 0
+	w.Damage(foe, p, 15, 1, 0, 0, true)
+	if foe.HP >= fhp {
+		t.Fatal("the reversal didn't send it back")
+	}
+	if p.hasFx("reflect") {
+		t.Fatal("a reversal answers one blow")
+	}
+	// two counters don't answer each other forever
+	w.addFx(p, "counter", 3, 1, p)
+	w.addFx(foe, "counter", 3, 1, foe)
+	p.Iframe, foe.Iframe = 0, 0
+	w.Damage(foe, p, 5, 1, 0, 0, false)
+}
+
+func TestStatusesChangeHowPeopleMove(t *testing.T) {
+	w, p := threadsWorld(t)
+	if fxSpeed(p) != 1 {
+		t.Fatal("speed changed with no magic")
+	}
+	w.addFx(p, "haste", 5, 0.5, p)
+	if fxSpeed(p) <= 1.4 {
+		t.Fatal("haste")
+	}
+	w.addFx(p, "root", 5, 1, p)
+	if fxSpeed(p) > 0.2 {
+		t.Fatal("rooted, and still walking")
+	}
+	// statuses run out
+	for i := 0; i < 60*6; i++ {
+		w.Step(tick)
+	}
+	if p.hasFx("haste") || p.hasFx("root") {
+		t.Fatal("statuses didn't run out")
+	}
+	// poison works a second at a time and can't touch the warded
+	n := w.ByName["Marta Hollis"]
+	hp := n.HP
+	w.addFx(n, "poison", 3, 2, p)
+	for i := 0; i < 60*4; i++ {
+		w.Step(tick)
+	}
+	if n.HP >= hp {
+		t.Fatal("poison did nothing")
+	}
+}
+
+func TestWeatherMagicFades(t *testing.T) {
+	w, p := threadsWorld(t)
+	grantFull(t, w, p, 11) // Calamity
+	w.Weather.Kind, w.Weather.Rain, w.Weather.Forced = WClear, 0, false
+	if msg := w.CastMove(p, 1, 1, 0); !strings.Contains(msg, "rain") {
+		t.Fatalf("Cloud Calling: %q", msg)
+	}
+	if w.Weather.Kind != WRain || !w.Weather.Forced {
+		t.Fatal("no rain called")
+	}
+	for i := 0; i < 125; i++ {
+		w.magicSkyTick(1)
+	}
+	if w.Weather.Forced {
+		t.Fatal("the sky never went its own way again")
+	}
+}
+
+func TestBlinkPassageAndForms(t *testing.T) {
+	w, p := threadsWorld(t)
+	grantFull(t, w, p, 113) // Teleportation
+	x0 := p.X
+	w.CastMove(p, 1, 1, 0)
+	if p.X-x0 < 2*TS {
+		t.Fatalf("Blink moved %.0f", p.X-x0)
+	}
+	// Passage: home (the player rents at the Kettle in a new world: with
+	// nowhere known, it refuses)
+	msg := w.CastMove(p, 2, 1, 0)
+	if !strings.Contains(msg, "folds") && !strings.Contains(msg, "don't know anywhere") {
+		t.Fatalf("Passage: %q", msg)
+	}
+	// Beast Form: drawn as a wolf, wordless
+	var shift *PowerDef
+	for _, pw := range sortedPowers() {
+		if pw.Moves[1].Kit == "transform" {
+			shift = pw
+		}
+	}
+	grantFull(t, w, p, shift.ID)
+	w.CastMove(p, 2, 1, 0)
+	if formOf(p) != "wolf" {
+		t.Fatalf("form %q", formOf(p))
+	}
+	g := &Game{W: w}
+	opts := g.talkOptions(w.ByName["Marta Hollis"])
+	if len(opts) == 0 || opts[0].label != "Growl" {
+		t.Fatal("a wolf talks")
+	}
+	for i := 0; i < 61*60; i++ {
+		w.Step(tick)
+	}
+	if formOf(p) != "" {
+		t.Fatal("the form never ended")
+	}
+}
+
+func TestMemoryVeilAndRestoration(t *testing.T) {
+	w, p := threadsWorld(t)
+	n := w.ByName["Marta Hollis"]
+	w.Teleport(n, w.Over, p.X+TS, p.Y)
+	n.NPC.Remember(w, MemTheft, p.ID, 0.5, "took my purse")
+	var mem *PowerDef
+	for _, pw := range sortedPowers() {
+		if pw.Moves[0].St == "forget1" {
+			mem = pw
+		}
+	}
+	grantFull(t, w, p, mem.ID)
+	w.CastMove(p, 1, 1, 0)
+	for _, m := range n.NPC.Mem {
+		if m.Kind == MemTheft && m.Who == p.ID {
+			t.Fatal("the memory's still there")
+		}
+	}
+	if len(n.NPC.Forgot) == 0 {
+		t.Fatal("a veiled memory is lost, not kept")
+	}
+	w.CastMove(p, 3, 1, 0)
+	found := false
+	for _, m := range n.NPC.Mem {
+		found = found || m.Kind == MemTheft && m.Who == p.ID
+	}
+	if !found {
+		t.Fatal("Deep Restoration didn't bring it back")
+	}
+}
+
+func TestLifeSenseAndDispel(t *testing.T) {
+	w, p := threadsWorld(t)
+	grantFull(t, w, p, 148)
+	w.SpawnWild(w.Over, p.X+TS*3, p.Y, WildRabbit)
+	msg := w.CastMove(p, 2, 1, 0)
+	if !strings.Contains(msg, "rabbit") || !strings.Contains(msg, "east") {
+		t.Fatalf("Living Trace: %q", msg)
+	}
+	w.addFx(p, "haste", 30, 0.3, p)
+	grantFull(t, w, p, 91)
+	w.CastMove(p, 1, 1, 0)
+	if p.hasFx("haste") {
+		t.Fatal("Dispel Touch left the magic on you")
+	}
+}
+
+func TestLieSense(t *testing.T) {
+	w, p := threadsWorld(t)
+	thief := w.ByName["Marta Hollis"]
+	ev := w.NewEvent(EvTheft, thief, nil, "the square", 0.5, true)
+	if s := w.truthSense(ev, thief); s != "" {
+		t.Fatal("you feel lies without the power")
+	}
+	w.addFx(p, "truth", 60, 1, p)
+	if s := w.truthSense(ev, thief); !strings.Contains(s, "lie") {
+		t.Fatalf("a culprit's own story: %q", s)
+	}
+	// in conversation, the same lie is felt through the truthsense notes,
+	// at no cost while the move lasts
+	w.storyClaim(ev, thief)
+	mp := p.MP
+	if s := w.senseClaim(thief); !strings.Contains(s, "rang false") && !strings.Contains(s, "lie") {
+		// the gift's chance of feeling it is part of its nature; the power
+		// at Lie Sense's strength feels it more often than not
+		w.storyClaim(ev, thief)
+		if s2 := w.senseClaim(thief); !strings.Contains(s2, "false") {
+			t.Logf("not felt twice running: %q %q", s, s2)
+		}
+	}
+	if p.MP != mp {
+		t.Fatal("Lie Sense charged for each statement")
+	}
+}
+
+// The first spells keep working as they did, on the second and third keys,
+// for a life made by hand.
+func TestFirstSpellsKeepTheirKeys(t *testing.T) {
+	w, p := threadsWorld(t)
+	p.P.Gift, p.P.Aff, p.P.Power = giftStrong, AffEmber, 0
+	p.MaxMP, p.MP = 100, 100
+	if pw := w.powerOf(p); pw == nil || pw.ID != 1 {
+		t.Fatalf("a made life of Flame has Blaze, not %v", pw)
+	}
+	projs := len(w.Projs)
+	w.CastMove(p, 2, 1, 0)
+	if len(w.Projs) != projs+1 || w.Projs[len(w.Projs)-1].Kind != 0 {
+		t.Fatal("Move II of Blaze isn't the firebolt it was")
+	}
+	if p.Cb.MoveCD[1] <= 0 {
+		t.Fatal("no recovery after a cast")
+	}
+	// born lives have their own power, fixed from birth
+	q := &Actor{ID: 9999, P: NewPlayerData()}
+	q.P.Gift, q.P.Aff, q.P.BornAt = giftModest, AffFrost, 1
+	w.ensurePower(q)
+	a1 := q.P.Power
+	q.P.Power = 0
+	w.ensurePower(q)
+	if q.P.Power != a1 || powerByID[a1] == nil {
+		t.Fatal("a born life's power isn't fixed")
+	}
+}
+
+func TestMovesOnTheHotbar(t *testing.T) {
+	w, p := threadsWorld(t)
+	grantFull(t, w, p, 1)
+	g := &Game{W: w, In: &e.Input{}}
+	p.P.Hotbar[4] = moveHot(1)
+	cand := w.put(w.Over, OCandle, int(p.X)/TS+1, int(p.Y)/TS, 0, 0, nil)
+	g.selectHot(4, true)
+	if !cand.Lit {
+		t.Fatal("the hotbar didn't cast Flame Touch")
+	}
+}
+
+// Magic is rare: most of the valley can't work it, Mira can, and one
+// person in the whole world holds the Awakening.
+func TestMagicIsRare(t *testing.T) {
+	adults, awake := 0, 0
+	for s := uint64(1); s <= 8; s++ {
+		w := GenerateWorld(s)
+		w.SpawnRoster()
+		a, aw, _, _ := w.threadsCensus()
+		adults += a
+		awake += aw - 1 // Mira
+		m := w.ByName["Mira Venn"].NPC.Magic
+		if !m.Awake || m.Power != 49 {
+			t.Fatalf("seed %d: Mira hasn't her Discrimination", s)
+		}
+		if w.Threads == nil || w.Threads.Holder == nil || len(w.awakeningHolders()) != 1 {
+			t.Fatalf("seed %d: one Awakening holder, not %d", s, len(w.awakeningHolders()))
+		}
+		for _, x := range w.Actors {
+			if x.NPC != nil && x.NPC.Magic.Power == 147 && w.Threads.Holder.ID != x.ID {
+				t.Fatal("a second holder in the valley")
+			}
+		}
+	}
+	if pct := float64(awake) / float64(adults) * 100; pct > 2 {
+		t.Fatalf("%.1f%% of grown people awake: magic isn't rare", pct)
+	}
+}
+
+func TestAwakeningRegistryHolds(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	h := w.Threads.Holder
+	name := h.Name
+	// a save keeps the registry; loading never makes another
+	sd, err := g.buildSave()
+	if err != nil {
+		t.Fatal(err)
+	}
+	b, _ := json.Marshal(sd)
+	var back SaveData
+	if err := json.Unmarshal(b, &back); err != nil {
+		t.Fatal(err)
+	}
+	if err := g.loadSave(&back); err != nil {
+		t.Fatal(err)
+	}
+	w = g.W
+	p := w.Player
+	h = w.Threads.Holder
+	if h.Name != name || len(w.Threads.Made) != 0 || len(w.awakeningHolders()) != 1 {
+		t.Fatal("loading lost the holder, or made another")
+	}
+	x, y := tileCenter(40, 52)
+	w.Teleport(p, w.Over, x, y)
+	p.Dir, p.AimX, p.AimY = DirRight, 1, 0
+	// the keeper can't grant it as a power, only make a holder
+	if _, err := w.grantPower(p, powerByID[147], 3); err == nil {
+		t.Fatal("granted the Awakening")
+	}
+	// when the holder dies, nobody has it: nothing replaces them
+	if h.ID == 0 {
+		for d := w.dayIndex(); d <= h.Dies+1; d += 1 {
+			w.threadsRealmDay(d)
+		}
+	} else {
+		w.KillActor(w.actorByID(h.ID), "old age", nil)
+	}
+	if h.Died == 0 || len(w.awakeningHolders()) != 0 {
+		t.Fatal("the holder didn't die, or was replaced")
+	}
+	if _, err := w.makeAwakener(p); err != nil {
+		t.Fatal(err)
+	}
+	if len(w.awakeningHolders()) != 1 || !w.Threads.Made[0].Made || p.P.Power != 147 {
+		t.Fatal("the keeper's holder")
+	}
+	// the Awakening wakes a sleeping gift, as the person's own power
+	n := w.ByName["Marta Hollis"]
+	w.Teleport(n, w.Over, p.X+TS, p.Y)
+	n.NPC.Magic.Affinity, n.NPC.Magic.Potential, n.NPC.Magic.Awake = int(AffFrost), 0.6, false
+	p.MaxMP, p.MP, p.P.Mastery = 300, 300, 90
+	w.CastMove(p, 2, 1, 0)
+	if !n.NPC.Magic.Awake || powerByID[n.NPC.Magic.Power] == nil || n.NPC.Magic.Power == 147 {
+		t.Fatal("Awaken didn't wake her gift as her own")
+	}
+}
+
+func TestThreadsSurviveASave(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	grantFull(t, w, p, 1)
+	w.addFx(p, "might", 30, 0.25, p)
+	n := w.ByName["Marta Hollis"]
+	w.addFx(n, "root", 20, 1, p)
+	mira := w.ByName["Mira Venn"].NPC.Magic
+	sd, err := g.buildSave()
+	if err != nil {
+		t.Fatal(err)
+	}
+	b, _ := json.Marshal(sd)
+	var back SaveData
+	if err := json.Unmarshal(b, &back); err != nil {
+		t.Fatal(err)
+	}
+	if err := g.loadSave(&back); err != nil {
+		t.Fatal(err)
+	}
+	w = g.W
+	p = w.Player
+	if !p.hasFx("might") || p.P.Power != 1 {
+		t.Fatal("your magic wasn't kept")
+	}
+	if !w.ByName["Marta Hollis"].hasFx("root") {
+		t.Fatal("the magic on someone else wasn't kept")
+	}
+	if m := w.ByName["Mira Venn"].NPC.Magic; m.Power != mira.Power || !m.Awake || m.Stage != mira.Stage {
+		t.Fatal("Mira's power wasn't kept")
+	}
+}
+
+// Villagers with a power use it: against a wolf that comes for them, and
+// on the crops they tend, at most once an hour (THREADS §39-47).
+func TestVillagersUseTheirPowers(t *testing.T) {
+	w, p := threadsWorld(t)
+	gil := w.ByName["Gil Barrow"]
+	grantFull(t, w, gil, 1) // Blaze, all three moves
+	x, y := tileCenter(44, 52)
+	w.Teleport(gil, w.Over, x, y)
+	gil.NPC.Act = nil
+	wolf := w.SpawnWolf(w.Over, x+TS*3, y, false, false, false)
+	wolf.Mon.Target, wolf.Mon.State = gil, MChase
+	hp, mp := wolf.HP, gil.MP
+	for i := 0; i < 60*6 && !wolf.KO && !wolf.Removed; i++ {
+		w.Step(tick)
+	}
+	if gil.MP >= mp || wolf.HP >= hp && !wolf.KO {
+		t.Fatalf("Gil didn't use his fire on the wolf (mp %.0f->%.0f, wolf %.0f->%.0f)", mp, gil.MP, hp, wolf.HP)
+	}
+	// a farmer with Ocean waters the rows, by day, and not every minute
+	w2, _ := threadsWorld(t)
+	gil = w2.ByName["Gil Barrow"]
+	grantFull(t, w2, gil, 9)
+	w2.Clock = float64(w2.Day())*1440 + 11*60
+	w2.Teleport(gil, w2.Over, x, y)
+	var rows []*Object
+	for i := 0; i < 4; i++ {
+		c := w2.put(w2.Over, OCrop, 44+i%2, 53+i/2, 0, 0, cropArt(1, 0))
+		c.Var = 1
+		rows = append(rows, c)
+	}
+	_ = p
+	used := 0
+	gil.NPC.magicUsed = -1e9
+	for i := 0; i < 60*30; i++ {
+		before := gil.MP
+		w2.npcMagic(gil, tick)
+		if gil.MP < before {
+			used++
+		}
+	}
+	wet := 0
+	for _, c := range rows {
+		if c.Lit {
+			wet++
+		}
+	}
+	if wet < 2 || used != 1 {
+		t.Fatalf("watered %d rows with %d casts in half an hour", wet, used)
+	}
+}
+
+// Asking a villager to use their power for you: they must be known to
+// have it; they charge, or do it as a favour you then owe; they can refuse.
+func TestAskingForMagic(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	gil := w.ByName["Gil Barrow"]
+	grantFull(t, w, gil, 109) // Healing Star
+	x, y := tileCenter(40, 52)
+	w.Teleport(p, w.Over, x, y)
+	w.Teleport(gil, w.Over, p.X+TS, p.Y)
+	gil.NPC.Act = nil
+	has := func(label string) *wheelOpt {
+		for i, o := range g.talkOptions(gil) {
+			if strings.HasPrefix(o.label, label) {
+				return &g.talkOptions(gil)[i]
+			}
+		}
+		return nil
+	}
+	if has("Ask them to use their magic") != nil {
+		t.Fatal("asked for magic you don't know they have")
+	}
+	r := gil.NPC.R(p.ID)
+	r.Fam, r.Trust, r.Aff = 40, 40, 20
+	ask := has("Ask whether they've any magic")
+	if ask == nil {
+		t.Fatal("can't ask a friend whether they've magic")
+	}
+	if reply := ask.fn(); !strings.Contains(reply, "Healing Star") || !w.knowsPowerOf(gil) {
+		t.Fatalf("he didn't tell: %q", reply)
+	}
+	// hurt, you ask him to see to it, and pay
+	p.HP = p.MaxHP * 0.4
+	p.Coins = 100
+	var heal *wheelOpt
+	for _, o := range w.magicServices(gil) {
+		if strings.HasPrefix(o.label, "See to your wounds (") {
+			o := o
+			heal = &o
+		}
+	}
+	if heal == nil {
+		t.Fatal("no healing offered")
+	}
+	hp := p.HP
+	reply := heal.fn()
+	if p.HP <= hp || p.Coins >= 100 {
+		t.Fatalf("not healed or not paid: %q (hp %.0f->%.0f, coins %d)", reply, hp, p.HP, p.Coins)
+	}
+	// as a favour, between friends, and then owed
+	r.Aff = 50
+	p.HP = p.MaxHP * 0.4
+	gil.Cb.MoveCD = [3]float64{}
+	for _, o := range w.magicServices(gil) {
+		if strings.HasSuffix(o.label, "as a favour") && strings.HasPrefix(o.label, "See to your wounds") {
+			o.fn()
+		}
+	}
+	if r.Owed != 1 {
+		t.Fatalf("a favour done, %d owed", r.Owed)
+	}
+	p.Inv.Add(IBread, 1)
+	w.GiveGift(gil, IBread)
+	if r.Owed != 0 {
+		t.Fatal("a gift didn't square it")
+	}
+	// someone who dislikes you won't
+	r.Aff = -10
+	gil.Cb.MoveCD = [3]float64{}
+	if reply := w.askService(gil, 1, 5, false, nil); !strings.Contains(reply, "No") && !strings.Contains(reply, "don't think") {
+		t.Fatalf("a man who dislikes you did it: %q", reply)
+	}
+	// seeing someone use their power is knowing it
+	mara := w.ByName["Marta Hollis"]
+	grantFull(t, w, mara, 1)
+	w.Teleport(mara, w.Over, p.X+2*TS, p.Y)
+	w.CastMove(mara, 1, 1, 0)
+	if !w.knowsPowerOf(mara) {
+		t.Fatal("you saw her use it and don't know")
+	}
+}
+
+func TestAskingForMagicInYourOwnWords(t *testing.T) {
+	w, p := threadsWorld(t)
+	gil := w.ByName["Gil Barrow"]
+	grantFull(t, w, gil, 109)
+	w.Teleport(gil, w.Over, p.X+TS, p.Y)
+	if _, act := w.Converse(gil, "Could you heal me with your magic?"); act == "#magic" {
+		t.Fatal("he took a request for magic he hasn't owned to")
+	}
+	r := gil.NPC.R(p.ID)
+	r.Fam, r.Trust, r.Aff = 40, 40, 30
+	if reply, _ := w.Converse(gil, "Do you have any magic?"); !strings.Contains(reply, "Healing Star") {
+		t.Fatalf("asked in your own words: %q", reply)
+	}
+	p.HP = p.MaxHP / 2
+	if _, act := w.Converse(gil, "Please heal me"); act != "#magic" {
+		t.Fatal("no services offered when asked in words")
+	}
+}

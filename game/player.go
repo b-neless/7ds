@@ -17,19 +17,26 @@ const (
 	AffStone
 	AffSpark
 	AffRadiance
+	AffUnthread // the seventh thread: magic that undoes, hides and folds (threads.go)
 	NumAff
 )
 
-var AffNames = [NumAff]string{"Ember", "Frost", "Gale", "Stone", "Spark", "Radiance"}
+// NumClassicAff: the six threads a person's affinity is drawn from when the
+// world is made (Unthread is rarer, and drawn on its own: life.go).
+const NumClassicAff = AffUnthread
+
+// The Seven Threads, by the names the realm uses for them.
+var AffNames = [NumAff]string{"Flame", "Frost", "Wind", "Stone", "Lightning", "Radiance", "Unthread"}
 var AffBlurb = [NumAff]string{
-	"Firebolts that set grass alight; later, a ring of flame.",
-	"Ice shards that slow foes and freeze rivers into bridges.",
-	"Gusts that hurl enemies back and snuff fires; later, a wind-dash.",
-	"Spikes of earth; later, walls of stone you can raise at will.",
-	"Lightning that leaps between foes; later, a stunning field.",
-	"Lances of light that burn corruption; later, healing radiance.",
+	"Fire: kindling, warmth, the forge; in a fight, bolts that set grass alight.",
+	"Cold and ice: food kept, rivers bridged; in a fight, shards that slow.",
+	"Air: smoke cleared, sails filled; in a fight, gusts that hurl people back.",
+	"Earth and stone: digging, building, walls raised at will.",
+	"Lightning: signals in the dark; in a fight, bolts that leap between foes.",
+	"Light and life: lamps, healing, the sun's strength against corruption.",
+	"The thread that undoes: magic unmade, things hidden, distance folded.",
 }
-var AffColor = [NumAff]uint32{0xff7a30, 0x8ad8ff, 0xc8f0d0, 0xc8a070, 0xb0a0ff, 0xfff0a0}
+var AffColor = [NumAff]uint32{0xff7a30, 0x8ad8ff, 0xc8f0d0, 0xc8a070, 0xb0a0ff, 0xfff0a0, 0x9a88b8}
 
 var Backgrounds = []string{"Farmhand", "Squire", "Apprentice mage", "Street urchin", "Hunter"}
 var BackgroundBlurb = []string{
@@ -140,6 +147,11 @@ type PlayerData struct {
 	Dev                                             *Development           `json:",omitempty"` // coming on: practice, words, faces (lifestage.go)
 	MagicKnown                                      bool                   `json:",omitempty"` // whether you know your own gift (birth.go)
 	Potential                                       float64                `json:",omitempty"` // the hidden depth of a born life's gift
+	Power                                           int                    `json:",omitempty"` // your personal power (threads.go); 0: your thread's first
+	Enchant                                         *Enchant               `json:",omitempty"` // an enchantment on what you carry
+	ColdKept                                        int                    `json:",omitempty"` // food you carry kept cold until this day
+	Awakener                                        bool                   `json:",omitempty"` // you hold the Awakening (threads_npc.go)
+	KnownMagic                                      map[int]bool           `json:",omitempty"` // people you know have a power (threads_talk.go)
 	GuildOffer                                      string                 `json:",omitempty"` // a guild's place, offered for a contest won (guild_tourneys.go)
 	GuildOfferDay                                   int                    `json:",omitempty"`
 	WalkX, WalkY                                    float64                `json:",omitempty"`
@@ -367,7 +379,7 @@ func (w *World) Grow(a *Actor, stat string, amt float64, targetValor float64) {
 		before := masteryLevel(p.Mastery)
 		p.Mastery += amt
 		if after := masteryLevel(p.Mastery); after > before {
-			w.Toast(fmt.Sprintf("%s mastery rose to level %d! %s", AffNames[p.Aff], after, masteryUnlock(p.Aff, after)), AffColor[p.Aff])
+			w.Toast(fmt.Sprintf("%s mastery rose to level %d! %s", AffNames[p.Aff], after, w.masteryUnlockFor(a, after)), AffColor[p.Aff])
 			w.Sound("levelup", a)
 			w.Emit(a.Map, PStar, a.X, a.Y-16, 10, 24, AffColor[p.Aff])
 		}
@@ -1341,6 +1353,12 @@ func (w *World) updatePlayerStats(a *Actor, dt float64) {
 		}
 		if p.Race == Wyrmblood || p.Race == Wildkin {
 			drain *= 0.7
+		}
+		if f := a.fx("breath"); f != nil {
+			drain *= 1 - math.Min(1, f.Mag) // breath held long
+		}
+		if a.hasFx("waterform") || a.hasFx("gills") { // water breathed
+			drain = 0
 		}
 		a.St = math.Max(0, a.St-dt*drain)
 		if a.St <= 0 && w.Survival > 0 && !w.Admin.On(CheatGod) {

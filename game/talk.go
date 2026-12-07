@@ -25,6 +25,15 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	if bornInWorld(p) && !w.can(p, CapConverse) {
 		return append(o, g.littleTalk(npc)...) // words, not conversations, yet (infant_play.go)
 	}
+	if formOf(p) == "wolf" {
+		// Beast Form is wordless
+		add("Growl", func() string {
+			n.Emo.Fear = math.Min(1, n.Emo.Fear+0.2)
+			return pickStr(w, "*backs away slowly* Easy... easy now.", "*stares* That's no ordinary wolf.", "Get away! Shoo!")
+		})
+		add("Goodbye", nil)
+		return o
+	}
 	if npc.Sleeping {
 		add("Wake them up", func() string {
 			w.StandUp(npc)
@@ -709,6 +718,7 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 		}
 		return pickStr(w, "Please, I don't want trouble!", "Leave me alone!", "I'll scream!")
 	})
+	o = append(o, g.magicTalk(npc)...) // their magic, if you know of it (threads_talk.go)
 	add("Goodbye", nil)
 	return o
 }
@@ -774,6 +784,7 @@ func (w *World) rumour(npc *Actor) string {
 		n.lastTold = best.ID
 		t := w.eventText(best, npc)
 		w.noteRumour(best, t, firstName(npc.Name)+" told you")
+		t += w.truthSense(best, npc) // Lie Sense (threads_fx.go)
 		if best.Who == p.ID {
 			if best.Crime {
 				return "Folk say " + t + " ...That's you, isn't it?"
@@ -881,6 +892,9 @@ func (w *World) GiveGift(npc *Actor, id ItemID) string {
 	r := n.R(p.ID)
 	if !p.Inv.Take(id, 1) {
 		return ""
+	}
+	if r.Owed > 0 {
+		r.Owed-- // a favour made up for (threads_talk.go)
 	}
 	if msg, ok := w.returnedFromDead(npc, id); ok {
 		return msg

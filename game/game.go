@@ -445,6 +445,8 @@ func (w *World) Step(dt float64) {
 		w.schoolRun()
 		w.lessonTick()
 		w.helpTick()
+		w.magicSkyTick(1) // weather magic made fades (threads_fx.go)
+		w.npcMagicMinute()
 		w.hearingTick()
 		if int(w.Clock)%10 == 0 {
 			w.minderCheck()
@@ -497,6 +499,7 @@ func (w *World) Step(dt float64) {
 	w.followCarriers(dt)
 	w.updateMonsters(dt)
 	w.updateProjectiles(dt)
+	w.fxTick(dt) // what magic is doing to people (threads.go)
 	w.updateFires(dt)
 	w.updateParticles(dt)
 	w.liveBirdsStep(dt)
@@ -612,10 +615,11 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		return
 	}
 	// combat and casting first (not with your arms full)
-	if carryingLittle(a) && (in.Pressed(e.AAttack) || in.Pressed(e.ACast) || in.Pressed(e.ACast2) || in.Pressed(e.ABlock)) {
+	if carryingLittle(a) && (in.Pressed(e.AAttack) || in.Pressed(e.ACast) || in.Pressed(e.ACast2) || in.Pressed(e.ACast3) || in.Pressed(e.ABlock)) {
 		in.Consume(e.AAttack)
 		in.Consume(e.ACast)
 		in.Consume(e.ACast2)
+		in.Consume(e.ACast3)
 		in.Consume(e.ABlock)
 		w.Toast("Your arms are full. Set them down first (G).", 0xe0d0b0)
 	}
@@ -633,16 +637,16 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 			w.Toast(msg, 0xd0e0c0)
 		}
 	}
-	if in.Pressed(e.ACast) || in.Pressed(e.ACast2) {
-		sec := in.Pressed(e.ACast2)
-		ax, ay := a.AimX, a.AimY
-		if in.UsingMouse {
-			wx, wy := g.screenToWorld(in.MouseX, in.MouseY)
-			ax, ay = wx-a.X, wy+8-a.Y
+	if in.Pressed(e.ACast) || in.Pressed(e.ACast2) || in.Pressed(e.ACast3) {
+		// the three moves of your power (threads.go): N the first, Q the
+		// second, F the third
+		k := 2
+		if in.Pressed(e.ACast2) {
+			k = 3
+		} else if in.Pressed(e.ACast3) {
+			k = 1
 		}
-		if msg := w.Cast(a, sec, ax, ay); msg != "" {
-			w.Toast(msg, 0xb0c0ff)
-		}
+		g.castMoveAimed(k) // aimed by the mouse, or the way you face (magic_ui.go)
 	}
 	// movement
 	mx, my := in.MoveVector()
@@ -715,6 +719,9 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		}
 		if a.P.powerActive(Human) {
 			speed *= 1.3
+		}
+		if len(a.Fx) > 0 {
+			speed *= fxSpeed(a) // haste, roots, weight (threads.go)
 		}
 		if a.Riding != nil {
 			speed = a.Speed * w.mountPace(a, running) // the mount does the work
@@ -875,6 +882,8 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 			a.Hauling = nil
 			w.ShowObject(o)
 			w.Toast(w.PackUp(a, o), 0xe0e0e0)
+		} else if k := hotMove(a.P.Hotbar[a.P.HotSel]); k > 0 {
+			g.castMoveAimed(k)
 		} else {
 			g.UseItem(a.P.Hotbar[a.P.HotSel])
 		}
@@ -927,8 +936,12 @@ func (w *World) movePlayer(a *Actor, dx, dy float64) {
 	if a.P != nil && a.P.Race != Sylph {
 		// anyone can swim, slowly, if their hands are free
 		free := a.Hauling == nil && a.CarryingActor == nil
+		sky := a.hasFx("skywalk") // Skywalk: over water as on a floor
 		if a.Swimming {
 			dx, dy = dx*0.5, dy*0.5
+			if a.hasFx("waterform") {
+				dx, dy = dx*2.6, dy*2.6 // Ocean Form: as if born to it
+			}
 		}
 		hw := a.Size
 		ok := func(x, y float64) bool {
@@ -939,6 +952,9 @@ func (w *World) movePlayer(a *Actor, dx, dy float64) {
 					return false
 				}
 				if t.IsWater() {
+					if sky {
+						continue
+					}
 					if !free {
 						return false
 					}
@@ -954,7 +970,7 @@ func (w *World) movePlayer(a *Actor, dx, dy float64) {
 			}
 			return true
 		}
-		if a.Map.Indoor || a.Map.Under || (!w.waterNear(a, dx, dy) && !a.Swimming) {
+		if a.Map.Indoor || a.Map.Under || (!w.waterNear(a, dx, dy) && !a.Swimming && !sky) {
 			w.moveBy(a, dx, dy)
 		} else {
 			if ok(a.X+dx, a.Y) {
@@ -965,7 +981,7 @@ func (w *World) movePlayer(a *Actor, dx, dy float64) {
 			}
 		}
 		wasSwimming := a.Swimming
-		a.Swimming = a.Map.At(int(a.X)/TS, int(a.Y-2)/TS).IsWater()
+		a.Swimming = !sky && a.Map.At(int(a.X)/TS, int(a.Y-2)/TS).IsWater()
 		if a.Swimming && !wasSwimming {
 			w.Emit(a.Map, PSplash, a.X, a.Y, 0, 8, 0xc0e0ff)
 			w.Sound("splash", a)

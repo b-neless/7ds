@@ -110,6 +110,7 @@ func DefaultBindings() [e.NumActions][]int {
 	b[e.ABuild] = []int{'K'}
 	b[e.AJump] = []int{'Y'}
 	b[e.ATime] = []int{'O'}
+	b[e.ACast3] = []int{'N'}
 	return b
 }
 

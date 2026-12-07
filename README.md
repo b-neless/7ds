@@ -31,7 +31,7 @@ Saves, settings, screenshots and crash logs go to `%APPDATA%\Everwoven\`. Saves 
 | Dodge roll | Space | B |
 | Jump (with Run: a running jump) · jump down from a tree | Y | — |
 | Block (tap for parry) | L / right click | LB |
-| Cast spell / secondary | Q / F | Y / RB |
+| Magic: your power's Move I / II / III (or put any on the hotbar) | N / Q / F | — / Y / RB |
 | Insight (read Valor) | V (hold) | Right trigger |
 | Grip, carry, set down (props, people, a small animal or child in your arms) | G | RB + A |
 | Use the selected hotbar item | R | — |
@@ -88,7 +88,7 @@ Saves, settings, screenshots and crash logs go to `%APPDATA%\Everwoven\`. Saves 
 - Buy the Vacant Cottage, build furniture at the workbench and arrange your home. Buy a horse from Gil and ride it. Swim the river.
 - Seven relics, each hidden where its generated history says it went (different in every world), with nothing on the map to point at them.
 - Fighting arts learnt from the villagers who know them (the watch's Lantern Guard, a fell monk's Stone Root, a sword-for-hire's Willow Step, the Ember Veil from an old treatise, tavern brawling): each changes how you block, roll and strike, comes by degrees, fades if neglected, and can outgrow your teacher. Ask around to find a teacher; the journal's Arts page keeps your progress.
-- Real-time combat and six innate magic affinities whose spells change the world (fire burns grass, frost freezes rivers, gusts snuff fires...). Valor grows from real fights.
+- Real-time combat, and the Seven Threads: magic is rare, but someone whose gift wakes has a personal power of their own, one of 69, each with three moves that really act on the world (lighting a hearth, filling flasks, growing crops, calling rain, wards, reversals, shapeshifting, invisibility, lie-sense, memory, going home). One person in the whole world can wake a sleeping gift in others. Valor grows from real fights.
 - Crime with real witnesses, notoriety, fines, cells and pursuing knights.
 - A prologue questline with a boss in the old mine, and personal requests that come from the simulation itself. There is no required main story after that: the valley is yours to live in.
 

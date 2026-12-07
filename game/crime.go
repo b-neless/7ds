@@ -79,7 +79,10 @@ func (w *World) CrimeEvent(p *Actor, kind CrimeKind, obj *Object, victim *Actor)
 		radius = 12 * TS
 	}
 	st := &Stimulus{Kind: StCrime, Map: p.Map, X: p.X, Y: p.Y, Radius: radius, NeedLOS: true, Actor: p, Victim: victim, Severity: crimeSeverity[kind], Event: ev, Crime: kind}
-	w.Broadcast(st)
+	if !p.hasFx("disguise") {
+		w.Broadcast(st)
+	} // under Minor Transformation's borrowed face, nobody who sees it knows it was you
+
 	seen := false
 	for _, a := range w.Actors {
 		if a.NPC != nil && a.NPC.Knows[ev.ID] {

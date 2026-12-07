@@ -117,7 +117,7 @@ func wardHold(a *Actor) float64 {
 	return math.Min(0.9, 0.2+0.6*a.NPC.Magic.Control)
 }
 
-var affColour = [NumAff]uint32{0xff7040, 0xa0e0ff, 0xd0f0d0, 0xc0a070, 0xfff080, 0xfff0c0}
+var affColour = [NumAff]uint32{0xff7040, 0xa0e0ff, 0xd0f0d0, 0xc0a070, 0xfff080, 0xfff0c0, 0xa090c0}
 
 // toDuel: an NPC answers the call to their stone.
 func (w *World) toDuel(t *Tourney, x *Actor, side int) {

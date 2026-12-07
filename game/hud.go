@@ -188,6 +188,12 @@ func (g *Game) drawHUD(fb *Img) {
 	if k := w.meal(p); k != mealNone {
 		st = append(st, "well fed: "+mealNames[k])
 	}
+	for _, k := range fxKeys(p) {
+		st = append(st, fmt.Sprintf("%s %ds", strings.ToLower(fxName(k)), int(math.Ceil(p.Fx[k].T)))) // magic at work on you (threads.go)
+	}
+	if pd.SpentT > 0 {
+		st = append(st, "spent")
+	}
 	if w.Admin != nil && w.Admin.Unlocked {
 		for c := Cheat(0); c < NumCheats; c++ {
 			if w.Admin.Cheats[c] {
@@ -261,7 +267,14 @@ func (g *Game) drawHUD(fb *Img) {
 		}
 		fb.RectLine(x, yy, sw, sw, bc)
 		id := pd.Hotbar[i]
-		if id != INone && Items[id] != nil && p.Inv.Count(id) > 0 {
+		if k := hotMove(id); k > 0 {
+			if pw := g.W.knownPower(p); pw != nil {
+				fb.Draw(moveIcon(pw, k-1), x+4, yy+4)
+				if p.Cb.MoveCD[k-1] > 0 || p.MP < pw.Moves[k-1].Cost || k > g.W.moveStage(p) {
+					fb.BlendRect(x+4, yy+4, 16, 16, 0xa0101018) // not ready
+				}
+			}
+		} else if id != INone && id > 0 && Items[id] != nil && p.Inv.Count(id) > 0 {
 			fb.Draw(Items[id].Icon, x+4, yy+4)
 			if c := p.Inv.Count(id); c > 1 {
 				fb.TextShadow(x+sw-1-e.TextWidth(itoa(c)), yy+15, itoa(c), cWhite, e.Hex(0x140e14), 1)
@@ -275,7 +288,13 @@ func (g *Game) drawHUD(fb *Img) {
 	}
 	g.drawBuildButton(fb)
 	// tooltip for the selected slot
-	if id := pd.Hotbar[pd.HotSel]; id != INone && Items[id] != nil && p.Inv.Count(id) > 0 {
+	if k := hotMove(pd.Hotbar[pd.HotSel]); k > 0 {
+		if pw := g.W.knownPower(p); pw != nil {
+			mv := pw.Moves[k-1]
+			s := fmt.Sprintf("%s · cost %.0f · R or %d to cast", mv.Name, mv.Cost, (pd.HotSel+1)%10)
+			fb.TextShadow(ScreenW/2-e.TextWidth(s)/2, hy-14, s, e.Hex(0xf0e8d0), e.Hex(0x140e14), 1)
+		}
+	} else if id := pd.Hotbar[pd.HotSel]; id > 0 && Items[id] != nil && p.Inv.Count(id) > 0 {
 		it := Items[id]
 		s := it.Name
 		switch {

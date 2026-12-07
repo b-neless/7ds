@@ -159,6 +159,12 @@ func (g *Game) selectHot(i int, pressed bool) {
 	p := a.P
 	id := p.Hotbar[i]
 	p.HotSel = i
+	if k := hotMove(id); k > 0 {
+		if pressed {
+			g.castMoveAimed(k) // a move of your power (magic_ui.go)
+		}
+		return
+	}
 	if id == INone || a.Inv.Count(id) == 0 {
 		return
 	}

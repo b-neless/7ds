@@ -45,15 +45,16 @@ const (
 	ABuild
 	AJump
 	ATime
+	ACast3 // a power's first move (the Seven Threads)
 	NumActions
 )
 
 var ActionNames = [NumActions]string{
 	"Move up", "Move down", "Move left", "Move right", "Run", "Interact / Talk",
-	"Attack (hold: heavy)", "Dodge roll", "Block / Parry", "Cast spell", "Cast secondary",
+	"Attack (hold: heavy)", "Dodge roll", "Block / Parry", "Magic: Move II", "Magic: Move III",
 	"Insight (read power)", "Inventory", "Journal", "World map", "Pause menu",
 	"Confirm", "Cancel", "Hotbar 1", "Hotbar 2", "Hotbar 3", "Hotbar 4", "Hotbar 5", "Toggle zoom",
-	"Hotbar 6", "Hotbar 7", "Hotbar 8", "Hotbar 9", "Hotbar 10", "Grip / Carry / Drop", "Console", "Use selected item", "Character & equipment", "Whistle for your horse", "Racial power", "Sneak", "Gesture", "Photo mode (hide HUD)", "Build mode", "Jump", "Time (speed, waiting, routines)",
+	"Hotbar 6", "Hotbar 7", "Hotbar 8", "Hotbar 9", "Hotbar 10", "Grip / Carry / Drop", "Console", "Use selected item", "Character & equipment", "Whistle for your horse", "Racial power", "Sneak", "Gesture", "Photo mode (hide HUD)", "Build mode", "Jump", "Time (speed, waiting, routines)", "Magic: Move I",
 }
 
 // Input is the per-tick input state. Platforms write into it; the game reads.

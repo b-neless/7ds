@@ -449,7 +449,9 @@ func TestMagicIsFoundNotGiven(t *testing.T) {
 	}
 	// an early sign is a sign, not a revelation
 	p.P.Gift = giftStrong
-	p.P.BornAt -= 3 * DaysPerYear * 1440 // eleven: past the age any sign comes
+	// past the age any sign comes (ten, in a human child's years; a
+	// slower-growing people's child later)
+	p.P.BornAt = w.absMinute() - (10.5*growScale(p)+0.1)*DaysPerYear*1440
 	delete(p.P.Codex, "magic-sign")
 	w.magicSign(p)
 	if !p.P.Codex["magic-sign"] || p.P.MagicKnown {

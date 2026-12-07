@@ -136,9 +136,15 @@ func (w *World) assessMagic(npc, p *Actor) string {
 	}
 	pd.Codex[fmt.Sprintf("assess:%d", w.dayIndex()/DaysPerSeason)] = true
 	found := pd.Gift == giftStrong || pd.Gift == giftModest
+	seeing := w.discernBy(npc, 0) // her own power, Discrimination, if she has it in her today (threads_npc.go)
 	if pd.Gift == giftFaint {
-		// a thread that faint she finds about half the times she looks
-		found = hash01(fmt.Sprintf("assess:%d:%d", p.ID, w.dayIndex()/DaysPerSeason)) < 0.5
+		// a thread that faint she finds about half the times she looks by
+		// hand; seeing with her power, nearly always
+		odds := 0.5
+		if seeing {
+			odds = 0.9
+		}
+		found = hash01(fmt.Sprintf("assess:%d:%d", p.ID, w.dayIndex()/DaysPerSeason)) < odds
 	}
 	if !found {
 		pd.Codex["assessed-none"] = true
@@ -157,7 +163,11 @@ func (w *World) assessMagic(npc, p *Actor) string {
 		}
 	}
 	if pd.awake() {
-		return fmt.Sprintf("*her eyebrows go up* Oh, there's no mistaking it. The %s, and it's awake already. You'll want lessons, or it'll find its own ways out.", AffNames[pd.Aff])
+		s := fmt.Sprintf("*her eyebrows go up* Oh, there's no mistaking it. The %s, and it's awake already. You'll want lessons, or it'll find its own ways out.", AffNames[pd.Aff])
+		if pw := w.powerOf(p); pw != nil && w.discernBy(npc, 1) {
+			s += fmt.Sprintf(" *her eyes go distant a moment* ...And it's taken a shape of its own. %s: %s. Not many have that.", pw.Name, lower(pw.Class))
+		}
+		return s
 	}
 	return fmt.Sprintf("*holds your hands a long while* ...There. The %s, I think, asleep. How much of it there is I can't tell you; nobody could. Lessons would wake it.", AffNames[pd.Aff])
 }
@@ -183,6 +193,7 @@ func (w *World) magicSign(p *Actor) {
 		"The stones under your hand feel warm, and heavy, and somehow listening.",
 		"Your hair stands up and something snaps, small and bright, at your fingertips.",
 		"For a breath the room is brighter than the window can account for.",
+		"The lamp by you goes out, and comes back, and for a moment nobody can quite see you.",
 	}
 	w.Toast(signs[pd.Aff%NumAff], AffColor[pd.Aff])
 	for _, id := range pd.Parents {

@@ -79,6 +79,11 @@ func (m *CharacterMenu) Update(g *Game) bool {
 		in.Consume(e.ACancel)
 		return true
 	}
+	if in.Pressed(e.AMap) && !m.picking {
+		in.Consume(e.AMap)
+		g.UI.open(&MagicMenu{}) // your magic (magic_ui.go)
+		return false
+	}
 	nSlots := int(NumSlots)
 	if m.picking {
 		if in.Pressed(e.ACancel) {
@@ -409,7 +414,7 @@ func (m *CharacterMenu) Draw(g *Game, fb *Img) {
 		y += 11
 	}
 	fb.Text(30, ScreenH-30, fmt.Sprintf("Lore learned: %d   Days lived here: %d", len(p.Lore), p.Days), uiInk2, 1)
-	hint := "Up/Down choose a slot, E/Enter change it, C or Esc close"
+	hint := "Up/Down choose a slot, E/Enter change it, M your magic, C or Esc close"
 	if m.picking {
 		hint = "Pick what to wear. Esc/Backspace goes back."
 	}

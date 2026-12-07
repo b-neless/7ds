@@ -103,6 +103,9 @@ func (w *World) updateNPC(a *Actor, dt float64) {
 		a.Cb.Stagger -= dt
 	}
 	w.applyKnockback(a, dt)
+	if n.Magic.Awake {
+		w.npcMagic(a, dt) // their own power, as they'd use it (threads_ai.go)
+	}
 	if a.Talking != nil {
 		if a.Talking.Removed || dist(a.X, a.Y, a.Talking.X, a.Talking.Y) > 6*TS || a.Talking.Map != a.Map {
 			a.Talking = nil

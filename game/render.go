@@ -925,6 +925,24 @@ func (g *Game) actorFrame(a *Actor) *Img {
 		}
 		return a.Sheet.Frame(AnRide, a.Dir, f, held)
 	}
+	if form := formOf(a); form != "" && a.Wolf == nil {
+		// in a shape magic gave them (threads_fx.go)
+		f := 0
+		if a.Moving {
+			f = int(a.AnimT*10) % 4
+		}
+		if a.Cb.AtkT > 0 {
+			f = 4
+		}
+		if a.HurtT > 0 {
+			f = 5
+		}
+		eye := uint32(0xf0d060)
+		if a.P != nil {
+			eye = AffColor[a.P.Aff%NumAff]
+		}
+		return formSheet(form, eye).frame(a.Dir, f)
+	}
 	if a.Wolf != nil {
 		f := 0
 		if a.Moving {

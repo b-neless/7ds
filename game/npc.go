@@ -71,6 +71,7 @@ type Rel struct {
 	Family  bool
 	Romance int    // 0 none, 1 crush, 2 courting, 3 engaged, 4 married, 5 former
 	Kin     string // e.g. "parent", "child", "sibling", "spouse", "mentor"
+	Owed    int    `json:",omitempty"` // favours of theirs you owe (threads_talk.go)
 }
 
 type MemKind int
@@ -180,6 +181,9 @@ type NPC struct {
 	Emo         Emotions
 	Rel         map[int]*Rel
 	Mem         []*Memory
+	Forgot      []Memory `json:",omitempty"` // memories veiled by magic (threads_fx.go)
+	magicT      float64  // until they next think about their power (threads_ai.go)
+	magicUsed   float64  // when they last put it to an ordinary use
 	Knows       map[int]bool
 	Src         map[int]*Hearsay // where they heard it, and their version
 	lastTold    int              // the last event they told the player about

@@ -81,18 +81,30 @@ func truthsenseInnate(seed uint64, name string) bool {
 // a note for the talk log ("" if nothing). It costs mana.
 func (w *World) senseClaim(a *Actor) string {
 	p := w.Player
-	if p == nil || p.P == nil || p.P.Truthsense <= 0 || a == nil || a.NPC == nil {
+	if p == nil || p.P == nil || a == nil || a.NPC == nil {
+		return ""
+	}
+	// Lie Sense and Clear Discernment (the Seven Threads) feel what the
+	// gift feels while they last, already paid for
+	m, byPower := p.P.Truthsense, false
+	if p.hasFx("truth2") {
+		m, byPower = 1, true
+	} else if p.hasFx("truth") && m < 0.5 {
+		m, byPower = 0.5, true
+	}
+	if m <= 0 {
 		return ""
 	}
 	v := w.lastClaim(a)
-	m := p.P.Truthsense
 	if v == VHonest && m < 0.8 {
 		return ""
 	}
-	if p.MP < 2 {
-		return " [Truthsense: too drained to feel anything]"
+	if !byPower {
+		if p.MP < 2 {
+			return " [Truthsense: too drained to feel anything]"
+		}
+		p.MP -= 2
 	}
-	p.MP -= 2
 	note := ""
 	switch v {
 	case VLie:
@@ -118,7 +130,7 @@ func (w *World) senseClaim(a *Actor) string {
 	case VHonest:
 		note = " [Truthsense: sincere]"
 	}
-	if note != "" {
+	if note != "" && !byPower {
 		p.P.Truthsense = math.Min(1, p.P.Truthsense+0.004) // practice
 	}
 	return note

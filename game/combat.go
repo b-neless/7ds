@@ -12,7 +12,8 @@ import (
 // knockback, stagger and telegraphed enemy attacks.
 
 type Combat struct {
-	Reload    float64 // a bow's nock, a crossbow's crank
+	MoveCD    [3]float64 // each power move's recovery (threads.go)
+	Reload    float64    // a bow's nock, a crossbow's crank
 	AtkT      float64
 	AtkDur    float64
 	Combo     int
@@ -108,6 +109,12 @@ func (g *Game) updatePlayerCombat(a *Actor, dt float64) {
 		cb.Dodge = 0.3
 		a.Iframe = dif
 		a.St -= dst
+		if a.hasFx("burst") {
+			// Burst Chain: every dodge a burst, further and free
+			cb.Dodge, a.St = 0.42, a.St+dst
+			cb.DX, cb.DY = cb.DX*1.5, cb.DY*1.5
+			w.Emit(a.Map, PMagic, a.X, a.Y-8, 4, 8, 0xfff080)
+		}
 		a.PlayAnim(AnDodge, HNone, 0.3)
 		w.Sound("whoosh", a)
 		w.Emit(a.Map, PDust, a.X, a.Y, 2, 5, 0xd8c8a8)
@@ -211,6 +218,9 @@ func (g *Game) startAttack(a *Actor, wp *Weapon, heavy bool) {
 		}
 	} else if w.tech(a, "willow", "hands") {
 		dur *= 0.85
+	}
+	if f := a.fx("quick"); f != nil {
+		dur /= 1 + math.Max(0.25, f.Mag) // Swift Draw, Godspeed: the weapon moves faster
 	}
 	cb.AtkT, cb.AtkDur, cb.Heavy = dur, dur, heavy
 	cb.Hit = map[*Actor]bool{}
@@ -432,6 +442,18 @@ func (w *World) Damage(src, t *Actor, dmg, dx, dy, knock float64, magic bool) {
 	}
 	if t.Cart != nil || t.Boat != nil || t.Bug != nil {
 		return
+	}
+	// the Seven Threads: wards, reversals, stone skin, and the attacker's
+	// strength (threads.go)
+	if len(t.Fx) > 0 && w.fxGuard(src, t, &dmg, magic) {
+		return
+	}
+	if src != nil && !magic && src.hasFx("blind") && w.Rng.Chance(0.6) {
+		w.Float(t.Map, t.X, t.Y-36, "Miss", 0xc0c0c0) // they can't see what they're swinging at
+		return
+	}
+	if src != nil && !magic {
+		dmg *= w.fxMight(src) * w.enchantMight(src)
 	}
 	w.meleeStruck(src, t) // in the mêlée, the one struck turns on the striker (melee.go)
 	// shield wall: a Lantern Guard blocking close by takes some of it
@@ -895,6 +917,12 @@ func (w *World) updateMonster(a *Actor, dt float64) {
 		a.Cb.Slow -= dt
 		slow = 0.5
 	}
+	if len(a.Fx) > 0 {
+		slow *= fxSpeed(a)
+		if a.hasFx("fear") || a.hasFx("blind") && m.Target != nil && w.amb().Chance(dt*2) {
+			m.Target = nil // it can't see you, or daren't
+		}
+	}
 	// pick a target: the player, or a villager near a raiding pack
 	if m.Target == nil || m.Target.Removed || m.Target.KO || m.Target.Map != a.Map || dist(a.X, a.Y, m.Target.X, m.Target.Y) > 16*TS {
 		m.Target = nil
@@ -917,6 +945,9 @@ func (w *World) updateMonster(a *Actor, dt float64) {
 			}
 			if t == w.Player && w.Admin.On(CheatInvisible) {
 				continue
+			}
+			if t.Invisible > 0 && !m.Corrupt || t.hasFx("fade") && dist(a.X, a.Y, t.X, t.Y) > 3*TS {
+				continue // unseen by magic (threads.go); the corrupted sense you anyway
 			}
 			if t.NPC != nil && !m.Raid {
 				continue

@@ -63,6 +63,8 @@ type ActorSave struct {
 	Bio        string
 	Pron       string
 	Traits     Traits
+	Fx         map[string]*magicFx `json:",omitempty"` // magic at work on them (threads.go)
+	Forgot     []Memory            `json:",omitempty"` // memories veiled by magic
 }
 
 type PlayerSave struct {
@@ -77,6 +79,8 @@ type PlayerSave struct {
 	MaxHP, MaxSt, MaxMP float64
 	Coins               int
 	Inv                 map[ItemID]int
+	Fx                  map[string]*magicFx `json:",omitempty"` // magic at work on you (threads.go)
+	MoveCD              [3]float64          `json:",omitempty"`
 }
 
 type ObjSave struct {
@@ -132,6 +136,7 @@ type SaveData struct {
 	CareXP                      map[int]float64        `json:",omitempty"`
 	LyingIn                     map[int]int            `json:",omitempty"`
 	Outing                      *Outing                `json:",omitempty"` // outing.go
+	Threads                     *ThreadsState          `json:",omitempty"` // threads_npc.go
 	Horses                      []HorseSave            `json:",omitempty"`
 	Pets                        []PetSave              `json:",omitempty"`
 	Cases                       []*Case                `json:",omitempty"`
@@ -242,7 +247,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 		place = b.Name
 	}
 	sd.Meta = SaveMeta{Name: p.Name, Day: w.Day(), Time: w.TimeString(), Place: place, Saved: time.Now().Format("2006-01-02 15:04")}
-	sd.Player = PlayerSave{ID: p.ID, Name: p.Name, PD: p.P, Map: p.Map.ID, X: p.X, Y: p.Y, HP: p.HP, St: p.St, MP: p.MP, MaxHP: p.MaxHP, MaxSt: p.MaxSt, MaxMP: p.MaxMP, Coins: p.Coins, Inv: p.Inv.Items}
+	sd.Player = PlayerSave{ID: p.ID, Name: p.Name, PD: p.P, Map: p.Map.ID, X: p.X, Y: p.Y, HP: p.HP, St: p.St, MP: p.MP, MaxHP: p.MaxHP, MaxSt: p.MaxSt, MaxMP: p.MaxMP, Coins: p.Coins, Inv: p.Inv.Items, Fx: p.Fx, MoveCD: p.Cb.MoveCD}
 	if w.walkingTown() {
 		// out in a town's streets: kept as being in the town, with where you
 		// stood; the streets are laid out again on loading
@@ -256,7 +261,8 @@ func (g *Game) buildSave() (*SaveData, error) {
 		}
 		n := a.NPC
 		as := ActorSave{Name: a.Name, ID: a.ID, Map: a.Map.ID, X: a.X, Y: a.Y, Dir: a.Dir, HP: a.HP, Coins: a.Coins, Inv: a.Inv.Items,
-			Needs: n.Needs, Emo: n.Emo, Rel: n.Rel, Mem: n.Mem, Knows: n.Knows, Src: n.Src, Injured: n.Injured, Sleeping: a.Sleeping, KO: a.KO, KOT: a.KOT, PatrolI: n.PatrolI, GraveDay: n.graveDay}
+			Needs: n.Needs, Emo: n.Emo, Rel: n.Rel, Mem: n.Mem, Knows: n.Knows, Src: n.Src, Injured: n.Injured, Sleeping: a.Sleeping, KO: a.KO, KOT: a.KOT, PatrolI: n.PatrolI, GraveDay: n.graveDay,
+			Fx: a.Fx, Forgot: n.Forgot}
 		life := n.NPCLife
 		as.Life = &life
 		if a.Sheet != nil {
@@ -377,6 +383,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Furniture = w.saveFurniture()
 	sd.Care, sd.CareXP, sd.LyingIn = w.Care, w.CareXP, w.LyingIn
 	sd.Outing = w.Outing
+	sd.Threads = w.Threads
 	sd.RelicState = w.Relics
 	for _, rl := range w.Relics {
 		if rl.Found {
@@ -560,6 +567,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 		p.Map = m
 	}
 	p.X, p.Y, p.HP, p.St, p.MP, p.Coins = ps.X, ps.Y, ps.HP, ps.St, ps.MP, ps.Coins
+	p.Fx, p.Cb.MoveCD = ps.Fx, ps.MoveCD
 	if ps.MaxHP > 0 {
 		p.MaxHP, p.MaxSt, p.MaxMP = ps.MaxHP, ps.MaxSt, ps.MaxMP
 	}
@@ -688,6 +696,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 			n.Rel = as.Rel
 		}
 		n.Mem = as.Mem
+		a.Fx, n.Forgot = as.Fx, as.Forgot
 		if as.Knows != nil {
 			n.Knows = as.Knows
 		}
@@ -721,6 +730,8 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.loadFurniture(sd.Furniture, p)
 	w.Care, w.CareXP, w.LyingIn = sd.Care, sd.CareXP, sd.LyingIn
 	w.Outing = sd.Outing // the parent picks it up again where it was
+	w.Threads = sd.Threads
+	w.settleThreads() // an older save: the Seven Threads settled now, once
 	w.loadHorses(sd.Horses)
 	if sd.PetsSaved {
 		w.loadPets(sd.Pets)

@@ -225,6 +225,10 @@ func (w *World) landFrom(a *Actor, drop float64) {
 	if drop <= 48 {
 		return
 	}
+	if a.hasFx("featherstep") || a.hasFx("skywalk") {
+		w.Emit(m, PDust, a.X, a.Y, 2, 6, 0xe0f0e8) // the wind sets you down (threads.go)
+		return
+	}
 	dmg := (drop - 48) * 0.18
 	if w.Survival == 0 || w.Admin.On(CheatGod) {
 		dmg = 0

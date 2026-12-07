@@ -85,7 +85,7 @@ func (g *Game) updateInfant(dt float64, modal bool) {
 		}
 	}
 	// what isn't for babies is refused where it would happen
-	for _, act := range []e.Action{e.AAttack, e.ACast, e.ACast2, e.ABlock, e.ADodge, e.AJump, e.AInventory, e.ACharacter, e.AMap, e.ABuild, e.AUse, e.AInteract, e.AGesture} {
+	for _, act := range []e.Action{e.AAttack, e.ACast, e.ACast2, e.ACast3, e.ABlock, e.ADodge, e.AJump, e.AInventory, e.ACharacter, e.AMap, e.ABuild, e.AUse, e.AInteract, e.AGesture} {
 		if in.Pressed(act) {
 			in.Consume(act)
 			if msg := w.infantRefusal(act); msg != "" {
@@ -113,7 +113,7 @@ func (w *World) infantRefusal(act e.Action) string {
 	switch act {
 	case e.AAttack, e.ABlock, e.ADodge:
 		return "You wave your fists. That's as much fighting as you can do."
-	case e.ACast, e.ACast2:
+	case e.ACast, e.ACast2, e.ACast3:
 		return "Nothing happens. You're a baby."
 	case e.AJump:
 		if !w.can(p, CapJump) {

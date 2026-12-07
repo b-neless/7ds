@@ -96,14 +96,20 @@ type Actor struct {
 	Downed         bool // at 0 HP in a non-lethal fight: crawling, can be gripped
 	DownT          float64
 	Restrained     bool
-	Invisible      float64 // >0: unseen (admin power or magic)
-	Swimming       bool    // in the water up to the shoulders
-	hopFX, hopFY   float64 // a leap (over the Midsummer fire): from
-	hopTX, hopTY   float64 // to
-	hopT, hopDur   float64 // how far through it, in real seconds
-	jumpDrop       float64 // how far below the take-off the landing is (jump.go)
-	InTree         int     // the tree they're up (climb.go)
-	Sink           float64 // how deep in sinking mud, 0..1 (hazards.go)
+	Invisible      float64             // >0: unseen (admin power or magic)
+	Fx             map[string]*magicFx // what magic is doing to them (threads.go)
+	markTarget     *Actor              // whom their seeking magic follows
+	castAt         *[2]float64         // a point chosen for the next cast
+	passTo         string              // a place chosen for Passage
+	castFoe        *Actor              // whom a villager's magic is meant for (threads_ai.go)
+	passWith       *Actor              // someone a Passage takes along, asked
+	Swimming       bool                // in the water up to the shoulders
+	hopFX, hopFY   float64             // a leap (over the Midsummer fire): from
+	hopTX, hopTY   float64             // to
+	hopT, hopDur   float64             // how far through it, in real seconds
+	jumpDrop       float64             // how far below the take-off the landing is (jump.go)
+	InTree         int                 // the tree they're up (climb.go)
+	Sink           float64             // how deep in sinking mud, 0..1 (hazards.go)
 	stuckTold      bool
 	treeH          float64
 	treeFX, treeFY float64
@@ -277,6 +283,10 @@ func (w *World) HasKey(a *Actor, b *Building) bool {
 
 // moveBy moves an actor with axis-separated collision against the tile grid.
 func (w *World) moveBy(a *Actor, dx, dy float64) bool {
+	if len(a.Fx) > 0 && a.P == nil {
+		k := fxSpeed(a) // magic on them: haste, roots, weight (threads.go)
+		dx, dy = dx*k, dy*k
+	}
 	moved := false
 	hw := a.Size
 	if hw == 0 {
