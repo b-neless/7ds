@@ -343,8 +343,8 @@ func (g *Game) drawActors3D(s *scene3, m *Map, x0, z0, x1, z1 int) {
 			sunk = int(a.Sink * float64(img.H) * 0.5)
 			img = img.Sub(0, 0, img.W, img.H-sunk)
 		}
-		if a.Riding != nil {
-			seat := 9 * mkOf(a.Riding.Horse).Size // sat on her back, however tall she is
+		if h := mountUnder(a); h != nil {
+			seat := 9 * mkOf(h.Horse).Size // sat on her back, however tall she is
 			if a.hopDur > 0 {
 				seat *= math.Min(1, a.hopT/a.hopDur) // swinging up into the saddle
 			}

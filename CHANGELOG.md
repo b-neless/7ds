@@ -2,6 +2,15 @@
 
 ## 0.3.0-pre — the living realm
 
+Riding with someone (new)
+- Lift a small child and you can get up with them held in front of you. A bigger child, or a friend, can ride up behind you: talk to them with your horse by you and offer a ride.
+- A horse or a mule takes a grown passenger; a pony or a donkey only a child, and not with full bags as well. Two up needs a saddle and a sound, rested animal.
+- People answer as they would. A stranger would rather walk; a friend at work says another time; a child comes only with their parent's leave (or if they're yours).
+- Two up she's slower and tires sooner, more with a grown passenger. With a child aboard you keep to a walk and a trot.
+- If she shies at a wolf with a child aboard, you get down holding them. A grown passenger is thrown as you are.
+- [G] lets your passenger down, and getting down yourself does too. After a few hours up behind you they ask to get down, and do at the next stop, then go on with their day, glad of the ride.
+- A child in your arms or a passenger behind you is still there after a load.
+
 The Seven Threads (new, in progress)
 - Magic is now the Seven Threads: Flame, Frost, Wind, Stone, Lightning, Radiance and the new Unthread, the thread that undoes, hides and folds distance. A thread is not a power. Someone with potential and a thread, once their gift wakes, has one personal power of their own: one of 69, each with three moves (207 in all), and each move does something real.
 - Move I is the foundation, Move II the advancement, and Move III the mastery (it needs the second level of mastery). Cast them with N, Q and F, or put any of them on the hotbar from the new magic page and press the slot.
@@ -31,7 +40,11 @@ The Seven Threads (new, in progress)
 - Book a service for later: "Meet me at the well tomorrow at noon and heal me" becomes a real meeting, and they do it when they arrive, for the fee agreed or as a favour. A healer now heals the hurt person beside them rather than themselves, and a booked service waits for the move to come back rather than giving up.
 - Frost really keeps food: Freeze Touch (yours, or a practitioner's for a fee) slows the spoiling of what you carry for a few days, and of your house's stores if cast there. An enchanter will enchant the weapon in your hand.
 - Gifts can now wake as a young person comes of age, at the same rarity as the world began with and more surely after lessons, so the valley's magic doesn't simply die out with its first practitioners. Measured over a thousand years in two worlds, it stays at none or one person; the Awakening's holder dies and is never replaced; no Law ever appears.
-- Not yet: knights as people you can meet; academies' books and enchanted goods as trade; monasteries and magical bloodlines; the Laws in the realm's lore; magical builders and sailors; groups working their magic together.
+- Practitioners work together in a fight: a healer heals whichever companion is worse off, a warder wards a hurt ally, and someone badly hurt gets away by blink or passage. They never aim at the people they spare.
+- A hired builder with Earth Creation raises the stone, and one with Gravity makes it light to lift. Either adds three hours to a shift, from their reserve, and the site board says so.
+- A becalmed ship loses a day, unless someone aboard can call a wind (Miracle Wind or another air power, yours or a passenger's). Doing so costs a day's reserve.
+- Fixed: the building tests had quietly skipped themselves since plots and the council's leave came in, because no patch of common was open to build on. They now have the leave and run again.
+- Not yet: knights as people you can meet; academies' books and enchanted goods as trade; monasteries and magical bloodlines; the Laws in the realm's lore.
 
 Living ecology (new, in progress)
 - Every wild animal in the valley and the ten lands around it is now a lasting record: species, sex, birthday, mother and father, home, body condition, injuries, illness, learned caution, pack, and six inherited traits (size, speed, fertility, resistance, coat, boldness) with rare markings. Nothing is created to fill a gap: every animal after the founding is born to a mother that lived, and the dead stay dead.

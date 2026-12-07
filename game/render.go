@@ -615,8 +615,8 @@ func (g *Game) DrawWorld(fb *Img) {
 		if a.P != nil && a.P.flying() {
 			y -= 7 + int(math.Sin(g.Time*6)*1.5)
 		}
-		if a.Riding != nil {
-			// up in the saddle
+		if mountUnder(a) != nil {
+			// up in the saddle, or behind it
 			y -= 9
 			if a.Dir == DirLeft || a.Dir == DirRight {
 				y -= 1
@@ -714,6 +714,9 @@ func (g *Game) drawWater(view *Img, m *Map, vx0, vy0 int) {
 // drawCarried draws what a character is holding above their head or in
 // their arms: an item icon, a prop or another person.
 func (g *Game) drawCarried(view *Img, a *Actor, vx0, vy0 int) {
+	if mountUnder(a) != nil {
+		vy0 += 9 // up in the saddle with them (a little one held in front)
+	}
 	if a.Toy != toyNone {
 		g.drawToy(view, a, ap(a.X)-vx0, ap(a.Y)-vy0)
 	}
@@ -913,11 +916,11 @@ func (g *Game) actorFrame(a *Actor) *Img {
 	if a.Riding != nil && a.Sheet != nil && a.hopDur > 0 {
 		return a.Sheet.Frame(AnJump, a.Dir, 1, HNone) // swinging up
 	}
-	if a.Riding != nil && a.Sheet != nil {
-		// in the saddle, rising and falling with her stride
+	if h := mountUnder(a); h != nil && a.Sheet != nil {
+		// in the saddle (or up behind it), rising and falling with her stride
 		f := 0
-		if a.Riding.Moving || a.Moving {
-			f = int(a.Riding.AnimT*8) % 4
+		if h.Moving || a.Moving {
+			f = int(h.AnimT*8) % 4
 		}
 		held := HNone
 		if a.Held == HSpear || a.Held == HTorch {

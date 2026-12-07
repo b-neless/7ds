@@ -1,3 +1,251 @@
+BIRTH	^SUPREME CORRECTIVE	Partial	The numbered sections below say what is in and what is not
+BIRTH	^NATURAL BIRTH, GENETICS	Partial	Birth, infancy, care, development, language, hidden magic and the next life are in; much of later childhood, family outings and travel is still to come (see the numbered sections)
+BIRTH	^1\.	Done	The title offers Begin a New World, then a world-only screen, then the world is lived until a real birth (birth.go; TestNewGameAsksOnlyAboutTheWorld, TestBornIntoTheWorld)
+BIRTH	^2\.	Done	World seed, history, size, peoples, population, difficulty, magic, disasters, temper and detail only (NewWorldMenu; TestNewGameAsksOnlyAboutTheWorld)
+BIRTH	^3\.	Done	No name, race, family, appearance, background or gift is asked for a new life (TestNewGameAsksOnlyAboutTheWorld)
+BIRTH	^4\.	Done	Born lives start as StartBorn; the old beginnings are not offered for an ordinary life
+BIRTH	^5\.	Done	SIN possession and editors work as before; once SIN is opened, the title offers a new world as someone made by hand (the full old creation screen)
+BIRTH	^6\.	Done	No hidden options: the world screen draws words only, nothing about the person (TestNewGameAsksOnlyAboutTheWorld)
+BIRTH	^7\.	Partial	No portrait, name or gift is shown before the birth and magic is hidden on the sheet; the sheet still shows current attribute numbers
+BIRTH	^8\.	Done	BirthLoading shows the real stage it is on: making the land, living the history, settling the people, waiting for a birth (birth.go)
+BIRTH	^9\.	Done	The world lives its prehistory and then day by day until the birth (prehistory.go, preBirthDay)
+BIRTH	^10\.	Done	The mother is a grown villager born long before you, with her own home, work and family (TestBornIntoTheWorld)
+BIRTH	^11\.	Done	Pregnancies come only from the world's own couples (births(), canBear); the bound child keeps both parents
+BIRTH	^12\.	Done	The birth is one of the world's own pregnancies (Expecting) carried to term (pickBirth; TestBornIntoTheWorld)
+BIRTH	^13\.	Done	A seeded, even pick among the valley's current pregnancies; the player is not favoured (pickBirth)
+BIRTH	^14\.	Done	The same seed gives the same birth; a grown country shared between worlds no longer leaks between them (TestBornIntoTheWorld, TestOneSeedOneCountry)
+BIRTH	^15\.	Done	The world is lived until a pregnancy comes to term; how long that took is real world time (seed 777: 284 days) run on the loading screen
+BIRTH	^16\.	Done	You begin a newborn, age zero (TestBornIntoTheWorld)
+BIRTH	^17\.	Done	At the family's home, on the mother's bed, with the family about (TestBornIntoTheWorld)
+BIRTH	^18\.	Partial	A quiet, non-graphic birth: the household gathers, the midwife is by, lines from the family; no dedicated birth scene or camera
+BIRTH	^19\.	Partial	Your mother holding you, the first lines spoken over you, the first things you see; no blurred first sight
+BIRTH	^20\.	Done	The world's own Birth runs once and its child record becomes you (TestBornIntoTheWorld: one record, one chronicle entry)
+BIRTH	^21\.	Done	She lies in for three days, then goes on with her life and work (infancy.go)
+BIRTH	^22\.	Partial	Parents react by temperament (birthMoment); grandparents and siblings do not yet have their own reactions
+BIRTH	^23\.	Done	Named by the world's naming with the family name, at birth
+BIRTH	^24\.	Done	Recorded once in the chronicle (TestBornIntoTheWorld)
+BIRTH	^25\.	Partial	Race, skin, hair, eyes and magic potential come from the two parents (life.go Birth); a simple per-trait pick, not a genetic model
+BIRTH	^26\.	Partial	Children share their parents' colouring; faces are not inherited in detail
+BIRTH	^27\.	Done	Your race is whatever your parents' child is; mixed-race couples give either
+BIRTH	^28\.	Partial	Newborn, sitter, crawler, toddler and child looks, then the child and adult figures; adult features are fixed at birth
+BIRTH	^29\.	Partial	Nourishment (Thrive) slows development; appearance is not shaped by the environment
+BIRTH	^30\.	Partial	Grown lives can change hair and clothes in the usual ways; nothing to choose as a baby
+BIRTH	^31\.	Partial	Gift, potential and future power are hidden; current attributes are still listed on the sheet
+BIRTH	^32\.	Done	One clock: three hours played as a baby is three hours of life (TestABabyCantDoWhatAGrownUpCan)
+BIRTH	^33\.	Done	No infancy montage or skip anywhere (TestABabyCantDoWhatAGrownUpCan)
+BIRTH	^34\.	Done	No childhood skip; ageing comes from the calendar
+BIRTH	^35\.	Done	The rate is the same at every age; speed and waiting are the same choices for everyone (TestABabyCantDoWhatAGrownUpCan, TestABabysTime)
+BIRTH	^36\.	Partial	Babies sleep on their own needs in arms or the cradle; sleep does not yet pass time faster for a baby
+BIRTH	^37\.	Done	Escape pauses as at any age
+BIRTH	^38\.	Done	SIN time control is unchanged
+BIRTH	^39\.	Done	Age, stage and milestones are worked out from the birth minute on the calendar (lifestage.go)
+BIRTH	^40\.	Done	Pacing written in TEST_REPORT.md: a game day is 24 real minutes, a year 16 real hours; sitting about 8 h, walking about 17 h, first words about 16 h, a human grown at 16 after about 256 h
+BIRTH	^41\.	Done	Walking, running, fighting, casting, bags, doors, tools, reading and talk are refused where they are carried out (can(); TestABabyCantDoWhatAGrownUpCan)
+BIRTH	^42\.	Done	Cry, Look, Reach, Babble (Talk once words come) and Rest (infant_play.go)
+BIRTH	^43\.	Done	Hunger, wet, tiredness and wanting to be held each make you cry; carers guess what it is (TestBabiesAreCaredFor)
+BIRTH	^44\.	Done	Crying on purpose calls someone (TestABabyCantDoWhatAGrownUpCan)
+BIRTH	^45\.	Done	Comfort from familiar arms, rocking and settling (infancy.go)
+BIRTH	^46\.	Done	Real feeds by the mother, or milk from the pantry or bought, about every four hours (TestBabiesAreCaredFor)
+BIRTH	^47\.	Done	Changes with cloths that are rinsed and reused, old linen when there are none (TestBabiesAreCaredFor)
+BIRTH	^48\.	Done	Sleep and waking on the baby's own needs; put down in the cradle at night
+BIRTH	^49\.	Done	Carried in the mother's arms from birth (TestBornIntoTheWorld)
+BIRTH	^50\.	Partial	Held cradled in arms; hip, shoulder and sling carries are not yet drawn
+BIRTH	^51\.	Done	Handed between carers when one goes to work or bed (handTo, planHandOn)
+BIRTH	^52\.	Done	The family makes a cradle from its own timber or the woodcutter's; cradle kit at the bench (cradle.go; TestBabiesAreCaredFor)
+BIRTH	^53\.	Done	The movement keys look about while you are held (infant_play.go)
+BIRTH	^54\.	Partial	Unknown words show as sounds, names are unknown until learnt; no low, blurred baby view
+BIRTH	^55\.	Done	Familiar faces and voices grow with time and comfort you more (Development.Familiar)
+BIRTH	^56\.	Partial	Looking and reaching notice new things and count toward development; no toys yet
+BIRTH	^57\.	Partial	Practice at looking, reaching and babbling brings milestones on; no play objects yet
+BIRTH	^58\.	Done	Care is part of every carer's own planning (carePlan in chooseActivity)
+BIRTH	^59\.	Done	Parents answer, feed, change, settle and carry you (TestBabiesAreCaredFor)
+BIRTH	^60\.	Done	Either parent, or whoever is nearest and hears, answers; both grow practised (CareXP)
+BIRTH	^61\.	Partial	Carers keep their work and sleep and hand the baby on; leisure is not balanced against care
+BIRTH	^62\.	Done	A carer going to work hands the baby to a minder or takes them along (planHandOn)
+BIRTH	^63\.	Done	Handovers at work and bedtime (planHandOn, handTo)
+BIRTH	^64\.	Done	A minder checks on a baby every ten minutes (minderCheck)
+BIRTH	^65\.	Partial	Patience changes how well a carer guesses; no wider parenting styles yet
+BIRTH	^66\.	Partial	Tender lines, cuddles and comfort; little else yet
+BIRTH	^67\.	Done	Carers can guess wrong and try something else (guessOrder)
+BIRTH	^68\.	Done	Carers grow practised with each baby and guess better (CareXP; TestBabiesAreCaredFor)
+BIRTH	^69\.	Partial	Parents speak about milestones they see; they do not yet talk about the child to others
+BIRTH	^70\.	Done	Carers are the valley's real people, with their own lives
+BIRTH	^71\.	Partial	A carer who is asleep or away is replaced by another who hears; illness is not handled on its own
+BIRTH	^72\.	Partial	If a carer dies, whoever else hears answers; guardianship does not pass formally yet
+BIRTH	^73\.	Done	Each ability comes at its own age, with practice and a personal pace (lifestage.go)
+BIRTH	^74\.	Done	Stages are labels; abilities come from the age each one is ready
+BIRTH	^75\.	Done	Sit about 6 months, crawl 8, stand 10, walk about 12 to 13, run at 2, scaled by race
+BIRTH	^76\.	Done	Sitting comes with age and practice
+BIRTH	^77\.	Done	Crawling moves you when you are put down
+BIRTH	^78\.	Done	Standing comes before walking
+BIRTH	^79\.	Done	Toddling, then walking, faster as it comes
+BIRTH	^80\.	Done	Whoever sees a first step remembers it (milestoneWitnessed)
+BIRTH	^81\.	Done	Running at about two, then jumping and climbing
+BIRTH	^82\.	Partial	Baby, toddler and child figures by age; growth between them is in steps
+BIRTH	^83\.	Done	Each child's own pace, slower when poorly fed (devPace)
+BIRTH	^84\.	Done	Born lives start with no language (TestABabyLearnsByHearing)
+BIRTH	^85\.	Done	Speech is sounds until enough is heard (TestABabyLearnsByHearing)
+BIRTH	^86\.	Done	Names are learnt by hearing them (TestABabyLearnsByHearing)
+BIRTH	^87\.	Done	Babbling, which parents answer
+BIRTH	^88\.	Done	First words from what has been heard most (firstWords)
+BIRTH	^89\.	Done	Before a child can hold a conversation, talking to someone offers what they can do: say their words, hold up their arms to a carer to be picked up, or wriggle down. Conversation opens when understanding allows (littleTalk; TestAGrowingBody)
+BIRTH	^90\.	Partial	Only the common tongue is learnt by hearing so far
+BIRTH	^91\.	Done	The words you know are the ones you heard (Practice heard:)
+BIRTH	^92\.	Done	Reading and journals need letters learnt at lessons, about twenty-five mornings (TestLettersAreLearned)
+BIRTH	^93\.	Done	A child with sentences can ask who someone is (and is told their name) or what something is: the nearest animal goes in the bestiary, the nearest building in the codex, answered by what the person knows (TestChildAsksAndRemembers)
+BIRTH	^94\.	Done	A newborn knows almost none of the map; what you see is added (TestAnotherLifeIsABirth)
+BIRTH	^95\.	Partial	The home is what you see first and most; no separate home familiarity
+BIRTH	^96\.	Partial	Seen as it happens when you are carried out; no special first-outing moment
+BIRTH	^97\.	Done	Name tags only for people whose names you know (TestABabyLearnsByHearing)
+BIRTH	^98\.	Partial	First sights are noticed; meeting people is not yet marked
+BIRTH	^99\.	Partial	Names, map and magic are bounded by what you know; codex and bestiary are not yet checked
+BIRTH	^100\.	Done	SIN keeps its full view, apart from ordinary play
+BIRTH	^101\.	Partial	Baby actions, then toys, parents offering to play, outings, birthdays, and the existing lessons, play and chores. Sibling play and many later activities are still to come
+BIRTH	^102\.	Partial	Toddlers crawl and toddle about and see more; no toddler-specific things to get into
+BIRTH	^103\.	Done	Rag doll, spinning top, woven ball and little cart, alongside the carved wooden animals friends whittle. Each is made at a bench, bought from Oswin, given by a parent for a birthday, or inherited with a house. Played with, they leave a memory (family_time.go; TestFamilyTime)
+BIRTH	^104\.	Done	A parent with time free sometimes offers catch, a story, a song, a look at an animal close by, hide and seek, drawing, a walk round the garden, or letters. The child says yes by talking to them, or lets it pass. Saying yes gives twenty real minutes together; a baby is sung to or told stories in arms (TestFamilyTime)
+BIRTH	^105\.	Partial	Play with other children (PlayWith) includes siblings; nothing sibling-specific
+BIRTH	^106\.	Partial	Friends from lessons and play (lessonFriends, PlayWith)
+BIRTH	^107\.	Done	On rest days a parent may take the child fishing, round the market, for a walk on the meadow, to the grandparents, or to watch a tournament. They walk there and back, a little one carried and an older one waiting for. A child who will not come gets the outing called off (outing.go; TestFamilyOuting)
+BIRTH	^108\.	Done	Needs a rod in the house. The parent walks to a real bank and fishes the real water, and a child old enough is lent a rod to try and hands it back. Fishing becomes a hobby and a memory (TestFamilyOuting)
+BIRTH	^109\.	Done	Some working mornings a parent asks a child of six or more to help at their work: the bellows at the forge, weeding the fields, baiting hooks, kneading dough, minding the counter, washing tankards, peeling onions, sorting herbs, stacking wood. Half an hour there beside them is the chore done, an interest grown and a memory kept (TestHelpingAtWork)
+BIRTH	^110\.	Partial	Helping at a parent's trade, lessons (letters, a tongue), fishing with a lent rod, garden walks and chores. Sewing, music and drawing are interests rather than skills taught
+BIRTH	^111\.	Partial	What a child spends time on grows into hobbies (hobby)
+BIRTH	^112\.	Done	Your birthday comes on the calendar. Parents wish you well, give a toy of their own or one bought from the shelf if they can afford it, and share something sweet if the larder has it. Friends wish you well and the notice board says so. Age changes regardless (TestFamilyTime)
+BIRTH	^113\.	Partial	Household talk goes on around you and is heard as words or sounds (hearingTick)
+BIRTH	^114\.	Done	Putting a little one down, each household has its own way: a lullaby, a story, a plain goodnight, or tucking in and checking the shutters. A baby hears the words
+BIRTH	^115\.	Partial	Grandparents and kin are real people through the family records
+BIRTH	^116\.	Done	Older siblings are villagers with their own lives
+BIRTH	^117\.	Done	The family can have more children in the ordinary way
+BIRTH	^118\.	Partial	Ordinary relationships between family members; no particular dynamics
+BIRTH	^119\.	Done	Parents keep their own work, needs and schedules; care fits around them
+BIRTH	^120\.	Done	The same care reaches villagers' babies as you (TestBabiesAreCaredFor)
+BIRTH	^121\.	Partial	The existing grief system applies to any death; nothing particular to childhood
+BIRTH	^122\.	Open	Not yet
+BIRTH	^123\.	Partial	The schoolroom lessons; not dependent on the family yet
+BIRTH	^124\.	Done	On working mornings a child born in the world who is actually in the room with the teacher, eight till eleven, learns minute by minute: letters, a tongue the teacher knows, a little arcana. It counts as being there, and the children beside them become friends. Sitting out the morning with time passing is still possible (TestSchooling)
+BIRTH	^125\.	Done	Parents see to lessons. On working mornings a parent who is up and free walks a child under nine to the schoolroom and tells an older one to go; a strict parent hears if lessons were skipped (TestSchooling)
+BIRTH	^126\.	Partial	Letters, a tongue and some arcana at lessons
+BIRTH	^127\.	Partial	The teacher teaches tongues she knows
+BIRTH	^128\.	Partial	Existing apprenticeships and guild terms (LEGACY)
+BIRTH	^129\.	Done	A child can ask a parent whether they may go to a friend's, the river, the market, the woods or another town. The parent weighs distance from home, danger (deep water for a non-swimmer, wolves), age, whether the child knows the way, a friend's company, unfinished chores, the hour, the weather and recent behaviour, tipped by their own nature (TestAskingAndAmbitions)
+BIRTH	^130\.	Done	A growing body does only what it is old enough for, refused where it is tried: fighting, jumping, running, swimming the deep river, riding, climbing, building, opening heavy lids, whistling for a horse. Time-menu routines too (TestAGrowingBody, TestABabysTime)
+BIRTH	^131\.	Done	From about twelve, what a child spends their days on turns into something they would like to be. It is reconsidered each season, parents react, and it is settled when they come of age (TestAskingAndAmbitions)
+BIRTH	^132\.	Done	One continuous life: growing up keeps everything
+BIRTH	^133\.	Done	Nothing about magic is chosen or shown at the start (TestBornIntoTheWorld, TestMagicIsFoundNotGiven)
+BIRTH	^134\.	Done	Potential and thread inherited from the parents' magic, often none (life.go Birth, bindNewborn)
+BIRTH	^135\.	Done	No gift is common; a whole life can pass without magic
+BIRTH	^136\.	Done	The sheet says none that you know of; casting is impossible until found (TestMagicIsFoundNotGiven)
+BIRTH	^137\.	Done	A gifted child may once show a small sign. A parent who notices it remembers, and later takes the child to Mira at the Archive one afternoon to have it looked at; if that parent is Mira herself, she looks there and then. The sign alone reveals nothing (magicSign; TestMagicIsFoundNotGiven, TestParentsActOnASign)
+BIRTH	^138\.	Done	Parents know only what they saw or were told: a sign nobody noticed leads nowhere, and a child no practitioner looks at may never learn of a gift
+BIRTH	^139\.	Done	Mira can feel a gift and its thread, not its depth, and may miss a faint one (assessMagic; TestMagicIsFoundNotGiven)
+BIRTH	^140\.	Done	Waking takes lessons, then mastery grows with practice (potential.go)
+BIRTH	^141\.	Done	A parent told of a gift may set their heart on it if they care about schooling or have some gift themselves. They then hope for a mage and put twenty coins aside each week for Mira's lessons while the purse allows, or say so when it does not (TestParentsActOnASign)
+BIRTH	^142\.	Partial	A faint gift may lie too deep for lessons (fixed at birth); Mira says so and stops taking coin for lessons. A parent who hopes for it begins a search: asks Mira, travellers, merchants and the innkeeper (true word only if the holder's name has really got about, otherwise rumour, often wrong), puts coin aside each day, and when there's a lead with roads there and back books two seats and walks the child down to the caravan; town by town they go on by real passages, ask after the holder on arrival, and book the way home (threads_search.go; TestTheSearchForTheAwakening). Still to do: books, academies, buying a mount, arranging childcare
+BIRTH	^143\.	Done	The holder may be far off, unknown (rumours send the family to the wrong towns), unwilling (hidden or refusing), unable (too little potential), unaware of their power, or dead; the family can give up after four years of asking. The holder is never moved nearer (TestTheSearchForTheAwakening)
+BIRTH	^144\.	Done	The existing magic system is unchanged; a born gift wakes and grows the same way
+BIRTH	^145\.	Partial	Childhood follows whichever family you are born to; few circumstance-specific things yet
+BIRTH	^146\.	Partial	A farmer's child is asked to help in the fields and goes on meadow outings; there are no farm-specific seasons of childhood yet
+BIRTH	^147\.	Partial	A merchant's child minds the counter and goes round the market; no travelling merchant family yet
+BIRTH	^148\.	Partial	A fisher's child baits hooks with their parent and goes fishing with a lent rod at real water
+BIRTH	^149\.	Open	Not yet
+BIRTH	^150\.	Open	Not yet
+BIRTH	^151\.	Open	Not yet
+BIRTH	^152\.	Open	Not yet
+BIRTH	^153\.	Partial	A small child rides up in front of you in your arms, a bigger one up behind you with their parent's leave: in a saddle, on a sound animal, a pony or a donkey not with full bags too; she's slower and tires sooner, you don't gallop with a child aboard, and in a fright you get down holding them rather than being thrown. The same child the whole way, kept through a save (TestRidingWithALittleOne, TestRidingTwoUp). Still to do: a parent taking the child player up with them
+BIRTH	^154\.	Partial	Each town a child reaches on the road is kept as a childhood memory, with who they were with. Still to do: memories of the road itself
+BIRTH	^155\.	Done	The infant HUD replaces the adult one (drawInfantHUD)
+BIRTH	^156\.	Done	Hunger, comfort, cleanliness and tiredness shown as a baby feels them
+BIRTH	^157\.	Done	Who is holding you and who is near, by what you know of them
+BIRTH	^158\.	Done	Look shows what is around
+BIRTH	^159\.	Done	A note when you first sit, crawl, stand, walk or speak
+BIRTH	^160\.	Partial	The adult interface returns when you can use it; not yet piece by piece
+BIRTH	^161\.	Done	The baby guide (U) lists what you can do now
+BIRTH	^162\.	Done	No hidden adult powers: every adult action asks can(), from infancy through childhood (TestABabyCantDoWhatAGrownUpCan, TestAGrowingBody)
+BIRTH	^163\.	Done	Swaddled newborn, sitter and crawler figures (baby_art.go)
+BIRTH	^164\.	Done	Toddler proportions
+BIRTH	^165\.	Partial	The child figure grows in steps
+BIRTH	^166\.	Partial	The existing ageing of adults
+BIRTH	^167\.	Partial	Carrying is shown; feeding and changing are shown as time spent with the baby
+BIRTH	^168\.	Partial	The baby is drawn in the carrier's arms in both 2D and 3D; arm poses are approximate
+BIRTH	^169\.	Done	Cradles (cradle.go)
+BIRTH	^170\.	Partial	Crying and cooing sounds with captions
+BIRTH	^171\.	Done	Care records for every baby (InfantCare)
+BIRTH	^172\.	Done	Carrier and minder are separate (InfantCare.Carrier, Minder)
+BIRTH	^173\.	Done	Feed, change, rock and settle as real timed steps
+BIRTH	^174\.	Done	Care fits into each carer's day (carePlan)
+BIRTH	^175\.	Done	Crying interrupts; sleeping carers wake
+BIRTH	^176\.	Done	Milk, cloths and timber found, bought or fetched (feedChild, clothsFor, makeFamilyCradle)
+BIRTH	^177\.	Done	If one carer cannot, another who hears answers (TestBabiesAreCaredFor)
+BIRTH	^178\.	Partial	Babies away from the valley's live map are cared for by the same rules when nearby; distant summary care is not separate yet
+BIRTH	^179\.	Done	No player-only care: the same code for everyone (TestBabiesAreCaredFor)
+BIRTH	^180\.	Done	A baby left without food weakens; there is no protection beyond real care
+BIRTH	^181\.	Done	Familiarity grows through care
+BIRTH	^182\.	Done	Childhood memories are kept in the journal. Those from before about three survive only as a feeling (TestFamilyTime)
+BIRTH	^183\.	Done	Parents remember milestones, games, outings and assessments they shared
+BIRTH	^184\.	Done	A parent telling a story sometimes tells a true one from the chronicle: something they or the grandparents did (TestChildAsksAndRemembers)
+BIRTH	^185\.	Partial	Toys given and kept stay with you as ordinary belongings. Nothing yet marks them as keepsakes
+BIRTH	^186\.	Done	Games played with other children are kept as memories. Grown up and meeting again after a year or more, a childhood friend recalls what you actually did together (TestLeavingAndComingBack)
+BIRTH	^187\.	Done	Childhood memories keep where they happened. A grown-up coming back there years later remembers it, once (TestChildAsksAndRemembers)
+BIRTH	^188\.	Partial	A grown life can marry and have children in the existing ways
+BIRTH	^189\.	Done	One identity for the whole life
+BIRTH	^190\.	Done	Death leaves the world and its people as they are (TestAnotherLifeIsABirth)
+BIRTH	^191\.	Done	The next ordinary life is the next real birth (TestAnotherLifeIsABirth)
+BIRTH	^192\.	Done	Later lives are born into later generations
+BIRTH	^193\.	Done	The next life starts knowing nothing: map and codex cleared (TestAnotherLifeIsABirth)
+BIRTH	^194\.	Done	SIN possession is offered only when SIN is unlocked
+BIRTH	^195\.	Done	The player is the same Actor and PlayerData as before, bound to the world's child
+BIRTH	^196\.	Done	can() is the one capability query (lifestage.go)
+BIRTH	^197\.	Done	The world clock is the only clock
+BIRTH	^198\.	Done	Development checked daily and on practice (developDay, tryCap)
+BIRTH	^199\.	Done	One Birth call, one record (TestBornIntoTheWorld)
+BIRTH	^200\.	Done	Binding takes over the child record (bindNewborn; TestBornIntoTheWorld)
+BIRTH	^201\.	Done	Carrying links are kept in step both ways and saved
+BIRTH	^202\.	Done	Care is planned in the NPC brain
+BIRTH	^203\.	Partial	Names, map, magic and reading are bounded; codex, bestiary and some menus are not
+BIRTH	^204\.	Done	Birth time, care, development and carrying survive saving and loading (TestABabyLearnsByHearing)
+BIRTH	^205\.	Partial	Rewind is a SIN tool; infancy state saves with the rest
+BIRTH	^206\.	Done	Older saves have no birth minute and load as before
+BIRTH	^207\.	Done	The hero creation screen is reachable only through SIN; ordinary new games and new lives go through birth
+BIRTH	^208\.	Done	SIN /child shows a newborn or child: stage, abilities and when the rest come, developmental pace, care, words and hidden magic (TestSinSeesChildhood)
+BIRTH	^209\.	Done	SIN /household shows parents, grandparents, siblings, home and cradle; /family now also shows a born life's family line (TestSinSeesChildhood)
+BIRTH	^210\.	Done	SIN /care shows every baby: where they are, their needs, crying, who is coming, and each carer's practice (TestSinSeesChildhood)
+BIRTH	^211\.	Done	SIN /child shows the abilities to come and when, the pace, words and letters (TestSinSeesChildhood)
+BIRTH	^212\.	Done	SIN /childhood shows the valley's children by age band, those cared for, orphaned and of school age, and the births and infant deaths on record (TestSinSeesChildhood)
+BIRTH	^213\.	Done	TestNewGameAsksOnlyAboutTheWorld
+BIRTH	^214\.	Done	TestBornIntoTheWorld
+BIRTH	^215\.	Done	TestBornIntoTheWorld
+BIRTH	^216\.	Partial	Inheritance runs in Birth; no dedicated genetics test
+BIRTH	^217\.	Done	TestMagicIsFoundNotGiven
+BIRTH	^218\.	Done	TestABabyCantDoWhatAGrownUpCan
+BIRTH	^219\.	Done	TestABabyCantDoWhatAGrownUpCan
+BIRTH	^220\.	Done	TestABabyCantDoWhatAGrownUpCan
+BIRTH	^221\.	Done	TestBabiesAreCaredFor
+BIRTH	^222\.	Done	TestBabiesAreCaredFor
+BIRTH	^223\.	Done	TestBornIntoTheWorld, TestBabiesAreCaredFor
+BIRTH	^224\.	Partial	Handovers run in TestBabiesAreCaredFor; no test on its own
+BIRTH	^225\.	Done	A smith holding the baby as work begins hands them to someone at home who can mind them; with nobody at home, the baby goes along to the work (TestWorkAndParenting)
+BIRTH	^226\.	Partial	A villager's baby has care (TestBabiesAreCaredFor); distant care untested
+BIRTH	^227\.	Done	TestAGrowingBody
+BIRTH	^228\.	Done	TestABabyLearnsByHearing
+BIRTH	^229\.	Done	TestSchooling
+BIRTH	^230\.	Done	TestFamilyOuting
+BIRTH	^231\.	Done	TestTheSearchForTheAwakening: the deep gift, the futile lessons, the search begun, word heard, coin saved, the first leg booked from home, on toward the lead, woken there as the child's own power and a passage home booked; and an unaware holder, a dead one and a wrong town
+BIRTH	^232\.	Partial	Toys, play with parents, birthdays and outings are tested (TestFamilyTime, TestFamilyOuting). A whole childhood is not yet run end to end
+BIRTH	^233\.	Done	TestFamilyTime, TestFamilyOuting
+BIRTH	^234\.	Done	TestAnotherLifeIsABirth
+BIRTH	^235\.	Done	TestABabyLearnsByHearing
+BIRTH	^236\.	Open	Not yet
+BIRTH	^237\.	Done	TestRecordInfancy records 24 seconds of a new life as played: the night of the birth at home, a hungry baby crying and a carer coming on foot to feed them, and being laid in the family cradle. The skipped stretches between are captioned with how long
+BIRTH	^238\.	Done	Every section has an honest status and level here; nothing untested is marked Tested
+BIRTH	^239\.	Partial	The birth itself works this way; the childhood after it is partial
+BIRTH	^240\.	Open	Not yet
+BIRTH	^241\.	Partial	A caring household plays, celebrates and goes out together. Later childhood is partial
+BIRTH	^242\.	Partial	Magic can be found by assessment; parents with ambitions are not yet simulated
+BIRTH	^243\.	Open	Not yet
+BIRTH	^244\.	Done	Friends made at play and lessons are remembered on both sides. Years apart, meeting again brings back the games you really played (TestLeavingAndComingBack)
+BIRTH	^245\.	Done	A grown child who sets up their own home leaves with their parents' reactions by temperament (proud, worried, excited or sad), food and coin they can spare, and a request to write. A season with no visit brings a letter with home news, and parents walk over to visit on rest days (TestLeavingAndComingBack)
+BIRTH	^246\.	Done	Coming back after a year or more, parents greet you with a real shared memory from childhood. The same people and relationships persisted all along (TestLeavingAndComingBack)
 THREADS	^Move I — Flame\ Touch$	Partial	Implemented: a small held flame: lights candles, lamps, hearths and campfires and warms you, and never starts a grass fire. Castable with N or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own
 THREADS	^Move II — Blazing\ Burst$	Partial	Implemented: one of the thread's first spells, cast exactly as before (magic.go): a bolt that burns, freezes, chains, lifts stone or burns corruption. Castable with Q or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own
 THREADS	^Move III — Inferno$	Partial	Implemented: one of the thread's first great spells, cast as before (magic.go): a ring of fire, an ice path, a stone wall, a stunning field, healing light or a wind dash. Needs the second level of mastery; castable with F or the hotbar; cost, recovery, icon and saved state (TestEveryMoveCasts). A villager with it uses it by the general rules (in a fight when it fits; at work or asked, for the everyday kinds). Still to do: rules of its own
@@ -282,9 +530,9 @@ THREADS	^Unique holder\'s life	Partial	They live their own life abroad: grow up,
 THREADS	^World generation	Done	Chosen from the whole world's people when the world is made and kept in the registry; loading never makes another
 THREADS	^NPC autonomy	Partial	The holder wakes gifts abroad as they choose; Awaken needs a willing, awake person with real potential and wakes their own power
 THREADS	^Agricultural mage	Partial	Waters and brings on the crops about them by day, at most once an hour; can be asked to see to the crops by you
-THREADS	^Magical builder	Open	
+THREADS	^Magical builder	Partial	A hired builder with Earth Creation raises and shapes the stone, one with Gravity makes it light to lift: three more hours on a shift, from their reserve, and the site board says so; other powers do nothing for a building (TestMagicalBuilder)
 THREADS	^Healer	Partial	Heals the hurt near them, and you when asked, for a fee or as a favour
-THREADS	^Magical sailor	Open	
+THREADS	^Magical sailor	Partial	When a ship is becalmed, anyone aboard with a power that can call or push a wind (you or a passenger) fills the sails, at a day's cost to their reserve, and the voyage loses no day; with nobody, it does (TestMagicalSailor)
 THREADS	^Teleporter	Partial	Can be asked to take you home, with your horse
 THREADS	^Frost practitioner	Partial	Keeps your food (and your house's stores, cast there) cold a few days as a service or by your own Freeze Touch, and it really spoils less (TestMagicalEconomy)
 THREADS	^Animal specialist	Partial	Calms or scatters a wild animal that comes for them
@@ -367,7 +615,7 @@ THREADS	^62\.	Done	No move makes or implies machines; the medieval word check co
 THREADS	^63\.	Partial	Using magic in the tournament ring is a foul that disqualifies you
 THREADS	^64\.	Partial	As 41-42: villagers fighting choose among their moves each second
 THREADS	^65\.	Partial	Each knight has their own power (not the same three moves), and an order trains its members in magic and steel together. Still to do: knights fighting in person
-THREADS	^66\.	Open	
+THREADS	^66\.	Partial	A healer in a fight heals whichever companion is worse off, not only themselves; a warder sets a ward or a strengthening on a hurt ally; a hurt practitioner retreats by blink or passage; they never aim at those they spare (TestMagicalTeamwork)
 THREADS	^67\.	Partial	Badly hurt, a villager heals themselves if they can, or blinks or dashes away
 THREADS	^68\.	Done	The magic page (C, then M): thread, gift, reserve, mastery and its progress, waking lessons, who could teach you, and what magic is at work on you. What you haven't found about yourself stays hidden
 THREADS	^69\.	Done	Your power's own three-move panel: icon, name, description, cost, recovery, requirement and whether it's ready
@@ -423,254 +671,6 @@ THREADS	^118\.	Partial	Fights between villagers follow the same rules for all: a
 THREADS	^119\.	Done	TestStaysMedieval covers the new texts
 THREADS	^120\.	Partial	Statuses are a small map per person, ticked in a fixed order
 THREADS	^121\.	Partial	Tests and the requirement notes above
-BIRTH	^SUPREME CORRECTIVE	Partial	The numbered sections below say what is in and what is not
-BIRTH	^NATURAL BIRTH, GENETICS	Partial	Birth, infancy, care, development, language, hidden magic and the next life are in; much of later childhood, family outings and travel is still to come (see the numbered sections)
-BIRTH	^1\.	Done	The title offers Begin a New World, then a world-only screen, then the world is lived until a real birth (birth.go; TestNewGameAsksOnlyAboutTheWorld, TestBornIntoTheWorld)
-BIRTH	^2\.	Done	World seed, history, size, peoples, population, difficulty, magic, disasters, temper and detail only (NewWorldMenu; TestNewGameAsksOnlyAboutTheWorld)
-BIRTH	^3\.	Done	No name, race, family, appearance, background or gift is asked for a new life (TestNewGameAsksOnlyAboutTheWorld)
-BIRTH	^4\.	Done	Born lives start as StartBorn; the old beginnings are not offered for an ordinary life
-BIRTH	^5\.	Done	SIN possession and editors work as before; once SIN is opened, the title offers a new world as someone made by hand (the full old creation screen)
-BIRTH	^6\.	Done	No hidden options: the world screen draws words only, nothing about the person (TestNewGameAsksOnlyAboutTheWorld)
-BIRTH	^7\.	Partial	No portrait, name or gift is shown before the birth and magic is hidden on the sheet; the sheet still shows current attribute numbers
-BIRTH	^8\.	Done	BirthLoading shows the real stage it is on: making the land, living the history, settling the people, waiting for a birth (birth.go)
-BIRTH	^9\.	Done	The world lives its prehistory and then day by day until the birth (prehistory.go, preBirthDay)
-BIRTH	^10\.	Done	The mother is a grown villager born long before you, with her own home, work and family (TestBornIntoTheWorld)
-BIRTH	^11\.	Done	Pregnancies come only from the world's own couples (births(), canBear); the bound child keeps both parents
-BIRTH	^12\.	Done	The birth is one of the world's own pregnancies (Expecting) carried to term (pickBirth; TestBornIntoTheWorld)
-BIRTH	^13\.	Done	A seeded, even pick among the valley's current pregnancies; the player is not favoured (pickBirth)
-BIRTH	^14\.	Done	The same seed gives the same birth; a grown country shared between worlds no longer leaks between them (TestBornIntoTheWorld, TestOneSeedOneCountry)
-BIRTH	^15\.	Done	The world is lived until a pregnancy comes to term; how long that took is real world time (seed 777: 284 days) run on the loading screen
-BIRTH	^16\.	Done	You begin a newborn, age zero (TestBornIntoTheWorld)
-BIRTH	^17\.	Done	At the family's home, on the mother's bed, with the family about (TestBornIntoTheWorld)
-BIRTH	^18\.	Partial	A quiet, non-graphic birth: the household gathers, the midwife is by, lines from the family; no dedicated birth scene or camera
-BIRTH	^19\.	Partial	Your mother holding you, the first lines spoken over you, the first things you see; no blurred first sight
-BIRTH	^20\.	Done	The world's own Birth runs once and its child record becomes you (TestBornIntoTheWorld: one record, one chronicle entry)
-BIRTH	^21\.	Done	She lies in for three days, then goes on with her life and work (infancy.go)
-BIRTH	^22\.	Partial	Parents react by temperament (birthMoment); grandparents and siblings do not yet have their own reactions
-BIRTH	^23\.	Done	Named by the world's naming with the family name, at birth
-BIRTH	^24\.	Done	Recorded once in the chronicle (TestBornIntoTheWorld)
-BIRTH	^25\.	Partial	Race, skin, hair, eyes and magic potential come from the two parents (life.go Birth); a simple per-trait pick, not a genetic model
-BIRTH	^26\.	Partial	Children share their parents' colouring; faces are not inherited in detail
-BIRTH	^27\.	Done	Your race is whatever your parents' child is; mixed-race couples give either
-BIRTH	^28\.	Partial	Newborn, sitter, crawler, toddler and child looks, then the child and adult figures; adult features are fixed at birth
-BIRTH	^29\.	Partial	Nourishment (Thrive) slows development; appearance is not shaped by the environment
-BIRTH	^30\.	Partial	Grown lives can change hair and clothes in the usual ways; nothing to choose as a baby
-BIRTH	^31\.	Partial	Gift, potential and future power are hidden; current attributes are still listed on the sheet
-BIRTH	^32\.	Done	One clock: three hours played as a baby is three hours of life (TestABabyCantDoWhatAGrownUpCan)
-BIRTH	^33\.	Done	No infancy montage or skip anywhere (TestABabyCantDoWhatAGrownUpCan)
-BIRTH	^34\.	Done	No childhood skip; ageing comes from the calendar
-BIRTH	^35\.	Done	The rate is the same at every age; speed and waiting are the same choices for everyone (TestABabyCantDoWhatAGrownUpCan, TestABabysTime)
-BIRTH	^36\.	Partial	Babies sleep on their own needs in arms or the cradle; sleep does not yet pass time faster for a baby
-BIRTH	^37\.	Done	Escape pauses as at any age
-BIRTH	^38\.	Done	SIN time control is unchanged
-BIRTH	^39\.	Done	Age, stage and milestones are worked out from the birth minute on the calendar (lifestage.go)
-BIRTH	^40\.	Done	Pacing written in TEST_REPORT.md: a game day is 24 real minutes, a year 16 real hours; sitting about 8 h, walking about 17 h, first words about 16 h, a human grown at 16 after about 256 h
-BIRTH	^41\.	Done	Walking, running, fighting, casting, bags, doors, tools, reading and talk are refused where they are carried out (can(); TestABabyCantDoWhatAGrownUpCan)
-BIRTH	^42\.	Done	Cry, Look, Reach, Babble (Talk once words come) and Rest (infant_play.go)
-BIRTH	^43\.	Done	Hunger, wet, tiredness and wanting to be held each make you cry; carers guess what it is (TestBabiesAreCaredFor)
-BIRTH	^44\.	Done	Crying on purpose calls someone (TestABabyCantDoWhatAGrownUpCan)
-BIRTH	^45\.	Done	Comfort from familiar arms, rocking and settling (infancy.go)
-BIRTH	^46\.	Done	Real feeds by the mother, or milk from the pantry or bought, about every four hours (TestBabiesAreCaredFor)
-BIRTH	^47\.	Done	Changes with cloths that are rinsed and reused, old linen when there are none (TestBabiesAreCaredFor)
-BIRTH	^48\.	Done	Sleep and waking on the baby's own needs; put down in the cradle at night
-BIRTH	^49\.	Done	Carried in the mother's arms from birth (TestBornIntoTheWorld)
-BIRTH	^50\.	Partial	Held cradled in arms; hip, shoulder and sling carries are not yet drawn
-BIRTH	^51\.	Done	Handed between carers when one goes to work or bed (handTo, planHandOn)
-BIRTH	^52\.	Done	The family makes a cradle from its own timber or the woodcutter's; cradle kit at the bench (cradle.go; TestBabiesAreCaredFor)
-BIRTH	^53\.	Done	The movement keys look about while you are held (infant_play.go)
-BIRTH	^54\.	Partial	Unknown words show as sounds, names are unknown until learnt; no low, blurred baby view
-BIRTH	^55\.	Done	Familiar faces and voices grow with time and comfort you more (Development.Familiar)
-BIRTH	^56\.	Partial	Looking and reaching notice new things and count toward development; no toys yet
-BIRTH	^57\.	Partial	Practice at looking, reaching and babbling brings milestones on; no play objects yet
-BIRTH	^58\.	Done	Care is part of every carer's own planning (carePlan in chooseActivity)
-BIRTH	^59\.	Done	Parents answer, feed, change, settle and carry you (TestBabiesAreCaredFor)
-BIRTH	^60\.	Done	Either parent, or whoever is nearest and hears, answers; both grow practised (CareXP)
-BIRTH	^61\.	Partial	Carers keep their work and sleep and hand the baby on; leisure is not balanced against care
-BIRTH	^62\.	Done	A carer going to work hands the baby to a minder or takes them along (planHandOn)
-BIRTH	^63\.	Done	Handovers at work and bedtime (planHandOn, handTo)
-BIRTH	^64\.	Done	A minder checks on a baby every ten minutes (minderCheck)
-BIRTH	^65\.	Partial	Patience changes how well a carer guesses; no wider parenting styles yet
-BIRTH	^66\.	Partial	Tender lines, cuddles and comfort; little else yet
-BIRTH	^67\.	Done	Carers can guess wrong and try something else (guessOrder)
-BIRTH	^68\.	Done	Carers grow practised with each baby and guess better (CareXP; TestBabiesAreCaredFor)
-BIRTH	^69\.	Partial	Parents speak about milestones they see; they do not yet talk about the child to others
-BIRTH	^70\.	Done	Carers are the valley's real people, with their own lives
-BIRTH	^71\.	Partial	A carer who is asleep or away is replaced by another who hears; illness is not handled on its own
-BIRTH	^72\.	Partial	If a carer dies, whoever else hears answers; guardianship does not pass formally yet
-BIRTH	^73\.	Done	Each ability comes at its own age, with practice and a personal pace (lifestage.go)
-BIRTH	^74\.	Done	Stages are labels; abilities come from the age each one is ready
-BIRTH	^75\.	Done	Sit about 6 months, crawl 8, stand 10, walk about 12 to 13, run at 2, scaled by race
-BIRTH	^76\.	Done	Sitting comes with age and practice
-BIRTH	^77\.	Done	Crawling moves you when you are put down
-BIRTH	^78\.	Done	Standing comes before walking
-BIRTH	^79\.	Done	Toddling, then walking, faster as it comes
-BIRTH	^80\.	Done	Whoever sees a first step remembers it (milestoneWitnessed)
-BIRTH	^81\.	Done	Running at about two, then jumping and climbing
-BIRTH	^82\.	Partial	Baby, toddler and child figures by age; growth between them is in steps
-BIRTH	^83\.	Done	Each child's own pace, slower when poorly fed (devPace)
-BIRTH	^84\.	Done	Born lives start with no language (TestABabyLearnsByHearing)
-BIRTH	^85\.	Done	Speech is sounds until enough is heard (TestABabyLearnsByHearing)
-BIRTH	^86\.	Done	Names are learnt by hearing them (TestABabyLearnsByHearing)
-BIRTH	^87\.	Done	Babbling, which parents answer
-BIRTH	^88\.	Done	First words from what has been heard most (firstWords)
-BIRTH	^89\.	Done	Before a child can hold a conversation, talking to someone offers what they can do: say their words, hold up their arms to a carer to be picked up, or wriggle down. Conversation opens when understanding allows (littleTalk; TestAGrowingBody)
-BIRTH	^90\.	Partial	Only the common tongue is learnt by hearing so far
-BIRTH	^91\.	Done	The words you know are the ones you heard (Practice heard:)
-BIRTH	^92\.	Done	Reading and journals need letters learnt at lessons, about twenty-five mornings (TestLettersAreLearned)
-BIRTH	^93\.	Done	A child with sentences can ask who someone is (and is told their name) or what something is: the nearest animal goes in the bestiary, the nearest building in the codex, answered by what the person knows (TestChildAsksAndRemembers)
-BIRTH	^94\.	Done	A newborn knows almost none of the map; what you see is added (TestAnotherLifeIsABirth)
-BIRTH	^95\.	Partial	The home is what you see first and most; no separate home familiarity
-BIRTH	^96\.	Partial	Seen as it happens when you are carried out; no special first-outing moment
-BIRTH	^97\.	Done	Name tags only for people whose names you know (TestABabyLearnsByHearing)
-BIRTH	^98\.	Partial	First sights are noticed; meeting people is not yet marked
-BIRTH	^99\.	Partial	Names, map and magic are bounded by what you know; codex and bestiary are not yet checked
-BIRTH	^100\.	Done	SIN keeps its full view, apart from ordinary play
-BIRTH	^101\.	Partial	Baby actions, then toys, parents offering to play, outings, birthdays, and the existing lessons, play and chores. Sibling play and many later activities are still to come
-BIRTH	^102\.	Partial	Toddlers crawl and toddle about and see more; no toddler-specific things to get into
-BIRTH	^103\.	Done	Rag doll, spinning top, woven ball and little cart, alongside the carved wooden animals friends whittle. Each is made at a bench, bought from Oswin, given by a parent for a birthday, or inherited with a house. Played with, they leave a memory (family_time.go; TestFamilyTime)
-BIRTH	^104\.	Done	A parent with time free sometimes offers catch, a story, a song, a look at an animal close by, hide and seek, drawing, a walk round the garden, or letters. The child says yes by talking to them, or lets it pass. Saying yes gives twenty real minutes together; a baby is sung to or told stories in arms (TestFamilyTime)
-BIRTH	^105\.	Partial	Play with other children (PlayWith) includes siblings; nothing sibling-specific
-BIRTH	^106\.	Partial	Friends from lessons and play (lessonFriends, PlayWith)
-BIRTH	^107\.	Done	On rest days a parent may take the child fishing, round the market, for a walk on the meadow, to the grandparents, or to watch a tournament. They walk there and back, a little one carried and an older one waiting for. A child who will not come gets the outing called off (outing.go; TestFamilyOuting)
-BIRTH	^108\.	Done	Needs a rod in the house. The parent walks to a real bank and fishes the real water, and a child old enough is lent a rod to try and hands it back. Fishing becomes a hobby and a memory (TestFamilyOuting)
-BIRTH	^109\.	Done	Some working mornings a parent asks a child of six or more to help at their work: the bellows at the forge, weeding the fields, baiting hooks, kneading dough, minding the counter, washing tankards, peeling onions, sorting herbs, stacking wood. Half an hour there beside them is the chore done, an interest grown and a memory kept (TestHelpingAtWork)
-BIRTH	^110\.	Partial	Helping at a parent's trade, lessons (letters, a tongue), fishing with a lent rod, garden walks and chores. Sewing, music and drawing are interests rather than skills taught
-BIRTH	^111\.	Partial	What a child spends time on grows into hobbies (hobby)
-BIRTH	^112\.	Done	Your birthday comes on the calendar. Parents wish you well, give a toy of their own or one bought from the shelf if they can afford it, and share something sweet if the larder has it. Friends wish you well and the notice board says so. Age changes regardless (TestFamilyTime)
-BIRTH	^113\.	Partial	Household talk goes on around you and is heard as words or sounds (hearingTick)
-BIRTH	^114\.	Done	Putting a little one down, each household has its own way: a lullaby, a story, a plain goodnight, or tucking in and checking the shutters. A baby hears the words
-BIRTH	^115\.	Partial	Grandparents and kin are real people through the family records
-BIRTH	^116\.	Done	Older siblings are villagers with their own lives
-BIRTH	^117\.	Done	The family can have more children in the ordinary way
-BIRTH	^118\.	Partial	Ordinary relationships between family members; no particular dynamics
-BIRTH	^119\.	Done	Parents keep their own work, needs and schedules; care fits around them
-BIRTH	^120\.	Done	The same care reaches villagers' babies as you (TestBabiesAreCaredFor)
-BIRTH	^121\.	Partial	The existing grief system applies to any death; nothing particular to childhood
-BIRTH	^122\.	Open	Not yet
-BIRTH	^123\.	Partial	The schoolroom lessons; not dependent on the family yet
-BIRTH	^124\.	Done	On working mornings a child born in the world who is actually in the room with the teacher, eight till eleven, learns minute by minute: letters, a tongue the teacher knows, a little arcana. It counts as being there, and the children beside them become friends. Sitting out the morning with time passing is still possible (TestSchooling)
-BIRTH	^125\.	Done	Parents see to lessons. On working mornings a parent who is up and free walks a child under nine to the schoolroom and tells an older one to go; a strict parent hears if lessons were skipped (TestSchooling)
-BIRTH	^126\.	Partial	Letters, a tongue and some arcana at lessons
-BIRTH	^127\.	Partial	The teacher teaches tongues she knows
-BIRTH	^128\.	Partial	Existing apprenticeships and guild terms (LEGACY)
-BIRTH	^129\.	Done	A child can ask a parent whether they may go to a friend's, the river, the market, the woods or another town. The parent weighs distance from home, danger (deep water for a non-swimmer, wolves), age, whether the child knows the way, a friend's company, unfinished chores, the hour, the weather and recent behaviour, tipped by their own nature (TestAskingAndAmbitions)
-BIRTH	^130\.	Done	A growing body does only what it is old enough for, refused where it is tried: fighting, jumping, running, swimming the deep river, riding, climbing, building, opening heavy lids, whistling for a horse. Time-menu routines too (TestAGrowingBody, TestABabysTime)
-BIRTH	^131\.	Done	From about twelve, what a child spends their days on turns into something they would like to be. It is reconsidered each season, parents react, and it is settled when they come of age (TestAskingAndAmbitions)
-BIRTH	^132\.	Done	One continuous life: growing up keeps everything
-BIRTH	^133\.	Done	Nothing about magic is chosen or shown at the start (TestBornIntoTheWorld, TestMagicIsFoundNotGiven)
-BIRTH	^134\.	Done	Potential and thread inherited from the parents' magic, often none (life.go Birth, bindNewborn)
-BIRTH	^135\.	Done	No gift is common; a whole life can pass without magic
-BIRTH	^136\.	Done	The sheet says none that you know of; casting is impossible until found (TestMagicIsFoundNotGiven)
-BIRTH	^137\.	Done	A gifted child may once show a small sign. A parent who notices it remembers, and later takes the child to Mira at the Archive one afternoon to have it looked at; if that parent is Mira herself, she looks there and then. The sign alone reveals nothing (magicSign; TestMagicIsFoundNotGiven, TestParentsActOnASign)
-BIRTH	^138\.	Done	Parents know only what they saw or were told: a sign nobody noticed leads nowhere, and a child no practitioner looks at may never learn of a gift
-BIRTH	^139\.	Done	Mira can feel a gift and its thread, not its depth, and may miss a faint one (assessMagic; TestMagicIsFoundNotGiven)
-BIRTH	^140\.	Done	Waking takes lessons, then mastery grows with practice (potential.go)
-BIRTH	^141\.	Done	A parent told of a gift may set their heart on it if they care about schooling or have some gift themselves. They then hope for a mage and put twenty coins aside each week for Mira's lessons while the purse allows, or say so when it does not (TestParentsActOnASign)
-BIRTH	^142\.	Partial	A faint gift may lie too deep for lessons (fixed at birth); Mira says so and stops taking coin for lessons. A parent who hopes for it begins a search: asks Mira, travellers, merchants and the innkeeper (true word only if the holder's name has really got about, otherwise rumour, often wrong), puts coin aside each day, and when there's a lead with roads there and back books two seats and walks the child down to the caravan; town by town they go on by real passages, ask after the holder on arrival, and book the way home (threads_search.go; TestTheSearchForTheAwakening). Still to do: books, academies, buying a mount, arranging childcare
-BIRTH	^143\.	Done	The holder may be far off, unknown (rumours send the family to the wrong towns), unwilling (hidden or refusing), unable (too little potential), unaware of their power, or dead; the family can give up after four years of asking. The holder is never moved nearer (TestTheSearchForTheAwakening)
-BIRTH	^144\.	Done	The existing magic system is unchanged; a born gift wakes and grows the same way
-BIRTH	^145\.	Partial	Childhood follows whichever family you are born to; few circumstance-specific things yet
-BIRTH	^146\.	Partial	A farmer's child is asked to help in the fields and goes on meadow outings; there are no farm-specific seasons of childhood yet
-BIRTH	^147\.	Partial	A merchant's child minds the counter and goes round the market; no travelling merchant family yet
-BIRTH	^148\.	Partial	A fisher's child baits hooks with their parent and goes fishing with a lent rod at real water
-BIRTH	^149\.	Open	Not yet
-BIRTH	^150\.	Open	Not yet
-BIRTH	^151\.	Open	Not yet
-BIRTH	^152\.	Open	Not yet
-BIRTH	^153\.	Open	Not yet
-BIRTH	^154\.	Partial	Each town a child reaches on the road is kept as a childhood memory, with who they were with. Still to do: memories of the road itself
-BIRTH	^155\.	Done	The infant HUD replaces the adult one (drawInfantHUD)
-BIRTH	^156\.	Done	Hunger, comfort, cleanliness and tiredness shown as a baby feels them
-BIRTH	^157\.	Done	Who is holding you and who is near, by what you know of them
-BIRTH	^158\.	Done	Look shows what is around
-BIRTH	^159\.	Done	A note when you first sit, crawl, stand, walk or speak
-BIRTH	^160\.	Partial	The adult interface returns when you can use it; not yet piece by piece
-BIRTH	^161\.	Done	The baby guide (U) lists what you can do now
-BIRTH	^162\.	Done	No hidden adult powers: every adult action asks can(), from infancy through childhood (TestABabyCantDoWhatAGrownUpCan, TestAGrowingBody)
-BIRTH	^163\.	Done	Swaddled newborn, sitter and crawler figures (baby_art.go)
-BIRTH	^164\.	Done	Toddler proportions
-BIRTH	^165\.	Partial	The child figure grows in steps
-BIRTH	^166\.	Partial	The existing ageing of adults
-BIRTH	^167\.	Partial	Carrying is shown; feeding and changing are shown as time spent with the baby
-BIRTH	^168\.	Partial	The baby is drawn in the carrier's arms in both 2D and 3D; arm poses are approximate
-BIRTH	^169\.	Done	Cradles (cradle.go)
-BIRTH	^170\.	Partial	Crying and cooing sounds with captions
-BIRTH	^171\.	Done	Care records for every baby (InfantCare)
-BIRTH	^172\.	Done	Carrier and minder are separate (InfantCare.Carrier, Minder)
-BIRTH	^173\.	Done	Feed, change, rock and settle as real timed steps
-BIRTH	^174\.	Done	Care fits into each carer's day (carePlan)
-BIRTH	^175\.	Done	Crying interrupts; sleeping carers wake
-BIRTH	^176\.	Done	Milk, cloths and timber found, bought or fetched (feedChild, clothsFor, makeFamilyCradle)
-BIRTH	^177\.	Done	If one carer cannot, another who hears answers (TestBabiesAreCaredFor)
-BIRTH	^178\.	Partial	Babies away from the valley's live map are cared for by the same rules when nearby; distant summary care is not separate yet
-BIRTH	^179\.	Done	No player-only care: the same code for everyone (TestBabiesAreCaredFor)
-BIRTH	^180\.	Done	A baby left without food weakens; there is no protection beyond real care
-BIRTH	^181\.	Done	Familiarity grows through care
-BIRTH	^182\.	Done	Childhood memories are kept in the journal. Those from before about three survive only as a feeling (TestFamilyTime)
-BIRTH	^183\.	Done	Parents remember milestones, games, outings and assessments they shared
-BIRTH	^184\.	Done	A parent telling a story sometimes tells a true one from the chronicle: something they or the grandparents did (TestChildAsksAndRemembers)
-BIRTH	^185\.	Partial	Toys given and kept stay with you as ordinary belongings. Nothing yet marks them as keepsakes
-BIRTH	^186\.	Done	Games played with other children are kept as memories. Grown up and meeting again after a year or more, a childhood friend recalls what you actually did together (TestLeavingAndComingBack)
-BIRTH	^187\.	Done	Childhood memories keep where they happened. A grown-up coming back there years later remembers it, once (TestChildAsksAndRemembers)
-BIRTH	^188\.	Partial	A grown life can marry and have children in the existing ways
-BIRTH	^189\.	Done	One identity for the whole life
-BIRTH	^190\.	Done	Death leaves the world and its people as they are (TestAnotherLifeIsABirth)
-BIRTH	^191\.	Done	The next ordinary life is the next real birth (TestAnotherLifeIsABirth)
-BIRTH	^192\.	Done	Later lives are born into later generations
-BIRTH	^193\.	Done	The next life starts knowing nothing: map and codex cleared (TestAnotherLifeIsABirth)
-BIRTH	^194\.	Done	SIN possession is offered only when SIN is unlocked
-BIRTH	^195\.	Done	The player is the same Actor and PlayerData as before, bound to the world's child
-BIRTH	^196\.	Done	can() is the one capability query (lifestage.go)
-BIRTH	^197\.	Done	The world clock is the only clock
-BIRTH	^198\.	Done	Development checked daily and on practice (developDay, tryCap)
-BIRTH	^199\.	Done	One Birth call, one record (TestBornIntoTheWorld)
-BIRTH	^200\.	Done	Binding takes over the child record (bindNewborn; TestBornIntoTheWorld)
-BIRTH	^201\.	Done	Carrying links are kept in step both ways and saved
-BIRTH	^202\.	Done	Care is planned in the NPC brain
-BIRTH	^203\.	Partial	Names, map, magic and reading are bounded; codex, bestiary and some menus are not
-BIRTH	^204\.	Done	Birth time, care, development and carrying survive saving and loading (TestABabyLearnsByHearing)
-BIRTH	^205\.	Partial	Rewind is a SIN tool; infancy state saves with the rest
-BIRTH	^206\.	Done	Older saves have no birth minute and load as before
-BIRTH	^207\.	Done	The hero creation screen is reachable only through SIN; ordinary new games and new lives go through birth
-BIRTH	^208\.	Done	SIN /child shows a newborn or child: stage, abilities and when the rest come, developmental pace, care, words and hidden magic (TestSinSeesChildhood)
-BIRTH	^209\.	Done	SIN /household shows parents, grandparents, siblings, home and cradle; /family now also shows a born life's family line (TestSinSeesChildhood)
-BIRTH	^210\.	Done	SIN /care shows every baby: where they are, their needs, crying, who is coming, and each carer's practice (TestSinSeesChildhood)
-BIRTH	^211\.	Done	SIN /child shows the abilities to come and when, the pace, words and letters (TestSinSeesChildhood)
-BIRTH	^212\.	Done	SIN /childhood shows the valley's children by age band, those cared for, orphaned and of school age, and the births and infant deaths on record (TestSinSeesChildhood)
-BIRTH	^213\.	Done	TestNewGameAsksOnlyAboutTheWorld
-BIRTH	^214\.	Done	TestBornIntoTheWorld
-BIRTH	^215\.	Done	TestBornIntoTheWorld
-BIRTH	^216\.	Partial	Inheritance runs in Birth; no dedicated genetics test
-BIRTH	^217\.	Done	TestMagicIsFoundNotGiven
-BIRTH	^218\.	Done	TestABabyCantDoWhatAGrownUpCan
-BIRTH	^219\.	Done	TestABabyCantDoWhatAGrownUpCan
-BIRTH	^220\.	Done	TestABabyCantDoWhatAGrownUpCan
-BIRTH	^221\.	Done	TestBabiesAreCaredFor
-BIRTH	^222\.	Done	TestBabiesAreCaredFor
-BIRTH	^223\.	Done	TestBornIntoTheWorld, TestBabiesAreCaredFor
-BIRTH	^224\.	Partial	Handovers run in TestBabiesAreCaredFor; no test on its own
-BIRTH	^225\.	Done	A smith holding the baby as work begins hands them to someone at home who can mind them; with nobody at home, the baby goes along to the work (TestWorkAndParenting)
-BIRTH	^226\.	Partial	A villager's baby has care (TestBabiesAreCaredFor); distant care untested
-BIRTH	^227\.	Done	TestAGrowingBody
-BIRTH	^228\.	Done	TestABabyLearnsByHearing
-BIRTH	^229\.	Done	TestSchooling
-BIRTH	^230\.	Done	TestFamilyOuting
-BIRTH	^231\.	Done	TestTheSearchForTheAwakening: the deep gift, the futile lessons, the search begun, word heard, coin saved, the first leg booked from home, on toward the lead, woken there as the child's own power and a passage home booked; and an unaware holder, a dead one and a wrong town
-BIRTH	^232\.	Partial	Toys, play with parents, birthdays and outings are tested (TestFamilyTime, TestFamilyOuting). A whole childhood is not yet run end to end
-BIRTH	^233\.	Done	TestFamilyTime, TestFamilyOuting
-BIRTH	^234\.	Done	TestAnotherLifeIsABirth
-BIRTH	^235\.	Done	TestABabyLearnsByHearing
-BIRTH	^236\.	Open	Not yet
-BIRTH	^237\.	Done	TestRecordInfancy records 24 seconds of a new life as played: the night of the birth at home, a hungry baby crying and a carer coming on foot to feed them, and being laid in the family cradle. The skipped stretches between are captioned with how long
-BIRTH	^238\.	Done	Every section has an honest status and level here; nothing untested is marked Tested
-BIRTH	^239\.	Partial	The birth itself works this way; the childhood after it is partial
-BIRTH	^240\.	Open	Not yet
-BIRTH	^241\.	Partial	A caring household plays, celebrates and goes out together. Later childhood is partial
-BIRTH	^242\.	Partial	Magic can be found by assessment; parents with ambitions are not yet simulated
-BIRTH	^243\.	Open	Not yet
-BIRTH	^244\.	Done	Friends made at play and lessons are remembered on both sides. Years apart, meeting again brings back the games you really played (TestLeavingAndComingBack)
-BIRTH	^245\.	Done	A grown child who sets up their own home leaves with their parents' reactions by temperament (proud, worried, excited or sad), food and coin they can spare, and a request to write. A season with no visit brings a letter with home news, and parents walk over to visit on rest days (TestLeavingAndComingBack)
-BIRTH	^246\.	Done	Coming back after a year or more, parents greet you with a real shared memory from childhood. The same people and relationships persisted all along (TestLeavingAndComingBack)
 CAMERA	^1\.	Done	Causes found and measured. The world was drawn at 320x180 and doubled. Texels were sampled nearest-neighbour at about one per pixel, so their edges jumped whole pixels as the camera slid. Characters, shadows and props were rounded to whole art pixels while the ground moved finely under them. The fixed 60 ticks a second were drawn as they stood, so frames moved by one tick, none or two. Not causes: camera coordinates were already unrounded, and the window is integer-scaled. Written up in render_quality.go and TEST_REPORT.md (TestCameraShimmer, TestSpritesMoveSmoothly, TestFramesShowTheirMoment)
 CAMERA	^2\.	Done	The world is rasterised at 640x360 by default, with 320x180, 960x540 and 1280x720 in Settings, all measured for shimmer and cost. 1920x1080 was measured too slow for software rendering. The art stays low-resolution (TestCameraShimmer)
 CAMERA	^3\.	Done	Camera and object positions stay unrounded through projection. Sprites, shadows, particles and birds are placed at their fractional positions and rounded only when rasterised (TestSpritesMoveSmoothly)
@@ -1225,6 +1225,9 @@ LIFE	^203\. Gameplay accessibility audit	Done	25 major features checked against 
 LIFE	^204\. Graphical and audio acceptance	Partial	Fifteen scenes rendered in the engine and inspected (docs/acceptance, TestAcceptanceScenes, TestAcceptanceScenesAbroad); the inspection found faces that showed no feeling and clothes that changed mid-gesture (both fixed) and homes too bare (washstands, chests and shelves added). Still open: homes still sparse from the door, a dance that's hard to read at the default zoom, a thin tournament crowd, a colosseum's walls that read as earth more than stone. No audio captured
 LIFE	^205\. Long-term stability	Partial	Three seeds measured to 1,000 years end to end (TestLongTermStability, SCALE.md): population, children, ages, magic, money, the realm, wildlife, records, save size and time; the runs found and fixed a hang naming children, no courting in passed years, unburied dead, runaway records and runaway towns. 10,000 years has not been run end to end; long-lived peoples dominate and magic stays common
 LIFE	^206\. Truthful completion register	Done	Every row of REQUIREMENTS.md has a level, Designed to Graphically complete, worked out cautiously from its status and test unless a row claims more
+HUMAN	^96\. Multiple riders on suitable mounts	Partial	A grown rider can take a small child up in front in their arms, or offer anyone a ride up behind: a horse or a mule takes a grown passenger, a pony or a donkey only a child; only saddled, sound and rested, and a small mount not with full bags as well. They say yes or no as they would, and a child goes only with their parent's leave. Elephants, dragons and wagons with passengers aren't in this world (TestRidingWithALittleOne, TestRidingTwoUp)
+HUMAN	^97\. Visible rider positioning	Partial	The rider in the saddle, a little one held at the chest in front, a passenger seated behind and a little higher, facing the same way and rising with the stride; never two figures at the same spot. Getting up and down are the usual spring into and out of the saddle (TestRidingWithALittleOne, TestRidingTwoUp)
+HUMAN	^98\. Physical load	Partial	A second rider slows the mount and tires her sooner, a grown passenger more than a child; with a child aboard you keep to a walk and a trot; a fright throws a grown passenger with you, but with a child you get down together (TestRidingWithALittleOne, TestRidingTwoUp)
 *	bestiar|encyclopa	Partial	Bestiary journal tab for wildlife; no historical encyclopaedia yet
 *	animal|wildlife|ecosystem|extinct	Partial	Persistent ecology of 8 land species, 19 fish and 31 birds with homes, nests, breeding, food webs, extinction, bestiary (see ECO)
 *	domestic|breeding|livestock	Partial	Sheep, goats, hens breed across generations with a herdbook and inherited traits; dogs and new lineages still to do

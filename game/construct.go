@@ -538,7 +538,12 @@ func (w *World) planBuilderShift(a *Actor) *Activity {
 				w.Sound([]string{"build", "build", "saw"}[w.amb().Intn(3)], a) // the work, heard
 			}
 		}, func(w *World, a *Actor) bool {
-			got := w.work(pj, 4, a.Name)
+			hours := 4.0
+			if extra, how := w.builderMagic(a); extra > 0 {
+				hours += extra // a magical builder: stone lifted and set by their power (threads_ai.go)
+				pj.note(w, firstName(a.Name)+" "+how)
+			}
+			got := w.work(pj, hours, a.Name)
 			if pj.Builder != nil {
 				pj.Builder.Hours += got
 			}

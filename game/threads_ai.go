@@ -109,14 +109,42 @@ func (w *World) npcFightMagic(a *Actor, pw *PowerDef, foe *Actor) {
 	if a.MaxHP > 0 {
 		hurt = a.HP / a.MaxHP
 	}
+	// those fighting alongside: whoever they're with (you, if they're your
+	// companion), and anyone on their side close by and hurt
+	var hurtAlly *Actor
+	allies := 0
+	for _, t := range w.targetsIn(a, a.X, a.Y, 4*TS) {
+		if t == foe || !allyOf(a, t) || t.Mon != nil || t.Wild != nil {
+			continue
+		}
+		allies++
+		if t.MaxHP > 0 && t.HP < t.MaxHP*0.5 && (hurtAlly == nil || t.HP/t.MaxHP < hurtAlly.HP/hurtAlly.MaxHP) {
+			hurtAlly = t
+		}
+	}
 	best, bs := 0, 0.0
+	var for_ *Actor
 	for k := 1; k <= w.moveStage(a); k++ {
 		mv := &pw.Moves[k-1]
 		if a.Cb.MoveCD[k-1] > 0 || a.MP < mv.Cost {
 			continue
 		}
 		s := 0.0
+		var who *Actor
 		switch {
+		case mv.Kit == "heal" && hurtAlly != nil && hurtAlly.HP/hurtAlly.MaxHP < hurt && dist(hurtAlly.X, hurtAlly.Y, a.X, a.Y) < 2.4*TS:
+			// teamwork: the companion worse off than they are comes first
+			s, who = 3.5, hurtAlly
+		case mv.Kit == "allybuff" && allies > 0 && !fxHarmful(mv.St):
+			s = 1.5 + 0.4*float64(min(allies, 3)) // a ward, haste or breath for the group
+			for _, t := range w.targetsIn(a, a.X, a.Y, math.Max(mv.B, 2)*TS) {
+				if allyOf(a, t) && t.hasFx(mv.St) {
+					s = 0 // they have it already
+					break
+				}
+			}
+		case mv.Kit == "blink" && hurt < 0.3 && d < 3, mv.Kit == "passage" && allies > 0 && hurt < 0.25:
+			s = 3 // a retreat (a Passage takes the group with them)
 		case strikeKits[mv.Kit]:
 			if r := moveRange(mv); d <= r {
 				s = 2 + mv.A/10
@@ -157,7 +185,7 @@ func (w *World) npcFightMagic(a *Actor, pw *PowerDef, foe *Actor) {
 			}
 		}
 		if s > bs {
-			best, bs = k, s
+			best, bs, for_ = k, s, who
 		}
 	}
 	if best == 0 {
@@ -173,6 +201,11 @@ func (w *World) npcFightMagic(a *Actor, pw *PowerDef, foe *Actor) {
 	a.castFoe = foe
 	a.castAt = &[2]float64{foe.X, foe.Y}
 	a.markTarget = foe
+	if for_ != nil {
+		a.castFoe = for_ // the companion it's for
+		ax, ay = for_.X-a.X, for_.Y-a.Y
+		a.NPC.magicWhy += fmt.Sprintf(", for %s", firstName(for_.Name))
+	}
 	w.CastMove(a, best, ax, ay)
 	a.castFoe, a.castAt = nil, nil
 }
@@ -242,4 +275,64 @@ func (w *World) npcEverydayMagic(a *Actor, pw *PowerDef) bool {
 		}
 	}
 	return false
+}
+
+// builderMagic: a builder whose power moves earth or stone puts it to the
+// work, as their reserve allows: hours of hauling and setting done in
+// moments (THREADS §43, the magical builder).
+func (w *World) builderMagic(a *Actor) (float64, string) {
+	n := a.NPC
+	if n == nil || !n.Magic.Awake {
+		return 0, ""
+	}
+	pw := powerByID[n.Magic.Power]
+	if pw == nil {
+		return 0, ""
+	}
+	for k := w.moveStage(a); k >= 1; k-- {
+		mv := &pw.Moves[k-1]
+		// Earth Creation raises and shapes the stone; Gravity lightens it
+		earthy := mv.Kit == "dig" || mv.has("wall") || mv.has("dig") || mv.has("build") || (mv.Kit == "legacy" || mv.Kit == "legacy2") && pw.Aff[0] == AffStone
+		if !earthy || a.MP < mv.Cost*2 {
+			continue
+		}
+		a.MP -= mv.Cost * 2
+		n.magicWhy = "used " + mv.Name + " at the building site"
+		return 3, fmt.Sprintf("set the stone with %s, and the walls went up faster", mv.Name)
+	}
+	return 0, ""
+}
+
+// windAboard: someone on the voyage (you, or a passenger) with a power that
+// can fill the sails, and the reserve to: the magical sailor (THREADS §43).
+// They use it only when the wind has really failed.
+func (w *World) windAboard(j *Journey) (*Actor, string) {
+	var who []*Actor
+	who = append(who, w.Player)
+	for _, id := range j.Passengers {
+		if a := w.actorByID(id); a != nil {
+			who = append(who, a)
+		}
+	}
+	for _, a := range who {
+		var pw *PowerDef
+		stage := 0
+		switch {
+		case a.P != nil:
+			pw, stage = w.knownPower(a), w.moveStage(a)
+		case a.NPC != nil && a.NPC.Magic.Awake:
+			pw, stage = powerByID[a.NPC.Magic.Power], a.NPC.Magic.Stage
+		}
+		if pw == nil {
+			continue
+		}
+		for k := 1; k <= stage; k++ {
+			mv := &pw.Moves[k-1]
+			if (mv.has("sail") || mv.Kit == "air" || mv.Kit == "push" || mv.Kit == "pull" && pw.Aff[0] == AffGale || (mv.Kit == "legacy" || mv.Kit == "legacy2") && pw.Aff[0] == AffGale) && a.MP >= mv.Cost*3 {
+				a.MP -= mv.Cost * 3 // a day's sailing on it
+				return a, mv.Name
+			}
+		}
+	}
+	return nil, ""
 }

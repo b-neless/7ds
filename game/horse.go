@@ -194,11 +194,14 @@ func (w *World) Mount(p, h *Actor) string {
 	if !w.can(p, CapRide) {
 		return "You can't get up there on your own yet. A grown-up would have to lift you."
 	}
-	if p.Hauling != nil || p.CarryingActor != nil || p.Swimming || p.InBoat != nil || p.Pushing != nil {
+	if p.Hauling != nil || p.CarryingActor != nil && !carryingLittle(p) || p.Swimming || p.InBoat != nil || p.Pushing != nil {
 		return "You can't climb up with your hands full."
 	}
 	if h.Horse.Owner != p.ID {
 		return "Not your horse. It shies away."
+	}
+	if why := w.rideWithLittle(p, h); why != "" {
+		return why
 	}
 	if why := w.refusesRider(h); why != "" {
 		return why
@@ -229,6 +232,7 @@ func (w *World) Dismount(p *Actor) {
 	if h == nil {
 		return
 	}
+	w.LetDown(p, false) // whoever was up behind you gets down too (ride_double.go)
 	p.Riding = nil
 	h.X, h.Y = p.outX, p.outY
 	if h.X == 0 && h.Y == 0 {

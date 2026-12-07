@@ -127,6 +127,10 @@ type Actor struct {
 	Bug            *Bug      // an insect
 	Hawk           *Hawk     // the player's hawk (falconry.go)
 	Riding         *Actor    // the horse the player sits on
+	Pillion        *Actor    // someone riding behind you (ride_double.go)
+	Behind         *Actor    // the rider you're up behind
+	behindT        float64   // game minutes up behind them
+	behindAsk      bool      // asked to be let down
 	outX, outY     float64   // last outdoor spot (where a horse is left)
 	printX         float64   // where the last footprint was left
 	printY         float64

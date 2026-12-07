@@ -58,7 +58,7 @@ func (w *World) updateNPC(a *Actor, dt float64) {
 	if a.hopDur > 0 {
 		return // in mid-air
 	}
-	if a.CarriedBy != nil || n.Frozen || a.hasFx("stone") || (w.Admin != nil && w.Admin.FreezeNPCs) || a == w.Possessed {
+	if a.CarriedBy != nil || a.Behind != nil || n.Frozen || a.hasFx("stone") || (w.Admin != nil && w.Admin.FreezeNPCs) || a == w.Possessed {
 		if a.KO && a.CarriedBy == nil {
 			a.KOT -= dm
 		}

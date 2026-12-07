@@ -10,6 +10,9 @@ func sitePatch(t *testing.T, w *World, d *prefabDef) (int, int) {
 	t.Helper()
 	m := w.Over
 	p := w.Player
+	// the common needs the council's leave (politics.go): these tests are
+	// about building, so the player has it
+	w.pol().Leave[p.ID] = true
 	for y := 20; y < m.H-d.H-3; y++ {
 		for x := 10; x < m.W-d.W-3; x++ {
 			if m.At(x, y) != TGrass {

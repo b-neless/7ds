@@ -6,9 +6,9 @@ Statuses: **Done** (built, in the game, tested), **Partial** (some of it is in t
 
 Levels: **Designed** (written in a specification, nothing more), **Defined** (its data or rules exist in the game but it doesn't act yet), **Partially implemented**, **Functional** (works in the game), **Integrated** (works together with the systems around it), **Accessible** (reachable in ordinary play, without SIN, with what the world provides), **Tested** (an automated test proves it), **Graphically complete** (looks finished on screen). A row's level is worked out cautiously from its status unless the row claims one: Done counts as Tested only when its note names the test, and Integrated, Accessible and Graphically complete are never assumed.
 
-Totals: Done 610, Ongoing 4, Open 1742, Partial 1850.
+Totals: Done 610, Ongoing 4, Open 1737, Partial 1855.
 
-By level: Designed 1742, Partially implemented 1854, Functional 241, Tested 369.
+By level: Designed 1737, Partially implemented 1859, Functional 241, Tested 369.
 
 
 ## LEGENDS: Original master prompt (adapted to the original EVERWOVEN setting)
@@ -3557,9 +3557,9 @@ By level: Designed 1742, Partially implemented 1854, Functional 241, Tested 369.
 | THREADS | 42. Utility scoring | Partial | Partially implemented | Each castable move is scored for the moment (reach, damage, the foe's state, their own health, what's already on them) and the best taken. Still to do: weighing cost against the reserve left in a long fight |
 | THREADS | 43. Magic in ordinary work | Partial | Partially implemented | A villager with water or growth sees to the crops about them by day (farmers and herbalists especially); a healer sees to anyone hurt near them; a fire-worker lights a cold hearth at night; light on the night road; a warm dry draught when soaked indoors. Still to do: many other trades |
 | THREADS | Agricultural mage | Partial | Partially implemented | Waters and brings on the crops about them by day, at most once an hour; can be asked to see to the crops by you |
-| THREADS | Magical builder | Open | Designed |  |
+| THREADS | Magical builder | Partial | Partially implemented | A hired builder with Earth Creation raises and shapes the stone, one with Gravity makes it light to lift: three more hours on a shift, from their reserve, and the site board says so; other powers do nothing for a building (TestMagicalBuilder) |
 | THREADS | Healer | Partial | Partially implemented | Heals the hurt near them, and you when asked, for a fee or as a favour |
-| THREADS | Magical sailor | Open | Designed |  |
+| THREADS | Magical sailor | Partial | Partially implemented | When a ship is becalmed, anyone aboard with a power that can call or push a wind (you or a passenger) fills the sails, at a day's cost to their reserve, and the voyage loses no day; with nobody, it does (TestMagicalSailor) |
 | THREADS | Teleporter | Partial | Partially implemented | Can be asked to take you home, with your horse |
 | THREADS | Frost practitioner | Partial | Partially implemented | Keeps your food (and your house's stores, cast there) cold a few days as a service or by your own Freeze Touch, and it really spoils less (TestMagicalEconomy) |
 | THREADS | Animal specialist | Partial | Partially implemented | Calms or scatters a wild animal that comes for them |
@@ -3589,7 +3589,7 @@ By level: Designed 1742, Partially implemented 1854, Functional 241, Tested 369.
 | THREADS | 63. Fair combat rules | Partial | Partially implemented | Using magic in the tournament ring is a foul that disqualifies you |
 | THREADS | 64. NPC spell selection | Partial | Partially implemented | As 41-42: villagers fighting choose among their moves each second |
 | THREADS | 65. Magical knights | Partial | Partially implemented | Each knight has their own power (not the same three moves), and an order trains its members in magic and steel together. Still to do: knights fighting in person |
-| THREADS | 66. Magical teamwork | Open | Designed |  |
+| THREADS | 66. Magical teamwork | Partial | Partially implemented | A healer in a fight heals whichever companion is worse off, not only themselves; a warder sets a ward or a strengthening on a hurt ally; a hurt practitioner retreats by blink or passage; they never aim at those they spare (TestMagicalTeamwork) |
 | THREADS | 67. Magical self-preservation | Partial | Partially implemented | Badly hurt, a villager heals themselves if they can, or blinks or dashes away |
 | | **VOLUME XVIII — MAGIC INTERFACE AND HOTBAR** | | | |
 | THREADS | 68. Dedicated magic interface | Done | Functional | The magic page (C, then M): thread, gift, reserve, mastery and its progress, waking lessons, who could teach you, and what magic is at work on you. What you haven't found about yourself stays hidden |
@@ -3770,9 +3770,9 @@ By level: Designed 1742, Partially implemented 1854, Functional 241, Tested 369.
 | HUMAN | 94. Independent adulthood | Done | Tested | Coming of age, villagers' children and you choose your own path; parents accept, come round to, or resent the choice (TestParentsHopesAndChildrensLeanings, TestGrowingUp) |
 | HUMAN | 95. Family disagreements | Partial | Partially implemented | A choice of trade against a parent's hopes can be a remembered falling-out, with resentment on both sides; disagreements over marriage, travel or belief not yet (TestParentsHopesAndChildrensLeanings) |
 | | **VOLUME X — SHARED RIDING AND PHYSICAL COMPANIONSHIP** | | | |
-| HUMAN | 96. Multiple riders on suitable mounts | Partial | Partially implemented | Horse care, trust and riding |
-| HUMAN | 97. Visible rider positioning | Open | Designed |  |
-| HUMAN | 98. Physical load | Partial | Partially implemented | Three slots, versioned JSON, atomic writes, backup recovery |
+| HUMAN | 96. Multiple riders on suitable mounts | Partial | Partially implemented | A grown rider can take a small child up in front in their arms, or offer anyone a ride up behind: a horse or a mule takes a grown passenger, a pony or a donkey only a child; only saddled, sound and rested, and a small mount not with full bags as well. They say yes or no as they would, and a child goes only with their parent's leave. Elephants, dragons and wagons with passengers aren't in this world (TestRidingWithALittleOne, TestRidingTwoUp) |
+| HUMAN | 97. Visible rider positioning | Partial | Partially implemented | The rider in the saddle, a little one held at the chest in front, a passenger seated behind and a little higher, facing the same way and rising with the stride; never two figures at the same spot. Getting up and down are the usual spring into and out of the saddle (TestRidingWithALittleOne, TestRidingTwoUp) |
+| HUMAN | 98. Physical load | Partial | Partially implemented | A second rider slows the mount and tires her sooner, a grown passenger more than a child; with a child aboard you keep to a walk and a trot; a fright throws a grown passenger with you, but with a child you get down together (TestRidingWithALittleOne, TestRidingTwoUp) |
 | HUMAN | 99. Riding conversations | Partial | Partially implemented | Horse care, trust and riding |
 | HUMAN | 100. Offering someone a ride | Open | Designed |  |
 | HUMAN | 101. Group movement | Open | Designed |  |
@@ -4879,7 +4879,7 @@ By level: Designed 1742, Partially implemented 1854, Functional 241, Tested 369.
 | BIRTH | 150. Isolated childhood | Open | Designed | Not yet |
 | BIRTH | 151. Adventurer family | Open | Designed | Not yet |
 | BIRTH | 152. A family moves home | Open | Designed | Not yet |
-| BIRTH | 153. Shared mounts | Open | Designed | Not yet |
+| BIRTH | 153. Shared mounts | Partial | Partially implemented | A small child rides up in front of you in your arms, a bigger one up behind you with their parent's leave: in a saddle, on a sound animal, a pony or a donkey not with full bags too; she's slower and tires sooner, you don't gallop with a child aboard, and in a fright you get down holding them rather than being thrown. The same child the whole way, kept through a save (TestRidingWithALittleOne, TestRidingTwoUp). Still to do: a parent taking the child player up with them |
 | BIRTH | 154. Childhood memories of travel | Partial | Partially implemented | Each town a child reaches on the road is kept as a childhood memory, with who they were with. Still to do: memories of the road itself |
 | | **VOLUME XVI — INFANT AND CHILD INTERFACE DESIGN** | | | |
 | BIRTH | 155. Replace the adult interface when inappropriate | Done | Functional | The infant HUD replaces the adult one (drawInfantHUD) |

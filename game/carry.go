@@ -87,6 +87,8 @@ func (g *Game) updateGrip(dt float64) {
 	}
 	g.gripHint = ""
 	switch {
+	case a.Pillion != nil:
+		g.gripHint = "[G] Let " + firstName(a.Pillion.Name) + " down"
 	case a.Hauling != nil:
 		g.gripHint = "[G] Set down · [J] Throw"
 		if a.Hauling.Placed {
@@ -125,11 +127,18 @@ func (g *Game) updateGrip(dt float64) {
 	}
 	in.Consume(e.AGrip)
 	switch {
+	case a.Pillion != nil:
+		w.Toast(w.LetDown(a, false), 0xe0e0e0)
+		return
 	case a.Hauling != nil:
 		w.DropProp(a, false)
 		return
 	case a.CarryingActor != nil:
 		if carryingLittle(a) {
+			if a.Riding != nil {
+				// not dropped from the saddle: down together
+				w.Dismount(a)
+			}
 			w.SetDownLittle(a)
 			return
 		}

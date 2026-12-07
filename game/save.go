@@ -82,6 +82,8 @@ type PlayerSave struct {
 	Fx                  map[string]*magicFx `json:",omitempty"` // magic at work on you (threads.go)
 	MoveCD              [3]float64          `json:",omitempty"`
 	LawCD               [3]float64          `json:",omitempty"`
+	Holding             int                 `json:",omitempty"` // the little one in your arms (cuddle.go), by ID
+	Pillion             int                 `json:",omitempty"` // whoever rides behind you (ride_double.go), by ID
 }
 
 type ObjSave struct {
@@ -250,6 +252,12 @@ func (g *Game) buildSave() (*SaveData, error) {
 	}
 	sd.Meta = SaveMeta{Name: p.Name, Day: w.Day(), Time: w.TimeString(), Place: place, Saved: time.Now().Format("2006-01-02 15:04")}
 	sd.Player = PlayerSave{ID: p.ID, Name: p.Name, PD: p.P, Map: p.Map.ID, X: p.X, Y: p.Y, HP: p.HP, St: p.St, MP: p.MP, MaxHP: p.MaxHP, MaxSt: p.MaxSt, MaxMP: p.MaxMP, Coins: p.Coins, Inv: p.Inv.Items, Fx: p.Fx, MoveCD: p.Cb.MoveCD, LawCD: p.Cb.LawCD}
+	if c := p.CarryingActor; c != nil && carryingLittle(p) && c.Pet == nil && c.Wild == nil {
+		sd.Player.Holding = c.ID // a child in your arms (a pet or a wild thing is put down by the save, as before)
+	}
+	if t := p.Pillion; t != nil && p.Riding != nil {
+		sd.Player.Pillion = t.ID
+	}
 	if w.walkingTown() {
 		// out in a town's streets: kept as being in the town, with where you
 		// stood; the streets are laid out again on loading
@@ -737,6 +745,17 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.LawState = sd.Laws
 	w.settleThreads() // an older save: the Seven Threads settled now, once
 	w.loadHorses(sd.Horses)
+	if c := w.actorByID(sd.Player.Holding); c != nil && sd.Player.Holding != 0 && c.NPC != nil && c.CarriedBy == nil && !c.Removed && w.littleOne(c) {
+		// still in your arms, in the saddle or out of it
+		p.CarryingActor, c.CarriedBy, c.Cuddled = c, p, true
+		c.NPC.Act = nil
+		c.X, c.Y, c.Map = p.X, p.Y-1, p.Map
+	}
+	if t := w.actorByID(sd.Player.Pillion); t != nil && sd.Player.Pillion != 0 && p.Riding != nil && t.NPC != nil && !t.Removed && t.Behind == nil {
+		p.Pillion, t.Behind = t, p // still up behind you
+		t.NPC.Act = nil
+		w.pillionTick(0)
+	}
 	if sd.PetsSaved {
 		w.loadPets(sd.Pets)
 		if !sd.Flock {

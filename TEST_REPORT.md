@@ -39,6 +39,11 @@ Environment:
 | A frost service costs the practitioner reserve and you coin, can't be had again at once or from an empty reserve, and food kept cold spoils far less; magic stays uncommon and the herbalist and the passages remain | `TestMagicalEconomy` | **Passed** |
 | A warden beats a beginner with Flame Touch; an advanced practitioner of Great Thunder with a full reserve gets the better of him; with an empty reserve, not | `TestCombatFairness` | **Passed** |
 | Sixty years without you: woken people stay few, the Awakening isn't duplicated or replaced, nobody gains a Law | `TestMagicStaysRareOverTheYears` | **Passed** |
+| Magical teamwork: in a fight a healer heals the worse-off companion, a warder wards a hurt ally, the badly hurt get away | `TestMagicalTeamwork` | **Passed** |
+| Magical builder: Earth Creation or Gravity adds three hours to a shift from the builder's reserve; another power adds nothing | `TestMagicalBuilder` | **Passed** |
+| Magical sailor: becalmed, a ship loses a day; with a wind-worker aboard it doesn't, at a cost to their reserve | `TestMagicalSailor` | **Passed** |
+| Riding with a little one: up in front in your arms, only saddled and sound; slower, tiring sooner, no gallop; a fright and you get down holding them; still held after a load | `TestRidingWithALittleOne` | **Passed** |
+| Riding two up: a friend yes, a stranger no; no grown passenger on a pony; a child only with a parent's leave, then no gallop; slower, kept through a load, let down with thanks, asks down after hours; a fright throws a grown passenger but not a child | `TestRidingTwoUp` | **Passed** |
 | One seed, one world for a fortnight: two worlds of the same seed, compared every day for fourteen days, match in every person's place, health, coins and belongings and every shop's stock | `TestOneSeedOneFortnight` | **Passed** |
 
 ## Camera and rendering stability (CAMERA)

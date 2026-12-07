@@ -252,6 +252,9 @@ func (w *World) mountPace(p *Actor, running bool) float64 {
 	hs := h.Horse
 	mk := mkOf(hs)
 	dry, running := w.thirstPace(hs, running) // water and lameness (mount_care.go)
+	if childAboard(p) {
+		running = false // a child up with you: you keep her to a walk and a trot (ride_double.go)
+	}
 	v := mk.Ride
 	if running && hs.Saddle && hs.Tire < 0.85 {
 		v = mk.Run
@@ -269,6 +272,7 @@ func (w *World) mountPace(p *Actor, running bool) float64 {
 	if !mk.SureFoot {
 		v *= w.mudSpeed(&Actor{Map: p.Map, X: p.X, Y: p.Y})
 	}
+	v *= passengerPace(p)
 	return v * w.horseSpeed(hs)
 }
 
@@ -290,6 +294,7 @@ func (w *World) mountTick(p *Actor, dt float64, running bool) {
 		if mountLoad(hs) > 0 {
 			rate *= 1.3
 		}
+		rate *= passengerTire(p)
 		hs.Tire = math.Min(1, hs.Tire+rate*dm)
 		if hs.Tire >= 0.85 && !hs.blownTold {
 			hs.blownTold = true
@@ -315,6 +320,33 @@ func (w *World) mountTick(p *Actor, dt float64, running bool) {
 			continue
 		}
 		if r.Chance(mk.Spook * dt * (1 - hs.Bond/150)) {
+			if childAboard(p) {
+				// riding carefully with a child up with you: you feel her
+				// gather and get down holding them, before she can throw you
+				who := ""
+				if c := p.CarryingActor; c != nil && carryingLittle(p) {
+					who = littleName(c) + " held tight"
+					if c.NPC != nil {
+						c.Say(pickAmb(w, "*clings to you*", "*buries their face in your shoulder*"), 3)
+					}
+				}
+				if t := p.Pillion; t != nil {
+					if who != "" {
+						who += " and "
+					}
+					who += firstName(t.Name) + " with you"
+					t.Say(pickAmb(w, "*clings to you*", "*holds on to your arm*"), 3)
+					w.LetDown(p, false)
+				}
+				w.Dismount(p)
+				hs.HomeX, hs.HomeY = h.X+(h.X-b.X), h.Y+(h.Y-b.Y)
+				hs.Led = false
+				w.Toast(h.Name+" rears at the wolf! You slide down with "+who+", and she bolts.", 0xffb0a0)
+				break
+			}
+			if t := p.Pillion; t != nil {
+				w.Toast(w.LetDown(p, true), 0xffb0a0) // a grown passenger comes off as you do
+			}
 			w.Dismount(p)
 			p.HP = math.Max(1, p.HP-6)
 			p.Cb.Stun = math.Max(p.Cb.Stun, 1)

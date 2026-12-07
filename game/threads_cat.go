@@ -187,7 +187,7 @@ func init() {
 			{Name: "Guidance Web", Kit: "fan", Cost: 24, CD: 5, A: 10, B: 5, St: "", Dur: 0, Tags: "seek", Desc: "Several seeking bolts at once."},
 		}},
 		{ID: 45, Name: "Gravity", Class: "Local gravitational manipulation", Aff: []Affinity{AffStone, AffUnthread}, Tier: 1, Uses: "construction, combat", Limits: "reserves", Moves: [3]MoveDef{
-			{Name: "Weight Alteration", Kit: "debuff", Cost: 8, CD: 4, A: 0, B: 5, St: "heavy", Dur: 6, Tags: "", Desc: "Makes someone heavy: slow and clumsy."},
+			{Name: "Weight Alteration", Kit: "debuff", Cost: 8, CD: 4, A: 0, B: 5, St: "heavy", Dur: 6, Tags: "build", Desc: "Makes someone heavy: slow and clumsy. On a building site, makes the stones light to lift."},
 			{Name: "Gravity Bind", Kit: "blast", Cost: 18, CD: 6, A: 6, B: 2, St: "root", Dur: 3, Tags: "", Desc: "Pins everyone in an area to the ground."},
 			{Name: "Gravity Dominion", Kit: "storm", Cost: 36, CD: 15, A: 10, B: 4, St: "root", Dur: 2, Tags: "", Desc: "A field of crushing weight."},
 		}},

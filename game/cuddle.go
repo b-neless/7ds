@@ -89,6 +89,9 @@ func (w *World) LiftLittle(a, t *Actor) string {
 	if a.InTree != 0 || a.Swimming {
 		return "Not from here."
 	}
+	if a.Riding != nil {
+		return "Not from the saddle: get down, lift them, and get up again with them."
+	}
 	switch {
 	case t.Pet != nil:
 		pt := t.Pet

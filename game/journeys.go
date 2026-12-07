@@ -742,6 +742,14 @@ func (g *Game) travelDay(j *Journey) string {
 	case h < 0.08 && s != nil && s.Kind == "ship":
 		j.Delay++
 		parts = append(parts, "A gale keeps the ship in harbour a day.")
+	case h < 0.2 && s != nil && s.Kind == "ship" && w.Weather != nil && w.Weather.Wind < 0.25:
+		// becalmed, unless someone aboard can call a wind (threads_ai.go)
+		if who, mv := w.windAboard(j); who != nil {
+			parts = append(parts, fmt.Sprintf("The wind dies; %s calls it back with %s, and the sails fill.", who.Name, mv))
+		} else {
+			j.Delay++
+			parts = append(parts, "Becalmed: the sails hang slack all day.")
+		}
 	case h < 0.08:
 		j.Delay++
 		parts = append(parts, "A wheel breaks; the day goes in mending it.")

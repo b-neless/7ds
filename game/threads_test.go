@@ -1361,3 +1361,143 @@ func TestMagicalEconomy(t *testing.T) {
 		t.Fatal("no herbalist or no ordinary passage left")
 	}
 }
+
+// Magical teamwork (THREADS §66): a healer fighting beside someone hurt
+// worse than they are heals them first; a ward is laid over the group.
+func TestMagicalTeamwork(t *testing.T) {
+	w, p := threadsWorld(t)
+	gil := w.ByName["Gil Barrow"]
+	grantFull(t, w, gil, 109) // Healing Star
+	kael := w.ByName["Kael Dunmore"]
+	x, y := tileCenter(44, 52)
+	w.Teleport(gil, w.Over, x, y)
+	w.Teleport(kael, w.Over, x+TS, y)
+	wolf := w.SpawnWolf(w.Over, x+3*TS, y, false, false, false)
+	wolf.Mon.Target = gil
+	kael.HP = kael.MaxHP * 0.2
+	hp := kael.HP
+	w.npcFightMagic(gil, powerByID[109], wolf)
+	if kael.HP <= hp || !strings.Contains(gil.NPC.magicWhy, "Kael") {
+		t.Fatalf("the healer didn't see to the wounded beside him (%.0f -> %.0f): %s", hp, kael.HP, gil.NPC.magicWhy)
+	}
+	// a group ward: Hope Shield over everyone near
+	var hope *PowerDef
+	for _, pw := range sortedPowers() {
+		for _, mv := range pw.Moves {
+			if mv.Kit == "allybuff" && mv.St == "skin" {
+				hope = pw
+			}
+		}
+	}
+	grantFull(t, w, gil, hope.ID)
+	kael.HP = kael.MaxHP
+	gil.Cb.MoveCD = [3]float64{}
+	_ = p
+	for i := 0; i < 3 && !kael.hasFx("skin"); i++ {
+		w.npcFightMagic(gil, hope, wolf)
+		gil.Cb.MoveCD = [3]float64{}
+	}
+	if !kael.hasFx("skin") {
+		t.Fatalf("no ward over the group: %s", gil.NPC.magicWhy)
+	}
+}
+
+// A magical builder (THREADS §43): a hired builder with an earth power
+// sets the stone by it, and a shift does more, for their reserve.
+func TestMagicalBuilder(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	d := prefabByKey("cottage")
+	x, y := sitePatch(t, w, d)
+	w.MarkOut(p, d, x, y)
+	pj := w.Projects[0]
+	pj.Have = map[ItemID]int{IWood: 30, IStone: 16, IWheat: 12}
+	if s := w.HireBuilder(pj); pj.Builder == nil {
+		t.Fatalf("no builder: %q", s)
+	}
+	b := w.actorByID(pj.Builder.Who)
+	grantFull(t, w, b, 10) // Earth Creation
+	for w.IsRestDay() || w.Hour() < 8 || w.Hour() > 12 {
+		w.Clock += 60
+	}
+	b.NPC.Sick, b.NPC.Injured = nil, false
+	act := w.planBuilderShift(b)
+	if act == nil {
+		t.Fatal("no shift")
+	}
+	before, mp := pj.Hours, b.MP
+	act.Steps[len(act.Steps)-1].Fx(w, b)
+	if pj.Hours < before+6.9 || b.MP >= mp {
+		t.Fatalf("an earth-worker's shift did %.1f hours for %.0f reserve", pj.Hours-before, mp-b.MP)
+	}
+	// Gravity lightens the stones; a power with nothing for building doesn't help
+	for _, c := range []struct {
+		power int
+		more  bool
+	}{{45, true}, {46, false}} {
+		grantFull(t, w, b, c.power)
+		b.MP = b.MaxMP
+		pj.Builder.Shift = -1 // the next day's shift
+		act = w.planBuilderShift(b)
+		if act == nil {
+			t.Fatal("no second shift")
+		}
+		before = pj.Hours
+		act.Steps[len(act.Steps)-1].Fx(w, b)
+		if got := pj.Hours - before; (got > 4.5) != c.more {
+			t.Fatalf("power %d: a shift did %.1f hours", c.power, got)
+		}
+	}
+}
+
+// A magical sailor (THREADS §43): a becalmed ship is held up a day, unless
+// someone aboard can call a wind, at a cost to their reserve.
+func TestMagicalSailor(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	var ship *Passage
+	for _, s := range w.services() {
+		if s.Kind == "ship" {
+			ship = s
+			break
+		}
+	}
+	if ship == nil {
+		// this world's towns aren't on a shared coast: put a ship on
+		ss := w.Realm.Settlements
+		ship = &Passage{ID: 900, Kind: "ship", Operator: "Hal Brine", From: ss[0].Name, To: ss[1].Name, Every: 3, Hour: 7, Seats: 6, Price: 9, Days: 2}
+		w.Realm.Passages = append(w.Realm.Passages, ship)
+	}
+	becalmed := func(withWind bool) (int, float64) {
+		j := &Journey{Passage: ship.ID, From: ship.From, To: ship.To, Days: 99, Talked: map[int]bool{}}
+		p.P.Journey, p.P.Away = j, "the sea road"
+		w.Weather.Wind = 0.1
+		if withWind {
+			grantFull(t, w, p, 8) // Miracle Wind
+		} else {
+			p.P.Power, p.P.Gift = 0, giftNone
+		}
+		mp := p.MP
+		// a day when the wind fails
+		for d := 0; d < 400; d++ {
+			j.Day = d
+			h := hash01(fmt.Sprintf("delay:%d:%d:%d", j.Passage, w.dayIndex(), j.Day))
+			if h >= 0.08 && h < 0.2 && w.Season() != 3 && !roadsShut(w.Realm.S(j.To), w.Day()) && !roadsShut(w.Realm.S(j.From), w.Day()) {
+				before := j.Delay
+				w.Weather.Wind = 0.1
+				g.travelDay(j)
+				return j.Delay - before, mp - p.MP
+			}
+		}
+		t.Skip("no becalmed day found")
+		return 0, 0
+	}
+	if d, _ := becalmed(false); d != 1 {
+		t.Fatalf("becalmed with nobody to call a wind: %d days lost", d)
+	}
+	if d, spent := becalmed(true); d != 0 || spent <= 0 {
+		t.Fatalf("with Miracle Wind aboard: %d days lost, %.0f reserve spent", d, spent)
+	}
+}

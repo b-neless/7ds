@@ -498,6 +498,7 @@ func (w *World) Step(dt float64) {
 	w.tiltTick(dt)  // and the lists (tilt.go)
 	w.shoveTick(dt) // and the chalk circle (shove.go)
 	w.followCarriers(dt)
+	w.pillionTick(dt) // whoever rides behind someone (ride_double.go)
 	w.updateMonsters(dt)
 	w.updateProjectiles(dt)
 	w.fxTick(dt) // what magic is doing to people (threads.go)
