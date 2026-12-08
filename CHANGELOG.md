@@ -8,7 +8,7 @@ Growing up in the family (your requests)
 - A baby's own HUD now shows what a grown-up's does: your face and name, your age ("4 months old"), your health, and bars for fed, rested, clean, cosy and warm, as well as how you feel, where you are, your family, and what you're learning to do next and how near you are ("learning to crawl 60%").
 - Carers don't keep you in their arms all day. Held a good while, awake and content at home, you're put down to play: on the floor once you're past the first weeks, in the cradle before that, somewhere safe away from the fire and water. Looking in on a baby who's happy and safe, they leave you be, and only pick you up if you're crying or somewhere you shouldn't be.
 - On the floor, before you can crawl, you can roll and scoot a little way at a time, and every try brings crawling nearer. Practice now brings sitting, crawling, standing and walking on by up to a third sooner.
-- New figures: hand-drawn heads, smaller than before (five hairstyles, every direction), on longer bodies, so a grown person stands two tiles tall with a real body under the head. Every pose shares them, children wear them on their own smaller bodies, and hats and beards are drawn to fit.
+- New figures: hand-drawn heads, smaller than before (ten hairstyles: short, long, messy, bald, bun, ponytail, braids, curly, bob and a crest; every direction), on longer bodies, so a grown person stands two tiles tall with a real body under the head. Every pose shares them, children wear them on their own smaller bodies, and hats and beards are drawn to fit.
 
 A warm interface (art direction, in progress)
 - The menus are redrawn: a wooden frame round a cream page, dark brown lettering, russet and soft gold for what's chosen, little brass corners. Every ordinary menu takes it; SIN keeps its own dark purple. High contrast still gives white on near-black.
@@ -24,6 +24,7 @@ Furniture and floors (master correction, in progress)
 - Hearths (a stone fireplace with a timber mantel, a pot on its hook and the fire burning), iron stoves, the baker's domed brick oven and counters are redrawn the same way.
 - Walls suit their buildings too: brick in the bakery, plaster between dark timbers in the timber-framed houses, whitewashed stone, panelled wood and plaster over a panelled dado.
 - Birds over a building you're inside no longer show through its missing roof.
+- The Warden Post's cell bars are drawn as an iron grille with rails and a stone sill.
 - A cat stuck up a tree comes down by itself after a few hours if nobody fetches it, rather than the child calling up to it all day long.
 
 Wildlife and birds (master correction, in progress)

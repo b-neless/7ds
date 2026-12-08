@@ -118,6 +118,8 @@ func (w *World) furnArt(o *Object) *Art {
 		})
 	case OKeg:
 		return furnCached("keg", func() *Art { return nativeArt(8, 15, paintKegN()) })
+	case OBars:
+		return furnCached("bars", func() *Art { return nativeArt(8, 27, paintBarsN()) })
 	case OHearth:
 		return furnCached("hearth", func() *Art {
 			a := &Art{Native: true, OX: 17, OY: 37}
@@ -867,5 +869,25 @@ func paintCounterN(tw int) *Img {
 	}
 	outlineRect(m, 0, 0, W, 24, wd[rOut])
 	floorShadow(m, 1, W-2, 22)
+	return m
+}
+
+// paintBarsN: a cell's iron grille: a top rail seen from above, round bars
+// lit down their left sides, a rail across the middle, set into a stone
+// sill (FIXES §24: a cell's bars, drawn as bars at the one scale).
+func paintBarsN() *Img {
+	m := e.NewImage(16, 29)
+	topBox(m, 0, 0, 16, 2, ironRamp)
+	m.HLine(0, 15, 2, ironRamp[rShade])
+	for x := 1; x < 16; x += 3 {
+		m.VLine(x, 3, 26, ironRamp[rBase])
+		m.VLine(x+1, 3, 26, ironRamp[rShade])
+		m.Set(x, 4, ironRamp[rHi])
+	}
+	m.HLine(0, 15, 14, ironRamp[rBase])
+	m.HLine(0, 15, 15, ironRamp[rShade])
+	m.FillRect(0, 26, 16, 2, stoneRamp[rBase]) // the sill
+	m.HLine(0, 15, 26, stoneRamp[rLight])
+	outlineRect(m, 0, 0, 16, 29, ironRamp[rOut])
 	return m
 }

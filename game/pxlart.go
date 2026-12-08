@@ -509,6 +509,13 @@ func headStyle(l *Look) string {
 			return "bald"
 		}
 	}
+	if sdvFigures {
+		// the new figures have a head drawn for each of these
+		own := map[int]string{HairPony: "pony", HairBraid: "braid", HairCurly: "curly", HairBob: "bob", HairMohawk: "mohawk"}
+		if st, ok := own[l.Hair]; ok && pxl("fig_head_"+st+"_down") != nil {
+			return st
+		}
+	}
 	switch l.Hair {
 	case HairLong, HairBraid, HairPony, HairBob, HairCurly:
 		return "long"
