@@ -63,6 +63,83 @@ func loadPxl() {
 	for _, dir := range artDirs() {
 		loadArtDir(os.DirFS(dir), dir+string(os.PathSeparator))
 	}
+	stretchBodies()
+}
+
+// stretchBodies: the new figures' bodies, made from the hand-drawn ones:
+// two more rows through the middle of the body and two more in the legs
+// (the stride's shape kept), so a figure stands two tiles tall under the
+// smaller heads (figures.pxl). A body someone has drawn as fig_body_... is
+// kept as it is.
+func stretchBodies() {
+	for name, sp := range pxlSprites {
+		if !strings.HasPrefix(name, "body_") {
+			continue
+		}
+		fig := "fig_" + name
+		if pxlSprites[fig] != nil {
+			continue
+		}
+		rows := make([][]byte, sp.h)
+		for y := range rows {
+			rows[y] = sp.px[y*sp.w : (y+1)*sp.w]
+		}
+		has := func(r []byte, c byte) bool {
+			for _, b := range r {
+				if b == c {
+					return true
+				}
+			}
+			return false
+		}
+		var out [][]byte
+		// the legs: rows with trousers in them, or (under a skirt) the
+		// first row below the hem
+		legRows := map[int]int{}
+		var pRows []int
+		for y, r := range rows {
+			if has(r, 'p') || has(r, 'P') {
+				pRows = append(pRows, y)
+			}
+		}
+		switch {
+		case len(pRows) == 1:
+			legRows[pRows[0]] = 2
+		case len(pRows) >= 2:
+			legRows[pRows[0]], legRows[pRows[1]] = 1, 1
+		default:
+			for y := 1; y < len(rows); y++ {
+				if has(rows[y], 'b') || has(rows[y], 'B') {
+					legRows[y] = 2 // tall boots under the hem
+					break
+				}
+			}
+		}
+		for y, r := range rows {
+			n := 1
+			if y == 3 || y == 4 {
+				n = 2 // a longer body
+			}
+			n += legRows[y]
+			for k := 0; k < n; k++ {
+				out = append(out, r)
+			}
+		}
+		ns := &pxlSprite{w: sp.w, h: len(out), src: sp.src, lit: sp.lit}
+		for _, r := range out {
+			ns.px = append(ns.px, r...)
+		}
+		pxlSprites[fig] = ns
+	}
+}
+
+// figPrefix: the hand-drawn set in use: the new figures' (fig_) or the
+// first set's.
+func figPrefix() string {
+	if sdvFigures {
+		return "fig_"
+	}
+	return ""
 }
 
 func parsePxl(data, src string) {
@@ -474,19 +551,30 @@ func authoredOK(l *Look) bool {
 	if raceBig(l.Race) || l.Child || l.NoArmL || l.NoArmR || l.IronArmL || l.IronArmR {
 		return false
 	}
-	sp := pxl("head_" + headStyle(l) + "_down")
-	if sdvFigures {
-		// the built-in hand-drawn heads were drawn for the old big-headed
-		// figures: only heads someone has supplied themselves are used
-		return sp != nil && strings.HasSuffix(sp.src, ".png")
+	return pxl(figPrefix()+"head_"+headStyle(l)+"_down") != nil
+}
+
+// authoredHeadOK: a hand-drawn head for the look, on whatever body: the new
+// figures' heads go on children's bodies too.
+func authoredHeadOK(l *Look) bool {
+	if sdvFigures && l.Child && l.Baby == 0 && !raceBig(l.Race) && !l.NoArmL && !l.NoArmR && !l.IronArmL && !l.IronArmR {
+		return pxl("fig_head_"+headStyle(l)+"_down") != nil
 	}
-	return sp != nil
+	return authoredOK(l)
 }
 
 // head overlay geometry matching the authored heads, for hats, beards and
 // race features that are still drawn by code
 func authoredHeadBox(dir, chinY int) (x0, x1, top, y1, eyeY, cx int) {
 	cx = 16
+	if sdvFigures {
+		// the new heads: 14 wide, 15 tall with the hair
+		x0, x1 = 10, 22
+		if dir == DirLeft {
+			x0, x1 = 9, 21
+		}
+		return x0, x1, chinY - 11, chinY - 1, chinY - 5, cx
+	}
 	x0, x1 = 9, 22
 	if dir == DirLeft {
 		x0, x1 = 8, 21
@@ -517,18 +605,7 @@ func (sp *pxlSprite) lastRow() int {
 // plus the hat, beard and race details layered over it.
 func drawAuthoredHead(img *Img, l *Look, dir int, chinY int, blink bool) {
 	pal := lookPalette(l)
-	name := "head_" + headStyle(l) + "_" + dirName(dir)
-	sp := pxl(name)
-	flip := false
-	if sp == nil && dir == DirRight {
-		sp, flip = pxl("head_"+headStyle(l)+"_left"), true
-	}
-	if sp == nil {
-		sp, flip = pxl("head_short_"+dirName(dir)), false
-	}
-	if sp == nil {
-		sp, flip = pxl("head_short_left"), dir == DirRight
-	}
+	sp, flip := headSprite(l, dir)
 	// taller heads (a bun) grow upward from the same crown line
 	drawPxl(img, sp, 16-sp.w/2, chinY-sp.lastRow(), pal, blink, flip)
 	// code-drawn details on their own outlined layer
@@ -540,6 +617,11 @@ func drawAuthoredHead(img *Img, l *Look, dir int, chinY int, blink bool) {
 	}
 	beard := pxl("beard_" + beardSlot(l.Beard) + "_" + sd)
 	hat := pxl("hat_" + hatSlot(l.Hat) + "_" + sd)
+	if sdvFigures {
+		// the hand-drawn hats and beards fit the first, bigger heads: on the
+		// new ones they're drawn to fit
+		beard, hat = nil, nil
+	}
 	if dir != DirUp && l.Beard > 0 {
 		if beard != nil {
 			drawPxl(img, beard, 8, chinY-4, pal, false, dir == DirRight && pxl("beard_"+beardSlot(l.Beard)+"_right") == nil)
@@ -586,17 +668,19 @@ func drawAuthoredHead(img *Img, l *Look, dir int, chinY int, blink bool) {
 // paintAuthored builds an overworld frame from the hand-drawn set.
 // kind: 0 standing, 1 and 2 the two steps; bob lowers the head (breathing).
 func paintAuthored(l *Look, dir, kind, bob int, blink bool) *Img {
-	if dir == DirRight && pxl("body_"+bodyStyle(l)+"_right_"+string(rune('0'+kind))) == nil {
+	pre := figPrefix()
+	if dir == DirRight && pxl(pre+"body_"+bodyStyle(l)+"_right_"+string(rune('0'+kind))) == nil {
 		// facing right is facing left mirrored, unless right-facing art was supplied
 		return paintAuthored(l, DirLeft, kind, bob, blink).FlippedX()
 	}
 	img := e.NewImage(32, 32)
-	body := pxl("body_" + bodyStyle(l) + "_" + dirName(dir) + "_" + string(rune('0'+kind)))
+	body := pxl(pre + "body_" + bodyStyle(l) + "_" + dirName(dir) + "_" + string(rune('0'+kind)))
 	if body == nil {
 		return nil
 	}
 	p := Pose{}
-	cx, hipY, sy := 16, 27, 20
+	chin, sy, hipY := figLayout()
+	cx := 16
 	// behind the body
 	back := e.NewImage(32, 32)
 	if l.Race == Sylph || l.Race == Lumen {
@@ -619,7 +703,7 @@ func paintAuthored(l *Look, dir, kind, bob int, blink bool) *Img {
 	chibiOutline(back)
 	img.Draw(back, 0, 0)
 	drawPxl(img, body, 16-body.w/2, bodyFootRow-body.lastRow(), lookPalette(l), false, false)
-	drawAuthoredHead(img, l, dir, headChinRow+bob, blink)
+	drawAuthoredHead(img, l, dir, chin+bob, blink)
 	// over the back, or the shield in front
 	front := e.NewImage(32, 32)
 	if dir == DirUp {
@@ -946,17 +1030,7 @@ func drawAuthoredExpression(img *Img, l *Look, dir, chinY int, p Pose) {
 	if dir == DirUp || p.Eyes == 0 && p.Mouth == 0 && p.Brow == 0 && !p.Blush && !p.Tears {
 		return
 	}
-	sp := pxl("head_" + headStyle(l) + "_" + dirName(dir))
-	flip := false
-	if sp == nil && dir == DirRight {
-		sp, flip = pxl("head_"+headStyle(l)+"_left"), true
-	}
-	if sp == nil {
-		sp, flip = pxl("head_short_"+dirName(dir)), false
-	}
-	if sp == nil {
-		sp, flip = pxl("head_short_left"), dir == DirRight
-	}
+	sp, flip := headSprite(l, dir)
 	if sp == nil {
 		return
 	}
@@ -1083,4 +1157,38 @@ func drawAuthoredExpression(img *Img, l *Look, dir, chinY int, p Pose) {
 			set(l1+1, my, lip)
 		}
 	}
+}
+
+// headSprite: the hand-drawn head for a look and a direction (facing right:
+// the left one mirrored, unless one was drawn), falling back to the short
+// hair.
+func headSprite(l *Look, dir int) (*pxlSprite, bool) {
+	if sdvFigures {
+		// a head someone has drawn and supplied themselves comes first
+		if sp := pxl("head_" + headStyle(l) + "_" + dirName(dir)); sp != nil && strings.HasSuffix(sp.src, ".png") {
+			return sp, false
+		}
+	}
+	pre := figPrefix() + "head_"
+	sp := pxl(pre + headStyle(l) + "_" + dirName(dir))
+	flip := false
+	if sp == nil && dir == DirRight {
+		sp, flip = pxl(pre+headStyle(l)+"_left"), true
+	}
+	if sp == nil {
+		sp, flip = pxl(pre+"short_"+dirName(dir)), false
+	}
+	if sp == nil {
+		sp, flip = pxl(pre+"short_left"), dir == DirRight
+	}
+	return sp, flip
+}
+
+// figLayout: where the hand-drawn figure stands in its frame: the chin's
+// row, the shoulders' and the belt's.
+func figLayout() (chin, shoulder, hip int) {
+	if sdvFigures {
+		return 15, 16, 25
+	}
+	return headChinRow, 20, 27
 }

@@ -5142,15 +5142,15 @@ By level: Designed 1917, Partially implemented 2162, Functional 267, Tested 411.
 | SDV | 9. Rendering resolution | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | SDV | 10. Smooth camera movement | Partial | Partially implemented | Software 3D renderer with Diamond/Pearl presentation; see ART_STUDY.md and FEATURE_CHECKLIST.md |
 | | **VOLUME III — COMPLETE CHARACTER ART RECONSTRUCTION** | | | |
-| SDV | 11. Replace existing character artwork | Partial | Partially implemented | Templates for the new proportions are written (a head about two fifths of the height on a real body with arms and legs, two tiles tall: sdvMetrics), but switched off: with the code-drawn heads at the new size the faces came out cruder than the hand-drawn ones, so the figures stay as they were until the new heads and bodies are drawn by hand. Not done yet |
-| SDV | 12. Character proportions | Partial | Partially implemented | Age templates exist (toddler, little child, child, nearly grown, adult by height and build) for the new figures, waiting on their art; the current figures keep their own age stages |
+| SDV | 11. Replace existing character artwork | Partial | Partially implemented | New hand-drawn heads (figures.pxl: short, long, messy, bald and bun hair, each facing down, left and up; 14 wide) on longer bodies made from the hand-drawn ones (two more rows of body, two more of leg), so a grown figure is two tiles tall with the head about half its height with the hair, down from three fifths; every pose (walking, sitting, working, cheering...) shares the heads and the layout; hats and beards drawn to fit. Heads someone supplies still come first. More hairstyles, faces and clothing still to draw |
+| SDV | 12. Character proportions | Partial | Partially implemented | Adults stand two tiles tall; children wear the same heads on their own smaller bodies (little child, child, nearly grown), toddlers and babies their own art; a child is always shorter than a grown person (TestChildrenGrowYearByYear) |
 | SDV | 13. Hair catalogue | Open | Designed |  |
 | SDV | 14. Facial variation | Open | Designed |  |
 | SDV | 15. Natural inheritance | Partial | Partially implemented | Family tree page, succession, inheritance, ancestors |
 | SDV | 16. Fantasy races | Open | Designed |  |
 | SDV | 17. Medieval clothing | Open | Designed |  |
 | SDV | 18. Layered clothing | Open | Designed |  |
-| SDV | 19. Physical age development | Partial | Partially implemented | Newborn (swaddled), sitting and crawling baby, toddler, three childhood stages, adults and the stooped elderly each drawn to their own build in the current figures; the new-proportion set is waiting on its art |
+| SDV | 19. Physical age development | Partial | Partially implemented | Newborn (swaddled), sitting and crawling baby, toddler, three childhood stages, adults and the stooped elderly each drawn to their own build; adolescents use the nearly-grown build |
 | | **VOLUME IV — CHARACTER ANIMATION RECONSTRUCTION** | | | |
 | SDV | 20. Complete animation library | Partial | Partially implemented | Books and libraries |
 | SDV | 21. Directional animation | Open | Designed |  |

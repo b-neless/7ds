@@ -8,7 +8,7 @@ Growing up in the family (your requests)
 - A baby's own HUD now shows what a grown-up's does: your face and name, your age ("4 months old"), your health, and bars for fed, rested, clean, cosy and warm, as well as how you feel, where you are, your family, and what you're learning to do next and how near you are ("learning to crawl 60%").
 - Carers don't keep you in their arms all day. Held a good while, awake and content at home, you're put down to play: on the floor once you're past the first weeks, in the cradle before that, somewhere safe away from the fire and water. Looking in on a baby who's happy and safe, they leave you be, and only pick you up if you're crying or somewhere you shouldn't be.
 - On the floor, before you can crawl, you can roll and scoot a little way at a time, and every try brings crawling nearer. Practice now brings sitting, crawling, standing and walking on by up to a third sooner.
-- New figure proportions (a head about two fifths of the height on a real body) are prepared but switched off for now: drawn by code at that size the faces came out cruder than the hand-drawn ones, so the new heads and bodies will be drawn by hand first.
+- New figures: hand-drawn heads, smaller than before (five hairstyles, every direction), on longer bodies, so a grown person stands two tiles tall with a real body under the head. Every pose shares them, children wear them on their own smaller bodies, and hats and beards are drawn to fit.
 
 A warm interface (art direction, in progress)
 - The menus are redrawn: a wooden frame round a cream page, dark brown lettering, russet and soft gold for what's chosen, little brass corners. Every ordinary menu takes it; SIN keeps its own dark purple. High contrast still gives white on near-black.

@@ -24,7 +24,7 @@ type cmetrics struct {
 // torso, arms and legs, two tiles tall; children, toddlers and babies each
 // their own build, not a grown-up shrunk. Every frame is painted to the one
 // set of proportions (the old hand-drawn big heads are set aside).
-var sdvFigures = false // (on once the new heads and bodies are drawn: see ART_BIBLE)
+var sdvFigures = true
 
 func chibiMetrics(l *Look) cmetrics {
 	if sdvFigures {
@@ -252,7 +252,7 @@ func paintChibi(l *Look, dir int, p Pose) *Img {
 	}
 	// ---- head, face, hair, headwear: hand-drawn when the look is covered,
 	// added after the body's outline pass below
-	authHead := authoredOK(l)
+	authHead := authoredHeadOK(l)
 	if !authHead {
 		chibiHead(img, l, m, dir, p, cx, headTop, skin)
 	}
@@ -1405,7 +1405,8 @@ func chibiLyingHead(l *Look) *Img {
 func sdvMetrics(l *Look) cmetrics {
 	// a grown person: 13-wide head 12 tall (hair included), shoulders and a
 	// body of 8, legs of 7: feet on row 30 of the 32-pixel frame
-	m := cmetrics{fw: 32, fh: 32, headW: 13, headH: 12, torsoW: 9, torsoH: 8, legH: 8}
+	// (matching the hand-drawn figures: shoulders on row 16, the chin on 15)
+	m := cmetrics{fw: 32, fh: 32, headW: 13, headH: 12, torsoW: 10, torsoH: 9, legH: 6}
 	switch l.Build {
 	case 0:
 		m.torsoW = 8
@@ -1416,9 +1417,9 @@ func sdvMetrics(l *Look) cmetrics {
 	}
 	switch l.Height {
 	case 0:
-		m.legH, m.torsoH = 7, 7
+		m.legH, m.torsoH = 5, 9
 	case 2:
-		m.legH, m.torsoH = 9, 9
+		m.legH, m.torsoH = 7, 9
 	}
 	if l.Baby == 3 {
 		// a toddler: a round head, a small soft body, short legs
