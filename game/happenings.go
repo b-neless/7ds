@@ -141,7 +141,7 @@ func (w *World) catUpTree() {
 		return
 	}
 	t := trees[w.amb().Intn(len(trees))]
-	c := w.put(w.Over, OCatTree, t.TX, t.TY+1, 0, 0, single(paintCatInTree(), 7, 60))
+	c := w.put(w.Over, OCatTree, t.TX, t.TY+1, 0, 0, nativeArt(3, 30, paintCatUpN()))
 	c.Name = "A cat, stuck"
 	// left be, a cat comes down by itself in a few hours
 	w.Happening = &Happening{Kind: "cat", Who: kid.ID, TX: c.TX, TY: c.TY, Until: w.Clock + float64(180+w.amb().Intn(150))}
@@ -177,7 +177,7 @@ func (w *World) restoreHappening(h *Happening) {
 		o := w.put(w.Over, OLostRing, h.TX, h.TY, 0, 0, &Art{Frames: []*Img{PaintGlint(0), PaintGlint(1)}, OX: 5, OY: 9})
 		o.AnimRate = 3
 	case "cat":
-		c := w.put(w.Over, OCatTree, h.TX, h.TY, 0, 0, single(paintCatInTree(), 7, 60))
+		c := w.put(w.Over, OCatTree, h.TX, h.TY, 0, 0, nativeArt(3, 30, paintCatUpN()))
 		c.Name = "A cat, stuck"
 	}
 }

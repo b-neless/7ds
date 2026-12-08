@@ -325,8 +325,13 @@ func (w *World) childMorning() {
 	}
 	k := kinds[int(hash01(fmt.Sprintf("chore:%d", w.dayIndex()))*float64(len(kinds)))%len(kinds)]
 	par := pars[w.dayIndex()%len(pars)]
-	if bornInWorld(p) && !w.IsRestDay() && par.NPC.Work != nil && par.NPC.Work != home && tradeHelp[par.NPC.Role] != "" && hash01(fmt.Sprintf("help:%d:%d", p.ID, w.dayIndex())) < 0.4 {
+	helpP := helpChance(par, w.Season())
+	if bornInWorld(p) && !w.IsRestDay() && par.NPC.Work != nil && par.NPC.Work != home && tradeHelp[par.NPC.Role] != "" && hash01(fmt.Sprintf("help:%d:%d", p.ID, w.dayIndex())) < helpP {
 		// come and help at the work (family_time.go)
+		k = "help"
+		pd.HelpMins = 0
+	} else if bornInWorld(p) && !w.IsRestDay() && par.NPC.Region != "" && par.NPC.Work == nil && regionHelp[par.NPC.Occupation][0] != "" && hash01(fmt.Sprintf("help:%d:%d", p.ID, w.dayIndex())) < helpP {
+		// out in the realm: come and help at the trade, as the place has it
 		k = "help"
 		pd.HelpMins = 0
 	}
@@ -343,8 +348,15 @@ func (w *World) childMorning() {
 		p.Coins += give
 	}
 	words := choreWords[k]
-	if k == "help" {
+	if k == "help" && helpP > 0.4 && w.Season() == 2 {
+		words = "it's the harvest, and every hand's wanted in the fields: you're coming with me today" // (BIRTH §146)
+	} else if k == "help" && helpP > 0.4 {
+		words = "it's planting time: come and help me get the seed in today"
+	} else if k == "help" && par.NPC.Work != nil {
 		words = fmt.Sprintf("come and give me a hand at %s today; %s", par.NPC.Work.Display(), tradeHelp[par.NPC.Role])
+	} else if k == "help" {
+		h := regionHelp[par.NPC.Occupation]
+		words = fmt.Sprintf("come and give me a hand %s today; %s", h[0], h[1])
 	}
 	w.Message("This morning", fmt.Sprintf("%s: \"Before you run off, %s, %s. Thank you.\"", firstName(par.Name), firstName(p.Name), words))
 }
@@ -357,6 +369,7 @@ func (w *World) choreDone(k string) {
 		return
 	}
 	pd.ChoreDone = true
+	w.childGrowth(p, k) // the work's own strength (growth_env.go)
 	par := w.actorByID(pd.ChoreBy)
 	if par == nil || par.NPC == nil {
 		return
@@ -517,7 +530,7 @@ func (g *Game) SitLessons() string {
 	_, teacher := w.schoolFor(p)
 	g.PassTime(end, "Letters, sums and "+teacher+"'s patience...", func() {
 		hours := (w.Clock - start) / 60
-		if l := w.studyTongue(); l != "" {
+		if l := w.studyTongueWith(w.lessonTeacher(p)); l != "" {
 			w.learnTongue(p, l, 0.01*hours)
 		}
 		w.Grow(p, "arcana", 0.1*hours, 0)
@@ -540,6 +553,7 @@ func (g *Game) PlayWith(c *Actor) string {
 	r.Fam = math.Min(100, r.Fam+8)
 	c.NPC.Needs[NFun] = math.Min(100, c.NPC.Needs[NFun]+30)
 	w.hobby("play", 0.5)
+	w.childGrowth(p, "play")                             // (growth_env.go)
 	w.rememberChildhood(p, c.ID, "played "+game+" with") // kept, for meeting again grown (family_time.go)
 	g.PassTime(w.Clock+30, fmt.Sprintf("Playing %s with %s...", game, firstName(c.Name)), nil)
 	return fmt.Sprintf("You play %s with %s until you're both out of breath.", game, firstName(c.Name))
@@ -559,13 +573,17 @@ func (w *World) hobby(k string, amt float64) {
 
 var hobbyHope = map[string]string{
 	"fishing": "fisher", "crafting": "craftsperson", "dancing": "artist", "music": "artist", "fighting": "knight",
-	"books": "scholar", "garden": "farmer", "play": "happy", "magic": "mage",
+	"books": "scholar", "garden": "farmer", "play": "happy", "magic": "mage", "trading": "merchant", "animals": "animals",
 }
 
 // playerComeOfAge: grown; what they want, and how their parents take it.
 func (w *World) playerComeOfAge() {
 	p := w.Player
 	pd := p.P
+	w.childhoodFriends(p) // the friends you grew up with stay so (childfriends.go)
+	if msg := w.apprenticeComesOfAge(p); msg != "" {
+		w.Message("Coming of age", msg) // (apprentice_player.go)
+	}
 	pd.Look.Child = false
 	p.Sheet = NewSheet(pd.Look)
 	w.RefreshLook(p)
@@ -580,7 +598,11 @@ func (w *World) playerComeOfAge() {
 		want = "happy"
 	}
 	pd.Ambition = want
-	lines := []string{fmt.Sprintf("You've come of age. All those hours of %s: you know now you want to be %s.", strings.TrimSuffix(best, "ing")+map[bool]string{true: "ing", false: ""}[strings.HasSuffix(best, "ing")], strings.TrimSuffix(hopeWords[want], ", whatever they do"))}
+	spent := "of " + best
+	if best == "animals" {
+		spent = "with the animals"
+	}
+	lines := []string{fmt.Sprintf("You've come of age. All those hours %s: you know now you want to be %s.", spent, strings.TrimSuffix(hopeWords[want], ", whatever they do"))}
 	if best == "" {
 		lines[0] = "You've come of age, and you're still not sure what you want from life. There's time."
 	}
@@ -711,4 +733,14 @@ func (w *World) hopesForYou(par *Actor) string {
 		s += " So mind your lessons and do as you're told."
 	}
 	return s
+}
+
+// helpChance: how likely a parent is to want a child's hand at their work
+// on a working morning: the farm's own seasons of childhood (BIRTH §146),
+// planting in spring and the harvest in autumn, want every hand.
+func helpChance(par *Actor, season int) float64 {
+	if par.NPC != nil && (par.NPC.Role == RoleFarmer && par.NPC.Region == "" || par.NPC.Occupation == "farmer") && (season == 0 || season == 2) {
+		return 0.8
+	}
+	return 0.4
 }

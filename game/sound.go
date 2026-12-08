@@ -74,6 +74,8 @@ func initAudio() {
 	add("bleat", e.MixSounds([]*e.Sound{e.Tone(e.Saw, 330, 300, 0.12, 0.01, 0.12), e.Tone(e.Saw, 360, 310, 0.12, 0.005, 0.12), e.Tone(e.Saw, 340, 260, 0.22, 0.005, 0.12)}, []float64{0, 0.1, 0.2}))
 	add("cluck", e.MixSounds([]*e.Sound{e.Tone(e.Square, 620, 480, 0.05, 0.002, 0.18), e.Tone(e.Square, 640, 500, 0.05, 0.002, 0.16), e.Tone(e.Square, 700, 420, 0.09, 0.002, 0.2)}, []float64{0, 0.09, 0.2}))
 	add("hiss", e.NoiseBurst(0.6, 0.02, 0.3, 0.9, 0.6, 13))
+	// a snore: a low rattling breath in, soft (snoring.go)
+	add("snore", mix(e.Tone(e.Saw, 72, 58, 1.1, 0.35, 0.05), e.NoiseBurst(1.1, 0.4, 0.6, 0.05, 0.02, 41)), mix(e.Tone(e.Saw, 64, 52, 1.3, 0.4, 0.05), e.NoiseBurst(1.3, 0.45, 0.6, 0.04, 0.02, 42)))
 	add("fall", mix(e.Tone(e.Sine, 90, 30, 0.6, 0.005, 0.8), e.NoiseBurst(0.5, 0.01, 0.4, 0.08, 0.02, 14)))
 	chirp := func(seed uint64) *e.Sound {
 		var p []*e.Sound
@@ -296,7 +298,7 @@ type Caption struct {
 var captionText = map[string]string{
 	"howl": "a wolf howls", "growl": "growling", "bark": "a dog barks", "meow": "a cat mews", "yip": "a fox yips", "cluck": "a hen clucks", "bleat": "a goat bleats", "caw": "crows caw", "hiss": "hissing", "thunder": "thunder", "bell": "a bell rings",
 	"fire": "fire crackles", "splash": "splash", "door": "a door opens", "sin": "a deep resonance", "zap": "lightning crackles",
-	"rumble": "stone rumbles", "clang": "hammer on anvil", "chop": "chopping wood", "fall": "something falls",
+	"rumble": "stone rumbles", "snore": "someone snores", "clang": "hammer on anvil", "chop": "chopping wood", "fall": "something falls",
 	"charge": "a charging roar", "levelup": "a bright chime", "parry": "steel rings", "ice": "ice cracks", "owl": "an owl hoots", "frog": "frogs croak", "cricket": "crickets chirp", "handbell": "a handbell rings", "baa": "a sheep bleats", "honk": "geese honk overhead", "blackbird": "a blackbird sings", "robin": "a robin sings",
 	"finch": "a finch sings", "twitter": "small birds twitter", "drum": "a woodpecker drums", "coo": "a pigeon coos", "kok": "a pheasant calls", "cronk": "a deep croak overhead",
 	"chack": "a magpie chatters", "kek": "a falcon cries", "mew": "a buzzard mews high up", "gull": "a gull cries",

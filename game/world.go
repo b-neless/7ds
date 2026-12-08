@@ -402,6 +402,9 @@ const (
 	OGroundSeat
 	OItem
 	OCradle // a baby's cradle (cradle.go)
+	OBirdCage
+	OAviary
+	OWaterButt // a rain barrel (water_vessels.go)
 	NumObjKinds
 )
 
@@ -534,255 +537,262 @@ func (o *Object) Release(a *Actor) {
 // World
 
 type World struct {
-	Seed           uint64
-	Maps           map[string]*Map
-	MapList        []*Map
-	Buildings      []*Building
-	bugHaunt       *bugHaunts  // where the insects live (see insects.go)
-	LiveBirds      []*LiveBird // the birds near you, watched moment by moment (birdlife.go)
-	Birdfolk       []*LiveBird // every bird of the valley (birdfolk.go)
-	owlBird        *LiveBird   // the owl within earshot (nightsounds.go)
-	regionWet      map[int][][2]int
-	birdsMade      bool
-	birdSyncDay    int
-	birdSeq        int32
-	lbSiteCache    map[[2]int]*lbSites
-	lbSiteT        float64
-	sky            []float32 // the valley's roofs and crowns, for birds to fly over (birdfolk.go)
-	burrows        *Map      // below ground, where an animal down its burrow is (wildfear.go)
-	skyT           float64
-	lbFoodsC       []lbFoodSpot
-	BirdFood       []*FoodPile // food put out for the birds (birdfeed.go)
-	FeedSpots      map[int]*FeedSpot
-	feederFound    map[int]float64
-	feederPecks    map[int]float64
-	nanCrumbs      int
-	newBirdNotes   []string
-	scents         []scentSrc
-	scentAt        int
-	smelt          map[scentKind]float64
-	smeltAny       float64
-	mireWarned     float64
-	lbT            float64
-	lbFlock        int
-	lbClock        float64
-	lbRng          *e.Rand
-	lbPX, lbPY     float64
-	Actors         []*Actor
-	Player         *Actor
-	Clock          float64
-	treeSum        *treeSums // tree counts while the morning's finds are placed
-	pendingSign    *Object   // a sign just put up, waiting to be lettered
-	lastDance      float64   // when someone last started a dance
-	BodyPace       int       // how often bodily needs come up (BodyPaceNames)
-	fouledWater    []FouledSpot
-	Muck           map[[2]int]float64 // droppings built up on patches of ground
-	Loans          []*Loan            // things lent and borrowed
-	Journals       []*Journal         // every written book, wherever it is
-	Tourneys       []*Tourney         // the competitions, this year's and every year's
-	Fighters       []int              // travelling fighters who come for them
-	tring          *tourneyRing
-	ChapelKeep     []*KeptGoods // the kinless dead's things, kept (auction.go)
-	droppedFac     []*Building  // a town's buildings, let go (the renderer forgets them)
-	townFolk       []*Actor     // the people in a town's streets (townfolk.go)
-	folkBandNow    int
-	wantSkip       float64     // minutes an action in town takes
-	duel           *duelState  // the Weaving Duel's duel in progress (tourney_duel.go)
-	race           *raceState  // the Harvest Gallop being run (horserace.go)
-	vigil          *vigilState // the Midwinter Vigil being kept (vigil.go)
-	tilt           *tiltState  // a match at the Midsummer Tilt (tilt.go)
-	melee          *meleeState // the Bloomtide Mêlée being fought (melee.go)
-	shove          *shoveState // a shove at the Shield Shove (shove.go)
-	ArchiveKeeper  int         // who keeps the Archive after Mira (archive_keep.go)
-	ArchiveVisit   int
-	ArchiveShut    bool
-	TravHurt       int          // travellers hurt or ill in the valley (travrest.go)
-	FaithSites     []*FaithSite // the other faiths' houses in the valley (faith_valley.go)
-	SalvageUntil   int          // the days after a flood (flood_salvage.go)
-	farCells       map[uint8]float64
-	farCellsDay    int
-	Auction        *Auction
-	PoorBox        int
-	Arrows         []*Arrow     // in flight
-	Techniques     []*Invented  // techniques people made
-	Travellers     []int        // people met on the road, who live elsewhere
-	Maps2          []*MapRecord // the realm's maps, by year
-	Censuses       []*Census    // the valley counted, by year
-	prehist        bool
-	prehistDay     int
-	prehistStart   int
-	Care           map[int]*InfantCare // every little one's needs and carers (infancy.go)
-	CareXP         map[int]float64     // how practised each carer is
-	LyingIn        map[int]int         // mothers resting after a birth, until the day
-	Outing         *Outing             // a family outing under way today (outing.go)
-	Threads        *ThreadsState       // the Seven Threads' world record (threads_npc.go)
-	LawState       *LawState           // the Legendary Laws' marks, grants and judgements (threads_laws.go)
-	lawDepth       int
-	magicSkyT      float64 // game minutes the sky stays as magic made it (threads_fx.go)
-	fxDepth        int     // inside a magical reversal (threads.go)
-	youngNoteT     int     // the last refusal of a young body (lifestage.go)
-	youngNoteMsg   string
-	heard          map[int]string // the last line each person said near a baby (infant_play.go)
-	tspots         map[string][]pt
-	DayOffset      int // calendar day the game started on
-	History        []*HistEntry
-	Realm          *Realm
-	Folk           []*Folk      // the realm's people beyond the valley (world_folk.go)
-	Live           []*LivePlace // places out in the realm lives are lived in (liveplace.go)
-	heldBirth      int          // the realm mother whose child is to be you, while the world waits (birthreg.go)
-	birthMidwife   *Actor       // the woman of the place who came to a birth out in the realm (shown in its streets' people)
-	folkMap        *Map         // the map whose streets townFolk walk
-	folkI          *folkIndex   // their index (not saved)
-	WrittenBooks   []*Book
-	Admin          *AdminState
-	Survival       int // survival difficulty index (see SurvivalNames)
-	startPop       int
-	Density        float64 // population setting: how full the valley tends to be
-	Race           *Footrace
-	FestJudged     int // the day this year's contest was decided
-	festObjs       []*Object
-	Possessed      *Actor // SIN possession: the NPC under the player's control
-	Relics         []*Relic
-	Ruler          string
-	pendingLore    []*HistEntry
-	lastSeason     int
-	Weather        *Weather
-	Rng            *e.Rand
-	ambRng         *e.Rand // ambient systems (animals, boats, carts, cases, lessons) roll their own dice
-	nextID         int
-	Events         []*Event
-	Cases          []*Case
-	Allotment      [4]int // the village allotment: x, y, w, h
-	HayField       [4]int // the hay meadow by the farm: x, y, w, h
-	HayDay         int    // the day (day+1) the meadow was last mown
-	hayTufts       []*Object
-	haycocks       []*Object
-	mowers         []*Actor // today's mowing crew
-	mowDay         int
-	mowCalled      map[*Actor]bool
-	Ceremonies     []*Ceremony
-	Works          []*Work          // the village's projects (see works.go)
-	BoilUntil      int              // the village boils its water until this day (medicine.go)
-	FluxCases      []int            // days villagers came down with the flux, this season
-	Env            *EnvState        // the land's slow changes (environment.go)
-	Pol            *VillagePolitics // the moot, the council, plots and quarrels (politics.go)
-	Alms           int              // the chapel's alms box (religion.go)
-	DoleGiven      int
-	Myths          []*Myth
-	Small          *SmallLife       // the country's small creatures (smallfauna.go)
-	Hearings       []*Hearing       // the court's business (justice.go)
-	Inventions     []*Invention     // people's own inventions (inventions.go)
-	Legacies       []*Legacy        // the lives you've lived (generations.go)
-	Lineage        map[int]*LineRec // the long dead, as the parish remembers them (generations.go)
-	ChronicleLost  map[int]int      // lesser entries worn out of the record, by century (generations.go)
-	Cond           WorldConditions
-	estateSettled  bool
-	nextInv        int
-	Demos          []*Demo
-	nextHearing    int
-	Records        map[int][]*Conviction
-	Debts          []*Debt
-	realmToday     int    // the realm day being run
-	Visit          *Visit // a friend's call on the player this evening
-	Meetings       []*Meeting
-	Pilgrim        *Actor           // a foreign pilgrim spending the day here
-	Pigeons        []*Pigeon        // the pigeon post's birds (pigeons.go)
-	PigeonMail     []*PigeonMsg     // letters with couriers on the roads
-	LoftGrain      int              // days of grain in the loft's bin
-	said           map[int]Veracity // how each person's last statement stands (truthsense.go)
-	speechAct      string           // what the last line spoken aloud asked of the game (#give, #shop)
-	Snowballs      []*Snowball
-	Brawl          *Brawl      // a fight at the Kettle, if one's going
-	Happening      *Happening  // today's small trouble
-	Prints         []Footprint // trails in the snow and mud (see footprints.go)
-	groundWet      float64     // 0..1: how muddy the paths are after rain
-	shallows       []int32     // where the Wend runs shallow, as the world was made (winterice.go)
-	deeps          []int32     // and where it runs deep
-	plain          []int32     // the low meadow the Wend floods (floods.go)
-	FloodUntil     int         // the day (day+1) a flood starts to go down; 0 none
-	floodDay       int
-	floodRain      int         // minutes of heavy rain today
-	appleTrees     []*Object   // for the spring blossom and the autumn apples
-	applePicked    map[int]int // tree ID: the day it was picked (day+1)
-	approachCool   int         // game minutes before anyone else comes over
-	thunderIn      float64     // seconds until the thunder of a distant flash
-	trees          map[*Map][]*Object
-	lampEve        int                   // the evening the lamplighter last went out (day+1)
-	lampMorn       int                   // the morning they last went round to douse
-	crierDay       int                   // the morning the news was last cried (day+1)
-	taleDay        int                   // the evening a tale was last told by the Kettle fire (day+1)
-	serviceBellDay int                   // the Restday the bell was rung for service (day+1)
-	picnics        map[*Building]*Object // blankets out on the meadow
-	banks          []paddleBank          // the banks of the shallows, for paddling
-	derby          *derbyState           // the Wend Derby, on its day
-	Eco            *Eco                  // the country's animals (ecoworld.go)
-	Herdbook       []*HerdRec            // every farm animal's line (husbandry.go)
-	Dwellings      []*Dwelling           // homes made out in the country (habitation.go)
-	FishTally      [][2]float64          // the village fishers' casts and catches by reach, lately (fishing.go)
-	FishClosed     map[int]int           // reaches the fishers have closed, till this day
-	grubbed        map[*Object]int       // woodpiles picked over for grubs, and when
-	dugAt          map[int]int           // ground dug for worms, and when
-	Ponds          []*Pond               // stew ponds dug (ponds.go)
-	TubFish        []*TubFish            // fish kept in tubs at home (fishtub.go)
-	Sunk           []*SunkThing          // things lying on the riverbed (riverlife.go)
-	SunkLaid       bool
-	AnglerLog      map[int]map[string]int // fish each villager has landed, by kind
-	Captives       []*Captive             // wild animals in keeping (captivity.go)
-	Park           *Park                  // your animal park (zoo.go)
-	Martial        map[int]*Practice      // villagers' fighting styles (martial.go)
-	MastersSeeded  bool
-	StyleLost      map[string]float64 // the most anyone living knows of each style
-	LostTech       map[string]bool    // techniques nobody living knows, "style:tech"
-	Projects       []*Project         // building sites (construct.go)
-	NextProject    int
-	Raised         []*Raised // buildings put up during the story, in order
-	NextPondID     int
-	NextDwellID    int
-	NextLID        int
-	homeObjs       map[int32]*Object // the valley's dens, warrens and nests on the map
-	ecoG           *ecoGrid
-	galeDay        int     // the last day (day+1) a gale blew
-	lastWatch      float64 // the clock when the watch last called the hour
-	Grinder        *Actor  // the knife-grinder, on his day
-	grindstone     *Object
-	grindServed    map[*Actor]bool
-	LegendCaught   bool // the Old King of the Wend has been landed
-	LegendHung     bool // and hangs over the Kettle's bar
-	Crime          *CrimeState
-	Quests         []*Quest
-	Parts          []*Particle
-	Projs          []*Projectile
-	Fires          []*FireCell
-	Floaters       []*Floater
-	Log            []string
-	Sfx            func(name string, x, y float64, m *Map, vol float32)
-	Shake          float64
-	Hitstop        int
-	Flash          float64
-	objByID        map[int]*Object
-	ByName         map[string]*Actor
-	Over           *Map // overworld
-	Notices        []string
-	DayLen         float64 // real seconds per game day
-	Tick           int
-	Festival       bool
-	Caravan        *Actor
-	CaravanDay     int // day the caravan last came
-	CaptionsOn     bool
-	PlayerJustDied bool
-	RareEvent      *Rare
-	FallenStars    [][2]int
-	pendingMsgs    [][2]string
-	Ancestors      []Ancestor
-	Captions       []Caption
-	Messages       []Toast
-	toastN         int // toasts ever shown, for the input log (controls.go)
-	Spawns         float64
-	wolfT          float64
-	thaw           []thawCell
-	alarmRunner    *Actor
-	NoSpread       bool
-	evtT           float64
+	Seed               uint64
+	Maps               map[string]*Map
+	MapList            []*Map
+	Buildings          []*Building
+	bugHaunt           *bugHaunts      // where the insects live (see insects.go)
+	LiveBirds          []*LiveBird     // the birds near you, watched moment by moment (birdlife.go)
+	Disputes           int             `json:"-"` // territorial squabbles seen (birdterritory.go)
+	Hunts              []*LooseHunt    // hunts for dangerous animals loose from pens (loosehunt.go)
+	kidsIx             map[int][]*Folk // the realm's people by parent, for a day (distant_childhood.go)
+	kidsIxDay, kidsIxN int
+	disputeT           float64
+	Birdfolk           []*LiveBird // every bird of the valley (birdfolk.go)
+	owlBird            *LiveBird   // the owl within earshot (nightsounds.go)
+	regionWet          map[int][][2]int
+	birdsMade          bool
+	birdSyncDay        int
+	birdSeq            int32
+	lbSiteCache        map[[2]int]*lbSites
+	lbSiteT            float64
+	sky                []float32 // the valley's roofs and crowns, for birds to fly over (birdfolk.go)
+	burrows            *Map      // below ground, where an animal down its burrow is (wildfear.go)
+	skyT               float64
+	lbFoodsC           []lbFoodSpot
+	BirdFood           []*FoodPile // food put out for the birds (birdfeed.go)
+	FeedSpots          map[int]*FeedSpot
+	feederFound        map[int]float64
+	feederPecks        map[int]float64
+	nanCrumbs          int
+	newBirdNotes       []string
+	scents             []scentSrc
+	scentAt            int
+	smelt              map[scentKind]float64
+	smeltAny           float64
+	mireWarned         float64
+	lbT                float64
+	lbFlock            int
+	lbClock            float64
+	lbRng              *e.Rand
+	lbPX, lbPY         float64
+	Actors             []*Actor
+	Player             *Actor
+	Clock              float64
+	treeSum            *treeSums // tree counts while the morning's finds are placed
+	pendingSign        *Object   // a sign just put up, waiting to be lettered
+	lastDance          float64   // when someone last started a dance
+	BodyPace           int       // how often bodily needs come up (BodyPaceNames)
+	fouledWater        []FouledSpot
+	Muck               map[[2]int]float64 // droppings built up on patches of ground
+	Loans              []*Loan            // things lent and borrowed
+	Journals           []*Journal         // every written book, wherever it is
+	Tourneys           []*Tourney         // the competitions, this year's and every year's
+	Fighters           []int              // travelling fighters who come for them
+	tring              *tourneyRing
+	ChapelKeep         []*KeptGoods // the kinless dead's things, kept (auction.go)
+	droppedFac         []*Building  // a town's buildings, let go (the renderer forgets them)
+	townFolk           []*Actor     // the people in a town's streets (townfolk.go)
+	folkBandNow        int
+	wantSkip           float64     // minutes an action in town takes
+	duel               *duelState  // the Weaving Duel's duel in progress (tourney_duel.go)
+	race               *raceState  // the Harvest Gallop being run (horserace.go)
+	vigil              *vigilState // the Midwinter Vigil being kept (vigil.go)
+	tilt               *tiltState  // a match at the Midsummer Tilt (tilt.go)
+	melee              *meleeState // the Bloomtide Mêlée being fought (melee.go)
+	shove              *shoveState // a shove at the Shield Shove (shove.go)
+	ArchiveKeeper      int         // who keeps the Archive after Mira (archive_keep.go)
+	ArchiveVisit       int
+	ArchiveShut        bool
+	TravHurt           int          // travellers hurt or ill in the valley (travrest.go)
+	FaithSites         []*FaithSite // the other faiths' houses in the valley (faith_valley.go)
+	SalvageUntil       int          // the days after a flood (flood_salvage.go)
+	farCells           map[uint8]float64
+	farCellsDay        int
+	Auction            *Auction
+	PoorBox            int
+	Arrows             []*Arrow     // in flight
+	Techniques         []*Invented  // techniques people made
+	Travellers         []int        // people met on the road, who live elsewhere
+	Maps2              []*MapRecord // the realm's maps, by year
+	Censuses           []*Census    // the valley counted, by year
+	prehist            bool
+	prehistDay         int
+	prehistStart       int
+	Care               map[int]*InfantCare // every little one's needs and carers (infancy.go)
+	CareXP             map[int]float64     // how practised each carer is
+	LyingIn            map[int]int         // mothers resting after a birth, until the day
+	Outing             *Outing             // a family outing under way today (outing.go)
+	Threads            *ThreadsState       // the Seven Threads' world record (threads_npc.go)
+	LawState           *LawState           // the Legendary Laws' marks, grants and judgements (threads_laws.go)
+	lawDepth           int
+	magicSkyT          float64 // game minutes the sky stays as magic made it (threads_fx.go)
+	fxDepth            int     // inside a magical reversal (threads.go)
+	youngNoteT         int     // the last refusal of a young body (lifestage.go)
+	youngNoteMsg       string
+	heard              map[int]string // the last line each person said near a baby (infant_play.go)
+	tspots             map[string][]pt
+	DayOffset          int // calendar day the game started on
+	History            []*HistEntry
+	Realm              *Realm
+	Folk               []*Folk          // the realm's people beyond the valley (world_folk.go)
+	Live               []*LivePlace     // places out in the realm lives are lived in (liveplace.go)
+	heldBirth          int              // the realm mother whose child is to be you, while the world waits (birthreg.go)
+	labourTest         string           // a test's controlled choice of where labour comes ("" in play: birth_away.go)
+	pastureSites       map[string]*Site // the nomads' grazing, where it is (worked out: nomads.go)
+	birthMidwife       *Actor           // the woman of the place who came to a birth out in the realm (shown in its streets' people)
+	folkMap            *Map             // the map whose streets townFolk walk
+	folkI              *folkIndex       // their index (not saved)
+	WrittenBooks       []*Book
+	Admin              *AdminState
+	Survival           int // survival difficulty index (see SurvivalNames)
+	startPop           int
+	Density            float64 // population setting: how full the valley tends to be
+	Race               *Footrace
+	FestJudged         int // the day this year's contest was decided
+	festObjs           []*Object
+	Possessed          *Actor // SIN possession: the NPC under the player's control
+	Relics             []*Relic
+	Ruler              string
+	pendingLore        []*HistEntry
+	lastSeason         int
+	Weather            *Weather
+	Rng                *e.Rand
+	ambRng             *e.Rand // ambient systems (animals, boats, carts, cases, lessons) roll their own dice
+	nextID             int
+	Events             []*Event
+	Cases              []*Case
+	Allotment          [4]int // the village allotment: x, y, w, h
+	HayField           [4]int // the hay meadow by the farm: x, y, w, h
+	HayDay             int    // the day (day+1) the meadow was last mown
+	hayTufts           []*Object
+	haycocks           []*Object
+	mowers             []*Actor // today's mowing crew
+	mowDay             int
+	mowCalled          map[*Actor]bool
+	Ceremonies         []*Ceremony
+	Works              []*Work          // the village's projects (see works.go)
+	BoilUntil          int              // the village boils its water until this day (medicine.go)
+	FluxCases          []int            // days villagers came down with the flux, this season
+	Env                *EnvState        // the land's slow changes (environment.go)
+	Pol                *VillagePolitics // the moot, the council, plots and quarrels (politics.go)
+	Alms               int              // the chapel's alms box (religion.go)
+	DoleGiven          int
+	Myths              []*Myth
+	Small              *SmallLife       // the country's small creatures (smallfauna.go)
+	Hearings           []*Hearing       // the court's business (justice.go)
+	Inventions         []*Invention     // people's own inventions (inventions.go)
+	Legacies           []*Legacy        // the lives you've lived (generations.go)
+	Lineage            map[int]*LineRec // the long dead, as the parish remembers them (generations.go)
+	ChronicleLost      map[int]int      // lesser entries worn out of the record, by century (generations.go)
+	Cond               WorldConditions
+	estateSettled      bool
+	nextInv            int
+	Demos              []*Demo
+	nextHearing        int
+	Records            map[int][]*Conviction
+	Debts              []*Debt
+	realmToday         int    // the realm day being run
+	Visit              *Visit // a friend's call on the player this evening
+	Meetings           []*Meeting
+	Pilgrim            *Actor           // a foreign pilgrim spending the day here
+	Pigeons            []*Pigeon        // the pigeon post's birds (pigeons.go)
+	PigeonMail         []*PigeonMsg     // letters with couriers on the roads
+	LoftGrain          int              // days of grain in the loft's bin
+	said               map[int]Veracity // how each person's last statement stands (truthsense.go)
+	speechAct          string           // what the last line spoken aloud asked of the game (#give, #shop)
+	Snowballs          []*Snowball
+	Brawl              *Brawl      // a fight at the Kettle, if one's going
+	Happening          *Happening  // today's small trouble
+	Prints             []Footprint // trails in the snow and mud (see footprints.go)
+	groundWet          float64     // 0..1: how muddy the paths are after rain
+	shallows           []int32     // where the Wend runs shallow, as the world was made (winterice.go)
+	deeps              []int32     // and where it runs deep
+	plain              []int32     // the low meadow the Wend floods (floods.go)
+	FloodUntil         int         // the day (day+1) a flood starts to go down; 0 none
+	floodDay           int
+	floodRain          int         // minutes of heavy rain today
+	appleTrees         []*Object   // for the spring blossom and the autumn apples
+	applePicked        map[int]int // tree ID: the day it was picked (day+1)
+	approachCool       int         // game minutes before anyone else comes over
+	thunderIn          float64     // seconds until the thunder of a distant flash
+	trees              map[*Map][]*Object
+	lampEve            int                   // the evening the lamplighter last went out (day+1)
+	lampMorn           int                   // the morning they last went round to douse
+	crierDay           int                   // the morning the news was last cried (day+1)
+	taleDay            int                   // the evening a tale was last told by the Kettle fire (day+1)
+	serviceBellDay     int                   // the Restday the bell was rung for service (day+1)
+	picnics            map[*Building]*Object // blankets out on the meadow
+	banks              []paddleBank          // the banks of the shallows, for paddling
+	derby              *derbyState           // the Wend Derby, on its day
+	Eco                *Eco                  // the country's animals (ecoworld.go)
+	Herdbook           []*HerdRec            // every farm animal's line (husbandry.go)
+	Dwellings          []*Dwelling           // homes made out in the country (habitation.go)
+	FishTally          [][2]float64          // the village fishers' casts and catches by reach, lately (fishing.go)
+	FishClosed         map[int]int           // reaches the fishers have closed, till this day
+	grubbed            map[*Object]int       // woodpiles picked over for grubs, and when
+	dugAt              map[int]int           // ground dug for worms, and when
+	Ponds              []*Pond               // stew ponds dug (ponds.go)
+	TubFish            []*TubFish            // fish kept in tubs at home (fishtub.go)
+	Sunk               []*SunkThing          // things lying on the riverbed (riverlife.go)
+	SunkLaid           bool
+	AnglerLog          map[int]map[string]int // fish each villager has landed, by kind
+	Captives           []*Captive             // wild animals in keeping (captivity.go)
+	Park               *Park                  // your animal park (zoo.go)
+	Martial            map[int]*Practice      // villagers' fighting styles (martial.go)
+	MastersSeeded      bool
+	StyleLost          map[string]float64 // the most anyone living knows of each style
+	LostTech           map[string]bool    // techniques nobody living knows, "style:tech"
+	Projects           []*Project         // building sites (construct.go)
+	NextProject        int
+	Raised             []*Raised // buildings put up during the story, in order
+	NextPondID         int
+	NextDwellID        int
+	NextLID            int
+	homeObjs           map[int32]*Object // the valley's dens, warrens and nests on the map
+	ecoG               *ecoGrid
+	galeDay            int     // the last day (day+1) a gale blew
+	lastWatch          float64 // the clock when the watch last called the hour
+	Grinder            *Actor  // the knife-grinder, on his day
+	grindstone         *Object
+	grindServed        map[*Actor]bool
+	LegendCaught       bool // the Old King of the Wend has been landed
+	LegendHung         bool // and hangs over the Kettle's bar
+	Crime              *CrimeState
+	Quests             []*Quest
+	Parts              []*Particle
+	Projs              []*Projectile
+	Fires              []*FireCell
+	Floaters           []*Floater
+	Log                []string
+	Sfx                func(name string, x, y float64, m *Map, vol float32)
+	Shake              float64
+	Hitstop            int
+	Flash              float64
+	objByID            map[int]*Object
+	ByName             map[string]*Actor
+	Over               *Map // overworld
+	Notices            []string
+	DayLen             float64 // real seconds per game day
+	Tick               int
+	Festival           bool
+	Caravan            *Actor
+	CaravanDay         int // day the caravan last came
+	CaptionsOn         bool
+	PlayerJustDied     bool
+	RareEvent          *Rare
+	FallenStars        [][2]int
+	pendingMsgs        [][2]string
+	Ancestors          []Ancestor
+	Captions           []Caption
+	Messages           []Toast
+	toastN             int // toasts ever shown, for the input log (controls.go)
+	Spawns             float64
+	wolfT              float64
+	thaw               []thawCell
+	alarmRunner        *Actor
+	NoSpread           bool
+	evtT               float64
 }
 
 type Toast struct {

@@ -335,6 +335,28 @@ func (g *Game) fastForward(dt float64) {
 	}
 }
 
+// babySleepSpeed: how much faster the world goes while you sleep as a baby.
+const babySleepSpeed = 6
+
+// babySleepsOn: while you're a baby and asleep, with nothing open and
+// nothing that needs you, the world goes on at several times the pace: a
+// baby's day is mostly sleep, and it passes as sleep does (BIRTH §36). Any
+// waking (hunger, a noise, someone picking you up, a menu) brings it back
+// to the ordinary pace at once.
+func (g *Game) babySleepsOn(dt float64) {
+	w := g.W
+	p := w.Player
+	if p == nil || !p.Sleeping || !w.infantPlayer() || g.UI.top() != nil || g.FastMult > 1 {
+		return
+	}
+	if why := g.interruptWhy(); why != "" {
+		return
+	}
+	for i := 1; i < babySleepSpeed && p.Sleeping; i++ {
+		w.Step(dt)
+	}
+}
+
 // ---------------------------------------------------------------------------
 // Routines
 
@@ -426,11 +448,21 @@ func (g *Game) StartRoutine(k string, days int) string {
 }
 
 // studyTongue: what the Archive can teach you best right now.
-func (w *World) studyTongue() string {
+func (w *World) studyTongue() string { return w.studyTongueWith(nil) }
+
+// studyTongueWith: what a teacher can teach you best: a tongue they know
+// well that isn't the one you grew up in (for a child of the realm, Common
+// among them: languages_realm.go), the one you know least. With no one
+// teacher (the Archive's books, a school), any.
+func (w *World) studyTongueWith(t *Actor) string {
 	p := w.Player
+	home := w.homeTongue(p)
 	best, bv := "", 2.0
-	for _, l := range w.foreignTongues() {
-		if v := p.P.Langs[l]; v < bv {
+	for _, l := range append([]string{common}, w.foreignTongues()...) {
+		if l == home || t != nil && w.profOf(t, l) < 0.5 {
+			continue
+		}
+		if v := w.profOf(p, l); v < bv {
 			best, bv = l, v
 		}
 	}

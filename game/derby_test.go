@@ -47,6 +47,7 @@ func TestWendDerby(t *testing.T) {
 	}
 	fishing, running := map[string]bool{}, false
 	for w.Hour() < 13.5 {
+		w.Weather.Rain, w.Weather.Snow = 0, 0 // (a fair day for it: the test's of the derby, not the weather)
 		runMinutes(w, 1)
 		for _, a := range w.Actors {
 			if a.NPC == nil || a.NPC.Act == nil {
@@ -65,6 +66,15 @@ func TestWendDerby(t *testing.T) {
 		t.Fatal("no weighing table")
 	}
 	if !running || len(fishing) < 2 {
+		for _, a := range d.entrants {
+			if a != nil && a.NPC != nil {
+				lbl := ""
+				if a.NPC.Act != nil {
+					lbl = a.NPC.Act.Label
+				}
+				t.Logf("entrant %s: %q map %s sleeping %v", a.Name, lbl, a.Map.ID, a.Sleeping)
+			}
+		}
 		t.Fatalf("host running it %v, fishing %v (entrants %d, pegs %d)", running, fishing, len(d.entrants), len(d.spots))
 	}
 	if who, _, oz := w.derbyLeader(); who == nil || oz == 0 {

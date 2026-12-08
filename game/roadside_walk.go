@@ -114,12 +114,12 @@ func (w *World) buildRoadside(j *Journey) *Map {
 	}
 	if has("campsite") {
 		m.Fill(4, roadY+5, 8, 5, TDirt)
-		fr := w.put(m, OProp, 7, roadY+7, 0, 0, single(paintFireRing(), 14, 10))
+		fr := w.put(m, OProp, 7, roadY+7, 0, 0, nativeArt(7, 5, paintFireRingN()))
 		fr.Name, fr.Flat = "Fire ring", true
 		for y := roadY + 6; y <= roadY+8; y++ {
 			m.Set(12, y, TWater) // the spring
 		}
-		sp := w.put(m, OProp, 13, roadY+7, 0, 0, single(PaintStake(), 3, 14))
+		sp := w.put(m, OProp, 13, roadY+7, 0, 0, markerStakeArt())
 		sp.Name, sp.Town = "The spring", "road:water"
 	}
 	if has("shelter") {
@@ -267,12 +267,12 @@ func (w *World) buildLanding(j *Journey) *Map {
 		m.Set(19, y, TBridge)
 		m.Set(20, y, TBridge)
 	}
-	ferry := w.put(m, OProp, 21, 19, 0, 0, single(raftImg(), 15, 8))
+	ferry := w.put(m, OProp, 21, 19, 0, 0, nativeArt(7, 4, paintRaftN()))
 	ferry.Name, ferry.Town = "The ferry", "road:aboard"
 	st := tl.style(BCabin, 0)
 	st.Wall, st.Roof = 2, 1
 	w.facade(m, "The ferryman's hut", BCabin, 24, 6, 7, 6, []int{3}, []int{1, 5}, st)
-	bell := w.put(m, OProp, 22, 12, 0, 0, single(paintBellPost(), 13, 50))
+	bell := w.put(m, OProp, 22, 12, 0, 0, nativeArt(6, 25, paintBellPostN()))
 	bell.Name, bell.Town = "Ferry bell", "road:bell"
 	tl.scenery(10, 1, 12)
 	m.townSpawn = [2]float64{float64(19*TS + TS/2), float64(11*TS + TS/2)}

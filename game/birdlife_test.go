@@ -582,3 +582,36 @@ func TestTheValleyIsNotCrowded(t *testing.T) {
 		t.Fatalf("%.1f birds on screen on average", avg)
 	}
 }
+
+// Perches (FIXES §53): the carved figure of a wayside shrine, headstones,
+// a scarecrow, a cairn and the post box are places a bird sits, on top.
+func TestBirdsPerchOnShrinesAndStones(t *testing.T) {
+	w := newTestWorld(t)
+	found := 0
+	for _, o := range w.Over.Objects {
+		if o.Hidden {
+			continue
+		}
+		switch o.Kind {
+		case OShrine, OScarecrow, OGrave, OCairn, OMailbox:
+		default:
+			continue
+		}
+		s := w.lbFindSitesAt(o.X, o.Y, 2)
+		in := false
+		for _, x := range s.posts {
+			in = in || x == o
+		}
+		if !in {
+			t.Fatalf("a bird can't sit on the %s", objNames[o.Kind])
+		}
+		_, _, h := w.lbPerchAt(w.Over, pkPost, o, nil, w.lbRand())
+		if h <= w.Over.GroundY(o.X, o.Y) {
+			t.Fatalf("a bird on the %s sits on the ground", objNames[o.Kind])
+		}
+		found++
+	}
+	if found == 0 {
+		t.Skip("no shrine, headstone, scarecrow, cairn or post box in the valley")
+	}
+}

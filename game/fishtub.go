@@ -79,7 +79,7 @@ func (w *World) tubFish(o *Object) []*TubFish {
 }
 
 func (w *World) refreshTub(o *Object) {
-	o.Art = single(PaintFishTub(len(w.tubFish(o))), 11, 19)
+	o.Art = fishTubArt(len(w.tubFish(o)))
 }
 
 // tooBig: a fish a tub can't keep.

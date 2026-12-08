@@ -81,6 +81,9 @@ func (w *World) PlayerPrice(b *Building, keeper *Actor, id ItemID, buying bool) 
 	}
 	if pd := w.Player.P; pd != nil {
 		f *= pd.HygienePrice()
+		if t := pd.Hobbies["trading"]; t > 0 {
+			f -= math.Min(0.06, 0.01*t) // grew up at a stall: knows what things are worth (family_time.go)
+		}
 		if buying {
 			f *= w.attire(w.Player).price
 		}

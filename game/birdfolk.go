@@ -253,6 +253,7 @@ func (w *World) liveBirdsStep(dt float64) {
 	}
 	w.LiveBirds = near
 	if watching {
+		w.birdDisputes(dt) // neighbours squabbling over a patch (birdterritory.go)
 		w.birdsFlushed()
 		if int(w.Tick)%90 == 0 {
 			w.liveBirdsSeen()

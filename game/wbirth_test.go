@@ -45,9 +45,17 @@ func checkBornAbroad(t *testing.T, w *World, lodging string) (*Actor, *LivePlace
 	if f == nil || !f.Live || f.Name != mo.Name || f.Born != mo.NPC.Born || f.At != lp.Name {
 		t.Fatal("the mother isn't the realm's own record of her")
 	}
-	// her household, and only her household, are people now
+	// her household, and only her household, are people now (and her
+	// kin's, if she was round at theirs when it came: birth_away.go)
 	hh := map[int]bool{}
+	kin := -1
+	if rec := w.Realm.Births[len(w.Realm.Births)-1]; rec.Child == p.ID && rec.Lodging == "visiting" {
+		kin = w.kinHouseOf(lp, f)
+	}
 	for _, g := range w.folkIdx().living(lp.Name) {
+		if g.House == kin {
+			hh[g.ID] = true
+		}
 		if g.House == f.House && g.ID != p.ID {
 			hh[g.ID] = true
 			a := w.actorByID(g.ID)
@@ -387,6 +395,42 @@ func TestABirthOnTheRoad(t *testing.T) {
 	rec := w.Realm.Births[len(w.Realm.Births)-1]
 	if rec.Child != w.Player.ID || rec.Place != lp.Name || rec.Settled {
 		t.Fatalf("the birth isn't recorded on the road: %+v", rec)
+	}
+	// saved and loaded on the road (FIXES §101: travelling): the same road,
+	// the cart, the family's way on, nobody twice
+	sd, err := g.buildSave()
+	if err != nil {
+		t.Fatal(err)
+	}
+	b, _ := json.Marshal(sd)
+	var sd2 SaveData
+	if err := json.Unmarshal(b, &sd2); err != nil {
+		t.Fatal(err)
+	}
+	g2 := NewGame(DefaultSettings(), t.TempDir(), nil)
+	if err := g2.loadSave(&sd2); err != nil {
+		t.Fatal(err)
+	}
+	w2 := g2.W
+	if l2 := w2.livePlaceOf(w2.Player.Map); l2 == nil || l2.Name != lp.Name {
+		t.Fatal("not on the road after a load")
+	}
+	cart2 := false
+	for _, o := range w2.liveMap(w2.livePlace(lp.Name)).Objects {
+		cart2 = cart2 || o.Name == "Their cart"
+	}
+	if f2 := w2.folkIdx().byID[mo.ID]; !cart2 || f2 == nil || f2.To != to.Name || f2.Arr != arrive {
+		t.Fatal("the road or the family's way on wasn't kept")
+	}
+	ids := map[int]bool{}
+	for _, a := range w2.Actors {
+		if a.Removed {
+			continue
+		}
+		if ids[a.ID] {
+			t.Fatalf("%s twice after a load", a.Name)
+		}
+		ids[a.ID] = true
 	}
 	// the days on the road, and the arrival
 	for w.dayIndex() <= arrive {

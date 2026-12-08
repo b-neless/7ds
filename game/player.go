@@ -198,6 +198,12 @@ type PlayerData struct {
 	Letters                                         []Letter           `json:",omitempty"`
 	Post                                            []Mail             `json:",omitempty"` // letters that have come for you
 	PostOnce                                        map[string]int     `json:",omitempty"` // what's been sent, and when
+	Mourning, MournFor                              int                `json:",omitempty"` // a child's days of missing someone of the family, and whom (childgrief.go)
+	Treasured                                       map[ItemID]string  `json:",omitempty"` // things given that mean something: who gave them, and when (keepsakes.go)
+	Master, MasterSince                             int                `json:",omitempty"` // your apprenticeship: the master, and from when (apprentice_player.go)
+	Trade                                           Role               `json:",omitempty"`
+	ApprenticeMins                                  float64            `json:",omitempty"` // minutes at the master's side
+	Journeyman                                      string             `json:",omitempty"` // the trade you came of age a journeyman of
 	Drink, DrinkPeak                                float64            `json:",omitempty"` // mugs of ale in you, and the most tonight
 	Hangover                                        float64            `json:",omitempty"` // game minutes of sore head left
 	LookDay                                         int                `json:",omitempty"` // when you last changed your look (+1)
@@ -897,6 +903,10 @@ func (w *World) objectAction(a *Actor, o *Object) string {
 		}
 	case ONestBox:
 		return "Look in the nest box"
+	case OBirdCage, OAviary:
+		return w.cageAction(a, o) // (birdcage.go)
+	case OWaterButt:
+		return w.buttAction(a, o) // (water_vessels.go)
 	case OBirdTable:
 		return "Put seed on the bird table"
 	case OHangingFeeder:
@@ -1222,6 +1232,10 @@ func (w *World) UseObject(a *Actor, o *Object) (msg string) {
 		return w.PickApples(a, o)
 	case ONestBox:
 		return w.lookInBox(o)
+	case OBirdCage, OAviary:
+		return w.useCage(a, o)
+	case OWaterButt:
+		return w.useButt(a, o)
 	case OBirdTable, OHangingFeeder:
 		return w.FillFeeder(a, o)
 	case OBirdBath:

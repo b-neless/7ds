@@ -21,6 +21,66 @@ Born anywhere in the world (your request)
 - The realm's records space a mother's births as nursing mothers' were. Any household may be the one that moves, not always the longest-settled. Families out founding a place have children too.
 - Families who explore. A few households in the towns and cities live by it: about once a year they set out for one of the places the histories tell of out in the wild (a Dominion watchtower's burnt ring, the great lake, the ash-cone, the high peaks, the Hollowed land), take the road the days it takes, camp there a few days and come home to the house they left. A child due meanwhile is born on the road or at the camp, which is a place like any other: their tent, their fire, the lake's shore or the black slopes or the old stones across the top of it, the country round. If it's your family, you go with them as a child, and come home with them. With a child due, some families put a journey off; at the camp, with the birth any day, some make for the nearest town, where there's help, and settle there.
 - A family living out in the realm no longer has the valley's days out (its river, its market, Mira's Archive), and its births and deaths no longer put notices on the valley's board or call namings and funerals at the Chapel of the Dawn: its dead are buried in their own place.
+- A family living out in the realm has its own place's days out instead: on a rest day a parent may take the child round its market (an apple bought from a stall, maybe), for a walk through the streets out to open ground, or to sit a while in its chapel or temple, or to see a grandparent who lives there. They really walk there and back, and the child remembers it.
+- Out in the realm, a parent who sees a sign of a gift in their child takes them to someone of their own place who knows the threads: one of its scholars with the old learning, visited at home of an evening (not every scholar has it, and not every place has such a scholar). In the valley it's still Mira at the Archive.
+- Some families of the towns are travelling merchants: a few days in a market town, in rooms, then the cart loaded and the road on to the next market, year in year out. A child born to them is carried along, from market to market.
+- A family out in the realm that's well off by its own work lives like it: a larger house in a town or city, finer cloth, a servant of the place living in who keeps the house, and, for a child of an age for lessons, a tutor: one of the place's scholars, who comes on working mornings to teach them at home.
+- A child of an isolated place, far from any town, knows its own country well and the wider world hardly at all; the first time they come to a town or a great city, it's a sight they remember.
+- A child the Wardens want isn't arrested, fined or jailed: the Warden who catches them marches them home to their parents, who hear of it and aren't pleased.
+- At a birth, the baby's brothers and sisters meet them each their own way (the little ones wide-eyed or put out, the older ones wanting to hold them) and a grandparent is moved, or hears the news; they remember it.
+- A parent who sees their child's first steps or first word tells everyone they talk to, and the news goes round.
+- While you're a baby asleep, the world goes on faster, as a baby's sleeping hours do; you're back to the ordinary pace the moment you wake.
+- A child's HUD gains the grown-up pieces as they come to use them: coins at six, quests at eight, valor at twelve, the mana bar once a gift's found.
+- People out in the realm speak their own kingdom's tongue (traders, merchants and scholars some Common too), and a child born there learns it by hearing it, not Common: the valley's Common sounds as foreign to them as theirs to a valley child, until they learn it.
+- Teachers teach only tongues they know; a tutor of the realm teaches their Common.
+- A child of six or more out in the realm can be asked to help at a parent's trade: minding the family's stall, a merchant parent names the goods, and a child of the stalls knows what things are worth.
+- Babies are carried as their carrier's people carry them, and drawn so: wrapped in a long cloth, under a cloak, in a sling at the hip, in a sling or furs on the back, on a cradleboard, or in arms; a toddler rides on a grown-up's shoulders.
+- A parent with children of twelve and over can bring them along on a short company into gentle country.
+- A child can be born away from home: at the market, or at the mother's kin's house, wherever she is when her time comes.
+- Nomads: in herding country some households live with their herds, a community moving between their summer and winter grazing as the year turns; a child can be born at their camp, among the tents and the herd's hurdles, and is carried along the road when they move on.
+- Boulders, ore veins, cave rock, stumps and every crop at every stage are drawn at the one scale, natively, in flat bands with their own dark outlines.
+- The realm's ruling families are real people: each crown's ruler, consort and children live in the palace of its capital; the heir takes the crown when the ruler dies; a child can be born to them, in the palace, hearing the court's talk of the kingdom's affairs, their parents hoping to see them fit to rule.
+- Flowers and banners are drawn at the one scale.
+- Ships: a few households of the coast live by the sea trade, sailing port to port; a child can be born aboard at sea, on the deck under the sail, and comes ashore with them.
+- The census counts the land from the map: the continent and any islands, with their settlements.
+- Great houses: a few households of each city hold a manor in the country too, and spend the summer there and the rest of the year in town; their people are lords and ladies.
+- A household moving of its own accord (travelling merchants, a great house between its seats) takes its number with it: no arrivals from nowhere where it left, no deaths of hard times where it went.
+- A travelling family's child comes to know the other travelling households met in the market towns, and knows them again as companions of the road.
+- A baby's first time out of doors is a moment, kept; days on the road or at sea are remembered; a farmer's child is wanted in the fields most at planting and harvest.
+- A toddler gets into things: the pantry, a low shelf, a chest; a grown-up nearby takes it off them.
+- Brothers and sisters have days of their own: a big one minds a little one; near in age they play and squabble.
+- A child grieves as a child: told gently by the parent left, missing them each morning for days.
+- A toy a parent gives for a birthday is a keepsake: the bag says who gave it and when.
+- Carers play with babies of their own accord: peekaboo, a toy to reach for, a clapping song.
+- Home is known: a little one settles faster at home, and the first homecoming is kept.
+- A crying baby is answered by someone who can get to them: a carer stuck where they can't get out (inside the furniture of a cramped room) is freed onto the floor and passed over for another who hears; and a room's furniture is put where it leaves every bit of the floor reachable from the door.
+- In a country where babies sleep with their mothers, no cradle is made for them.
+- Aunts, uncles and cousins meet a new baby, or hear of it.
+- The household talks of an evening about real things (work, kin, the animals, the news, the road ahead); a child can tell a parent about their day.
+- A child who feeds and holds animals day after day grows to love them, and may want a life with animals when grown.
+- The closest friends of childhood stay so: they remember growing up with you and greet you as an old friend.
+- A child's strength comes of their childhood: chores and play build it, more for a well-fed, well child.
+- A young child's clothes are chosen for them: each birthday under ten, something new in their people's colours.
+- A child of twelve can ask a master to take them on as an apprentice; mornings at their side teach the trade, and stuck at, it makes a journeyman.
+- A grandparent from another house comes round of a rest day to see the little one.
+- Bird cages and aviaries: songbirds that live about here go in after the food; they need their own food, water and shelter, can get out through worn wicker or in a gale, sing of a morning, and are on show at a park.
+- A parent with a horse of their own rides a day out with you up in front of them, or behind when you're bigger.
+- Children far away aren't stood still: their care, food, health, lessons, trade, travels and memories are reckoned week by week, and are theirs when you meet them.
+- Out in the realm, a scholar with the old learning teaches a gift as Mira does in the valley.
+- Rubble, cisterns, the woodshed, animal homes, the post box, the cave mouth, wall torches, crocks and barrels and more redrawn at the one scale.
+- Some sleepers snore, by their own habit (or the ale, or a cold), heard near them and captioned.
+- Deer bed down at midday and feed at dusk; boar lie up by day at their wallow and root after dark; drawn lying down, and up and away if you come too close.
+- Wild deer, rabbits and boar come to food you put down when nobody's near, and grow used to whoever fed them.
+- Birds perch on wayside shrines, headstones, cairns, scarecrows and the post box too.
+- Deer, rabbits and boar wear their winter coats in the cold months.
+- Robins (and blackbirds and chaffinches in spring and summer) squabble with a neighbour that comes onto their patch, and drive it off.
+- Tables are laid with a bowl and a cup at each place while people eat at them.
+- A baby may come at the inn of an evening; the innkeeper gives them a room upstairs.
+- A home's pantry barrel has the water bucket, a basket of something and the cooking pot beside it.
+- Crows and ravens circle over a carcass before they come down to it.
+- Buckets, clay water jars and rain butts: carry water where it's wanted, slowed by the weight; the butt fills from the rain.
+- A boar or wolf loose from a pen is hunted down by the Wardens, or given up for gone wild after three days.
+- A child's journal grows with them: their family, memories, places and people first; skills, the calendar, creatures and notes at six; errands, letters, learning and arts at eight; everything by twelve.
 - The people of your place out in the realm become real people as you come to know them. Stop and talk to someone in the street and they and their household step out of the realm's records as themselves, into the house in the street that's theirs (until then only a house front), with their things in it. A small child gets to know the street's children near their age, and so their families, a household at a time until there are a couple to play with. They're kept from then on, and the street is laid out the same.
 - Grown, unmarried people living out in the realm court and marry: among themselves, or with someone of the place from its records (of their own people and the other sex, not close kin), who comes to live in their home. The wedding is in the place's own chapel or temple, not the valley's; yours too, if you marry someone of the realm.
 - The realm's dead are buried where they lived: in the yard by their town's chapel or temple, at the burial ground by the edge of the houses, or by the road or the camp if they die travelling. Their stones are kept.

@@ -312,7 +312,7 @@ func (w *World) placeSite(pj *Project) {
 	}
 	o := &Object{Kind: OSite, Map: w.Over, TX: sx, TY: sy, Bld: -1}
 	o.X, o.Y = float64(sx*TS)+TS/2, float64((sy+1)*TS)
-	o.Art = single(PaintSiteBoard(), 8, 27)
+	o.Art = siteBoardArt()
 	o.Name = "Building site"
 	o.site = pj.ID
 	w.AddObject(o)

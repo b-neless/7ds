@@ -642,6 +642,7 @@ func (w *World) birthMoment() {
 		mw.Say("A good strong cry. Keep them warm, and rest now.", 5)
 	}
 	mn.Bright, mn.BrightWhy = 0.9, "my baby was born"
+	w.familyMeetsBaby(p, mother) // brothers, sisters, grandparents (BIRTH §22)
 	w.Toast("You're born. It's bright, and loud, and warm.", 0xffe8d0)
 	w.Toast("Someone is holding you.", 0xffe8d0)
 }
@@ -702,4 +703,135 @@ func (w *World) canBear(a *Actor) bool {
 		return false
 	}
 	return hash01(fmt.Sprintf("bear%d", a.ID)) < 0.5
+}
+
+// familyMeetsBaby: the rest of the family at a birth, each their own way:
+// a little brother or sister wide-eyed (or put out), an older one wanting
+// to hold the baby, a grandparent there moved (and a first grandchild more
+// so). Each remembers it.
+func (w *World) familyMeetsBaby(p, mother *Actor) {
+	day := w.dayIndex()
+	for _, a := range w.Actors {
+		n := a.NPC
+		if n == nil || n.Dead || a.Removed || a == mother {
+			continue
+		}
+		near := a.Map == mother.Map && dist(a.X, a.Y, mother.X, mother.Y) <= 10*TS
+		var line string
+		switch {
+		case n.Parents[0] == mother.ID || n.Parents[1] == mother.ID:
+			// a brother or sister
+			age := w.AgeOf(a) / (adultAge(raceOf(a)) / 16)
+			r := hash01(fmt.Sprintf("sib:%d:%d", a.ID, p.ID))
+			switch {
+			case !near:
+				continue // (they'll meet the baby when they're home)
+			case age < 2:
+				continue // too small to take it in
+			case age < 5 && r < 0.4:
+				line = "Baby! ...Why is it so small?"
+			case age < 5:
+				line = "Is it staying? Does it have to?"
+			case age < 12:
+				line = "Can I hold them? I'll be careful. I'll be so careful."
+			default:
+				line = "Welcome to the family, little one. You'll find we're loud."
+			}
+			n.Remember(w, MemChild, p.ID, 0.6, fmt.Sprintf("met their new brother or sister %s, on %s", firstName(p.Name), w.DateString()))
+			r2 := n.R(p.ID)
+			r2.Family, r2.Kin, r2.Aff = true, "sibling", math.Max(r2.Aff, 50)
+		case hasInt(n.Children, mother.ID) || mother.NPC != nil && hasInt(mother.NPC.Parents[:], a.ID):
+			// a grandparent
+			first := true
+			for _, c := range w.Actors {
+				if c != p && c.NPC != nil && (c.NPC.Parents[0] == mother.ID || c.NPC.Parents[1] == mother.ID) && c.NPC.Born < day {
+					first = false
+				}
+			}
+			line = "Another little one. Hello, my dear."
+			if first {
+				line = "My first grandchild. Oh, let me look at you."
+			}
+			what := "held their grandchild %s for the first time, on %s"
+			if !near {
+				what = "heard their grandchild %s was born, on %s" // (told, not there)
+			}
+			n.Remember(w, MemChild, p.ID, 0.8, fmt.Sprintf(what, firstName(p.Name), w.DateString()))
+			r2 := n.R(p.ID)
+			r2.Family, r2.Kin, r2.Aff = true, "grandchild", math.Max(r2.Aff, 70)
+			n.Bright, n.BrightWhy = 0.8, "a grandchild was born"
+		case w.auntOrUncle(a, p, mother) != "":
+			// an aunt or uncle: moved if there, told if not
+			kin := w.auntOrUncle(a, p, mother)
+			line = pickAmb(w, "A new little one in the family! Look at that face.", "Hello, small one. I'm your "+kin+".", "Oh, they've got the family's nose.")
+			what := "held their new niece or nephew %s for the first time, on %s"
+			if !near {
+				what = "heard their brother's or sister's child %s was born, on %s"
+			}
+			n.Remember(w, MemChild, p.ID, 0.5, fmt.Sprintf(what, firstName(p.Name), w.DateString()))
+			r2 := n.R(p.ID)
+			r2.Family, r2.Kin, r2.Aff = true, "nephew or niece", math.Max(r2.Aff, 40)
+		case w.cousinOf(a, p, mother):
+			// a cousin: only the ones there, and big enough to take it in
+			age := w.AgeOf(a) / (adultAge(raceOf(a)) / 16)
+			if !near || age < 4 {
+				continue
+			}
+			line = pickAmb(w, "A cousin! Can they play yet?", "They're so small. Were we that small?", "When they're bigger they can play with us.")
+			n.Remember(w, MemChild, p.ID, 0.4, fmt.Sprintf("met their new cousin %s, on %s", firstName(p.Name), w.DateString()))
+			r2 := n.R(p.ID)
+			r2.Family, r2.Kin = true, "cousin"
+		default:
+			continue
+		}
+		if near {
+			a.FaceToward(mother.X, mother.Y)
+			a.Say(line, 5)
+		}
+	}
+}
+
+// babyParents: a newborn's mother and father.
+func babyParents(p *Actor) [2]int {
+	if p.P != nil {
+		return p.P.Parents
+	}
+	if p.NPC != nil {
+		return p.NPC.Parents
+	}
+	return [2]int{}
+}
+
+// auntOrUncle: "aunt" or "uncle" if someone is a brother or sister of a
+// baby's mother or father ("" if not).
+func (w *World) auntOrUncle(a, baby, mother *Actor) string {
+	ps := babyParents(baby)
+	if ps[0] == 0 {
+		ps[0] = mother.ID
+	}
+	for _, pid := range ps {
+		par := w.actorByID(pid)
+		if pid == 0 || par == nil || par.NPC == nil || a.ID == pid {
+			continue
+		}
+		for _, gp := range par.NPC.Parents {
+			if gp != 0 && (a.NPC.Parents[0] == gp || a.NPC.Parents[1] == gp) {
+				if a.NPC.Pron == "she" {
+					return "aunt"
+				}
+				return "uncle"
+			}
+		}
+	}
+	return ""
+}
+
+// cousinOf: whether someone is a child of a baby's aunt or uncle.
+func (w *World) cousinOf(a, baby, mother *Actor) bool {
+	for _, pid := range a.NPC.Parents {
+		if au := w.actorByID(pid); pid != 0 && au != nil && au.NPC != nil && w.auntOrUncle(au, baby, mother) != "" {
+			return true
+		}
+	}
+	return false
 }

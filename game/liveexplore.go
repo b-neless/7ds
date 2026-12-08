@@ -26,6 +26,9 @@ func (w *World) siteOfCamp(place string) *Site {
 	if !wildCamp(place) || w.Realm == nil {
 		return nil
 	}
+	if _, _, ok := grazingOf(place); ok {
+		return w.pastureSite(place) // a nomads' grazing (nomads.go)
+	}
 	name := strings.TrimPrefix(place, "the camp at ")
 	for _, s := range w.sites() {
 		if s.Name == name {
@@ -197,6 +200,14 @@ func (w *World) folkBreakCamp(f *Folk, day int) {
 	if f.Ret == "" {
 		return
 	}
+	if f.Keep == "nomad" {
+		w.nomadMoveOn(f, day) // nomads go on to their other grazing (nomads.go)
+		return
+	}
+	if f.Keep == "noble" {
+		w.nobleMoveOn(f, day) // a great house to its other seat (nobles.go)
+		return
+	}
 	var hh []*Folk
 	for _, g := range w.folkIdx().living(f.At) {
 		if g.House == f.House {
@@ -268,8 +279,8 @@ func (w *World) explorersAway() map[string]int {
 // country: the lake's shore, the ash-cone's black slopes, the peaks' cliffs,
 // the old watchtower's burnt ring, or the Hollowed land's still stones.
 func (w *World) siteSetPiece(m *Map, st *Site, r *e.Rand) {
-	if st == nil {
-		return
+	if st == nil || st.Kind == "pasture" {
+		return // (a nomads' grazing has its pen and tents: nomads.go)
 	}
 	W := m.W
 	rock := func(x, y int, name string) {

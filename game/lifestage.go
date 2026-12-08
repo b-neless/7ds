@@ -234,6 +234,8 @@ type Development struct {
 	Seen     map[string]int     `json:",omitempty"` // first sights: the day you first saw a horse, the snow...
 	Letters  float64            `json:",omitempty"` // reading, as taught
 	Memories []ChildMemory      `json:",omitempty"` // what's remembered of growing up (family_time.go)
+	HomeFam  float64            `json:",omitempty"` // how well home is known: its rooms, its smells, its sounds (homefeel.go)
+	Away     int                `json:",omitempty"` // the day (+1) you were last taken away from home's place, while away
 }
 
 func (w *World) devOf(a *Actor) *Development {

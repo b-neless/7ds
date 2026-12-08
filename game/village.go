@@ -93,7 +93,7 @@ func (w *World) reshapeSquare(m *Map) {
 		if !free(x, y) {
 			return
 		}
-		fl := w.put(m, OFlowers, x, y, 0, 0, withPlant(&Art{Frames: []*Img{PaintFlowers(col, uint32(x*5+y), 0), PaintFlowers(col, uint32(x*5+y), 1)}, OX: 12, OY: 16}, plantFlower))
+		fl := w.put(m, OFlowers, x, y, 0, 0, withPlant(flowerArt(col, uint32(x*5+y)), plantFlower))
 		fl.AnimRate = 1 + r.Float()
 		fl.Flat = true
 	}
@@ -139,7 +139,7 @@ func (w *World) reshapeSquare(m *Map) {
 	}
 	for _, p := range [][2]int{{53, 50}, {66, 50}, {54, 51}} {
 		if m.Walkable(p[0], p[1]) && w.objAtTile(m, p[0], p[1]) == nil {
-			w.put(m, OSack, p[0], p[1], 1, 1, single(PaintSack(), 10, 20)).Name = "Sack of grain"
+			w.put(m, OSack, p[0], p[1], 1, 1, sackArt()).Name = "Sack of grain"
 		}
 	}
 }

@@ -189,6 +189,9 @@ func (w *World) greetLine(a, b *Actor) string {
 			return w.pick([]string{"{time}, champion!", "There's the champion of " + t.def().What + "!", "Still got the arm for it, {p}?"}, a, b)
 		}
 		switch {
+		case r.Tag == "childhood friend" && r.Aff > 0 && w.amb().Chance(0.5):
+			// friends since you were small (childfriends.go)
+			return w.pick([]string{"{p}! Remember when we were small?", "There's my oldest friend.", "{time}, {p}. Like old times."}, a, b)
 		case r.Aff < -35:
 			return w.pick([]string{"...", "Hmph.", "Oh. It's you."}, a, b)
 		case r.Aff > 55:
@@ -538,6 +541,11 @@ func (w *World) plainEventText(ev *Event, teller *Actor) string {
 		return ev.Text
 	case EvPromotion:
 		return who + " was made " + ev.Text + " by the Wardens!"
+	case EvChild:
+		if teller != nil && teller.ID == ev.Victim {
+			return "Our " + firstName(w.nameOf(ev.Who)) + " " + ev.Text + "! You should have seen it."
+		}
+		return firstName(w.nameOf(ev.Who)) + " " + ev.Text + ". " + firstName(victim) + " can't stop talking about it."
 	case EvCourt:
 		if ev.Text == "engaged" {
 			return who + " and " + victim + " are engaged! A Restday wedding!"

@@ -307,7 +307,7 @@ func (w *World) hears(x, child *Actor) bool {
 
 // answerCrying: someone who hears comes.
 func (w *World) answerCrying(a *Actor, c *InfantCare) {
-	if t := w.actorByID(c.Tender); t != nil && t.NPC != nil && t.NPC.Act != nil && t.NPC.Act.Target == a && !t.NPC.Act.Done {
+	if t := w.actorByID(c.Tender); t != nil && t.NPC != nil && t.NPC.Act != nil && t.NPC.Act.Target == a && !t.NPC.Act.Done && !t.NPC.Act.Failed {
 		return // someone's already coming, or seeing to it
 	}
 	c.Tender = 0
@@ -333,9 +333,14 @@ func (w *World) answerCrying(a *Actor, c *InfantCare) {
 	if cr := a.CarriedBy; cr != nil && cr.NPC != nil && !busy(cr) {
 		who = cr // in someone's arms: they see to it
 	}
+	stuck := func(x *Actor) bool {
+		// someone whose plans keep failing (somewhere they can't get out
+		// of) can't come: someone else must
+		return x.NPC.failLabel != "" || x.NPC.Act != nil && x.NPC.Act.Failed
+	}
 	if who == nil {
 		for _, x := range carers {
-			if x.ID == c.Minder && w.hears(x, a) && !busy(x) {
+			if x.ID == c.Minder && w.hears(x, a) && !busy(x) && !stuck(x) {
 				who = x
 			}
 		}
@@ -343,7 +348,7 @@ func (w *World) answerCrying(a *Actor, c *InfantCare) {
 	if who == nil {
 		best := math.Inf(1)
 		for _, x := range carers {
-			if !w.hears(x, a) || busy(x) || x.NPC.Act != nil && !x.NPC.Act.Interruptible && x.NPC.Act.Kind != ActSleep {
+			if !w.hears(x, a) || busy(x) || stuck(x) || x.NPC.Act != nil && !x.NPC.Act.Interruptible && x.NPC.Act.Kind != ActSleep {
 				continue
 			}
 			if x.Sleeping && !w.wakesToCrying(x, a, c) {
@@ -830,7 +835,14 @@ func (w *World) familiarTo(a, x *Actor) float64 {
 func (w *World) grewFamiliar(a, x *Actor, amt float64) {
 	if a.P != nil {
 		d := w.devOf(a)
-		d.Familiar[x.ID] = math.Min(1, d.Familiar[x.ID]+amt)
+		before := d.Familiar[x.ID]
+		d.Familiar[x.ID] = math.Min(1, before+amt)
+		if before < 0.25 && d.Familiar[x.ID] >= 0.25 && x.NPC != nil && !w.isParentOf(x, a) {
+			// someone new comes to be a face they know (BIRTH §98): kept,
+			// with the day, as first sights are
+			w.firstSight(a, fmt.Sprintf("met:%d", x.ID), "to "+firstName(x.Name))
+			w.rememberChildhood(a, x.ID, "came to know")
+		}
 		return
 	}
 	if a.NPC != nil {
@@ -1121,6 +1133,11 @@ func (w *World) milestoneWitnessed(a *Actor, c Cap) {
 		if w.isParentOf(x, a) {
 			x.Say(pickAmb(w, "Look! Oh, look at that!", "Did you see? Did you see that?", "Clever thing!"), 3)
 			x.NPC.Bright, x.NPC.BrightWhy = 0.9, firstName(a.Name)+" "+what
+			// and they'll tell everyone they talk to (BIRTH §69): it goes
+			// round as news does
+			ev := w.NewEvent(EvChild, a, x, "", 0.45, false)
+			ev.Text = what
+			x.NPC.Knows[ev.ID] = true
 		}
 	}
 }

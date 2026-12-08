@@ -109,6 +109,73 @@ Environment:
 | Neighbours become real: a passer-by you talk to and their household step out of the records into their house in the street (a house front until then), with their things; a small child gets to know the family of a child near their age; a death among them is buried in their own place, not the valley's yard; houses, street and grave kept over a save | `TestNeighboursBecomeReal` | **Passed** |
 | The realm's people marry: a free grown person matched from the place's records (other sex, same people, not kin), living together, the wife taking the family's name, the wedding in their own place | `TestTheRealmsPeopleMarry` | **Passed** |
 | A tool's wear on the hotbar: no bar when never used, short and amber when blunting, red when worn out | `TestToolWearOnTheHotbar` | **Passed** |
+| A family out in the realm has its own place's days out: planned on a rest day on its own map (market, walk, temple or grandparents), walked there and back, remembered | `TestDaysOutInTheirOwnPlace` | **Passed** |
+| A sign of a gift out in the realm: the parent who saw it takes the child to a scholar of their own place who knows the threads (made a real person), who finds a strong gift; never Mira | `TestAScholarLooksAtASign` | **Passed** |
+| The journal grows with the child: family, memories and places first, more tabs at six and eight, all by twelve; a tab not yet theirs opens one that is | `TestTheJournalGrowsWithTheChild` | **Passed** |
+| Travelling merchants: households living on the roads between markets, in rooms while in a town, going round more than one market, counts right each day | `TestTravellingMerchants` | **Passed** |
+| A travelling merchant's child: born in a market town, carried along the road with the family and into the next market, rooms taken there | `TestATradersChild` | **Passed** |
+| A comfortable household out in the realm: a larger house, finer cloth, a servant of the place living in who keeps the house in working hours | `TestAComfortableHousehold` | **Passed** |
+| An isolated childhood: knows its own country, not the far cities or other kingdoms; the first city seen is remembered once and known from then | `TestAnIsolatedChildhood` | **Passed** |
+| A child the Wardens want is marched home to their parents (who hear of it), not arrested; still wanted no longer | `TestAChildIsTakenHome` | **Passed** |
+| The family at a birth: a brother or sister there meets the baby by their age and remembers it; a grandparent remembers it too, there or told | `TestTheFamilyMeetsTheBaby` | **Passed** |
+| Parents tell others: a milestone a parent sees becomes news they tell, in their own words, and it's passed on | `TestParentsTellOthers` | **Passed** |
+| Meeting people is marked: the first time a little one comes to know a face it's kept with the day and remembered, once | `TestMeetingPeopleIsMarked` | **Passed** |
+| A baby's sleep goes by faster: several times the pace asleep, the ordinary pace awake or with a menu open | `TestABabysSleepGoesBy` | **Passed** |
+| A child's HUD comes piece by piece: coins at six, quests at eight, valor at twelve, mana once a gift's found; all of it grown | `TestTheHUDComesPieceByPiece` | **Passed** |
+| A child's bestiary is what they've seen: a newborn doesn't know which kinds are gone, a grown-up has heard | `TestAChildsBestiaryIsTheirs` | **Passed** |
+| A whole childhood end to end: born, a childhood's years lived by the world unseen, grown and come of age, the same life | `TestAWholeChildhood` | **Passed** |
+| A tutor at home: a comfortable household engages a scholar of the place, who comes on a working morning to teach; the child's lessons are with them | `TestATutorAtHome` | **Passed** |
+| A child learns their place's tongue: realm people speak their kingdom's tongue (kept over a save and load, given an older save's people on load); a child there learns it by hearing, not Common; hears home's tongue plainly and the valley's Common as foreign, in speech and talk; learns Common by hearing it; a scholar teaches their Common, a teacher no tongue they don't know | `TestAChildLearnsTheirPlacesTongue` | **Passed** |
+| A child at the stall: asked to help a merchant parent, half an hour beside them at the stall (not from across the square), the goods named, trading taken up and remembered, some Common picked up, and a fairer price at a counter after | `TestAChildAtTheStall` | **Passed** |
+| Babies carried their people's way: each carry style by its people, placed by the way the carrier faces (on the back: behind them from the front, in view from behind), cloth, furs or board drawn with the baby, straps on the carrier, drawn in both views; a toddler on the shoulders | `TestBabiesCarriedTheirPeoplesWay` | **Passed** |
+| Older children go along: not into the mountains; on a short company into gentle country, brought along, unpaid and not counted, not left to be minded, kept from harm, and home with the company | `TestOlderChildrenGoAlong` | **Passed** |
+| Born away from home: at the market by the stalls, and at the mother's kin's house; recorded so, the family there, remembered | `TestBornAwayFromHome` | **Passed** |
+| Nomads move with the year: herding households of herding country live at their grazing, counted as their village's people every day, moving between summer and winter grazing; they conceive there | `TestNomadsMoveWithTheYear` | **Passed** |
+| Born among nomads: at the community's grazing, the tents for its households and the herd's hurdles, isolated, named as their people; carried along the road to the other grazing when the half-year turns | `TestBornAmongNomads` | **Passed** |
+| Rocks and stumps native: boulders, ore veins (showing their ore) and stumps at the one scale, in a handful of flat colours | `TestRocksAndStumpsNative` | **Passed** |
+| Crops native: every crop at every stage at the one scale, filling out as it grows, in flat colours | `TestCropsNative` | **Passed** |
+| The crown's family: ruler and heir in the records at the capital, spared the year's lot; a child of theirs of the blood; their palace (bigger, comfortable) and titles; the heir takes the crown at the ruler's death, at their own age, the next heir from the family | `TestTheCrownsFamily` | **Passed** |
+| Born to the crown: controlled (the consort made due), born in the palace; parents hope for a child fit to rule; the court's talk of the kingdom reaches the child | `TestBornToTheCrown` | **Passed** |
+| Flowers and banners native: their frames, at the one scale, in the world | `TestFlowersAndBannersNative` | **Passed** |
+| Ships sail port to port: seafaring households in ports, at sea for another port, round more than one port; the places' counts right every day | `TestShipsSailPortToPort` | **Passed** |
+| Born at sea: controlled (a sailor's wife due, the longest passage), born aboard the ship at sea, recorded so; the ship makes port, the baby with them | `TestBornAtSea` | **Passed** |
+| The lands counted: every land square in a landmass, every settlement on one, the census saying so | `TestTheLandsCounted` | **Passed** |
+| Animals by country: goats in the south and no sheep, sheep and fewer hens in the north, both in the hills | `TestAnimalsByCountry` | **Passed** |
+| Great houses keep two seats: a manor in a village of their kingdom and a house in the city, both kept through the year, the counts right; a townhouse or manor, its means, lords and ladies | `TestNobleHousesKeepTwoSeats` | **Passed** |
+| Small props native: drying rack, stake, box trap, haye net, fish tub, privy, lean-to and bonfire at the one scale, showing their state | `TestSmallPropsNative` | **Passed** |
+| Companions of the road: a travelling family's child meets the other travelling households in the next market town, who become people; met again, known again | `TestCompanionsOfTheRoad` | **Passed** |
+| The first outing and the farm's seasons: the first time out of doors kept once, with whoever carried them; a farmer wants a child's hand most at planting and harvest | `TestFirstOutingAndTheFarmsSeasons` | **Passed** |
+| A toddler gets into things: out of the pantry onto the floor when alone, taken off them and put back with a parent by, the first time kept | `TestAToddlerGetsIntoThings` | **Passed** |
+| Brothers and sisters: a big one minds a little one; near in age they play and squabble; kept | `TestBrothersAndSisters` | **Passed** |
+| A child's grief: a grandparent dies; a child of six is told, misses them for days, and keeps it, and the easing | `TestAChildsGrief` | **Passed** |
+| Keepsakes: a parent's birthday toy kept as a keepsake (who and when); let go of, remembered as let go | `TestKeepsakes` | **Passed** |
+| Home is known: time at home makes it known; away is marked; coming home a comfort, the first homecoming kept | `TestHomeIsKnown` | **Passed** |
+| A carer plays: peekaboo, a toy, a clapping song started by the carer; comfort, familiarity; the first peekaboo kept | `TestACarerPlays` | **Passed** |
+| Aunts, uncles and cousins: an aunt or uncle away is told; a cousin there meets the baby; family from the first | `TestAuntsUnclesAndCousins` | **Passed** |
+| Household talk: of an evening, two of the household talk of real things; a child tells a parent about their day | `TestHouseholdTalk` | **Passed** |
+| A child who loves animals: feeding and holding them grows into wanting a life with animals at coming of age | `TestAChildWhoLovesAnimals` | **Passed** |
+| Childhood friends: coming of age, the closest friend of childhood is one for life, remembers it, and greets you as an old friend | `TestChildhoodFriends` | **Passed** |
+| Growing as a childhood makes you: the same chores build more strength in a well-fed, well child than one kept short or ill | `TestGrowingAsAChildhoodMakesYou` | **Passed** |
+| A young child's clothes: a birthday under ten brings new clothes chosen by a parent, remembered; none chosen from ten | `TestAYoungChildsClothes` | **Passed** |
+| Your own apprenticeship: not by a stranger; taken on, mornings at the forge teach smithing from nothing; a journeyman only if stuck at | `TestYourOwnApprenticeship` | **Passed** |
+| A grandparent visits: of a rest day afternoon, a grandparent of another house comes round and spends the hour; kept by the child | `TestAGrandparentVisits` | **Passed** |
+| Bird cages and aviaries: a sparrow from the valley's own goes in after seed, never one conjured; a cage holds one, an aviary six; starved, it dies; let go, it's the land's again; on show at a park | `TestBirdCages` | **Passed** |
+| Caged birds' needs: a robin wants worms and gets thin and fails on seed; no water kills; a blackbird only in the aviary; snow on an open cage; worn wicker and a gale let them out | `TestCagedBirdsNeeds` | **Passed** |
+| Riding out with a parent: four, held up in front; eight, up behind and holding on, the mount slower and tiring sooner; lame or near, they walk | `TestRidingOutWithAParent` | **Passed** |
+| Childhoods far away: a child far off is cared for by a parent, fed worse in a plague and a sacking, taken in when orphaned and remembers it, schooled and taught a trade; lived at last, all of it theirs | `TestChildhoodsFarAway` | **Passed** |
+| The last props at the one scale: rubble, cistern, woodshed, animal homes, post box, cave mouth, remains, wall torches, crock and barrel native, and the world's own use them | `TestLastPropsNative` | **Passed** |
+| Snoring: a snorer breathes out loud every few seconds asleep, heard near them and captioned; a quiet sleeper and a child never; not awake, not from far off | `TestSnoring` | **Passed** |
+| Deer and boar keep hours: both lying at midday (drawn lying), the deer up at dusk, the boar out after dark; too close, and up it gets | `TestDeerAndBoarKeepHours` | **Passed** |
+| Feeding a wild deer: one of the valley's deer comes to apples put down at dusk with nobody near, eats them a mouthful at a time, and grows used to who put them there; a stone it leaves | `TestFeedingWildDeer` | **Passed** |
+| Perches: a bird can sit on top of a wayside shrine, a headstone, a scarecrow, a cairn or the post box | `TestBirdsPerchOnShrinesAndStones` | **Passed** |
+| Winter coats: a deer, a rabbit and a boar look different in winter, in the coat they grow for it | `TestWinterCoats` | **Passed** |
+| Birds squabble over patches: a robin on its neighbour's ground is driven off and the owner lands in its place; not again at once; a pair or sparrows never; chaffinches not in winter | `TestBirdsSquabbleOverPatches` | **Passed** |
+| A table laid for a meal: someone sat eating has a bowl and cup at their place; cleared when they've eaten | `TestTableLaidForAMeal` | **Passed** |
+| Born at the inn: labour finds her at the inn; the innkeeper's room upstairs, the family come, recorded and remembered so | `TestBornAwayFromHome` | **Passed** |
+| Homeware: a home's pantry is drawn with its water bucket, a basket with something in it and the cooking pot, at the one scale | `TestHomeware` | **Passed** |
+| Carrion birds gather: a crow that finds a carcass circles over it, then comes down to it | `TestCarrionBirdsGather` | **Passed** |
+| Water vessels: buckets and jars filled clean at the well and not at the river, heavy full; carried water fills a far trough; a rain butt fills in the rain, waters a trough, fills flasks, dries in summer, and is saved | `TestWaterVessels` | **Passed** |
+| A loose boar is hunted: posted; the Wardens go out by day, come up with it in the fields and kill it; posted; one off in the country given up after three days | `TestLooseBoarIsHunted` | **Passed** |
 | One seed, one world for a fortnight: two worlds of the same seed, compared every day for fourteen days, match in every person's place, health, coins and belongings and every shop's stock | `TestOneSeedOneFortnight` | **Passed** |
 
 ## Camera and rendering stability (CAMERA)

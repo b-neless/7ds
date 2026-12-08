@@ -672,6 +672,9 @@ func (g *Game) DrawWorld(fb *Img) {
 			d.fn(view)
 			continue
 		}
+		if d.a != nil && d.a.Sheet != nil && !d.a.Sleeping && carryingLittle(d.a) {
+			g.drawCarriedBehind(view, d.a, vx0, vy0) // a baby on the back, the far side of them
+		}
 		view.DrawEx(d.img, d.x, d.iy, d.opt)
 		if d.b != nil {
 			g.drawBuildingOverlay(view, d.b, d.x, d.iy)
@@ -772,19 +775,30 @@ func (g *Game) drawCarried(view *Img, a *Actor, vx0, vy0 int) {
 		view.Draw(img, ap(a.X)-img.W/2-vx0, ap(a.Y)-a.Sheet.H-img.H+8-vy0)
 	}
 	if c := a.CarryingActor; c != nil && c.Cuddled {
-		var img *Img
-		if c.Sheet != nil {
-			img = g.W.heldImg(c, func() *Img { return halfImg(c.Sheet.Frame(AnIdle, DirDown, 0, HNone), false) })
-		} else if f := g.actorFrame(c); f != nil {
-			img = halfImg(f, false)
-		}
-		if img != nil {
-			view.Draw(img, ap(a.X)-img.W/2-vx0, ap(a.Y)-a.Sheet.H*36/100-img.H/2-vy0)
+		// carried as their carrier's people carry babies (baby_carry.go)
+		if img, pose := g.carriedLittle(a); img != nil {
+			if !pose.behind {
+				view.Draw(img, ap(a.X)+pose.dx-img.W/2-vx0, ap(a.Y)-a.Sheet.H+1+pose.row-img.H/2-vy0)
+			}
+			if st := carryStraps(&a.Sheet.Look, a.Dir, pose, carryCloth(a)); st != nil {
+				view.Draw(st, ap(a.X)-st.W/2-vx0, ap(a.Y)-st.H+1-vy0)
+			}
 		}
 	} else if a.CarryingActor != nil && a.CarryingActor.Sheet != nil {
 		c := a.CarryingActor
 		img := c.Sheet.Frame(AnKO, DirDown, 0, HNone)
 		view.Draw(img, ap(a.X)-img.W/2-vx0, ap(a.Y)-a.Sheet.H-img.H/2+6-vy0)
+	}
+}
+
+// drawCarriedBehind: a little one carried on the far side of someone, as
+// seen (on their back, when they face you), drawn before them.
+func (g *Game) drawCarriedBehind(view *Img, a *Actor, vx0, vy0 int) {
+	if mountUnder(a) != nil {
+		vy0 += 9
+	}
+	if img, pose := g.carriedLittle(a); img != nil && pose.behind {
+		view.Draw(img, ap(a.X)+pose.dx-img.W/2-vx0, ap(a.Y)-a.Sheet.H+1+pose.row-img.H/2-vy0)
 	}
 }
 

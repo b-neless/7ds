@@ -103,6 +103,7 @@ const (
 	MemImplanted
 	MemWitnessed
 	MemDanced
+	MemGrewUp // something from a childhood lived far away (distant_childhood.go)
 )
 
 type Memory struct {
@@ -143,6 +144,7 @@ const (
 	EvSick
 	EvCourt
 	EvPromotion
+	EvChild // a child's milestone, told by a proud parent (infancy.go)
 )
 
 type Event struct {

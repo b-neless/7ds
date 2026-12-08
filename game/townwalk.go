@@ -606,7 +606,7 @@ func (tl *townLay) square3(goods []string) {
 		}
 	}
 	if tl.s.Works >= 3 {
-		f := w.put(m, OProp, x0+6, y0+5, 2, 1, single(PaintCistern(), 26, 44))
+		f := w.put(m, OProp, x0+6, y0+5, 2, 1, cisternArt())
 		f.Name, f.Town = "Fountain", "fountain"
 	} else {
 		tl.well(x0+6, y0+5)
@@ -753,7 +753,7 @@ func (tl *townLay) sanitation() {
 			if i%2 == 1 || !tl.clearOf(x, y) {
 				continue
 			}
-			o := w.put(m, OProp, x, y, 1, 1, single(PaintPrivy(), 17, 59))
+			o := w.put(m, OProp, x, y, 1, 1, privyArt())
 			o.Name, o.Town = "Privy", "privy"
 		}
 		if s.Works >= 2 {
@@ -836,7 +836,7 @@ func (tl *townLay) arena(top, h int) {
 		x0, y0 := cx-6, top+1
 		m.Fill(x0, y0, 12, 8, TDirt)
 		for _, p := range [][2]int{{x0, y0}, {x0 + 11, y0}, {x0, y0 + 7}, {x0 + 11, y0 + 7}} {
-			w.put(m, OProp, p[0], p[1], 0, 0, single(PaintStake(), 3, 14)).Name = "Corner stake"
+			w.put(m, OProp, p[0], p[1], 0, 0, markerStakeArt()).Name = "Corner stake"
 		}
 		w.put(m, OTrainingPost, x0+2, y0+1, 1, 1, nativeArt(5, 17, paintTrainingPostN())).Name = "Training post"
 		w.put(m, OProp, x0+9, y0+1, 1, 1, rackArt()).Name = "Rack of wooden swords"
@@ -881,7 +881,7 @@ func (tl *townLay) arena(top, h int) {
 			col = tl.k.Color
 		}
 		for _, x := range []int{x0 + 3, x0 + 20} {
-			w.put(m, OBanner, x, y0-1, 0, 0, &Art{Frames: []*Img{PaintBanner(col, 0), PaintBanner(col, 1), PaintBanner(col, 2), PaintBanner(col, 3)}, OX: 5, OY: 66}).AnimRate = 5
+			w.put(m, OBanner, x, y0-1, 0, 0, bannerArt(col)).AnimRate = 5
 		}
 		if s.Arena == "royal tourney ground" {
 			rb := w.put(m, OProp, cx, y0-3, 2, 1, tentArt())
@@ -1163,14 +1163,14 @@ func (tl *townLay) masonsYard(cx, cy int, rx, ry float64) {
 	for i := 0; i < 5; i++ {
 		x, y := x0+2+i*2, y0-1
 		if tl.clearOf(x, y) {
-			w.put(m, OProp, x, y, 1, 1, single(PaintRubble(), 9, 13)).Name = "Dressed stone"
+			w.put(m, OProp, x, y, 1, 1, rubbleArt()).Name = "Dressed stone"
 		}
 	}
 	if !s.ArenaPaused {
-		lt := w.put(m, OProp, x0+12, y0-1, 2, 1, single(PaintLeanTo(), 32, 48))
+		lt := w.put(m, OProp, x0+12, y0-1, 2, 1, leanToArt())
 		lt.Name = "Masons' lodge"
 	}
-	sg := w.put(m, OProp, cx, y0-1, 0, 0, single(PaintSiteBoard(), 8, 27))
+	sg := w.put(m, OProp, cx, y0-1, 0, 0, siteBoardArt())
 	sg.Name, sg.Town = "The colosseum works", "works"
 }
 

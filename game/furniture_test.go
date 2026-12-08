@@ -32,7 +32,7 @@ func TestFurniture(t *testing.T) {
 			}
 		}
 	}
-	for _, k := range []ObjKind{OChair, OTable, OBookshelf, OShelf, OChest, OPantry, OCandle} {
+	for _, k := range []ObjKind{OChair, OTable, OBookshelf, OShelf, OChest, OPantry, OCandle, ORock, OOre} {
 		if !kinds[k] {
 			t.Fatalf("no redrawn %s in the world", objNames[k])
 		}

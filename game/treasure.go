@@ -137,7 +137,7 @@ func (w *World) ReadTreasureMap(p *Actor) string {
 
 func (w *World) placeTreasure(tx, ty int) {
 	if treasureArt == nil {
-		treasureArt = single(PaintTurnedEarth(), 10, 8)
+		treasureArt = turnedEarthArt()
 	}
 	o := w.put(w.Over, OTreasure, tx, ty, 0, 0, treasureArt)
 	o.Flat = true

@@ -92,6 +92,8 @@ func wildPose(base *Img, pose int, flip bool, sp *wildSpecies) *Img {
 			}
 		}
 		return out
+	case 4:
+		return lyingPose(base) // bedded down (wildrest.go)
 	case 3:
 		out := base.Clone()
 		// the tail end: a flash of white

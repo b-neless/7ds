@@ -38,25 +38,12 @@ func (w *World) householdAnimals(lp *LivePlace, h *LiveHome, hh []*Folk) {
 		return
 	}
 	roll := func(k string) float64 { return hash01(fmt.Sprintf("%s:%d", k, h.House)) }
-	hens, goat, dog := 0, false, false
-	switch s.Kind {
-	case "hamlet", "village":
-		if h.Means > 0 || roll("hens") < 0.5 {
-			hens = 2 + int(roll("hencount")*3)
-		}
-		goat = roll("goat") < 0.3
-		dog = roll("dog") < 0.2
-	default:
-		if roll("hens") < 0.25 {
-			hens = 2
-		}
-		dog = roll("dog") < 0.15
-	}
+	hens, goat, sheep, dog := animalsFor(w.cultureOf(s.Kingdom).Family, s.Kind, h.House, h.Means)
 	if lp.Facts.S.Kind == "wild" {
 		return
 	}
 	ox, oy := b.Outside()
-	spots := w.yardSpots(m, ox, oy, hens+3)
+	spots := w.yardSpots(m, ox, oy, hens+5)
 	k := 0
 	put := func(kind PetKind, name string, sex int) {
 		if k >= len(spots) {
@@ -84,6 +71,12 @@ func (w *World) householdAnimals(lp *LivePlace, h *LiveHome, hh []*Folk) {
 	if goat {
 		gn := petSpeciesList[PetGoat].Names
 		put(PetGoat, gn[int(roll("gn")*float64(len(gn)))%len(gn)], 0)
+	}
+	if sheep {
+		sn := petSpeciesList[PetSheep].Names
+		for i := 0; i < 2; i++ {
+			put(PetSheep, sn[(int(roll("sn")*float64(len(sn)))+i)%len(sn)], i)
+		}
 	}
 	if dog {
 		dn := petSpeciesList[PetDog].Names
@@ -198,4 +191,36 @@ func petSpeciesPrice(k PetKind) int {
 		return 20
 	}
 	return 5
+}
+
+// animalsFor: what a household keeps, by its country and its place and
+// means (BIRTH §243): goats in the hot dry south, sheep for their wool in
+// the cold north, both in the hills, hens everywhere but fewer where it's
+// coldest; the same household always the same.
+func animalsFor(fam, kind string, house, means int) (hens int, goat, sheep, dog bool) {
+	roll := func(k string) float64 { return hash01(fmt.Sprintf("%s:%d", k, house)) }
+	goatP := map[string]float64{"south": 0.5, "north": 0.1, "hills": 0.35, "marsh": 0.15, "jungle": 0.2, "ash": 0.25}[fam]
+	sheepP := map[string]float64{"north": 0.4, "hills": 0.35, "plains": 0.1}[fam]
+	if fam == "plains" || fam == "" {
+		goatP = 0.3
+	}
+	henP := 0.5
+	if fam == "north" {
+		henP = 0.25
+	}
+	switch kind {
+	case "hamlet", "village":
+		if means > 0 || roll("hens") < henP {
+			hens = 2 + int(roll("hencount")*3)
+		}
+		goat = roll("goat") < goatP
+		sheep = roll("sheep") < sheepP
+		dog = roll("dog") < 0.2
+	default:
+		if roll("hens") < henP/2 {
+			hens = 2
+		}
+		dog = roll("dog") < 0.15
+	}
+	return
 }

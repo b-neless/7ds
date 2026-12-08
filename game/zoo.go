@@ -68,6 +68,7 @@ func (w *World) parkAnimals() []*Captive {
 // parkLook: what there is to see, and how the animals are.
 type parkLook struct {
 	n, kinds, young, rare int
+	birds                 int     // kept birds in cages and aviaries by the sign (birdcage.go)
 	stress, want          float64 // mean stress; share hungry or thirsty
 }
 
@@ -97,6 +98,20 @@ func (w *World) parkLooks() parkLook {
 		}
 	}
 	l.kinds = len(kinds)
+	// kept birds by the sign are on show too
+	bk := map[int]bool{}
+	for _, o := range w.parkBirds() {
+		kept := keptBirds(o)
+		for _, sp := range kept {
+			bk[sp] = true
+		}
+		l.n += len(kept)
+		l.birds += len(kept)
+		if o.Stage > 0 || o.Items[cageWaterKey] == 0 {
+			l.want += float64(len(kept)) // hungry, cold or thirsty
+		}
+	}
+	l.kinds += len(bk)
 	if l.n > 0 {
 		l.stress /= float64(l.n)
 		l.want /= float64(l.n)
@@ -131,16 +146,22 @@ func (w *World) setParkSign(o *Object) {
 func (w *World) planParkVisit(a *Actor) *Activity {
 	pk := w.Park
 	animals := w.parkAnimals()
-	if pk == nil || len(animals) == 0 {
+	cages := w.parkBirds()
+	if pk == nil || len(animals)+len(cages) == 0 {
 		return nil
 	}
 	if pk.Fee > 0 && a.Coins < pk.Fee+3 {
 		return nil
 	}
 	sx, sy := tileCenter(pk.SignX, pk.SignY+1)
-	// a place at the fence of one of the pens
-	c := animals[w.Rng.Intn(len(animals))]
-	vx, vy, ok := w.penViewpoint(c)
+	// a place at the fence of one of the pens, or in front of a cage
+	var vx, vy float64
+	var ok bool
+	if i := w.Rng.Intn(len(animals) + len(cages)); i < len(animals) {
+		vx, vy, ok = w.penViewpoint(animals[i])
+	} else {
+		vx, vy, ok = w.cageViewpoint(cages[i-len(animals)])
+	}
 	if !ok {
 		return nil
 	}
@@ -211,6 +232,8 @@ func (w *World) parkChatter() string {
 		return pickAmb(w, "Look at the little ones!", "Oh, there's babies!", "That one's no bigger than my hand.")
 	case l.rare > 0:
 		return pickAmb(w, "I've never seen one so close.", "You don't see those any more.", "There's none left in the woods, they say.")
+	case l.birds > 0 && w.amb().Chance(0.5):
+		return pickAmb(w, "Hark at that one singing.", "Look how bright its breast is.", "They come right up to you, the little things.")
 	}
 	return pickAmb(w, "Isn't it sweet.", "Look at it go.", "They seem settled enough.")
 }

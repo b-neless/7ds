@@ -3,6 +3,7 @@ package game
 import (
 	"fmt"
 	"math"
+	"strings"
 )
 
 // Magical potential. Not everyone is born with much of a gift, and the
@@ -55,7 +56,7 @@ func (w *World) castBlocked(a *Actor) string {
 	case p.Gift == giftNone:
 		return "You've no gift for magic. Some are born without it."
 	case !p.awake():
-		return fmt.Sprintf("You reach for the %s and feel only a flicker. It's asleep in you: Mira at the Archive can help wake it.", AffNames[p.Aff])
+		return fmt.Sprintf("You reach for the %s and feel only a flicker. It's asleep in you: %s can help wake it.", AffNames[p.Aff], w.teacherWord(a))
 	case p.SpentT > 0:
 		return "You're spent. Nothing answers when you reach for it."
 	}
@@ -85,8 +86,13 @@ func (w *World) spentTick(a *Actor, dt float64) {
 	}
 }
 
-// wakeLesson: one of Mira's lessons, toward waking a sleeping gift.
-func (w *World) wakeLesson(p *Actor) string {
+// wakeLesson: one of a teacher's lessons (Mira's, or a scholar's with the
+// old learning, out in the realm), toward waking a sleeping gift.
+func (w *World) wakeLesson(npc, p *Actor) string {
+	who, where := "Mira", "at the Archive"
+	if npc != nil && npc.Name != "Mira Venn" {
+		who, where = firstName(npc.Name), "in "+regionOf(npc)
+	}
 	pd := p.P
 	pd.WakeLessons++
 	need := lessonsToWake(pd.Gift)
@@ -96,13 +102,13 @@ func (w *World) wakeLesson(p *Actor) string {
 		pd.WakeLessons = need - 1
 		if !pd.Codex["deep-gift"] {
 			pd.Codex["deep-gift"] = true
-			w.magicLog(p, "Mira found your gift lies deeper than lessons reach.")
+			w.magicLog(p, who+" found your gift lies deeper than lessons reach.")
 			return "*a long silence* ...It's there. I can feel it. But it's down so deep my lessons can't reach it, and I don't think anyone's could. There is one person in the world, they say, who can wake a gift like that. Nobody I know has ever found them."
 		}
 		return "It's still there, and still out of reach. I'm sorry. Lessons won't do it."
 	}
 	if pd.WakeLessons >= need {
-		w.magicLog(p, fmt.Sprintf("The %s woke in you, at the Archive.", AffNames[pd.Aff]))
+		w.magicLog(p, fmt.Sprintf("The %s woke in you, %s.", AffNames[pd.Aff], where))
 		w.Toast(fmt.Sprintf("Your %s is awake. You can cast.", AffNames[pd.Aff]), AffColor[pd.Aff])
 		w.Emit(p.Map, PStar, p.X, p.Y-16, 10, 20, AffColor[pd.Aff])
 		return fmt.Sprintf("There. Do you feel it answer? It's yours now: the %s, awake. Go gently with it.", AffNames[pd.Aff])
@@ -129,7 +135,7 @@ func (w *World) magicLesson(npc, p *Actor, r *Rel) string {
 	npc.Coins += 20
 	p.P.Codex[fmt.Sprintf("lesson:%d", w.Day())] = true
 	if !p.P.awake() {
-		return w.wakeLesson(p)
+		return w.wakeLesson(npc, p)
 	}
 	w.Grow(p, "arcana", 2, 0)
 	w.Grow(p, "mastery", 5, 0)
@@ -172,16 +178,20 @@ func (w *World) assessMagic(npc, p *Actor) string {
 	delete(pd.Codex, "assessed-none")
 	w.magicLog(p, fmt.Sprintf("%s found the %s in you.", firstName(npc.Name), AffNames[pd.Aff]))
 	w.Emit(p.Map, PStar, p.X, p.Y-16, 6, 14, AffColor[pd.Aff])
-	w.Toast(fmt.Sprintf("Mira felt a gift in you: the %s.", AffNames[pd.Aff]), AffColor[pd.Aff])
+	w.Toast(fmt.Sprintf("%s felt a gift in you: the %s.", firstName(npc.Name), AffNames[pd.Aff]), AffColor[pd.Aff])
 	for _, id := range pd.Parents {
 		if par := w.actorByID(id); par != nil && par.NPC != nil && !par.NPC.Dead {
-			par.NPC.Remember(w, MemChild, p.ID, 0.6, fmt.Sprintf("heard Mira found the %s in %s, on %s", AffNames[pd.Aff], firstName(p.Name), w.DateString()))
+			par.NPC.Remember(w, MemChild, p.ID, 0.6, fmt.Sprintf("heard %s found the %s in %s, on %s", firstName(npc.Name), AffNames[pd.Aff], firstName(p.Name), w.DateString()))
 		}
 	}
 	if pd.awake() {
-		s := fmt.Sprintf("*her eyebrows go up* Oh, there's no mistaking it. The %s, and it's awake already. You'll want lessons, or it'll find its own ways out.", AffNames[pd.Aff])
+		hers := "her"
+		if npc.NPC != nil && npc.NPC.Pron == "he" {
+			hers = "his"
+		}
+		s := fmt.Sprintf("*"+hers+" eyebrows go up* Oh, there's no mistaking it. The %s, and it's awake already. You'll want lessons, or it'll find its own ways out.", AffNames[pd.Aff])
 		if pw := w.powerOf(p); pw != nil && w.discernBy(npc, 1) {
-			s += fmt.Sprintf(" *her eyes go distant a moment* ...And it's taken a shape of its own. %s: %s. Not many have that.", pw.Name, lower(pw.Class))
+			s += fmt.Sprintf(" *"+hers+" eyes go distant a moment* ...And it's taken a shape of its own. %s: %s. Not many have that.", pw.Name, lower(pw.Class))
 		}
 		return s
 	}
@@ -228,7 +238,11 @@ func (w *World) magicSign(p *Actor) {
 			}
 			break
 		}
-		par.Say("...Did you see that? Mira at the Archive would know what to make of it.", 4)
+		if regionOf(par) != "" {
+			par.Say("...Did you see that? Someone learned in such things would know what to make of it.", 4)
+		} else {
+			par.Say("...Did you see that? Mira at the Archive would know what to make of it.", 4)
+		}
 		par.NPC.Remember(w, MemWitnessed, p.ID, 0.4, fmt.Sprintf("saw something odd happen around %s, on %s", firstName(p.Name), w.DateString()))
 		pd.SignSeenBy = par.ID // they may take the child to be looked at (outing.go)
 		break
@@ -271,7 +285,16 @@ func (w *World) lessonPurseDay() {
 		w.Message("Lessons", fmt.Sprintf("%s: \"No lesson money this week, love. Next week, maybe.\"", firstName(par.Name)))
 		return
 	}
+	who := "Mira"
+	if regionOf(par) != "" {
+		t := w.placeTeacher(regionOf(par))
+		if t == nil {
+			w.Message("Lessons", fmt.Sprintf("%s: \"There's nobody here who knows the threads to teach you. I'll keep it by.\"", firstName(par.Name)))
+			return // (nobody of their own place to pay)
+		}
+		who = strings.Fields(t.Name)[0]
+	}
 	par.Coins -= 20
 	p.Coins += 20
-	w.Message("Lessons", fmt.Sprintf("%s presses twenty coins into your hand. \"For Mira. Don't spend it on sweets.\"", firstName(par.Name)))
+	w.Message("Lessons", fmt.Sprintf("%s presses twenty coins into your hand. \"For %s. Don't spend it on sweets.\"", firstName(par.Name), who))
 }

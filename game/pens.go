@@ -150,10 +150,18 @@ func (w *World) makePenPiece(m *Map, id ItemID, tx, ty int) *Object {
 		o.Items = map[ItemID]int{}
 	case IBirdBath:
 		o = w.put(m, OBirdBath, tx, ty, 1, 1, nativeArt(5, 10, paintBirdBathN()))
+	case IBirdCage:
+		o = w.put(m, OBirdCage, tx, ty, 1, 1, nativeArt(5, 15, paintBirdCageN(nil, false)))
+		o.Items = map[ItemID]int{}
+	case IAviary:
+		o = w.put(m, OAviary, tx, ty, 2, 1, nativeArt(14, 27, paintAviaryN(nil, false)))
+		o.Items = map[ItemID]int{}
+	case IWaterButt:
+		o = w.put(m, OWaterButt, tx, ty, 1, 1, waterButtArt(0))
 	case IMewsKit:
 		o = w.put(m, OMews, tx, ty, 1, 1, nativeArt(12, 32, paintMewsN()))
 	case ILeanTo:
-		o = w.put(m, OLeanTo, tx, ty, 0, 0, single(PaintLeanTo(), 32, 48)) // you stand and sleep under it
+		o = w.put(m, OLeanTo, tx, ty, 0, 0, leanToArt()) // you stand and sleep under it
 	default:
 		if o = w.makeCampPiece(m, id, tx, ty); o == nil {
 			return nil
@@ -275,22 +283,17 @@ func (w *World) restorePieceArt(o *Object) {
 // FillTrough: water carried from the well or the river.
 func (w *World) FillTrough(a *Actor, o *Object) string {
 	m := o.Map
-	near := false
-	for _, x := range m.Objects {
-		if x.Kind == OWell && !x.Hidden && math.Hypot(float64(x.TX-o.TX), float64(x.TY-o.TY)) < 16 {
-			near = true
-		}
-	}
-	for y := o.TY - 12; y <= o.TY+12 && !near; y++ {
-		for x := o.TX - 12; x <= o.TX+12 && !near; x++ {
-			near = m.In(x, y) && m.At(x, y).IsWater()
-		}
-	}
-	if !near {
-		return "No well or river near enough to carry water from."
-	}
-	if a.St < 10 {
+	if a.St < 10 && nearWater(m, o.TX, o.TY) {
 		return "You're too tired to carry water."
+	}
+	near, how := w.waterFor(a, m, o.TX, o.TY, 8) // a well or the river near, a rain butt, or a bucket carried (water_vessels.go)
+	if !near {
+		return "No well or river near enough to carry water from, and no water carried."
+	}
+	if how != "" {
+		o.Stage = 8
+		w.refreshPenPiece(o)
+		return "You fill the trough " + how + "."
 	}
 	a.St -= 10
 	o.Stage = 8 // days of water for one animal

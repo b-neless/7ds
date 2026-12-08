@@ -266,7 +266,7 @@ func GenerateWorld(seed uint64) *World {
 	// --- portals
 	m.Portals = append(m.Portals, &Portal{From: m, TX: 90, TY: 21, To: mine, ToX: 6, ToY: 3, Dir: DirDown, Name: "Old Mine"})
 	mine.Portals = append(mine.Portals, &Portal{From: mine, TX: 6, TY: 2, To: m, ToX: 90, ToY: 22, Dir: DirDown, Name: "Thistledown"})
-	cave := w.put(m, OCave, 89, 20, 0, 0, single(PaintCaveEntrance(), 32, 58))
+	cave := w.put(m, OCave, 89, 20, 0, 0, caveEntranceArt())
 	cave.X, cave.Y = 90*TS+16, 22*TS
 	cave.Flat = false
 	cave.SortDY = -40
@@ -733,7 +733,7 @@ func (w *World) decorateSquare(m *Map) {
 		w.lamp(m, p[0], p[1])
 	}
 	for _, p := range [][3]int{{47, 36, 0xb83c3c}, {72, 36, 0x3c6eb8}} {
-		w.put(m, OBanner, p[0], p[1], 0, 0, &Art{Frames: []*Img{PaintBanner(uint32(p[2]), 0), PaintBanner(uint32(p[2]), 1), PaintBanner(uint32(p[2]), 2), PaintBanner(uint32(p[2]), 3)}, OX: 5, OY: 66}).AnimRate = 5
+		w.put(m, OBanner, p[0], p[1], 0, 0, bannerArt(uint32(p[2]))).AnimRate = 5
 	}
 	for _, p := range [][2]int{{58, 50}, {62, 50}} {
 		w.put(m, OCrate, p[0], p[1], 1, 1, single(PaintCrate(), 13, 25))
@@ -744,7 +744,7 @@ func (w *World) decorateSquare(m *Map) {
 	// flower beds along the square
 	for i := 0; i < 10; i++ {
 		x := 48 + i*2 + (i/5)*4
-		f := w.put(m, OFlowers, x, 37, 0, 0, &Art{Frames: []*Img{PaintFlowers([]uint32{0xe05a7a, 0xf0d040, 0xa060e0, 0xf08a3a}[i%4], uint32(i), 0), PaintFlowers([]uint32{0xe05a7a, 0xf0d040, 0xa060e0, 0xf08a3a}[i%4], uint32(i), 1)}, OX: 12, OY: 16})
+		f := w.put(m, OFlowers, x, 37, 0, 0, flowerArt([]uint32{0xe05a7a, 0xf0d040, 0xa060e0, 0xf08a3a}[i%4], uint32(i)))
 		f.AnimRate = 1.2
 		f.Flat = true
 	}
@@ -795,7 +795,7 @@ func (w *World) decorateYards(m *Map, forge, post, farm, wen, cabin, chapel *Bui
 	w.container(m, OCrate, 32, 59, PaintCrate(), map[ItemID]int{ICarrot: 6, ICabbage: 4, IWheat: 6})
 	// Elsie's herb garden behind the Ironvale house
 	for _, x := range []int{82, 84, 86} {
-		g := w.put(m, OGarden, x, 32, 0, 0, withPlant(&Art{Frames: []*Img{PaintFlowers(0x9ad0b0, uint32(x), 0), PaintFlowers(0x9ad0b0, uint32(x), 1)}, OX: 12, OY: 16}, plantFlower))
+		g := w.put(m, OGarden, x, 32, 0, 0, withPlant(flowerArt(0x9ad0b0, uint32(x)), plantFlower))
 		g.AnimRate = 1
 		g.addSpot(0, 6, DirUp, SpUse)
 	}
@@ -898,7 +898,7 @@ func cropArt(kind, stage int) *Art {
 	if a, ok := cropCache[k]; ok {
 		return a
 	}
-	a := single(PaintCrop(kind, stage), 16, 32)
+	a := nativeArt(cropW/2, cropH-1, paintCropN(kind, stage)) // at the one scale (cropart.go)
 	cropCache[k] = a
 	return a
 }
@@ -1011,7 +1011,7 @@ func (w *World) wilderness(m *Map, sd uint32) {
 				continue
 			case fn > 0.72 && v < 0.4:
 				col := []uint32{0xe05a7a, 0xf0d040, 0xf4f0f0, 0xa060e0, 0x6a9ae8}[int(fn*997)%5]
-				f := w.put(m, OFlowers, x, y, 0, 0, withPlant(&Art{Frames: []*Img{PaintFlowers(col, uint32(x*5+y), 0), PaintFlowers(col, uint32(x*5+y), 1)}, OX: 12, OY: 16}, plantFlower))
+				f := w.put(m, OFlowers, x, y, 0, 0, withPlant(flowerArt(col, uint32(x*5+y)), plantFlower))
 				f.AnimRate = 1 + r.Float()
 				f.Flat = true
 				f.Anim = r.Float() * 5

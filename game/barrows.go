@@ -112,7 +112,7 @@ func (w *World) genBarrows(over *Map, sd uint32) *Map {
 	m.Portals = append(m.Portals, &Portal{From: m, TX: sx, TY: sy, To: over, ToX: ex, ToY: ey + 1, Dir: DirDown, Name: "The ridge"})
 	// torches, rubble, dig sites, chests
 	for _, rm := range rooms {
-		t := w.put(m, OCandle, rm.x, rm.y, 0, 0, single(paintWallTorch(), 6, 28))
+		t := w.put(m, OCandle, rm.x, rm.y, 0, 0, wallTorchArt())
 		t.Light, t.LightC, t.Lit, t.Name = 110, 0xffa040, true, "Torch"
 		for i := 0; i < 2; i++ {
 			x, y := rm.x+1+r.Intn(max(1, rm.w-2)), rm.y+1+r.Intn(max(1, rm.h-2))

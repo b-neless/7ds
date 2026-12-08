@@ -138,7 +138,7 @@ func (w *World) wolfKill(a, pr *Actor) {
 // placeCarcass leaves what the wolves don't finish.
 func (w *World) placeCarcass(m *Map, x, y float64, kind WildKind) *Object {
 	o := &Object{Kind: OCarcass, Map: m, X: x, Y: y, TX: int(x) / TS, TY: int(y) / TS, Bld: -1, Var: int(kind)}
-	o.Art = single(PaintCarcass(kind), 12, 9)
+	o.Art = carcassArt(kind)
 	o.Flat = true
 	o.Items = map[ItemID]int{}
 	if kind == WildDeer {

@@ -215,7 +215,7 @@ func (w *World) placePrivies() {
 			continue
 		}
 		if x, y, ok := w.privySpot(m, b, well); ok {
-			o := w.put(m, OPrivy, x, y, 1, 1, single(PaintPrivy(), 17, 59))
+			o := w.put(m, OPrivy, x, y, 1, 1, privyArt())
 			o.Name = "Privy"
 			if b.Kind == BTavern {
 				o.Name = "The Kettle's privy"

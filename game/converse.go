@@ -317,8 +317,8 @@ func (w *World) Understand(u *utter, npc *Actor) (Intent, *Actor) {
 func (w *World) Converse(npc *Actor, said string) (string, string) {
 	p := w.Player
 	w.claim(npc, VHonest)
-	theirs := w.mainTongue(npc)
-	if theirs == common || w.profOf(npc, common) >= 0.6 || npc.Sleeping {
+	theirs := w.spokenTo(npc, p)
+	if npc.Sleeping || theirs == w.homeTongue(p) || w.profOf(p, theirs) >= 0.97 {
 		return w.converseCore(npc, said)
 	}
 	// they've little Common: what gets across, and in their tongue back

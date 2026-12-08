@@ -104,10 +104,90 @@ func (w *World) childcareFor(x *Expedition, a *Actor) string {
 			return fmt.Sprintf("%s shakes their head. \"Not with a baby at home. Not that far, not for that long.\"", firstName(a.Name))
 		}
 	}
+	if w.childrenCanCome(x, a) {
+		return "" // they'll bring them
+	}
 	if w.expMinder(x, a) == nil {
 		return fmt.Sprintf("%s shakes their head. \"I've children at home and nobody I'd leave them with.\"", firstName(a.Name))
 	}
 	return ""
+}
+
+// Older children going along when it's safe: a company bound only a few
+// days out into gentle country (no mountains, snow, jungle, marsh, desert,
+// ash or Hollow on the way's end) can take a parent's children of twelve
+// and over, with no other parent at home, along with them, to help with the
+// camp and see a little of the world beside their mother or father. They
+// eat and sleep with the company, the grown-ups keep them back from
+// anything that comes, and they come home with them.
+
+const expChildAge = 12
+
+// expSafe: an expedition a child could go on.
+func (w *World) expSafe(x *Expedition) bool {
+	if x.Days > 4 || w.Realm == nil {
+		return false
+	}
+	switch w.Realm.at(x.TX, x.TY) {
+	case RBMountain, RBSnow, RBJungle, RBMarsh, RBHollow, RBAshland, RBDesert, RBTundra:
+		return false
+	}
+	return true
+}
+
+// childrenCanCome: a parent's children are all old enough, and the company
+// safe enough, to bring them.
+func (w *World) childrenCanCome(x *Expedition, a *Actor) bool {
+	kids := w.youngChildrenOf(a)
+	if len(kids) == 0 || !w.expSafe(x) {
+		return false
+	}
+	for _, c := range kids {
+		if w.AgeOf(c) < expChildAge {
+			return false
+		}
+	}
+	return true
+}
+
+// bringChildren: signing on, a parent brings their older children along
+// (nothing paid them: they're there with their family).
+func (w *World) bringChildren(x *Expedition, a *Actor) string {
+	if w.otherParentHome(x, a) != nil || !w.childrenCanCome(x, a) {
+		return ""
+	}
+	var names []string
+	for _, c := range w.youngChildrenOf(a) {
+		if !x.hasMember(c.ID) {
+			x.Members = append(x.Members, &ExpMember{ID: c.ID, Name: c.Name, Role: "apprentice"})
+			names = append(names, firstName(c.Name))
+		}
+	}
+	if len(names) == 0 {
+		return ""
+	}
+	return fmt.Sprintf(" %s comes along too: \"It's not far, and it's gentle country. They'll help with the camp.\"", strings.Join(names, " and "))
+}
+
+// hasMember: someone's signed on (or along).
+func (x *Expedition) hasMember(id int) bool {
+	for _, m := range x.Members {
+		if m.ID == id {
+			return true
+		}
+	}
+	return false
+}
+
+// expGrown: the grown members of a company (the children along don't count).
+func (x *Expedition) expGrown() int {
+	n := 0
+	for _, m := range x.Members {
+		if m.Role != "apprentice" {
+			n++
+		}
+	}
+	return n
 }
 
 // leaveChildrenMinded: setting out, the children go to whoever minds them
@@ -122,8 +202,8 @@ func (w *World) leaveChildrenMinded(x *Expedition, a *Actor) {
 	}
 	var names []string
 	for _, c := range w.youngChildrenOf(a) {
-		if c.NPC.MindedBy != 0 {
-			continue // already minded (both parents going)
+		if c.NPC.MindedBy != 0 || x.hasMember(c.ID) {
+			continue // already minded (both parents going), or along
 		}
 		c.NPC.MindedBy = m.ID
 		if c.NPC.Home != nil {

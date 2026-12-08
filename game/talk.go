@@ -157,6 +157,21 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 	if n.Role == RoleChild && w.isMinor(p) {
 		add("Play with them", func() string { return g.PlayWith(npc) })
 	}
+	if w.canAskApprenticeship(npc) {
+		add("Ask to be taken on as their apprentice", func() string { return w.AskApprenticeship(npc) })
+	}
+	if w.isMinor(p) && bornInWorld(p) && w.isParentOf(npc, p) && w.stageOf(p) >= StageYoungChild {
+		add("Tell them about your day", func() string { return w.tellYourDay(npc) }) // (housetalk.go)
+	}
+	if t := w.tutorFor(p); t == npc && w.isMinor(p) && !w.IsRestDay() && w.Hour() >= 8 && w.Hour() < 11 {
+		add("Sit your lessons with "+firstName(npc.Name), func() string {
+			msg := g.SitLessons()
+			if msg == "#close" {
+				g.UI.close(g.UI.top())
+			}
+			return msg
+		})
+	}
 	if t, _ := w.teacher(); t == npc && w.isMinor(p) && !w.IsRestDay() && w.Hour() >= 8 && w.Hour() < 11 {
 		add("Sit lessons with the others", func() string {
 			msg := g.SitLessons()
@@ -680,6 +695,14 @@ func (g *Game) talkOptions(npc *Actor) []wheelOpt {
 		if has {
 			add("Donate finds to the Archive", func() string { return w.DonateFinds(npc) })
 		}
+		if bornInWorld(p) && !p.P.MagicKnown {
+			add("Ask whether you've any magic in you", func() string { return w.assessMagic(npc, p) })
+		} else {
+			add("Magic lesson (20)", func() string { return w.magicLesson(npc, p, r) })
+		}
+	} else if w.knowsThreads(npc) {
+		// out in the realm, a scholar of the place with the old learning
+		// looks and teaches as Mira does (realm_teachers.go)
 		if bornInWorld(p) && !p.P.MagicKnown {
 			add("Ask whether you've any magic in you", func() string { return w.assessMagic(npc, p) })
 		} else {

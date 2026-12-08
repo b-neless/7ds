@@ -441,6 +441,7 @@ func (w *World) playerBirthday() {
 	}
 	age := days / DaysPerYear
 	w.Toast(fmt.Sprintf("Today you're %d.", age), 0xffe0a0)
+	w.newClothesFor(p, age) // a young child's clothes are chosen for them (clothes_child.go)
 	var gift ItemID
 	for _, id := range p.P.Parents {
 		par := w.actorByID(id)
@@ -477,6 +478,7 @@ func (w *World) playerBirthday() {
 		}
 		if gift != INone {
 			p.Inv.Add(gift, 1)
+			w.keepsake(p, gift, fmt.Sprintf("given you by %s for your birthday, when you were %d", firstName(par.Name), int(w.ageYears(p)/growScale(p)+0.5)))
 			w.Toast(fmt.Sprintf("%s gives you a %s.", w.babyNameFor(p, par), lowerFirst(Items[gift].Name)), 0xffe0a0)
 			w.rememberChildhood(p, par.ID, fmt.Sprintf("was given a %s for my birthday by", lowerFirst(Items[gift].Name)))
 		}
@@ -778,8 +780,8 @@ func (w *World) lessonTick() {
 		w.Toast(fmt.Sprintf("You sit with the other children. %s begins.", firstName(t.Name)), 0xe0e0c0)
 	}
 	w.learnLetters(p, 1.0/60)
-	if l := w.studyTongue(); l != "" {
-		w.learnTongue(p, l, 0.01/60)
+	if l := w.studyTongueWith(t); l != "" {
+		w.learnTongue(p, l, 0.01/60) // a tongue she knows (timectl.go)
 	}
 	w.Grow(p, "arcana", 0.1/60, 0)
 	w.hobby("books", 1.0/60)
@@ -1237,9 +1239,22 @@ var tradeHelp = map[Role]string{
 	RoleWoodcutter: "you can stack the split wood",
 }
 
+// regionHelp: out in the realm, by the trade as the place has it, where a
+// parent works and what a child can do there.
+var regionHelp = map[string][2]string{
+	"farmer":     {"out in the fields", "there's weeding and stones to clear"},
+	"herder":     {"out with the herds", "you can help me bring them in"},
+	"fisher":     {"out on the water", "you can bait hooks and mind the creel"},
+	"smith":      {"at the forge", "you can work the bellows"},
+	"craftsman":  {"at the workshop", "you can sort the stock and sweep up"},
+	"woodcutter": {"out in the woods", "you can stack the split wood"},
+	"merchant":   {"at the stall", "you can mind it with me and learn the goods"},
+	"trader":     {"at the stall", "you can mind it with me and learn the goods"},
+}
+
 var tradeHobby = map[Role]string{
 	RoleSmith: "crafting", RoleFarmer: "garden", RoleFisher: "fishing", RoleBaker: "crafting",
-	RoleMerchant: "books", RoleInnkeeper: "play", RoleCook: "crafting", RoleHerbalist: "garden", RoleWoodcutter: "crafting",
+	RoleMerchant: "trading", RoleInnkeeper: "play", RoleCook: "crafting", RoleHerbalist: "garden", RoleWoodcutter: "crafting",
 }
 
 // helpTick, each minute: time spent helping where the parent works.
@@ -1249,6 +1264,10 @@ func (w *World) helpTick() {
 		return
 	}
 	par := w.actorByID(p.P.ChoreBy)
+	if par != nil && par.NPC != nil && par.NPC.Work == nil && par.NPC.Region != "" && !par.Sleeping {
+		w.regionHelpTick(p, par)
+		return
+	}
 	if par == nil || par.NPC == nil || par.NPC.Work == nil || par.Sleeping {
 		return
 	}
@@ -1266,4 +1285,50 @@ func (w *World) helpTick() {
 		w.rememberChildhood(p, par.ID, "helped at "+lower(b.Display())+" with")
 		w.choreDone("help")
 	}
+}
+
+// regionHelpTick: out in the realm, a minute beside a parent at their work
+// (wherever the place has it: the stall in the square, the fields, the
+// workshop), while they're at it. A merchant or travelling trader names the
+// goods as the child minds the stall with them, the place's own and what
+// they've brought (so a child of the stalls knows what things are worth,
+// and gets a fairer price for it: economy.go), and in the trade's Common.
+func (w *World) regionHelpTick(p, par *Actor) {
+	n := par.NPC
+	h := regionHelp[n.Occupation]
+	if h[0] == "" || n.Act == nil || n.Act.Kind != ActWork || p.Map != par.Map || dist(p.X, p.Y, par.X, par.Y) > 3*TS {
+		return
+	}
+	p.P.HelpMins++
+	if p.P.HelpMins == 1 {
+		par.Say(fmt.Sprintf("There you are. Here: %s.", h[1]), 4)
+	}
+	stall := n.Occupation == "merchant" || n.Occupation == "trader"
+	if stall && int(p.P.HelpMins)%10 == 5 {
+		if g := w.goodsNamed(par); g != "" {
+			par.Say(g, 4)
+			w.hearLine(p, par, g, 2)
+		}
+		if w.profOf(par, common) >= 0.5 {
+			w.learnTongue(p, common, 0.004) // the trade's tongue, at the stall
+		}
+	}
+	if p.P.HelpMins >= 30 {
+		w.hobby(tradeHobby[tradeRole(n.Occupation)], 1)
+		w.rememberChildhood(p, par.ID, "helped "+h[0]+" with")
+		w.choreDone("help")
+	}
+}
+
+// goodsNamed: a merchant parent naming a good of the stall to the child
+// beside them: what it is and what it fetches.
+func (w *World) goodsNamed(par *Actor) string {
+	lp := w.livePlace(par.NPC.Region)
+	if lp == nil || lp.Facts == nil || len(lp.Facts.Goods) == 0 {
+		return ""
+	}
+	g := lp.Facts.Goods[(w.dayIndex()+int(w.Clock/10))%len(lp.Facts.Goods)]
+	return pickAmb(w, "This is "+g+". Feel it: that's good "+g+", and it's worth what we ask.",
+		"See the "+g+"? Never let it go for less than it's worth.",
+		"Someone will ask for "+g+". You tell them the price, and you don't drop it.")
 }

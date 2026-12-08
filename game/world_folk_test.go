@@ -61,7 +61,8 @@ func TestTheRealmIsPeople(t *testing.T) {
 		t.Fatalf("only %d set out", ix.incoming[to.Name])
 	}
 	var goer *Folk
-	for _, f := range ix.living(roadName(from.Name, to.Name)) {
+	goers := ix.living(roadName(from.Name, to.Name))
+	for _, f := range goers {
 		goer = f
 	}
 	if days := w.roadDays(from.Name, to.Name); days > 0 && (goer == nil || goer.To != to.Name || goer.Arr != w.dayIndex()+days) {
@@ -70,7 +71,17 @@ func TestTheRealmIsPeople(t *testing.T) {
 	for d := 0; d <= w.roadDays(from.Name, to.Name); d++ {
 		w.folkRoadsDay(w.dayIndex() + d)
 	}
+	// the ones who set out are there (others of the place, a ship's crew or
+	// a merchant's household, may have gone on meanwhile, as they do)
 	moved := w.folkIdx().live[to.Name] - before
+	if len(goers) > 0 {
+		moved = 0
+		for _, f := range goers {
+			if f.At == to.Name && f.Died == 0 {
+				moved++
+			}
+		}
+	}
 	if moved < 4 {
 		t.Fatalf("only %d arrived", moved)
 	}

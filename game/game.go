@@ -324,6 +324,7 @@ func (g *Game) Update() {
 			}
 			w.Step(dt)
 			g.fastForward(dt)
+			g.babySleepsOn(dt) // a sleeping baby's hours go by faster (BIRTH §36)
 			if k := w.Admin.SimSpeed; k > 1 {
 				steps := int(math.Min(k-1, 9))
 				sdt := dt * (k - 1) / float64(steps)
@@ -394,17 +395,28 @@ func (w *World) Step(dt float64) {
 	if int(w.Hour()) != hour {
 		w.dressForWeather()
 		w.guestDay()
-		w.recoveryHour() // a friend goes for the fallen's things (remains_recover.go)
-		w.lostHour()     // and whoever comes on the lost finds them (remains_lost.go)
+		w.recoveryHour()  // a friend goes for the fallen's things (remains_recover.go)
+		w.lostHour()      // and whoever comes on the lost finds them (remains_lost.go)
+		w.rainButtsHour() // the rain fills the butts (water_vessels.go)
+		w.huntsHour()     // and the Wardens after anything loose (loosehunt.go)
 	}
 	if int(w.Hour()) != hour && int(w.Hour()) == 9 {
 		w.happeningsDay()
 	}
+	if int(w.Hour()) != hour && int(w.Hour()) == 14 {
+		w.grandparentsVisit() // a grandparent comes round of a rest day (grandvisit.go)
+	}
 	if int(w.Hour()) != hour && int(w.Hour()) == 6 {
-		w.crowsDay() // first light
+		w.crowsDay()         // first light
+		w.birdCagesDay()     // kept birds fed, or a new one in after the seed (birdcage.go)
+		w.birdCagesMorning() // and they sing
 	}
 	if int(w.Hour()) != hour && int(w.Hour()) == 7 {
 		w.childMorning()
+		w.courtNews()    // a royal child hears the court's talk (royals.go)
+		w.siblingsDay()  // and brothers and sisters (siblings.go)
+		w.mourningDay()  // and a child missing someone (childgrief.go)
+		w.keepsakesDay() // and keepsakes let go (keepsakes.go)
 	}
 	if int(w.Hour()) != hour && w.Player != nil && w.Player.Name != "" {
 		w.scanForRequests()
@@ -474,7 +486,8 @@ func (w *World) Step(dt float64) {
 		w.schoolRun()
 		w.lessonTick()
 		w.helpTick()
-		w.magicSkyTick(1) // weather magic made fades (threads_fx.go)
+		w.apprenticeTick() // your apprenticeship (apprentice_player.go)
+		w.magicSkyTick(1)  // weather magic made fades (threads_fx.go)
 		w.npcMagicMinute()
 		w.lawMinute()
 		w.hearingTick()
@@ -483,6 +496,7 @@ func (w *World) Step(dt float64) {
 			w.offerTick() // a parent's offer to play (family_time.go)
 		}
 		w.hawkMinute()
+		w.huntsMinute() // hunters closing on a loose animal (loosehunt.go)
 		if int(w.Clock)%60 == 0 {
 			w.birdFoodTick()
 		}
@@ -528,8 +542,10 @@ func (w *World) Step(dt float64) {
 	w.tiltTick(dt)  // and the lists (tilt.go)
 	w.shoveTick(dt) // and the chalk circle (shove.go)
 	w.followCarriers(dt)
-	w.pillionTick(dt)  // whoever rides behind someone (ride_double.go)
-	w.heldPlayerTick() // kept from home: the door, and slipping out (taken.go)
+	w.pillionTick(dt)   // whoever rides behind someone (ride_double.go)
+	w.npcRidersTick(dt) // a villager's mount goes where they ride her (ride_family.go)
+	w.snoringTick()     // and sleepers who snore, near you (snoring.go)
+	w.heldPlayerTick()  // kept from home: the door, and slipping out (taken.go)
 	w.updateMonsters(dt)
 	w.updateProjectiles(dt)
 	w.fxTick(dt) // what magic is doing to people (threads.go)
@@ -693,6 +709,16 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		}
 		g.castMoveAimed(k) // aimed by the mouse, or the way you face (magic_ui.go)
 	}
+	if rider := upWithSomeone(a); rider != nil {
+		// up on a horse with a parent: you go where they ride (ride_family.go)
+		a.Moving = false
+		g.interact = nil
+		if in.Pressed(e.AInteract) {
+			in.Consume(e.AInteract)
+			w.askToGetDown(a, rider)
+		}
+		return
+	}
 	// movement
 	mx, my := in.MoveVector()
 	moving := (mx != 0 || my != 0) && !busy && !a.Cb.Block
@@ -782,6 +808,7 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 		if a.CarryingActor != nil || a.Hauling != nil {
 			speed *= w.carrySpeed(a)
 		}
+		speed *= waterLoad(a) // full buckets and jars are heavy (water_vessels.go)
 		if a.P.Equip[SlotBody] == IPlateArmour {
 			speed *= 0.92
 		}
@@ -1192,6 +1219,8 @@ func (g *Game) doInteract(it *Interactable) {
 		g.UI.open(&TubMenu{Tub: o})
 	case "trough":
 		g.UI.open(&TroughMenu{Trough: o})
+	case "cage":
+		g.UI.open(&CageMenu{Cage: o}) // (birdcage.go)
 	case "park":
 		g.UI.open(&ParkMenu{Sign: o})
 	case "site":

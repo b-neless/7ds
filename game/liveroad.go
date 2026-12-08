@@ -19,8 +19,12 @@ import (
 func (w *World) roadFacts(road string, f *Folk) *TownFacts {
 	to := f.To
 	from := ""
-	if len(road) > len(roadName("", to)) {
-		from = road[len("the road from ") : len(road)-len(" to "+to)]
+	prefix := "the road from "
+	if onTheSea(road) {
+		prefix = "the sea from "
+	}
+	if len(road) > len(prefix)+len(" to "+to) {
+		from = road[len(prefix) : len(road)-len(" to "+to)]
 	}
 	fx, fy, _ := w.realmPos(from)
 	tx, ty, _ := w.realmPos(to)
@@ -32,6 +36,9 @@ func (w *World) roadFacts(road string, f *Folk) *TownFacts {
 		k = fd.Kingdom
 	}
 	tf := &TownFacts{S: Settlement{Name: road, Kind: "road", Kingdom: k, X: mx, Y: my, Biome: int(w.Realm.at(mx, my))}, From: from, To: to}
+	if onTheSea(road) {
+		tf.S.Kind, tf.S.Biome = "sea", int(RBSea) // aboard their ship, at sea (ships.go)
+	}
 	if kk := w.Realm.K(k); kk != nil {
 		tf.KName, tf.KColor = kk.Name, kk.Color
 	}
@@ -87,6 +94,9 @@ func (w *World) layRoad(f *TownFacts, id string, homes []*LiveHome) *Map {
 	if wild {
 		t := w.put(m, OTent, cx-3, cy, 0, 0, tentArt())
 		t.Name = "Their tent"
+		if _, _, ok := grazingOf(s.Name); ok {
+			w.pastureSetPiece(m, s.Name, cx, cy) // the community's tents and the herd's pen (nomads.go)
+		}
 	} else {
 		cart := w.put(m, OProp, cx-3, cy, 2, 1, cartArt())
 		cart.Name = "Their cart"
@@ -130,6 +140,9 @@ func (w *World) roadArrivals() {
 	today := w.dayIndex()
 	for _, lp := range append([]*LivePlace(nil), w.Live...) {
 		kind := lp.Facts.S.Kind
+		if kind == "sea" {
+			kind = "road" // (a passage by sea ends as a road does: ships.go)
+		}
 		if kind != "road" && kind != "wild" {
 			continue
 		}
@@ -235,11 +248,25 @@ func (w *World) relocateLive(from *LivePlace, h *LiveHome, to string) {
 			w.Teleport(p, them[0].Map, them[0].X, them[0].Y+TS)
 			w.Unstick(p)
 		}
+		switch lp.Facts.S.Kind {
+		case "road":
+			w.rememberChildhood(p, carrierID(p), "on the road to "+lp.Facts.To+" with the family: the cart, the fire, nights under the sky") // (BIRTH §154)
+		case "sea":
+			w.rememberChildhood(p, carrierID(p), "at sea for "+lp.Facts.To+": the deck, the sail, the water all round")
+		}
+		if w.Realm.S(lp.Name) != nil {
+			w.cameTo(p, lp.Name) // a place you've been (isolation.go)
+			if isTrader(w.folkHousehold(lp.Name, h.House)) {
+				w.travellingCompanions(lp, h.House) // the others on the same round (livetraders.go)
+			}
+		}
 	}
 	if len(them) > 0 {
 		switch {
 		case lp.Facts.S.Kind == "road":
 			w.ChronicleKind(HGeneral, 1, fmt.Sprintf("The %s family took the road to %s.", h.Family, lp.Facts.To), them[0].ID)
+		case lp.Facts.S.Kind == "sea":
+			w.ChronicleKind(HGeneral, 1, fmt.Sprintf("The %s family sailed for %s.", h.Family, lp.Facts.To), them[0].ID)
 		default:
 			w.ChronicleKind(HGeneral, 1, fmt.Sprintf("The %s family reached %s after their days on the road.", h.Family, lp.Name), them[0].ID)
 		}
@@ -255,6 +282,9 @@ func (w *World) roadDay(a *Actor, lp *LivePlace) *Activity {
 		if o.Kind == OCampfire && o.FreeSpot(SpSit, a) >= 0 && w.Rng.Chance(0.5) {
 			return newAct(ActRelax, "resting by the fire, on the road", goObj(o, SpSit), use(AnSit, HNone, 30+w.Rng.Float()*30, nil))
 		}
+	}
+	if lp.Facts.S.Kind == "sea" {
+		return w.regionAtHome(a, "looking out over the water", 30) // aboard (ships.go)
 	}
 	return w.regionAtHome(a, "seeing to the cart", 30)
 }

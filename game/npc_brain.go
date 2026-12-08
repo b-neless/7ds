@@ -146,6 +146,7 @@ func (w *World) updateNPC(a *Actor, dt float64) {
 			// (somewhere they can't get to): stand a while and think
 			// again, rather than retrying every tick
 			n.failLabel = ""
+			w.Unstick(a) // (stood where they can't get out of, inside the furniture: out onto the floor)
 			w.SetActivity(a, newAct(ActIdle, "at a loss", waitS(10)))
 		} else {
 			w.chooseActivity(a)
@@ -638,6 +639,9 @@ func (w *World) runActivity(a *Actor, dt, dm float64) {
 		act.T = 0
 	}
 	speed := a.Speed
+	if a.Riding != nil {
+		speed *= w.npcRidePace(a) // in the saddle (ride_family.go)
+	}
 	if n := a.NPC; n != nil && n.Needs[NEnergy] < 20 && !st.Run {
 		speed *= 0.85 // dragging their feet
 	}

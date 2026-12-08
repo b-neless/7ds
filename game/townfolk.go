@@ -329,7 +329,7 @@ func (w *World) folkLook(f *Folk, day int) Look {
 // folkKingdom: the kingdom someone of the records lives in (or is going
 // to, or founding a place for).
 func (w *World) folkKingdom(f *Folk) string {
-	for _, place := range []string{f.At, f.To} {
+	for _, place := range []string{f.At, f.To, f.Ret} {
 		if s := w.Realm.S(place); s != nil {
 			return s.Kingdom
 		}

@@ -89,7 +89,7 @@ func (w *World) courseUp(r *tourneyRing) {
 		if i == 0 {
 			col = 0xe0c040
 		}
-		o := w.put(w.Over, OProp, tx, ty, 0, 0, &Art{Frames: []*Img{PaintBanner(col, 0), PaintBanner(col, 1), PaintBanner(col, 2), PaintBanner(col, 3)}, OX: 5, OY: 66})
+		o := w.put(w.Over, OProp, tx, ty, 0, 0, bannerArt(col))
 		o.AnimRate = 5
 		o.Name = []string{"The start and the post", "The first flag", "The second flag"}[i]
 		r.posts = append(r.posts, o)

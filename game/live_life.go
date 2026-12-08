@@ -268,7 +268,12 @@ func (w *World) regionPlan(a *Actor, blk ActKind) *Activity {
 		if lp.Facts.S.Kind == "camp" {
 			return w.campWork(a, lp) // the common work, every day but the rest day's evening (livecamp.go)
 		}
-		if lp.Facts.S.Kind == "road" || lp.Facts.S.Kind == "wild" {
+		if lp.Facts.S.Kind == "sea" && a.NPC.Occupation == "sailor" && !w.IsRestDay() {
+			if act := w.regionWork(a, lp); act != nil {
+				return act // working the ship (ships.go)
+			}
+		}
+		if lp.Facts.S.Kind == "road" || lp.Facts.S.Kind == "wild" || lp.Facts.S.Kind == "sea" {
 			return w.roadDay(a, lp) // no work on the road or at the camp (liveroad.go)
 		}
 		if !w.IsRestDay() {
@@ -492,7 +497,49 @@ func (w *World) regionWork(a *Actor, lp *LivePlace) *Activity {
 			n.Act.T = 1e9
 		}
 	}, pay)
-	if n.Occupation == "merchant" {
+	if h := w.tutoring(a); h != nil && w.Hour() < 11 && !w.IsRestDay() {
+		// a tutor's mornings: teaching the children of a comfortable house
+		if b := w.liveHomeBld(h); b != nil {
+			x, y := w.insidePoint(b)
+			teach := useTick(AnTalk, HNone, math.Max(20, 11*60-w.Clock+math.Floor(w.Clock/1440)*1440), func(w *World, a *Actor, dm float64) {
+				if w.Hour() >= 11 {
+					n.Act.T = 1e9
+				}
+			}, func(w *World, a *Actor) bool {
+				a.Coins += int(math.Round(tradeWage("scholar") * lp.wageFactor() / 3))
+				return true
+			})
+			return newAct(ActWork, "teaching the "+h.Family+" children", goTo(b.Map, x, y), teach)
+		}
+	}
+	if n.Occupation == "servant" && n.Home != nil && n.Home.Map == m {
+		if h := w.liveHomeOf(a); h != nil && h.Servant == a.ID {
+			// in service in the house they live in: its cooking and cleaning
+			x, y := w.insidePoint(n.Home)
+			return newAct(ActWork, "keeping the house", goTo(n.Home.Map, x, y), shift)
+		}
+	}
+	if n.Occupation == "noble" && n.Home != nil && n.Home.Map == m {
+		// a great house's business: its rents, its stewards, its letters (nobles.go)
+		x, y := w.insidePoint(n.Home)
+		return newAct(ActWork, "seeing to the estate's business", goTo(n.Home.Map, x, y), shift)
+	}
+	if royalWork(n.Occupation) && n.Home != nil && n.Home.Map == m {
+		// the crown's people at court, in the palace: audiences, petitions,
+		// councils (royals.go)
+		x, y := w.insidePoint(n.Home)
+		label := "at court"
+		if n.Occupation == "ruler" {
+			label = "holding court"
+		}
+		return newAct(ActWork, label, goTo(n.Home.Map, x, y), shift)
+	}
+	if n.Occupation == "sailor" && lp.Facts.S.Kind == "sea" {
+		// at sea: working the ship (ships.go)
+		x, y := m.townSpawn[0]+float64((int(hash01(fmt.Sprintf("deck:%d", a.ID))*7)-3)*TS), m.townSpawn[1]-TS
+		return newAct(ActWork, "working the ship", goTo(m, x, y), shift)
+	}
+	if n.Occupation == "merchant" || tradesTravelling(n.Occupation) {
 		if st := w.foodStall(m); st != nil {
 			x, y := tileCenter(st.TX+1, st.TY+1)
 			return newAct(ActWork, "minding a stall in the market", goTo(m, x, y), shift)

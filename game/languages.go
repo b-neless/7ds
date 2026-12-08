@@ -176,7 +176,7 @@ func langLevel(v float64) string {
 // hears it: the words they know come through, the rest is foreign; names
 // always come through.
 func heardIn(text, lang string, prof float64) string {
-	if lang == common || prof >= 0.97 {
+	if prof >= 0.97 {
 		return text
 	}
 	words := strings.Fields(text)
@@ -223,7 +223,7 @@ func (w *World) interpreterFor(speaker *Actor, lang string) *Actor {
 		if dist(a.X, a.Y, p.X, p.Y) > 6*TS {
 			continue
 		}
-		if v := w.profOf(a, lang); v > bv && w.profOf(a, common) >= 0.9 {
+		if v := w.profOf(a, lang); v > bv && w.profOf(a, w.homeTongue(p)) >= 0.9 {
 			best, bv = a, v
 		}
 	}
@@ -268,8 +268,8 @@ func limitedIntent(in Intent, prof float64) bool {
 func (w *World) languageLesson(npc *Actor) string {
 	p := w.Player
 	lang := w.mainTongue(npc)
-	if lang == common {
-		return ""
+	if lang == w.homeTongue(p) {
+		return "" // (the tongue you grew up in: nothing to teach)
 	}
 	if npc.NPC.R(p.ID).Aff < 5 {
 		return "*shakes head*"
@@ -290,7 +290,7 @@ func (w *World) languageLesson(npc *Actor) string {
 
 // learnTongue: a little more of it.
 func (w *World) learnTongue(p *Actor, lang string, amt float64) {
-	if p.P == nil || lang == common {
+	if p.P == nil || lang == common && !bornInWorld(p) {
 		return
 	}
 	if p.P.Langs == nil {

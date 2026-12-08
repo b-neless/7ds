@@ -153,6 +153,9 @@ func (w *World) LiftLittle(a, t *Actor) string {
 	a.CarryingActor = t
 	t.CarriedBy = a
 	t.Cuddled = true
+	if a == w.Player && (t.Pet != nil || t.Wild != nil) {
+		w.hobby("animals", 0.5) // (BIRTH §111)
+	}
 	if t.NPC != nil {
 		t.NPC.Act = nil
 	}

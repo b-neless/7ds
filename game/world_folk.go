@@ -56,6 +56,8 @@ type Folk struct {
 	// break camp
 	Ret  string `json:"h,omitempty"`
 	Keep string `json:"k,omitempty"`
+	// a childhood lived by the records, far from you (distant_childhood.go)
+	Kid *FolkKid `json:"j,omitempty"`
 }
 
 // BirthRecord: a birth out in the realm, where it really happened.
@@ -106,6 +108,11 @@ func (ix *folkIndex) add(f *Folk) {
 		}
 		if f.To != "" {
 			ix.incoming[f.To]++
+		}
+		if f.Arr != 0 {
+			// the day they get there; or, explorers at their camp and travelling
+			// merchants in a market town, the day they go on (liveexplore.go,
+			// livetraders.go)
 			ix.arr[f.Arr] = append(ix.arr[f.Arr], f)
 		}
 	}
@@ -195,6 +202,11 @@ func (w *World) seedFolk(day int) {
 			continue
 		}
 		n := 0
+		for _, k := range r.Kingdoms {
+			if k.Capital == s.Name && w.royalSeat(k) == s {
+				n += w.seedRoyalHousehold(k, s, day) // the crown's family, of its people (royals.go)
+			}
+		}
 		for n < s.Pop {
 			n += w.seedHousehold(s, day, rng, s.Pop-n)
 		}
@@ -218,8 +230,19 @@ func (w *World) seedHousehold(s *Settlement, day int, rng *e.Rand, room int) int
 	work := folkWork(s, rng)
 	if (s.Kind == "town" || s.Kind == "city") && hash01(fmt.Sprintf("adventurers:%d", house)) < 0.015 {
 		work = "adventurer" // a few households in the towns live by exploring (liveexplore.go)
+	} else if (s.Kind == "town" || s.Kind == "city") && hash01(fmt.Sprintf("traders:%d", house)) < 0.02 {
+		work = "trader" // and a few by travelling between the markets (livetraders.go)
+	} else if port(s) && hash01(fmt.Sprintf("sailors:%d", house)) < 0.03 {
+		work = "sailor" // and on the coast a few by the sea trade, port to port (ships.go)
 	}
-	race := w.cond().newcomerRace(rng) // a household of one people
+	estate := ""
+	if s.Kind == "city" && hash01(fmt.Sprintf("nobles:%d", house)) < 0.012 {
+		if estate = w.nobleEstate(s, house); estate != "" {
+			work, lodging = "noble", "house" // a great house, with its manor in the country (nobles.go)
+		}
+	}
+	nomad := pastoral(s) && work == "herder" && hash01(fmt.Sprintf("nomads:%d", house)) < nomadShare(s) // (nomads.go)
+	race := w.cond().newcomerRace(rng)                                                                  // a household of one people
 	grown, span := adultAge(race), lifespan(race)
 	// ages in this people's own years: a human's 20 is a Faelorn's 60-odd
 	at := func(humanAge float64) float64 {
@@ -231,6 +254,21 @@ func (w *World) seedHousehold(s *Settlement, day int, rng *e.Rand, room int) int
 	mk := func(humanAge float64, fem bool, sur string) *Folk {
 		age := at(humanAge)
 		f := &Folk{ID: w.NewID(), Fem: fem, Born: day - int(age*DaysPerYear), Race: race, At: s.Name, House: house, Lodging: lodging, Work: work}
+		if tradesTravelling(work) {
+			// in rooms for their days in this market, going on when they're up
+			f.Lodging = "rooms"
+			f.Arr = day + 1 + int(hash01(fmt.Sprintf("firststay:%d", house))*float64(traderStay(house, s.Name)))
+		}
+		if estate != "" {
+			f.Keep, f.Ret, f.Lodging = "noble", estate, "house" // their other seat (nobles.go)
+			f.Arr = nobleMoveDay(house, day)
+		}
+		if nomad {
+			// with the herds at this half-year's grazing, the place their
+			// market and theirs (nomads.go)
+			f.At, f.Ret, f.Keep, f.Lodging = nomadCampOn(s.Name, day), s.Name, "nomad", "camp"
+			f.Arr = nomadMoveDay(s.Name, day)
+		}
 		f.Name = w.cultureName(s.Kingdom, rng) + " " + sur // a name of their own kingdom's kind (culture.go)
 		w.Folk = append(w.Folk, f)
 		if w.folkI != nil {
@@ -315,8 +353,16 @@ func (w *World) folkNatural(s *Settlement, g float64, day int, rng *e.Rand) int 
 		a.Spouse, b.Spouse = b.ID, a.ID
 		house := w.NewID()
 		lodging := "house"
-		if rng.Float() > 0.3+s.Prosper/150 {
-			lodging = "rooms"
+		if rng.Float() > 0.3+s.Prosper/150 || tradesTravelling(a.Work) || tradesTravelling(b.Work) {
+			lodging = "rooms" // (a travelling merchant's household takes rooms where it stops: livetraders.go)
+		}
+		if royalWork(a.Work) || royalWork(b.Work) || a.Keep == "noble" || b.Keep == "noble" {
+			lodging = "house" // (the crown's family keeps a house: royals.go; a great house its seats: nobles.go)
+		}
+		for _, x := range [][2]*Folk{{a, b}, {b, a}} {
+			if x[0].Keep == "noble" && x[1].Keep != "noble" {
+				x[1].Keep, x[1].Ret = "noble", x[0].Ret // married into a great house: its seats theirs
+			}
 		}
 		for _, f := range []*Folk{a, b} {
 			f.House, f.Lodging = house, lodging
@@ -370,8 +416,8 @@ func (w *World) folkNatural(s *Settlement, g float64, day int, rng *e.Rand) int 
 			if f == nil {
 				break
 			}
-			if f.Live {
-				continue // living themselves: their deaths are the world's
+			if f.Live || w.crowned(f) {
+				continue // living themselves: their deaths are the world's (and a crown's are its story's: royals.go)
 			}
 			if wgt := w.folkAge(f, day)/lifespan(f.Race) + rng.Float()*0.3; wgt > bw {
 				best, bw = f, wgt
@@ -408,6 +454,9 @@ func (w *World) folkBirthsDue(day int) {
 		c := &Folk{ID: w.NewID(), Fem: r.Chance(0.5), Born: day, Race: m.Race, At: m.At, House: m.House, Lodging: m.Lodging, BornAt: m.At, To: m.To, Arr: m.Arr, Ret: m.Ret, Keep: m.Keep}
 		c.Name = w.cultureName(w.folkKingdom(m), r) + " " + sur
 		c.Parents = [2]int{m.ID, m.Spouse}
+		if royalWork(m.Work) || dad != nil && royalWork(dad.Work) {
+			c.Work = "royal" // of the crown's family (royals.go)
+		}
 		w.Folk = append(w.Folk, c)
 		ix.add(c)
 		rec := &BirthRecord{Day: day, Child: c.ID, Mother: m.ID, Place: m.At, Lodging: m.Lodging}
@@ -502,18 +551,39 @@ func (w *World) putsOffMove(hh []*Folk, trip, day int) bool {
 	return false
 }
 
+// moveCounts: a household that moved of its own accord (travelling
+// merchants, a noble house between its seats) takes its number with it:
+// the place it left counts them no longer, the place it's going counts them
+// already (as it does those on the road there), so neither's count is made
+// up by arrivals from nowhere or deaths of hard times.
+func (w *World) moveCounts(from, to string, n int) {
+	if s := w.Realm.S(from); s != nil {
+		s.Pop = max(0, s.Pop-n)
+	}
+	if s := w.Realm.S(to); s != nil {
+		s.Pop += n
+	}
+}
+
 // folkMoveHousehold: a household goes to another place, all together
 // (to "": beyond the realm's roads, and gone from its count).
 func (w *World) folkMoveHousehold(fs []*Folk, to string) int {
 	ix := w.folkIdx()
 	moved := 0
 	days := 0
+	sea := to != "" && w.bySea(fs, to) // a ship's household goes port to port by sea (ships.go)
 	if len(fs) > 0 && to != "" {
 		days = w.roadDays(fs[0].At, to)
+		if sea {
+			days = w.seaDays(fs[0].At, to)
+		}
 	}
 	road := ""
 	if days > 0 {
 		road = roadName(fs[0].At, to)
+		if sea {
+			road = seaName(fs[0].At, to)
+		}
 	}
 	today := w.folkNow()
 	for _, f := range fs {
@@ -558,7 +628,12 @@ func (w *World) folkArrive(f *Folk, to string) {
 		}
 		f.Lodging = "camp"
 		f.Arr = w.folkNow() + 3 + int(hash01(fmt.Sprintf("stay:%d:%s", f.House, to))*6)
+		if place, _, ok := grazingOf(to); ok && f.Keep == "nomad" {
+			f.Arr = nomadMoveDay(place, w.folkNow()) // nomads: the half-year there (nomads.go)
+		}
 		ix.arr[f.Arr] = append(ix.arr[f.Arr], f)
+	case f.Keep == "noble":
+		w.nobleArrive(f) // a noble house at one of its seats (nobles.go)
 	case w.Realm.S(to) == nil:
 		f.Lodging = "camp" // a founding's camp
 	case f.Ret != "" && to == f.Ret:
@@ -566,6 +641,11 @@ func (w *World) folkArrive(f *Folk, to string) {
 			f.Lodging = f.Keep // home from exploring, to the roof they had
 		}
 		f.Keep, f.Ret = "", ""
+	case tradesTravelling(f.Work) || f.Ret == "" && f.Keep == "" && w.traderHouse(f):
+		// travelling merchants: rooms for their days in a market town
+		f.Lodging = "rooms"
+		f.Arr = w.folkNow() + traderStay(f.House, to)
+		ix.arr[f.Arr] = append(ix.arr[f.Arr], f)
 	case f.Ret != "":
 		// explorers come to a town that isn't home (for help with a birth):
 		// they settle there, in rooms if they had a roof at home
@@ -583,7 +663,9 @@ func (w *World) folkArrive(f *Folk, to string) {
 func roadName(from, to string) string { return "the road from " + from + " to " + to }
 
 // onTheRoad: whether a place name is a road between places.
-func onTheRoad(place string) bool { return len(place) > 14 && place[:14] == "the road from " }
+func onTheRoad(place string) bool {
+	return len(place) > 14 && place[:14] == "the road from " || onTheSea(place) // (or at sea between ports: ships.go)
+}
 
 // roadDays: how many days it takes a household on foot and cart between
 // two places of the realm (0 if either can't be found: then they're there
@@ -618,11 +700,15 @@ func (w *World) folkRoadsDay(day int) {
 	list := ix.arr[day]
 	delete(ix.arr, day)
 	for _, f := range list {
-		if f.Died != 0 || f.Arr != day || f.To == "" && f.Ret == "" {
+		if f.Died != 0 || f.Arr != day || f.To == "" && f.Ret == "" && !tradesTravelling(f.Work) {
 			continue
 		}
 		if f.Live {
 			continue // (liveroad.go moves them, household and all)
+		}
+		if f.To == "" && tradesTravelling(f.Work) && f.Ret == "" {
+			w.traderMoveOn(f, day) // travelling merchants go on to the next market (livetraders.go)
+			continue
 		}
 		if f.To == "" {
 			w.folkBreakCamp(f, day) // explorers set off home (liveexplore.go)
@@ -661,15 +747,21 @@ func (w *World) folkReconcile(day int, rng *e.Rand) {
 				if f == nil {
 					break
 				}
-				if f.Live {
-					continue // living themselves (liveplace.go)
+				if f.Live || w.crowned(f) {
+					continue // living themselves (liveplace.go); a ruler or heir (royals.go)
 				}
 				w.folkDies(f, day, cause)
 				i++
 			}
 		case diff > 0 && !s.Abandoned:
+			from := len(w.Folk)
 			for n := 0; n < diff; {
 				n += w.seedHousehold(s, day, rng, diff-n)
+			}
+			for _, f := range w.Folk[from:] {
+				if f.At != s.Name && f.Ret == s.Name {
+					away[s.Name]++ // (newcomers who live with the herds: nomads.go)
+				}
 			}
 			r.FolkArrived += diff
 		}
@@ -742,7 +834,7 @@ func (w *World) worldCensus() string {
 		default:
 			camps++
 		}
-		if f.Ret != "" {
+		if f.Ret != "" && f.Keep != "nomad" && f.Keep != "noble" {
 			exploring[f.House] = true
 		}
 		lodging[f.Lodging]++
@@ -768,6 +860,7 @@ func (w *World) worldCensus() string {
 	sort.Strings(ks)
 	out := fmt.Sprintf("The world's people: %d living (%d in the valley, %d in founding camps, %d on the road between places, %d camped out in the wild), %d children, %d expecting.\n", total+camps+roads+wild, valley, camps, roads, wild, kids, expecting)
 	out += fmt.Sprintf("Travelling now: %d households on the road, %d households camped in the wild; %d households away exploring in all.\n", len(onRoad), len(camped), len(exploring))
+	out += fmt.Sprintf("Nomads: %d households living with their herds between their summer and winter grazing (nomads.go).\n", w.nomadHouseholds())
 	for _, k := range ks {
 		out += fmt.Sprintf("  %s: %d\n", k, byK[k])
 	}
@@ -801,7 +894,8 @@ func (w *World) worldCensus() string {
 	for _, n := range size {
 		dist[min(3, max(0, n-1))]++
 	}
-	out += fmt.Sprintf("Households: %d alone, %d of two, %d of three, %d of four or more. All of it one land: the realm (no other continents are known to it).\n", dist[0], dist[1], dist[2], dist[3])
+	out += fmt.Sprintf("Households: %d alone, %d of two, %d of three, %d of four or more.\n", dist[0], dist[1], dist[2], dist[3])
+	out += w.landsCensus() // counted from the map (geography.go)
 	bs, bc, br, bw := 0, 0, 0, 0
 	for _, b := range r.Births {
 		switch {

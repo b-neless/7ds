@@ -62,7 +62,7 @@ var workDefs = []workDef{
 		func(w *World, m *Map, tx, ty int) *Object {
 			cols := []uint32{0xe05a7a, 0xf0d040, 0xa060e0, 0xf08a3a}
 			col := cols[(tx+ty)%len(cols)]
-			f := w.put(m, OFlowers, tx, ty, 0, 0, &Art{Frames: []*Img{PaintFlowers(col, uint32(tx*7+ty), 0), PaintFlowers(col, uint32(tx*7+ty), 1)}, OX: 12, OY: 16})
+			f := w.put(m, OFlowers, tx, ty, 0, 0, flowerArt(col, uint32(tx*7+ty)))
 			f.AnimRate, f.Flat = 1.2, true
 			return f
 		}, false, nil},

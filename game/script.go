@@ -1618,7 +1618,7 @@ func RunScript(g *Game, name string, shot func(string)) error {
 			place(IWorkbenchKit, 1, -3)
 			if rack := place(IDryRackKit, 6, -1); rack != nil {
 				rack.Items[IFish] = 4
-				rack.Art = single(paintDryRack(4), 18, 34)
+				rack.Art = dryRackArt(4)
 			}
 			if sign := place(ISignKit, -2, 3); sign != nil {
 				sign.Name = "Rowan's camp"

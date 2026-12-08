@@ -52,7 +52,7 @@ func (w *World) ThrowStick(pl, a *Actor) string {
 		return "There's no room to throw it this way."
 	}
 	o := &Object{Kind: OStick, Map: m, X: lx, Y: ly, TX: int(lx) / TS, TY: int(ly) / TS, Bld: -1}
-	o.Art = single(PaintStick(), 6, 3)
+	o.Art = stickArt()
 	o.Flat = true
 	w.AddObject(o)
 	p.fetch = &fetchGame{stick: o, t: 25, thrownBy: pl}

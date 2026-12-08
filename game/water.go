@@ -1,6 +1,7 @@
 package game
 
 import (
+	"fmt"
 	"math"
 	"strings"
 
@@ -141,11 +142,19 @@ func (w *World) DrinkFromWater(a *Actor) string {
 // FillFlasks: every empty flask in your bag, at a well or the water.
 func (w *World) FillFlasks(a *Actor, well bool) string {
 	n := a.Inv.Count(IEmptyFlask)
+	clean := well || w.purifies(a)
+	vs := fillVessels(a, clean) // buckets and jars too (water_vessels.go)
 	if n == 0 {
-		return ""
+		if vs == 0 {
+			return ""
+		}
+		a.SetAnim(AnFarm, HBucket)
+		if clean {
+			return fmt.Sprintf("You fill %s with clean water. Heavy, full.", plural(vs, "the vessel", fmt.Sprint(vs, " vessels")))
+		}
+		return fmt.Sprintf("You fill %s from the water. Fine for beasts; boil it before you drink it.", plural(vs, "the vessel", fmt.Sprint(vs, " vessels")))
 	}
 	a.Inv.Take(IEmptyFlask, n)
-	clean := well || w.purifies(a)
 	if clean {
 		a.Inv.Add(IWater, n)
 	} else {
@@ -204,6 +213,9 @@ func (w *World) waterLabel(a *Actor) string {
 	}
 	if a.Inv.Count(IEmptyFlask) > 0 {
 		parts = append(parts, "fill your flasks")
+	}
+	if a.Inv.Count(IBucket)+a.Inv.Count(IWaterJar) > 0 {
+		parts = append(parts, "fill your bucket or jar")
 	}
 	if a.P.CanUsed > 0 {
 		parts = append(parts, "fill the can")

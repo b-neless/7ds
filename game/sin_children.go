@@ -153,6 +153,9 @@ func (w *World) inspectChild(x *Actor) string {
 		fmt.Fprintf(&b, "Words understood: %d (%s); said: %d; letters %.0f%%; memories %d\n", len(d.Words), strings.Join(lastN(d.Words, 8), ", "), len(d.Said), d.Letters*100, len(d.Memories))
 		if x.P.Langs != nil {
 			fmt.Fprintf(&b, "Common tongue: %.0f%%\n", x.P.Langs[common]*100)
+			if t := w.homeTongue(x); t != common {
+				fmt.Fprintf(&b, "%s (the tongue of home): %.0f%%\n", t, x.P.Langs[t]*100)
+			}
 		}
 	}
 	// the hidden part

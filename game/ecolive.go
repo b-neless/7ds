@@ -520,7 +520,7 @@ func (w *World) placeAnimalHome(h *AnimalHome) {
 	o := &Object{Kind: OAnimalHome, Map: m, TX: int(h.TX), TY: int(h.TY), Bld: -1, Var: int(h.Kind), Flat: true}
 	o.X, o.Y = tileCenter(int(h.TX), int(h.TY))
 	o.Name = capFirst(homeNames[h.Kind])
-	o.Art = single(PaintAnimalHome(h.Kind), 11, 8)
+	o.Art = animalHomeArt(h.Kind)
 
 	o.ID = -int(h.ID) // its own numbering: the world's IDs aren't disturbed
 	if w.objByID == nil {

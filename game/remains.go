@@ -78,7 +78,7 @@ func (w *World) leaveRemains(t *Actor) *Object {
 	}
 	m := t.Map
 	o := &Object{Kind: ORemains, Map: m, X: t.X, Y: t.Y + 4, TX: int(t.X) / TS, TY: int(t.Y) / TS, Bld: -1}
-	o.Art = single(paintRemains(t), 16, 8)
+	o.Art = remainsArt(t)
 	o.Flat = true
 	o.Name = "The body of " + t.Name
 	o.Var = t.ID
@@ -379,7 +379,7 @@ func (w *World) loadRemains(rs []RemainsSave) {
 			continue
 		}
 		o := &Object{Kind: ORemains, Map: m, X: r.X, Y: r.Y, TX: int(r.X) / TS, TY: int(r.Y) / TS, Bld: -1}
-		o.Art = single(paintRemains(d), 16, 8)
+		o.Art = remainsArt(d)
 		o.Flat = true
 		o.Name = "The body of " + d.Name
 		o.Var, o.Items, o.Stage = r.Dead, r.Items, r.Died

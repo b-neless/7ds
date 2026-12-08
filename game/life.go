@@ -669,6 +669,12 @@ func (w *World) Birth(mother, father *Actor) *Actor {
 		spec.Map, spec.X, spec.Y = mother.Map, mother.X, mother.Y+8 // no roof: born where she is
 	}
 	c := w.SpawnPerson(spec)
+	if c != nil && c.NPC != nil && spec.Region != "" {
+		c.NPC.Langs = w.regionLangs(w.kingdomOf(spec.Region), "", c.ID) // they'll speak their place's tongue (languages_realm.go)
+		if t := w.mainTongue(mother); c.NPC.Langs[t] < 1 {
+			c.NPC.Langs[t] = 1 // and their mother's
+		}
+	}
 	cn := c.NPC
 	cn.House = mother.NPC.House
 	cn.Parents[0] = mother.ID

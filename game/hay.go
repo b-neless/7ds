@@ -164,19 +164,7 @@ func (w *World) applyHay() {
 
 // haycockArt: a rounded cock of hay, raked up and combed down.
 func haycockArt(seed int) *Art {
-	m := e.NewImage(40, 38)
-	c := e.Hex(0xd8b85a)
-	m.FillEllipse(2, 6, 36, 34, e.Shade(c, 0.8))
-	m.FillEllipse(4, 4, 32, 30, c)
-	m.FillEllipse(9, 6, 16, 12, e.Lighten(c, 0.2))
-	r := e.NewRand(uint64(seed)*31 + 7)
-	for i := 0; i < 28; i++ {
-		x, y := 6+r.Intn(28), 8+r.Intn(24)
-		m.Line(x, y, x+r.Intn(3)-1, y+3, e.Shade(c, 0.72))
-	}
-	m.HLine(5, 34, 34, e.Shade(c, 0.6))
-	m.Outline(cOutline)
-	return single(m, 20, 36)
+	return nativeArt(10, 18, paintHaycockN(seed)) // (propsart2.go)
 }
 
 // syncHaycocks raises or clears the haycocks on the stubble.

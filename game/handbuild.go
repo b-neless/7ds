@@ -85,7 +85,7 @@ func (w *World) makeCampPiece(m *Map, id ItemID, tx, ty int) *Object {
 	case IRainCoverKit:
 		o = w.put(m, ORainCover, tx, ty, 0, 0, single(paintRainCover(), 24, 34))
 	case IDryRackKit:
-		o = w.put(m, ODryRack, tx, ty, 1, 1, single(paintDryRack(0), 18, 34))
+		o = w.put(m, ODryRack, tx, ty, 1, 1, dryRackArt(0))
 		o.Items = map[ItemID]int{}
 	case IReedMat:
 		o = w.put(m, OReedMat, tx, ty, 0, 0, single(paintReedMat(), 16, 8))
@@ -399,7 +399,7 @@ func (w *World) UseDryRack(a *Actor, o *Object) string {
 				delete(o.Items, id)
 			}
 		}
-		o.Art = single(paintDryRack(rawOn(o)), 18, 34)
+		o.Art = dryRackArt(rawOn(o))
 		return fmt.Sprintf("You take down %d pieces, dry and hard.", d)
 	}
 	hung := 0
@@ -412,7 +412,7 @@ func (w *World) UseDryRack(a *Actor, o *Object) string {
 		o.Items[id]++
 		hung++
 	}
-	o.Art = single(paintDryRack(rawOn(o)), 18, 34)
+	o.Art = dryRackArt(rawOn(o))
 	switch {
 	case hung > 0:
 		return fmt.Sprintf("You hang %d up to dry. A dry day or two will do it.", hung)
@@ -444,7 +444,7 @@ func (w *World) dryRacksDay() {
 				}
 				o.Items[out] += n
 			}
-			o.Art = single(paintDryRack(rawOn(o)+o.Items[IDriedFish]+o.Items[IJerky]), 18, 34)
+			o.Art = dryRackArt(rawOn(o) + o.Items[IDriedFish] + o.Items[IJerky])
 		}
 	}
 }

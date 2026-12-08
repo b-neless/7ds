@@ -373,6 +373,9 @@ func (w *World) FeedPet(pl, a *Actor) (string, bool) {
 	pl.Inv.Take(f, 1)
 	p.FedDay = day
 	a.FaceToward(pl.X, pl.Y)
+	if pl == w.Player {
+		w.hobby("animals", 1) // a child who loves animals (BIRTH §111)
+	}
 	w.Emit(a.Map, PHeart, a.X, a.Y-14, 10, 3, 0xff7090)
 	w.Sound(sp.Sound, a)
 	gain := 1/float64(sp.Days) + 0.02

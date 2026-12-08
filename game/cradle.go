@@ -82,6 +82,9 @@ func (w *World) readyForBaby() {
 // makeFamilyCradle: one of the household makes it, from wood the house
 // has, or bought.
 func (w *World) makeFamilyCradle(a *Actor) bool {
+	if lp := w.livePlace(a.NPC.Region); lp != nil && lp.Facts != nil && w.cultureOf(lp.Facts.S.Kingdom).CoSleep {
+		return false // where a baby sleeps in with its mother, no cradle's made (culture.go)
+	}
 	home := a.NPC.Home
 	maker := a
 	if sp := w.actorByID(a.NPC.Spouse); sp != nil && sp.NPC != nil && !sp.NPC.Dead && w.livingFree(sp) {
@@ -155,8 +158,8 @@ func (w *World) freeTileIn(b *Building, near *Object) (int, int, bool) {
 			if !m.In(x, y) || m.BldAt(x, y) != b.ID || !m.Walkable(x, y) || w.objAtTile(m, x, y) != nil || m.At(x, y) == TDoorway {
 				continue
 			}
-			if !m.Walkable(x, y+1) {
-				continue // keep the way in clear
+			if !m.Walkable(x, y+1) || !w.keepsWayClear(b, x, y) {
+				continue // keep the way in clear, and every bit of the floor reachable
 			}
 			d := 0
 			if near != nil {
@@ -168,4 +171,65 @@ func (w *World) freeTileIn(b *Building, near *Object) (int, int, bool) {
 		}
 	}
 	return bx, by, bx >= 0
+}
+
+// keepsWayClear: whether putting something on a tile of a building's floor
+// leaves the rest of the floor all reachable from the door (in a cramped
+// room, one thing in the wrong place shuts a bed or a cradle off, and
+// nobody can get to the baby).
+func (w *World) keepsWayClear(b *Building, bx, by int) bool {
+	return w.keepsWayClearOf(b, [][2]int{{bx, by}})
+}
+
+// keepsWayClearOf: the same, for something covering several tiles.
+func (w *World) keepsWayClearOf(b *Building, tiles [][2]int) bool {
+	m := b.Map
+	covered := func(x, y int) bool {
+		for _, t := range tiles {
+			if t[0] == x && t[1] == y {
+				return true
+			}
+		}
+		return false
+	}
+	count := func(skip bool) int {
+		sx, sy := -1, -1
+		for x := b.X; x < b.X+b.W && sx < 0; x++ {
+			for _, y := range []int{b.Y + b.H - 1, b.Y + b.H - 2} {
+				if m.In(x, y) && m.At(x, y) == TDoorway {
+					sx, sy = x, y
+					break
+				}
+			}
+		}
+		if sx < 0 {
+			return -1 // (no doorway found: nothing to keep clear to)
+		}
+		seen := map[int]bool{sy*m.W + sx: true}
+		q := [][2]int{{sx, sy}}
+		for len(q) > 0 {
+			c := q[0]
+			q = q[1:]
+			for _, d := range [][2]int{{1, 0}, {-1, 0}, {0, 1}, {0, -1}} {
+				x, y := c[0]+d[0], c[1]+d[1]
+				if !m.In(x, y) || seen[y*m.W+x] || m.BldAt(x, y) != b.ID || !m.Walkable(x, y) || skip && covered(x, y) {
+					continue
+				}
+				seen[y*m.W+x] = true
+				q = append(q, [2]int{x, y})
+			}
+		}
+		return len(seen)
+	}
+	before := count(false)
+	if before < 0 {
+		return true
+	}
+	n := 0
+	for _, t := range tiles {
+		if m.In(t[0], t[1]) && m.Walkable(t[0], t[1]) {
+			n++
+		}
+	}
+	return count(true) >= before-n
 }

@@ -107,7 +107,11 @@ func TestBornIntoTheWorld(t *testing.T) {
 	if p.CarriedBy != mo || !p.Cuddled {
 		t.Fatal("not in your mother's arms")
 	}
-	if home := mo.NPC.Home; home == nil || w.BuildingAt(mo.Map, mo.X, mo.Y) != home {
+	away := false
+	if rs := w.Realm.Births; len(rs) > 0 && rs[len(rs)-1].Child == p.ID {
+		away = rs[len(rs)-1].Lodging == "market" || rs[len(rs)-1].Lodging == "visiting" // (her time came while she was out: birth_away.go)
+	}
+	if home := mo.NPC.Home; home == nil || w.BuildingAt(mo.Map, mo.X, mo.Y) != home && !away {
 		t.Fatal("not born at the family's home")
 	}
 	births := 0
@@ -192,16 +196,27 @@ func TestABabyCantDoWhatAGrownUpCan(t *testing.T) {
 	}
 	_ = x0
 	_ = y0
-	// one clock: three hours is three hours
+	// one clock: three hours awake is three hours (asleep, a baby's hours
+	// go by faster, as they should: TestABabysSleepGoesBy)
 	start := w.absMinute()
 	age0 := w.ageYears(p)
-	for i := 0; i < 60*60*3; i++ {
+	frames, asleep := 60*60*3, 0
+	asleepMin := 0.0
+	for i := 0; i < frames; i++ {
+		b, slept := w.absMinute(), p.Sleeping
 		g.Update()
 		g.UI.reset()
+		if slept {
+			asleep++
+			asleepMin += w.absMinute() - b
+		}
 	}
 	el := w.absMinute() - start
-	if el < 179 || el > 181 {
-		t.Fatalf("three hours of play passed %.1f game minutes", el)
+	if awake, want := el-asleepMin, float64(frames-asleep)/60; awake < want-1 || awake > want+1 {
+		t.Fatalf("%d frames awake passed %.1f game minutes, not %.1f", frames-asleep, awake, want)
+	}
+	if asleepMin > float64(asleep)/60*babySleepSpeed+1 {
+		t.Fatalf("asleep, %d frames passed %.1f minutes: faster than a baby's sleep goes", asleep, asleepMin)
 	}
 	if da := w.ageYears(p) - age0; da < el/1440/DaysPerYear*0.99 || da > el/1440/DaysPerYear*1.01 {
 		t.Fatalf("a baby aged %.6f years in %.0f minutes", da, el)
@@ -223,7 +238,17 @@ func TestBabiesAreCaredFor(t *testing.T) {
 	p := w.Player
 	c := w.careOf(p)
 	mo := w.actorByID(p.P.Parents[0])
-	if w.objIn(mo.NPC.Home, OCradle) == nil {
+	cosleep := false
+	if lp := w.livePlace(mo.NPC.Region); lp != nil && lp.Facts != nil {
+		cosleep = w.cultureOf(lp.Facts.S.Kingdom).CoSleep
+	}
+	if cosleep {
+		// their people's baby sleeps in with its mother: no cradle made
+		mo.Inv.Add(IWood, 3)
+		if w.makeFamilyCradle(mo) || w.objIn(mo.NPC.Home, OCradle) != nil {
+			t.Fatal("a cradle made where babies sleep with their mothers")
+		}
+	} else if w.objIn(mo.NPC.Home, OCradle) == nil {
 		// a family too poor for one: no wood of their own, no coin for any;
 		// given the timber, they make it from their own
 		if w.makeFamilyCradle(mo) {
@@ -320,7 +345,7 @@ func TestABabyLearnsByHearing(t *testing.T) {
 	w := g.W
 	p := w.Player
 	mo := w.actorByID(p.P.Parents[0])
-	if got := w.babyHears("Hello there, little one, Mama loves you."); !strings.Contains(got, "~") {
+	if got := w.babyHears("Hello there, little one, Mama loves you.", common); !strings.Contains(got, "~") {
 		t.Fatalf("a newborn understood: %q", got)
 	}
 	if w.knowsName(p, mo) {
@@ -1028,6 +1053,7 @@ func TestAskingAndAmbitions(t *testing.T) {
 		runMinutes(w, 30)
 	}
 	w.SetWeather(WClear)
+	w.Weather.Rain, w.Weather.Snow, w.Weather.Wind = 0, 0, 0 // (controlled: a clear day, the last storm's wind gone too)
 	if ok, why := w.mayGo(par, p, places["town"]); ok {
 		t.Fatalf("a ten-year-old let go to another town alone: %q", why)
 	}

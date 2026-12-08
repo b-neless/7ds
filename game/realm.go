@@ -42,6 +42,7 @@ type Kingdom struct {
 	Laws       []string `json:",omitempty"` // its laws of late (realm_politics.go)
 	GovSince   int      `json:",omitempty"`
 	United     string   `json:",omitempty"` // joined to this crown, by consent
+	Royal      int      `json:",omitempty"` // the crown's family's household in the records (royals.go)
 }
 
 type Settlement struct {
@@ -658,10 +659,13 @@ func (w *World) realmDayAt(day int) {
 	w.folkBirthsDue(idx) // babies born today, wherever their mothers are
 	w.folkRoadsDay(idx)  // and those on the road who get where they were going
 	if r.FolkSet {
-		w.folkExploreDay(idx) // and explorers setting out (liveexplore.go)
+		w.folkChildhoodsDay(idx) // and the children's childhoods, a week at a time (distant_childhood.go)
+		w.folkExploreDay(idx)    // and explorers setting out (liveexplore.go)
 	}
 	if r.FolkSet {
-		w.folkCampsDay(idx, w.realmRand(day*31+11)) // and conceptions in the founding camps
+		w.folkCampsDay(idx, w.realmRand(day*31+11))  // and conceptions in the founding camps
+		w.folkNomadsDay(idx, w.realmRand(day*37+13)) // and the nomads' lives at their grazing (nomads.go)
+		w.seedRoyals(idx)                            // and a new crown's family, if there's one (royals.go)
 	}
 	defer w.folkReconcile(idx, w.realmRand(day*13+9)) // counts made people at the day's end
 	if (idx%DaysPerYear+DaysPerYear)%DaysPerYear == 0 {
@@ -936,6 +940,14 @@ func (w *World) succession(k *Kingdom, rng *e.Rand, day int, cause string) {
 	k.RulerAge = rng.FRange(14, 46)
 	h := &histGen{w: w, r: rng}
 	k.Heir = h.name(1) + " " + h.pick("the Younger", "of "+k.Capital, "the Second", "Brightblade", "the Quiet")
+	if heir, age, ok := w.royalSucceed(k, old, day, cause); ok {
+		// the crown's family in the records: the heir's own age, and the
+		// next heir from among them (royals.go)
+		k.RulerAge = age
+		if heir != "" {
+			k.Heir = heir
+		}
+	}
 	k.Stability = math.Max(0, k.Stability-10)
 	text := fmt.Sprintf("%s of %s died %s. %s now rules.", old, k.Name, cause, k.Ruler)
 	if k.Gov == "theocracy" {
@@ -1469,7 +1481,7 @@ func (w *World) drawRealmMap(g *Game, fb *Img) {
 			hover = s
 		}
 	}
-	if lp := w.familyPlace(w.Player); lp != nil && (lp.Facts.S.Kind == "camp" || lp.Facts.S.Kind == "wild" || lp.Facts.S.Kind == "road") && w.playerKnowsAnything() {
+	if lp := w.familyPlace(w.Player); lp != nil && (lp.Facts.S.Kind == "camp" || lp.Facts.S.Kind == "wild" || lp.Facts.S.Kind == "road" || lp.Facts.S.Kind == "sea") && w.playerKnowsAnything() {
 		// a founding's camp, an explorers' camp or the road: on no map but yours
 		sx, sy := x0+lp.Facts.S.X*cs+cs/2, y0+lp.Facts.S.Y*cs+cs/2
 		fb.FillRect(sx-2, sy-2, 4, 4, e.Hex(0xff3030))

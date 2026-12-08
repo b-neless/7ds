@@ -339,6 +339,15 @@ const (
 	IEelStew
 	IPlantainCake
 	IRootBake
+	IBirdCage // a wicker cage for a songbird (birdcage.go)
+	IAviary
+	IBucket // a wooden bucket (water_vessels.go)
+	IBucketWater
+	IBucketRiver
+	IWaterJar
+	IJarWater
+	IJarRiver
+	IWaterButt
 	NumItems
 )
 
@@ -476,6 +485,10 @@ func paintIcon(id ItemID) *Img {
 	switch id {
 	case ICradleKit:
 		paintCradleKitIcon(m) // cradle.go
+	case IBucket, IBucketWater, IBucketRiver, IWaterJar, IJarWater, IJarRiver, IWaterButt:
+		paintWaterVesselIcon(m, id) // water_vessels.go
+	case IBirdCage, IAviary:
+		paintCageIcon(m, id) // birdcage.go
 	case IRagDoll, ISpinTop, IToyBall, IToyCart:
 		paintToyIcon(m, id) // family_time.go
 	case IFlatbread, IOatcakes, ISmokedFish, IEelStew, IPlantainCake, IRootBake:

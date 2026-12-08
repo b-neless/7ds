@@ -55,6 +55,8 @@ var hopeTrade = map[string][]Role{
 	"happy":        nil,
 	"fisher":       {RoleFisher},
 	"healer":       {RoleHerbalist},
+	"ruler":        nil,
+	"animals":      {RoleFarmer},
 }
 
 var hopeWords = map[string]string{
@@ -62,6 +64,7 @@ var hopeWords = map[string]string{
 	"mage": "a mage", "adventurer": "an adventurer", "merchant": "a merchant with a good business",
 	"artist": "a musician", "craftsperson": "a craftsman with a trade in their hands", "priest": "a priest of the Dawn",
 	"happy": "happy, whatever they do", "fisher": "a fisher on the Wend", "healer": "a healer",
+	"ruler": "fit to rule, a credit to the crown", "animals": "a keeper of animals: a herder, a groom, a falconer",
 }
 
 // roleHope: what a parent of a trade tends to hope for.
@@ -98,6 +101,9 @@ func (w *World) hopesOf(a *Actor) string {
 	}
 	if n.Hopes != "" {
 		return n.Hopes
+	}
+	if royalWork(n.Occupation) {
+		return "ruler" // a child of the crown: fit to rule (royals.go)
 	}
 	h := hash01(fmt.Sprintf("hope:%d:%s", a.ID, a.Name))
 	t := n.Tr

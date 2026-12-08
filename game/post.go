@@ -654,7 +654,7 @@ func (w *World) refreshMailbox() {
 		i = 1
 	}
 	if mailboxArt[i] == nil {
-		mailboxArt[i] = single(PaintMailbox(i == 1), 7, 26)
+		mailboxArt[i] = nativeArt(3, 13, paintMailboxN(i == 1))
 	}
 	box.Art = mailboxArt[i]
 }

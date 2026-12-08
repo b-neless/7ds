@@ -82,7 +82,7 @@ func (w *World) UnrollBedding(p *Actor, kind ItemID) string {
 	o := w.placeBedroll(m, p.X, p.Y)
 	o.Var = int(kind)
 	if kind != INone {
-		o.Art = single(paintBedding(kind), 14, 9)
+		o.Art = nativeArt(7, 5, paintBeddingN(kind))
 	}
 	p.P.Bedroll = &BedrollSpot{Map: m.ID, X: p.X, Y: p.Y, Kind: kind}
 	switch kind {
@@ -158,7 +158,7 @@ func (w *World) restoreBedroll() {
 	o := w.placeBedroll(m, b.X, b.Y)
 	o.Var = int(b.Kind)
 	if b.Kind != INone {
-		o.Art = single(paintBedding(b.Kind), 14, 9)
+		o.Art = nativeArt(7, 5, paintBeddingN(b.Kind))
 	}
 }
 

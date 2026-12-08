@@ -213,7 +213,7 @@ func (w *World) listsUp(r *tourneyRing) {
 			continue
 		}
 		col := []uint32{0x3a6ab0, 0xb03a3a}[i]
-		o := w.put(w.Over, OProp, x, tiltRowB, 0, 0, &Art{Frames: []*Img{PaintBanner(col, 0), PaintBanner(col, 1), PaintBanner(col, 2), PaintBanner(col, 3)}, OX: 5, OY: 66})
+		o := w.put(w.Over, OProp, x, tiltRowB, 0, 0, bannerArt(col))
 		o.AnimRate = 5
 		o.Name = []string{"The west end of the lists", "The east end of the lists"}[i]
 		r.posts = append(r.posts, o)

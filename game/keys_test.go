@@ -119,75 +119,103 @@ func TestEveryKeyAtEveryAge(t *testing.T) {
 		w := g.W
 		p := w.Player
 		k := &keyboard{g: g}
-		for i := 0; i < 5; i++ {
-			k.frame()
-		}
-		for n := 0; k.top() != "" && n < 10; n++ {
-			k.tap(VKEsc)
-		}
-		if k.top() != "" {
-			t.Fatalf("age %.0f: %q won't close", age, k.top())
-		}
-		baby := w.infantPlayer()
-		for a := e.Action(0); a < e.NumActions; a++ {
-			if a <= e.ARun || a == e.AConfirm || a == e.ACancel || a == e.AConsole || a == e.AInsight || len(g.Set.Bind[a]) == 0 {
-				continue
+		run := func(where string) {
+			for i := 0; i < 5; i++ {
+				k.frame()
 			}
-			vk := g.Set.Bind[a][0]
-			for i := 0; i < 40; i++ {
-				k.frame() // the last thing done is over
-			}
-			g.keyLog = nil
-			k.tap(vk)
-			var res string
-			for _, ev := range g.keyLog {
-				if ev.Action == a {
-					res = ev.Result
-				}
-			}
-			if want, ok := universal[a]; ok {
-				got := k.top()
-				if a == e.AJournal && baby {
-					want = "infantjournal"
-				}
-				if got != want {
-					t.Fatalf("age %.0f: %s (%s) opened %q, not the %s", age, e.ActionNames[a], KeyName(vk), got, want)
-				}
+			for n := 0; k.top() != "" && n < 10; n++ {
 				k.tap(VKEsc)
-				if k.top() != "" {
-					t.Fatalf("age %.0f: Esc closing the %s left %q open", age, want, k.top())
+			}
+			if k.top() != "" {
+				t.Fatalf("age %.0f %s: %q won't close", age, where, k.top())
+			}
+			baby := w.infantPlayer()
+			for a := e.Action(0); a < e.NumActions; a++ {
+				if a <= e.ARun || a == e.AConfirm || a == e.ACancel || a == e.AConsole || a == e.AInsight || len(g.Set.Bind[a]) == 0 {
+					continue
 				}
-				if a != e.AMenu {
-					k.tap(vk)
-					k.tap(vk) // its own key closes it again
-					if k.top() != "" {
-						t.Fatalf("age %.0f: %s didn't close on its own key (%q open)", age, want, k.top())
+				vk := g.Set.Bind[a][0]
+				for i := 0; i < 40; i++ {
+					k.frame() // the last thing done is over
+				}
+				if k.top() == "arrest" {
+					// a passer-by hit by an earlier key, and a Warden come for it (a
+					// grown-up's due): the fine paid, and on
+					p.Coins += w.Fine()
+					w.ResolveArrest(0)
+					g.UI.close(g.UI.top())
+				}
+				g.keyLog = nil
+				k.tap(vk)
+				var res string
+				for _, ev := range g.keyLog {
+					if ev.Action == a {
+						res = ev.Result
 					}
 				}
-				continue
+				if want, ok := universal[a]; ok {
+					got := k.top()
+					if a == e.AJournal && baby {
+						want = "infantjournal"
+					}
+					if got != want {
+						t.Fatalf("age %.0f %s: %s (%s) opened %q, not the %s", age, where, e.ActionNames[a], KeyName(vk), got, want)
+					}
+					k.tap(VKEsc)
+					if k.top() != "" {
+						t.Fatalf("age %.0f %s: Esc closing the %s left %q open", age, where, want, k.top())
+					}
+					if a != e.AMenu {
+						k.tap(vk)
+						k.tap(vk) // its own key closes it again
+						if k.top() != "" {
+							t.Fatalf("age %.0f %s: %s didn't close on its own key (%q open)", age, where, want, k.top())
+						}
+					}
+					continue
+				}
+				if res == "" || res == "nothing took it" {
+					t.Fatalf("age %.0f %s: %s (%s) did nothing and said nothing (res %q; hauling %v carrying %v seat %v tree %v swim %v map %s top %q atk %v charge %v stun %v)", age, where, e.ActionNames[a], KeyName(vk), res, p.Hauling != nil, p.CarryingActor != nil, p.Seat != nil, p.InTree, p.Swimming, p.Map.ID, k.top(), p.Cb.AtkT, p.Cb.Charge, p.Cb.Stun)
+				}
+				for n := 0; k.top() != "" && n < 5; n++ {
+					k.tap(VKEsc)
+				}
 			}
-			if res == "" || res == "nothing took it" {
-				t.Fatalf("age %.0f: %s (%s) did nothing and said nothing", age, e.ActionNames[a], KeyName(vk))
-			}
-			for n := 0; k.top() != "" && n < 5; n++ {
-				k.tap(VKEsc)
+			// moving afterwards, as far as the age allows
+			if !baby {
+				for n := 0; k.top() != "" && n < 5; n++ {
+					k.tap(VKEsc)
+				}
+				moved := false
+				for _, d := range []int{'D', 'S', 'A', 'W'} {
+					x0, y0 := p.X, p.Y
+					k.hold(d, 20)
+					moved = moved || p.X != x0 || p.Y != y0
+				}
+				if !moved {
+					t.Fatalf("age %.0f %s: can't move after the menus", age, where)
+				}
 			}
 		}
-		// moving afterwards, as far as the age allows
-		if !baby {
-			for n := 0; k.top() != "" && n < 5; n++ {
-				k.tap(VKEsc)
-			}
-			moved := false
-			for _, d := range []int{'D', 'S', 'A', 'W'} {
-				x0, y0 := p.X, p.Y
-				k.hold(d, 20)
-				moved = moved || p.X != x0 || p.Y != y0
-			}
-			if !moved {
-				t.Fatalf("age %.0f: can't move after the menus", age)
-			}
+		run("indoors")
+		// and out of doors, at the door of home (a baby carried out by
+		// whoever has them)
+		home := w.homeOfChild(p)
+		if home == nil {
+			continue
 		}
+		hx, hy := home.DoorTile(0)
+		ox, oy := tileCenter(hx, hy+2)
+		if c := p.CarriedBy; c != nil {
+			w.Teleport(c, home.Map, ox, oy)
+			w.Teleport(p, home.Map, c.X, c.Y)
+		} else {
+			w.Teleport(p, home.Map, ox, oy)
+		}
+		if w.BuildingAt(p.Map, p.X, p.Y) != nil {
+			t.Fatalf("age %.0f: not out of doors", age)
+		}
+		run("outdoors")
 	}
 }
 

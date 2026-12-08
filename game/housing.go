@@ -153,7 +153,7 @@ func (w *World) makeFurniture(m *Map, id ItemID, tx, ty, dir int) *Object {
 		o = w.put(m, OBathtub, tx, ty, 1, 1, single(PaintBathtub(), 23, 24))
 		o.useBelow()
 	case IFishTubKit:
-		o = w.put(m, OFishTub, tx, ty, 1, 1, single(PaintFishTub(0), 11, 19))
+		o = w.put(m, OFishTub, tx, ty, 1, 1, fishTubArt(0))
 		o.useBelow()
 	case IBenchKit:
 		o = w.put(m, OBench, tx, ty, 1, 1, single(PaintBench(true), 25, 26))
@@ -190,6 +190,11 @@ func (w *World) PackUp(a *Actor, o *Object) string {
 	}
 	if (o.Kind == OCrock || o.Kind == OBrewBarrel) && o.Stage > 0 {
 		return "Let it finish first."
+	}
+	if isCage(o) {
+		if msg := w.cageTakeDown(a, o); msg != "" {
+			return msg
+		}
 	}
 	for id, n := range o.Items {
 		a.Inv.Add(id, n)
@@ -248,7 +253,7 @@ func (w *World) loadFurniture(fs []FurnitureSave, owner *Actor) {
 				continue
 			}
 		case f.Kit == ILiveTrap:
-			o = w.put(m, OLiveTrap, f.TX, f.TY, 0, 0, single(paintBoxTrap(f.Stage != 0), 10, 12))
+			o = w.put(m, OLiveTrap, f.TX, f.TY, 0, 0, boxTrapArt(f.Stage != 0))
 			o.Placed, o.Kit = true, ILiveTrap
 		case isKit(f.Kit):
 			o = w.makeFurniture(m, f.Kit, f.TX, f.TY, f.Dir)
@@ -271,7 +276,7 @@ func (w *World) loadFurniture(fs []FurnitureSave, owner *Actor) {
 			o.Name = f.Text
 		}
 		if o.Kind == ODryRack {
-			o.Art = single(paintDryRack(len(o.Items)), 18, 34)
+			o.Art = dryRackArt(len(o.Items))
 		}
 		if f.HP > 0 {
 			o.HP = f.HP

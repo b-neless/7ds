@@ -1,6 +1,7 @@
 package game
 
 import (
+	"fmt"
 	"strings"
 	"testing"
 )
@@ -92,5 +93,95 @@ func TestParentsOnExpeditions(t *testing.T) {
 	w.Recruit(y, father, "labourer")
 	if msg := w.Recruit(y, mother, "cook"); len(y.Members) != 1 || !strings.Contains(msg, "nobody") {
 		t.Fatalf("both parents went with nobody to mind the child: %q (%d)", msg, len(y.Members))
+	}
+}
+
+// Older children going along when it's safe (BIRTH §151): with no other
+// parent at home and nobody to mind them, a parent of children of twelve
+// and over brings them on a short company into gentle country (and only
+// such a one); they eat with it, aren't paid or counted among its four,
+// are kept back from harm, and come home with it.
+func TestOlderChildrenGoAlong(t *testing.T) {
+	g := newTestGame(t)
+	w := g.W
+	p := w.Player
+	var mother, father *Actor
+	for _, a := range w.Actors {
+		if a.NPC != nil && a.NPC.Spouse != 0 && a.NPC.Pron == "she" && w.AgeOf(a) < 45 {
+			mother, father = a, w.actorByID(a.NPC.Spouse)
+			break
+		}
+	}
+	if mother == nil || father == nil {
+		t.Skip("no couple")
+	}
+	for _, a := range []*Actor{mother, father} {
+		r := a.NPC.R(p.ID)
+		r.Aff, r.Respect = 90, 50
+		for _, id := range a.NPC.Children {
+			if c := w.actorByID(id); c != nil {
+				c.NPC.Born = w.dayIndex() - 30*DaysPerYear
+			}
+		}
+	}
+	child := w.Birth(mother, father)
+	child.NPC.Born = w.dayIndex() - 13*DaysPerYear // (controlled: thirteen)
+	for _, a := range w.Actors {
+		if a.NPC != nil {
+			a.NPC.R(mother.ID).Aff = 0 // nobody she'd leave them with
+		}
+	}
+	for _, k := range w.kinToRaise(child) {
+		k.NPC.Away = "Kingsbridge"
+	}
+	// gentle country two days out, and a hard road into the mountains
+	var gentle, hard [2]int
+	r := w.Realm
+	found := 0
+	for y := 0; y < r.H && found < 3; y++ {
+		for x := 0; x < r.W && found < 3; x++ {
+			switch r.at(x, y) {
+			case RBMountain, RBSnow:
+				hard, found = [2]int{x, y}, found|2
+			case RBPlains, RBForest:
+				gentle, found = [2]int{x, y}, found|1
+			}
+		}
+	}
+	if found != 3 {
+		t.Fatal("no gentle country or no mountains in the realm")
+	}
+	far := &Expedition{ID: 101, Name: "into the peaks", TX: hard[0], TY: hard[1], Days: 3}
+	w.Recruit(far, father, "labourer")
+	if msg := w.Recruit(far, mother, "cook"); len(far.Members) != 1 {
+		t.Fatalf("a mother took her child into the mountains: %q", msg)
+	}
+	near := &Expedition{ID: 102, Name: "to the near downs", TX: gentle[0], TY: gentle[1], Days: 2}
+	w.Recruit(near, father, "labourer")
+	msg := w.Recruit(near, mother, "cook")
+	if !near.hasMember(child.ID) || !strings.Contains(msg, firstName(child.Name)) {
+		t.Fatalf("the child didn't come along: %q", msg)
+	}
+	if near.expGrown() != 2 || near.wages() != (expWage["labourer"]+expWage["cook"])*near.total() {
+		t.Fatal("the child counted among the company, or was paid")
+	}
+	// out: kept back from harm; and home with the company
+	for _, m := range near.Members {
+		a := w.actorByID(m.ID)
+		w.leaveChildrenMinded(near, a)
+		a.NPC.Expedition, a.Removed = near.ID, true
+	}
+	if child.NPC.MindedBy != 0 {
+		t.Fatal("a child along was left to be minded too")
+	}
+	for i := 0; i < 40; i++ {
+		if m := w.expMemberAt(near, fmt.Sprintf("hurt:%d", i)); m == nil || m.ID == child.ID {
+			t.Fatal("the child along came to harm before the grown-ups")
+		}
+	}
+	near.Camp = ""
+	w.expeditionHome(near)
+	if child.Removed || child.NPC.Expedition != 0 || near.Members[len(near.Members)-1].Stays != "" {
+		t.Fatal("the child didn't come home with the company")
 	}
 }

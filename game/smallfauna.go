@@ -411,7 +411,7 @@ func (w *World) syncAnthills() {
 			if m.At(x, y) != TGrass || m.BldAt(x, y) >= 0 || w.objAtTile(m, x, y) != nil || w.inAllotment(m, x, y) || m.PortalAt(x, y) != nil {
 				continue
 			}
-			o := w.put(m, OProp, x, y, 0, 0, single(PaintAnthill(), 7, 8))
+			o := w.put(m, OProp, x, y, 0, 0, anthillArt())
 			o.Name, o.Flat = "Anthill", true
 			have = append(have, o)
 		}
@@ -494,7 +494,7 @@ func (w *World) placeDam(d BeaverDam) {
 	for _, dx := range [][2]int{{1, 0}, {-1, 0}, {0, 1}, {0, -1}} {
 		x, y := d.X+dx[0], d.Y+dx[1]
 		if m.In(x, y) && m.At(x, y) != TWater && w.objAtTile(m, x, y) == nil {
-			o := w.put(m, OProp, x, y, 0, 0, single(PaintBeaverDam(), 12, 10))
+			o := w.put(m, OProp, x, y, 0, 0, beaverDamArt())
 			o.Name, o.Flat = "Beaver dam", true
 			return
 		}

@@ -2039,6 +2039,9 @@ func (m *InventoryMenu) Draw(g *Game, fb *Img) {
 			fb.Text(dx, 124+i*10, l, uiInk, 1)
 		}
 		y := 160
+		if ks := a.P.Treasured[ids[m.sel]]; ks != "" {
+			fb.Text(dx, 114, "A keepsake: "+ks+".", e.Hex(0xd8b060), 1) // (keepsakes.go)
+		}
 		if ap := g.W.appraise(a.P, ids[m.sel]); ap != "" {
 			fb.Text(dx, 104, ap, e.Hex(0x9a70d0), 1)
 		}
@@ -2320,6 +2323,45 @@ const (
 
 const jtabW = 62
 
+// journalTabsFor: the journal's tabs someone has: all of them, grown; a
+// child's journal starts with their family, memories, the places they know
+// and the people they've met, and gains the rest as they grow and can use
+// them: skills, the calendar, the creatures they've seen and notes at six;
+// their errands, letters, what they've learnt and their arts at eight;
+// rumours, the chronicle, money, deeds, cases and inventions at twelve
+// (FIXES §40).
+func (w *World) journalTabsFor(p *Actor) []int {
+	all := make([]int, len(journalTabs))
+	for i := range all {
+		all[i] = i
+	}
+	if p == nil || p.P == nil || !bornInWorld(p) {
+		return all
+	}
+	age := w.ageYears(p) / growScale(p)
+	if age >= 12 {
+		return all
+	}
+	out := []int{jtFamily, jtMemories, jtPlaces, jtPeople}
+	if age >= 6 {
+		out = append(out, jtSkills, jtCalendar, jtBestiary, jtNotes)
+	}
+	if age >= 8 {
+		out = append(out, jtQuests, jtLetters, jtCodex, jtArts)
+	}
+	return out
+}
+
+// tabIndex: where a tab is among those shown (-1: not shown).
+func tabIndex(vis []int, t int) int {
+	for i, v := range vis {
+		if v == t {
+			return i
+		}
+	}
+	return -1
+}
+
 // jtabAt: where a journal tab sits (two rows of them).
 func jtabAt(i int) (int, int) { return 48 + (i%9)*jtabW, 44 + (i/9)*13 }
 
@@ -2334,18 +2376,23 @@ func (m *JournalMenu) Update(g *Game) bool {
 		m.checked = true
 		g.W.checkDeeds()
 	}
+	vis := g.W.journalTabsFor(g.W.Player) // (they come one by one as a child grows: FIXES §40)
+	at := tabIndex(vis, m.tab)
+	if at < 0 {
+		m.tab, at = vis[0], 0
+	}
 	if in.Pressed(e.ARight) {
-		m.tab = (m.tab + 1) % len(journalTabs)
+		m.tab = vis[(at+1)%len(vis)]
 		m.l.sel = 0
 	}
 	if in.Pressed(e.ALeft) {
-		m.tab = (m.tab + len(journalTabs) - 1) % len(journalTabs)
+		m.tab = vis[(at+len(vis)-1)%len(vis)]
 		m.l.sel = 0
 	}
-	for i := range journalTabs {
+	for i, t := range vis {
 		if tx, ty := jtabAt(i); mouseIn(g, tx, ty, jtabW-4, 12) && in.MouseClicked(0) {
 			in.ConsumeMouse(0)
-			m.tab = i
+			m.tab = t
 			m.l.sel = 0
 		}
 	}
@@ -2536,10 +2583,11 @@ func (m *JournalMenu) Draw(g *Game, fb *Img) {
 	fb.BlendRect(0, 0, ScreenW, ScreenH, 0x70000000)
 	panel(fb, 30, 16, 580, 328)
 	header(fb, 46, 22, "Journal")
-	for i, t := range journalTabs {
+	for i, ti := range w.journalTabsFor(w.Player) {
+		t := journalTabs[ti]
 		c := uiInk2
 		tx, ty := jtabAt(i)
-		if i == m.tab {
+		if ti == m.tab {
 			c = uiSel
 			fb.BlendRect(tx, ty, jtabW-4, 12, e.WithAlpha(0x9a3a2a, 40))
 		}

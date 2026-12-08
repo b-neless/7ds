@@ -63,7 +63,7 @@ func buildCatOf(id ItemID) string {
 		return "Fences"
 	case id == IGateKit:
 		return "Gates"
-	case id == ITrough || id == IHutch || id == IFeedBin || id == IParkSign || id == IBirdTable || id == IHangingFeeder || id == IBirdBath || id == INestBox:
+	case id == ITrough || id == IHutch || id == IFeedBin || id == IParkSign || id == IBirdTable || id == IHangingFeeder || id == IBirdBath || id == INestBox || id == IBirdCage || id == IAviary || id == IWaterButt:
 		return "Animals"
 	case isOutdoorKit(id):
 		return "Yard"
@@ -335,6 +335,11 @@ func (g *Game) Demolish(tx, ty int, sure bool) (string, bool) {
 	}
 	if o.Kind == OFishTub && len(w.tubFishIn(o)) > 0 {
 		return "There are fish in it: take them out first.", false
+	}
+	if isCage(o) {
+		if msg := w.cageTakeDown(a, o); msg != "" {
+			return msg, false
+		}
 	}
 	// taking a panel out of a pen with animals in it opens it
 	if (o.Kind == OFence || o.Kind == OGate) && !sure {

@@ -236,9 +236,9 @@ func (w *World) UseVessel(a *Actor, o *Object) string {
 
 func vesselArt(k ObjKind, full bool) *Art {
 	if k == OBrewBarrel {
-		return single(paintBrewBarrel(full), 12, 29)
+		return nativeArt(6, 14, paintBrewBarrelN(full))
 	}
-	return single(paintCrock(full), 9, 21)
+	return nativeArt(4, 10, paintCrockN(full))
 }
 
 // vesselsDay: everything working gets a day closer.

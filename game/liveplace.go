@@ -57,14 +57,17 @@ type LiveHome struct {
 	W, H    int    `json:",omitempty"`
 	// what it holds, settled when it was first lived in: who sleeps where,
 	// and how well off they were
-	Couple bool   `json:",omitempty"`
-	Single int    `json:",omitempty"` // single beds (or bedrolls)
-	Small  int    `json:",omitempty"` // pallets for the children
-	Cradle bool   `json:",omitempty"`
-	Means  int    `json:",omitempty"` // 0 poor, 1 getting by, 2 comfortable
-	Family string `json:",omitempty"` // their family name
-	Food   int    `json:",omitempty"` // bread they set out on the road with (liveroad.go)
-	Facade bool   `json:",omitempty"` // a house of the street's own, theirs since you met them (liveneighbours.go)
+	Couple  bool   `json:",omitempty"`
+	Single  int    `json:",omitempty"` // single beds (or bedrolls)
+	Small   int    `json:",omitempty"` // pallets for the children
+	Cradle  bool   `json:",omitempty"`
+	Means   int    `json:",omitempty"` // 0 poor, 1 getting by, 2 comfortable
+	Family  string `json:",omitempty"` // their family name
+	Food    int    `json:",omitempty"` // bread they set out on the road with (liveroad.go)
+	Facade  bool   `json:",omitempty"` // a house of the street's own, theirs since you met them (liveneighbours.go)
+	Servant int    `json:",omitempty"` // a servant living in, in a comfortable household (livewealth.go)
+	Tutor   int    `json:",omitempty"` // a scholar of the place who teaches its children at home (livewealth.go)
+	Palace  bool   `json:",omitempty"` // the crown's household: the palace (royals.go)
 }
 
 // LiveRoom: somewhere in a live place that people go into but nobody
@@ -185,6 +188,7 @@ func (w *World) activate(place string, house int) (*LivePlace, *LiveHome) {
 	w.householdAnimals(lp, h, hh) // (liveanimals.go)
 	if fresh {
 		w.placeStrays(lp)
+		w.placeHerd(lp) // a nomad community's herd in its pen (nomads.go)
 	}
 	return lp, h
 }
@@ -204,8 +208,8 @@ func (w *World) newLiveHome(lp *LivePlace, hh []*Folk) *LiveHome {
 		}
 		days += w.roadDays(lp.Name, hh[0].Ret)
 		h.Food = 2 * len(hh) * days // what they brought out
-	case lp.Facts.S.Kind == "road":
-		h.Lodging = "road" // their cart and bedrolls by the road
+	case lp.Facts.S.Kind == "road" || lp.Facts.S.Kind == "sea":
+		h.Lodging = "road" // their cart and bedrolls by the road (or their bedding aboard: ships.go)
 		days := 1
 		if hh[0].Arr > day {
 			days = hh[0].Arr - day + 1
@@ -249,19 +253,9 @@ func (w *World) newLiveHome(lp *LivePlace, hh []*Folk) *LiveHome {
 	}
 	// their means, from their work and their place's wealth (the same
 	// household is always as well off: hash of who they are)
-	s := &lp.Facts.S
-	pay := 0.0
-	for _, f := range hh {
-		pay += tradeWage(f.Work)
-	}
-	v := pay/18*0.5 + s.Prosper/100*0.5 + (hash01(fmt.Sprintf("means:%d", h.House))-0.5)*0.4
-	switch {
-	case h.Lodging == "none" || h.Lodging == "camp" || h.Lodging == "road" || v < 0.45:
-		h.Means = 0
-	case v < 0.9:
-		h.Means = 1
-	default:
-		h.Means = 2
+	h.Means = householdMeans(&lp.Facts.S, hh, h.Lodging)
+	if k := w.royalHousehold(hh); k != nil && h.Lodging == "house" {
+		h.Palace, h.Means = true, 2 // the crown's household lives in the palace (royals.go)
 	}
 	// a family expecting, or with a baby, has readied a cradle if they
 	// could: a wooden one made, or a rush basket
@@ -270,10 +264,20 @@ func (w *World) newLiveHome(lp *LivePlace, hh []*Folk) *LiveHome {
 		h.Cradle = false // there a baby sleeps in with its mother (culture.go)
 	}
 	h.Family = sur
-	switch h.Lodging {
-	case "house":
+	noble := false
+	for _, f := range hh {
+		noble = noble || f.Keep == "noble"
+	}
+	switch {
+	case h.Palace:
+		h.Name = "The palace"
+	case noble && h.Lodging == "house" && (lp.Facts.S.Kind == "village" || lp.Facts.S.Kind == "hamlet"):
+		h.Name = "The " + sur + " manor" // (nobles.go)
+	case noble && h.Lodging == "house":
+		h.Name = "The " + sur + " townhouse"
+	case h.Lodging == "house":
 		h.Name = "The " + sur + " house"
-	case "rooms":
+	case h.Lodging == "rooms":
 		h.Name = "The " + sur + "s' rooms"
 	}
 	if base := h.Name; base != "" && w.buildingNamed(h.Name) != nil {
@@ -283,6 +287,24 @@ func (w *World) newLiveHome(lp *LivePlace, hh []*Folk) *LiveHome {
 		}
 	}
 	return h
+}
+
+// householdMeans: how well off a household is, from their work and their
+// place's wealth (the same household is always as well off: hash of who
+// they are): 0 poor, 1 getting by, 2 comfortable.
+func householdMeans(s *Settlement, hh []*Folk, lodging string) int {
+	pay := 0.0
+	for _, f := range hh {
+		pay += tradeWage(f.Work)
+	}
+	v := pay/18*0.5 + s.Prosper/100*0.5 + (hash01(fmt.Sprintf("means:%d", hh[0].House))-0.5)*0.4
+	switch {
+	case lodging == "none" || lodging == "camp" || lodging == "road" || v < 0.45:
+		return 0
+	case v < 0.9:
+		return 1
+	}
+	return 2
 }
 
 // raisePlace: a live place laid out from its record: its streets, its
@@ -298,6 +320,8 @@ func (w *World) raisePlace(lp *LivePlace) *Map {
 		m = w.layCamp(lp.Facts, liveID(lp.Name), lp.Homes)
 	case "road", "wild":
 		m = w.layRoad(lp.Facts, liveID(lp.Name), lp.Homes)
+	case "sea":
+		m = w.layShip(lp.Facts, liveID(lp.Name), lp.Homes) // aboard ship (ships.go)
 	default:
 		m = w.layTown(lp.Facts, liveID(lp.Name), false, lp.Homes)
 		for _, h := range lp.Homes {
@@ -356,6 +380,10 @@ func (tl *townLay) homes(hs []*LiveHome) {
 		bw, bh := 8, 7
 		if h.Lodging == "rooms" {
 			bw, bh = 7, 6
+		} else if h.Palace {
+			bw, bh = 13, 10 // the palace (royals.go)
+		} else if h.Means == 2 && (tl.s.Kind == "town" || tl.s.Kind == "city" || strings.HasSuffix(h.Name, " manor")) {
+			bw, bh = 10, 8 // a comfortable household's larger house (livewealth.go)
 		}
 		x, y, ok := tl.plot(bw, bh, false)
 		if h.W > 0 {
@@ -422,10 +450,17 @@ func (w *World) furnishLiveHome(lp *LivePlace, m *Map, h *LiveHome) {
 		}
 		return true
 	}
+	foot := func(x, y, wd int) [][2]int {
+		var t [][2]int
+		for xx := x; xx < x+wd; xx++ {
+			t = append(t, [2]int{xx, y}, [2]int{xx, y + 1})
+		}
+		return t
+	}
 	place := func(wd int, mk func(x, y int)) bool {
 		for y := y0; y <= fy-1; y++ {
 			for x := x0; x+wd-1 <= x1; x++ {
-				if free(x, y, wd) && (y == y0 || x == x0 || x+wd-1 == x1) {
+				if free(x, y, wd) && (y == y0 || x == x0 || x+wd-1 == x1) && w.keepsWayClearOf(b, foot(x, y, wd)) {
 					mk(x, y)
 					return true
 				}
@@ -433,14 +468,30 @@ func (w *World) furnishLiveHome(lp *LivePlace, m *Map, h *LiveHome) {
 		}
 		return false
 	}
+	// (where a bed won't go along the walls it goes where there's floor;
+	// little ones two to a bed, as children shared)
+	anywhere := func(wd int, mk func(x, y int)) {
+		if place(wd, mk) {
+			return
+		}
+		if tx, ty, ok := w.freeTileIn(b, nil); ok && !(tx == door && ty >= fy-1) {
+			mk(tx, ty)
+		}
+	}
 	if h.Couple {
-		place(2, func(x, y int) { w.bed(m, x, y, true, blanket) })
+		anywhere(2, func(x, y int) { w.bed(m, x, y, true, blanket) })
 	}
 	for i := 0; i < h.Single; i++ {
-		place(1, func(x, y int) { w.bed(m, x, y, false, blanket) })
+		anywhere(1, func(x, y int) { w.bed(m, x, y, false, blanket) })
 	}
-	for i := 0; i < h.Small; i++ {
-		place(1, func(x, y int) { w.bed(m, x, y, false, 0x9a8a6a) })
+	small := h.Small
+	for ; small >= 2 && h.Small > 2; small -= 2 {
+		if !place(2, func(x, y int) { w.bed(m, x, y, true, 0x9a8a6a) }) {
+			break
+		}
+	}
+	for i := 0; i < small; i++ {
+		anywhere(1, func(x, y int) { w.bed(m, x, y, false, 0x9a8a6a) })
 	}
 	// a table, and a chest if they're comfortable
 	if h.Means > 0 {
@@ -543,10 +594,11 @@ func (w *World) pitchObjs(m *Map, house int, k ObjKind) []*Object {
 }
 
 // tradeWage: a day's pay for a trade (before the place's wealth).
-func tradeWage(work string) float64 {
-	return map[string]float64{"farmer": 14, "herder": 12, "woodcutter": 14, "fisher": 14, "smith": 22, "labourer": 13,
-		"craftsman": 18, "merchant": 24, "servant": 11, "carter": 16, "scholar": 20, "adventurer": 16}[work]
-}
+func tradeWage(work string) float64 { return tradeWages[work] }
+
+var tradeWages = map[string]float64{"farmer": 14, "herder": 12, "woodcutter": 14, "fisher": 14, "smith": 22, "labourer": 13,
+	"craftsman": 18, "merchant": 24, "servant": 11, "carter": 16, "scholar": 20, "adventurer": 16, "trader": 22,
+	"ruler": 80, "royal": 40, "sailor": 20, "noble": 45} // (the crown's people live on its revenues: royals.go)
 
 // tradeRole: how a trade lives its day (its hours).
 func tradeRole(work string) Role {
@@ -559,10 +611,10 @@ func tradeRole(work string) Role {
 		return RoleFisher
 	case "smith", "craftsman", "carter":
 		return RoleSmith
-	case "merchant", "servant":
+	case "merchant", "servant", "trader", "sailor":
 		return RoleMerchant
-	case "scholar":
-		return RoleScholar
+	case "scholar", "ruler", "royal", "noble":
+		return RoleScholar // (the day's hours of the court: royals.go)
 	}
 	return RoleFarmer
 }
@@ -604,6 +656,8 @@ func (w *World) promoteHousehold(lp *LivePlace, h *LiveHome, hh []*Folk) {
 		}
 	}
 	w.pitchBeds(lp, h)
+	w.wealthDress(lp, h, made) // a comfortable household dressed finely (livewealth.go)
+	w.takeServant(lp, h)       // and with a servant living in
 }
 
 // pitchBeds: a roofless household's bedrolls, one each (on making them and
@@ -660,6 +714,10 @@ func (w *World) folkActor(f *Folk, lp *LivePlace, m *Map, home *Building, h *Liv
 		title = RoleTitles[RoleChild]
 	case f.Work == "" || f.Work == "none":
 		title = "Out of work"
+	case royalWork(f.Work):
+		title = w.royalTitle(f, lp)
+	case f.Keep == "noble" && w.folkAge(f, w.dayIndex()) >= adultAge(f.Race):
+		title = nobleTitle(f) // (nobles.go)
 	}
 	pron := "he"
 	if f.Fem {
@@ -669,6 +727,7 @@ func (w *World) folkActor(f *Folk, lp *LivePlace, m *Map, home *Building, h *Liv
 	n.Born, n.Surname, n.Extra = f.Born, lastName(f.Name), true
 	n.Age = int(age)
 	n.Region, n.Occupation, n.House = lp.Name, f.Work, f.House
+	n.Langs = w.folkLangs(f, lp) // their own tongue (languages_realm.go)
 	n.Spouse, n.Parents = f.Spouse, f.Parents
 	for _, c := range w.Folk {
 		if c.Parents[0] == f.ID || c.Parents[1] == f.ID {
@@ -686,6 +745,7 @@ func (w *World) folkActor(f *Folk, lp *LivePlace, m *Map, home *Building, h *Liv
 		n.Expecting = float64(f.Due-day) * 1440
 	}
 	a.NPC = n
+	w.liveChildhood(f, a) // a childhood lived by the records is theirs (distant_childhood.go)
 	a.Coins = int(tradeWage(f.Work) * float64(1+h.Means) * (0.5 + r.Float()))
 	if role == RoleChild {
 		a.Coins = 0
@@ -723,6 +783,9 @@ func (w *World) liveDay() {
 	w.playmatesDay()     // and a child getting to know the street's children (liveneighbours.go)
 	w.liveCourtshipDay() // and weddings (liveromance.go)
 	w.regionFlocksDay()  // and households keeping their flocks to what their yards feed (liveanimals.go)
+	w.liveTradersDay()   // and travelling merchants going on to the next market (livetraders.go)
+	w.liveNoblesDay()    // and great houses going to their other seat (nobles.go)
+	w.engageTutors()     // and comfortable households finding a tutor for their children (livewealth.go)
 	ix := w.folkIdx()
 	day := w.dayIndex()
 	for _, a := range w.Actors {
@@ -925,6 +988,12 @@ func (w *World) playerKnowsPlace(s *Settlement) bool {
 		return s.Known && (age >= 9 || s.Kind == "city")
 	}
 	hs := &lp.Facts.S
+	if w.isolatedPlace(lp.Name) {
+		// an isolated place knows its own country well and little beyond:
+		// the far towns and the great cities are only names until seen
+		// (isolation.go)
+		return abs(s.X-hs.X)+abs(s.Y-hs.Y) <= 12
+	}
 	near := abs(s.X-hs.X)+abs(s.Y-hs.Y) <= 8
 	if near {
 		return true
@@ -936,6 +1005,18 @@ func (w *World) playerKnowsPlace(s *Settlement) bool {
 // enough, the rest as you grow.
 func (w *World) playerKnowsKingdom(k *Kingdom) bool {
 	age := w.knowAge()
+	if lp := w.familyPlace(w.Player); lp != nil && w.isolatedPlace(lp.Name) && age >= 6 {
+		// an isolated place: its own kingdom, and those you've been in
+		if lp.Facts.S.Kingdom == k.Name {
+			return true
+		}
+		for name, n := range w.Player.P.Visited {
+			if s := w.Realm.S(name); n > 0 && s != nil && s.Kingdom == k.Name {
+				return true
+			}
+		}
+		return false
+	}
 	if age >= 9 {
 		return true
 	}
@@ -973,6 +1054,9 @@ func (w *World) schoolFor(p *Actor) (bool, string) {
 	lp := w.familyPlace(p)
 	if lp == nil {
 		return true, "Mira"
+	}
+	if t := w.tutorFor(p); t != nil {
+		return true, firstName(t.Name) // a tutor at home (livewealth.go)
 	}
 	for _, h := range lp.Facts.Houses {
 		if h.Kind == "school" {

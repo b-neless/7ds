@@ -181,7 +181,7 @@ func (w *World) SetLiveTrap(a *Actor) string {
 	if !a.Inv.Take(ILiveTrap, 1) {
 		return ""
 	}
-	o := w.put(a.Map, OLiveTrap, tx, ty, 0, 0, single(paintBoxTrap(false), 10, 12))
+	o := w.put(a.Map, OLiveTrap, tx, ty, 0, 0, boxTrapArt(false))
 	o.Owner, o.Placed, o.Kit = a, true, ILiveTrap
 	return "You prop the door up and bait it. Look in the morning."
 }
@@ -246,9 +246,9 @@ func (w *World) liveTrapsDay() {
 		ec.Capture(an.ID)
 		o.Stage = int(an.ID)
 		if net {
-			o.Art = single(PaintHayeNet(true), 16, 21)
+			o.Art = hayeNetArt(true)
 		} else {
-			o.Art = single(paintBoxTrap(true), 10, 12)
+			o.Art = boxTrapArt(true)
 		}
 	}
 }

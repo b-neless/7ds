@@ -94,7 +94,7 @@ func (w *World) SetHayeNet(a *Actor) string {
 	if !a.Inv.Take(IHayeNet, 1) {
 		return ""
 	}
-	o := w.put(a.Map, OLiveTrap, tx, ty, 0, 0, single(PaintHayeNet(false), 16, 21))
+	o := w.put(a.Map, OLiveTrap, tx, ty, 0, 0, hayeNetArt(false))
 	o.Owner, o.Placed, o.Kit, o.Var = a, true, IHayeNet, 1
 	return "You stake the net out on its poles. Anything that runs this way tonight runs into it."
 }
@@ -177,6 +177,7 @@ func (w *World) looseWarning(an *Animal, owner int) {
 		return
 	}
 	w.PostNotice(fmt.Sprintf("Day %d: a %s is loose from a pen by the village. Keep the children in.", w.Day(), lower(lastWord(sp.Name))))
+	w.beginHunt(an, owner) // and the Wardens go after it (loosehunt.go)
 	if owner == w.Player.ID {
 		w.AddFame(-1)
 		for _, o := range w.Actors {

@@ -281,6 +281,10 @@ func evCrime(ev *Event) CrimeKind {
 func (w *World) planPursue(a *Actor) *Activity {
 	p := w.Player
 	act := newAct(ActPursue, "chasing a criminal", &Step{Kind: SFollow, Who: p, Run: true, Dur: 300, Fx: func(w *World, a *Actor) bool {
+		if w.isMinor(p) && w.Crime.Level >= 1 {
+			w.childBroughtHome(a, p) // a child isn't arrested: taken home to their parents
+			return true
+		}
 		if w.Crime.Level >= 1 && w.Crime.Arrest == nil && w.Crime.Jailed <= 0 {
 			w.Crime.Arrest = a
 			a.Say(pickStr(w, "That's enough. Pay your fine or come with me.", "You're coming with me.", "In the name of the Wardens— you're under arrest."), 4)
@@ -489,3 +493,28 @@ func (w *World) spawnKnight(level int) {
 }
 
 func itoa(n int) string { return fmt.Sprint(n) }
+
+// childBroughtHome: a Warden who catches a child doesn't arrest them or
+// fine them: they march the child home, and the parents hear of it (and
+// aren't pleased). The child's notoriety goes with it: it's the parents'
+// business now.
+func (w *World) childBroughtHome(wd, p *Actor) {
+	wd.Say(pickStr(w, "Right, young one. Home with you, and your parents will hear of this.", "That's enough of that. Come on: home."), 4)
+	w.Crime.Level, w.Crime.Pursuing, w.Crime.Bounty, w.Crime.Arrest = 0, false, 0, nil
+	if home := w.homeOfChild(p); home != nil && p.CarriedBy == nil {
+		hx, hy := home.DoorTile(0)
+		x, y := tileCenter(hx, hy+1)
+		w.Teleport(p, home.Map, x, y)
+		w.Unstick(p)
+	}
+	for _, par := range w.playerParents() {
+		if par.NPC == nil || par.NPC.Dead {
+			continue
+		}
+		r := par.NPC.R(p.ID)
+		r.Aff = math.Max(-100, r.Aff-4)
+		par.NPC.Remember(w, MemBrokenPromise, p.ID, 0.3, fmt.Sprintf("had %s brought home by a Warden, on %s", firstName(p.Name), w.DateString()))
+	}
+	w.rememberChildhood(p, wd.ID, "was marched home by")
+	w.Toast("A Warden marches you home to your parents. They are not pleased.", 0xffb080)
+}

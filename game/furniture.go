@@ -78,6 +78,9 @@ func (w *World) furnArt(o *Object) *Art {
 		return nil
 	}
 	seed := uint32(o.ID)*2654435761 ^ uint32(o.TX*73+o.TY*151)
+	if a := w.natureArt(o, seed); a != nil {
+		return a // the wild's standing things (natureart.go)
+	}
 	switch o.Kind {
 	case OChair:
 		dir := DirDown
@@ -91,15 +94,24 @@ func (w *World) furnArt(o *Object) *Art {
 		img := o.Art.scaled().Frames[0]
 		tw := max(1, (img.W+2)/16)
 		round := o.Kind == OTable && w.tableRound(o)
-		return furnCached(fmt.Sprint("table", tw, round), func() *Art {
+		bare := furnCached(fmt.Sprint("table", tw, round), func() *Art {
 			im := paintTableN(tw, round, woodPlain)
 			return nativeArt(im.W/2, im.H-2, im)
 		})
+		if ds := w.tableDiners(o); len(ds) > 0 && o.Kind == OTable {
+			// places set for those eating at it (tablelaid.go)
+			return furnCached(fmt.Sprint("tablelaid", tw, laidKey(ds)), func() *Art { return laidTable(bare, ds) })
+		}
+		return bare
 	case OBookshelf:
 		return furnCached(fmt.Sprint("books", seed%64), func() *Art { return nativeArt(8, 33, paintBookshelfN(seed%64)) })
 	case OShelf:
 		return furnCached(fmt.Sprint("shelf", o.Var, seed%32), func() *Art { return nativeArt(8, 30, paintShelfN(o.Var, seed%32)) })
-	case OBarrel, OPantry:
+	case OPantry:
+		// the household's stores: the barrel, the water bucket and a basket
+		// by it, the cooking pot (homeware.go)
+		return furnCached(fmt.Sprint("pantry", seed%4), func() *Art { return pantryArt(int(seed % 4)) })
+	case OBarrel:
 		return furnCached("barrel", func() *Art { return nativeArt(6, 15, paintBarrelN(false)) })
 	case OQuench:
 		return furnCached("barrelw", func() *Art { return nativeArt(6, 15, paintBarrelN(true)) })
@@ -168,6 +180,10 @@ func (w *World) furnArt(o *Object) *Art {
 		return furnCached("trainingpost", func() *Art { return nativeArt(5, 17, paintTrainingPostN()) })
 	case ONestBox:
 		return furnCached("nestbox", func() *Art { return nativeArt(4, 15, paintNestBoxN()) })
+	case OBirdCage, OAviary:
+		return w.cageArt(o) // (birdcage.go)
+	case OWaterButt:
+		return waterButtArt(o.Stage) // (water_vessels.go)
 	case OBirdTable:
 		return furnCached("birdtable", func() *Art { return nativeArt(4, 15, paintBirdTableN()) })
 	case OHangingFeeder:

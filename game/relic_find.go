@@ -63,7 +63,7 @@ func (w *World) placeRelics(over, mine *Map) {
 			}
 			for _, o := range over.Objects {
 				if o.Kind == ORuin {
-					r := w.put(over, ORubble, o.TX+3, o.TY, 1, 1, single(PaintRubble(), 9, 13))
+					r := w.put(over, ORubble, o.TX+3, o.TY, 1, 1, rubbleArt())
 					r.Name = "Charred rubble"
 					r.Items = map[ItemID]int{IRelicShard: 1}
 					r.useBelow()

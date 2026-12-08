@@ -394,7 +394,7 @@ func (w *World) readiness(x *Expedition) []string {
 	if x.has("cook") {
 		need *= 0.8
 	}
-	if len(x.Members) < 4 {
+	if x.expGrown() < 4 {
 		miss = append(miss, "at least four members")
 	}
 	if x.Food < need {
@@ -594,8 +594,15 @@ func either(c bool, a, b string) string {
 func (w *World) expMemberAt(x *Expedition, key string) *ExpMember {
 	var live []*ExpMember
 	for _, m := range x.Members {
-		if !m.Dead && m.Stays == "" && m.Hurt == 0 {
-			live = append(live, m)
+		if !m.Dead && m.Stays == "" && m.Hurt == 0 && m.Role != "apprentice" {
+			live = append(live, m) // (the grown-ups keep the children along back from it: expedition_care.go)
+		}
+	}
+	if len(live) == 0 {
+		for _, m := range x.Members {
+			if !m.Dead && m.Stays == "" && m.Hurt == 0 {
+				live = append(live, m)
+			}
 		}
 	}
 	if len(live) == 0 {
@@ -857,8 +864,9 @@ func (w *World) expeditionHome(x *Expedition) {
 			}
 		}
 		switch {
-		case a != nil && len(w.youngChildrenOf(a)) > 0:
-			// children at home: they come home to them, whatever they loved out there
+		case a != nil && (len(w.youngChildrenOf(a)) > 0 || m.Role == "apprentice"):
+			// children at home: they come home to them, whatever they loved
+			// out there; and a child along comes home with their family
 		case h >= 0.26 && h < 0.36 && w.lifeAfterAbroad(x, m, a, loved, h):
 			// married abroad, or a new trade there (exp_lives.go)
 		case h < 0.12 && loved != nil:
@@ -1014,7 +1022,7 @@ func (w *World) Recruit(x *Expedition, a *Actor, role string) string {
 		return why // children at home and nobody to mind them (expedition_care.go)
 	}
 	x.Members = append(x.Members, &ExpMember{ID: a.ID, Name: a.Name, Role: role})
-	return fmt.Sprintf("%s signs on as %s (%d coins a day).", a.Name, role, expWage[role])
+	return fmt.Sprintf("%s signs on as %s (%d coins a day).", a.Name, role, expWage[role]) + w.bringChildren(x, a)
 }
 
 func (x *Expedition) wages() int {

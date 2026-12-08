@@ -275,7 +275,7 @@ func (w *World) dressSquare(on bool) {
 	for _, p := range [][2]int{{54, 41}, {66, 41}, {54, 49}, {66, 49}} {
 		if free(p[0], p[1]) {
 			c := cols[f]
-			o := w.put(m, OBanner, p[0], p[1], 0, 0, &Art{Frames: []*Img{PaintBanner(c, 0), PaintBanner(c, 1), PaintBanner(c, 2), PaintBanner(c, 3)}, OX: 5, OY: 66})
+			o := w.put(m, OBanner, p[0], p[1], 0, 0, bannerArt(c))
 			o.AnimRate = 5
 			o.Name = "Festival banner"
 			add(o)
@@ -303,7 +303,7 @@ func (w *World) dressSquare(on bool) {
 			}
 		}
 		if ok {
-			fire := w.put(m, OCampfire, fx, fy, 1, 1, &Art{Frames: []*Img{PaintBonfire(0), PaintBonfire(1), PaintBonfire(2), PaintBonfire(3)}, OX: 22, OY: 50})
+			fire := w.put(m, OCampfire, fx, fy, 1, 1, bonfireArt())
 			fire.AnimRate = 8
 			fire.Light, fire.LightC, fire.Lit = 160, 0xffa040, true
 			fire.Name = "Longnight bonfire"
@@ -315,7 +315,7 @@ func (w *World) dressSquare(on bool) {
 		_, _, cx, cy := w.raceRoute()
 		tx, ty := int(cx)/TS+1, int(cy)/TS
 		if free(tx, ty) {
-			o := w.put(m, OBanner, tx, ty, 0, 0, &Art{Frames: []*Img{PaintBanner(0xffd040, 0), PaintBanner(0xffd040, 1), PaintBanner(0xffd040, 2), PaintBanner(0xffd040, 3)}, OX: 5, OY: 66})
+			o := w.put(m, OBanner, tx, ty, 0, 0, bannerArt(0xffd040))
 			o.AnimRate = 5
 			o.Name = "Turning post"
 			add(o)

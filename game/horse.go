@@ -295,6 +295,9 @@ func (w *World) updateHorses(dt float64) {
 			}
 			continue
 		}
+		if w.npcRider(h) != nil {
+			continue // under a villager (ride_family.go)
+		}
 		hs := h.Horse
 		tx, ty := hs.HomeX, hs.HomeY
 		speed := 30.0

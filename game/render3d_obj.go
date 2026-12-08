@@ -435,18 +435,19 @@ func (g *Game) drawCarried3(s *scene3, a *Actor, bx, by float64, d float64) {
 		s.r.Sprite(img, bx-float64(img.W/2), by-float64(a.Sheet.H+img.H-8), d*0.995, e.SpriteOpt{})
 	}
 	if c := a.CarryingActor; c != nil && c.Cuddled {
-		// in the arms, at the chest
-		var img *Img
-		if c.Sheet != nil {
-			img = g.W.heldImg(c, func() *Img { return halfImg(c.Sheet.Frame(AnIdle, DirDown, 0, HNone), false) })
-		} else if f := g.actorFrame(c); f != nil {
-			img = halfImg(f, false)
-		}
-		if img != nil {
-			// part of the carrier's upright plane, a hair in front of it,
-			// held against the chest
-			rise := a.Sheet.H*36/100 + img.H/2
-			s.r.Sprite(img, bx-float64(img.W/2), by-float64(rise), d, e.SpriteOpt{Upright: &s.cam, BaseRow: rise, DepthBias: 0.004})
+		// as their carrier's people carry babies (baby_carry.go): part of
+		// the carrier's upright plane, a hair in front of it (or, on the
+		// back seen from the front, a hair behind)
+		if img, pose := g.carriedLittle(a); img != nil {
+			rise := a.Sheet.H - pose.row + img.H/2
+			bias := float32(0.004)
+			if pose.behind {
+				bias = -0.004
+			}
+			s.r.Sprite(img, bx+float64(pose.dx-img.W/2), by-float64(rise), d, e.SpriteOpt{Upright: &s.cam, BaseRow: rise, DepthBias: bias})
+			if st := carryStraps(&a.Sheet.Look, a.Dir, pose, carryCloth(a)); st != nil {
+				s.r.Sprite(st, bx-float64(st.W/2), by-float64(st.H), d, e.SpriteOpt{Upright: &s.cam, BaseRow: st.H, DepthBias: 0.002})
+			}
 		}
 	} else if a.CarryingActor != nil && a.CarryingActor.Sheet != nil {
 		img := a.CarryingActor.Sheet.Frame(AnKO, DirDown, 0, HNone)

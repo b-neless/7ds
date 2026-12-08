@@ -271,3 +271,150 @@ func TestTheRealmsPeopleMarry(t *testing.T) {
 		t.Fatalf("the wedding wasn't in their own place: %q", last.Text)
 	}
 }
+
+// A family living out in the realm has its own place's days out (BIRTH
+// §107; WORLD BIRTH §16): on a rest day a parent takes the child round the
+// place's market, for a walk out to open ground, or to sit in its temple,
+// on the place's own streets (never sent to the valley's river or its
+// Archive); they really go, stay a while, come home, and the child
+// remembers it. (Controlled: the child is made five, the outing asked for
+// until one's planned.)
+func TestDaysOutInTheirOwnPlace(t *testing.T) {
+	g := bornGameWhere(t, 777, func(w *World, p Pregnancy) bool {
+		s := placeOf(w, p)
+		return s != nil && (s.Kind == "town" || s.Kind == "city") && p.Lodging == "house"
+	})
+	w := g.W
+	p := w.Player
+	_, lp := checkBornAbroad(t, w, "house")
+	m := w.liveMap(lp)
+	if p.CarriedBy != nil {
+		p.CarriedBy.CarryingActor = nil
+		p.CarriedBy, p.Cuddled = nil, false
+	}
+	p.P.BornAt -= 5 * DaysPerYear * 1440 * growScale(p)
+	for !w.IsRestDay() {
+		w.Clock += 1440 // (controlled: on to the next rest day)
+		p.P.BornAt += 1440
+	}
+	runMinutes(w, 10)
+	if w.livePlaceOf(p.Map) != lp {
+		t.Fatal("the child isn't at home in their place")
+	}
+	var o *Outing
+	for i := 0; i < 60 && o == nil; i++ {
+		w.Outing = nil
+		w.outingPlan()
+		o = w.Outing
+	}
+	if o == nil {
+		t.Fatal("no day out planned in forty tries")
+	}
+	if o.Map != m.ID || o.Kind != "walk" && o.Kind != "market" && o.Kind != "temple" && o.Kind != "grandparents" {
+		t.Fatalf("a day out that isn't their own place's: %s on %q", o.Kind, o.Map)
+	}
+	par := w.actorByID(o.Parent)
+	o.Hour = w.Hour()
+	par.Sleeping, par.NPC.Act = false, nil
+	hx, hy := par.NPC.Home.DoorTile(0)
+	x, y := tileCenter(hx, hy+1)
+	w.Teleport(par, m, x, y)
+	w.Teleport(p, m, x+TS, y)
+	before := len(w.devOf(p).Memories)
+	there := false
+	for i := 0; i < 60*60*6 && w.Outing != nil; i++ {
+		if dist(par.X, par.Y, p.X, p.Y) > 2*TS && par.Map == m {
+			w.Teleport(p, m, par.X+TS, par.Y) // keeping up
+		}
+		there = there || o.Stage == 2
+		w.Step(tick)
+	}
+	if !there || w.Outing != nil || len(w.devOf(p).Memories) <= before {
+		t.Fatalf("the day out didn't happen (stage %d)", o.Stage)
+	}
+	if par.Map != m && w.livePlaceOf(par.Map) != lp {
+		t.Fatal("the parent ended up somewhere else than their own place")
+	}
+}
+
+// Out in the realm, a sign of a gift is taken to someone of the child's own
+// place who knows the threads (WORLD BIRTH §18, §16; BIRTH §137-141): a
+// scholar of the place with the old learning, made a real person, visited
+// at home in the evening; they look, and find it. Never Mira in the valley.
+// (Controlled: the child made seven with a strong gift, the sign seen by a
+// parent.)
+func TestAScholarLooksAtASign(t *testing.T) {
+	g := bornGameWhere(t, 777, func(w *World, p Pregnancy) bool {
+		s := placeOf(w, p)
+		if s == nil || (s.Kind != "town" && s.Kind != "city") || p.Lodging != "house" {
+			return false
+		}
+		return w.knowingScholar(&LivePlace{Name: s.Name}) != nil
+	})
+	w := g.W
+	p := w.Player
+	_, lp := checkBornAbroad(t, w, "house")
+	m := w.liveMap(lp)
+	if p.CarriedBy != nil {
+		p.CarriedBy.CarryingActor = nil
+		p.CarriedBy, p.Cuddled = nil, false
+	}
+	p.P.BornAt -= 7 * DaysPerYear * 1440 * growScale(p)
+	p.P.Gift, p.P.Aff = giftStrong, AffGale
+	seer := w.actorByID(p.P.Parents[0])
+	p.P.SignSeenBy = seer.ID
+	for w.IsRestDay() {
+		w.Clock += 1440 // (controlled: on to a working day)
+		p.P.BornAt += 1440
+	}
+	runMinutes(w, 10)
+	w.Outing = nil
+	w.outingPlan()
+	o := w.Outing
+	if o == nil || o.Kind != "scholar" || o.Map != m.ID || o.Parent != seer.ID {
+		t.Fatal("the parent who saw it didn't plan to take the child to a scholar of their own place")
+	}
+	sch := w.actorByID(o.Who)
+	if sch == nil || sch.NPC == nil || sch.NPC.Region != lp.Name || w.folkIdx().byID[sch.ID].Work != "scholar" || sch.Name == "Mira Venn" {
+		t.Fatal("not a scholar of the place, living as themselves")
+	}
+	o.Hour = w.Hour()
+	w.LyingIn = nil
+	seer.Sleeping, seer.NPC.Act = false, nil
+	hx, hy := seer.NPC.Home.DoorTile(0)
+	x, y := tileCenter(hx, hy+1)
+	w.Teleport(seer, m, x, y)
+	w.Teleport(p, m, x+TS, y)
+	for i := 0; i < 60*60*4 && w.Outing != nil && !p.P.MagicKnown; i++ {
+		if dist(seer.X, seer.Y, p.X, p.Y) > 2*TS && seer.Map == m {
+			w.Teleport(p, m, seer.X+TS, seer.Y)
+		}
+		if o.Stage == 1 && dist(seer.X, seer.Y, o.X, o.Y) < 3*TS && (sch.Map != m || dist(sch.X, sch.Y, o.X, o.Y) > 6*TS) {
+			w.Teleport(sch, m, o.X+TS, o.Y) // at home of an evening, as they would be
+			sch.Sleeping, sch.NPC.Act = false, nil
+		}
+		w.Step(tick)
+	}
+	if !p.P.MagicKnown {
+		t.Fatalf("the scholar didn't find a strong gift (stage %d)", o.Stage)
+	}
+	// and teaches it, as Mira does in the valley: a modest gift woken by
+	// the place's own scholar's lessons, a day apart, paid for
+	if !w.knowsThreads(sch) || w.placeTeacher(lp.Name) == nil {
+		t.Fatal("the scholar who looked isn't one who teaches the threads")
+	}
+	p.P.Gift, p.P.WakeLessons, p.P.DeepGift = giftModest, 0, false
+	p.Coins = 200
+	r := sch.NPC.R(p.ID)
+	msg := ""
+	for d := 0; d < 10 && !p.P.awake(); d++ {
+		w.Clock += 1440
+		msg = w.magicLesson(sch, p, r)
+	}
+	if !p.P.awake() || p.Coins != 200-20*lessonsToWake(giftModest) {
+		t.Fatalf("lessons with the scholar: awake %v, %d coins left (%q)", p.P.awake(), p.Coins, msg)
+	}
+	if !strings.Contains(w.teacherWord(p), "scholar") {
+		t.Fatalf("a child of %s told to go to %q", lp.Name, w.teacherWord(p))
+	}
+}

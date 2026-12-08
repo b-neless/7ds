@@ -50,7 +50,7 @@ func (w *World) placeBonfire(name string) *Object {
 	if !ok {
 		return nil
 	}
-	fire := w.put(m, OCampfire, fx, fy, 1, 1, &Art{Frames: []*Img{PaintBonfire(0), PaintBonfire(1), PaintBonfire(2), PaintBonfire(3)}, OX: 22, OY: 50})
+	fire := w.put(m, OCampfire, fx, fy, 1, 1, bonfireArt())
 	fire.AnimRate = 8
 	fire.Light, fire.LightC, fire.Lit = 160, 0xffa040, true
 	fire.Name = name

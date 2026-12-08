@@ -249,6 +249,38 @@ func (w *World) babyNameFor(p, x *Actor) string {
 	return "a stranger's face"
 }
 
+// firstOuting: the first time a little one is carried out of doors
+// (BIRTH §96): the carrier makes a moment of it, showing them the sky and
+// their own place; it's kept with the day, and remembered by both.
+func (w *World) firstOuting(p *Actor) {
+	if p.Map == nil || p.Map.Indoor || p.Map.Under {
+		return
+	}
+	d := w.devOf(p)
+	if _, ok := d.Seen["outdoors"]; ok || w.BuildingAt(p.Map, p.X, p.Y) != nil {
+		return // (inside a house in the street is still indoors)
+	}
+	where := "home"
+	if lp := w.livePlaceOf(p.Map); lp != nil {
+		where = lp.Name
+	} else if p.Map == w.Over {
+		where = "the valley"
+	}
+	if cr := p.CarriedBy; cr != nil && cr.NPC != nil {
+		cr.Say(pickAmb(w, "Look! That's the sky. And this is "+where+". All of it.", "Out we go. Feel the air? That's outside.", "There. The whole wide world, little one."), 4)
+		w.hearLine(p, cr, cr.Bubble, 2)
+	}
+	w.firstSight(p, "outdoors", "out of doors, under the sky")
+	w.rememberChildhood(p, carrierID(p), "carried out of doors for the first time, under the sky, by")
+}
+
+func carrierID(p *Actor) int {
+	if p.CarriedBy != nil {
+		return p.CarriedBy.ID
+	}
+	return 0
+}
+
 // firstSight: the first time you see something (kept, with the date).
 func (w *World) firstSight(p *Actor, key, what string) {
 	d := w.devOf(p)
@@ -282,10 +314,13 @@ func (w *World) babyReach(p *Actor) string {
 		}
 		return "You grab a fistful of " + w.babyNameFor(p, cr) + "'s hair. They laugh."
 	}
+	if msg := w.toddlerGetsIn(p); msg != "" {
+		return msg // into the pantry, the shelf, the chest (BIRTH §102)
+	}
 	// a toy near you on the floor
 	for _, o := range p.Map.Objects {
-		if o.Kind == OItem && o.Items != nil && dist(o.X, o.Y, p.X, p.Y) < 1.5*TS {
-			for id := range o.Items {
+		if o.Kind == OItem && dist(o.X, o.Y, p.X, p.Y) < 1.5*TS && !o.Hidden {
+			for _, id := range []ItemID{ItemID(o.Var), firstItem(o.Items)} { // (put down: its kind is Var)
 				if id == ICarving {
 					w.ensureCare(p).Comfort = math.Min(100, w.ensureCare(p).Comfort+8)
 					w.tryCap(p, CapHold, 0.02)
@@ -368,12 +403,20 @@ func (w *World) hearLine(p, x *Actor, line string, weight float64) {
 	if d.Practice == nil {
 		d.Practice = map[string]float64{}
 	}
-	// understanding grows with hearing, as far as age lets it
+	// understanding grows with hearing, as far as age lets it: of the
+	// tongue they hear it in (their place's own: WORLD BIRTH §18)
 	age := w.ageYears(p)
 	cap := math.Min(1, 0.05+age/(4*growScale(p)))
-	cur := w.profOf(p, common)
+	lang := common
+	if x != nil && x.NPC != nil {
+		lang = w.spokenTo(x, p)
+	}
+	cur := w.profOf(p, lang)
+	if p.P.Langs == nil {
+		p.P.Langs = map[string]float64{}
+	}
 	if cur < cap {
-		p.P.Langs[common] = math.Min(cap, cur+0.0006*weight*(1-cur))
+		p.P.Langs[lang] = math.Min(cap, cur+0.0006*weight*(1-cur))
 	}
 	// the words in it
 	for _, wd := range strings.Fields(line) {
@@ -407,6 +450,10 @@ func (w *World) hearingTick() {
 	if !bornInWorld(p) || w.stageOf(p) > StageYoungChild || p.Sleeping {
 		return
 	}
+	w.firstOuting(p)
+	w.homeFeel(p)     // home, known (homefeel.go)
+	w.carerPlays(p)   // a carer starts a game (BIRTH §56, §57)
+	w.householdTalk() // and the household's talk of an evening (housetalk.go)
 	if w.heard == nil {
 		w.heard = map[int]string{}
 	}
@@ -428,19 +475,20 @@ func (w *World) hearingTick() {
 
 // babyHears: a line as a little one hears it: the words they know come
 // through, the rest is just the sound of a voice.
-func (w *World) babyHears(text string) string {
+func (w *World) babyHears(text, lang string) string {
 	p := w.Player
 	d := w.devOf(p)
-	prof := w.profOf(p, common)
+	prof := w.profOf(p, lang) // (in the tongue it's said in: languages_realm.go)
 	if prof >= 0.95 {
 		return text
 	}
+	home := lang == w.homeTongue(p)
 	words := strings.Fields(text)
 	out := []string{}
 	gap := false
 	for _, wd := range words {
 		core := strings.Trim(wd, ".,!?\"'*()")
-		known := core != "" && (hasStr(d.Words, core) || hash01("ear:"+strings.ToLower(core)) < prof*1.05-0.05)
+		known := core != "" && (hasStr(d.Words, core) && (home || prof > 0.2) || hash01("ear:"+strings.ToLower(core)) < prof*1.05-0.05)
 		if known {
 			out = append(out, wd)
 			gap = false
@@ -533,7 +581,7 @@ func (g *Game) drawInfantHUD(fb *Img) {
 // babyOwnName: what you'd answer to (once you know it).
 func (w *World) babyOwnName(p *Actor) string {
 	d := w.devOf(p)
-	if hasStr(d.Words, firstName(p.Name)) || w.profOf(p, common) > 0.3 {
+	if hasStr(d.Words, firstName(p.Name)) || w.profOf(p, w.homeTongue(p)) > 0.3 {
 		return firstName(p.Name)
 	}
 	return "You"
@@ -662,4 +710,135 @@ func (w *World) nextMilestone(p *Actor) (string, int) {
 		return practisable[c], min(99, int(w.ageYears(p)/ready*100))
 	}
 	return "", 0
+}
+
+// toddlerGetsIn: a toddler on their own two feet gets into things (BIRTH
+// §102): the pantry, a low shelf, a chest. Out comes something, onto the
+// floor; a grown-up of the house near enough comes and puts it back with a
+// word (and remembers it), or it stays where it fell for someone to find.
+// The first time at each is kept.
+func (w *World) toddlerGetsIn(p *Actor) string {
+	if p.CarriedBy != nil || !w.can(p, CapWalk) || w.stageOf(p) > StageToddler {
+		return ""
+	}
+	var box *Object
+	for _, o := range p.Map.Objects {
+		switch o.Kind {
+		case OPantry, OShelf, OChest, OBookshelf:
+		default:
+			continue
+		}
+		if len(o.Items) > 0 && dist(o.X, o.Y, p.X, p.Y) < 1.8*TS && !o.Hidden {
+			box = o
+			break
+		}
+	}
+	if box == nil {
+		return ""
+	}
+	var ids []int
+	for id, n := range box.Items {
+		if n > 0 {
+			ids = append(ids, int(id))
+		}
+	}
+	if len(ids) == 0 {
+		return ""
+	}
+	sort.Ints(ids)
+	id := ItemID(ids[int(hash01(fmt.Sprintf("mischief:%d:%d", p.ID, int(w.Clock)))*float64(len(ids)))%len(ids)])
+	box.Items[id]--
+	if box.Items[id] <= 0 {
+		delete(box.Items, id)
+	}
+	what := map[ObjKind]string{OPantry: "the pantry", OShelf: "the shelf", OChest: "the chest", OBookshelf: "the books"}[box.Kind]
+	if _, ok := w.devOf(p).Seen["into:"+what]; !ok {
+		w.devOf(p).Seen["into:"+what] = w.dayIndex() + 1
+		w.rememberChildhood(p, 0, "got into "+what+" and pulled out "+lower(Items[id].Name))
+	}
+	// a grown-up near enough
+	for _, a := range w.Actors {
+		if a.NPC == nil || a.Sleeping || a.NPC.Dead || a.Map != p.Map || w.careAge(a) || dist(a.X, a.Y, p.X, p.Y) > 6*TS || !w.isParentOf(a, p) && a.NPC.House != w.familyHouse(p) {
+			continue
+		}
+		box.Items[id]++
+		a.Say(pickAmb(w, "No! Not in there!", "What have you got? Give it here.", "Out of there, you little mischief!", "Those aren't for you, sweetheart."), 3)
+		w.hearLine(p, a, a.Bubble, 2)
+		a.NPC.Remember(w, MemChild, p.ID, 0.3, "caught "+firstName(p.Name)+" in "+what)
+		return "You pull " + lower(Items[id].Name) + " out of " + what + ". " + w.babyNameFor(p, a) + " comes and takes it off you."
+	}
+	w.putDown(p.Map, p.X, p.Y+6, id, 1)
+	return "You pull " + lower(Items[id].Name) + " out of " + what + ". It lands on the floor with a bump."
+}
+
+// familyHouse: the household a child of the world belongs to (their
+// parents'), 0 if none.
+func (w *World) familyHouse(p *Actor) int {
+	if p == nil || p.P == nil {
+		return 0
+	}
+	for _, id := range p.P.Parents {
+		if a := w.actorByID(id); id != 0 && a != nil && a.NPC != nil && a.NPC.House != 0 {
+			return a.NPC.House
+		}
+	}
+	return -1
+}
+
+// carerPlays: now and then a carer holding a little one who's awake and
+// content starts a game of their own accord (BIRTH §56, §57): peekaboo
+// behind their hands, the rag doll or the little wooden animal waggled in
+// front of them, a song with clapping; the little one laughs, reaches, and
+// comes on (holding, sitting), and knows them a little better; the first
+// game of peekaboo is kept.
+func (w *World) carerPlays(p *Actor) {
+	cr := p.CarriedBy
+	if cr == nil || cr.NPC == nil || cr.Sleeping || w.stageOf(p) > StageToddler {
+		return
+	}
+	c := w.ensureCare(p)
+	if c.Crying || c.Hunger < 40 || hash01(fmt.Sprintf("carerplay:%d:%d", p.ID, int(w.absMinute()))) > 1.0/150 {
+		return
+	}
+	toy := INone
+	if cr.Inv.Count(IRagDoll) > 0 {
+		toy = IRagDoll
+	} else if cr.Inv.Count(ICarving) > 0 {
+		toy = ICarving
+	}
+	game := "peekaboo"
+	switch h := hash01(fmt.Sprintf("carergame:%d:%d", p.ID, int(w.absMinute()))); {
+	case toy != INone && h < 0.4:
+		game = "toy"
+	case h < 0.6:
+		game = "clapping"
+	}
+	switch game {
+	case "peekaboo":
+		cr.Say(pickAmb(w, "Where's "+firstName(p.Name)+"? ...Boo!", "Where did I go? ...Here I am!", "Peek... a... boo!"), 3)
+		if _, ok := w.devOf(p).Seen["peekaboo"]; !ok {
+			w.devOf(p).Seen["peekaboo"] = w.dayIndex() + 1
+			w.rememberChildhood(p, cr.ID, "laughed and laughed at peekaboo with")
+		}
+	case "toy":
+		cr.Say(pickAmb(w, "Look who's come to see you! Can you get it?", "Here, take it. Hold on tight!"), 3)
+		w.tryCap(p, CapHold, 0.03)
+	default:
+		cr.Say(pickAmb(w, "Clap, clap, clap your hands...", "Pat-a-cake, pat-a-cake..."), 3)
+		w.tryCap(p, CapSit, 0.02)
+	}
+	w.hearLine(p, cr, cr.Bubble, 2)
+	c.Comfort = math.Min(100, c.Comfort+10)
+	w.grewFamiliar(p, cr, 0.02)
+	w.Sound("coo", p)
+}
+
+// firstItem: the one kind of thing in a holder of items, if one.
+func firstItem(m map[ItemID]int) ItemID {
+	for id, n := range m {
+		if n > 0 {
+			return id
+		}
+	}
+	return INone
 }

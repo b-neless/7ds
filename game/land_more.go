@@ -93,7 +93,7 @@ func (w *World) tenantGarden(pl *Plot, on bool) {
 	}
 	for _, c := range [][2]int{{pl.X + 2, pl.Y + 2}, {pl.X + 4, pl.Y + 2}} {
 		if c[0] < pl.X+pl.W-1 && w.objAtTile(m, c[0], c[1]) == nil && m.Walkable(c[0], c[1]) {
-			o := w.put(m, OProp, c[0], c[1], 0, 0, single(PaintCrop(2, 3), 16, 30))
+			o := w.put(m, OProp, c[0], c[1], 0, 0, cropArt(2, 3))
 			o.Name = "A tenant's garden"
 			o.Flat = true
 		}

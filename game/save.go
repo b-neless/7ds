@@ -210,6 +210,7 @@ type SaveData struct {
 	AnglerLog                   map[int]map[string]int `json:",omitempty"`
 	Captives                    []*Captive             `json:",omitempty"`
 	Park                        *Park                  `json:",omitempty"`
+	Hunts                       []*LooseHunt           `json:",omitempty"` // a loose dangerous animal's hunt (loosehunt.go)
 	Martial                     map[int]*Practice      `json:",omitempty"`
 	MastersSeed                 bool                   `json:",omitempty"`
 	StyleLost                   map[string]float64     `json:",omitempty"`
@@ -386,6 +387,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	sd.Sunk, sd.SunkLaid, sd.AnglerLog = w.Sunk, w.SunkLaid, w.AnglerLog
 	sd.Captives = w.Captives
 	sd.Park = w.Park
+	sd.Hunts = w.Hunts
 	sd.Martial, sd.MastersSeed, sd.StyleLost, sd.LostTech = w.Martial, w.MastersSeeded, w.StyleLost, w.LostTech
 	sd.Projects, sd.NextProject, sd.Raised = w.Projects, w.NextProject, w.Raised
 	sd.BirdFood, sd.FeedSpots = w.BirdFood, w.FeedSpots
@@ -845,6 +847,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.sinkFinds() // a save from before the riverbed was counted
 	w.Captives = sd.Captives
 	w.Park = sd.Park
+	w.Hunts = sd.Hunts
 	w.Martial, w.MastersSeeded, w.StyleLost, w.LostTech = sd.Martial, sd.MastersSeed, sd.StyleLost, sd.LostTech
 	w.Projects, w.NextProject = sd.Projects, sd.NextProject
 	w.BirdFood, w.FeedSpots = sd.BirdFood, sd.FeedSpots
@@ -884,7 +887,8 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.Visit = sd.Visit
 	w.Meetings = sd.Meetings
 	w.Pigeons, w.PigeonMail, w.LoftGrain = sd.Pigeons, sd.PigeonMail, sd.LoftGrain
-	w.initPigeons() // an older save: the loft's first birds
+	w.initPigeons()  // an older save: the loft's first birds
+	w.realmTongues() // an older save: the realm's people their own tongues
 	w.placeLoft()
 	w.loadTraps(sd.Traps, p)
 	w.loadCampfires(sd.Campfires)

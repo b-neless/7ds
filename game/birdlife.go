@@ -145,6 +145,7 @@ type LiveBird struct {
 	Twig         bool    // carrying nest stuff
 	scared       float64 // how recently something put it up
 	lastStep     float64 // the world's clock at its last coarse step
+	disputeAt    float64 // the clock before which it won't squabble again (birdterritory.go)
 }
 
 // lbSites: the places about you a bird might be.
@@ -177,6 +178,10 @@ func (w *World) lbFindSitesAt(cx, cy float64, rng int) *lbSites {
 				s.trees = append(s.trees, o)
 			}
 		case OFence, OGate, OSign, OLamp, OWell, OTrainingPost, ONestBox:
+			s.posts = append(s.posts, o)
+		case OShrine, OScarecrow, OGrave, OCairn, OMailbox, OParkSign:
+			// the carved figure of a wayside shrine, a scarecrow's arm (of
+			// course), a headstone, a cairn, the post box: (FIXES §53)
 			s.posts = append(s.posts, o)
 		case OBush:
 			s.bushes = append(s.bushes, o)
@@ -279,7 +284,7 @@ func (w *World) lbPerchAt(m *Map, kind int, o *Object, b *Building, r interface{
 	switch o.Kind {
 	case OWell:
 		hh = 22 * kV
-	case OLamp, OSign:
+	case OLamp, OSign, OShrine, OScarecrow, OGrave, OCairn, OMailbox, OParkSign:
 		if o.Art != nil {
 			hh = float64(o.Art.scaled().OY) * kV * 0.95
 		}
@@ -629,7 +634,11 @@ func (w *World) liveBirdUpdate(b *LiveBird, dt float64) {
 				b.FH, b.TH, b.T = b.H, m.GroundY(b.X, b.Y), 0
 				return
 			}
-			if b.State == lbSoar || b.State == lbHover || b.State == lbSweep {
+			if b.State == lbSoar && b.Food != nil && b.Food.Carrion {
+				// over the carcass: the circle's about it (set before it came)
+				b.CX, b.CY = b.Food.X, b.Food.Y
+				b.Ang = math.Atan2((b.Y-b.CY)/0.7, b.X-b.CX)
+			} else if b.State == lbSoar || b.State == lbHover || b.State == lbSweep {
 				b.CX, b.CY = b.X, b.Y
 				if b.R == 0 {
 					b.R = 3 * TS
@@ -646,8 +655,13 @@ func (w *World) liveBirdUpdate(b *LiveBird, dt float64) {
 			sp = 0.6
 		}
 		b.Ang += dt * sp
-		b.CX += math.Cos(b.Ang*0.13) * dt * 6
-		b.CY += math.Sin(b.Ang*0.11) * dt * 4
+		over := b.Food != nil && b.Food.Carrion // circling over a carcass: it stays over it
+		if over {
+			b.Ang += dt * 0.5
+		} else {
+			b.CX += math.Cos(b.Ang*0.13) * dt * 6
+			b.CY += math.Sin(b.Ang*0.11) * dt * 4
+		}
 		nx, ny := b.CX+math.Cos(b.Ang)*b.R, b.CY+math.Sin(b.Ang)*b.R*0.7
 		if nx > b.X {
 			b.Face = 1
@@ -659,6 +673,15 @@ func (w *World) liveBirdUpdate(b *LiveBird, dt float64) {
 			b.H = m.GroundY(b.X, b.Y) + 14 + 16*(1+math.Sin(b.Ang*2.3))
 		}
 		b.Wait -= dt
+		if over && b.Wait <= 0 {
+			// down to it at last
+			f := b.Food
+			x, y := f.X+r.FRange(-7, 7), f.Y+r.FRange(-4, 4)
+			w.lbFlyTo(b, b.X, b.Y, b.H, x, y, m.GroundY(x, y), lbGround)
+			b.Food = f
+			b.Wait = r.FRange(6, 14)
+			return
+		}
 		if b.Wait <= 0 && hb.Perch != 0 && r.Chance(0.35) {
 			s := w.lbSitesFor(b)
 			ax, ay := w.lbAnchor(b)
@@ -788,6 +811,16 @@ func (w *World) liveBirdUpdate(b *LiveBird, dt float64) {
 	// food put out nearby that it knows of: down to it
 	if hb.Mode == bmPercher || hb.Mode == bmWalker || hb.Mode == bmSoarer || bd.Key == "goose" {
 		if f := w.lbPickFood(b.Sp, b.X, b.Y); f != nil && dist(f.X, f.Y, b.X, b.Y) < 14*TS && r.Chance(0.6) {
+			if f.Carrion && dist(f.X, f.Y, b.X, b.Y) > 2*TS && hb.Mode != bmWalker {
+				// carrion: they gather over it first, circling, before they
+				// come down (WORLD §68)
+				b.CX, b.CY, b.R, b.Ang = f.X, f.Y, r.FRange(18, 40), r.FRange(0, 6.28)
+				h := m.GroundY(f.X, f.Y) + r.FRange(45, 80)
+				w.lbFlyTo(b, b.X, b.Y, b.H, b.CX+math.Cos(b.Ang)*b.R, b.CY+math.Sin(b.Ang)*b.R*0.7, h, lbSoar)
+				b.Food = f
+				b.Wait = r.FRange(5, 12)
+				return
+			}
 			x, y, h, st := f.X+r.FRange(-7, 7), f.Y+r.FRange(-4, 4), f.H, lbPerch
 			if f.Pile != nil || f.Carrion || hb.Mode != bmPercher {
 				h, st = m.GroundY(x, y), lbGround

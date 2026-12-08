@@ -63,6 +63,8 @@ func (w *World) graveSpot(lp *LivePlace, m *Map) (int, int, string) {
 	switch lp.Facts.S.Kind {
 	case "road":
 		ox, oy, where = m.W/2+6, m.H/2+5, "by the road, where the family had stopped"
+	case "sea":
+		ox, oy, where = m.W/2-6, m.H/2, "given to the sea from the deck, as sailors are" // (ships.go)
 	case "wild", "camp":
 		ox, oy, where = m.W/2+7, m.H/2+5, "by the camp at "+strings.TrimPrefix(lp.Name, "the camp at ")
 	default:

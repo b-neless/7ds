@@ -111,10 +111,13 @@ func (g *Game) drawHUD(fb *Img) {
 	darkPanel(fb, 4, 4, 184, 66)
 	g.drawHUDPortrait(fb, 8, 8)
 	fb.TextShadow(46, 8, firstName(p.Name), hudInk, hudDark, 1)
+	hp := w.hudPieces(p) // a child's HUD comes piece by piece (BIRTH §160)
 	needIcon(fb, 46, 18, 0)
 	bar(fb, 56, 18, 126, 6, p.HP, p.MaxHP, 0xd84848, fmt.Sprintf("%d/%d", int(p.HP), int(p.MaxHP)))
-	needIcon(fb, 46, 27, 2)
-	bar(fb, 56, 28, 126, 3, p.MP, p.MaxMP, 0x4a7ae0, "")
+	if hp.mana {
+		needIcon(fb, 46, 27, 2)
+		bar(fb, 56, 28, 126, 3, p.MP, p.MaxMP, 0x4a7ae0, "")
+	}
 	needIcon(fb, 46, 33, 1)
 	bar(fb, 56, 34, 126, 3, p.St, p.MaxSt, 0x6ac04a, "")
 	if w.Survival > 0 && !w.Admin.On(CheatNoNeeds) {
@@ -129,14 +132,18 @@ func (g *Game) drawHUD(fb *Img) {
 		}
 	}
 	fb.FillRect(8, 51, 176, 1, e.WithAlpha(0xb8964e, 90))
-	coin(fb, 9, 55)
-	gold := itoa(p.Coins)
-	if w.Admin.On(CheatInfGold) {
-		gold = "infinite"
+	if hp.gold {
+		coin(fb, 9, 55)
+		gold := itoa(p.Coins)
+		if w.Admin.On(CheatInfGold) {
+			gold = "infinite"
+		}
+		fb.TextShadow(20, 56, gold+" gold", e.Hex(0xf8d860), e.Hex(0x140e14), 1)
 	}
-	fb.TextShadow(20, 56, gold+" gold", e.Hex(0xf8d860), e.Hex(0x140e14), 1)
-	v := w.ValorOf(p)
-	fb.TextShadow(100, 56, fmt.Sprintf("%c Valor %.0f", e.GlyphStar, v), e.Hex(0xffe070), e.Hex(0x140e14), 1)
+	if hp.valor {
+		v := w.ValorOf(p)
+		fb.TextShadow(100, 56, fmt.Sprintf("%c Valor %.0f", e.GlyphStar, v), e.Hex(0xffe070), e.Hex(0x140e14), 1)
+	}
 	y := 74
 	// status effects
 	var st []string
@@ -225,7 +232,7 @@ func (g *Game) drawHUD(fb *Img) {
 	}
 	mx, my, mw, mh := g.drawClockPanel(fb)
 	// quest tracker (only quests you've accepted; the world doesn't revolve around you)
-	if q := w.quest("main"); q != nil && q.State == QActive {
+	if q := w.quest("main"); q != nil && q.State == QActive && hp.quests {
 		tx := mx - 4
 		ty := my + mh + 40
 		lines := e.Wrap(q.Title, 104)
@@ -295,6 +302,9 @@ func (g *Game) drawHUD(fb *Img) {
 	} else if id := pd.Hotbar[pd.HotSel]; id > 0 && Items[id] != nil && p.Inv.Count(id) > 0 {
 		it := Items[id]
 		s := it.Name
+		if pd.Treasured[id] != "" {
+			s += " · a keepsake" // (keepsakes.go)
+		}
 		switch {
 		case it.Weapon != nil:
 			s += fmt.Sprintf(" · %s · dmg %.0f", it.Weapon.Style, it.Weapon.Dmg)
@@ -395,6 +405,21 @@ func (g *Game) drawHUD(fb *Img) {
 
 // drawClockPanel: the clock, the date, the weather and the minimap (top
 // right), for everyone, a baby too.
+// hudParts: which of the grown-up HUD's pieces someone has.
+type hudParts struct{ gold, valor, mana, quests bool }
+
+// hudPieces: a child's HUD gains the grown-up pieces as they come to use
+// them (BIRTH §160): their coins once they're old enough to buy anything
+// (six), the quests they've taken on at eight, their valor at twelve, the
+// mana bar once a gift's been found in them; a grown life has it all.
+func (w *World) hudPieces(p *Actor) hudParts {
+	if p == nil || p.P == nil || !bornInWorld(p) || !w.isMinor(p) {
+		return hudParts{true, true, true, true}
+	}
+	age := w.ageYears(p) / growScale(p)
+	return hudParts{gold: age >= 6, valor: age >= 12, mana: p.P.MagicKnown, quests: age >= 8}
+}
+
 func (g *Game) drawClockPanel(fb *Img) (int, int, int, int) {
 	w := g.W
 	p := w.Player
@@ -572,8 +597,8 @@ func (g *Game) drawOverlays(fb *Img, m *Map, vx, vy, zoom float64) {
 		}
 		if a.BubbleT > 0 && a.Bubble != "" && !talking && !a.Sleeping && dist(a.X, a.Y, p.X, p.Y) < 16*TS {
 			text := a.Bubble
-			if a.NPC != nil && w.infantPlayer() {
-				text = w.babyHears(text) // as a baby hears it (infant_play.go)
+			if a.NPC != nil {
+				text = w.heardBy(a, text) // in their tongue, as you hear it (languages_realm.go)
 			}
 			g.drawBubble(fb, sx, sy-4, text, math.Min(1, a.BubbleT*3))
 		}

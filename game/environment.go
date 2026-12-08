@@ -489,14 +489,14 @@ func (w *World) woodshedBuilt() bool  { return w.workDone("woodshed") }
 func (w *World) floodBankBuilt() bool { return w.workDone("floodbank") }
 
 func cisternBuild(w *World, m *Map, tx, ty int) *Object {
-	o := w.put(m, OWell, tx, ty, 2, 1, single(PaintCistern(), 26, 44))
+	o := w.put(m, OWell, tx, ty, 2, 1, cisternArt())
 	o.Name = "Rain cistern"
 	o.addSpot(0, 14, DirUp, SpUse)
 	return o
 }
 
 func woodshedBuild(w *World, m *Map, tx, ty int) *Object {
-	o := w.put(m, OProp, tx, ty, 2, 1, single(PaintWoodshed(), 26, 40))
+	o := w.put(m, OProp, tx, ty, 2, 1, woodshedArt())
 	o.Name = "Village woodshed"
 	o.addSpot(0, 14, DirUp, SpUse)
 	return o
@@ -526,7 +526,7 @@ func floodBankBuild(w *World, m *Map, _, _ int) *Object {
 		if !rim {
 			continue
 		}
-		o := w.put(m, OProp, x, y, 0, 0, single(PaintFloodBank(), 12, 10))
+		o := w.put(m, OProp, x, y, 0, 0, floodBankArt())
 		o.Name = "Flood bank"
 		o.Flat = true
 		n++

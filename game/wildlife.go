@@ -87,7 +87,11 @@ type Wildlife struct {
 	fromX, fromY      float64
 	duckGone, hogHome bool
 	hogHomeT          float64
-	below             *Map // the map above the burrow it's down (wildfear.go)
+	below             *Map    // the map above the burrow it's down (wildfear.go)
+	lying             bool    // bedded down at its resting hours (wildrest.go)
+	food              *Object // food put down it's going to, or eating (wildfeed.go)
+	winter            bool    // in its winter coat (FIXES §68)
+	foodLook, eatT    float64
 }
 
 // airLift: how high above the ground a creature is just now.
@@ -245,6 +249,7 @@ func (w *World) updateWildlife(dt float64) {
 		if a.Wild == nil || a.Removed {
 			continue
 		}
+		a.Wild.winter = w.Season() == 3 // the winter coat, grown in for the cold months
 		if a.Wild.Under {
 			// down the burrow: up again when it's time and it's quiet above
 			w.underground(a, dt)
@@ -287,6 +292,13 @@ func (w *World) updateWildlife(dt float64) {
 			}
 			wl.fleeT = 2.5
 			wl.from = th
+		}
+		if wl.fleeT <= 0 && wl.lying && w.wildResting(a) && wl.Mood != wsCurious {
+			// bedded down, it watches from where it lies, head up, and
+			// stays down unless something comes near enough to put it up
+			w.wildMood(a, dt)
+			a.Moving = false
+			continue
 		}
 		if wl.fleeT <= 0 && w.wildMood(a, dt) {
 			continue // watching, or creeping closer to see
@@ -334,6 +346,14 @@ func (w *World) updateWildlife(dt float64) {
 				a.Dir = dirFromVec(wl.HomeX-a.X, wl.HomeY-a.Y)
 				continue
 			}
+		}
+		// food put down near it (wildfeed.go)
+		if w.wildFeedTick(a, sp, dt) {
+			continue
+		}
+		// a deer's or a boar's resting hours: to its lying-up place, and down
+		if (wl.Kind == WildDeer || wl.Kind == WildBoar) && w.wildRestTick(a, sp, dt) {
+			continue
 		}
 		// amble and graze
 		if wl.think <= 0 {
@@ -500,6 +520,8 @@ func wildFrame(a *Actor) *Img {
 	pose := 0
 	switch {
 	case wl.Mood < 0: // (the plain frame the pose is made from)
+	case wildLying(a) && dn == "left":
+		pose = 4 // lying down (wildrest.go)
 	case wl.Kind == WildHedgehog && wl.fleeT > 0:
 	case wl.Mood == wsAlert && !a.Moving:
 		pose = 1
@@ -508,7 +530,7 @@ func wildFrame(a *Actor) *Img {
 	case wl.Kind == WildDeer && a.Moving && wl.fleeT > 0:
 		pose = 3
 	}
-	if pose != 0 && dn != "left" && pose != 3 {
+	if pose != 0 && dn != "left" && pose != 3 && pose != 4 {
 		pose = 0 // (seen head-on or from behind, the head's already up)
 	}
 	if pose != 0 {
@@ -525,6 +547,9 @@ func wildFrame(a *Actor) *Img {
 		return img
 	}
 	key := fmt.Sprintf("%s/%s/%d/%v", sp.Noun, dn, f, flip)
+	if wl.winter {
+		key += "/winter"
+	}
 	if img, ok := wildCache[key]; ok {
 		return img
 	}
@@ -535,6 +560,9 @@ func wildFrame(a *Actor) *Img {
 	var img *Img
 	if spr != nil {
 		c := sp.Coat
+		if wl.winter {
+			c = winterCoat(wl.Kind, c)
+		}
 		pal := pxlPalette{'1': e.Hex(c[0]), '2': e.Hex(c[1]), '3': e.Hex(c[2]), '4': e.Hex(c[3]), 'c': e.Hex(c[4]), 'C': e.Hex(c[5]), 'b': e.Hex(c[6]),
 			'e': e.Hex(0x1c1626), 'n': e.Hex(0x2a2228), 'p': e.Hex(0xe08a8a),
 			'g': e.Hex(0x2a7a4a), 'y': e.Hex(0xe8c030), 'w': e.Hex(0xf4f4f0)} // a mallard's head, beak and collar

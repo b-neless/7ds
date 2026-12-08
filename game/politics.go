@@ -842,7 +842,7 @@ func (w *World) placeStakes(pl *Plot) {
 		if w.objAtTile(m, c[0], c[1]) != nil {
 			continue
 		}
-		o := w.put(m, OProp, c[0], c[1], 0, 0, single(PaintStake(), 3, 14))
+		o := w.put(m, OProp, c[0], c[1], 0, 0, markerStakeArt())
 		o.Name = "Boundary stake"
 	}
 }

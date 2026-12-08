@@ -814,9 +814,13 @@ func (w *World) arrive(j *Journey) string {
 	if p.P.Visited == nil {
 		p.P.Visited = map[string]int{}
 	}
+	first := w.firstSightOf(p, j.To) // (before it's counted: isolation.go)
 	p.P.Visited[j.To]++
 	if s := w.Realm.S(j.To); s != nil {
 		s.Known = true
+	}
+	if first != "" {
+		defer w.Message("A first sight", first)
 	}
 	w.ChronicleKind(HPlayer, 1, fmt.Sprintf("%s travelled to %s.", p.Name, j.To), p.ID)
 	if w.isMinor(p) {

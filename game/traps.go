@@ -71,18 +71,7 @@ func snareImg(caught bool) *Art {
 		i = 1
 	}
 	if snareArt[i] == nil {
-		m := e.NewImage(14, 10)
-		m.FillRect(6, 2, 2, 7, e.Hex(0x8a5a32))
-		for a := 0.0; a < 6.28; a += 0.25 {
-			m.Set(7+int(math.Cos(a)*5), 6+int(math.Sin(a)*2), e.Hex(0xb8c0c8))
-		}
-		if caught {
-			m.FillEllipse(2, 3, 10, 6, e.Hex(0x8a7258))
-			m.FillEllipse(3, 4, 6, 3, e.Hex(0xb09878))
-			m.FillRect(10, 1, 2, 3, e.Hex(0x8a7258))
-		}
-		m.Outline(cOutline)
-		snareArt[i] = single(m, 7, 9)
+		snareArt[i] = nativeArt(3, 4, paintSnareN(caught)) // (propsart2.go)
 	}
 	return snareArt[i]
 }
@@ -93,23 +82,7 @@ func hiveImg(full bool) *Art {
 		i = 1
 	}
 	if hiveArt[i] == nil {
-		m := e.NewImage(22, 30)
-		wood := e.Hex(0x8a5a32)
-		m.FillRect(3, 22, 16, 3, wood)
-		m.FillRect(4, 25, 2, 5, wood)
-		m.FillRect(16, 25, 2, 5, wood)
-		straw := e.Hex(0xd8b060)
-		m.FillEllipse(3, 3, 16, 20, straw)
-		for y := 6; y < 22; y += 3 {
-			m.HLine(4, 17, y, e.Hex(0xa8803a))
-		}
-		m.FillRect(9, 17, 4, 3, e.Hex(0x2a2018))
-		if full {
-			m.FillEllipse(14, 14, 5, 4, e.Hex(0xf0c040))
-			m.Set(15, 15, e.Hex(0xfff0a0))
-		}
-		m.Outline(cOutline)
-		hiveArt[i] = single(m, 11, 29)
+		hiveArt[i] = nativeArt(5, 14, paintHiveN(full)) // (propsart2.go)
 	}
 	return hiveArt[i]
 }

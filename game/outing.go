@@ -23,7 +23,8 @@ type Outing struct {
 	Kind          string
 	Day           int
 	Hour          float64
-	X, Y          float64 // where, on the valley map
+	X, Y          float64 // where, on the valley map (or the map named below)
+	Map           string  `json:",omitempty"` // a place out in the realm's own map ("" the valley's)
 	Stage         int     // 0 planned, 1 going, 2 there, 3 coming home, 4 done, -1 off
 	Until         float64 // absolute minute the time there ends
 	Lent          bool    // a rod lent to the child
@@ -39,6 +40,20 @@ var outingWords = map[string][2]string{
 	"grandparents": {"We're going to see your grandparents. Best behaviour!", "visited the grandparents with"},
 	"tourney":      {"There's a tournament today! Let's go and watch.", "watched the tournament with"},
 	"archive":      {"We're going to see Mira at the Archive. She'll know what that was.", "was taken to Mira at the Archive by"},
+	"walk":         {"Let's go for a walk. Come on!", "went for a walk round the town with"},
+	"temple":       {"We'll go and sit in the temple a while. Quietly, now.", "went to the temple with"},
+	"scholar":      {"We're going to see someone who knows about such things. Best behaviour.", "was taken to a scholar who knows the threads by"},
+}
+
+// outingMap: the map an outing is on: the valley's, or the place out in the
+// realm the family lives in.
+func (w *World) outingMap(o *Outing) *Map {
+	if o != nil && o.Map != "" {
+		if m := w.Maps[o.Map]; m != nil {
+			return m
+		}
+	}
+	return w.Over
 }
 
 // outingPlan, each morning: on a rest day, a parent may decide on one.
@@ -48,7 +63,11 @@ func (w *World) outingPlan() {
 		return
 	}
 	if mo := w.actorByID(p.P.Parents[0]); mo != nil && regionOf(mo) != "" {
-		return // the valley's days out (its river, its market, its Archive): a family out in the realm has its own place's days instead
+		if w.scholarVisit(p) {
+			return // a parent who saw something odd wants it looked at by someone of their own place who'd know
+		}
+		w.regionOutingPlan(p) // the valley's days out (its river, its Archive) aren't theirs: their own place's are
+		return
 	}
 	if w.archiveVisit(p) {
 		return // a parent who saw something odd wants it looked at, any day
@@ -174,7 +193,7 @@ func (w *World) outingTick() {
 	d := dist(par.X, par.Y, child.X, child.Y)
 	switch o.Stage {
 	case 0:
-		if w.Hour() < o.Hour || par.Sleeping || par.Map != w.Over && par.Map != child.Map {
+		if w.Hour() < o.Hour || par.Sleeping || par.Map != w.outingMap(o) && par.Map != child.Map {
 			return
 		}
 		o.Stage = 1
@@ -210,7 +229,10 @@ func (w *World) outingTick() {
 			hx, hy := par.NPC.Home.DoorTile(0)
 			tx, ty = tileCenter(hx, hy+1)
 		}
-		if dist(par.X, par.Y, tx, ty) < 1.5*TS && par.Map == w.Over {
+		if dist(par.X, par.Y, tx, ty) < 1.5*TS && par.Map == w.outingMap(o) {
+			if par.Riding != nil {
+				w.downWithChild(par, child) // there: down, and the child lifted down
+			}
 			if o.Stage == 1 {
 				o.Stage = 2
 				o.Until = w.absMinute() + 50 + w.Rng.Float()*40
@@ -242,7 +264,14 @@ func (w *World) outingTick() {
 }
 
 func (w *World) outingWalk(par, child *Actor, x, y float64) {
-	act := newAct(ActSocial, "outing: walking", goTo(w.Over, x, y))
+	if h := w.outingMount(par, child, x, y); h != nil {
+		w.outingRide(par, child, h, x, y) // a good way: on the family's mount (ride_family.go)
+		return
+	}
+	if par.Riding != nil {
+		w.downWithChild(par, child) // not fit to go on: down, and walk
+	}
+	act := newAct(ActSocial, "outing: walking", goTo(w.outingMap(w.Outing), x, y))
 	act.Interruptible = false
 	w.SetActivity(par, act)
 }
@@ -287,22 +316,28 @@ func (w *World) outingThere(par, child *Actor) {
 			}
 			return true
 		}))
-	case "archive":
+	case "archive", "scholar":
 		mira := w.actorByID(o.Who)
-		if mira != nil && mira.NPC != nil && dist(mira.X, mira.Y, child.X, child.Y) < 12*TS && !mira.Sleeping {
+		if mira != nil && mira.NPC != nil && mira.Map == child.Map && dist(mira.X, mira.Y, child.X, child.Y) < 12*TS && !mira.Sleeping {
 			msg := w.assessMagic(mira, child)
 			mira.Say(msg, 6)
 			if child == w.Player {
-				w.Toast("Mira: "+msg, 0xd0d8ff)
+				w.Toast(firstName(mira.Name)+": "+msg, 0xd0d8ff)
 			}
 			child.P.SignSeenBy = 0
 			if child.P.MagicKnown {
 				w.magicAmbition(par, child)
 			}
+		} else if mira != nil && mira.NPC != nil && mira.NPC.Pron == "he" {
+			par.Say("He's not in. Another day.", 3)
 		} else {
 			par.Say("She's not here. Another day.", 3)
 		}
-		act = newAct(ActSocial, "outing: at the Archive", use(AnIdle, HNone, 15, nil))
+		label := "outing: at the Archive"
+		if o.Kind == "scholar" {
+			label = "outing: with the scholar"
+		}
+		act = newAct(ActSocial, label, use(AnIdle, HNone, 15, nil))
 	case "grandparents":
 		g := w.actorByID(o.Who)
 		if g != nil && g.NPC != nil && !g.NPC.Dead && dist(g.X, g.Y, child.X, child.Y) < 10*TS {
@@ -316,6 +351,15 @@ func (w *World) outingThere(par, child *Actor) {
 		act = newAct(ActSocial, "outing: visiting", use(AnIdle, HNone, 30, nil))
 	case "market":
 		act = newAct(ActSocial, "outing: at the market", use(AnIdle, HNone, 20, func(w *World, a *Actor) bool {
+			if lp := w.livePlace(regionOf(a)); lp != nil {
+				// something small from the place's own stalls, paid for
+				if price := Items[IApple].Price; a.Coins > 4*price && w.Rng.Chance(0.5) {
+					a.Coins -= price
+					child.Inv.Add(IApple, 1)
+					a.Say("Here, an apple for you.", 3)
+				}
+				return true
+			}
 			// something small from a stall, paid for
 			if b := w.BuildingByKind(BStore); b != nil && a.Coins > 20 && b.Stock[IApple] > 0 && w.Rng.Chance(0.5) {
 				b.Stock[IApple]--
@@ -369,6 +413,9 @@ func (w *World) endOuting(par *Actor, done bool) {
 	if par != nil && par.NPC != nil && par.NPC.Act != nil && len(par.NPC.Act.Label) > 7 && par.NPC.Act.Label[:7] == "outing:" {
 		par.NPC.Act = nil
 	}
+	if par != nil && child != nil && par.Riding != nil && par.NPC != nil {
+		w.downWithChild(par, child) // (ride_family.go)
+	}
 	if o.Lent && par != nil && child != nil {
 		w.takeBackRod(par, child)
 	}
@@ -392,7 +439,7 @@ func (w *World) endOuting(par *Actor, done bool) {
 	switch o.Kind {
 	case "fishing":
 		w.hobby("fishing", 1)
-	case "meadow":
+	case "meadow", "walk":
 		w.hobby("garden", 0.4)
 	case "tourney":
 		w.hobby("fighting", 0.6)
@@ -417,4 +464,169 @@ func (w *World) archiveVisit(p *Actor) bool {
 	o.X, o.Y = tileCenter(dx, dy+1)
 	w.Outing = o
 	return true
+}
+
+// regionOutingPlan: a family living out in the realm has its own place's
+// days out, on a rest day now and then: round its market's stalls, a walk
+// through its streets and out to open ground, a while in its chapel or
+// temple, or to a grandparent's house there (who's a real person to the
+// child from then on) (BIRTH §107; WORLD BIRTH §16). On the road, at a camp or in the
+// wild there are none: the day's walking is the day.
+func (w *World) regionOutingPlan(p *Actor) {
+	if !w.IsRestDay() {
+		return
+	}
+	age := w.ageYears(p) / growScale(p)
+	if age < 0.3 || age > 12 || !w.Rng.Chance(0.4) {
+		return
+	}
+	lp := w.familyPlace(p)
+	if lp == nil || w.Realm.S(lp.Name) == nil {
+		return
+	}
+	m := w.liveMap(lp)
+	if m == nil || w.livePlaceOf(p.Map) != lp {
+		return
+	}
+	var par *Actor
+	for _, id := range p.P.Parents {
+		if a := w.actorByID(id); a != nil && a.NPC != nil && !a.NPC.Dead && !a.Removed && a.NPC.Home != nil && a.NPC.Region == lp.Name {
+			par = a
+			break
+		}
+	}
+	if par == nil || par.NPC.Home.Map != m {
+		return
+	}
+	hx, hy := par.NPC.Home.DoorTile(0)
+	kinds := []string{"walk"}
+	stall := w.foodStall(m)
+	if stall != nil {
+		kinds = append(kinds, "market")
+	}
+	var temple *Building
+	for _, b := range m.Facades {
+		if b.Kind == BChapel && (len(b.Name) > 7 && (b.Name[:7] == "Chapel " || b.Name[:7] == "Temple ")) {
+			temple = b
+		}
+	}
+	if temple != nil && age >= 2 {
+		kinds = append(kinds, "temple")
+	}
+	// a grandparent of the place with a house of their own
+	var gran *Folk
+	ix := w.folkIdx()
+	for _, id := range p.P.Parents {
+		if pf := ix.byID[id]; pf != nil {
+			for _, gid := range pf.Parents {
+				if g := ix.byID[gid]; g != nil && g.Died == 0 && g.At == lp.Name && g.To == "" && g.House != par.NPC.House && (g.Lodging == "house" || g.Lodging == "rooms") && gran == nil {
+					gran = g
+				}
+			}
+		}
+	}
+	if gran != nil {
+		kinds = append(kinds, "grandparents")
+	}
+	o := &Outing{Parent: par.ID, Child: p.ID, Kind: kinds[w.Rng.Intn(len(kinds))], Day: w.dayIndex(), Hour: 9.5 + w.Rng.Float()*1.5, Map: m.ID}
+	switch o.Kind {
+	case "grandparents":
+		// they're real people to the child from now (liveneighbours.go)
+		if !gran.Live {
+			w.meetHousehold(lp, gran.House)
+		}
+		g := w.actorByID(gran.ID)
+		if g == nil || g.NPC == nil || g.NPC.Home == nil || g.NPC.Home.Map != m {
+			return
+		}
+		gx, gy := g.NPC.Home.DoorTile(0)
+		o.X, o.Y = tileCenter(gx, gy+1)
+		o.Who = g.ID
+	case "market":
+		o.X, o.Y = tileCenter(stall.TX, stall.TY+2)
+	case "temple":
+		dx, dy := facadeDoor(temple)
+		o.X, o.Y = tileCenter(dx, dy)
+	case "walk":
+		// open ground a good way from the door, off the streets
+		var best [2]int
+		bd := -1
+		for k := 0; k < 80; k++ {
+			x, y := hx+w.Rng.Intn(41)-20, hy+w.Rng.Intn(25)-12
+			if !m.In(x, y) || !m.Walkable(x, y) || m.BldAt(x, y) >= 0 || m.facAt != nil && m.facAt[y*m.W+x] >= 0 || w.objAtTile(m, x, y) != nil {
+				continue
+			}
+			if t := m.At(x, y); t == TCobble || t == TDirt {
+				continue
+			}
+			if d := abs(x-hx) + abs(y-hy); d > bd && d <= 22 {
+				best, bd = [2]int{x, y}, d
+			}
+		}
+		if bd < 6 {
+			return
+		}
+		o.X, o.Y = tileCenter(best[0], best[1])
+	}
+	w.Outing = o
+}
+
+// scholarVisit: out in the realm, a parent who saw a sign of a gift takes
+// the child to someone of their own place who knows the threads: one of its
+// scholars with the old learning (not every scholar has it, and not every
+// place has such a scholar: then there's nobody to ask). They're made a
+// real person if they weren't, and visited at home in the evening, after
+// their day's work (WORLD BIRTH §18: what a place has to teach of magic is
+// its own).
+func (w *World) scholarVisit(p *Actor) bool {
+	if p.P.SignSeenBy == 0 || p.P.MagicKnown || w.IsRestDay() || p.P.Codex[fmt.Sprintf("assess:%d", w.dayIndex()/DaysPerSeason)] {
+		return false
+	}
+	s := w.actorByID(p.P.SignSeenBy)
+	if s == nil || s.NPC == nil || s.NPC.Dead || s.NPC.Home == nil {
+		return false
+	}
+	lp := w.livePlace(regionOf(s))
+	if lp == nil || w.Realm.S(lp.Name) == nil {
+		return false
+	}
+	m := w.liveMap(lp)
+	if m == nil || s.NPC.Home.Map != m {
+		return false
+	}
+	sch := w.knowingScholar(lp)
+	if sch == nil {
+		return false
+	}
+	if !sch.Live {
+		w.meetHousehold(lp, sch.House)
+	}
+	a := w.actorByID(sch.ID)
+	if a == nil || a.NPC == nil || a.NPC.Home == nil || a.NPC.Home.Map != m {
+		return false
+	}
+	dx, dy := a.NPC.Home.DoorTile(0)
+	o := &Outing{Parent: s.ID, Child: p.ID, Kind: "scholar", Day: w.dayIndex(), Hour: 18.5, Who: a.ID, Map: m.ID}
+	o.X, o.Y = tileCenter(dx, dy+1)
+	w.Outing = o
+	return true
+}
+
+// knowingScholar: a grown scholar of a place, housed, who has the old
+// learning of the threads (about a third of them; the same ones always).
+func (w *World) knowingScholar(lp *LivePlace) *Folk {
+	var best *Folk
+	day := w.dayIndex()
+	for _, f := range w.folkIdx().living(lp.Name) {
+		if f.Work != "scholar" || f.To != "" || w.folkAge(f, day) < adultAge(f.Race)+4 || f.Lodging != "house" && f.Lodging != "rooms" {
+			continue
+		}
+		if !threadsLearned(f.ID) {
+			continue
+		}
+		if best == nil || f.ID < best.ID {
+			best = f
+		}
+	}
+	return best
 }

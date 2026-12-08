@@ -70,6 +70,11 @@ func (w *World) pregnancies() []Pregnancy {
 			if s := w.Realm.S(f.Ret); s != nil {
 				pg.Kingdom = s.Kingdom
 			}
+		} else if onTheSea(f.At) {
+			pg.Kind, pg.Lodging = "sea", "ship" // aboard ship, at sea (ships.go)
+			if s := w.Realm.S(f.To); s != nil {
+				pg.Kingdom = s.Kingdom
+			}
 		} else if f.To != "" {
 			pg.Kind, pg.Lodging = "road", "road" // on the road between places
 			if s := w.Realm.S(f.To); s != nil {
@@ -218,8 +223,10 @@ func (w *World) deliverAbroad(f *Folk) *Actor {
 			a.NPC.Act, a.Path = nil, nil
 		}
 	}
-	// the mother lying in: on her bed, or her bedroll
-	if bed := n.Bed; bed != nil {
+	// where she is when it comes (birth_away.go): at her stall or the
+	// market, visiting her kin, or at home lying in, on her bed or bedroll
+	away := w.labourAway(lp, mother, f, hour)
+	if bed := n.Bed; bed != nil && away == "" {
 		w.SitOn(mother, bed, max(0, n.BedSpot))
 	}
 	mother.Sleeping = false
@@ -246,7 +253,12 @@ func (w *World) deliverAbroad(f *Folk) *Actor {
 		return nil
 	}
 	w.LyingIn = setDayFor(w.LyingIn, mother.ID, w.dayIndex()+lyingInDays)
-	w.Realm.Births = append(w.Realm.Births, &BirthRecord{Day: w.dayIndex(), Child: baby.ID, Mother: mother.ID, Place: place, Lodging: h.Lodging, Settled: w.Realm.S(place) != nil, Kingdom: lp.Facts.S.Kingdom})
+	lodging := h.Lodging
+	if away != "" {
+		lodging = away
+		w.bornAway(mother, father, away)
+	}
+	w.Realm.Births = append(w.Realm.Births, &BirthRecord{Day: w.dayIndex(), Child: baby.ID, Mother: mother.ID, Place: place, Lodging: lodging, Settled: w.Realm.S(place) != nil, Kingdom: lp.Facts.S.Kingdom})
 	return w.bindNewborn(baby, mother)
 }
 

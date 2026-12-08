@@ -237,8 +237,8 @@ func (w *World) bestiaryRows() ([]string, []int) {
 			if w.Eco != nil && w.Eco.BeastStatus(si) == "Extinct" {
 				label += " (extinct)"
 			}
-		} else if w.Eco != nil && w.Eco.BeastStatus(si) == "Extinct" {
-			label = "??? (extinct)"
+		} else if w.Eco != nil && w.Eco.BeastStatus(si) == "Extinct" && !(bornInWorld(w.Player) && w.isMinor(w.Player)) {
+			label = "??? (extinct)" // (a grown-up's heard of what's gone; a child knows only what they've seen: BIRTH §99)
 		}
 		rows = append(rows, label)
 		idx = append(idx, si)
