@@ -353,7 +353,7 @@ func (w *World) makeUpBed(host *Actor, g *GuestStay) {
 // layGuestBed: the pallet itself.
 func (w *World) layGuestBed(m *Map, g *GuestStay) *Object {
 	o := &Object{Kind: OBedroll, Map: m, X: g.X, Y: g.Y + 8, TX: int(g.X) / TS, TY: int(g.Y) / TS, Bld: -1, Var: guestBedVar}
-	o.Art = single(PaintBedroll(), 14, 9)
+	o.Art = bedrollArt()
 	o.Flat = true
 	o.Name = "Your bed for the night"
 	o.addSpot(0, -8, DirDown, SpSleep)

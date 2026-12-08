@@ -35,19 +35,6 @@ func paintParkSignIcon(m *Img, id ItemID) bool {
 	return true
 }
 
-func PaintParkSign() *Img {
-	m := e.NewImage(20, 30)
-	m.FillRect(9, 10, 3, 20, e.Hex(0x6a4a2a))
-	m.FillRect(1, 2, 19, 11, e.Hex(0xc8a860))
-	m.FillRect(2, 3, 17, 9, e.Hex(0xd8bc78))
-	m.FillEllipse(4, 5, 5, 4, e.Hex(0x8a7a68)) // a painted rabbit
-	m.Set(5, 4, e.Hex(0x8a7a68))
-	m.HLine(10, 17, 6, e.Hex(0x3a5a2a))
-	m.HLine(10, 15, 9, e.Hex(0x3a5a2a))
-	m.Outline(cOutline)
-	return m
-}
-
 // Park: the animals on show, and what people think of them.
 type Park struct {
 	SignX, SignY int
@@ -137,7 +124,7 @@ func (w *World) setParkSign(o *Object) {
 		w.Park = &Park{Rating: 0.5}
 	}
 	w.Park.SignX, w.Park.SignY = o.TX, o.TY
-	o.Art = single(PaintParkSign(), 10, 29)
+	o.Art = nativeArt(5, 15, paintParkSignN())
 }
 
 // planParkVisit: an hour at the park.

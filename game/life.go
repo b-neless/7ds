@@ -657,6 +657,13 @@ func (w *World) Birth(mother, father *Actor) *Actor {
 		sur = surnames[w.Rng.Intn(len(surnames))]
 	}
 	name := w.freeName(func() string { return givenNames[w.Rng.Intn(len(givenNames))] + " " + sur })
+	if r := mother.NPC.Region; r != "" {
+		k := ""
+		if lp := w.livePlace(r); lp != nil {
+			k = lp.Facts.S.Kingdom
+		}
+		name = w.freeName(func() string { return w.cultureName(k, w.Rng) + " " + sur }) // their kingdom's kind of name
+	}
 	spec := PersonSpec{Name: name, Look: l, Role: RoleChild, Home: mother.NPC.Home, Born: w.dayIndex(), Surname: sur, Region: mother.NPC.Region}
 	if spec.Home == nil {
 		spec.Map, spec.X, spec.Y = mother.Map, mother.X, mother.Y+8 // no roof: born where she is
@@ -821,13 +828,14 @@ func (w *World) SpawnPerson(s PersonSpec) *Actor {
 // addGrave marks a death with a headstone in the chapel yard.
 func (w *World) addGrave(a *Actor) {
 	if regionOf(a) != "" {
-		return // buried where they lived, out in the realm (not in the valley's yard)
+		w.buryAbroad(a) // buried where they lived, out in the realm (liveburial.go)
+		return
 	}
 	m := w.Over
 	for i := 0; i < 40; i++ {
 		x, y := 76+i%6, 7+i/6
 		if m.Walkable(x, y) && m.BldAt(x, y) < 0 && m.At(x, y) == TPlateau {
-			g := w.put(m, OGrave, x, y, 1, 1, single(PaintGrave(uint32(a.ID)), 9, 21))
+			g := w.put(m, OGrave, x, y, 1, 1, graveArt(uint32(a.ID)))
 			g.Name = a.Name
 			return
 		}

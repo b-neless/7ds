@@ -40,11 +40,12 @@ import (
 
 // LivePlace: a place out in the realm someone's life is lived in.
 type LivePlace struct {
-	Name  string
-	Facts *TownFacts // what it's laid out from, as it stood when first lived in
-	Day   int        // the day it was first lived in
-	Homes []*LiveHome
-	Rooms []*LiveRoom `json:",omitempty"` // the insides people go into (workplaces, the inn, the fields)
+	Name   string
+	Facts  *TownFacts // what it's laid out from, as it stood when first lived in
+	Day    int        // the day it was first lived in
+	Homes  []*LiveHome
+	Rooms  []*LiveRoom  `json:",omitempty"` // the insides people go into (workplaces, the inn, the fields)
+	Graves []*LiveGrave `json:",omitempty"` // its dead, where they lie (liveburial.go)
 }
 
 // LiveHome: a household's home in a live place.
@@ -63,6 +64,7 @@ type LiveHome struct {
 	Means  int    `json:",omitempty"` // 0 poor, 1 getting by, 2 comfortable
 	Family string `json:",omitempty"` // their family name
 	Food   int    `json:",omitempty"` // bread they set out on the road with (liveroad.go)
+	Facade bool   `json:",omitempty"` // a house of the street's own, theirs since you met them (liveneighbours.go)
 }
 
 // LiveRoom: somewhere in a live place that people go into but nobody
@@ -133,7 +135,8 @@ func (w *World) activate(place string, house int) (*LivePlace, *LiveHome) {
 	s := w.Realm.S(place)
 	fd := w.founding(place)
 	road := s == nil && onTheRoad(place)
-	if s == nil && !road && (fd == nil || fd.Fate != "") || s != nil && s.Home {
+	wild := s == nil && wildCamp(place)
+	if s == nil && !road && !wild && (fd == nil || fd.Fate != "") || s != nil && s.Home {
 		return nil, nil
 	}
 	lp := w.livePlace(place)
@@ -149,6 +152,12 @@ func (w *World) activate(place string, house int) (*LivePlace, *LiveHome) {
 				return nil, nil
 			}
 			lp.Facts = w.roadFacts(place, hh[0]) // on the road (liveroad.go)
+		case wild:
+			hh := w.folkHousehold(place, house)
+			if len(hh) == 0 {
+				return nil, nil
+			}
+			lp.Facts = w.wildFacts(place, hh[0]) // explorers' camp in the wild (liveexplore.go)
 		default:
 			lp.Facts = w.campFacts(fd) // a founding's camp (livecamp.go)
 		}
@@ -166,11 +175,17 @@ func (w *World) activate(place string, house int) (*LivePlace, *LiveHome) {
 	lp.Homes = append(lp.Homes, h)
 	if fresh {
 		w.Live = append(w.Live, lp)
-	} else {
-		w.dropLive(lp) // laid out again with the new home in it
 	}
-	w.raisePlace(lp)
+	if m := w.liveMap(lp); m != nil {
+		w.addLiveHome(lp, m, h) // into the place as it stands: never laid out again with people in it
+	} else {
+		w.raisePlace(lp)
+	}
 	w.promoteHousehold(lp, h, hh)
+	w.householdAnimals(lp, h, hh) // (liveanimals.go)
+	if fresh {
+		w.placeStrays(lp)
+	}
 	return lp, h
 }
 
@@ -181,6 +196,14 @@ func (w *World) newLiveHome(lp *LivePlace, hh []*Folk) *LiveHome {
 	switch {
 	case lp.Facts.S.Kind == "camp":
 		h.Lodging = "camp" // their tent in the founding's camp
+	case lp.Facts.S.Kind == "wild":
+		h.Lodging = "camp" // their tent at the camp
+		days := 1
+		if hh[0].Arr > day {
+			days = hh[0].Arr - day + 1
+		}
+		days += w.roadDays(lp.Name, hh[0].Ret)
+		h.Food = 2 * len(hh) * days // what they brought out
 	case lp.Facts.S.Kind == "road":
 		h.Lodging = "road" // their cart and bedrolls by the road
 		days := 1
@@ -243,6 +266,9 @@ func (w *World) newLiveHome(lp *LivePlace, hh []*Folk) *LiveHome {
 	// a family expecting, or with a baby, has readied a cradle if they
 	// could: a wooden one made, or a rush basket
 	h.Cradle = (expecting || little) && (h.Means > 0 || hash01(fmt.Sprintf("basket:%d", h.House)) < 0.6)
+	if lp.Facts != nil && w.cultureOf(lp.Facts.S.Kingdom).CoSleep {
+		h.Cradle = false // there a baby sleeps in with its mother (culture.go)
+	}
 	h.Family = sur
 	switch h.Lodging {
 	case "house":
@@ -250,8 +276,11 @@ func (w *World) newLiveHome(lp *LivePlace, hh []*Folk) *LiveHome {
 	case "rooms":
 		h.Name = "The " + sur + "s' rooms"
 	}
-	if h.Name != "" && w.buildingNamed(h.Name) != nil {
-		h.Name += ", " + lp.Name
+	if base := h.Name; base != "" && w.buildingNamed(h.Name) != nil {
+		h.Name = base + ", " + lp.Name
+		for i := 2; w.buildingNamed(h.Name) != nil; i++ {
+			h.Name = fmt.Sprintf("%s (%d), %s", base, i, lp.Name) // two households of one name in a place
+		}
 	}
 	return h
 }
@@ -267,16 +296,24 @@ func (w *World) raisePlace(lp *LivePlace) *Map {
 	switch lp.Facts.S.Kind {
 	case "camp":
 		m = w.layCamp(lp.Facts, liveID(lp.Name), lp.Homes)
-	case "road":
+	case "road", "wild":
 		m = w.layRoad(lp.Facts, liveID(lp.Name), lp.Homes)
 	default:
 		m = w.layTown(lp.Facts, liveID(lp.Name), false, lp.Homes)
+		for _, h := range lp.Homes {
+			if h.Facade && w.intoFacade(m, h) == nil {
+				h.Lodging, h.Name, h.Facade = "none", "", false // (their street's changed past knowing)
+			}
+		}
 	}
 	for _, h := range lp.Homes {
 		w.furnishLiveHome(lp, m, h)
 	}
 	for _, lr := range lp.Rooms {
 		w.raiseRoom(lp, m, lr)
+	}
+	for _, g := range lp.Graves {
+		w.layGrave(m, g)
 	}
 	BakeGround(m)
 	return m
@@ -313,8 +350,8 @@ func (w *World) dropLive(lp *LivePlace) {
 // out first, where they stood when first laid out).
 func (tl *townLay) homes(hs []*LiveHome) {
 	for _, h := range hs {
-		if h.Lodging != "house" && h.Lodging != "rooms" {
-			continue
+		if h.Lodging != "house" && h.Lodging != "rooms" || h.Facade {
+			continue // (a neighbour's house is one of the street's own: liveneighbours.go)
 		}
 		bw, bh := 8, 7
 		if h.Lodging == "rooms" {
@@ -369,7 +406,7 @@ func (w *World) furnishLiveHome(lp *LivePlace, m *Map, h *LiveHome) {
 	st := w.put(m, OStove, x1, y0, 1, 1, single(PaintStove(0), 18, 46))
 	st.Light, st.LightC, st.Steam = 45, 0xff8a30, true
 	st.useBelow()
-	w.container(m, OPantry, x1-1, y0, PaintBarrel(false), map[ItemID]int{IBread: 1 + h.Means, ICabbage: h.Means})
+	w.container(m, OPantry, x1-1, y0, PaintBarrel(false), map[ItemID]int{w.stapleOf(lp): 1 + h.Means, ICabbage: h.Means})
 	// beds from the other side along the back wall, then down the sides;
 	// the way in, and the floor before the hearth, stay clear
 	free := func(x, y int, wd int) bool {
@@ -452,7 +489,7 @@ func (w *World) pitchThings(lp *LivePlace, m *Map, h *LiveHome) {
 		if !m.In(x, y) {
 			continue
 		}
-		o := w.put(m, OBedroll, x, y, 0, 0, single(PaintBedroll(), 14, 9))
+		o := w.put(m, OBedroll, x, y, 0, 0, bedrollArt())
 		o.Name = "Bedroll"
 		o.Var = h.House
 		o.addSpot(0, -2, DirDown, SpSleep)
@@ -508,7 +545,7 @@ func (w *World) pitchObjs(m *Map, house int, k ObjKind) []*Object {
 // tradeWage: a day's pay for a trade (before the place's wealth).
 func tradeWage(work string) float64 {
 	return map[string]float64{"farmer": 14, "herder": 12, "woodcutter": 14, "fisher": 14, "smith": 22, "labourer": 13,
-		"craftsman": 18, "merchant": 24, "servant": 11, "carter": 16, "scholar": 20}[work]
+		"craftsman": 18, "merchant": 24, "servant": 11, "carter": 16, "scholar": 20, "adventurer": 16}[work]
 }
 
 // tradeRole: how a trade lives its day (its hours).
@@ -516,8 +553,8 @@ func tradeRole(work string) Role {
 	switch work {
 	case "farmer", "herder", "labourer":
 		return RoleFarmer
-	case "woodcutter":
-		return RoleWoodcutter
+	case "woodcutter", "adventurer":
+		return RoleWoodcutter // (out beyond the walls all day)
 	case "fisher":
 		return RoleFisher
 	case "smith", "craftsman", "carter":
@@ -680,8 +717,12 @@ func (w *World) liveDay() {
 	if len(w.Live) == 0 {
 		return
 	}
-	w.campStoreDay() // the founding camps' common stores (livecamp.go)
-	w.roadArrivals() // households on the road whose days are up (liveroad.go)
+	w.campStoreDay()     // the founding camps' common stores (livecamp.go)
+	w.roadArrivals()     // households on the road whose days are up (liveroad.go)
+	w.liveExploreDay()   // and explorers setting out (liveexplore.go)
+	w.playmatesDay()     // and a child getting to know the street's children (liveneighbours.go)
+	w.liveCourtshipDay() // and weddings (liveromance.go)
+	w.regionFlocksDay()  // and households keeping their flocks to what their yards feed (liveanimals.go)
 	ix := w.folkIdx()
 	day := w.dayIndex()
 	for _, a := range w.Actors {

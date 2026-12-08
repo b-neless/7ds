@@ -46,14 +46,14 @@ var workDefs = []workDef{
 	{"well", "A well for the east lane", "the east-lane well", "The east lane carries every drop from the square. A well of its own would save a lot of backs.",
 		map[ItemID]int{IStone: 16, IWood: 4, IRope: 1}, [][2]int{{86, 47}},
 		func(w *World, m *Map, tx, ty int) *Object {
-			wl := w.put(m, OWell, tx, ty, 2, 1, single(PaintWell(), 26, 60))
+			wl := w.put(m, OWell, tx, ty, 2, 1, wellArt())
 			wl.addSpot(0, 14, DirUp, SpUse)
 			return wl
 		}, false, nil},
 	{"shrine", "A wayside shrine", "the wayside shrine", "Travellers on the north road ask for somewhere to stop and say a word for a safe journey.",
 		map[ItemID]int{IStone: 12, ICrystal: 1, IFlowers: 3}, [][2]int{{52, 17}},
 		func(w *World, m *Map, tx, ty int) *Object {
-			o := w.put(m, OShrine, tx, ty, 1, 1, single(PaintShrine(), 12, 40))
+			o := w.put(m, OShrine, tx, ty, 1, 1, shrineArt())
 			o.Light, o.LightC, o.Lit = 40, 0xffd080, true
 			return o
 		}, false, nil},
@@ -347,22 +347,6 @@ func (w *World) rebuildWorks() {
 			d.Build(w, w.Over, p[0], p[1])
 		}
 	}
-}
-
-// PaintShrine: a little stone shrine with a lamp in its niche.
-func PaintShrine() *Img {
-	m := e.NewImage(24, 42)
-	st := e.Hex(0xa49c90)
-	shadedRect(m, 3, 12, 18, 28, st)
-	m.FillRect(1, 8, 22, 5, e.Shade(st, 0.85))
-	m.FillRect(5, 4, 14, 5, e.Shade(st, 0.95))
-	m.FillRect(9, 0, 6, 5, e.Shade(st, 0.9))
-	m.FillRect(8, 17, 8, 11, e.Hex(0x2a2430))
-	m.FillEllipse(10, 21, 4, 5, e.Hex(0xffd070))
-	m.Set(11, 20, e.Hex(0xfff4c0))
-	m.FillRect(2, 38, 20, 3, e.Shade(st, 0.7))
-	m.Outline(cOutline)
-	return m
 }
 
 // PrayAtShrine: a word for a safe road, once a day.

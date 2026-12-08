@@ -278,6 +278,9 @@ func (g *Game) drawHUD(fb *Img) {
 			if id == pd.Weapon || (Items[id].Slot != SlotNone && pd.Equip[Items[id].Slot] == id) {
 				fb.FillRect(x+2, yy+sw-3, sw-4, 1, e.Hex(0x80e0ff))
 			}
+			if wr := pd.wearOf(id); wr > 0 && Items[id].Weapon != nil {
+				drawCondition(fb, x+3, yy+sw-6, sw-6, wr) // a tool's wear (wear.go)
+			}
 		}
 		k := itoa((i + 1) % 10)
 		fb.Text(x+2, yy+1, k, e.Hex(0x8a6040), 1)
@@ -295,6 +298,9 @@ func (g *Game) drawHUD(fb *Img) {
 		switch {
 		case it.Weapon != nil:
 			s += fmt.Sprintf(" · %s · dmg %.0f", it.Weapon.Style, it.Weapon.Dmg)
+			if wr := pd.wearOf(id); wr > 0 {
+				s += " · " + conditionWord(wr)
+			}
 		case it.Slot != SlotNone:
 			s += fmt.Sprintf(" · %s · armour %.0f · press %s to wear", SlotNames[it.Slot], it.Armour, keyOf(hotActions[pd.HotSel]))
 		case it.Food > 0 || it.Drink > 0 || it.Heal > 0:
@@ -727,6 +733,23 @@ func interiorMiniColour(m *Map, tx, ty int, ground uint32) uint32 {
 		return e.Hex(0x3a2c24)
 	}
 	return ground
+}
+
+// drawCondition: a tool's condition as a little bar under its icon: full
+// and green when sound, shorter and turning amber, then red, as it wears.
+func drawCondition(fb *Img, x, y, w int, wear float64) {
+	left := int(math.Round(float64(w) * (1 - math.Min(1, wear))))
+	col := e.Hex(0x6ac04a)
+	switch {
+	case wear >= 0.85:
+		col = e.Hex(0xd84a3a)
+	case wear >= 0.5:
+		col = e.Hex(0xe0a83a)
+	}
+	fb.FillRect(x, y, w, 2, e.Hex(0x2a1e14))
+	if left > 0 {
+		fb.FillRect(x, y, left, 1, col)
+	}
 }
 
 // hotbarWood: the wooden bar the hotbar's slots sit in.

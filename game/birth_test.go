@@ -1072,7 +1072,7 @@ func TestAskingAndAmbitions(t *testing.T) {
 // afternoon she's at her work; she looks; if she finds a gift, a parent
 // who cares about schooling may set their heart on it.
 func TestParentsActOnASign(t *testing.T) {
-	g := bornGame(t, 777)
+	g := bornInValley(t, 777) // (Mira and her Archive are the valley's)
 	w := g.W
 	p := w.Player
 	if p.CarriedBy != nil {

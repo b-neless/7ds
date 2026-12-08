@@ -73,11 +73,11 @@ func (w *World) layCamp(f *TownFacts, id string, homes []*LiveHome) *Map {
 	for x := 0; x < cx-8; x++ {
 		m.Fill(x, cy+1, 1, 2, TDirt)
 	}
-	sign := w.put(m, OProp, 2, cy, 0, 0, single(PaintSign(), 12, 30))
+	sign := w.put(m, OProp, 2, cy, 0, 0, signArt())
 	sign.Name, sign.Town = "The road back to "+f.From, "gate"
 	m.townSpawn = [2]float64{float64(3*TS + TS/2), float64((cy+1)*TS + TS/2)}
 	// the fire in the middle, with logs to sit on
-	fire := w.put(m, OCampfire, cx, cy, 1, 1, &Art{Frames: []*Img{PaintCampfire(0), PaintCampfire(1), PaintCampfire(2), PaintCampfire(3)}, OX: 15, OY: 26})
+	fire := w.put(m, OCampfire, cx, cy, 1, 1, campfireArt())
 	fire.AnimRate, fire.Light, fire.LightC, fire.Lit = 8, 110, 0xff8a30, true
 	fire.Name = "The camp fire"
 	fire.addSpot(0, 18, DirUp, SpSit).addSpot(-24, 0, DirRight, SpSit).addSpot(24, 0, DirLeft, SpSit)
@@ -90,21 +90,23 @@ func (w *World) layCamp(f *TownFacts, id string, homes []*LiveHome) *Map {
 		pile.Name = "Timber and tools"
 	}
 	if f.Stage >= 3 {
-		wl := w.put(m, OProp, cx+6, cy+3, 2, 1, single(PaintWell(), 26, 60))
+		wl := w.put(m, OProp, cx+6, cy+3, 2, 1, wellArt())
 		wl.Name, wl.Town = "The new well", "well"
 		for y := cy + 7; y < cy+10 && y < H-1; y++ {
 			m.Fill(cx-4, y, 9, 1, TFarm)
 		}
 	}
 	// the tents: the households living as themselves first, round the fire
-	ring := func(i, n int) (int, int) {
-		a := float64(i)/float64(max(n, 1))*2*math.Pi + 0.4
-		return cx + int(math.Round(math.Cos(a)*8)), cy + int(math.Round(math.Sin(a)*4.5))
+	ring := func(i, n int) (int, int) { return campRing(cx, cy, i, n) }
+	n := f.Tents // (the same tents each time it's laid out, whoever's come since)
+	if n == 0 {
+		n = max(len(homes)+3, min(10, f.S.Pop/familySize))
+		f.Tents = n
 	}
-	n := max(len(homes)+3, min(10, f.S.Pop/familySize))
+	n = max(n, len(homes))
 	for i := 0; i < n; i++ {
 		tx, ty := ring(i, n)
-		t := w.put(m, OTent, tx, ty, 0, 0, single(paintTent(), 30, 46))
+		t := w.put(m, OTent, tx, ty, 0, 0, tentArt())
 		t.Name = "A tent"
 		if i < len(homes) {
 			h := homes[i]
@@ -132,6 +134,12 @@ func (w *World) layCamp(f *TownFacts, id string, homes []*LiveHome) *Map {
 	}
 	_ = e.Hex
 	return m
+}
+
+// campRing: where a camp's tent i of n stands, round the fire at cx, cy.
+func campRing(cx, cy, i, n int) (int, int) {
+	a := float64(i)/float64(max(n, 1))*2*math.Pi + 0.4
+	return cx + int(math.Round(math.Cos(a)*8)), cy + int(math.Round(math.Sin(a)*4.5))
 }
 
 // lastNameOf: a home's family name (from its building's name, or its people).

@@ -135,6 +135,19 @@ func (w *World) runVigil(t *Tourney) {
 			why = "went in, chilled to the bone"
 			a.Say(pickAmb(w, "That's me. I can't feel my feet.", "I'm going in. Good luck to you.", "Enough. A fire, and soup."), 3)
 			a.NPC.Act = nil // off to get warm
+		case a.NPC != nil && (!onCommon(a) || w.shelterWarmth(a) > 0.5):
+			// called away (a fire in the village, a fright) or their body had
+			// the last word before their nerve did: either way they didn't
+			// see it out, and aren't placed for how warm they got after
+			why = "went in"
+			if act := a.NPC.Act; act != nil {
+				switch act.Label {
+				case "fighting a fire":
+					why = "went to fight the fire"
+				case "fleeing to safety":
+					why = "ran from the fire"
+				}
+			}
 		}
 		if why != "" {
 			vs.left[m.A], vs.why[m.A] = w.Clock, why
@@ -165,7 +178,11 @@ func (w *World) endVigil(t *Tourney) {
 				continue
 			}
 			m.Score, m.How = math.Min(49, mins/8), "marked"
-			m.What = fmt.Sprintf("went in after %d hours", int(mins/60))
+			what := vs.why[m.A]
+			if what == "went in, chilled to the bone" {
+				what = "went in"
+			}
+			m.What = fmt.Sprintf("%s after %d hours", what, int(mins/60))
 			continue
 		}
 		// saw midnight: placed by how well they've borne it

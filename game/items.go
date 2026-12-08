@@ -333,6 +333,12 @@ const (
 	ISpinTop
 	IToyBall
 	IToyCart
+	IFlatbread // staples.go: each country's everyday food
+	IOatcakes
+	ISmokedFish
+	IEelStew
+	IPlantainCake
+	IRootBake
 	NumItems
 )
 
@@ -472,6 +478,8 @@ func paintIcon(id ItemID) *Img {
 		paintCradleKitIcon(m) // cradle.go
 	case IRagDoll, ISpinTop, IToyBall, IToyCart:
 		paintToyIcon(m, id) // family_time.go
+	case IFlatbread, IOatcakes, ISmokedFish, IEelStew, IPlantainCake, IRootBake:
+		paintStapleIcon(m, id) // staples.go
 	case IBread:
 		m.FillEllipse(1, 5, 14, 9, e.Hex(0xc8883a))
 		m.FillEllipse(3, 5, 10, 4, e.Hex(0xe0a858))

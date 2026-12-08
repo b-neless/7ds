@@ -101,6 +101,7 @@ func resetWorldCaches() {
 	halfCache = map[*Img]*Img{}
 	backWallCache = map[*Building]*Img{}
 	appleOverlays = map[*Art]*Img{}
+	cultureCache = map[string]*Culture{}
 	resetInventionGlobals()
 }
 
@@ -452,7 +453,7 @@ func (w *World) furnishTavern(m *Map, b *Building, up *Map, upb *Building) {
 		k.useBelow()
 	}
 	w.put(m, OShelf, 58, 28, 1, 1, single(PaintShelf(0, 3), 17, 57))
-	stage := w.put(m, ORug, 52, 28, 0, 0, single(PaintRug(0x8a2a3a, 60, 40), 30, 38))
+	stage := w.put(m, ORug, 52, 28, 0, 0, rugArt(0x8a2a3a, 60, 40))
 	stage.Flat = true
 	stage.X += 16
 	st := w.put(m, OStage, 53, 28, 0, 0, nil)
@@ -473,10 +474,10 @@ func (w *World) furnishTavern(m *Map, b *Building, up *Map, upb *Building) {
 	stove.useBelow()
 	w.wallLamp(m, 54, 28)
 	w.wallLamp(m, 49, 33)
-	pl := w.put(m, OPlant, 49, 30, 0, 0, single(PaintPlant(), 9, 25))
+	pl := w.put(m, OPlant, 49, 30, 0, 0, nativeArt(5, 13, paintPlantN()))
 	_ = pl
 	// stairs to the rooms upstairs
-	sobj := w.put(m, OStairs, 49, 28, 1, 0, single(PaintStairsUp(), 17, 54))
+	sobj := w.put(m, OStairs, 49, 28, 1, 0, nativeArt(8, 27, paintStairsUpN()))
 	sobj.TW = 0
 	sobj.SortDY = -30
 	m.Portals = append(m.Portals, &Portal{From: m, TX: 49, TY: 28, To: up, ToX: 6, ToY: 7, Dir: DirUp, Name: "Upstairs"})
@@ -496,10 +497,10 @@ func (w *World) furnishTavern(m *Map, b *Building, up *Map, upb *Building) {
 	w.put(up, OWardrobe, 11, 6, 1, 1, single(PaintWardrobe(), 17, 59))
 	w.wallLamp(up, 3, 6)
 	w.wallLamp(up, 9, 6)
-	rug := w.put(up, ORug, 5, 6, 0, 0, single(PaintRug(0x3c5a8a, 90, 36), 45, 34))
+	rug := w.put(up, ORug, 5, 6, 0, 0, rugArt(0x3c5a8a, 90, 36))
 	rug.Flat = true
 	rug.X += 16
-	ds := w.put(up, OStairs, 6, 8, 1, 0, single(PaintStairsDown(), 17, 33))
+	ds := w.put(up, OStairs, 6, 8, 1, 0, nativeArt(8, 16, paintStairsDownN()))
 	ds.TW = 0
 	ds.Flat = true
 	up.Portals = append(up.Portals, &Portal{From: up, TX: 6, TY: 8, To: m, ToX: 49, ToY: 29, Dir: DirDown, Name: "Taproom"})
@@ -529,7 +530,7 @@ func (w *World) furnishForge(m *Map, b *Building) {
 	a.useBelow()
 	q := w.put(m, OQuench, 78, 32, 1, 1, single(PaintBarrel(true), 11, 27))
 	q.useBelow()
-	w.put(m, ORack, 79, 32, 1, 1, single(PaintWeaponRack(), 21, 45))
+	w.put(m, ORack, 79, 32, 1, 1, rackArt())
 	w.counter(m, OCounter, 77, 35, 3)
 	w.container(m, OCrate, 73, 35, PaintCrate(), map[ItemID]int{IIronIngot: 3, IIronOre: 4, IFirewood: 6})
 	b.Stock[ISword], b.StockTarget[ISword] = 2, 3
@@ -597,7 +598,7 @@ func (w *World) furnishWarden(m *Map, b *Building) {
 	d := w.put(m, ODesk, 87, 38, 2, 1, single(PaintDesk(), 26, 38))
 	d.Lit, d.Light, d.LightC = true, 60, 0xffd080
 	w.chair(m, 88, 39, DirUp, d)
-	w.put(m, ORack, 90, 38, 1, 1, single(PaintWeaponRack(), 21, 45))
+	w.put(m, ORack, 90, 38, 1, 1, rackArt())
 	w.bed(m, 92, 38, false, 0x3c6eb8)
 	w.bed(m, 94, 38, false, 0x3c6eb8)
 	w.bed(m, 94, 41, false, 0x2e3a4c)
@@ -644,7 +645,7 @@ func (w *World) furnishHouse(m *Map, b *Building, beds [][3]int, sx, sy, px, py,
 		w.chair(m, tx+1, ty, DirLeft, t)
 	}
 	w.wallLamp(m, b.X+1, b.Y+b.H-2)
-	r := w.put(m, ORug, tx, ty-1, 0, 0, single(PaintRug(blanket, 54, 30), 27, 28))
+	r := w.put(m, ORug, tx, ty-1, 0, 0, rugArt(blanket, 54, 30))
 	r.Flat = true
 	w.furnishMore(m, b)
 }
@@ -681,7 +682,7 @@ func (w *World) furnishMore(m *Map, b *Building) {
 	}
 	put := []func(tx, ty int){
 		func(tx, ty int) {
-			o := w.put(m, OWashstand, tx, ty, 1, 1, single(PaintWashstand(), 11, 33))
+			o := w.put(m, OWashstand, tx, ty, 1, 1, nativeArt(6, 17, paintWashstandN()))
 			o.useBelow()
 		},
 		func(tx, ty int) {
@@ -702,14 +703,14 @@ func (w *World) furnishMore(m *Map, b *Building) {
 // ---------------------------------------------------------------------------
 
 func (w *World) lamp(m *Map, tx, ty int) {
-	o := w.put(m, OLamp, tx, ty, 0, 0, &Art{Frames: []*Img{PaintLampPost(false), PaintLampPost(true)}, OX: 8, OY: 54})
+	o := w.put(m, OLamp, tx, ty, 0, 0, lampArt())
 	o.Light, o.LightC = 110, 0xffd080
 }
 
 func (w *World) decorateSquare(m *Map) {
-	well := w.put(m, OWell, 56, 41, 2, 1, single(PaintWell(), 26, 60))
+	well := w.put(m, OWell, 56, 41, 2, 1, wellArt())
 	well.addSpot(0, 14, DirUp, SpUse).addSpot(-20, 4, DirRight, SpUse)
-	nb := w.put(m, ONotice, 64, 40, 1, 1, single(PaintNoticeBoard(), 23, 48))
+	nb := w.put(m, ONotice, 64, 40, 1, 1, noticeArt())
 	nb.useBelow()
 	stalls := []struct {
 		x, y  int
@@ -718,7 +719,7 @@ func (w *World) decorateSquare(m *Map) {
 		name  string
 	}{{51, 49, 0xb83c3c, 0, "Produce stall"}, {68, 49, 0x3c9a5a, 1, "Herb stall"}, {55, 50, 0x3c6eb8, 4, "Fish stall"}, {64, 50, 0xd88a2a, 3, "Woodware stall"}}
 	for _, s := range stalls {
-		o := w.put(m, OStall, s.x, s.y, 2, 1, &Art{Frames: []*Img{PaintStall(s.col, s.goods, 0), PaintStall(s.col, s.goods, 1)}, OX: 38, OY: 64})
+		o := w.put(m, OStall, s.x, s.y, 2, 1, stallArt(s.col, s.goods))
 		o.Name = s.name
 		o.AnimRate = 0.7
 		o.addSpot(0, -40, DirDown, SpKeeper).addSpot(-10, 14, DirUp, SpCustomer).addSpot(14, 14, DirUp, SpCustomer)
@@ -739,7 +740,7 @@ func (w *World) decorateSquare(m *Map) {
 	}
 	w.put(m, OBarrel, 63, 50, 1, 1, single(PaintBarrel(false), 11, 27))
 	// (the handcart by the market is an actor now: see placeCart)
-	w.put(m, OSign, 63, 47, 0, 0, single(PaintSign(), 14, 41)).Name = "Signpost: ←Wend Bridge  →Kingsbridge  ↑Chapel"
+	w.put(m, OSign, 63, 47, 0, 0, signArt()).Name = "Signpost: ←Wend Bridge  →Kingsbridge  ↑Chapel"
 	// flower beds along the square
 	for i := 0; i < 10; i++ {
 		x := 48 + i*2 + (i/5)*4
@@ -752,7 +753,7 @@ func (w *World) decorateSquare(m *Map) {
 func (w *World) decorateYards(m *Map, forge, post, farm, wen, cabin, chapel *Building) {
 	// training yard
 	for _, x := range []int{84, 87, 90} {
-		d := w.put(m, ODummy, x, 49, 1, 1, single(PaintDummy(false), 14, 46))
+		d := w.put(m, ODummy, x, 49, 1, 1, dummyArt(false))
 		d.addSpot(0, 16, DirUp, SpUse)
 		d.HP = 1e9
 	}
@@ -789,7 +790,7 @@ func (w *World) decorateYards(m *Map, forge, post, farm, wen, cabin, chapel *Bui
 		w.put(m, OFence, x, 61, 1, 1, single(PaintFenceH(), 16, 25))
 	}
 	for _, p := range [][2]int{{33, 58}, {35, 58}} {
-		w.put(m, OHay, p[0], p[1], 1, 1, single(PaintHay(), 16, 23))
+		w.put(m, OHay, p[0], p[1], 1, 1, hayArt())
 	}
 	w.container(m, OCrate, 32, 59, PaintCrate(), map[ItemID]int{ICarrot: 6, ICabbage: 4, IWheat: 6})
 	// Elsie's herb garden behind the Ironvale house
@@ -860,14 +861,14 @@ func (w *World) decorateYards(m *Map, forge, post, farm, wen, cabin, chapel *Bui
 	// graveyard by the chapel
 	for i := 0; i < 8; i++ {
 		x, y := 77+(i%4)*2, 9+(i/4)*3
-		g := w.put(m, OGrave, x, y, 1, 1, single(PaintGrave(uint32(i)), 9, 21))
+		g := w.put(m, OGrave, x, y, 1, 1, graveArt(uint32(i)))
 		if i == 2 {
 			g.Name = "Grave of Harl Fairweather"
 			g.useBelow()
 		}
 	}
 	// campfire at the edge of the woods, used by travellers and Dorrin
-	cf := w.put(m, OCampfire, 40, 12, 1, 1, &Art{Frames: []*Img{PaintCampfire(0), PaintCampfire(1), PaintCampfire(2), PaintCampfire(3)}, OX: 15, OY: 26})
+	cf := w.put(m, OCampfire, 40, 12, 1, 1, campfireArt())
 	cf.AnimRate, cf.Light, cf.LightC, cf.Lit = 8, 110, 0xff8a30, true
 	cf.addSpot(0, 18, DirUp, SpSit).addSpot(-24, 0, DirRight, SpSit)
 	// wanderers' bench by the river
@@ -1099,7 +1100,7 @@ func (w *World) genMine(sd uint32) *Map {
 		m.Set(mw-1, y, TRock)
 	}
 	m.Set(6, 2, TCave)
-	ladder := w.put(m, OStairs, 6, 2, 0, 0, single(PaintStairsUp(), 17, 54))
+	ladder := w.put(m, OStairs, 6, 2, 0, 0, nativeArt(8, 27, paintStairsUpN()))
 	ladder.SortDY = -30
 	// ore veins and torches
 	ores := []struct {

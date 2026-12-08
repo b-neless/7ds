@@ -59,7 +59,7 @@ func (w *World) reshapeSquare(m *Map) {
 			w.RemoveObject(o)
 		}
 	}
-	f := w.put(m, OWell, 59, 41, 3, 2, single(PaintWell(), 26, 60))
+	f := w.put(m, OWell, 59, 41, 3, 2, wellArt())
 	f.Name = "Fountain"
 	f.addSpot(0, 14, DirUp, SpUse).addSpot(-58, -16, DirRight, SpUse).addSpot(58, -16, DirLeft, SpUse)
 	// garden corners: a tree, hedges and beds of flowers
@@ -121,7 +121,7 @@ func (w *World) reshapeSquare(m *Map) {
 	}
 	pot := func(x, y int) {
 		if m.Walkable(x, y) && w.objAtTile(m, x, y) == nil && !doorFront[[2]int{x, y}] && !doorFront[[2]int{x, y - 1}] && m.Walkable(x, y+1) {
-			o := w.put(m, OPlant, x, y, 1, 1, single(paintPlanter(uint32(x*3+y)), 9, 18))
+			o := w.put(m, OPlant, x, y, 1, 1, nativeArt(5, 10, paintPlanter(uint32(x*3+y))))
 			o.Name = "Planter"
 		}
 	}
@@ -144,28 +144,31 @@ func (w *World) reshapeSquare(m *Map) {
 	}
 }
 
-// paintPlanter: a wooden tub of flowers.
+// paintPlanter: a wooden tub of flowers, at the game's own scale: the
+// staved tub with its band, the leaves, the flowers in its seed's colours.
 func paintPlanter(seed uint32) *Img {
-	m := e.NewImage(18, 20)
-	m.FillRect(3, 11, 12, 8, e.Hex(0x8a5a34))
-	m.FillRect(3, 11, 12, 1, e.Hex(0xb07a48))
-	m.HLine(3, 14, 15, e.Hex(0x5a3a22))
-	m.VLine(8, 12, 18, e.Hex(0x6a4428))
-	for i := 0; i < 9; i++ {
-		x := 4 + int(e.Rnd01(int(seed), i, 7)*10)
-		y := 4 + int(e.Rnd01(int(seed), i, 8)*7)
-		m.FillCircle(x, y+2, 2, e.Hex(0x3a8a3a))
+	m := e.NewImage(10, 11)
+	wd := woodPlain
+	faceBox(m, 1, 6, 8, 4, wd)
+	m.HLine(1, 8, 6, wd[rLight])
+	m.HLine(1, 8, 8, ironRamp[rShade]) // its band
+	m.VLine(4, 7, 9, wd[rShade])
+	leaf := hueRamp(0x3a8a3a)
+	for i := 0; i < 6; i++ {
+		x := 1 + int(e.Rnd01(int(seed), i, 7)*7)
+		y := 2 + int(e.Rnd01(int(seed), i, 8)*3)
+		m.FillRect(x, y, 2, 2, leaf[rBase])
+		m.Set(x, y, leaf[rLight])
 	}
 	cols := []uint32{0xe05a7a, 0xf0d040, 0xf4f0f0, 0xa060e0}
-	for i := 0; i < 6; i++ {
-		x := 4 + int(e.Rnd01(int(seed), i, 9)*10)
-		y := 3 + int(e.Rnd01(int(seed), i, 10)*7)
-		c := e.Hex(cols[(int(seed)+i)%4])
-		m.Set(x, y, c)
-		m.Set(x+1, y, c)
-		m.Set(x, y+1, c)
-		m.Set(x+1, y+1, e.Lighten(c, 0.3))
+	for i := 0; i < 4; i++ {
+		x := 1 + int(e.Rnd01(int(seed), i, 9)*8)
+		y := 1 + int(e.Rnd01(int(seed), i, 10)*4)
+		c := hueRamp(cols[(int(seed)+i)%4])
+		m.Set(x, y, c[rBase])
+		m.Set(min(8, x+1), y, c[rLight])
 	}
-	chibiOutline(m)
+	outlineOpaque(m, wd[rOut])
+	floorShadow(m, 1, 8, 10)
 	return m
 }

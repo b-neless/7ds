@@ -46,7 +46,7 @@ func (w *World) placeAllotment(m *Map) {
 	w.Allotment = [4]int{best.X, best.Y, allotW, allotH}
 	sx, sy := best.X-1, best.Y
 	if m.Walkable(sx, sy) && !w.objAt(m, sx, sy) {
-		s := w.put(m, OSign, sx, sy, 1, 1, single(PaintSign(), 12, 30))
+		s := w.put(m, OSign, sx, sy, 1, 1, signArt())
 		s.Name = "Village allotment: sow what you like"
 	}
 }

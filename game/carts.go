@@ -208,7 +208,7 @@ func cartFrame(a *Actor) *Img {
 	if art := propOverride("prop_cart"); art != nil && len(art.Frames) > 0 {
 		img = art.Frames[0]
 	} else {
-		img = halfImg(PaintCart(), false)
+		img = paintCartN()
 	}
 	if flip {
 		img = img.FlippedX()

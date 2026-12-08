@@ -631,7 +631,7 @@ func (w *World) raise(r *Raised, fresh bool) *Building {
 	d := prefabByKey(r.Key)
 	m := w.Over
 	if d.Stall {
-		o := w.put(m, OStall, r.TX, r.TY, 2, 1, &Art{Frames: []*Img{PaintStall(0x8a6ab0, 1, 0), PaintStall(0x8a6ab0, 1, 1)}, OX: 38, OY: 64})
+		o := w.put(m, OStall, r.TX, r.TY, 2, 1, stallArt(0x8a6ab0, 1))
 		o.Name = r.Name
 		o.AnimRate = 0.7
 		o.raised = true
@@ -665,7 +665,7 @@ func (w *World) raise(r *Raised, fresh bool) *Building {
 	case "chest":
 		w.container(m, OChest, ix, iy, PaintChest(), map[ItemID]int{})
 	case "hay":
-		w.put(m, OHay, ix, iy, 1, 1, single(PaintHay(), 16, 23))
+		w.put(m, OHay, ix, iy, 1, 1, hayArt())
 	case "stool":
 		o := w.put(m, OStool, ix, iy, 0, 0, single(PaintStool(), 9, 22))
 		o.addSpot(0, 0, DirDown, SpSit)

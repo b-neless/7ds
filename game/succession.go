@@ -59,7 +59,7 @@ func (w *World) PlayerDies(cause string) {
 	for i := 0; i < 40; i++ {
 		x, y := 76+i%6, 7+i/6
 		if m.Walkable(x, y) && m.BldAt(x, y) < 0 && m.At(x, y) == TPlateau {
-			g := w.put(m, OGrave, x, y, 1, 1, single(PaintGrave(uint32(p.ID)), 9, 21))
+			g := w.put(m, OGrave, x, y, 1, 1, graveArt(uint32(p.ID)))
 			g.Name = p.Name
 			p.P.GraveTX, p.P.GraveTY = x, y
 			break
@@ -293,7 +293,7 @@ func (w *World) restoreAncestorGraves() {
 		if o := w.objAtTile(w.Over, an.TX, an.TY); o != nil && o.Kind == OGrave {
 			continue
 		}
-		g := w.put(w.Over, OGrave, an.TX, an.TY, 1, 1, single(PaintGrave(uint32(len(an.Name)*7)), 9, 21))
+		g := w.put(w.Over, OGrave, an.TX, an.TY, 1, 1, graveArt(uint32(len(an.Name)*7)))
 		g.Name = an.Name
 		if an.Worn {
 			g.Name = "A weathered stone"

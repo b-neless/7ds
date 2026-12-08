@@ -668,8 +668,19 @@ func TestSinSeesTheWorldsBirths(t *testing.T) {
 	g := bornGameWhere(t, 12345, func(w *World, p Pregnancy) bool { return placeOf(w, p) != nil })
 	w := g.W
 	out := sin(t, g, "births")
-	if !strings.Contains(out, "Pregnancies in the world now") || !strings.Contains(out, "by kingdom") || !strings.Contains(out, "Next due") {
+	if !strings.Contains(out, "Pregnancies in the world now") || !strings.Contains(out, "by kingdom") || !strings.Contains(out, "Next due") || !strings.Contains(out, "faring:") {
 		t.Fatalf("births: %s", out)
+	}
+	for _, p := range w.pregnancies() {
+		if p.Health == "" {
+			t.Fatal("a pregnancy with nothing said of how she's faring")
+		}
+		if f := w.folkIdx().byID[p.Mother]; f != nil && f.To != "" && !strings.Contains(p.Health, "on the road") && p.Lodging == "road" {
+			t.Fatal("a mother on the road said to be faring as if at home")
+		}
+	}
+	if out := sin(t, g, "world"); !strings.Contains(out, "Travelling now:") || !strings.Contains(out, "on the road,") {
+		t.Fatalf("world: %s", out)
 	}
 	if out := sin(t, g, "live"); !strings.Contains(out, w.livePlace(w.actorByID(w.Player.P.Parents[0]).NPC.Region).Name) {
 		t.Fatalf("live: %s", out)
@@ -822,6 +833,99 @@ func TestLessonsWhereThereAreAny(t *testing.T) {
 		}
 		if p.P.SchoolDay != w.dayIndex()+1 || !strings.HasPrefix(who, "the ") {
 			t.Fatalf("not at lessons with %s", who)
+		}
+	}
+}
+
+// Kingdoms have their own ways (WORLD BIRTH §18): how they build, dress,
+// name their children, greet a stranger and carry their babies, from the
+// country they grew in and how they're ruled; a town of one is unlike a
+// town of another.
+func TestKingdomsHaveTheirOwnWays(t *testing.T) {
+	var w *World
+	var g *Game
+	fams := map[string]*Kingdom{}
+	for _, seed := range []uint64{777, 12345, 99, 3} {
+		g = NewGame(DefaultSettings(), t.TempDir(), nil)
+		g.StartNew("Look", NewPlayerData(), seed)
+		w = g.W
+		w.worldCensus()
+		fams = map[string]*Kingdom{}
+		for _, k := range w.Realm.Kingdoms {
+			if !k.Fallen && w.Realm.S(k.Capital) != nil {
+				fams[w.cultureOf(k.Name).Family] = k
+			}
+		}
+		if len(fams) >= 3 {
+			break
+		}
+	}
+	if len(fams) < 3 {
+		t.Fatalf("only %d kinds of country among the kingdoms", len(fams))
+	}
+	seen := map[string]bool{}
+	for fam, k := range fams {
+		c := w.cultureOf(k.Name)
+		key := fmt.Sprint(c.Wall, c.Roof, c.Robes, c.Cloaks, c.Greet, c.Carry, c.Staple)
+		if seen[key] {
+			t.Fatalf("%s's ways are another's (%s)", k.Name, fam)
+		}
+		seen[key] = true
+		// its own food, eaten and bought there (staples.go)
+		if seen["food:"+Items[c.Staple].Name] || Items[c.Staple].Food <= 0 {
+			t.Fatalf("%s eats what another country eats (%s)", k.Name, Items[c.Staple].Name)
+		}
+		seen["food:"+Items[c.Staple].Name] = true
+		if lp := (&LivePlace{Name: k.Capital, Facts: w.townFacts(w.Realm.S(k.Capital))}); c.CoSleep {
+			if h := w.newLiveHome(lp, []*Folk{{ID: -5, House: -5, Fem: true, Born: w.dayIndex() - 30, Due: w.dayIndex() + 3, Lodging: "house"}}); h.Cradle {
+				t.Fatalf("%s readies a cradle where babies sleep in with their mothers", k.Name)
+			}
+		}
+		if lp := (&LivePlace{Name: k.Capital, Facts: w.townFacts(w.Realm.S(k.Capital))}); w.stapleOf(lp) != c.Staple || w.stapleprice(lp, c.Staple) < 2 {
+			t.Fatalf("%s's market doesn't sell its own food", k.Capital)
+		}
+		// its towns are built its way
+		s := w.Realm.S(k.Capital)
+		m := w.layTown(w.townFacts(s), "test:"+s.Name, true, nil)
+		houses, its := 0, 0
+		for _, b := range m.Facades {
+			if b.Kind == BHouse {
+				houses++
+				if b.Style.Wall == c.Wall && b.Style.Roof == c.Roof || s.Kind == "city" && b.Style.Wall == 1 {
+					its++ // (a city's better houses are stone, whatever its ways)
+				}
+			}
+		}
+		if houses == 0 || its < houses*3/4 {
+			t.Fatalf("%s: %d of %d houses built its way", s.Name, its, houses)
+		}
+		// its people dress and are named its way
+		for _, f := range w.folkIdx().living(s.Name) {
+			if w.folkAge(f, w.dayIndex()) < adultAge(f.Race)+1 {
+				continue
+			}
+			l := w.folkLook(f, w.dayIndex())
+			if c.Robes && l.Top != TopRobe {
+				t.Fatalf("%s of %s isn't in a robe", f.Name, s.Name)
+			}
+			hasCol := false
+			for _, col := range c.Dress {
+				hasCol = hasCol || l.C1 == col
+			}
+			if !hasCol {
+				t.Fatalf("%s of %s isn't in the kingdom's colours", f.Name, s.Name)
+			}
+			if snd, ok := nameSounds[fam]; ok && f.BornAt == s.Name {
+				first := strings.SplitN(f.Name, " ", 2)[0]
+				ok := false
+				for _, st := range snd[0] {
+					ok = ok || strings.HasPrefix(first, st)
+				}
+				if !ok {
+					t.Fatalf("%s, born in %s, hasn't a %s name", f.Name, s.Name, fam)
+				}
+			}
+			break
 		}
 	}
 }

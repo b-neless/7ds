@@ -195,7 +195,7 @@ func (w *World) MarryPlayer(npc *Actor) {
 			o.NPC.Knows[ev.ID] = true
 		}
 	}
-	w.ChronicleKind(HMarriage, 3, p.Name+" and "+npc.Name+" were married at the Chapel of the Dawn.", p.ID, npc.ID)
+	w.ChronicleKind(HMarriage, 3, p.Name+" and "+npc.Name+" were married "+w.weddingAt(regionOf(npc))+".", p.ID, npc.ID)
 	w.AddFame(4)
 	w.Toast("You and "+firstName(npc.Name)+" are married. Their home is yours now.", 0xffd0e0)
 }

@@ -13,7 +13,7 @@ func TestTheRealmIsPeople(t *testing.T) {
 	count := func() {
 		ix := w.folkIdx()
 		for _, s := range w.Realm.Settlements {
-			if !s.Home && !s.Abandoned && ix.live[s.Name]+ix.incoming[s.Name] != s.Pop {
+			if !s.Home && !s.Abandoned && ix.live[s.Name]+ix.incoming[s.Name]+w.explorersAway()[s.Name] != s.Pop {
 				t.Fatalf("%s counts %d but has %d people (and %d on the way)", s.Name, s.Pop, ix.live[s.Name], ix.incoming[s.Name])
 			}
 		}

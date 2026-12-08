@@ -116,48 +116,6 @@ func PaintHurdle() *Img {
 	return m
 }
 
-// PaintGate: a field gate, shut or open.
-func PaintGate(open bool) *Img {
-	m := e.NewImage(16, 24)
-	post := e.Hex(0x6a4a2a)
-	m.FillRect(0, 2, 2, 22, post)
-	if open {
-		m.FillRect(1, 8, 3, 14, e.Hex(0xa8844a)) // swung back against the post
-		m.Outline(cOutline)
-		return m
-	}
-	m.FillRect(14, 2, 2, 22, post)
-	for _, y := range []int{8, 13, 18} {
-		m.HLine(2, 13, y, e.Hex(0xa8844a))
-	}
-	m.Line(2, 18, 13, 8, e.Hex(0xa8844a))
-	m.Outline(cOutline)
-	return m
-}
-
-func PaintTrough(water, feed bool) *Img {
-	m := e.NewImage(26, 14)
-	m.FillRect(1, 4, 24, 9, e.Hex(0x8a6a3a))
-	m.FillRect(2, 4, 22, 2, e.Hex(0x5a3e24))
-	if water {
-		m.FillRect(2, 4, 11, 2, e.Hex(0x3a78b4))
-	}
-	if feed {
-		m.FillRect(13, 4, 11, 2, e.Hex(0xc8a860))
-	}
-	m.Outline(cOutline)
-	return m
-}
-
-func PaintHutch() *Img {
-	m := e.NewImage(22, 22)
-	m.FillRect(2, 8, 18, 13, e.Hex(0x9a7a4a))
-	m.FillRect(0, 4, 22, 5, e.Hex(0xc8a860))
-	m.FillRect(8, 12, 6, 9, e.Hex(0x1e140c))
-	m.Outline(cOutline)
-	return m
-}
-
 // makePenPiece: the object an outdoor kit becomes.
 func (w *World) makePenPiece(m *Map, id ItemID, tx, ty int) *Object {
 	var o *Object
@@ -169,31 +127,31 @@ func (w *World) makePenPiece(m *Map, id ItemID, tx, ty int) *Object {
 		o.Var = k.Var
 		o.Name = k.Name
 	case IGateKit:
-		o = w.put(m, OGate, tx, ty, 1, 1, single(PaintGate(false), 8, 23))
+		o = w.put(m, OGate, tx, ty, 1, 1, nativeArt(8, 13, paintGateN(false)))
 	case ITrough:
-		o = w.put(m, OTrough, tx, ty, 1, 1, single(PaintTrough(false, false), 13, 13))
+		o = w.put(m, OTrough, tx, ty, 1, 1, nativeArt(8, 9, paintTroughN(false, false)))
 		o.Items = map[ItemID]int{}
 	case IHutch:
-		o = w.put(m, OHutch, tx, ty, 1, 1, single(PaintHutch(), 11, 21))
+		o = w.put(m, OHutch, tx, ty, 1, 1, nativeArt(8, 17, paintHutchN()))
 	case IParkSign:
-		o = w.put(m, OParkSign, tx, ty, 1, 1, single(PaintParkSign(), 10, 29))
+		o = w.put(m, OParkSign, tx, ty, 1, 1, nativeArt(5, 15, paintParkSignN()))
 	case IFeedBin:
-		o = w.put(m, OFeedBin, tx, ty, 1, 1, single(PaintFeedBin(), 10, 19))
+		o = w.put(m, OFeedBin, tx, ty, 1, 1, nativeArt(6, 10, paintFeedBinN()))
 		o.Items = map[ItemID]int{}
 	case ITrainingPost:
-		o = w.put(m, OTrainingPost, tx, ty, 1, 1, single(PaintTrainingPost(), 8, 33))
+		o = w.put(m, OTrainingPost, tx, ty, 1, 1, nativeArt(5, 17, paintTrainingPostN()))
 	case INestBox:
-		o = w.put(m, ONestBox, tx, ty, 1, 1, single(PaintNestBox(), 6, 29))
+		o = w.put(m, ONestBox, tx, ty, 1, 1, nativeArt(4, 15, paintNestBoxN()))
 	case IBirdTable:
-		o = w.put(m, OBirdTable, tx, ty, 1, 1, single(PaintBirdTable(), 7, 29))
+		o = w.put(m, OBirdTable, tx, ty, 1, 1, nativeArt(4, 15, paintBirdTableN()))
 		o.Items = map[ItemID]int{}
 	case IHangingFeeder:
-		o = w.put(m, OHangingFeeder, tx, ty, 1, 1, single(PaintSeedFeeder(), 3, 31))
+		o = w.put(m, OHangingFeeder, tx, ty, 1, 1, nativeArt(2, 15, paintSeedFeederN()))
 		o.Items = map[ItemID]int{}
 	case IBirdBath:
-		o = w.put(m, OBirdBath, tx, ty, 1, 1, single(PaintBirdBath(), 8, 17))
+		o = w.put(m, OBirdBath, tx, ty, 1, 1, nativeArt(5, 10, paintBirdBathN()))
 	case IMewsKit:
-		o = w.put(m, OMews, tx, ty, 1, 1, single(PaintMews(), 17, 39))
+		o = w.put(m, OMews, tx, ty, 1, 1, nativeArt(12, 32, paintMewsN()))
 	case ILeanTo:
 		o = w.put(m, OLeanTo, tx, ty, 0, 0, single(PaintLeanTo(), 32, 48)) // you stand and sleep under it
 	default:
@@ -253,9 +211,9 @@ func (w *World) PlacePenPiece(a *Actor, id ItemID) string {
 func (w *World) refreshPenPiece(o *Object) {
 	switch o.Kind {
 	case OGate:
-		o.Art = single(PaintGate(o.Stage == 1), 8, 23)
+		o.Art = nativeArt(8, 13, paintGateN(o.Stage == 1))
 	case OTrough:
-		o.Art = single(PaintTrough(o.Stage > 0, len(o.Items) > 0), 13, 13)
+		o.Art = nativeArt(8, 9, paintTroughN(o.Stage > 0, len(o.Items) > 0))
 	case OFence:
 		if o.Var != fenceWorld && o.MaxHP > 0 && o.HP < o.MaxHP*0.3 {
 			img := PaintFenceKind(o.Var)

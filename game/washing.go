@@ -72,23 +72,6 @@ func (g *Game) HomeBath() string {
 	return ""
 }
 
-// PaintWashstand: a jug and basin on a little stand.
-func PaintWashstand() *Img {
-	m := e.NewImage(22, 34)
-	wood := e.Hex(0x8a5a32)
-	m.FillRect(3, 16, 3, 18, wood)
-	m.FillRect(16, 16, 3, 18, wood)
-	shadedRect(m, 1, 14, 20, 4, e.Hex(0xa87444))
-	m.FillRect(4, 26, 14, 2, wood) // a shelf with a towel
-	m.FillRect(5, 22, 10, 4, e.Hex(0xe8dcc0))
-	m.FillEllipse(1, 8, 20, 8, e.Hex(0xe8e0d0)) // the basin
-	m.FillEllipse(3, 9, 16, 4, e.Hex(0x7ab0d8))
-	m.FillEllipse(13, 0, 6, 10, e.Hex(0xd8d0c0)) // the jug
-	m.Set(12, 3, e.Hex(0xd8d0c0))
-	m.Outline(cOutline)
-	return m
-}
-
 // PaintBathtub: a copper tub on little feet.
 func PaintBathtub() *Img {
 	m := e.NewImage(46, 26)

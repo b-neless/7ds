@@ -1,6 +1,7 @@
 package game
 
 import (
+	"math"
 	"strings"
 	"testing"
 )
@@ -33,6 +34,7 @@ func TestMidwinterVigil(t *testing.T) {
 	}
 	x, y := vigilSpot(7)
 	var keen *Actor
+	peak := 0.0
 	for i := 0; i < 7*60 && tt.State < 2; i++ {
 		if w.vigil != nil {
 			w.Teleport(p, w.Over, x, y)
@@ -47,6 +49,9 @@ func TestMidwinterVigil(t *testing.T) {
 			}
 		}
 		runMinutes(w, 1)
+		if keen != nil && onCommon(keen) && w.vigil != nil && w.vigil.begun {
+			peak = math.Max(peak, keen.NPC.Chill) // (out there: not after, home by the fire)
+		}
 	}
 	if tt.State != 2 || tt.ChampName == "" {
 		t.Fatalf("no winner: %s", strings.Join(w.bracketLines(tt), "; "))
@@ -61,7 +66,7 @@ func TestMidwinterVigil(t *testing.T) {
 		if strings.Contains(m.What, "midnight") {
 			sawIt++
 		}
-		if strings.Contains(m.What, "went in") {
+		if strings.Contains(m.What, " after ") {
 			wentIn++
 		}
 	}
@@ -69,11 +74,11 @@ func TestMidwinterVigil(t *testing.T) {
 		t.Fatalf("you kept the vigil but weren't placed for it: %+v", you)
 	}
 	for _, m := range tt.Matches {
-		if strings.Contains(m.What, "went in") && m.Score >= you.Score {
+		if strings.Contains(m.What, " after ") && m.Score >= you.Score {
 			t.Fatal("someone who went in was placed above someone who saw midnight")
 		}
 	}
-	if keen != nil && keen.NPC.Chill == 0 {
+	if keen != nil && peak == 0 {
 		t.Fatal("a night on the common in midwinter, and not a chill")
 	}
 	_ = wentIn

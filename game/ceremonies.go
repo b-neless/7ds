@@ -90,6 +90,10 @@ func (w *World) scheduleWedding(a, b *Actor) {
 
 // scheduleFuneral: the next afternoon at three.
 func (w *World) scheduleFuneral(t *Actor) {
+	if t.NPC != nil && regionOf(t) != "" {
+		w.buryAbroad(t) // laid to rest in their own place out in the realm, not the valley's yard (liveburial.go)
+		return
+	}
 	if t.NPC == nil || t.Kind != KNPC || t.NPC.Extra && t.NPC.Home == nil {
 		return
 	}

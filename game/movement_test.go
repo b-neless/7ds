@@ -147,7 +147,7 @@ func TestBetterPropArt(t *testing.T) {
 	if dark > lit/4 {
 		t.Fatalf("ripe wheat is mostly dark: %d dark, %d lit", dark, lit)
 	}
-	if !framesDiffer(PaintCharcoalHeap(), PaintHay()) {
+	if !framesDiffer(PaintCharcoalHeap(), paintHayN()) {
 		t.Fatal("the charcoal heap is a hay bale")
 	}
 	w := newTestWorld(t)

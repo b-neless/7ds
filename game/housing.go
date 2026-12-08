@@ -123,7 +123,7 @@ func (w *World) makeFurniture(m *Map, id ItemID, tx, ty, dir int) *Object {
 	case IChestKit:
 		o = w.container(m, OChest, tx, ty, PaintChest(), map[ItemID]int{})
 	case IRugKit:
-		o = w.put(m, ORug, tx, ty, 0, 0, single(PaintRug(0xa83c3c, 40, 24), 20, 22))
+		o = w.put(m, ORug, tx, ty, 0, 0, rugArt(0xa83c3c, 40, 24))
 		o.Flat = true
 	case ILampKit:
 		o = w.put(m, OCandle, tx, ty, 0, 0, single(PaintCandle(), 6, 29))
@@ -147,7 +147,7 @@ func (w *World) makeFurniture(m *Map, id ItemID, tx, ty, dir int) *Object {
 		o = w.put(m, OBrewBarrel, tx, ty, 1, 1, vesselArt(OBrewBarrel, false))
 		o.useBelow()
 	case IWashstandKit:
-		o = w.put(m, OWashstand, tx, ty, 1, 1, single(PaintWashstand(), 11, 33))
+		o = w.put(m, OWashstand, tx, ty, 1, 1, nativeArt(6, 17, paintWashstandN()))
 		o.useBelow()
 	case IBathtubKit:
 		o = w.put(m, OBathtub, tx, ty, 1, 1, single(PaintBathtub(), 23, 24))
@@ -171,7 +171,7 @@ func (w *World) makeFurniture(m *Map, id ItemID, tx, ty, dir int) *Object {
 		o.Light, o.LightC, o.Steam = 45, 0xff8a30, true
 		o.useBelow()
 	default:
-		o = w.put(m, OPlant, tx, ty, 0, 0, single(PaintPlant(), 9, 26))
+		o = w.put(m, OPlant, tx, ty, 0, 0, nativeArt(5, 13, paintPlantN()))
 	}
 	o.Placed = true
 	o.Kit = id

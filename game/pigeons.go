@@ -4,8 +4,6 @@ import (
 	"fmt"
 	"math"
 	"strings"
-
-	e "github.com/b-neless/7ds/engine"
 )
 
 // The pigeon post. A homing pigeon flies only one way: home. So the
@@ -315,26 +313,6 @@ func (w *World) FeedLoft(a *Actor) string {
 	return ""
 }
 
-// PaintLoft: a raised dovecote on a post.
-func PaintLoft() *Img {
-	m := e.NewImage(30, 56)
-	wood, dark := e.Hex(0xb89a6a), e.Hex(0x6a5034)
-	m.FillRect(13, 26, 4, 30, dark)
-	m.FillRect(3, 10, 24, 18, wood)
-	for i := 0; i < 11; i++ {
-		m.HLine(15-i-1, 15+i, i, e.Hex(0x8a5a3a))
-	}
-	for _, x := range []int{6, 13, 20} {
-		m.FillRect(x, 14, 4, 5, e.Hex(0x2a1a10))
-		m.FillRect(x-1, 19, 6, 1, dark)
-	}
-	m.FillRect(3, 27, 24, 2, dark)
-	m.FillEllipse(8, 5, 5, 4, e.Hex(0xb8b8c8)) // a bird on the roof
-	m.Set(12, 6, e.Hex(0x4a4a5a))
-	m.Outline(cOutline)
-	return m
-}
-
 // placeLoft: by the Warden post.
 func (w *World) placeLoft() {
 	m := w.Over
@@ -348,7 +326,7 @@ func (w *World) placeLoft() {
 	for _, c := range [][2]int{{b.X + b.W + 1, b.Y + b.H - 2}, {b.X - 2, b.Y + b.H - 2}, {b.X + b.W + 1, b.Y + 2}, {b.X - 2, b.Y + 2}} {
 		x, y := c[0], c[1]
 		if m.In(x, y) && m.Walkable(x, y) && m.BldAt(x, y) < 0 && w.objAtTile(m, x, y) == nil && m.At(x, y) != TCobble && m.At(x, y) != TDirt {
-			o := w.put(m, OLoft, x, y, 1, 1, single(PaintLoft(), 15, 55))
+			o := w.put(m, OLoft, x, y, 1, 1, nativeArt(9, 44, paintLoftN()))
 			o.Name = "Pigeon loft"
 			o.useBelow()
 			return

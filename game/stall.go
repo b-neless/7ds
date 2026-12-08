@@ -172,13 +172,13 @@ func (w *World) refreshStallArt() {
 // PaintPlayerStall: the common stall's plum awning over a bare counter,
 // with up to five of the things you've laid out on it.
 func PaintPlayerStall(goods []ItemID, frame int) *Img {
-	m := PaintStall(0x7a5aa0, -1, frame)
+	m := paintStallN(0x7a5aa0, -1, frame) // at the game's own scale (furniture2.go)
 	for i, id := range goods {
 		if i >= 5 {
 			break
 		}
 		if ic := Items[id].Icon; ic != nil {
-			m.Draw(ic, 6+i*13, 27+(i%2))
+			m.Draw(halfImg(ic, false), 2+i*6, 11+(i%2))
 		}
 	}
 	return m

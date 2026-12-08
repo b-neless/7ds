@@ -141,21 +141,55 @@ func (w *World) furnArt(o *Object) *Art {
 			return nativeArt(im.W/2, im.H-2, im)
 		})
 	case OBench, OPew:
-		if o.TW < 2 {
-			return nil // a one-tile settle keeps its own picture
-		}
 		facing := benchFacing(o)
-		return furnCached(fmt.Sprint("bench", facing), func() *Art {
+		wpx := 32
+		if o.TW < 2 {
+			wpx = 16 // a one-tile settle
+		}
+		return furnCached(fmt.Sprint("bench", facing, wpx), func() *Art {
 			oy := 20
 			if !facing {
 				oy = 19
 			}
-			return nativeArt(16, oy, paintBenchN(true, facing, woodPlain))
+			return nativeArt(wpx/2, oy, paintBenchW(true, facing, woodPlain, wpx))
 		})
 	case OAltar:
 		return furnCached(fmt.Sprint("altar", o.Lit), func() *Art { return nativeArt(16, 27, paintAltarN(o.Lit)) })
 	case OAnvil:
 		return furnCached("anvil", func() *Art { return nativeArt(10, 16, paintAnvilN()) })
+	case OHutch:
+		return furnCached("hutch", func() *Art { return nativeArt(8, 17, paintHutchN()) })
+	case OTrough:
+		water, feed := o.Stage > 0, len(o.Items) > 0
+		return furnCached(fmt.Sprint("trough", water, feed), func() *Art { return nativeArt(8, 9, paintTroughN(water, feed)) })
+	case OFeedBin:
+		return furnCached("feedbin", func() *Art { return nativeArt(6, 10, paintFeedBinN()) })
+	case OTrainingPost:
+		return furnCached("trainingpost", func() *Art { return nativeArt(5, 17, paintTrainingPostN()) })
+	case ONestBox:
+		return furnCached("nestbox", func() *Art { return nativeArt(4, 15, paintNestBoxN()) })
+	case OBirdTable:
+		return furnCached("birdtable", func() *Art { return nativeArt(4, 15, paintBirdTableN()) })
+	case OHangingFeeder:
+		return furnCached("seedfeeder", func() *Art { return nativeArt(2, 15, paintSeedFeederN()) })
+	case OBirdBath:
+		return furnCached("birdbath", func() *Art { return nativeArt(5, 10, paintBirdBathN()) })
+	case OParkSign:
+		return furnCached("parksign", func() *Art { return nativeArt(5, 15, paintParkSignN()) })
+	case OFence:
+		rotten := o.Var != fenceWorld && o.MaxHP > 0 && o.HP < o.MaxHP*0.3
+		v := o.Var
+		return furnCached(fmt.Sprint("fence", v, rotten), func() *Art {
+			img := paintFenceN(v, rotten)
+			return nativeArt(img.W/2, img.H-2, img)
+		})
+	case OGate:
+		open := o.Stage == 1
+		return furnCached(fmt.Sprint("gate", open), func() *Art { return nativeArt(8, 13, paintGateN(open)) })
+	case OMews:
+		return furnCached("mews", func() *Art { return nativeArt(12, 32, paintMewsN()) })
+	case OLoft:
+		return furnCached("loft", func() *Art { return nativeArt(9, 44, paintLoftN()) })
 	case OFurnace:
 		lit := o.Lit || o.Light > 0
 		return furnCached(fmt.Sprint("furnace", lit), func() *Art {

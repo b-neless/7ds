@@ -419,13 +419,3 @@ func paintNestBoxIcon(m *Img, id ItemID) bool {
 	m.VLine(8, 12, 15, e.Hex(0x6a4a2a))
 	return true
 }
-
-func PaintNestBox() *Img {
-	m := e.NewImage(12, 30)
-	m.FillRect(5, 12, 2, 17, e.Hex(0x6a4a2a))
-	m.FillRect(1, 2, 10, 11, e.Hex(0x9a6a3a))
-	m.FillRect(0, 1, 12, 2, e.Hex(0x6a4a2a))
-	m.FillCircle(6, 7, 1, e.Hex(0x1a1008))
-	m.Outline(cOutline)
-	return m
-}

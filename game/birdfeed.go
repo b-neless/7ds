@@ -423,42 +423,6 @@ func (w *World) lbEat(b *LiveBird, f *lbFoodSpot) bool {
 // ---------------------------------------------------------------------
 // Painting
 
-func PaintBirdTable() *Img {
-	m := e.NewImage(14, 30)
-	m.FillRect(6, 10, 2, 19, e.Hex(0x6a4a2a))
-	m.FillRect(4, 26, 6, 3, e.Hex(0x5a3a1e))
-	m.FillRect(0, 7, 14, 3, e.Hex(0x9a6a3a))
-	m.FillRect(0, 6, 1, 1, e.Hex(0x9a6a3a))
-	m.FillRect(13, 6, 1, 1, e.Hex(0x9a6a3a))
-	m.FillRect(2, 1, 10, 2, e.Hex(0x7a5232))
-	m.FillRect(2, 3, 1, 4, e.Hex(0x7a5232))
-	m.FillRect(11, 3, 1, 4, e.Hex(0x7a5232))
-	m.Outline(cOutline)
-	return m
-}
-
-func PaintSeedFeeder() *Img {
-	m := e.NewImage(14, 32)
-	m.FillRect(2, 2, 2, 29, e.Hex(0x6a4a2a))
-	m.FillRect(2, 2, 9, 2, e.Hex(0x6a4a2a))
-	m.VLine(9, 4, 7, e.Hex(0x8a7a5a))
-	m.FillRect(7, 8, 5, 9, e.Hex(0xb89a62))
-	m.FillRect(8, 10, 3, 5, e.Hex(0xd8c890))
-	m.FillRect(6, 17, 7, 1, e.Hex(0x6a4a2a))
-	m.Outline(cOutline)
-	return m
-}
-
-func PaintBirdBath() *Img {
-	m := e.NewImage(16, 18)
-	m.FillRect(6, 6, 4, 9, e.Hex(0x9a968a))
-	m.FillRect(4, 14, 8, 3, e.Hex(0x8a867a))
-	m.FillEllipse(0, 2, 16, 5, e.Hex(0xaaa69a))
-	m.FillEllipse(2, 3, 12, 3, e.Hex(0x6a8aa0))
-	m.Outline(cOutline)
-	return m
-}
-
 func paintBirdFeedIcon(m *Img, id ItemID) bool {
 	switch id {
 	case IBirdSeed:

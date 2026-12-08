@@ -32,7 +32,12 @@ type Pregnancy struct {
 	Kingdom string
 	Kind    string // what kind of place: city, town, village, hamlet, camp, valley
 	Lodging string // house, rooms, none, camp (the valley: house)
+	Health  string // how she's faring, from what's true of her now (pregHealth)
+	Race    Race   // the child's people (the mother's)
 }
+
+// ID: a pregnancy's own identity: the mother and the day it's due.
+func (p Pregnancy) ID() string { return fmt.Sprintf("%d/%d", p.Mother, p.Due) }
 
 // pregnancies: every pregnancy in the world now, in a fixed order.
 func (w *World) pregnancies() []Pregnancy {
@@ -60,6 +65,11 @@ func (w *World) pregnancies() []Pregnancy {
 		pg := Pregnancy{Mother: f.ID, Due: f.Due, Place: f.At, Lodging: f.Lodging, Kind: "camp"}
 		if s := w.Realm.S(f.At); s != nil {
 			pg.Kind, pg.Kingdom = s.Kind, s.Kingdom
+		} else if wildCamp(f.At) {
+			pg.Kind, pg.Lodging = "wild", "camp" // explorers' camp out in the wild
+			if s := w.Realm.S(f.Ret); s != nil {
+				pg.Kingdom = s.Kingdom
+			}
 		} else if f.To != "" {
 			pg.Kind, pg.Lodging = "road", "road" // on the road between places
 			if s := w.Realm.S(f.To); s != nil {
@@ -68,8 +78,59 @@ func (w *World) pregnancies() []Pregnancy {
 		}
 		out = append(out, pg)
 	}
+	for i := range out {
+		out[i].Health = w.pregHealth(&out[i])
+		if f := w.folkIdx().byID[out[i].Mother]; f != nil {
+			out[i].Race = f.Race
+		} else if a := w.actorByID(out[i].Mother); a != nil {
+			out[i].Race = raceOf(a)
+		}
+	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Mother < out[j].Mother })
 	return out
+}
+
+// pregHealth: how a mother-to-be is faring, from what's true of her now:
+// sick, or sickness in her place; on the road or with no roof; going
+// hungry where bread's dear; young for it, or nearer the end of her
+// bearing years; else well.
+func (w *World) pregHealth(p *Pregnancy) string {
+	var why []string
+	day := w.dayIndex()
+	if p.Valley {
+		if a := w.actorByID(p.Mother); a != nil && a.NPC != nil {
+			if s := a.NPC.Sick; s != nil && s.Kind != IllPregnancy {
+				why = append(why, "sick")
+			}
+			if age, ad := w.AgeOf(a), adultAge(raceOf(a)); age < ad+2 {
+				why = append(why, "young for it")
+			} else if age/lifespan(raceOf(a)) > 0.48 {
+				why = append(why, "late in her years for it")
+			}
+		}
+	} else if f := w.folkIdx().byID[p.Mother]; f != nil {
+		if s := w.Realm.S(f.At); s != nil && s.Plague > 0 {
+			why = append(why, "sickness in the place")
+		}
+		if age := w.folkAge(f, day); age < adultAge(f.Race)+2 {
+			why = append(why, "young for it")
+		} else if age/lifespan(f.Race) > 0.48 {
+			why = append(why, "late in her years for it")
+		}
+		if mk := w.econ().Markets[f.At]; mk != nil && mk.Price["grain"] > 1.6*goodBase["grain"] {
+			why = append(why, "hungry: bread's dear there")
+		}
+	}
+	switch p.Lodging {
+	case "none":
+		why = append(why, "no roof of her own")
+	case "road":
+		why = append(why, "on the road")
+	}
+	if len(why) == 0 {
+		return "well"
+	}
+	return strings.Join(why, ", ")
 }
 
 // pickPregnancy: of the world's pregnancies now, the one that will be you:
@@ -93,7 +154,7 @@ func (w *World) pickPregnancyWhere(only func(w *World, p Pregnancy) bool) *Pregn
 	// beyond the realm's roads, can't be lived)
 	var ok []Pregnancy
 	for _, p := range ps {
-		if fd := w.founding(p.Place); p.Valley || w.Realm.S(p.Place) != nil || fd != nil && fd.Fate == "" || onTheRoad(p.Place) {
+		if fd := w.founding(p.Place); p.Valley || w.Realm.S(p.Place) != nil || fd != nil && fd.Fate == "" || onTheRoad(p.Place) || wildCamp(p.Place) {
 			ok = append(ok, p)
 		}
 	}
@@ -193,11 +254,16 @@ func (w *World) deliverAbroad(f *Folk) *Actor {
 func (w *World) birthRegistry() string {
 	ps := w.pregnancies()
 	today := w.dayIndex()
-	byKind, byKing, byHome := map[string]int{}, map[string]int{}, map[string]int{}
+	byKind, byKing, byHome, byHealth := map[string]int{}, map[string]int{}, map[string]int{}, map[string]int{}
 	for _, p := range ps {
 		byKind[p.Kind]++
 		byKing[p.Kingdom]++
 		byHome[p.Lodging]++
+		if p.Health == "well" {
+			byHealth["well"]++
+		} else {
+			byHealth["not well"]++
+		}
 	}
 	var b strings.Builder
 	fmt.Fprintf(&b, "Pregnancies in the world now: %d.\n", len(ps))
@@ -220,6 +286,7 @@ func (w *World) birthRegistry() string {
 	list("by kind of place", byKind)
 	list("by kingdom", byKing)
 	list("by home", byHome)
+	list("faring", byHealth)
 	sort.SliceStable(ps, func(i, j int) bool { return ps[i].Due < ps[j].Due })
 	b.WriteString("Next due:\n")
 	for i, p := range ps {
@@ -230,7 +297,7 @@ func (w *World) birthRegistry() string {
 		if f := w.folkIdx().byID[p.Mother]; f != nil {
 			name = f.Name
 		}
-		fmt.Fprintf(&b, "  %s, in %s (%s, %s): in %d days\n", name, p.Place, p.Kind, p.Lodging, p.Due-today)
+		fmt.Fprintf(&b, "  [%s] %s (%s), in %s (%s, %s; %s): in %d days\n", p.ID(), name, RaceNames[p.Race], p.Place, p.Kind, p.Lodging, p.Health, p.Due-today)
 	}
 	settled, camps := 0, 0
 	at := map[string]int{}
@@ -306,7 +373,7 @@ func (w *World) goToFolk(name string) (string, error) {
 	if f == nil {
 		return "", fmt.Errorf("nobody of that name living in the realm")
 	}
-	if fd := w.founding(f.At); w.Realm.S(f.At) == nil && (fd == nil || fd.Fate != "") && f.To == "" {
+	if fd := w.founding(f.At); w.Realm.S(f.At) == nil && (fd == nil || fd.Fate != "") && f.To == "" && !wildCamp(f.At) {
 		return "", fmt.Errorf("%s is at %s, which isn't a place that can be walked", f.Name, f.At)
 	}
 	w.activate(f.At, f.House)

@@ -85,31 +85,31 @@ func (w *World) buildRoadside(j *Journey) *Map {
 		return strings.Contains(stop, s) || s == "stables" && strings.Contains(stop, "inn") && stables
 	}
 	// the coach, waiting in the road
-	c := w.put(m, OProp, 20, roadY+1, 2, 1, single(PaintCart(), 34, 44))
+	c := w.put(m, OProp, 20, roadY+1, 2, 1, cartArt())
 	c.Name, c.Town = "Your "+serviceKinds[w.serviceKind(j)], "road:aboard"
 	if has("inn") {
 		st := tl.style(BTavern, SignMug)
 		st.Facade, st.Lanterns = 3, true
 		w.facade(m, "The roadside inn", BTavern, 6, roadY-8, 10, 8, []int{5}, []int{1, 8}, st)
-		sg := w.put(m, OProp, 11, roadY, 0, 0, single(PaintSign(), 12, 30))
+		sg := w.put(m, OProp, 11, roadY, 0, 0, signArt())
 		sg.Name, sg.Town = "The roadside inn", "road:inn"
 		if has("stables") {
 			sst := tl.style(BFarmhouse, 0)
 			sst.Roof = 1
 			w.facade(m, "Stables", BFarmhouse, 18, roadY-7, 8, 7, []int{4}, []int{1, 6}, sst)
-			sg := w.put(m, OProp, 22, roadY, 0, 0, single(PaintSign(), 12, 30))
+			sg := w.put(m, OProp, 22, roadY, 0, 0, signArt())
 			sg.Name, sg.Town = "The stables", "road:stables"
 		}
 	}
 	if has("well") {
-		o := w.put(m, OProp, 30, roadY+4, 2, 1, single(PaintWell(), 26, 60))
+		o := w.put(m, OProp, 30, roadY+4, 2, 1, wellArt())
 		o.Name, o.Town = "Well", "road:water"
-		tr := w.put(m, OProp, 33, roadY+4, 1, 1, single(PaintTrough(true, false), 13, 13))
+		tr := w.put(m, OProp, 33, roadY+4, 1, 1, nativeArt(8, 9, paintTroughN(true, false)))
 		tr.Name = "Trough"
 	}
 	if has("guide post") {
 		m.Fill(28, 0, 3, roadY, TDirt) // the crossroads
-		gp := w.put(m, OProp, 31, roadY-1, 0, 0, single(PaintSign(), 12, 30))
+		gp := w.put(m, OProp, 31, roadY-1, 0, 0, signArt())
 		gp.Name, gp.Town = "Guide post", "road:guide"
 	}
 	if has("campsite") {
@@ -129,7 +129,7 @@ func (w *World) buildRoadside(j *Journey) *Map {
 	if has("market") {
 		cols := []uint32{0xd0a040, 0x4a8a4a, 0xb83c3c}
 		for i := 0; i < 3; i++ {
-			o := w.put(m, OProp, 34+i*3, roadY-2, 2, 1, &Art{Frames: []*Img{PaintStall(cols[i], i, 0), PaintStall(cols[i], i, 1)}, OX: 38, OY: 64})
+			o := w.put(m, OProp, 34+i*3, roadY-2, 2, 1, stallArt(cols[i], i))
 			o.Name, o.Town, o.AnimRate = "Roadside stall", "road:market", 0.7
 		}
 	}

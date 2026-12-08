@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"math"
 	"sort"
+	"strings"
 
 	e "github.com/b-neless/7ds/engine"
 )
@@ -50,6 +51,11 @@ type Folk struct {
 	// going, and the day they'll get there
 	To  string `json:"t,omitempty"`
 	Arr int    `json:"u,omitempty"`
+	// out exploring (liveexplore.go): where they'll go home to, and the
+	// lodging they had there; at a camp in the wild, Arr is the day they
+	// break camp
+	Ret  string `json:"h,omitempty"`
+	Keep string `json:"k,omitempty"`
 }
 
 // BirthRecord: a birth out in the realm, where it really happened.
@@ -160,6 +166,16 @@ func (w *World) folkToday(day int) int {
 	return w.dayIndex()
 }
 
+// folkNow: the realm's day now, for a move made today: the day it last
+// lived, or in play the world's own day if the realm hasn't lived it yet (a
+// move on the first morning, before the realm's first day has run).
+func (w *World) folkNow() int {
+	if !w.prehist && w.dayIndex() > w.realmToday {
+		return w.dayIndex()
+	}
+	return w.realmToday
+}
+
 // folkAge: their age in years.
 func (w *World) folkAge(f *Folk, day int) float64 {
 	return float64(day-f.Born) / DaysPerYear
@@ -200,6 +216,9 @@ func (w *World) seedHousehold(s *Settlement, day int, rng *e.Rand, room int) int
 		lodging = "house"
 	}
 	work := folkWork(s, rng)
+	if (s.Kind == "town" || s.Kind == "city") && hash01(fmt.Sprintf("adventurers:%d", house)) < 0.015 {
+		work = "adventurer" // a few households in the towns live by exploring (liveexplore.go)
+	}
 	race := w.cond().newcomerRace(rng) // a household of one people
 	grown, span := adultAge(race), lifespan(race)
 	// ages in this people's own years: a human's 20 is a Faelorn's 60-odd
@@ -212,7 +231,7 @@ func (w *World) seedHousehold(s *Settlement, day int, rng *e.Rand, room int) int
 	mk := func(humanAge float64, fem bool, sur string) *Folk {
 		age := at(humanAge)
 		f := &Folk{ID: w.NewID(), Fem: fem, Born: day - int(age*DaysPerYear), Race: race, At: s.Name, House: house, Lodging: lodging, Work: work}
-		f.Name = givenNames[rng.Intn(len(givenNames))] + " " + sur
+		f.Name = w.cultureName(s.Kingdom, rng) + " " + sur // a name of their own kingdom's kind (culture.go)
 		w.Folk = append(w.Folk, f)
 		if w.folkI != nil {
 			w.folkI.add(f)
@@ -386,8 +405,8 @@ func (w *World) folkBirthsDue(day int) {
 			sur = lastName(dad.Name)
 		}
 		r := e.NewRand(uint64(m.ID)*131 + uint64(day))
-		c := &Folk{ID: w.NewID(), Fem: r.Chance(0.5), Born: day, Race: m.Race, At: m.At, House: m.House, Lodging: m.Lodging, BornAt: m.At, To: m.To, Arr: m.Arr}
-		c.Name = givenNames[r.Intn(len(givenNames))] + " " + sur
+		c := &Folk{ID: w.NewID(), Fem: r.Chance(0.5), Born: day, Race: m.Race, At: m.At, House: m.House, Lodging: m.Lodging, BornAt: m.At, To: m.To, Arr: m.Arr, Ret: m.Ret, Keep: m.Keep}
+		c.Name = w.cultureName(w.folkKingdom(m), r) + " " + sur
 		c.Parents = [2]int{m.ID, m.Spouse}
 		w.Folk = append(w.Folk, c)
 		ix.add(c)
@@ -453,12 +472,34 @@ func (w *World) folkMove(from, to string, n int) {
 		return hash01(fmt.Sprintf("move:%d:%d", houses[i], day)) < hash01(fmt.Sprintf("move:%d:%d", houses[j], day))
 	})
 	moved := 0
+	trip := 0
+	if to != "" {
+		trip = w.roadDays(from, to)
+	}
 	for _, h := range houses {
 		if moved >= n {
 			break
 		}
+		if w.putsOffMove(byHouse[h], trip, day) {
+			continue // a child due on the way: they wait till it's come (WORLD BIRTH §8)
+		}
 		moved += w.folkMoveHousehold(byHouse[h], to)
 	}
+}
+
+// putsOffMove: whether a household with a child due before they'd get
+// there puts its move off (about half do; the others go anyway, and some
+// of those children are born on the road), or one with a baby days old.
+func (w *World) putsOffMove(hh []*Folk, trip, day int) bool {
+	for _, f := range hh {
+		if f.Born > day-3 {
+			return true
+		}
+		if f.Due != 0 && f.Due-day <= trip+1 && hash01(fmt.Sprintf("putoffmove:%d:%d", f.ID, f.Due)) < 0.5 {
+			return true
+		}
+	}
+	return false
 }
 
 // folkMoveHousehold: a household goes to another place, all together
@@ -474,7 +515,7 @@ func (w *World) folkMoveHousehold(fs []*Folk, to string) int {
 	if days > 0 {
 		road = roadName(fs[0].At, to)
 	}
-	today := w.realmToday
+	today := w.folkNow()
 	for _, f := range fs {
 		ix.live[f.At]--
 		if to == "" {
@@ -509,9 +550,31 @@ func (w *World) folkArrive(f *Folk, to string) {
 	f.At, f.To, f.Arr = to, "", 0
 	ix.at[to] = append(ix.at[to], f)
 	ix.live[to]++
-	if w.Realm.S(to) == nil {
+	switch {
+	case wildCamp(to):
+		// explorers at their camp in the wild, for the days they'll stay
+		if f.Keep == "" {
+			f.Keep = f.Lodging
+		}
+		f.Lodging = "camp"
+		f.Arr = w.folkNow() + 3 + int(hash01(fmt.Sprintf("stay:%d:%s", f.House, to))*6)
+		ix.arr[f.Arr] = append(ix.arr[f.Arr], f)
+	case w.Realm.S(to) == nil:
 		f.Lodging = "camp" // a founding's camp
-	} else if f.Lodging == "camp" {
+	case f.Ret != "" && to == f.Ret:
+		if f.Keep != "" {
+			f.Lodging = f.Keep // home from exploring, to the roof they had
+		}
+		f.Keep, f.Ret = "", ""
+	case f.Ret != "":
+		// explorers come to a town that isn't home (for help with a birth):
+		// they settle there, in rooms if they had a roof at home
+		f.Lodging = "none"
+		if f.Keep == "house" || f.Keep == "rooms" {
+			f.Lodging = "rooms"
+		}
+		f.Keep, f.Ret = "", ""
+	case f.Lodging == "camp":
 		f.Lodging = "house"
 	}
 }
@@ -539,6 +602,9 @@ func (w *World) realmPos(place string) (int, int, bool) {
 	if s := w.Realm.S(place); s != nil {
 		return s.X, s.Y, true
 	}
+	if site := w.siteOfCamp(place); site != nil {
+		return site.X, site.Y, true
+	}
 	if fd := w.founding(place); fd != nil {
 		return fd.X, fd.Y, true
 	}
@@ -552,11 +618,15 @@ func (w *World) folkRoadsDay(day int) {
 	list := ix.arr[day]
 	delete(ix.arr, day)
 	for _, f := range list {
-		if f.Died != 0 || f.To == "" || f.Arr != day {
+		if f.Died != 0 || f.Arr != day || f.To == "" && f.Ret == "" {
 			continue
 		}
 		if f.Live {
 			continue // (liveroad.go moves them, household and all)
+		}
+		if f.To == "" {
+			w.folkBreakCamp(f, day) // explorers set off home (liveexplore.go)
+			continue
 		}
 		w.folkArrive(f, f.To)
 	}
@@ -569,11 +639,12 @@ func (w *World) folkRoadsDay(day int) {
 func (w *World) folkReconcile(day int, rng *e.Rand) {
 	r := w.Realm
 	ix := w.folkIdx()
+	away := w.explorersAway()
 	for _, s := range r.Settlements {
 		if s.Home {
 			continue
 		}
-		diff := s.Pop - ix.live[s.Name] - ix.incoming[s.Name] // (those on the road there are its people already)
+		diff := s.Pop - ix.live[s.Name] - ix.incoming[s.Name] - away[s.Name] // (those on the road there, and its explorers away, are its people already)
 		switch {
 		case diff < 0:
 			cause := "hard times"
@@ -602,7 +673,7 @@ func (w *World) folkReconcile(day int, rng *e.Rand) {
 			}
 			r.FolkArrived += diff
 		}
-		s.Pop = ix.live[s.Name] + ix.incoming[s.Name]
+		s.Pop = ix.live[s.Name] + ix.incoming[s.Name] + away[s.Name]
 	}
 }
 
@@ -652,18 +723,27 @@ func (w *World) worldCensus() string {
 	day := w.dayIndex()
 	w.seedFolk(day)
 	byK := map[string]int{}
-	expecting, camps, kids, roads := 0, 0, 0, 0
+	expecting, camps, kids, roads, wild := 0, 0, 0, 0, 0
 	lodging := map[string]int{}
+	onRoad, exploring, camped := map[int]bool{}, map[int]bool{}, map[int]bool{}
 	for _, f := range w.Folk {
 		if f.Died != 0 {
 			continue
 		}
-		if s := r.S(f.At); s != nil {
+		switch s := r.S(f.At); {
+		case s != nil:
 			byK[s.Kingdom]++
-		} else if f.To != "" {
+		case wildCamp(f.At):
+			wild++
+			camped[f.House] = true
+		case f.To != "":
 			roads++
-		} else {
+			onRoad[f.House] = true
+		default:
 			camps++
+		}
+		if f.Ret != "" {
+			exploring[f.House] = true
 		}
 		lodging[f.Lodging]++
 		if f.Due != 0 {
@@ -686,20 +766,56 @@ func (w *World) worldCensus() string {
 		total += n
 	}
 	sort.Strings(ks)
-	out := fmt.Sprintf("The world's people: %d living (%d in the valley, %d in founding camps, %d on the road between places), %d children, %d expecting.\n", total+camps+roads, valley, camps, roads, kids, expecting)
+	out := fmt.Sprintf("The world's people: %d living (%d in the valley, %d in founding camps, %d on the road between places, %d camped out in the wild), %d children, %d expecting.\n", total+camps+roads+wild, valley, camps, roads, wild, kids, expecting)
+	out += fmt.Sprintf("Travelling now: %d households on the road, %d households camped in the wild; %d households away exploring in all.\n", len(onRoad), len(camped), len(exploring))
 	for _, k := range ks {
 		out += fmt.Sprintf("  %s: %d\n", k, byK[k])
 	}
 	out += fmt.Sprintf("Living in a house %d, in rooms %d, in camps %d, with no roof of their own %d.\n", lodging["house"], lodging["rooms"], lodging["camp"], lodging["none"])
-	bs, bc := 0, 0
+	// the largest places, and how families are spread
+	ix := w.folkIdx()
+	var big []*Settlement
+	for _, s := range r.Settlements {
+		if !s.Home && !s.Abandoned {
+			big = append(big, s)
+		}
+	}
+	sort.Slice(big, func(i, j int) bool {
+		return ix.live[big[i].Name] > ix.live[big[j].Name] || ix.live[big[i].Name] == ix.live[big[j].Name] && big[i].Name < big[j].Name
+	})
+	var parts []string
+	for i, s := range big {
+		if i >= 10 {
+			break
+		}
+		parts = append(parts, fmt.Sprintf("%s %d", s.Name, ix.live[s.Name]))
+	}
+	out += "Largest places: " + strings.Join(parts, ", ") + ".\n"
+	size := map[int]int{}
+	for _, f := range w.Folk {
+		if f.Died == 0 {
+			size[f.House]++
+		}
+	}
+	dist := [4]int{}
+	for _, n := range size {
+		dist[min(3, max(0, n-1))]++
+	}
+	out += fmt.Sprintf("Households: %d alone, %d of two, %d of three, %d of four or more. All of it one land: the realm (no other continents are known to it).\n", dist[0], dist[1], dist[2], dist[3])
+	bs, bc, br, bw := 0, 0, 0, 0
 	for _, b := range r.Births {
-		if b.Settled {
+		switch {
+		case b.Settled:
 			bs++
-		} else {
+		case onTheRoad(b.Place):
+			br++
+		case wildCamp(b.Place):
+			bw++
+		default:
 			bc++
 		}
 	}
-	out += fmt.Sprintf("Births on record: %d in settlements, %d in camps.", bs, bc)
+	out += fmt.Sprintf("Births on record: %d in settlements, %d in founding camps, %d on the road, %d at camps in the wild.", bs, bc, br, bw)
 	return out
 }
 

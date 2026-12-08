@@ -355,119 +355,6 @@ func PaintFenceV() *Img {
 	return m
 }
 
-func PaintLampPost(lit bool) *Img {
-	m := e.NewImage(16, 56)
-	ic := e.Hex(0x3a3a44)
-	m.FillRect(7, 14, 3, 40, ic)
-	m.FillRect(5, 51, 7, 3, ic)
-	m.FillRect(4, 3, 9, 11, ic)
-	g := e.Hex(0x7a8a9a)
-	if lit {
-		g = e.Hex(0xffe08a)
-	}
-	m.FillRect(5, 5, 7, 7, g)
-	m.FillRect(8, 5, 1, 7, ic)
-	m.FillRect(3, 2, 11, 2, ic)
-	m.Set(8, 0, ic)
-	m.Set(8, 1, ic)
-	m.Outline(cOutline)
-	return m
-}
-
-func PaintWell() *Img {
-	m := e.NewImage(52, 62)
-	sc := e.Hex(0xa49c90)
-	// stone ring
-	m.FillEllipse(4, 34, 44, 24, e.Shade(sc, 0.8))
-	for y := 40; y < 58; y++ {
-		for x := 4; x < 48; x++ {
-			if m.At(x, y)>>24 != 0 {
-				c := sc
-				if (y/4+(x/7)%2*2)%4 == 0 || (x+(y/4)*3)%7 == 0 {
-					c = e.Shade(sc, 0.72)
-				}
-				m.Set(x, y, c)
-			}
-		}
-	}
-	m.FillEllipse(9, 36, 34, 13, e.Hex(0x1e2a3a))
-	m.FillEllipse(12, 39, 28, 8, e.Hex(0x2e4a6a))
-	// posts and roof
-	wc := e.Hex(0x7a5232)
-	shadedRect(m, 6, 12, 4, 34, wc)
-	shadedRect(m, 42, 12, 4, 34, wc)
-	m.FillRect(8, 22, 36, 2, wc)
-	rc := e.Hex(0xa8483a)
-	for y := 2; y < 16; y++ {
-		w := 20 + (y-2)*2
-		m.FillRect(26-w/2, y, w, 1, rc)
-		if y%3 == 0 {
-			m.FillRect(26-w/2, y, w, 1, e.Shade(rc, 0.8))
-		}
-	}
-	m.FillRect(20, 24, 8, 2, e.Hex(0xc8c0b0))
-	m.FillRect(23, 26, 6, 5, e.Hex(0x8a6a4a))
-	m.Outline(cOutline)
-	return m
-}
-
-func PaintStall(awn uint32, goods int, frame int) *Img {
-	m := e.NewImage(76, 66)
-	wc := e.Hex(0x8a5a32)
-	shadedRect(m, 6, 20, 4, 44, wc)
-	shadedRect(m, 66, 20, 4, 44, wc)
-	// counter
-	shadedRect(m, 4, 42, 68, 20, e.Hex(0xa87444))
-	m.FillRect(4, 42, 68, 3, e.Hex(0xc89464))
-	for x := 10; x < 70; x += 12 {
-		m.VLine(x, 46, 60, e.Hex(0x8a5a32))
-	}
-	// goods
-	r := e.NewRand(uint64(goods) + 3)
-	for i := 0; i < 9 && goods >= 0; i++ {
-		x := 9 + i*7
-		var c uint32
-		switch goods {
-		case 0:
-			c = []uint32{0xd8342a, 0xe8a030, 0x7ac040}[i%3]
-		case 1:
-			c = []uint32{0x6aa84a, 0x8ad06a, 0xc06ad0}[i%3]
-		case 2:
-			c = []uint32{0x9aa8b8, 0xc8d0dc, 0x8a6a4a}[i%3]
-		case 4: // fish laid on ice
-			c = []uint32{0x8ab4d0, 0xb8d4e8, 0x6a94b8}[i%3]
-		default:
-			c = []uint32{0xc8883a, 0xe0b060, 0xf0dcb0}[i%3]
-		}
-		m.FillEllipse(x, 36+r.Intn(3), 6, 6, e.Hex(c))
-		m.Set(x+1, 37, e.Lighten(e.Hex(c), 0.4))
-	}
-	// striped awning with scalloped edge
-	ac := e.Hex(awn)
-	for y := 0; y < 22; y++ {
-		inset := (22 - y) / 4
-		for x := inset; x < 76-inset; x++ {
-			c := ac
-			if ((x+frame)/8)%2 == 1 {
-				c = e.Hex(0xf4ecd8)
-			}
-			if y < 3 {
-				c = e.Lighten(c, 0.12)
-			}
-			m.Set(x, y, c)
-		}
-	}
-	for x := 0; x < 76; x += 8 {
-		c := ac
-		if (x/8)%2 == 1 {
-			c = e.Hex(0xf4ecd8)
-		}
-		m.FillEllipse(x, 19+frame%2, 8, 6, c)
-	}
-	m.Outline(cOutline)
-	return m
-}
-
 func PaintCrate() *Img {
 	m := e.NewImage(26, 26)
 	wc := e.Hex(0xb07a44)
@@ -554,36 +441,6 @@ func PaintSack() *Img {
 	return m
 }
 
-func PaintHay() *Img {
-	m := e.NewImage(32, 24)
-	c := e.Hex(0xe0bc5a)
-	r := e.NewRand(31)
-	// a bale with its corners worn round: the top lit, the face in shade
-	shadedRect(m, 1, 5, 30, 18, c)
-	m.FillRect(2, 1, 28, 5, e.Lighten(c, 0.2))
-	m.FillRect(1, 2, 30, 3, e.Lighten(c, 0.2))
-	for i := 0; i < 70; i++ {
-		x, y := 2+r.Intn(28), 6+r.Intn(16)
-		// straw lies along the bale
-		m.HLine(x, min(30, x+1+r.Intn(3)), y, e.Shade(c, 0.72+r.Float()*0.2))
-	}
-	for i := 0; i < 24; i++ {
-		x, y := 2+r.Intn(28), 1+r.Intn(4)
-		m.Set(x, y, e.Lighten(c, 0.35))
-	}
-	// twine round it, and stray straws sticking out
-	for _, x := range []int{9, 22} {
-		m.VLine(x, 1, 22, e.Hex(0x8a6a3a))
-		m.Set(x, 5, e.Hex(0x6a4a2a))
-	}
-	for _, p := range [][2]int{{0, 9}, {31, 13}, {4, 23}, {27, 23}} {
-		m.Set(p[0], p[1], e.Shade(c, 0.85))
-	}
-	m.FillRect(1, 21, 30, 2, e.Shade(c, 0.62))
-	m.Outline(cOutline)
-	return m
-}
-
 func PaintBench(back bool) *Img {
 	m := e.NewImage(50, 28)
 	wc := e.Hex(0xa0703e)
@@ -595,84 +452,6 @@ func PaintBench(back bool) *Img {
 	shadedRect(m, 1, 10, 48, 7, e.Lighten(wc, 0.1))
 	m.FillRect(4, 17, 3, 9, e.Shade(wc, 0.7))
 	m.FillRect(43, 17, 3, 9, e.Shade(wc, 0.7))
-	m.Outline(cOutline)
-	return m
-}
-
-func PaintSign() *Img {
-	m := e.NewImage(28, 42)
-	wc := e.Hex(0x8a5a32)
-	shadedRect(m, 12, 10, 4, 31, wc)
-	shadedRect(m, 1, 4, 26, 12, e.Hex(0xb88a52))
-	m.HLine(5, 22, 8, e.Hex(0x5a3a22))
-	m.HLine(5, 18, 11, e.Hex(0x5a3a22))
-	m.Outline(cOutline)
-	return m
-}
-
-func PaintNoticeBoard() *Img {
-	m := e.NewImage(46, 50)
-	wc := e.Hex(0x7a5232)
-	shadedRect(m, 4, 16, 4, 33, wc)
-	shadedRect(m, 38, 16, 4, 33, wc)
-	shadedRect(m, 1, 4, 44, 28, e.Hex(0xa87a48))
-	m.FillRect(0, 1, 46, 4, e.Hex(0x9a3a2a))
-	for i, p := range [][4]int{{5, 8, 10, 12}, {17, 9, 11, 9}, {30, 7, 10, 13}, {8, 21, 12, 8}, {23, 20, 9, 9}} {
-		c := e.Hex(0xf4f0e0)
-		if i == 2 {
-			c = e.Hex(0xf0e0a0)
-		}
-		m.FillRect(p[0], p[1], p[2], p[3], c)
-		m.HLine(p[0]+2, p[0]+p[2]-3, p[1]+3, e.Hex(0x8a8070))
-		m.HLine(p[0]+2, p[0]+p[2]-4, p[1]+5, e.Hex(0x8a8070))
-		m.Set(p[0]+p[2]/2, p[1], e.Hex(0xc03a3a))
-	}
-	m.Outline(cOutline)
-	return m
-}
-
-func PaintDummy(hit bool) *Img {
-	m := e.NewImage(28, 48)
-	wc := e.Hex(0x7a5232)
-	shadedRect(m, 12, 12, 4, 35, wc)
-	m.FillRect(3, 17, 22, 4, wc)
-	hc := e.Hex(0xd8b860)
-	m.FillEllipse(6, 14, 16, 20, hc)
-	m.FillEllipse(8, 2, 12, 12, hc)
-	m.HLine(7, 20, 24, e.Hex(0x9a7a3a))
-	m.Set(11, 7, cOutline)
-	m.Set(16, 7, cOutline)
-	m.FillRect(10, 19, 8, 8, e.Hex(0xc03a3a))
-	m.FillRect(12, 21, 4, 4, cWhite)
-	if hit {
-		for i, c := range m.Pix {
-			if c>>24 != 0 {
-				m.Pix[i] = e.Mix(c, cWhite, 0.4)
-			}
-		}
-	}
-	m.Outline(cOutline)
-	return m
-}
-
-func PaintCart() *Img {
-	m := e.NewImage(68, 46)
-	wc := e.Hex(0xa0703e)
-	shadedRect(m, 4, 8, 52, 22, wc)
-	m.FillRect(4, 8, 52, 3, e.Lighten(wc, 0.2))
-	for x := 8; x < 56; x += 10 {
-		m.VLine(x, 11, 29, e.Shade(wc, 0.75))
-	}
-	m.ThickLine(56, 24, 67, 30, 2, e.Shade(wc, 0.8))
-	for _, cx := range []int{14, 44} {
-		m.FillCircle(cx, 34, 9, e.Hex(0x5a3a22))
-		m.FillCircle(cx, 34, 6, e.Hex(0x8a5a32))
-		m.FillCircle(cx, 34, 2, e.Hex(0x3a3a44))
-	}
-	// cargo
-	m.FillRect(8, 2, 14, 8, e.Hex(0xd8c08a))
-	m.FillRect(24, 0, 12, 10, e.Hex(0xb07a44))
-	m.FillEllipse(38, 1, 14, 9, e.Hex(0xe0bc5a))
 	m.Outline(cOutline)
 	return m
 }
@@ -730,43 +509,6 @@ func PaintCrop(kind, stage int) *Img {
 		}
 	}
 	m.Outline(e.Hex(0x1a3a1a))
-	return m
-}
-
-func PaintCampfire(frame int) *Img {
-	m := e.NewImage(30, 30)
-	for i := 0; i < 6; i++ {
-		a := float64(i) / 6 * math.Pi * 2
-		m.FillCircle(15+int(math.Cos(a)*10), 22+int(math.Sin(a)*5), 3, e.Hex(0x8a847a))
-	}
-	m.ThickLine(8, 23, 22, 20, 3, e.Hex(0x6a4428))
-	m.ThickLine(8, 20, 22, 24, 3, e.Hex(0x7a5232))
-	if frame >= 0 {
-		for i := 0; i < 3; i++ {
-			h := 10 + (frame*3+i*5)%6
-			x := 11 + i*4
-			for y := 0; y < h; y++ {
-				w := (h - y) / 3
-				c := e.Hex(0xff8a20)
-				if y > h/2 {
-					c = e.Hex(0xffd040)
-				}
-				m.FillRect(x-w/2, 21-y, w+1, 1, c)
-			}
-		}
-	}
-	m.Outline(cOutline)
-	return m
-}
-
-func PaintGrave(seed uint32) *Img {
-	m := e.NewImage(18, 22)
-	c := e.Hex(0xa0a0a8)
-	shadedRect(m, 2, 4, 14, 17, c)
-	m.FillEllipse(2, 1, 14, 8, c)
-	m.HLine(6, 11, 9, e.Shade(c, 0.7))
-	m.VLine(8, 7, 14, e.Shade(c, 0.7))
-	m.Outline(cOutline)
 	return m
 }
 
@@ -1165,29 +907,6 @@ func PaintChest() *Img {
 	return m
 }
 
-func PaintRug(col uint32, w, h int) *Img {
-	m := e.NewImage(w, h)
-	c := e.Hex(col)
-	m.FillRect(0, 0, w, h, c)
-	m.RectLine(2, 2, w-4, h-4, e.Hex(0xe8c860))
-	m.RectLine(5, 5, w-10, h-10, e.Shade(c, 0.7))
-	m.FillEllipse(w/2-8, h/2-5, 16, 10, e.Hex(0xe8c860))
-	for x := 0; x < w; x += 3 {
-		m.Set(x, 0, e.Lighten(c, 0.3))
-		m.Set(x, h-1, e.Lighten(c, 0.3))
-	}
-	return m
-}
-
-func PaintPlant() *Img {
-	m := e.NewImage(18, 26)
-	m.FillRect(4, 16, 10, 9, e.Hex(0xb8664a))
-	m.FillRect(3, 15, 12, 2, e.Hex(0xc87a5a))
-	blobShade(m, 9, 9, 7, 7, oakRamp, 7)
-	m.Outline(cOutline)
-	return m
-}
-
 func PaintCandle() *Img {
 	m := e.NewImage(12, 30)
 	ic := e.Hex(0x8a7a4a)
@@ -1197,20 +916,6 @@ func PaintCandle() *Img {
 	m.Set(5, 2, e.Hex(0xffd040))
 	m.Set(6, 1, e.Hex(0xff8a20))
 	m.Set(5, 3, e.Hex(0xffe080))
-	m.Outline(cOutline)
-	return m
-}
-
-func PaintWeaponRack() *Img {
-	m := e.NewImage(42, 46)
-	wc := e.Hex(0x7a5232)
-	shadedRect(m, 2, 6, 38, 4, wc)
-	shadedRect(m, 2, 36, 38, 4, wc)
-	m.FillRect(2, 6, 4, 38, wc)
-	m.FillRect(36, 6, 4, 38, wc)
-	drawLong(m, HSword, 12, 38, -math.Pi/2)
-	drawLong(m, HSpear, 20, 42, -math.Pi/2)
-	drawLong(m, HAxe, 29, 38, -math.Pi/2)
 	m.Outline(cOutline)
 	return m
 }
@@ -1228,31 +933,6 @@ func PaintBars(open bool) *Img {
 		m.Set(x, 0, e.Lighten(ic, 0.4))
 	}
 	m.FillRect(0, 26, 32, 2, ic)
-	return m
-}
-
-func PaintStairsUp() *Img {
-	m := e.NewImage(34, 56)
-	wc := e.Hex(0x8a5a32)
-	for i := 0; i < 7; i++ {
-		y := 48 - i*7
-		shadedRect(m, 1, y, 32, 8, e.Shade(wc, 0.75+float64(i)*0.04))
-		m.FillRect(1, y, 32, 2, e.Lighten(wc, 0.2+float64(i)*0.03))
-	}
-	m.FillRect(0, 0, 3, 56, e.Hex(0x6a4428))
-	m.FillRect(31, 0, 3, 56, e.Hex(0x6a4428))
-	m.Outline(cOutline)
-	return m
-}
-
-func PaintStairsDown() *Img {
-	m := e.NewImage(34, 34)
-	m.FillRect(1, 1, 32, 32, e.Hex(0x140e10))
-	wc := e.Hex(0x8a5a32)
-	for i := 0; i < 4; i++ {
-		shadedRect(m, 3, 2+i*8, 28, 5, e.Shade(wc, 1-float64(i)*0.18))
-	}
-	m.Outline(cOutline)
 	return m
 }
 

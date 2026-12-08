@@ -422,20 +422,6 @@ func paintFalconryIcon(m *Img, id ItemID) bool {
 	return true
 }
 
-// PaintMews: a little shed with an open front and a perch.
-func PaintMews() *Img {
-	m := e.NewImage(34, 40)
-	plank := e.Hex(0x8a6a44)
-	m.FillRect(2, 12, 30, 27, plank)
-	m.FillRect(6, 17, 22, 18, e.Hex(0x2a1e14))
-	m.HLine(8, 25, 26, e.Hex(0x7a5634)) // the perch
-	for i := 0; i < 12; i++ {
-		m.HLine(16-i-1, 17+i, i, e.Hex(0x6a5a4a))
-	}
-	m.Outline(cOutline)
-	return m
-}
-
 // HawkMenu: what the glove offers.
 type HawkMenu struct {
 	l   list

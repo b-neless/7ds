@@ -96,7 +96,7 @@ func (w *World) UnrollBedding(p *Actor, kind ItemID) string {
 
 func (w *World) placeBedroll(m *Map, x, y float64) *Object {
 	o := &Object{Kind: OBedroll, Map: m, X: x, Y: y + 8, TX: int(x) / TS, TY: int(y) / TS, Bld: -1, Owner: w.Player}
-	o.Art = single(PaintBedroll(), 14, 9)
+	o.Art = bedrollArt()
 	o.Flat = true
 	o.addSpot(0, -8, DirDown, SpSleep)
 	return w.AddObject(o)
@@ -251,20 +251,6 @@ func (w *World) wakeOnBedroll(p *Actor, o *Object, night bool) string {
 	}
 	pd.SleptOut++
 	return msg
-}
-
-// PaintBedroll: a blanket unrolled on a straw pad.
-func PaintBedroll() *Img {
-	m := e.NewImage(28, 14)
-	m.FillEllipse(0, 2, 28, 11, e.Hex(0xc8a868)) // straw
-	m.FillRect(4, 3, 20, 8, e.Hex(0x7a4a3a))     // blanket
-	m.FillRect(4, 3, 20, 2, e.Hex(0x9a6250))
-	m.FillEllipse(1, 4, 6, 6, e.Hex(0xe8dcc0)) // the rolled pillow end
-	for x := 8; x < 24; x += 5 {
-		m.VLine(x, 3, 10, e.Hex(0x5a3428))
-	}
-	m.Outline(cOutline)
-	return m
 }
 
 // paintBedding: a straw mat, or a heap of leaves, on the ground.

@@ -706,16 +706,6 @@ func paintPostIconMartial(m *Img, id ItemID) bool {
 	return true
 }
 
-func PaintTrainingPost() *Img {
-	m := e.NewImage(16, 34)
-	m.FillRect(6, 4, 5, 29, e.Hex(0x8a6a3a))
-	m.FillRect(3, 8, 11, 10, e.Hex(0xc8b890))
-	m.HLine(4, 12, 12, e.Hex(0x9a8a68))
-	m.FillRect(2, 30, 13, 3, e.Hex(0x5a3e24))
-	m.Outline(cOutline)
-	return m
-}
-
 // PractiseForms: half an hour on the post, in your style.
 func (g *Game) PractiseForms() string {
 	w := g.W

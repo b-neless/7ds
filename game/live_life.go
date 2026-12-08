@@ -3,6 +3,7 @@ package game
 import (
 	"fmt"
 	"math"
+	"strings"
 )
 
 // A day in a live place out in the realm (WORLD BIRTH §8, §17; liveplace.go).
@@ -79,7 +80,7 @@ func facadeNamed(m *Map, pred func(b *Building) bool) []int {
 // outdoorTrade: work done beyond the gate.
 func outdoorTrade(work string) bool {
 	switch work {
-	case "farmer", "herder", "woodcutter", "fisher", "labourer", "carter":
+	case "farmer", "herder", "woodcutter", "fisher", "labourer", "carter", "adventurer":
 		return true
 	}
 	return false
@@ -267,8 +268,8 @@ func (w *World) regionPlan(a *Actor, blk ActKind) *Activity {
 		if lp.Facts.S.Kind == "camp" {
 			return w.campWork(a, lp) // the common work, every day but the rest day's evening (livecamp.go)
 		}
-		if lp.Facts.S.Kind == "road" {
-			return w.roadDay(a, lp) // no work on the road (liveroad.go)
+		if lp.Facts.S.Kind == "road" || lp.Facts.S.Kind == "wild" {
+			return w.roadDay(a, lp) // no work on the road or at the camp (liveroad.go)
 		}
 		if !w.IsRestDay() {
 			if act := w.regionWork(a, lp); act != nil {
@@ -394,7 +395,8 @@ func (w *World) regionBuyFood(a *Actor, lp *LivePlace, eat bool) *Activity {
 		return nil
 	}
 	m := w.liveMap(lp)
-	price := w.breadPrice(lp)
+	staple := w.stapleOf(lp)
+	price := w.stapleprice(lp, staple)
 	if a.Coins < price {
 		return nil
 	}
@@ -427,26 +429,26 @@ func (w *World) regionBuyFood(a *Actor, lp *LivePlace, eat bool) *Activity {
 			return false
 		}
 		a.Coins -= n * price
-		a.Inv.Add(IBread, n)
+		a.Inv.Add(staple, n)
 		if mk := w.econ().Markets[lp.Name]; mk != nil {
 			mk.Stock["grain"] = math.Max(0, mk.Stock["grain"]-0.1*float64(n)) // the town's grain, eaten
 		}
 		return true
 	})
 	steps := []*Step{to, buy}
-	label := "buying bread " + where
+	label := "buying " + strings.ToLower(Items[staple].Name) + " " + where
 	if eat {
-		steps = append(steps, w.eatSteps(a, IBread, nil)...)
+		steps = append(steps, w.eatSteps(a, staple, nil)...)
 	}
 	if store != nil {
 		// the rest home to the store
 		steps = append(steps, goObj(store, SpUse), use(AnFarm, HNone, 2, func(w *World, a *Actor) bool {
-			if k := a.Inv.Count(IBread); k > 0 {
-				a.Inv.Take(IBread, k)
+			if k := a.Inv.Count(staple); k > 0 {
+				a.Inv.Take(staple, k)
 				if store.Items == nil {
 					store.Items = map[ItemID]int{}
 				}
-				store.Items[IBread] += k
+				store.Items[staple] += k
 			}
 			return true
 		}))

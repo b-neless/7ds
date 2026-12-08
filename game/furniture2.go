@@ -13,56 +13,59 @@ import (
 // rails stand behind the seat; facing away (a chapel's pews, seen from the
 // door): the back is nearest us and hides most of the seat. Without a back:
 // a plank seat on four legs.
-func paintBenchN(back, facingUs bool, wd ramp6) *Img {
-	m := e.NewImage(32, 24)
+func paintBenchN(back, facingUs bool, wd ramp6) *Img { return paintBenchW(back, facingUs, wd, 32) }
+
+// paintBenchW: a bench (or a one-tile settle) of a width in art pixels.
+func paintBenchW(back, facingUs bool, wd ramp6, W int) *Img {
+	m := e.NewImage(W, 24)
 	switch {
 	case back && !facingUs:
 		// the seat just showing behind the back's top rail
-		topBox(m, 1, 6, 30, 3, wd)
+		topBox(m, 1, 6, W-2, 3, wd)
 		// the back: two broad boards between end posts
-		faceBox(m, 1, 3, 30, 4, wd)
-		faceBox(m, 1, 8, 30, 5, wd)
-		m.HLine(2, 29, 7, wd[rDark])
-		grain(m, 3, 29, 4, wd, 11)
-		grain(m, 3, 29, 10, wd, 23)
-		for _, x := range []int{0, 30} {
+		faceBox(m, 1, 3, W-2, 4, wd)
+		faceBox(m, 1, 8, W-2, 5, wd)
+		m.HLine(2, W-3, 7, wd[rDark])
+		grain(m, 3, W-3, 4, wd, 11)
+		grain(m, 3, W-3, 10, wd, 23)
+		for _, x := range []int{0, W - 2} {
 			m.FillRect(x, 1, 2, 19, wd[rBase])
 			m.VLine(x, 1, 19, wd[rLight])
 			m.Set(x, 1, wd[rHi])
 		}
 		// its legs and the stretcher between them
 		m.FillRect(4, 13, 2, 7, wd[rShade])
-		m.FillRect(26, 13, 2, 7, wd[rShade])
-		m.HLine(4, 27, 16, wd[rDark])
+		m.FillRect(W-6, 13, 2, 7, wd[rShade])
+		m.HLine(4, W-5, 16, wd[rDark])
 	case back:
 		// the back's rails behind the seat
-		for _, x := range []int{1, 29} {
+		for _, x := range []int{1, W - 3} {
 			m.FillRect(x, 0, 2, 12, wd[rBase])
 			m.VLine(x, 0, 11, wd[rLight])
 		}
 		for _, y := range []int{1, 5} {
-			m.HLine(3, 28, y, wd[rBase])
-			m.HLine(3, 28, y+1, wd[rShade])
+			m.HLine(3, W-4, y, wd[rBase])
+			m.HLine(3, W-4, y+1, wd[rShade])
 		}
-		m.HLine(1, 30, 0, wd[rHi])
-		topBox(m, 1, 10, 30, 4, wd)
-		grain(m, 3, 29, 12, wd, 7)
-		faceBox(m, 1, 14, 30, 2, wd)
-		for _, x := range []int{2, 28} {
+		m.HLine(1, W-2, 0, wd[rHi])
+		topBox(m, 1, 10, W-2, 4, wd)
+		grain(m, 3, W-3, 12, wd, 7)
+		faceBox(m, 1, 14, W-2, 2, wd)
+		for _, x := range []int{2, W - 4} {
 			m.FillRect(x, 16, 2, 5, wd[rBase])
 		}
 		m.FillRect(5, 16, 1, 3, wd[rDark])
-		m.FillRect(26, 16, 1, 3, wd[rDark])
+		m.FillRect(W-6, 16, 1, 3, wd[rDark])
 	default:
-		topBox(m, 1, 10, 30, 4, wd)
-		grain(m, 3, 29, 12, wd, 5)
-		faceBox(m, 1, 14, 30, 2, wd)
-		for _, x := range []int{2, 28} {
+		topBox(m, 1, 10, W-2, 4, wd)
+		grain(m, 3, W-3, 12, wd, 5)
+		faceBox(m, 1, 14, W-2, 2, wd)
+		for _, x := range []int{2, W - 4} {
 			m.FillRect(x, 16, 2, 5, wd[rBase])
 		}
 	}
-	outlineRect(m, 0, 0, 32, 24, wd[rOut])
-	floorShadow(m, 1, 30, 21)
+	outlineRect(m, 0, 0, W, 24, wd[rOut])
+	floorShadow(m, 1, W-2, 21)
 	return m
 }
 
@@ -233,3 +236,296 @@ func paintFurnaceN(lit bool, frame int) *Img {
 }
 
 func flameKey(x, f int) string { return string(rune('a'+x)) + string(rune('A'+f)) }
+
+// paintStallN: a market stall two tiles wide at the game's own scale: two
+// posts, a striped awning with a scalloped edge (stirring in the wind on
+// the second frame), a plank counter, and its goods on top by kind (fruit,
+// greens, pots and wares, fish on ice, bread and grain; -1 bare).
+func paintStallN(awn uint32, goods, frame int) *Img {
+	m := e.NewImage(32, 34)
+	wd := woodPlain
+	for _, x := range []int{2, 28} {
+		m.FillRect(x, 8, 2, 24, wd[rBase])
+		m.VLine(x, 8, 31, wd[rLight])
+	}
+	// the counter
+	topBox(m, 1, 19, 30, 3, wd)
+	faceBox(m, 1, 22, 30, 9, wd)
+	for x := 6; x < 30; x += 6 {
+		m.VLine(x, 23, 29, wd[rShade])
+	}
+	// the goods along the top
+	if goods >= 0 {
+		cols := map[int][]uint32{0: {0xd8342a, 0xe8a030, 0x7ac040}, 1: {0x6aa84a, 0x8ad06a, 0xc06ad0}, 2: {0x9aa8b8, 0xc8d0dc, 0x8a6a4a},
+			4: {0x8ab4d0, 0xb8d4e8, 0x6a94b8}}[goods]
+		if cols == nil {
+			cols = []uint32{0xc8883a, 0xe0b060, 0xf0dcb0}
+		}
+		for i := 0; i < 8; i++ {
+			c := hueRamp(cols[i%3])
+			x := 3 + i*3 + i/3
+			m.FillRect(x, 17, 3, 2, c[rBase])
+			m.Set(x, 17, c[rHi])
+			m.Set(x+2, 18, c[rShade])
+		}
+	}
+	// the striped awning, wider at its foot, with its scalloped edge
+	ar := hueRamp(awn)
+	cream := hueRamp(0xf4ecd8)
+	for y := 0; y < 9; y++ {
+		in := (9 - y) / 3
+		for x := in; x < 32-in; x++ {
+			r := ar
+			if ((x+frame)/4)%2 == 1 {
+				r = cream
+			}
+			c := r[rBase]
+			if y < 2 {
+				c = r[rLight]
+			} else if y == 8 {
+				c = r[rShade]
+			}
+			m.Set(x, y, c)
+		}
+	}
+	for x := 0; x < 32; x += 4 {
+		r := ar
+		if (x/4)%2 == 1 {
+			r = cream
+		}
+		m.FillRect(x, 9, 4, 1+frame%2, r[rShade])
+		m.Set(x+1, 10+frame%2, r[rShade])
+		m.Set(x+2, 10+frame%2, r[rShade])
+	}
+	outlineRect(m, 0, 0, 32, 34, wd[rOut])
+	floorShadow(m, 1, 30, 31)
+	return m
+}
+
+// stallArt: a stall's two frames, drawn natively.
+func stallArt(awn uint32, goods int) *Art {
+	return nativeArt(16, 31, paintStallN(awn, goods, 0), paintStallN(awn, goods, 1))
+}
+
+// paintHutchN: a rabbit hutch: a wooden box on short legs, wire mesh over
+// the left of its front (the dark of the inside through it, the straw on its
+// floor), a solid door on the right with its hinges and catch, a pent roof
+// of boards overhanging the front.
+func paintHutchN() *Img {
+	m := e.NewImage(16, 19)
+	wd := woodPlain
+	// legs
+	m.FillRect(2, 14, 2, 3, wd[rShade])
+	m.FillRect(12, 14, 2, 3, wd[rDark])
+	// the box
+	faceBox(m, 1, 5, 14, 10, wd)
+	// the mesh: the inside, straw, then the wire over it
+	m.FillRect(2, 6, 8, 7, e.Hex(0x2a1e18))
+	m.HLine(2, 9, 12, e.Hex(0xc8a860))
+	m.Set(4, 11, e.Hex(0xd8b870))
+	m.Set(7, 11, e.Hex(0xb89850))
+	for x := 2; x <= 9; x += 2 {
+		m.VLine(x, 6, 12, ironRamp[rLight])
+	}
+	for y := 6; y <= 12; y += 2 {
+		m.HLine(2, 9, y, ironRamp[rBase])
+	}
+	// the door: boards, hinges and a catch
+	m.FillRect(10, 6, 4, 7, wd[rBase])
+	m.VLine(10, 6, 12, wd[rDark])
+	m.VLine(12, 6, 12, wd[rShade])
+	m.Set(11, 7, ironRamp[rDark])
+	m.Set(11, 11, ironRamp[rDark])
+	m.Set(13, 9, brassRamp[rLight])
+	// the roof: boards sloping to the front, overhanging
+	dk := woodDark
+	topBox(m, 0, 2, 16, 3, dk)
+	m.HLine(0, 15, 4, dk[rShade])
+	for x := 3; x < 16; x += 4 {
+		m.VLine(x, 2, 4, dk[rBase])
+	}
+	outlineRect(m, 0, 2, 16, 15, wd[rOut])
+	floorShadow(m, 1, 14, 17)
+	return m
+}
+
+// paintMewsN: a falconer's mews: a small plank shed under a shingled
+// pitched roof, its front slatted for air (the dark inside between the
+// slats, the perch bar across), a door to the right with an iron ring.
+func paintMewsN() *Img {
+	m := e.NewImage(24, 34)
+	wd := hueRamp(0x8a6a44)
+	// the walls
+	faceBox(m, 2, 13, 20, 19, wd)
+	for x := 5; x < 21; x += 4 {
+		m.VLine(x, 14, 30, wd[rShade]) // plank joints
+	}
+	// the slatted front: dark inside, the slats over it, the perch
+	m.FillRect(4, 16, 11, 11, e.Hex(0x221810))
+	m.HLine(5, 13, 22, woodDark[rLight]) // the perch
+	m.VLine(6, 23, 26, woodDark[rShade])
+	m.VLine(12, 23, 26, woodDark[rShade])
+	for x := 4; x <= 14; x += 2 {
+		m.VLine(x, 16, 26, wd[rLight])
+	}
+	// the door
+	m.FillRect(16, 17, 5, 14, wd[rBase])
+	m.VLine(16, 17, 30, wd[rDark])
+	m.HLine(16, 20, 17, wd[rLight])
+	m.Set(19, 24, ironRamp[rLight])
+	m.Set(19, 25, ironRamp[rDark])
+	// the roof: shingles in rows, rising to the ridge
+	sh := hueRamp(0x6a5a4a)
+	for i := 0; i < 12; i++ {
+		x0, x1 := 12-i-1, 12+i
+		c := sh[rBase]
+		if i%3 == 0 {
+			c = sh[rShade]
+		}
+		m.HLine(max(0, x0), min(23, x1), 2+i, c)
+		m.Set(max(0, x0), 2+i, sh[rLight])
+	}
+	m.HLine(10, 13, 1, sh[rHi])
+	m.HLine(0, 23, 13, sh[rDark])
+	floorShadow(m, 2, 21, 32)
+	outlineRect(m, 2, 13, 20, 19, wd[rOut])
+	return m
+}
+
+// paintLoftN: a pigeon loft: a dovecote box on a stout post, three arched
+// holes along its front each with a landing ledge, a pitched roof, a bird
+// on the ridge.
+func paintLoftN() *Img {
+	m := e.NewImage(18, 46)
+	wd := hueRamp(0xb89a6a)
+	dk := hueRamp(0x6a5034)
+	// the post
+	faceBox(m, 7, 22, 4, 22, dk)
+	m.FillRect(5, 42, 8, 2, dk[rShade]) // its foot
+	// the box
+	faceBox(m, 1, 10, 16, 12, wd)
+	for _, x := range []int{3, 8, 13} {
+		m.FillRect(x, 13, 3, 4, e.Hex(0x2a1a10))
+		m.Set(x, 13, wd[rBase]) // the arch's shoulders
+		m.Set(x+2, 13, wd[rBase])
+		m.HLine(x-1, x+3, 17, dk[rLight]) // the ledge
+	}
+	m.HLine(1, 16, 21, dk[rShade])
+	// the roof
+	rf := hueRamp(0x8a5a3a)
+	for i := 0; i < 9; i++ {
+		m.HLine(max(0, 8-i), min(17, 9+i), 2+i, rf[rBase])
+		m.Set(max(0, 8-i), 2+i, rf[rLight])
+		m.Set(min(17, 9+i), 2+i, rf[rShade])
+	}
+	m.HLine(0, 17, 10, rf[rDark])
+	// a bird on the ridge
+	g := hueRamp(0xa8a8b8)
+	m.FillRect(10, 0, 4, 2, g[rBase])
+	m.Set(13, 0, g[rLight])
+	m.Set(9, 1, g[rShade])
+	m.Set(13, 1, e.Hex(0x3a3a48))
+	outlineRect(m, 1, 10, 16, 12, wd[rOut])
+	floorShadow(m, 5, 12, 44)
+	return m
+}
+
+// rugArt: a rug of a colour, its size given as the old painting's (twice
+// the game's scale), laid flat on the floor.
+func rugArt(col uint32, ow, oh int) *Art {
+	w, h := max(6, ow/2), max(4, oh/2)
+	return nativeArt(w/2, h-1, paintRugN(col, w, h))
+}
+
+// paintRugN: a woven rug: its field, a gold border and an inner line, a
+// medallion in the middle, the fringe at its ends.
+func paintRugN(col uint32, w, h int) *Img {
+	m := e.NewImage(w, h)
+	r := hueRamp(col)
+	gold := hueRamp(0xe8c860)
+	m.FillRect(0, 0, w, h, r[rBase])
+	m.RectLine(1, 1, w-2, h-2, gold[rBase])
+	if w > 8 && h > 7 {
+		m.RectLine(3, 3, w-6, h-6, r[rShade])
+		m.FillEllipse(w/2-w/6, h/2-h/6, max(2, w/3), max(2, h/3), gold[rLight])
+		m.FillEllipse(w/2-w/12, h/2-h/12, max(1, w/6), max(1, h/6), r[rDark])
+	}
+	for x := 0; x < w; x += 2 {
+		m.Set(x, 0, r[rHi])
+		m.Set(x, h-1, r[rHi])
+	}
+	m.HLine(0, w-1, h-1, r[rShade])
+	return m
+}
+
+// paintPlantN: a potted plant: the clay pot, its rim, the leaves.
+func paintPlantN() *Img {
+	m := e.NewImage(10, 14)
+	clay := hueRamp(0xb8664a)
+	faceBox(m, 2, 8, 6, 5, clay)
+	topBox(m, 1, 7, 8, 2, clay)
+	leaf := hueRamp(0x4a8a3a)
+	m.FillEllipse(1, 0, 8, 8, leaf[rBase])
+	m.FillEllipse(2, 1, 4, 3, leaf[rLight])
+	m.Set(6, 5, leaf[rShade])
+	m.Set(3, 6, leaf[rShade])
+	m.Set(4, 2, leaf[rHi])
+	outlineOpaque(m, leaf[rOut])
+	floorShadow(m, 2, 7, 13)
+	return m
+}
+
+// paintWashstandN: a washstand: its legs and shelf (a towel folded on it),
+// the top, the basin with water in it, the jug.
+func paintWashstandN() *Img {
+	m := e.NewImage(12, 18)
+	wd := woodPlain
+	faceBox(m, 1, 8, 2, 9, wd)
+	faceBox(m, 9, 8, 2, 9, wd)
+	faceBox(m, 2, 13, 8, 1, wd)
+	faceBox(m, 3, 11, 5, 2, hueRamp(0xe8dcc0)) // the towel
+	topBox(m, 0, 7, 12, 2, wd)
+	m.HLine(0, 11, 8, wd[rShade])
+	ware := hueRamp(0xe8e0d0)
+	m.FillEllipse(0, 4, 10, 4, ware[rBase])
+	m.FillEllipse(1, 5, 8, 2, e.Hex(0x7ab0d8))
+	m.FillEllipse(7, 0, 4, 6, ware[rLight]) // the jug
+	m.Set(6, 1, ware[rBase])
+	outlineOpaque(m, wd[rOut])
+	floorShadow(m, 1, 10, 17)
+	return m
+}
+
+// paintStairsUpN: a flight of wooden stairs going up, between its strings,
+// each tread catching the light, the higher ones further off.
+func paintStairsUpN() *Img {
+	m := e.NewImage(17, 28)
+	wd := woodPlain
+	for i := 0; i < 7; i++ {
+		y := 24 - i*4
+		r := wd
+		if i > 3 {
+			r = woodDark
+		}
+		faceBox(m, 1, y, 15, 4, r)
+		m.HLine(1, 15, y, r[rHi])
+	}
+	faceBox(m, 0, 0, 2, 28, woodDark)
+	faceBox(m, 15, 0, 2, 28, woodDark)
+	outlineRect(m, 0, 0, 17, 28, woodDark[rOut])
+	return m
+}
+
+// paintStairsDownN: the stairwell going down: the dark below, the first
+// treads lit and the deeper ones falling into shadow.
+func paintStairsDownN() *Img {
+	m := e.NewImage(17, 17)
+	m.FillRect(0, 0, 17, 17, e.Hex(0x140e10))
+	wd := woodPlain
+	for i := 0; i < 4; i++ {
+		c := []uint32{wd[rLight], wd[rBase], wd[rShade], wd[rDark]}[i]
+		m.FillRect(2, 1+i*4, 13, 3, c)
+	}
+	outlineRect(m, 0, 0, 17, 17, woodDark[rOut])
+	return m
+}

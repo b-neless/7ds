@@ -56,7 +56,12 @@ func (w *World) layRoad(f *TownFacts, id string, homes []*LiveHome) *Map {
 	case RBMarsh:
 		wood = 0.04
 	}
-	m := NewMap(id, "The road to "+f.To, W, H, ground)
+	title := "The road to " + f.To
+	wild := s.Kind == "wild"
+	if wild {
+		title = capFirst(s.Name) // the camp at the site
+	}
+	m := NewMap(id, title, W, H, ground)
 	m.Seed = uint32(r.Intn(1 << 30))
 	m.Town = s.Name
 	m.facAt = make([]int16, W*H)
@@ -65,19 +70,28 @@ func (w *World) layRoad(f *TownFacts, id string, homes []*LiveHome) *Map {
 	}
 	w.AddMap(m)
 	ry := H/2 - 1
-	for x := 0; x < W; x++ {
-		m.Fill(x, ry+int(math.Round(math.Sin(float64(x)/7)*1.2)), 1, 2, TDirt)
+	if !wild {
+		for x := 0; x < W; x++ {
+			m.Fill(x, ry+int(math.Round(math.Sin(float64(x)/7)*1.2)), 1, 2, TDirt)
+		}
+		east := w.put(m, OProp, W-3, ry-2, 0, 0, signArt())
+		east.Name, east.Town = "The road on to "+f.To, "gate"
+		west := w.put(m, OProp, 2, ry-2, 0, 0, signArt())
+		west.Name, west.Town = "The road back to "+f.From, "gate"
+	} else {
+		w.siteSetPiece(m, w.siteOfCamp(s.Name), r) // what they came to see (liveexplore.go)
 	}
-	east := w.put(m, OProp, W-3, ry-2, 0, 0, single(PaintSign(), 12, 30))
-	east.Name, east.Town = "The road on to "+f.To, "gate"
-	west := w.put(m, OProp, 2, ry-2, 0, 0, single(PaintSign(), 12, 30))
-	west.Name, west.Town = "The road back to "+f.From, "gate"
 	// the camp by the road: a cart, a fire, and each household's things
 	cx, cy := W/2, ry+4
 	m.Fill(cx-5, cy-1, 11, 5, TDirt)
-	cart := w.put(m, OProp, cx-3, cy, 2, 1, single(PaintCart(), 34, 44))
-	cart.Name = "Their cart"
-	fire := w.put(m, OCampfire, cx+1, cy+1, 1, 1, &Art{Frames: []*Img{PaintCampfire(0), PaintCampfire(1), PaintCampfire(2), PaintCampfire(3)}, OX: 15, OY: 26})
+	if wild {
+		t := w.put(m, OTent, cx-3, cy, 0, 0, tentArt())
+		t.Name = "Their tent"
+	} else {
+		cart := w.put(m, OProp, cx-3, cy, 2, 1, cartArt())
+		cart.Name = "Their cart"
+	}
+	fire := w.put(m, OCampfire, cx+1, cy+1, 1, 1, campfireArt())
 	fire.AnimRate, fire.Light, fire.LightC, fire.Lit = 8, 110, 0xff8a30, true
 	fire.Name = "Their fire"
 	fire.addSpot(0, 18, DirUp, SpSit).addSpot(-24, 0, DirRight, SpSit).addSpot(24, 0, DirLeft, SpSit)
@@ -108,13 +122,15 @@ func (w *World) layRoad(f *TownFacts, id string, homes []*LiveHome) *Map {
 }
 
 // roadArrivals: each day, a household living as itself on the road whose
-// days are up gets there: their new home made live around them (a house,
+// days are up gets there (their new home made live around them: a house,
 // rooms or a corner of the street, as before; a tent if it's a camp), and
-// the road let go once nobody's on it.
+// explorers whose days at their camp in the wild are up set off home along
+// the road; a road or camp nobody's on any more is let go.
 func (w *World) roadArrivals() {
 	today := w.dayIndex()
 	for _, lp := range append([]*LivePlace(nil), w.Live...) {
-		if lp.Facts.S.Kind != "road" {
+		kind := lp.Facts.S.Kind
+		if kind != "road" && kind != "wild" {
 			continue
 		}
 		for _, h := range append([]*LiveHome(nil), lp.Homes...) {
@@ -124,10 +140,28 @@ func (w *World) roadArrivals() {
 					fs = append(fs, f)
 				}
 			}
-			if len(fs) == 0 || fs[0].Arr > today {
+			var lead *Folk // (one who set out: anyone born on the way has no day of their own)
+			for _, f := range fs {
+				if f.Arr != 0 && lead == nil {
+					lead = f
+				}
+			}
+			if lead == nil || lead.Arr > today {
 				continue
 			}
-			w.arriveLive(lp, h, fs)
+			to := lead.To
+			if kind == "road" {
+				for _, f := range fs {
+					w.folkArrive(f, to)
+				}
+			} else {
+				w.folkBreakCamp(lead, today)
+				to = lead.At
+				if lead.Died != 0 || to == "" {
+					continue
+				}
+			}
+			w.relocateLive(lp, h, to)
 		}
 		empty := true
 		for _, a := range w.Actors {
@@ -150,12 +184,10 @@ func (w *World) roadArrivals() {
 	}
 }
 
-// arriveLive: a household on the road arrives, as themselves.
-func (w *World) arriveLive(road *LivePlace, h *LiveHome, fs []*Folk) {
-	to := fs[0].To
-	for _, f := range fs {
-		w.folkArrive(f, to)
-	}
+// relocateLive: a household living as itself moves from one live place to
+// another (the records already have them there): their new home made live
+// around them, and they (and you, if you're with them) go there.
+func (w *World) relocateLive(from *LivePlace, h *LiveHome, to string) {
 	lp, h2 := w.activate(to, h.House)
 	if lp == nil || h2 == nil {
 		return
@@ -165,7 +197,7 @@ func (w *World) arriveLive(road *LivePlace, h *LiveHome, fs []*Folk) {
 	var them []*Actor
 	for _, a := range w.Actors {
 		n := a.NPC
-		if n == nil || n.Dead || n.Region != road.Name || n.House != h.House {
+		if n == nil || n.Dead || n.Region != from.Name || n.House != h.House {
 			continue
 		}
 		them = append(them, a)
@@ -196,7 +228,7 @@ func (w *World) arriveLive(road *LivePlace, h *LiveHome, fs []*Folk) {
 	}
 	w.pitchBeds(lp, h2)
 	// you, if you're with them
-	if p := w.Player; p != nil && w.livePlaceOf(p.Map) == road {
+	if p := w.Player; p != nil && w.livePlaceOf(p.Map) == from {
 		if cb := p.CarriedBy; cb != nil {
 			w.Teleport(p, cb.Map, cb.X, cb.Y)
 		} else if len(them) > 0 {
@@ -204,7 +236,14 @@ func (w *World) arriveLive(road *LivePlace, h *LiveHome, fs []*Folk) {
 			w.Unstick(p)
 		}
 	}
-	w.ChronicleKind(HGeneral, 1, fmt.Sprintf("The %s family reached %s after their days on the road.", h.Family, lp.Name), them[0].ID)
+	if len(them) > 0 {
+		switch {
+		case lp.Facts.S.Kind == "road":
+			w.ChronicleKind(HGeneral, 1, fmt.Sprintf("The %s family took the road to %s.", h.Family, lp.Facts.To), them[0].ID)
+		default:
+			w.ChronicleKind(HGeneral, 1, fmt.Sprintf("The %s family reached %s after their days on the road.", h.Family, lp.Name), them[0].ID)
+		}
+	}
 }
 
 // roadDay: a day on the road for someone living it: the cart, the fire, the

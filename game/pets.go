@@ -1106,6 +1106,16 @@ func (w *World) layEgg(a *Actor, since int) {
 		}
 		return
 	}
+	if keeper := w.actorByID(p.Owner); keeper != nil && regionOf(keeper) != "" {
+		// a household's hens out in the realm: into their own pantry (liveanimals.go)
+		if st := w.homeStore(keeper); st != nil {
+			if st.Items == nil {
+				st.Items = map[ItemID]int{}
+			}
+			st.Items[IEgg]++
+		}
+		return
+	}
 	if crate := w.objNamedKind(w.Over, OCrate, 32, 59); crate != nil && crate.Items != nil {
 		crate.Items[IEgg]++
 	}

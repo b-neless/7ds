@@ -321,14 +321,14 @@ func (w *World) placeDwelling(d *Dwelling) {
 	}
 	if d.bed == nil {
 		b := &Object{Kind: OBedroll, Map: m, X: x - 10, Y: y + 14, TX: d.TX, TY: d.TY + 1, Bld: -1}
-		b.Art = single(PaintBedroll(), 14, 9)
+		b.Art = bedrollArt()
 		b.Flat, b.dwell = true, d.ID
 		b.addSpot(0, -8, DirDown, SpSleep)
 		w.AddObject(b)
 		d.bed = b
 	}
 	if d.Stage < 3 {
-		f := w.put(m, OCampfire, d.TX+2, d.TY+1, 1, 1, &Art{Frames: []*Img{PaintCampfire(0), PaintCampfire(1), PaintCampfire(2), PaintCampfire(3)}, OX: 15, OY: 26})
+		f := w.put(m, OCampfire, d.TX+2, d.TY+1, 1, 1, campfireArt())
 		f.dwell = d.ID
 		d.fire = f
 	}

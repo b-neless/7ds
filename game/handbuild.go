@@ -81,7 +81,7 @@ func (w *World) makeCampPiece(m *Map, id ItemID, tx, ty int) *Object {
 		o = w.put(m, OFireRing, tx, ty, 0, 0, single(paintFireRing(), 14, 10))
 		o.Flat = true
 	case ITentKit:
-		o = w.put(m, OTent, tx, ty, 0, 0, single(paintTent(), 30, 46))
+		o = w.put(m, OTent, tx, ty, 0, 0, tentArt())
 	case IRainCoverKit:
 		o = w.put(m, ORainCover, tx, ty, 0, 0, single(paintRainCover(), 24, 34))
 	case IDryRackKit:
@@ -92,9 +92,9 @@ func (w *World) makeCampPiece(m *Map, id ItemID, tx, ty int) *Object {
 		o.Flat = true
 		o.addSpot(0, 0, DirDown, SpSit)
 	case ISignKit:
-		o = w.put(m, OSign, tx, ty, 1, 1, single(PaintSign(), 12, 30))
+		o = w.put(m, OSign, tx, ty, 1, 1, signArt())
 	case ICairnKit:
-		o = w.put(m, OCairn, tx, ty, 1, 1, single(paintCairn(), 9, 19))
+		o = w.put(m, OCairn, tx, ty, 1, 1, cairnArt())
 	case IBarkBox:
 		o = w.put(m, OBarkBox, tx, ty, 1, 1, single(paintBarkBox(), 9, 13))
 		o.Items = map[ItemID]int{}
@@ -616,26 +616,6 @@ func paintFireRing() *Img {
 	return m
 }
 
-func paintTent() *Img {
-	m := e.NewImage(60, 48)
-	cloth, clothD := e.Hex(0xb8a070), e.Hex(0x8a7448)
-	for y := 0; y < 40; y++ {
-		half := y * 26 / 40
-		m.HLine(30-half, 30+half, 6+y, cloth)
-		m.HLine(30-half, 30-half+2, 6+y, clothD)
-	}
-	// the door flap, open
-	for y := 16; y < 46; y++ {
-		half := (y - 16) * 9 / 30
-		m.HLine(30-half, 30+half, y, e.Hex(0x2a2418))
-	}
-	m.Line(30, 2, 30, 46, e.Hex(0x5a3c22)) // the pole
-	m.Line(30, 6, 3, 46, clothD)
-	m.Line(30, 6, 57, 46, clothD)
-	m.Outline(cOutline)
-	return m
-}
-
 func paintRainCover() *Img {
 	m := e.NewImage(48, 36)
 	pole := e.Hex(0x7a5634)
@@ -673,16 +653,6 @@ func paintReedMat() *Img {
 	m.FillEllipse(0, 1, 32, 12, e.Hex(0xb8a058))
 	for x := 3; x < 30; x += 3 {
 		m.VLine(x, 2, 11, e.Hex(0x8a7a3a))
-	}
-	m.Outline(cOutline)
-	return m
-}
-
-func paintCairn() *Img {
-	m := e.NewImage(18, 20)
-	for i, p := range [][3]int{{2, 13, 14}, {4, 8, 10}, {6, 4, 6}} {
-		m.FillEllipse(p[0], p[1], p[2], 7-i, e.Hex(0x8a8a82))
-		m.FillEllipse(p[0]+2, p[1], p[2]-5, 2, e.Hex(0xb0b0a8))
 	}
 	m.Outline(cOutline)
 	return m

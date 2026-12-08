@@ -89,7 +89,7 @@ func (w *World) BuildCampfire(p *Actor) string {
 }
 
 func (w *World) placeCampfire(m *Map, tx, ty int, life float64) *Object {
-	o := w.put(m, OCampfire, tx, ty, 1, 1, &Art{Frames: []*Img{PaintCampfire(0), PaintCampfire(1), PaintCampfire(2), PaintCampfire(3)}, OX: 15, OY: 26})
+	o := w.put(m, OCampfire, tx, ty, 1, 1, campfireArt())
 	o.AnimRate, o.Light, o.LightC, o.Lit = 8, 110, 0xff8a30, true
 	o.addSpot(0, 18, DirUp, SpSit).addSpot(-24, 0, DirRight, SpSit)
 	o.Owner = w.Player

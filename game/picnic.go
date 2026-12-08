@@ -20,22 +20,27 @@ func (w *World) picnicWeather() bool {
 	return w.Season() == 1 && w.IsRestDay() && h >= picnicFrom && h < picnicTo && !w.Weather.Raining() && w.Weather.Cloud < 0.7
 }
 
-// picnicArt: a checked blanket with a basket on it.
+// picnicArt: a checked blanket with a basket on it, at the game's scale.
 func picnicArt(seed int) *Art {
 	cols := []uint32{0xc83c3c, 0x3c6eb8, 0x4a9a4a, 0xd8a030}
-	c := cols[seed%len(cols)]
-	m := PaintRug(c, 48, 30)
-	for y := 0; y < 30; y += 6 {
-		for x := (y / 6 % 2) * 6; x < 48; x += 12 {
-			m.FillRect(x, y, 6, 6, e.Hex(0xf0ece0))
+	r := hueRamp(cols[seed%len(cols)])
+	m := e.NewImage(24, 15)
+	m.FillRect(0, 0, 24, 15, r[rBase])
+	cream := hueRamp(0xf0ece0)
+	for y := 0; y < 15; y += 3 {
+		for x := (y / 3 % 2) * 3; x < 24; x += 6 {
+			m.FillRect(x, y, 3, 3, cream[rBase])
 		}
 	}
-	m.FillEllipse(30, 6, 12, 9, e.Hex(0xb08040)) // the basket
-	m.HLine(31, 40, 8, e.Hex(0x7a5428))
-	m.FillEllipse(8, 16, 6, 4, e.Hex(0xd84030)) // an apple or two
-	m.FillEllipse(14, 19, 5, 4, e.Hex(0xc83020))
-	m.Outline(cOutline)
-	return single(m, 24, 22)
+	m.HLine(0, 23, 14, r[rShade])
+	basket := hueRamp(0xb08040)
+	m.FillEllipse(15, 2, 7, 5, basket[rBase]) // the basket
+	m.HLine(16, 20, 3, basket[rDark])
+	m.Set(17, 4, basket[rLight])
+	m.FillEllipse(4, 8, 3, 3, e.Hex(0xd84030)) // an apple or two
+	m.FillEllipse(7, 9, 3, 3, e.Hex(0xc83020))
+	m.Set(5, 8, e.Hex(0xf08070))
+	return nativeArt(12, 13, m)
 }
 
 // household: everyone who lives in a house.

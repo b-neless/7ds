@@ -22,6 +22,9 @@ func (w *World) scheduleNaming(child, mother, father *Actor) {
 	if child == nil || mother == nil {
 		return
 	}
+	if regionOf(mother) != "" {
+		return // the Chapel of the Dawn and its notice board are the valley's: a child out in the realm is named at home among their own
+	}
 	who := []int{child.ID, mother.ID}
 	parents := []*Actor{mother}
 	if father != nil {

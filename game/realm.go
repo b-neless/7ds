@@ -658,6 +658,9 @@ func (w *World) realmDayAt(day int) {
 	w.folkBirthsDue(idx) // babies born today, wherever their mothers are
 	w.folkRoadsDay(idx)  // and those on the road who get where they were going
 	if r.FolkSet {
+		w.folkExploreDay(idx) // and explorers setting out (liveexplore.go)
+	}
+	if r.FolkSet {
 		w.folkCampsDay(idx, w.realmRand(day*31+11)) // and conceptions in the founding camps
 	}
 	defer w.folkReconcile(idx, w.realmRand(day*13+9)) // counts made people at the day's end
@@ -1466,8 +1469,8 @@ func (w *World) drawRealmMap(g *Game, fb *Img) {
 			hover = s
 		}
 	}
-	if lp := w.familyPlace(w.Player); lp != nil && lp.Facts.S.Kind == "camp" && w.playerKnowsAnything() {
-		// a founding's camp, home: on no map yet but yours
+	if lp := w.familyPlace(w.Player); lp != nil && (lp.Facts.S.Kind == "camp" || lp.Facts.S.Kind == "wild" || lp.Facts.S.Kind == "road") && w.playerKnowsAnything() {
+		// a founding's camp, an explorers' camp or the road: on no map but yours
 		sx, sy := x0+lp.Facts.S.X*cs+cs/2, y0+lp.Facts.S.Y*cs+cs/2
 		fb.FillRect(sx-2, sy-2, 4, 4, e.Hex(0xff3030))
 		fb.TextShadow(sx-e.TextWidth(lp.Name)/2, sy+4, lp.Name, cWhite, uiDark, 1)

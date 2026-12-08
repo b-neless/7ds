@@ -37,6 +37,69 @@ func TestFurniture(t *testing.T) {
 			t.Fatalf("no redrawn %s in the world", objNames[k])
 		}
 	}
+	// the market stalls too, wherever they stand, with the town's stalls
+	// and the roadside's drawn the same way
+	stalls := 0
+	for _, m := range w.MapList {
+		for _, o := range m.Objects {
+			if o.Kind == OStall && o.Art != nil {
+				stalls++
+				if !o.Art.Native || o.Art.Frames[0].W > 4*16 || o.Art.Frames[0].H > 3*16 {
+					t.Fatalf("%s drawn from a halved painting or out of scale", o.Label())
+				}
+			}
+		}
+	}
+	if sa := stallArt(0xc86a30, 2); stalls == 0 || !sa.Native || len(sa.Frames) != 2 {
+		t.Fatal("no stall at the game's scale")
+	}
+	// kept animals' homes (the hutch, the mews, the pigeon loft) and the
+	// yard's pieces
+	for _, k := range []ObjKind{OHutch, OMews, OLoft, OTrough, OFeedBin, OTrainingPost, ONestBox, OBirdTable, OHangingFeeder, OBirdBath, OParkSign, OGate, OFence} {
+		if a, _ := w.furnLook(&Object{Kind: k, TW: 1, TH: 1, Art: nativeArt(8, 17, paintHutchN())}); a == nil || !a.Native || a.Frames[0].W > 2*16 {
+			t.Fatalf("a %s isn't drawn at the game's scale", objNames[k])
+		}
+	}
+	// the standing props and the rest of the room's pieces drawn at the
+	// game's scale wherever they're put: signposts, the notice board, the
+	// well, graves, weapon racks, training dummies, rugs, plants,
+	// washstands, stairs
+	props := map[ObjKind]bool{OSign: true, ONotice: true, OWell: true, OGrave: true, ORack: true, ODummy: true, ORug: true, OPlant: true, OWashstand: true, OStairs: true,
+		OCampfire: true, OTent: true, OBedroll: true, OCairn: true, OHay: true, ODig: true, OScarecrow: true, OLamp: true, OShrine: true}
+	seenProp := map[ObjKind]bool{}
+	for _, m := range w.MapList {
+		for _, o := range m.Objects {
+			if props[o.Kind] && o.Art != nil {
+				seenProp[o.Kind] = true
+				if !o.Art.Native {
+					t.Fatalf("%s on %s drawn from a halved painting", o.Label(), m.ID)
+				}
+			}
+		}
+	}
+	for _, k := range []ObjKind{OWell, ONotice, OGrave, ORack, ODummy, ORug, OStairs, OCampfire, OHay, OLamp} {
+		if !seenProp[k] {
+			t.Fatalf("no %s in the world to look at", objNames[k])
+		}
+	}
+	for _, a := range []*Art{signArt(), picnicArt(1), graveArt(2), tentArt(), cairnArt(), bedrollArt(), cartArt(), campfireArt(), scarecrowArt(), hayArt(), digArt(), lampArt(), shrineArt()} {
+		if !a.Native || a.Frames[0].W > 3*16 {
+			t.Fatal("a signpost, picnic blanket, grave, tent, cairn, bedroll, cart or campfire from a halved painting")
+		}
+	}
+	// every kind of fence a tile wide, and rot showing on a rotten one
+	for _, k := range fenceKinds {
+		f := &Object{Kind: OFence, Var: k.Var, TW: 1, TH: 1, Art: single(PaintFenceH(), 16, 25), MaxHP: 10, HP: 10}
+		sound, _ := w.furnLook(f)
+		rot, _ := w.furnLook(&Object{Kind: OFence, Var: k.Var, TW: 1, TH: 1, Art: f.Art, MaxHP: 10, HP: 1})
+		if sound == nil || !sound.Native || sound.Frames[0].W != 16 || k.Var != fenceWorld && rot.Frames[0] == sound.Frames[0] {
+			t.Fatalf("a %s isn't drawn at the game's scale, or doesn't show rot", k.Name)
+		}
+	}
+	// a one-tile settle (a bench kit's) too, a tile wide
+	if a, _ := w.furnLook(&Object{Kind: OBench, TW: 1, TH: 1, Art: single(PaintBench(true), 25, 26)}); a == nil || !a.Native || a.Frames[0].W != 16 {
+		t.Fatal("a one-tile settle isn't drawn at the game's scale")
+	}
 	// chairs face four ways, each its own picture
 	seen := map[*Img]bool{}
 	for _, d := range []int{DirDown, DirUp, DirLeft, DirRight} {

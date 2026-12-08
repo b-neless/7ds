@@ -952,15 +952,17 @@ func ghostArt(id ItemID) *Art {
 	var a *Art
 	switch id {
 	case ITrough:
-		a = single(PaintTrough(false, false), 13, 13)
+		a = nativeArt(8, 9, paintTroughN(false, false)) // as they'll stand (yardart.go)
 	case IHutch:
-		a = single(PaintHutch(), 11, 21)
+		a = nativeArt(8, 17, paintHutchN()) // as it'll stand (furniture2.go)
+	case IMewsKit:
+		a = nativeArt(12, 32, paintMewsN())
 	case IParkSign:
-		a = single(PaintParkSign(), 10, 29)
+		a = nativeArt(5, 15, paintParkSignN())
 	case IFeedBin:
-		a = single(PaintFeedBin(), 10, 19)
+		a = nativeArt(6, 10, paintFeedBinN())
 	case ITrainingPost:
-		a = single(PaintTrainingPost(), 8, 33)
+		a = nativeArt(5, 17, paintTrainingPostN())
 	default:
 		ic := Items[id].Icon
 		if ic == nil {

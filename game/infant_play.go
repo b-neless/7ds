@@ -574,6 +574,9 @@ func (w *World) babyFeelings(p *Actor, c *InfantCare) string {
 func (w *World) babyWhere(p *Actor, c *InfantCare) string {
 	switch {
 	case p.CarriedBy != nil:
+		if lp := w.familyPlace(p); lp != nil && w.cultureOf(lp.Facts.S.Kingdom).Carry != "in arms" {
+			return "Carried by " + w.babyNameFor(p, p.CarriedBy) + ", " + w.cultureOf(lp.Facts.S.Kingdom).Carry // as babies are carried there
+		}
 		return "Held by " + w.babyNameFor(p, p.CarriedBy)
 	case c.Cradle:
 		return "Lying in your cradle"

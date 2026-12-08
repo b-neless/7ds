@@ -554,7 +554,7 @@ func (w *World) feedChild(x, a *Actor, c *InfantCare) {
 		}
 	case w.takeFromHome(x, a, IMilk):
 		c.Hunger = math.Min(100, c.Hunger+75) // spooned, a little at a time
-	case !young && w.takeFromHome(x, a, IBread, IApple, IStew):
+	case !young && w.takeFromHome(x, a, IBread, IApple, IStew, IFlatbread, IOatcakes, IEelStew, IPlantainCake, IRootBake):
 		c.Hunger = math.Min(100, c.Hunger+65) // mashed soft
 	case mother != nil && mother != x && w.livingFree(mother) && young:
 		// no milk in the house: to the mother (woken, if it's the night feed)

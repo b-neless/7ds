@@ -99,6 +99,16 @@ Environment:
 | The title is the world: no valley named, no region to choose, several kinds of place in its scenery | `TestTheTitleIsTheWorld` | **Passed** |
 | SIN sees the world's births: /births, /live, /realm person | `TestSinSeesTheWorldsBirths` | **Passed** |
 | A child learns the world: nothing as a baby, home by four, more by twelve but never all; anywhere they've been | `TestAChildLearnsTheWorld` | **Passed** |
+| Kingdoms have their own ways: kinds of country differ in building, dress, names, greeting, carrying babies and everyday food (sold at their markets); a capital's houses built its way, its people in its robes and colours, its born children named in its sounds | `TestKingdomsHaveTheirOwnWays` | **Passed** |
+| Lessons where there are any: a town with a faith's school teaches its children there; a place without one doesn't scold for lessons that don't exist | `TestLessonsWhereThereAreAny` | **Passed** |
+| Families who explore: households in the towns live by it; in three years of the realm some set out for a site in the wild, camp there with a home to go back to and come home, every place's count right each day with its explorers away | `TestExplorersSetOutAndComeHome` | **Passed** |
+| A child born at the family's camp in the wild (controlled: a town household due in a few days sent out by the realm's own setting-out): born at the camp, tent and the site there, recorded at the camp, kept over a save, then home along the road to the house they left, the baby with them | `TestABirthInTheWild` | **Passed** |
+| A family living as itself goes exploring (controlled day): the house kept, the baby carried along the road to the camp, a bedroll there, and home again to the same house | `TestAFamilyGoesExploring` | **Passed** |
+| Market stalls, the one-tile settle, the hutch, mews and pigeon loft, the yard's pieces, every kind of fence (rot showing), and the street's and camp's things (signposts, wells, graves, racks, dummies, rugs, plants, stairs, tents, carts, campfires, lamps, shrines, scarecrows, hay) drawn at the game's scale wherever they're put | `TestFurniture` | **Passed** |
+| The Midwinter Vigil: a villager who leaves the common is placed as going in, and the cold is felt out there | `TestMidwinterVigil` | **Passed** |
+| Neighbours become real: a passer-by you talk to and their household step out of the records into their house in the street (a house front until then), with their things; a small child gets to know the family of a child near their age; a death among them is buried in their own place, not the valley's yard; houses, street and grave kept over a save | `TestNeighboursBecomeReal` | **Passed** |
+| The realm's people marry: a free grown person matched from the place's records (other sex, same people, not kin), living together, the wife taking the family's name, the wedding in their own place | `TestTheRealmsPeopleMarry` | **Passed** |
+| A tool's wear on the hotbar: no bar when never used, short and amber when blunting, red when worn out | `TestToolWearOnTheHotbar` | **Passed** |
 | One seed, one world for a fortnight: two worlds of the same seed, compared every day for fourteen days, match in every person's place, health, coins and belongings and every shop's stock | `TestOneSeedOneFortnight` | **Passed** |
 
 ## Camera and rendering stability (CAMERA)

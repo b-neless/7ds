@@ -93,7 +93,7 @@ func (w *World) genBarrows(over *Map, sd uint32) *Map {
 	first := rooms[0]
 	sx, sy := first.x+1, first.y
 	m.Set(sx, sy, TCobble)
-	st := w.put(m, OStairs, sx, sy, 0, 0, single(PaintStairsUp(), 17, 54))
+	st := w.put(m, OStairs, sx, sy, 0, 0, nativeArt(8, 27, paintStairsUpN()))
 	st.SortDY = -30
 	// the way down: a dark stair beside the ruin
 	ex, ey := ruin.TX-2, ruin.TY
@@ -106,7 +106,7 @@ func (w *World) genBarrows(over *Map, sd uint32) *Map {
 			w.RemoveObject(o)
 		}
 	}
-	down := w.put(over, OStairs, ex, ey, 0, 0, single(paintStairsDown(), 12, 20))
+	down := w.put(over, OStairs, ex, ey, 0, 0, nativeArt(6, 10, paintStairsDown()))
 	down.Name = "Steps into the dark"
 	over.Portals = append(over.Portals, &Portal{From: over, TX: ex, TY: ey, To: m, ToX: sx, ToY: sy + 1, Dir: DirDown, Name: "The Watchtower Vaults"})
 	m.Portals = append(m.Portals, &Portal{From: m, TX: sx, TY: sy, To: over, ToX: ex, ToY: ey + 1, Dir: DirDown, Name: "The ridge"})
@@ -117,7 +117,7 @@ func (w *World) genBarrows(over *Map, sd uint32) *Map {
 		for i := 0; i < 2; i++ {
 			x, y := rm.x+1+r.Intn(max(1, rm.w-2)), rm.y+1+r.Intn(max(1, rm.h-2))
 			if w.objAtTile(m, x, y) == nil && !(x == sx && y <= sy+1) {
-				d := w.put(m, ODig, x, y, 0, 0, single(PaintDigSite(), 9, 10))
+				d := w.put(m, ODig, x, y, 0, 0, digArt())
 				d.Name = "Disturbed earth"
 				d.Flat = true
 			}
@@ -135,7 +135,7 @@ func (w *World) genBarrows(over *Map, sd uint32) *Map {
 	// dig sites by the ruin above, too
 	for i, d := range [][2]int{{ruin.TX - 2, ruin.TY + 2}, {ruin.TX + 4, ruin.TY + 2}} {
 		if over.Walkable(d[0], d[1]) && w.objAtTile(over, d[0], d[1]) == nil {
-			o := w.put(over, ODig, d[0], d[1], 0, 0, single(PaintDigSite(), 9, 10))
+			o := w.put(over, ODig, d[0], d[1], 0, 0, digArt())
 			o.Name = "Ash-dark soil"
 			o.Flat = true
 			_ = i
@@ -245,23 +245,20 @@ func (w *World) DonateFinds(scholar *Actor) string {
 	return msg
 }
 
-func PaintDigSite() *Img {
-	m := e.NewImage(18, 12)
-	m.FillEllipse(1, 2, 16, 9, e.Hex(0x5a4030))
-	m.FillEllipse(4, 4, 9, 5, e.Hex(0x3a2a20))
-	m.Set(3, 3, e.Hex(0x8a7050))
-	m.Set(14, 7, e.Hex(0x8a7050))
-	return m
-}
-
 func paintStairsDown() *Img {
-	m := e.NewImage(24, 22)
-	m.FillRect(2, 4, 20, 16, e.Hex(0x4a4640))
-	for i := 0; i < 4; i++ {
-		m.FillRect(4+i, 6+i*3, 16-i*2, 2, e.Shade(e.Hex(0x6a645a), 1-float64(i)*0.15))
+	// stone steps going down into the ground, at the game's own scale: the
+	// worn edge of the opening, the treads falling into the dark
+	m := e.NewImage(12, 11)
+	st := stoneRamp
+	faceBox(m, 0, 1, 12, 9, st)
+	topBox(m, 0, 0, 12, 2, st)
+	for i := 0; i < 3; i++ {
+		c := []uint32{st[rLight], st[rBase], st[rShade]}[i]
+		m.FillRect(2+i, 3+i*2, 8-i*2, 1, c)
+		m.FillRect(2+i, 4+i*2, 8-i*2, 1, st[rDark])
 	}
-	m.FillRect(8, 16, 8, 4, e.Hex(0x0a080a))
-	chibiOutline(m)
+	m.FillRect(4, 8, 4, 2, e.Hex(0x0a080a))
+	outlineOpaque(m, st[rOut])
 	return m
 }
 

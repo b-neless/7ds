@@ -47,6 +47,9 @@ func (w *World) outingPlan() {
 	if w.Outing != nil || p == nil || !bornInWorld(p) || p.Removed || w.Over == nil {
 		return
 	}
+	if mo := w.actorByID(p.P.Parents[0]); mo != nil && regionOf(mo) != "" {
+		return // the valley's days out (its river, its market, its Archive): a family out in the realm has its own place's days instead
+	}
 	if w.archiveVisit(p) {
 		return // a parent who saw something odd wants it looked at, any day
 	}
@@ -406,8 +409,8 @@ func (w *World) archiveVisit(p *Actor) bool {
 		return false
 	}
 	s := w.actorByID(p.P.SignSeenBy)
-	if s == nil || s.NPC == nil || s.NPC.Dead || s.NPC.Home == nil {
-		return false
+	if s == nil || s.NPC == nil || s.NPC.Dead || s.NPC.Home == nil || regionOf(s) != "" {
+		return false // (Mira's the valley's: a parent out in the realm can't walk the child to her)
 	}
 	o := &Outing{Parent: s.ID, Child: p.ID, Kind: "archive", Day: w.dayIndex(), Hour: 14.5, Who: mira.ID}
 	dx, dy := mira.NPC.Work.DoorTile(0)

@@ -269,6 +269,7 @@ type TownFacts struct {
 	Stage int    `json:",omitempty"`
 	From  string `json:",omitempty"`
 	To    string `json:",omitempty"` // a road's far end (liveroad.go)
+	Tents int    `json:",omitempty"` // a camp's tents, counted when it was first laid out (livecamp.go)
 }
 
 // TownSeat: a guild or a faith's house in a town (I: its index in the
@@ -344,7 +345,14 @@ func (w *World) layTown(f *TownFacts, id string, transient bool, homes []*LiveHo
 	if arenaH > 0 {
 		W = max(W, 50)
 	}
-	m := NewMap(id, s.Name, W, H, TGrass)
+	ground := TGrass // the ground the town stands on, by its country
+	switch uint8(s.Biome) {
+	case RBDesert, RBSavanna:
+		ground = TSand
+	case RBAshland:
+		ground = TBurnt
+	}
+	m := NewMap(id, s.Name, W, H, ground)
 	m.Seed = uint32(r.Intn(1 << 30))
 	m.Transient = transient
 	m.Town = s.Name
@@ -353,7 +361,7 @@ func (w *World) layTown(f *TownFacts, id string, transient bool, homes []*LiveHo
 		m.facAt[i] = -1
 	}
 	w.AddMap(m)
-	tl := &townLay{w: w, m: m, s: s, k: k, r: r, mainY: mainY, f: f}
+	tl := &townLay{w: w, m: m, s: s, k: k, r: r, mainY: mainY, f: f, ground: ground}
 	paved := TDirt
 	if s.Kind == "town" || s.Kind == "city" {
 		paved = TCobble
@@ -394,7 +402,7 @@ func (w *World) layTown(f *TownFacts, id string, transient bool, homes []*LiveHo
 	tl.scenery(4, 2, mainY)
 	// the gate on the road in
 	gx, gy := 1, mainY+1
-	gate := w.put(m, OProp, gx, gy-1, 0, 0, single(PaintGate(true), 8, 23))
+	gate := w.put(m, OProp, gx, gy-1, 0, 0, nativeArt(8, 13, paintGateN(true)))
 	gate.Name, gate.Town = "The road gate", "gate"
 	m.townSpawn = [2]float64{float64(3*TS + TS/2), float64(gy*TS + TS/2)}
 	BakeGround(m)
@@ -416,6 +424,7 @@ type townLay struct {
 	plots   [][4]int // x, y, w, h of each building put up
 	nHouses int
 	f       *TownFacts
+	ground  Tile // open ground: grass, or sand or ash where the country is
 }
 
 // free: whether a rectangle of tiles is open grass.
@@ -423,7 +432,7 @@ func (tl *townLay) free(x, y, bw, bh int) bool {
 	m := tl.m
 	for yy := y; yy < y+bh; yy++ {
 		for xx := x; xx < x+bw; xx++ {
-			if !m.In(xx, yy) || m.At(xx, yy) != TGrass || m.Block[yy*m.W+xx] > 0 {
+			if !m.In(xx, yy) || m.At(xx, yy) != tl.ground || m.Block[yy*m.W+xx] > 0 {
 				return false
 			}
 		}
@@ -485,7 +494,7 @@ func (tl *townLay) style(kind BKind, sign int) BStyle {
 		st.Shutters = []uint32{0xb83c3c, 0x3c6e5a, 0x3a6a9a, 0x6a9ac0, 0x4a7a3a, 0xc8a040}[r.Intn(6)]
 	}
 	st.Flowers = r.Chance(0.35)
-	return st
+	return tl.w.cultureOf(tl.s.Kingdom).buildStyle(st) // the kingdom's own way of building (culture.go)
 }
 
 // plot finds room on a street for a building of a width and height,
@@ -536,7 +545,7 @@ func (tl *townLay) place(name string, kind BKind, bw, bh int, sign int, tag stri
 	}
 	b := tl.w.facade(tl.m, name, kind, x, y, bw, bh, []int{door}, []int{1, bw - 2}, st)
 	if tag != "" {
-		sg := tl.w.put(tl.m, OProp, x+door, y+bh, 0, 0, single(PaintSign(), 12, 30))
+		sg := tl.w.put(tl.m, OProp, x+door, y+bh, 0, 0, signArt())
 		sg.Name, sg.Town = name, tag
 	}
 	tl.plots = append(tl.plots, [4]int{x, y, bw, bh})
@@ -579,7 +588,7 @@ func (tl *townLay) square3(goods []string) {
 	sq := tl.square
 	if sq[2] == 0 {
 		// no square: the notice board stands by the road in
-		nb := w.put(m, OProp, 4, tl.mainY-1, 1, 1, single(PaintNoticeBoard(), 23, 48))
+		nb := w.put(m, OProp, 4, tl.mainY-1, 1, 1, noticeArt())
 		nb.Name, nb.Town = "Notice board", "notices"
 		tl.well(6, tl.mainY+4)
 		return
@@ -592,7 +601,7 @@ func (tl *townLay) square3(goods []string) {
 				break
 			}
 			sx := x0 + 1 + i*2
-			o := w.put(m, OProp, sx, y0+1, 2, 1, &Art{Frames: []*Img{PaintStall(cols[i%len(cols)], i%4, 0), PaintStall(cols[i%len(cols)], i%4, 1)}, OX: 38, OY: 64})
+			o := w.put(m, OProp, sx, y0+1, 2, 1, stallArt(cols[i%len(cols)], i%4))
 			o.Name, o.Town, o.AnimRate = strings.Title(g)+" stall", "market", 0.7
 		}
 	}
@@ -602,7 +611,7 @@ func (tl *townLay) square3(goods []string) {
 	} else {
 		tl.well(x0+6, y0+5)
 	}
-	nb := w.put(m, OProp, x0, y0+7, 1, 1, single(PaintNoticeBoard(), 23, 48))
+	nb := w.put(m, OProp, x0, y0+7, 1, 1, noticeArt())
 	nb.Name, nb.Town = "Notice board", "notices"
 	for _, p := range [][2]int{{x0 + 2, y0 + 6}, {x0 + 10, y0 + 6}} {
 		bn := w.put(m, OBench, p[0], p[1], 2, 1, single(PaintBench(true), 25, 26))
@@ -611,7 +620,7 @@ func (tl *townLay) square3(goods []string) {
 }
 
 func (tl *townLay) well(x, y int) {
-	o := tl.w.put(tl.m, OProp, x, y, 2, 1, single(PaintWell(), 26, 60))
+	o := tl.w.put(tl.m, OProp, x, y, 2, 1, wellArt())
 	o.Name, o.Town = "Well", "well"
 }
 
@@ -629,7 +638,7 @@ func (tl *townLay) specials() {
 		}
 		tl.place(name, BChapel, 9, 9, 0, "temple", true)
 	} else if f != nil {
-		sh := w.put(tl.m, OProp, 8, tl.mainY+4, 1, 1, single(PaintShrine(), 12, 40))
+		sh := w.put(tl.m, OProp, 8, tl.mainY+4, 1, 1, shrineArt())
 		sh.Name, sh.Town = "Wayside shrine", "temple"
 	}
 	if k != nil && k.Capital == s.Name {
@@ -640,7 +649,7 @@ func (tl *townLay) specials() {
 				st := tl.style(BWarden, 0)
 				st.Wall, st.WallC, st.Roof = 1, c.Style.WallC, 2
 				w.facade(tl.m, "The court's garderobe", BWarden, gx, gy, 3, 4, []int{1}, nil, st)
-				sg := w.put(tl.m, OProp, gx+1, gy+4, 0, 0, single(PaintSign(), 12, 30))
+				sg := w.put(tl.m, OProp, gx+1, gy+4, 0, 0, signArt())
 				sg.Name, sg.Town = "The court's garderobe", "latrine"
 			}
 		}
@@ -725,7 +734,7 @@ func (tl *townLay) sanitation() {
 				}
 				scr := w.put(m, OProp, x, y-1, 0, 0, single(PaintHurdle(), 16, 25))
 				scr.Name = "Wattle screen"
-				p := w.put(m, OProp, x, y, 0, 0, single(PaintDigSite(), 9, 10))
+				p := w.put(m, OProp, x, y, 0, 0, digArt())
 				p.Name, p.Town, p.Flat = "Latrine pit", "pit", true
 				n++
 			}
@@ -734,7 +743,7 @@ func (tl *townLay) sanitation() {
 			// at the far end of the place, away from the road in
 			scr := w.put(m, OProp, m.W-5, tl.mainY+4, 0, 0, single(PaintHurdle(), 16, 25))
 			scr.Name = "Wattle screen"
-			p := w.put(m, OProp, m.W-5, tl.mainY+5, 0, 0, single(PaintDigSite(), 9, 10))
+			p := w.put(m, OProp, m.W-5, tl.mainY+5, 0, 0, digArt())
 			p.Name, p.Town, p.Flat = "Latrine pit", "pit", true
 		}
 	default:
@@ -764,11 +773,11 @@ func (tl *townLay) coachYard() {
 	w, m := tl.w, tl.m
 	y := tl.mainY + 4
 	m.Fill(2, y, 8, 5, TDirt)
-	c := w.put(m, OProp, 4, y+1, 2, 1, single(PaintCart(), 34, 44))
+	c := w.put(m, OProp, 4, y+1, 2, 1, cartArt())
 	c.Name = "Coach"
-	sg := w.put(m, OProp, 3, y, 0, 0, single(PaintSign(), 12, 30))
+	sg := w.put(m, OProp, 3, y, 0, 0, signArt())
 	sg.Name, sg.Town = "The coach yard", "coach"
-	tr := w.put(m, OProp, 7, y+2, 1, 1, single(PaintTrough(true, false), 13, 13))
+	tr := w.put(m, OProp, 7, y+2, 1, 1, nativeArt(8, 9, paintTroughN(true, false)))
 	tr.Name = "Horse trough"
 }
 
@@ -780,7 +789,7 @@ func (tl *townLay) lamps() {
 	for _, sy := range tl.streets {
 		for x := 6; x < tl.m.W-4; x += 9 {
 			if tl.clearOf(x, sy+3) {
-				o := tl.w.put(tl.m, OLamp, x, sy+3, 0, 0, &Art{Frames: []*Img{PaintLampPost(false), PaintLampPost(true)}, OX: 8, OY: 54})
+				o := tl.w.put(tl.m, OLamp, x, sy+3, 0, 0, lampArt())
 				o.Light, o.LightC = 110, 0xffd080
 			}
 		}
@@ -800,7 +809,7 @@ func (tl *townLay) arena(top, h int) {
 		name = "colosseum works"
 	}
 	sign := func(x, y int) {
-		sg := w.put(m, OProp, x, y, 0, 0, single(PaintSign(), 12, 30))
+		sg := w.put(m, OProp, x, y, 0, 0, signArt())
 		sg.Name, sg.Town = strings.Title(name), "arena"
 		if s.ArenaWork > 0 {
 			sg.Town = "works"
@@ -829,8 +838,8 @@ func (tl *townLay) arena(top, h int) {
 		for _, p := range [][2]int{{x0, y0}, {x0 + 11, y0}, {x0, y0 + 7}, {x0 + 11, y0 + 7}} {
 			w.put(m, OProp, p[0], p[1], 0, 0, single(PaintStake(), 3, 14)).Name = "Corner stake"
 		}
-		w.put(m, OTrainingPost, x0+2, y0+1, 1, 1, single(PaintTrainingPost(), 8, 33)).Name = "Training post"
-		w.put(m, OProp, x0+9, y0+1, 1, 1, single(PaintWeaponRack(), 21, 45)).Name = "Rack of wooden swords"
+		w.put(m, OTrainingPost, x0+2, y0+1, 1, 1, nativeArt(5, 17, paintTrainingPostN())).Name = "Training post"
+		w.put(m, OProp, x0+9, y0+1, 1, 1, rackArt()).Name = "Rack of wooden swords"
 		bench(x0+3, y0+9, DirUp)
 		bench(x0+7, y0+9, DirUp)
 		sign(cx, y0-1)
@@ -846,7 +855,7 @@ func (tl *townLay) arena(top, h int) {
 		}
 		for yy := cy - 3; yy <= cy+3; yy++ {
 			for xx := cx - 4; xx <= cx+4; xx++ {
-				if m.At(xx, yy) == TGrass {
+				if m.At(xx, yy) == tl.ground {
 					m.Set(xx, yy, TSand)
 				}
 			}
@@ -864,7 +873,7 @@ func (tl *townLay) arena(top, h int) {
 			bench(x, y0-2, DirDown) // the stands along the north
 		}
 		for _, x := range []int{x0 + 1, x0 + 21} {
-			t := w.put(m, OProp, x, y0+7, 2, 1, single(paintTent(), 30, 46))
+			t := w.put(m, OProp, x, y0+7, 2, 1, tentArt())
 			t.Name = "Pavilion"
 		}
 		col := uint32(0xb83c3c)
@@ -875,7 +884,7 @@ func (tl *townLay) arena(top, h int) {
 			w.put(m, OBanner, x, y0-1, 0, 0, &Art{Frames: []*Img{PaintBanner(col, 0), PaintBanner(col, 1), PaintBanner(col, 2), PaintBanner(col, 3)}, OX: 5, OY: 66}).AnimRate = 5
 		}
 		if s.Arena == "royal tourney ground" {
-			rb := w.put(m, OProp, cx, y0-3, 2, 1, single(paintTent(), 30, 46))
+			rb := w.put(m, OProp, cx, y0-3, 2, 1, tentArt())
 			rb.Name, rb.Town = "The royal stand", "royalbox"
 		}
 		sign(cx+2, top)
@@ -1033,7 +1042,7 @@ func (tl *townLay) colosseum(cx, cy, h int) {
 			if m.At(cx, y) == TRock || m.At(cx+1, y) == TRock {
 				m.Set(cx, y, TCobble)
 				m.Set(cx+1, y, TCobble)
-			} else if m.At(cx, y) == TGrass {
+			} else if m.At(cx, y) == tl.ground {
 				break
 			}
 		}
@@ -1061,7 +1070,7 @@ func (tl *townLay) colosseum(cx, cy, h int) {
 	}
 	for y := cy - int(ry); y < cy; y++ {
 		if rr, _ := ring(cx, y); rr >= 0.56 && rr <= 0.7 && m.At(cx, y) == TFloorStone {
-			rb := w.put(m, OProp, cx, y, 2, 1, single(paintTent(), 30, 46))
+			rb := w.put(m, OProp, cx, y, 2, 1, tentArt())
 			rb.Name, rb.Town = "The royal box", "royalbox"
 			break
 		}
@@ -1084,12 +1093,12 @@ func (tl *townLay) colosseum(cx, cy, h int) {
 			continue
 		}
 		if m.At(x, y) == TCobble && m.At(x+1, y) == TCobble && tl.clearOf(x, y) && tl.clearOf(x+1, y) && a%5 == 0 {
-			st := w.put(m, OProp, x, y, 2, 1, &Art{Frames: []*Img{PaintStall(0xc86a30, n%4, 0), PaintStall(0xc86a30, n%4, 1)}, OX: 38, OY: 64})
+			st := w.put(m, OProp, x, y, 2, 1, stallArt(0xc86a30, n%4))
 			st.Name, st.Town, st.AnimRate = "Food stall", "market", 0.7
 			n++
 		}
 	}
-	tk := w.put(m, OProp, cx-int(rx)-2, cy+2, 0, 0, single(PaintSign(), 12, 30))
+	tk := w.put(m, OProp, cx-int(rx)-2, cy+2, 0, 0, signArt())
 	tk.Name, tk.Town = "Ticket office", "tickets"
 	// the path from the streets round to the west gate
 	m.Fill(cx-int(rx)-3, cy-int(ry)-2, 2, int(ry)+3, tl.paved)
@@ -1120,7 +1129,7 @@ func (tl *townLay) arenaYard(x0, x1, laneY int) {
 		st := tl.style(b.kind, b.sign)
 		st.Wall, st.WallC, st.Roof, st.RoofC = 1, 0xc8c2b4, 2, 0x4a5670
 		w.facade(m, b.name, b.kind, x, laneY-b.bh, b.bw, b.bh, []int{b.bw / 2}, []int{1, b.bw - 2}, st)
-		sg := w.put(m, OProp, x+b.bw/2, laneY, 0, 0, single(PaintSign(), 12, 30))
+		sg := w.put(m, OProp, x+b.bw/2, laneY, 0, 0, signArt())
 		sg.Name, sg.Town = b.name, b.tag
 		x += b.bw + 1
 	}
@@ -1130,19 +1139,19 @@ func (tl *townLay) arenaYard(x0, x1, laneY int) {
 	if x1-x0 >= 9 {
 		for xx := x0; xx < x0+9; xx++ {
 			for yy := ty; yy < ty+5; yy++ {
-				if m.At(xx, yy) == TGrass {
+				if m.At(xx, yy) == tl.ground {
 					m.Set(xx, yy, TDirt)
 				}
 			}
 		}
 		for _, px := range []int{x0 + 2, x0 + 5} {
 			if tl.clearOf(px, ty+1) {
-				tp := w.put(m, OTrainingPost, px, ty+1, 1, 1, single(PaintTrainingPost(), 8, 33))
+				tp := w.put(m, OTrainingPost, px, ty+1, 1, 1, nativeArt(5, 17, paintTrainingPostN()))
 				tp.Name = "Training post"
 			}
 		}
 		if tl.clearOf(x0+7, ty+1) {
-			w.put(m, OProp, x0+7, ty+1, 1, 1, single(PaintWeaponRack(), 21, 45)).Name = "Rack of blunted blades"
+			w.put(m, OProp, x0+7, ty+1, 1, 1, rackArt()).Name = "Rack of blunted blades"
 		}
 	}
 }
@@ -1174,13 +1183,13 @@ func (tl *townLay) scenery(n int, y0, y1 int) {
 		ok := true
 		for dy := -1; dy <= 1 && ok; dy++ {
 			for dx := -1; dx <= 1 && ok; dx++ {
-				ok = m.At(x+dx, y+dy) == TGrass && tl.clearOf(x+dx, y+dy)
+				ok = m.At(x+dx, y+dy) == tl.ground && tl.clearOf(x+dx, y+dy)
 			}
 		}
 		if !ok {
 			continue
 		}
-		if r.Chance(0.6) {
+		if r.Chance(0.6) && tl.ground == TGrass {
 			o := w.put(m, OProp, x, y, 1, 1, TreeArt(r.Intn(3), uint32(r.Intn(1<<20))))
 			o.Name = "Tree"
 		} else {

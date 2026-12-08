@@ -1,6 +1,7 @@
 package game
 
 import (
+	"fmt"
 	"math"
 	"path/filepath"
 	"strings"
@@ -1105,6 +1106,16 @@ func (g *Game) doInteract(it *Interactable) {
 	}
 	if it.Act != nil && it.Act.folk != nil {
 		w.Toast(w.AskFolk(a, it.Act), 0xe0d0b0) // a townsperson abroad
+		if met := w.meetFolk(it.Act); met != nil {
+			// someone of a place you live in: theirs are real people now (liveneighbours.go)
+			if h := w.liveHomeOf(met); h != nil {
+				where := "rough, in the town"
+				if h.Name != "" {
+					where = "in a house along the street"
+				}
+				w.Toast(fmt.Sprintf("You'll know %s again: the %s family live %s.", met.Name, h.Family, where), 0xd8e0c0)
+			}
+		}
 		return
 	}
 	if it.Act != nil && strings.HasPrefix(it.Label, "Pickpocket") {

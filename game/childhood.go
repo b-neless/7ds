@@ -419,8 +419,10 @@ func (w *World) childTick() {
 		}
 		// nothing in: whoever has the coin sends out for something
 		if lp := w.familyPlace(p); lp != nil {
-			// out in the realm: a loaf from the market or the inn, paid for
-			price := w.breadPrice(lp)
+			// out in the realm: the country's own food from the market or the
+			// inn, paid for
+			staple := w.stapleOf(lp)
+			price := w.stapleprice(lp, staple)
 			for _, x := range pars {
 				if x.Coins >= price {
 					x.Coins -= price
@@ -429,7 +431,7 @@ func (w *World) childTick() {
 					if m := w.liveMap(lp); m != nil && w.foodStall(m) != nil {
 						where = "the market"
 					}
-					w.Toast(fmt.Sprintf("The pantry's bare, so %s fetches a loaf from %s. \"Here. Eat.\"", firstName(x.Name), where), 0xe0c0a0)
+					w.Toast(fmt.Sprintf("The pantry's bare, so %s fetches %s from %s. \"Here. Eat.\"", firstName(x.Name), strings.ToLower(Items[staple].Name), where), 0xe0c0a0)
 					return
 				}
 			}

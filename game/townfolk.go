@@ -242,7 +242,7 @@ func (w *World) AskFolk(a, f *Actor) string {
 	}
 	f.folk.asked = day
 	k := w.Realm.K(s.Kingdom)
-	var says []string
+	says := []string{"\"" + w.cultureOf(s.Kingdom).Greet + "\""} // as they greet a stranger there
 	if fk := w.folkIdx().byID[f.folk.who]; f.folk.who != 0 && fk != nil {
 		says = append(says, w.folkIntro(fk))
 	}
@@ -323,7 +323,21 @@ func (w *World) folkLook(f *Folk, day int) Look {
 	case age/lifespan(race) > 0.68:
 		l.Elder, l.HairC = true, 0x9a9a9e
 	}
-	return l
+	return w.cultureOf(w.folkKingdom(f)).dressFor(l, r) // dressed in their kingdom's way (culture.go)
+}
+
+// folkKingdom: the kingdom someone of the records lives in (or is going
+// to, or founding a place for).
+func (w *World) folkKingdom(f *Folk) string {
+	for _, place := range []string{f.At, f.To} {
+		if s := w.Realm.S(place); s != nil {
+			return s.Kingdom
+		}
+		if fd := w.founding(place); fd != nil {
+			return fd.Kingdom
+		}
+	}
+	return ""
 }
 
 // folkIntro: who a townsperson is, in their own words, true of the record.

@@ -68,7 +68,7 @@ func (w *World) PutUpScarecrow(p *Actor) string {
 }
 
 func (w *World) placeScarecrow(m *Map, tx, ty int) *Object {
-	o := w.put(m, OScarecrow, tx, ty, 1, 1, single(PaintScarecrow(), 14, 44))
+	o := w.put(m, OScarecrow, tx, ty, 1, 1, scarecrowArt())
 	o.Owner = w.Player
 	return o
 }
@@ -227,30 +227,6 @@ func PaintCrow(frame int) *Img {
 	m.HLine(9, 11, 4, black) // tail
 	m.Set(5, 8, e.Hex(0x3a3030))
 	m.Set(7, 8, e.Hex(0x3a3030))
-	m.Outline(cOutline)
-	return m
-}
-
-// PaintScarecrow: a straw man in an old blue coat and a battered hat.
-func PaintScarecrow() *Img {
-	m := e.NewImage(28, 46)
-	pole, straw := e.Hex(0x7a5232), e.Hex(0xd8c088)
-	m.FillRect(13, 14, 2, 32, pole)
-	m.FillRect(2, 16, 24, 2, pole)
-	m.FillRect(8, 15, 12, 14, e.Hex(0x4a5a7a)) // coat
-	m.FillRect(8, 15, 12, 2, e.Hex(0x5a6a8a))
-	m.FillRect(10, 20, 2, 2, e.Hex(0xb84a3a)) // a patch
-	for _, x := range []int{2, 3, 24, 25} {
-		m.VLine(x, 17, 20, straw) // straw hands
-	}
-	m.FillRect(10, 28, 3, 4, straw)
-	m.FillRect(15, 28, 3, 4, straw)
-	m.FillEllipse(9, 5, 10, 10, e.Hex(0xe0d0a0)) // sack head
-	m.Set(12, 9, e.Hex(0x2a2228))
-	m.Set(16, 9, e.Hex(0x2a2228))
-	m.HLine(12, 16, 12, e.Hex(0x8a6a4a))
-	m.FillRect(7, 4, 14, 2, e.Hex(0x5a3e24)) // hat brim
-	m.FillRect(10, 0, 8, 5, e.Hex(0x6a4a2a))
 	m.Outline(cOutline)
 	return m
 }

@@ -65,17 +65,6 @@ func paintKeeperIcon(m *Img, id ItemID) bool {
 	return true
 }
 
-func PaintFeedBin() *Img {
-	m := e.NewImage(20, 20)
-	m.FillRect(2, 6, 16, 13, e.Hex(0x8a6a3a))
-	m.FillRect(1, 3, 18, 4, e.Hex(0xa8844a))
-	for _, x := range []int{6, 12} {
-		m.VLine(x, 8, 18, e.Hex(0x6a4a2a))
-	}
-	m.Outline(cOutline)
-	return m
-}
-
 func PaintHayeNet(full bool) *Img {
 	m := e.NewImage(32, 22)
 	m.VLine(1, 2, 21, e.Hex(0x8a6a3a))
