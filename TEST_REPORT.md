@@ -91,7 +91,8 @@ Environment:
 | A content baby held a good while at home is put down to play, somewhere safe, on the floor; on the floor they can roll and scoot, and the next milestone shows | `TestBabyPutDownToPlay` | **Passed** |
 | Births across the realm (controlled): a capital, a village, hill country, a desert town, rented rooms, a family with no roof, a founding's camp; each the real household's child at their real home, nobody made up, the valley's people not told, the baby fed there | `TestBirthsAcrossTheRealm` | **Passed** |
 | Births follow the people: 3 worlds, 120 births chosen day by day from 52,092 eligible pregnancies; by kind of place, home and kingdom within 4σ of the pregnancies' own shares; valley chosen 0 times, expected 0.0 | `TestBirthsFollowThePeople` | **Passed** |
-| The birth is where she is: a household moved to another kingdom before her time has the child there; the place left is never made live | `TestTheBirthIsWhereSheIs` | **Passed** |
+| The birth is where she is: a household that moves and gets there before her time has the child there; the place left is never made live | `TestTheBirthIsWhereSheIs` | **Passed** |
+| A birth on the road: a household still travelling when her time comes has the child by their cart on the road, recorded there; days later they arrive where they were going, the baby with them, the road let go | `TestABirthOnTheRoad` | **Passed** |
 | A place never walked, made live for a birth: its people as the realm had them that morning, nobody added, laid out as it stood, grandparents on the tree, the child counted next day | `TestTheirPlaceIsAsItWas` | **Passed** |
 | Born abroad, saved and loaded: same baby, same family in the same house, store kept, place laid out the same, life going on there | `TestABirthAbroadSavesAndLoads` | **Passed** |
 | A family abroad lives its days: to work and back with pay, food bought, meals at home, nobody off to the valley | `TestAFamilyAbroadLivesItsDays` | **Passed** |

@@ -449,7 +449,7 @@ func (w *World) childTick() {
 		w.Toast(firstName(par.Name)+": \"The pantry's bare and the purse is empty, love. We'll manage.\"", 0xe0c0a0)
 	}
 	// out after dark: a parent comes looking
-	if pd.Age < 13 && (h >= 20.5 || h < 5) && !atHome && pd.CurfewDay != today && !p.Sleeping {
+	if pd.Age < 13 && (h >= 20.5 || h < 5) && !atHome && pd.CurfewDay != today && !p.Sleeping && p.CarriedBy == nil && w.can(p, CapWalk) && w.ageYears(p) >= 4*growScale(p) {
 		pd.CurfewDay = today
 		par := pars[0]
 		for _, x := range pars {
@@ -461,15 +461,17 @@ func (w *World) childTick() {
 			w.SetActivity(par, w.planFetchChild(par, p))
 		}
 	}
-	// lessons: a strict parent hears if they were skipped
-	if !w.IsRestDay() && pd.Age >= 6 && pd.Age < 13 && h >= 11 && h < 11.1 && pd.SchoolDay != today && pd.TruantDay != today {
+	// lessons: a strict parent hears if they were skipped (where there are
+	// lessons to skip: the valley's, or a town school out in the realm)
+	school, teacher := w.schoolFor(p)
+	if school && !w.IsRestDay() && pd.Age >= 6 && pd.Age < 13 && h >= 11 && h < 11.1 && pd.SchoolDay != today && pd.TruantDay != today {
 		pd.TruantDay = today
 		for _, par := range pars {
 			pa := parentingOf(par.NPC)
 			if pa.Strict > 0.5 {
 				par.NPC.R(p.ID).Aff -= 2 * pa.Strict
 				par.NPC.Remember(w, MemBrokenPromise, p.ID, 0.2, "skipped lessons")
-				w.Message("Lessons", fmt.Sprintf("Mira sent word you weren't at lessons this morning. %s is not pleased.", firstName(par.Name)))
+				w.Message("Lessons", fmt.Sprintf("%s sent word you weren't at lessons this morning. %s is not pleased.", capFirst(teacher), firstName(par.Name)))
 				break
 			}
 		}
@@ -510,7 +512,8 @@ func (g *Game) SitLessons() string {
 	p.P.SchoolDay = w.dayIndex() + 1
 	end := math.Floor(w.Clock/1440)*1440 + 11*60
 	start := w.Clock
-	g.PassTime(end, "Letters, sums and Mira's patience...", func() {
+	_, teacher := w.schoolFor(p)
+	g.PassTime(end, "Letters, sums and "+teacher+"'s patience...", func() {
 		hours := (w.Clock - start) / 60
 		if l := w.studyTongue(); l != "" {
 			w.learnTongue(p, l, 0.01*hours)

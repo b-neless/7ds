@@ -1127,6 +1127,12 @@ func (g *Game) doInteract(it *Interactable) {
 		g.SkipTime(w.Clock+w.wantSkip, "A while passes...", nil)
 		w.wantSkip = 0
 	}
+	if msg == "#lessons" {
+		msg = g.SitLessons() // a child at their own town's school (liveplace.go)
+		if msg == "#close" {
+			msg = ""
+		}
+	}
 	if strings.HasPrefix(msg, "town:") {
 		g.openTownPlace(strings.TrimPrefix(msg, "town:"))
 		return

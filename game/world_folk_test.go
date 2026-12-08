@@ -13,8 +13,8 @@ func TestTheRealmIsPeople(t *testing.T) {
 	count := func() {
 		ix := w.folkIdx()
 		for _, s := range w.Realm.Settlements {
-			if !s.Home && !s.Abandoned && ix.live[s.Name] != s.Pop {
-				t.Fatalf("%s counts %d but has %d people", s.Name, s.Pop, ix.live[s.Name])
+			if !s.Home && !s.Abandoned && ix.live[s.Name]+ix.incoming[s.Name] != s.Pop {
+				t.Fatalf("%s counts %d but has %d people (and %d on the way)", s.Name, s.Pop, ix.live[s.Name], ix.incoming[s.Name])
 			}
 		}
 	}
@@ -52,11 +52,27 @@ func TestTheRealmIsPeople(t *testing.T) {
 			}
 		}
 	}
+	// (on the road the days it takes, then there: WORLD BIRTH §26)
 	before := w.folkIdx().live[to.Name]
+	w.realmToday = w.dayIndex()
 	w.folkMove(from.Name, to.Name, 4)
+	ix = w.folkIdx()
+	if ix.incoming[to.Name] < 4 && ix.live[to.Name]-before < 4 {
+		t.Fatalf("only %d set out", ix.incoming[to.Name])
+	}
+	var goer *Folk
+	for _, f := range ix.living(roadName(from.Name, to.Name)) {
+		goer = f
+	}
+	if days := w.roadDays(from.Name, to.Name); days > 0 && (goer == nil || goer.To != to.Name || goer.Arr != w.dayIndex()+days) {
+		t.Fatal("nobody on the road between")
+	}
+	for d := 0; d <= w.roadDays(from.Name, to.Name); d++ {
+		w.folkRoadsDay(w.dayIndex() + d)
+	}
 	moved := w.folkIdx().live[to.Name] - before
 	if moved < 4 {
-		t.Fatalf("only %d moved", moved)
+		t.Fatalf("only %d arrived", moved)
 	}
 	// to a founding's camp: camping
 	w.folkMove(from.Name, "Newfield", 4)

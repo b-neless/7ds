@@ -268,6 +268,7 @@ type TownFacts struct {
 	// its settlers came from
 	Stage int    `json:",omitempty"`
 	From  string `json:",omitempty"`
+	To    string `json:",omitempty"` // a road's far end (liveroad.go)
 }
 
 // TownSeat: a guild or a faith's house in a town (I: its index in the
@@ -1419,6 +1420,9 @@ func (w *World) UseTown(a *Actor, o *Object) string {
 		fmt.Sscanf(o.Town, "faith:%d", &i)
 		if i < 0 || i >= len(w.Realm.FaithHouses) {
 			return ""
+		}
+		if h := w.Realm.FaithHouses[i]; live && h.Kind == "school" && w.isMinor(a) {
+			return "#lessons" // the town's school: a child of the place sits lessons there
 		}
 		return w.VisitFaithHouse(a, w.Realm.FaithHouses[i])
 	}

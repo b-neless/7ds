@@ -5,6 +5,8 @@ import (
 	"math"
 	"sort"
 	"strings"
+
+	e "github.com/b-neless/7ds/engine"
 )
 
 // The world's pregnancies, and which of them is you (WORLD BIRTH §3-5,
@@ -58,6 +60,11 @@ func (w *World) pregnancies() []Pregnancy {
 		pg := Pregnancy{Mother: f.ID, Due: f.Due, Place: f.At, Lodging: f.Lodging, Kind: "camp"}
 		if s := w.Realm.S(f.At); s != nil {
 			pg.Kind, pg.Kingdom = s.Kind, s.Kingdom
+		} else if f.To != "" {
+			pg.Kind, pg.Lodging = "road", "road" // on the road between places
+			if s := w.Realm.S(f.To); s != nil {
+				pg.Kingdom = s.Kingdom
+			}
 		}
 		out = append(out, pg)
 	}
@@ -86,7 +93,7 @@ func (w *World) pickPregnancyWhere(only func(w *World, p Pregnancy) bool) *Pregn
 	// beyond the realm's roads, can't be lived)
 	var ok []Pregnancy
 	for _, p := range ps {
-		if fd := w.founding(p.Place); p.Valley || w.Realm.S(p.Place) != nil || fd != nil && fd.Fate == "" {
+		if fd := w.founding(p.Place); p.Valley || w.Realm.S(p.Place) != nil || fd != nil && fd.Fate == "" || onTheRoad(p.Place) {
 			ok = append(ok, p)
 		}
 	}
@@ -172,12 +179,13 @@ func (w *World) deliverAbroad(f *Folk) *Actor {
 		a.FaceToward(mother.X, mother.Y)
 		i++
 	}
+	w.fetchMidwife(lp, mother)
 	baby := w.Birth(mother, father)
 	if baby == nil {
 		return nil
 	}
 	w.LyingIn = setDayFor(w.LyingIn, mother.ID, w.dayIndex()+lyingInDays)
-	w.Realm.Births = append(w.Realm.Births, &BirthRecord{Day: w.dayIndex(), Child: baby.ID, Mother: mother.ID, Place: place, Lodging: h.Lodging, Settled: true, Kingdom: w.kingdomOf(place)})
+	w.Realm.Births = append(w.Realm.Births, &BirthRecord{Day: w.dayIndex(), Child: baby.ID, Mother: mother.ID, Place: place, Lodging: h.Lodging, Settled: w.Realm.S(place) != nil, Kingdom: lp.Facts.S.Kingdom})
 	return w.bindNewborn(baby, mother)
 }
 
@@ -298,7 +306,7 @@ func (w *World) goToFolk(name string) (string, error) {
 	if f == nil {
 		return "", fmt.Errorf("nobody of that name living in the realm")
 	}
-	if fd := w.founding(f.At); w.Realm.S(f.At) == nil && (fd == nil || fd.Fate != "") {
+	if fd := w.founding(f.At); w.Realm.S(f.At) == nil && (fd == nil || fd.Fate != "") && f.To == "" {
 		return "", fmt.Errorf("%s is at %s, which isn't a place that can be walked", f.Name, f.At)
 	}
 	w.activate(f.At, f.House)
@@ -312,4 +320,86 @@ func (w *World) goToFolk(name string) (string, error) {
 	w.Teleport(p, a.Map, a.X, a.Y+TS)
 	p.Invisible = 0
 	return f.Name, nil
+}
+
+// fetchMidwife: someone comes to a birth out in the realm: a woman of the
+// place who has borne children herself, sent for from her own house (or,
+// in a town with a physician, the herb-wife from there). She's one of the
+// place's people from its records, seen in its streets' people, by the bed.
+func (w *World) fetchMidwife(lp *LivePlace, mother *Actor) {
+	w.birthMidwife = nil
+	m := w.liveMap(lp)
+	if m == nil || mother.Map != m {
+		return
+	}
+	day := w.dayIndex()
+	var best *Folk
+	bs := -1.0
+	for _, f := range w.folkIdx().living(lp.Name) {
+		if !f.Fem || f.Live || f.House == mother.NPC.House || w.folkAge(f, day) < adultAge(f.Race)+12 {
+			continue
+		}
+		kids := 0
+		for _, c := range w.folkIdx().living(lp.Name) {
+			if c.Parents[0] == f.ID {
+				kids++
+			}
+		}
+		if kids == 0 {
+			continue
+		}
+		sc := float64(kids) + hash01(fmt.Sprintf("midwife:%d:%d", f.ID, mother.ID))
+		if sc > bs {
+			best, bs = f, sc
+		}
+	}
+	if best == nil {
+		return // nobody came: the family managed alone
+	}
+	if s := w.Realm.S(lp.Name); s != nil {
+		w.folkBandNow = w.folkBand()
+		w.peopleTheTown(m, s)
+	} else {
+		w.townFolk, w.folkMap = nil, m
+		w.folkBandNow = w.folkBand()
+	}
+	l := w.folkLook(best, day)
+	a := &Actor{ID: -900, Kind: KNPC, Name: best.Name, Map: m, X: mother.X + 22, Y: mother.Y + 20, Dir: DirUp, Sheet: NewSheet(l), Anim: AnIdle}
+	a.folk = &townFolkState{r: e.NewRand(uint64(best.ID) + 1), wait: 600, who: best.ID}
+	a.FaceToward(mother.X, mother.Y)
+	w.townFolk = append(w.townFolk, a)
+	w.birthMidwife = a
+	w.ChronicleKind(HGeneral, 1, fmt.Sprintf("%s came to help %s through the birth.", best.Name, mother.Name), mother.ID)
+}
+
+// expectantDay: a mother-to-be out in the realm near her time: she goes to
+// the place's physician once to be looked at (paying for it), and in the
+// last days she rests rather than going out to work.
+func (w *World) expectantDay(a *Actor, lp *LivePlace, blk ActKind) *Activity {
+	n := a.NPC
+	if n.Expecting <= 0 || n.Expecting > 3*1440 || blk == ActSleep {
+		return nil
+	}
+	m := w.liveMap(lp)
+	if n.Consulted == 0 && w.Hour() >= 8 && w.Hour() < 17 {
+		for _, o := range m.Objects {
+			if o.Town != "physician" {
+				continue
+			}
+			x, y := tileCenter(o.TX, o.TY+1)
+			return newAct(ActHeal, "to the physician, the baby due soon", goTo(m, x, y), use(AnIdle, HNone, 25, func(w *World, a *Actor) bool {
+				n.Consulted = w.dayIndex() + 1
+				fee := 1 + lp.Facts.S.Care
+				if a.Coins >= fee {
+					a.Coins -= fee
+				}
+				a.Say("All's as it should be, they say. Any day now.", 3)
+				return true
+			}))
+		}
+	}
+	if blk == ActWork && n.Expecting < 2*1440 {
+		return w.regionAtHome(a, "resting: the baby's due any day", 60)
+	}
+	return nil
 }

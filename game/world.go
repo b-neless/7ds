@@ -630,6 +630,7 @@ type World struct {
 	Folk           []*Folk      // the realm's people beyond the valley (world_folk.go)
 	Live           []*LivePlace // places out in the realm lives are lived in (liveplace.go)
 	heldBirth      int          // the realm mother whose child is to be you, while the world waits (birthreg.go)
+	birthMidwife   *Actor       // the woman of the place who came to a birth out in the realm (shown in its streets' people)
 	folkMap        *Map         // the map whose streets townFolk walk
 	folkI          *folkIndex   // their index (not saved)
 	WrittenBooks   []*Book

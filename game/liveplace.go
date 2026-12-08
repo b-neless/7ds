@@ -62,6 +62,7 @@ type LiveHome struct {
 	Cradle bool   `json:",omitempty"`
 	Means  int    `json:",omitempty"` // 0 poor, 1 getting by, 2 comfortable
 	Family string `json:",omitempty"` // their family name
+	Food   int    `json:",omitempty"` // bread they set out on the road with (liveroad.go)
 }
 
 // LiveRoom: somewhere in a live place that people go into but nobody
@@ -131,16 +132,24 @@ func (w *World) folkHousehold(place string, house int) []*Folk {
 func (w *World) activate(place string, house int) (*LivePlace, *LiveHome) {
 	s := w.Realm.S(place)
 	fd := w.founding(place)
-	if s == nil && (fd == nil || fd.Fate != "") || s != nil && s.Home {
+	road := s == nil && onTheRoad(place)
+	if s == nil && !road && (fd == nil || fd.Fate != "") || s != nil && s.Home {
 		return nil, nil
 	}
 	lp := w.livePlace(place)
 	fresh := lp == nil
 	if fresh {
 		lp = &LivePlace{Name: place, Day: w.dayIndex()}
-		if s != nil {
+		switch {
+		case s != nil:
 			lp.Facts = w.townFacts(s)
-		} else {
+		case road:
+			hh := w.folkHousehold(place, house)
+			if len(hh) == 0 {
+				return nil, nil
+			}
+			lp.Facts = w.roadFacts(place, hh[0]) // on the road (liveroad.go)
+		default:
 			lp.Facts = w.campFacts(fd) // a founding's camp (livecamp.go)
 		}
 	}
@@ -172,6 +181,13 @@ func (w *World) newLiveHome(lp *LivePlace, hh []*Folk) *LiveHome {
 	switch {
 	case lp.Facts.S.Kind == "camp":
 		h.Lodging = "camp" // their tent in the founding's camp
+	case lp.Facts.S.Kind == "road":
+		h.Lodging = "road" // their cart and bedrolls by the road
+		days := 1
+		if hh[0].Arr > day {
+			days = hh[0].Arr - day + 1
+		}
+		h.Food = 2 * len(hh) * days // what they set out with
 	case h.Lodging == "" || h.Lodging == "camp":
 		h.Lodging = "none"
 	}
@@ -217,7 +233,7 @@ func (w *World) newLiveHome(lp *LivePlace, hh []*Folk) *LiveHome {
 	}
 	v := pay/18*0.5 + s.Prosper/100*0.5 + (hash01(fmt.Sprintf("means:%d", h.House))-0.5)*0.4
 	switch {
-	case h.Lodging == "none" || h.Lodging == "camp" || v < 0.45:
+	case h.Lodging == "none" || h.Lodging == "camp" || h.Lodging == "road" || v < 0.45:
 		h.Means = 0
 	case v < 0.9:
 		h.Means = 1
@@ -248,9 +264,12 @@ func (w *World) raisePlace(lp *LivePlace) *Map {
 		return m
 	}
 	var m *Map
-	if lp.Facts.S.Kind == "camp" {
+	switch lp.Facts.S.Kind {
+	case "camp":
 		m = w.layCamp(lp.Facts, liveID(lp.Name), lp.Homes)
-	} else {
+	case "road":
+		m = w.layRoad(lp.Facts, liveID(lp.Name), lp.Homes)
+	default:
 		m = w.layTown(lp.Facts, liveID(lp.Name), false, lp.Homes)
 	}
 	for _, h := range lp.Homes {
@@ -440,7 +459,7 @@ func (w *World) pitchThings(lp *LivePlace, m *Map, h *LiveHome) {
 	}
 	x, y := put(n)
 	if m.In(x, y) {
-		bd := w.container(m, OChest, x, y, PaintChest(), map[ItemID]int{IBread: 1})
+		bd := w.container(m, OChest, x, y, PaintChest(), map[ItemID]int{IBread: max(1, h.Food)})
 		bd.Name = "Their bundle"
 		bd.Var = h.House
 	}
@@ -662,6 +681,7 @@ func (w *World) liveDay() {
 		return
 	}
 	w.campStoreDay() // the founding camps' common stores (livecamp.go)
+	w.roadArrivals() // households on the road whose days are up (liveroad.go)
 	ix := w.folkIdx()
 	day := w.dayIndex()
 	for _, a := range w.Actors {
@@ -902,4 +922,24 @@ func (w *World) realmMapNote() string {
 		return "Only the places you've been, and those your own place speaks of, are shown."
 	}
 	return "Only places and news that have reached Thistledown are shown."
+}
+
+// schoolFor: whether a child has lessons to go to, and who keeps them: the
+// valley's (Mira, at the Archive), or out in the realm a school of one of
+// the faiths in their own town (most places have none: their children
+// learn at home and at work).
+func (w *World) schoolFor(p *Actor) (bool, string) {
+	lp := w.familyPlace(p)
+	if lp == nil {
+		return true, "Mira"
+	}
+	for _, h := range lp.Facts.Houses {
+		if h.Kind == "school" {
+			if f := faithDef(h.Faith); f != nil {
+				return true, "the brothers of " + strings.TrimPrefix(f.Name, "the ")
+			}
+			return true, "the schoolmaster"
+		}
+	}
+	return false, "nobody"
 }

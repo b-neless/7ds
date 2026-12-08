@@ -636,7 +636,9 @@ func (w *World) birthMoment() {
 		f.Say(fl, 5)
 		f.NPC.Bright, f.NPC.BrightWhy = 0.9, "our baby was born"
 	}
-	if mw := w.midwife(mother); mw != nil && mw.Map == mother.Map {
+	if mw := w.birthMidwife; mw != nil && mw.Map == mother.Map {
+		mw.Say("A good strong cry. Keep them warm, and rest now.", 5) // the woman of the place who came (birthreg.go)
+	} else if mw := w.midwife(mother); mw != nil && mw.Map == mother.Map {
 		mw.Say("A good strong cry. Keep them warm, and rest now.", 5)
 	}
 	mn.Bright, mn.BrightWhy = 0.9, "my baby was born"

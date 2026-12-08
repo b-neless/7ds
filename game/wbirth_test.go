@@ -63,7 +63,7 @@ func checkBornAbroad(t *testing.T, w *World, lodging string) (*Actor, *LivePlace
 	}
 	// their home is what they had
 	switch lodging {
-	case "none", "camp":
+	case "none", "camp", "road":
 		if mo.NPC.Home != nil {
 			t.Fatal("a family with no roof was given a house")
 		}
@@ -266,42 +266,26 @@ func TestBirthsFollowThePeople(t *testing.T) {
 	t.Logf("%d worlds, %d births chosen from %d eligible pregnancies (counted day by day)", len(seeds), picks, eligible)
 }
 
-// A household that moves before the birth has the child where it moved to
-// (WORLD BIRTH §5, §26): not sent back home for it.
-func TestTheBirthIsWhereSheIs(t *testing.T) {
+// heldBirth: a world made and lived until a realm mother's pregnancy is
+// chosen (one the test allows), stopped before her time comes.
+func heldBirth(t *testing.T, seed uint64, only func(w *World, p Pregnancy) bool) (*Game, *BirthLoading, *Folk) {
+	t.Helper()
 	g := NewGame(DefaultSettings(), t.TempDir(), nil)
-	m := &BirthLoading{seed: 12345, years: 30, only: func(w *World, p Pregnancy) bool {
-		s := placeOf(w, p)
-		return s != nil && p.Due >= w.dayIndex()+3 // due in a few days: time to move
-	}}
+	m := &BirthLoading{seed: seed, years: 30, only: only}
 	g.UI.open(m)
 	for i := 0; i < 400000 && m.stage < 4; i++ {
 		m.step(g)
 	}
-	w := m.w
-	f := w.heldFolk()
+	f := m.w.heldFolk()
 	if f == nil {
 		t.Fatal("no birth on the way")
 	}
-	from := f.At
-	var to *Settlement
-	for _, s := range w.Realm.Settlements {
-		if s.Name != from && !s.Home && !s.Abandoned && s.Kingdom != w.Realm.S(from).Kingdom {
-			to = s
-			break
-		}
-	}
-	if to == nil {
-		t.Skip("nowhere to move to")
-	}
-	var hh []*Folk
-	for _, g := range w.folkIdx().living(from) {
-		if g.House == f.House {
-			hh = append(hh, g)
-		}
-	}
-	name, born := f.Name, f.Born
-	w.folkMoveHousehold(hh, to.Name) // the realm's own move of a household
+	return g, m, f
+}
+
+// finishBirth: the world goes on to the birth.
+func finishBirth(t *testing.T, g *Game, m *BirthLoading) {
+	t.Helper()
 	for i := 0; i < 400000 && g.State != StPlay; i++ {
 		if m.step(g) {
 			break
@@ -310,6 +294,44 @@ func TestTheBirthIsWhereSheIs(t *testing.T) {
 	if g.State != StPlay {
 		t.Fatal("the birth never came")
 	}
+}
+
+// moveHousehold: the realm's own move of a household (as its economy and
+// its foundings move them) to another place, by a test's choice of where.
+func moveHousehold(w *World, f *Folk, to string) {
+	var hh []*Folk
+	for _, g := range w.folkIdx().living(f.At) {
+		if g.House == f.House {
+			hh = append(hh, g)
+		}
+	}
+	w.folkMoveHousehold(hh, to)
+}
+
+// A household that moves before the birth and gets there in time has the
+// child where it went (WORLD BIRTH §5, §26): not sent back home for it.
+func TestTheBirthIsWhereSheIs(t *testing.T) {
+	g, m, f := heldBirth(t, 12345, func(w *World, p Pregnancy) bool {
+		return placeOf(w, p) != nil && p.Due >= w.dayIndex()+4 // due in a few days: time to move
+	})
+	w := m.w
+	from := f.At
+	var to *Settlement
+	for _, s := range w.Realm.Settlements {
+		if s.Name != from && !s.Home && !s.Abandoned && w.roadDays(from, s.Name) <= f.Due-w.dayIndex()-2 {
+			to = s
+			break
+		}
+	}
+	if to == nil {
+		t.Skip("nowhere near enough to move to")
+	}
+	name, born := f.Name, f.Born
+	moveHousehold(w, f, to.Name)
+	if !onTheRoad(f.At) || f.To != to.Name {
+		t.Fatal("the household didn't take the road")
+	}
+	finishBirth(t, g, m)
 	w = g.W
 	mo, lp := checkBornAbroad(t, w, "")
 	if lp.Name != to.Name || lp.Name == from {
@@ -320,6 +342,70 @@ func TestTheBirthIsWhereSheIs(t *testing.T) {
 	}
 	if w.livePlace(from) != nil {
 		t.Fatal("the place she'd left was made live")
+	}
+}
+
+// A household on a long road when her time comes has the child on the road
+// (WORLD BIRTH §4, §5, §7, §26): by their cart, at their camp, in the
+// country the road runs through; then the journey goes on, and they arrive
+// where they were going, as themselves, the baby with them.
+func TestABirthOnTheRoad(t *testing.T) {
+	g, m, f := heldBirth(t, 99, func(w *World, p Pregnancy) bool {
+		return placeOf(w, p) != nil && p.Due >= w.dayIndex()+2 && p.Due <= w.dayIndex()+4
+	})
+	w := m.w
+	from := f.At
+	var to *Settlement
+	for _, s := range w.Realm.Settlements {
+		if s.Name != from && !s.Home && !s.Abandoned && w.roadDays(from, s.Name) >= f.Due-w.dayIndex()+3 {
+			to = s
+			break
+		}
+	}
+	if to == nil {
+		t.Skip("nowhere far enough")
+	}
+	name := f.Name
+	moveHousehold(w, f, to.Name)
+	arrive := f.Arr
+	finishBirth(t, g, m)
+	w = g.W
+	mo, lp := checkBornAbroad(t, w, "road")
+	if lp.Facts.S.Kind != "road" || lp.Name != roadName(from, to.Name) || mo.Name != name {
+		t.Fatalf("born at %s (%s), not on the road from %s to %s", lp.Name, lp.Facts.S.Kind, from, to.Name)
+	}
+	if mo.NPC.Bed == nil || mo.NPC.Bed.Kind != OBedroll {
+		t.Fatal("no bedroll by the road")
+	}
+	cart := false
+	for _, o := range w.liveMap(lp).Objects {
+		cart = cart || o.Name == "Their cart"
+	}
+	if !cart {
+		t.Fatal("no cart")
+	}
+	rec := w.Realm.Births[len(w.Realm.Births)-1]
+	if rec.Child != w.Player.ID || rec.Place != lp.Name || rec.Settled {
+		t.Fatalf("the birth isn't recorded on the road: %+v", rec)
+	}
+	// the days on the road, and the arrival
+	for w.dayIndex() <= arrive {
+		runMinutes(w, 360)
+	}
+	runMinutes(w, 60)
+	p := w.Player
+	mo = w.actorByID(mo.ID)
+	if regionOf(mo) != to.Name || w.livePlaceOf(mo.Map) == nil || w.livePlaceOf(mo.Map).Name != to.Name {
+		t.Fatalf("the mother didn't arrive: %s on %s", regionOf(mo), mo.Map.ID)
+	}
+	if lpp := w.livePlaceOf(p.Map); lpp == nil || lpp.Name != to.Name {
+		t.Fatalf("the baby didn't come with them: %s", p.Map.ID)
+	}
+	if w.livePlace(lp.Name) != nil {
+		t.Fatal("the road is still lived in")
+	}
+	if ff := w.folkIdx().byID[mo.ID]; ff == nil || ff.At != to.Name || ff.To != "" {
+		t.Fatal("the records don't have her arrived")
 	}
 }
 
@@ -662,5 +748,80 @@ func TestAChildLearnsTheWorld(t *testing.T) {
 	// the map says whose knowledge it is
 	if !strings.Contains(w.realmMapNote(), "your own place") {
 		t.Fatalf("the realm map's note: %q", w.realmMapNote())
+	}
+}
+
+// Schooling where there is any (WORLD BIRTH §16, §17): a child of a town
+// with a faith's school goes to lessons there (and a strict parent hears
+// if they don't); a child of a place without one isn't scolded for missing
+// lessons that don't exist.
+func TestLessonsWhereThereAreAny(t *testing.T) {
+	school := func(w *World, place string) bool {
+		for _, h := range w.Realm.FaithHouses {
+			if h.Where == place && h.Kind == "school" && h.Closed == 0 {
+				return true
+			}
+		}
+		return false
+	}
+	for _, withSchool := range []bool{true, false} {
+		g := bornGameWhere(t, 777, func(w *World, p Pregnancy) bool {
+			return placeOf(w, p) != nil && p.Lodging == "house" && school(w, p.Place) == withSchool
+		})
+		w := g.W
+		p := w.Player
+		if p.CarriedBy != nil {
+			p.CarriedBy.CarryingActor = nil
+			p.CarriedBy, p.Cuddled = nil, false
+		}
+		p.P.BornAt -= 8 * DaysPerYear * 1440 * growScale(p)
+		p.P.Age = w.ageYears(p)
+		has, who := w.schoolFor(p)
+		if has != withSchool {
+			t.Fatalf("school %v, but the place has one: %v", has, withSchool)
+		}
+		if !withSchool {
+			for w.IsRestDay() || w.Hour() < 11 || w.Hour() > 11.05 {
+				w.Step(tick)
+			}
+			p.P.TruantDay = 0
+			for _, pa := range w.playerParents() {
+				pa.NPC.Tr.Diligent, pa.NPC.Tr.Pious, pa.NPC.Tr.Temper = 1, 1, 1 // as strict as parents come
+			}
+			w.childTick()
+			for _, m := range w.pendingMsgs {
+				if strings.Contains(m[1], "lessons") {
+					t.Fatalf("scolded for lessons there aren't: %q", m[1])
+				}
+			}
+			continue
+		}
+		// the school's door: lessons, from the faith's brothers
+		m := w.liveMap(w.familyPlace(p))
+		var door *Object
+		for _, o := range m.Objects {
+			if strings.HasPrefix(o.Town, "faith:") {
+				var i int
+				fmt.Sscanf(o.Town, "faith:%d", &i)
+				if w.Realm.FaithHouses[i].Kind == "school" {
+					door = o
+				}
+			}
+		}
+		if door == nil {
+			t.Fatal("no school in the streets")
+		}
+		if got := w.UseTown(p, door); got != "#lessons" {
+			t.Fatalf("at the school's door: %q", got)
+		}
+		for w.IsRestDay() || w.Hour() < 8.5 || w.Hour() > 9 {
+			w.Step(tick)
+		}
+		if msg := g.SitLessons(); msg != "#close" {
+			t.Fatalf("lessons: %q", msg)
+		}
+		if p.P.SchoolDay != w.dayIndex()+1 || !strings.HasPrefix(who, "the ") {
+			t.Fatalf("not at lessons with %s", who)
+		}
 	}
 }

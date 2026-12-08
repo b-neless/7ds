@@ -656,6 +656,7 @@ func (w *World) realmDayAt(day int) {
 	idx := w.folkToday(day)
 	w.seedFolk(idx)      // its people, once (world_folk.go)
 	w.folkBirthsDue(idx) // babies born today, wherever their mothers are
+	w.folkRoadsDay(idx)  // and those on the road who get where they were going
 	if r.FolkSet {
 		w.folkCampsDay(idx, w.realmRand(day*31+11)) // and conceptions in the founding camps
 	}

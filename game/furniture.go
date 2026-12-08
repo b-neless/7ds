@@ -140,6 +140,33 @@ func (w *World) furnArt(o *Object) *Art {
 			im := paintCounterN(tw)
 			return nativeArt(im.W/2, im.H-2, im)
 		})
+	case OBench, OPew:
+		if o.TW < 2 {
+			return nil // a one-tile settle keeps its own picture
+		}
+		facing := benchFacing(o)
+		return furnCached(fmt.Sprint("bench", facing), func() *Art {
+			oy := 20
+			if !facing {
+				oy = 19
+			}
+			return nativeArt(16, oy, paintBenchN(true, facing, woodPlain))
+		})
+	case OAltar:
+		return furnCached(fmt.Sprint("altar", o.Lit), func() *Art { return nativeArt(16, 27, paintAltarN(o.Lit)) })
+	case OAnvil:
+		return furnCached("anvil", func() *Art { return nativeArt(10, 16, paintAnvilN()) })
+	case OFurnace:
+		lit := o.Lit || o.Light > 0
+		return furnCached(fmt.Sprint("furnace", lit), func() *Art {
+			a := &Art{Native: true, OX: 16, OY: 35} // (the object's own rate flickers it)
+			for f := 0; f < 3; f++ {
+				a.Frames = append(a.Frames, paintFurnaceN(lit, f))
+			}
+			return a
+		})
+	case OLoom:
+		return furnCached("loom", func() *Art { return nativeArt(9, 27, paintLoomN(clothRamps[1])) })
 	}
 	return nil
 }

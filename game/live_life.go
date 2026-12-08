@@ -245,6 +245,9 @@ func (w *World) regionPlan(a *Actor, blk ActKind) *Activity {
 	case n.Grime > 80 && blk != ActWork && blk != ActSleep && (w.Hour() < 9 || w.Hour() > 18):
 		return w.regionWash(a)
 	}
+	if act := w.expectantDay(a, lp, blk); act != nil {
+		return act
+	}
 	switch blk {
 	case ActSleep:
 		return w.regionSleep(a)
@@ -263,6 +266,9 @@ func (w *World) regionPlan(a *Actor, blk ActKind) *Activity {
 		}
 		if lp.Facts.S.Kind == "camp" {
 			return w.campWork(a, lp) // the common work, every day but the rest day's evening (livecamp.go)
+		}
+		if lp.Facts.S.Kind == "road" {
+			return w.roadDay(a, lp) // no work on the road (liveroad.go)
 		}
 		if !w.IsRestDay() {
 			if act := w.regionWork(a, lp); act != nil {

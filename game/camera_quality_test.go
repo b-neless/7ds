@@ -351,11 +351,20 @@ func TestCameraFollowsEveryWay(t *testing.T) {
 			w := g.W
 			p := w.Player
 			mo := w.actorByID(p.P.Parents[0])
-			x, y := tileCenter(40, 44)
-			w.Teleport(mo, w.Over, x, y)
+			// the same long straight walk along the valley's lane, wherever
+			// they were born
+			m, x0, x1, row := w.Over, 40, 70, 44
+			x, y := tileCenter(x0, row)
+			w.StandUp(mo)
+			mo.holdT = 0
+			w.Teleport(mo, m, x, y)
+			if p.CarriedBy != nil {
+				p.CarriedBy.CarryingActor, p.CarriedBy = nil, nil
+			}
+			w.Teleport(p, m, x+8, y)
 			w.takeChild(mo, p)
-			tx, ty := tileCenter(70, 44)
-			act := newAct(ActWork, "walking", goTo(w.Over, tx, ty))
+			tx, ty := tileCenter(x1, row)
+			act := newAct(ActWork, "walking", goTo(m, tx, ty))
 			act.Interruptible = false
 			w.SetActivity(mo, act)
 			return g

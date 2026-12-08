@@ -279,6 +279,7 @@ type NPCLife struct {
 	Region       string `json:",omitempty"` // the place out in the realm they live in ("" the valley: liveplace.go)
 	Occupation   string `json:",omitempty"` // their work there, as the realm's records have it
 	House        int    `json:",omitempty"` // their household there
+	Consulted    int    `json:",omitempty"` // the day a mother-to-be there went to the place's physician (+1)
 	Magic        MagicProfile
 	Sick         *Illness             `json:",omitempty"`
 	Companion    bool                 `json:",omitempty"`
