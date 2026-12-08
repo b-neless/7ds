@@ -100,6 +100,6 @@ func (w *World) hangLegend() {
 	m.FillRect(27, 3, 5, 8, e.Hex(0x3a5a2a))
 	m.Set(5, 5, e.Hex(0x101010))
 	m.Outline(cOutline)
-	o := w.put(t.Map, OTrophy, c.TX, c.TY, 0, 0, single(m, 17, 70))
+	o := w.put(t.Map, OTrophy, c.TX, c.TY, 0, 0, nativeArt(8, 35, paintTrophyN()))
 	o.Name = "The Old King of the Wend, landed by " + w.Player.Name
 }

@@ -263,7 +263,7 @@ func (w *World) placePond(p *Pond) {
 		w.RemoveObject(o)
 	}
 	if p.Built == 0 {
-		o := w.put(m, OPond, p.TX, p.TY, pondW, pondH, single(paintPondStakes(p.Spits), 4, 12))
+		o := w.put(m, OPond, p.TX, p.TY, pondW, pondH, nativeArt(2, 6, paintPondStakesN(p.Spits)))
 		o.Stage, o.Placed, o.Flat = p.ID, true, true
 		o.Name = "Marked-out pond"
 		p.post = o
@@ -283,7 +283,7 @@ func (w *World) placePond(p *Pond) {
 	if !m.Walkable(px, py) || w.objAtTile(m, px, py) != nil {
 		px, py = p.TX+pondW, p.TY
 	}
-	o := w.put(m, OPond, px, py, 0, 0, single(paintPondPost(), 4, 18))
+	o := w.put(m, OPond, px, py, 0, 0, nativeArt(2, 9, paintPondPostN()))
 	o.Stage, o.Placed = p.ID, true
 	o.Name = "Stew pond"
 	o.addSpot(0, 8, DirUp, SpUse)

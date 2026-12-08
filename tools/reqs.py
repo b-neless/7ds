@@ -68,6 +68,7 @@ CHAT = [  # requests sent as chat messages rather than files
     ("CHAT-9", "The hero creation screen had no button to begin and text stacked on top of each other: fix it"),
     ("CHAT-10", "A button to check for a new version that updates the game automatically from the public GitHub"),
     ("CHAT-11", "Anything that can happen in life should have a chance of happening, at any age: parents abandoning you at birth, being kidnapped as a child, parents dying (agreed: never sexual harm of a child, in any form)"),
+    ("CHAT-12", "Stop the game being flagged by virus detection"),
 ]
 
 def headings(path):

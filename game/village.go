@@ -82,7 +82,7 @@ func (w *World) reshapeSquare(m *Map) {
 	tree(71, 51, 3)
 	bush := func(x, y int) {
 		if free(x, y) {
-			o := w.put(m, OBush, x, y, 1, 1, withPlant(single(PaintBush(uint32(x*7+y), r.Chance(0.4)), 17, 25), plantBush))
+			o := w.put(m, OBush, x, y, 1, 1, withPlant(bushArt(uint32(x*7+y), r.Chance(0.4)), plantBush))
 			o.Name = "Hedge"
 		}
 	}

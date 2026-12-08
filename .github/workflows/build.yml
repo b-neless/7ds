@@ -39,7 +39,7 @@ jobs:
         with:
           go-version: "1.24"
       - name: Build standalone exe
-        run: go build -trimpath -ldflags "-H windowsgui -s -w -X github.com/b-neless/7ds/game.BuildRun=${{ github.run_number }} -X github.com/b-neless/7ds/game.BuildSHA=${{ github.sha }}" -o Everwoven.exe ./cmd/everwoven
+        run: go build -trimpath -ldflags "-H windowsgui -X github.com/b-neless/7ds/game.BuildRun=${{ github.run_number }} -X github.com/b-neless/7ds/game.BuildSHA=${{ github.sha }}" -o Everwoven.exe ./cmd/everwoven
       - name: Self-test on a clean Windows machine
         shell: pwsh
         run: |

@@ -3,8 +3,6 @@ package game
 import (
 	"fmt"
 	"math"
-
-	e "github.com/b-neless/7ds/engine"
 )
 
 // The Weaving Duel (LIFE §52): the Archive, the valley's school of letters
@@ -158,18 +156,7 @@ func (w *World) wardStonesUp(r *tourneyRing) {
 }
 
 // wardStoneArt: a standing stone carved with the Archive's sigils.
-func wardStoneArt() *Art {
-	m := e.NewImage(16, 30)
-	stone := e.Hex(0x8a8a92)
-	m.FillEllipse(2, 0, 12, 10, stone)
-	m.FillRect(2, 5, 12, 24, stone)
-	glow := e.Hex(0x9ad0ff)
-	m.VLine(8, 6, 22, glow)
-	m.HLine(5, 11, 12, glow)
-	m.FillCircle(8, 17, 2, glow)
-	m.Outline(cOutline)
-	return single(m, 8, 29)
-}
+func wardStoneArt() *Art { return nativeArt(5, 15, paintWardStoneN()) }
 
 // runDuelMatch: a duel between the stones, from the call to the broken
 // ward.

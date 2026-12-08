@@ -108,33 +108,7 @@ func article(s string) string {
 // derbyTableArt: a trestle table with a cloth, a slate of names and the
 // steelyard on its post.
 func derbyTableArt() *Art {
-	m := e.NewImage(60, 56)
-	wood, dark := e.Hex(0x8a5a32), e.Hex(0x5a3a1e)
-	// legs and top
-	m.FillRect(8, 36, 4, 18, dark)
-	m.FillRect(46, 36, 4, 18, dark)
-	m.FillRect(4, 30, 50, 8, wood)
-	m.HLine(4, 53, 30, e.Hex(0xa87a48))
-	m.FillRect(4, 36, 50, 6, e.Hex(0x3c6eb8)) // the cloth's hem
-	m.HLine(4, 53, 41, e.Hex(0x2a4a80))
-	// a slate with names chalked on it
-	m.FillRect(8, 18, 18, 13, e.Hex(0x3a3e44))
-	for y := 21; y < 30; y += 3 {
-		m.HLine(10, 10+(y*7)%12+4, y, e.Hex(0xd8d8d0))
-	}
-	// the steelyard: a post, a beam, a hook and a fish on it
-	m.FillRect(40, 2, 3, 29, dark)
-	m.FillRect(30, 4, 24, 2, e.Hex(0x9aa0a8))
-	m.FillCircle(52, 8, 2, e.Hex(0x6a7078)) // the weight
-	m.VLine(33, 6, 12, e.Hex(0x6a7078))
-	m.FillEllipse(29, 12, 8, 14, e.Hex(0x9ab0b8)) // the fish, head down
-	m.FillRect(30, 25, 6, 3, e.Hex(0x7a90a0))
-	m.Set(31, 15, e.Hex(0x202020))
-	// a creel on the ground
-	m.FillEllipse(14, 46, 14, 9, e.Hex(0xb08040))
-	m.HLine(15, 26, 48, e.Hex(0x7a5428))
-	m.Outline(cOutline)
-	return single(m, 30, 53)
+	return nativeArt(15, 26, paintDerbyTableN())
 }
 
 // derbyEntrants: who takes a rod down to the Wend today. It comes from

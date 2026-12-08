@@ -97,7 +97,7 @@ func (w *World) syncMuckHeaps() {
 		if o := have[c]; o != nil {
 			if o.Var != size {
 				o.Var = size
-				o.Art = single(paintMuck(size), 10, 7)
+				o.Art = nativeArt(5, 5, paintMuckN(size))
 			}
 			continue
 		}
@@ -109,7 +109,7 @@ func (w *World) syncMuckHeaps() {
 				if !m.Walkable(tx, ty) || m.At(tx, ty).IsWater() || m.BldAt(tx, ty) >= 0 || w.objAtTile(m, tx, ty) != nil || w.objAt(m, tx, ty) {
 					continue
 				}
-				o := w.put(m, OMuck, tx, ty, 0, 0, single(paintMuck(size), 10, 7))
+				o := w.put(m, OMuck, tx, ty, 0, 0, nativeArt(5, 5, paintMuckN(size)))
 				o.Flat, o.Var = true, size
 				placed = true
 				break

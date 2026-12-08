@@ -2,8 +2,6 @@ package game
 
 import (
 	"math"
-
-	e "github.com/b-neless/7ds/engine"
 )
 
 // Autumn gales. An autumn storm, or a wild wet day with the wind really
@@ -29,30 +27,7 @@ func (w *World) gale() bool {
 
 // branchArt: a fallen branch, forked, with a few last leaves on it.
 func branchArt(seed int) *Art {
-	m := e.NewImage(34, 20)
-	bark, dark := e.Hex(0x7a5634), e.Hex(0x4e3420)
-	r := e.NewRand(uint64(seed)*97 + 13)
-	flip := seed%2 == 0
-	line := func(x0, y0, x1, y1 int, c uint32) {
-		if flip {
-			x0, x1 = 33-x0, 33-x1
-		}
-		m.ThickLine(x0, y0, x1, y1, 2, c)
-	}
-	line(2, 14, 30, 10, bark)
-	line(3, 15, 30, 11, dark)
-	line(14, 12, 22, 4, bark)
-	line(22, 11, 28, 16, bark)
-	leaves := []uint32{0xd08a30, 0xc05a28, 0xe0b040, 0x9a6a2a}
-	for i := 0; i < 6; i++ {
-		x, y := 10+r.Intn(20), 3+r.Intn(12)
-		if flip {
-			x = 33 - x
-		}
-		m.FillEllipse(x, y, 3, 2, e.Hex(leaves[r.Intn(len(leaves))]))
-	}
-	m.Outline(cOutline)
-	return single(m, 17, 16)
+	return nativeArt(8, 8, paintBranchN(seed)) // (propsart3.go)
 }
 
 // galeTick runs each game minute: notes a gale, and blows the leaves and

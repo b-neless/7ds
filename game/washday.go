@@ -1,11 +1,5 @@
 package game
 
-import (
-	"math"
-
-	e "github.com/b-neless/7ds/engine"
-)
-
 // Washday. Every village house has a washing line strung between two posts
 // in its yard. On Moonday mornings, when it's dry, someone from the house
 // carries the wash out and pegs it up: linen, shirts and the household's
@@ -90,60 +84,7 @@ func (w *World) placeWashingLines(m *Map) {
 
 // washingArt: the bare line, or hung with a household's wash (two frames,
 // to flap in the wind).
-func washingArt(full bool, seed int) *Art {
-	frame := func(sway int) *Img {
-		m := e.NewImage(96, 48)
-		wood, dark := e.Hex(0x8a6a44), e.Hex(0x5a4228)
-		for _, x := range []int{3, 90} {
-			m.FillRect(x, 6, 3, 42, wood)
-			m.VLine(x, 6, 47, dark)
-			m.FillRect(x-1, 5, 5, 2, dark)
-		}
-		rope := e.Hex(0xd8ccb0)
-		ry := func(x int) int { return 8 + int(math.Round(3*math.Sin(float64(x-5)/86*math.Pi))) }
-		for x := 6; x < 90; x++ {
-			m.Set(x, ry(x), rope)
-		}
-		if full {
-			pal := []uint32{0xeee8dc, 0xc8d8e8, 0xd8b890, 0xa83c3c, 0x5a7ab0, 0x7a9a5a, 0xe0d070}
-			col := func(i int) uint32 { return pal[(seed*3+i*5)%len(pal)] }
-			x := 11
-			for i := 0; x < 84; i++ {
-				c := e.Hex(col(i))
-				sh := e.Shade(c, 0.78)
-				top := ry(x) + 1
-				dx := sway * (i%2*2 - 1)
-				switch i % 3 {
-				case 0: // a sheet
-					m.FillRect(x+dx, top, 18, 17, c)
-					m.VLine(x+dx+17, top, top+16, sh)
-					m.HLine(x+dx, x+dx+17, top+16, sh)
-					x += 22
-				case 1: // a shirt, arms out
-					m.FillRect(x+dx, top, 14, 3, c)
-					m.FillRect(x+dx+3, top, 8, 12, c)
-					m.VLine(x+dx+7, top+2, top+11, sh)
-					x += 18
-				default: // breeches
-					m.FillRect(x+dx, top, 9, 4, c)
-					m.FillRect(x+dx, top+3, 4, 10, c)
-					m.FillRect(x+dx+5, top+3, 4, 10, c)
-					m.VLine(x+dx+4, top+3, top+12, sh)
-					x += 13
-				}
-			}
-			for px := 8; px < 88; px += 9 {
-				m.Set(px, ry(px), e.Hex(0x6a5030)) // pegs
-			}
-		}
-		m.Outline(cOutline)
-		return m
-	}
-	if !full {
-		return &Art{Frames: []*Img{frame(0)}, OX: 48, OY: 46}
-	}
-	return &Art{Frames: []*Img{frame(0), frame(1)}, OX: 48, OY: 46}
-}
+func washingArt(full bool, seed int) *Art { return washingArtN(full, seed) } // (propsart4.go)
 
 // hangOut / takeIn change a line.
 func (w *World) hangOut(o *Object) {

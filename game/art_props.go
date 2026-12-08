@@ -197,33 +197,6 @@ func TreeArt(kind int, seed uint32) *Art {
 	return a
 }
 
-func PaintBush(seed uint32, berries bool) *Img {
-	if img := pxl2x("bush_0", leafPal(oakRamp), seed%2 == 1); img != nil {
-		if berries {
-			for _, pt := range [][2]int{{5, 5}, {11, 4}, {8, 9}, {13, 8}, {4, 10}} {
-				x, y := pt[0]*2, pt[1]*2
-				if img.At(x, y)>>24 != 0 {
-					img.FillRect(x, y, 2, 2, e.Hex(0x5a5ad8))
-					img.FillRect(x, y, 1, 1, e.Hex(0xa0a0ff))
-				}
-			}
-		}
-		return img
-	}
-	m := e.NewImage(34, 26)
-	blobShade(m, 11, 15, 9, 8, oakRamp, seed)
-	blobShade(m, 23, 15, 9, 8, oakRamp, seed+1)
-	blobShade(m, 17, 11, 10, 8, oakRamp, seed+2)
-	if berries {
-		r := e.NewRand(uint64(seed))
-		for i := 0; i < 7; i++ {
-			m.Set(6+r.Intn(22), 6+r.Intn(14), e.Hex(0x5a5ad8))
-		}
-	}
-	m.Outline(e.Hex(0x183a24))
-	return m
-}
-
 func PaintRock(seed uint32, ore uint32, cave bool) *Img {
 	m := e.NewImage(32, 26)
 	base := e.Hex(0x9a948c)
@@ -376,32 +349,6 @@ func PaintCrate() *Img {
 		m.Set(p[0], p[1], e.Hex(0x3a3a40))
 	}
 	m.HLine(1, 24, 7, e.Shade(wc, 0.6)) // the lid's edge
-	m.Outline(cOutline)
-	return m
-}
-
-// PaintCharcoalHeap: a smith's heap of charcoal under its ash, with a
-// lump or two still glowing at the edge.
-func PaintCharcoalHeap() *Img {
-	m := e.NewImage(32, 24)
-	r := e.NewRand(77)
-	m.FillEllipse(1, 15, 30, 8, e.Hex(0x8a8680)) // the ash round its foot
-	m.FillEllipse(3, 5, 26, 17, e.Hex(0x2a2628))
-	for i := 0; i < 40; i++ {
-		x, y := 5+r.Intn(22), 7+r.Intn(13)
-		if m.At(x, y)>>24 == 0 {
-			continue
-		}
-		c := []uint32{0x3e3a3e, 0x4a464a, 0x5a5658, 0x1e1a1e}[r.Intn(4)]
-		m.FillRect(x, y, 2, 1+r.Intn(2), e.Hex(c))
-	}
-	for x := 8; x < 24; x += 3 {
-		m.Set(x, 7+r.Intn(2), e.Hex(0x6a6668)) // light on the crown
-	}
-	for _, p := range [][2]int{{7, 18}, {23, 17}, {10, 19}} {
-		m.Set(p[0], p[1], e.Hex(0xd0602a))
-		m.Set(p[0]+1, p[1], e.Hex(0x9a3a1a))
-	}
 	m.Outline(cOutline)
 	return m
 }

@@ -150,7 +150,7 @@ func (w *World) makeFurniture(m *Map, id ItemID, tx, ty, dir int) *Object {
 		o = w.put(m, OWashstand, tx, ty, 1, 1, nativeArt(6, 17, paintWashstandN()))
 		o.useBelow()
 	case IBathtubKit:
-		o = w.put(m, OBathtub, tx, ty, 1, 1, single(PaintBathtub(), 23, 24))
+		o = w.put(m, OBathtub, tx, ty, 1, 1, nativeArt(12, 12, paintBathtubN()))
 		o.useBelow()
 	case IFishTubKit:
 		o = w.put(m, OFishTub, tx, ty, 1, 1, fishTubArt(0))

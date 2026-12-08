@@ -151,7 +151,7 @@ func snowmanImg(v int) *Art {
 				m.FillRect(8, 0, 6, 4, e.Hex(0x2a2430))
 			}
 			m.Outline(cOutline)
-			snowmanArt = append(snowmanArt, single(m, 11, 33))
+			snowmanArt = append(snowmanArt, nativeArt(5, 16, paintSnowmanN(v)))
 		}
 	}
 	return snowmanArt[v%len(snowmanArt)]

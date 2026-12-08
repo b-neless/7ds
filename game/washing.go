@@ -71,20 +71,3 @@ func (g *Game) HomeBath() string {
 	})
 	return ""
 }
-
-// PaintBathtub: a copper tub on little feet.
-func PaintBathtub() *Img {
-	m := e.NewImage(46, 26)
-	cu := e.Hex(0xc07a3a)
-	m.FillEllipse(1, 4, 44, 20, cu)
-	m.FillEllipse(4, 4, 38, 9, e.Hex(0x7a4a24))
-	m.FillEllipse(5, 5, 36, 7, e.Hex(0x8ac0e0))
-	m.HLine(8, 20, 6, e.Hex(0xc8e4f4))
-	for x := 8; x < 40; x += 8 {
-		m.Set(x, 16, e.Lighten(cu, 0.3)) // a few highlights
-	}
-	m.FillRect(5, 22, 3, 4, e.Hex(0x7a4a24))
-	m.FillRect(38, 22, 3, 4, e.Hex(0x7a4a24))
-	m.Outline(cOutline)
-	return m
-}

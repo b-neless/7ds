@@ -349,7 +349,7 @@ func (w *World) LieHere(a *Actor) (*Object, string) {
 	}
 	o := &Object{Kind: OBedroll, Map: m, X: a.X, Y: a.Y + 8, TX: tx, TY: ty, Bld: -1, Owner: a, Var: groundBedVar}
 	o.Flat = true
-	o.Art = single(paintFlattened(), 14, 9)
+	o.Art = nativeArt(7, 4, paintFlattenedN())
 	o.addSpot(0, -8, DirDown, SpSleep)
 	w.AddObject(o)
 	return o, "You lie back on the ground."

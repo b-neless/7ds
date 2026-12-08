@@ -13,6 +13,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"runtime/debug"
+	"strings"
 	"sync/atomic"
 	"syscall"
 	"time"
@@ -706,7 +707,7 @@ func main() {
 	saveDir := filepath.Join(dir, "Everwoven")
 	copyOldSaves(saveDir, filepath.Join(dir, "LegendsOfHearthmoor"))
 	os.MkdirAll(saveDir, 0o755)
-	game.CleanupAfterUpdate() // the copy an update replaced, once it's closed
+	game.OpenURL = openURL // "Check for updates" can open the download page
 	selftest := len(os.Args) > 1 && os.Args[1] == "--selftest"
 	if len(os.Args) > 1 && (os.Args[1] == "--artkit" || os.Args[1] == "-artkit") {
 		// Everwoven.exe --artkit [folder]: write the art kit and exit
@@ -966,4 +967,18 @@ func pacingReport(p *platform) []string {
 		out = append(out, fmt.Sprintf("title camera: %.1f px/s, frame-to-frame speed varies %.1f%%", m, 100*sd/math.Max(m, 1e-9)))
 	}
 	return out
+}
+
+// openURL: a web page in the player's own browser (the system's handler
+// for https links), only ever the game's own release page, only when asked.
+func openURL(url string) error {
+	if !strings.HasPrefix(url, "https://github.com/b-neless/7ds/") {
+		return fmt.Errorf("not the game's own page")
+	}
+	shell32 := syscall.NewLazyDLL("shell32.dll")
+	r, _, _ := shell32.NewProc("ShellExecuteW").Call(0, uintptr(unsafe.Pointer(utf16("open"))), uintptr(unsafe.Pointer(utf16(url))), 0, 0, 1)
+	if r <= 32 {
+		return fmt.Errorf("Windows couldn't open it (%d)", r)
+	}
+	return nil
 }

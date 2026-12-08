@@ -104,25 +104,5 @@ func (w *World) CheckFishTrap(a *Actor, o *Object) string {
 
 // fishTrapImg: the basket, with a tail flicking in it when there's a catch.
 func fishTrapImg(full bool) *Art {
-	m := e.NewImage(20, 12)
-	c, d := e.Hex(0xb89058), e.Hex(0x7a5a2a)
-	m.FillEllipse(1, 2, 16, 9, c)
-	m.FillEllipse(14, 4, 5, 5, d)
-	for x := 3; x < 15; x += 3 {
-		m.VLine(x, 3, 9, d)
-	}
-	// the water line over the lower half
-	for y := 7; y < 12; y++ {
-		for x := 0; x < 20; x++ {
-			if m.At(x, y)>>24 != 0 {
-				m.Set(x, y, e.Mix(m.At(x, y), e.Hex(0x3a78b4), 0.55))
-			}
-		}
-	}
-	if full {
-		m.FillEllipse(5, 3, 6, 3, e.Hex(0x8aa0b0))
-		m.Set(4, 4, e.Hex(0xc0d0d8))
-	}
-	m.Outline(cOutline)
-	return single(m, 10, 9)
+	return nativeArt(5, 4, paintFishTrapN(full)) // (propsart3.go)
 }

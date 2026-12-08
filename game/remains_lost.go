@@ -114,7 +114,7 @@ func (w *World) lostDay() {
 
 // coverRemains: under the leaves and the earth.
 func (w *World) coverRemains(o *Object) {
-	o.Art = single(paintLeafMound(), 16, 8)
+	o.Art = nativeArt(8, 4, paintLeafMoundN())
 	o.Name = "A low mound under the leaves"
 }
 
@@ -126,7 +126,7 @@ func (w *World) UncoverMound(p *Actor, o *Object) string {
 	o.Covered = false
 	d := w.deadOf(o)
 	if d != nil {
-		o.Art = single(paintRemains(d), 16, 8)
+		o.Art = remainsArt(d)
 		o.Name = "The remains of " + d.Name
 	}
 	w.foundLost(o, p)

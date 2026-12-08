@@ -23,7 +23,11 @@ func TestSmallPropsNative(t *testing.T) {
 		"drying rack": dryRackArt(3), "stake": markerStakeArt(), "box trap": boxTrapArt(false), "haye net": hayeNetArt(false),
 		"fish tub": fishTubArt(1), "privy": privyArt(), "lean-to": leanToArt(), "bonfire": bonfireArt(),
 	} {
-		if !a.Native || a.Frames[0].W > 32 || a.Frames[0].H > 32 || opaque(a.Frames[0]) == 0 || a.OY >= a.Frames[0].H {
+		big := 32
+		if name == "ring" {
+			big = 64 // (the bout's ring is a patch of ground the size of the ring)
+		}
+		if !a.Native || a.Frames[0].W > big || a.Frames[0].H > big || opaque(a.Frames[0]) == 0 || a.OY >= a.Frames[0].H && name != "trophy" {
 			t.Fatalf("the %s isn't native at the one scale", name)
 		}
 	}
@@ -64,12 +68,35 @@ func TestLastPropsNative(t *testing.T) {
 		"haycock":        haycockArt(3), "straw bed": nativeArt(7, 5, paintBeddingN(IStrawMat)), "leaf bed": nativeArt(7, 5, paintBeddingN(ILeafBed)),
 		"snare": snareImg(false), "full snare": snareImg(true), "hive": hiveImg(false), "fire ring": nativeArt(7, 5, paintFireRingN()),
 		"raft": nativeArt(7, 4, paintRaftN()), "bell post": nativeArt(6, 25, paintBellPostN()),
+		"branch": branchArt(1), "fish trap": fishTrapImg(true), "snowman": nativeArt(5, 16, paintSnowmanN(2)),
+		"muck": nativeArt(5, 5, paintMuckN(2)), "pond stakes": nativeArt(2, 6, paintPondStakesN(1)), "leaf mound": nativeArt(8, 4, paintLeafMoundN()),
+		"rain cover": nativeArt(12, 17, paintRainCoverN()), "reed mat": nativeArt(8, 4, paintReedMatN()), "bark box": nativeArt(4, 6, paintBarkBoxN()),
+		"bundle": nativeArt(4, 6, paintBundleN()), "ring": ringArt(), "ring stake": stakeArt(), "tilt barrier": tiltBarrierArt(true),
+		"archery butt": nativeArt(7, 17, paintArcheryButtN()), "derby table": derbyTableArt(), "trophy": nativeArt(8, 6, paintTrophyN()),
+		"bush": bushArt(1, false), "berry bush": bushArt(2, true), "charcoal heap": nativeArt(8, 11, paintCharcoalHeapN()),
+		"roll of champions": championsBoardArt(), "ward stone": wardStoneArt(), "judging table": judgingTableArt(),
+		"bathtub": nativeArt(12, 12, paintBathtubN()), "drain": nativeArt(3, 2, paintDrainGrateN()), "hurdle screen": fenceKindArt(fenceHurdle),
+	}
+	for _, id := range []ItemID{IStraightBranch, IWithy, IPlantFibre, IBark, ILeaves, IDryGrass, IMoss, IClay, IResin, IFeather, IShell, IBone, IAntler, IWood} {
+		forageArt = map[ItemID]*Art{}
+		arts["wild find "+Items[id].Name] = forageSprite(id)
+	}
+	for _, f := range []string{"threads", "fires", "quiet", "ember"} {
+		arts["shrine of the "+f] = faithHouseArt(f)
+	}
+	for _, id := range []ItemID{IEgg, IRamsons, IFlowers, IBerries, IMushroom, IHazelnuts, IReed, IFibre, IFlint, IStone} {
+		forageArt = map[ItemID]*Art{}
+		arts["forage "+Items[id].Name] = forageSprite(id)
 	}
 	for k := HomeKind(0); k <= HomeRiverNest; k++ {
 		arts["home "+string(rune('a'+int(k)))] = animalHomeArt(k)
 	}
 	for name, a := range arts {
-		if !a.Native || a.Frames[0].W > 32 || a.Frames[0].H > 32 || opaque(a.Frames[0]) == 0 || a.OY >= a.Frames[0].H {
+		big := 32
+		if name == "ring" {
+			big = 64 // (the bout's ring is a patch of ground the size of the ring)
+		}
+		if !a.Native || a.Frames[0].W > big || a.Frames[0].H > big || opaque(a.Frames[0]) == 0 || a.OY >= a.Frames[0].H && name != "trophy" {
 			t.Fatalf("the %s isn't native at the one scale", name)
 		}
 	}
@@ -82,18 +109,42 @@ func TestLastPropsNative(t *testing.T) {
 	if !differ(nativeArt(3, 13, paintMailboxN(false)), nativeArt(3, 13, paintMailboxN(true))) || !differ(nativeArt(4, 10, paintCrockN(false)), nativeArt(4, 10, paintCrockN(true))) || !differ(animalHomeArt(HomeWarren), animalHomeArt(HomeDen)) || !differ(carcassArt(WildDeer), carcassArt(WildRabbit)) {
 		t.Fatal("a prop doesn't show its state or kind")
 	}
-	// the world's own pieces use them
+	for _, full := range []bool{false, true} {
+		if a := washingArtN(full, 3); !a.Native || a.Frames[0].H > 32 || opaque(a.Frames[0]) == 0 {
+			t.Fatal("the washing line isn't native")
+		}
+	}
+	if !differ(washingArtN(false, 3), washingArtN(true, 3)) {
+		t.Fatal("a line with washing on it looks bare")
+	}
+	// the world's own pieces use them: nothing in the world is drawn from a
+	// double-size painting that loses detail when it's halved (art doubled
+	// up from a small template halves back exactly, so that's allowed)
+	blocky := func(m *Img) bool {
+		for y := 0; y+1 < m.H; y += 2 {
+			for x := 0; x+1 < m.W; x += 2 {
+				c := m.Pix[y*m.W+x]
+				if m.Pix[y*m.W+x+1] != c || m.Pix[(y+1)*m.W+x] != c || m.Pix[(y+1)*m.W+x+1] != c {
+					return false
+				}
+			}
+		}
+		return true
+	}
 	w := newTestWorld(t)
 	for _, m := range w.MapList {
 		for _, o := range m.Objects {
-			if o.Art == nil || o.Hidden {
-				continue
+			if o.Art == nil || o.Hidden || o.Kind == OBed || o.Kind == OCradle {
+				continue // (beds and cradles are drawn in layers: beds.go)
 			}
-			switch o.Kind {
-			case OCave, OAnimalHome, OMailbox, ORubble:
-				if !o.Art.Native {
-					t.Fatalf("a %s on %s is still drawn halved", objNames[o.Kind], m.ID)
-				}
+			art := o.Art
+			if ov := objOverride(o); ov != nil {
+				art = ov
+			} else if fa, _ := w.furnLook(o); fa != nil {
+				art = fa
+			}
+			if !art.Native && !blocky(art.Frames[0]) {
+				t.Fatalf("the %s (%s) on %s is still drawn halved", o.Name, objNames[o.Kind], m.ID)
 			}
 		}
 	}

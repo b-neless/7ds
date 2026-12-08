@@ -122,7 +122,7 @@ func (w *World) layRoad(f *TownFacts, id string, homes []*LiveHome) *Map {
 					o := w.put(m, OProp, x, y, 1, 1, TreeArt(r.Intn(3), uint32(r.Intn(1<<20))))
 					o.Name = "Tree"
 				} else {
-					o := w.put(m, OProp, x, y, 0, 0, single(PaintBush(uint32(r.Intn(1<<20)), false), 17, 25))
+					o := w.put(m, OProp, x, y, 0, 0, bushArt(uint32(r.Intn(1<<20)), false))
 					o.Name = "Bush"
 				}
 			}

@@ -732,7 +732,7 @@ func (tl *townLay) sanitation() {
 				if n >= 3 || !tl.clearOf(x, y) || !tl.clearOf(x+1, y) {
 					continue
 				}
-				scr := w.put(m, OProp, x, y-1, 0, 0, single(PaintHurdle(), 16, 25))
+				scr := w.put(m, OProp, x, y-1, 0, 0, fenceKindArt(fenceHurdle))
 				scr.Name = "Wattle screen"
 				p := w.put(m, OProp, x, y, 0, 0, digArt())
 				p.Name, p.Town, p.Flat = "Latrine pit", "pit", true
@@ -741,7 +741,7 @@ func (tl *townLay) sanitation() {
 		}
 		if n == 0 {
 			// at the far end of the place, away from the road in
-			scr := w.put(m, OProp, m.W-5, tl.mainY+4, 0, 0, single(PaintHurdle(), 16, 25))
+			scr := w.put(m, OProp, m.W-5, tl.mainY+4, 0, 0, fenceKindArt(fenceHurdle))
 			scr.Name = "Wattle screen"
 			p := w.put(m, OProp, m.W-5, tl.mainY+5, 0, 0, digArt())
 			p.Name, p.Town, p.Flat = "Latrine pit", "pit", true
@@ -760,7 +760,7 @@ func (tl *townLay) sanitation() {
 			// drains along the main street
 			for x := 4; x < m.W-3; x += 6 {
 				if tl.clearOf(x, tl.mainY+2) {
-					d := w.put(m, OProp, x, tl.mainY+2, 0, 0, single(paintDrainGrate(), 6, 4))
+					d := w.put(m, OProp, x, tl.mainY+2, 0, 0, nativeArt(3, 2, paintDrainGrateN()))
 					d.Name, d.Flat = "Drain", true
 				}
 			}
@@ -1193,22 +1193,11 @@ func (tl *townLay) scenery(n int, y0, y1 int) {
 			o := w.put(m, OProp, x, y, 1, 1, TreeArt(r.Intn(3), uint32(r.Intn(1<<20))))
 			o.Name = "Tree"
 		} else {
-			o := w.put(m, OProp, x, y, 0, 0, single(PaintBush(uint32(r.Intn(1<<20)), false), 17, 25))
+			o := w.put(m, OProp, x, y, 0, 0, bushArt(uint32(r.Intn(1<<20)), false))
 			o.Name = "Bush"
 		}
 		i++
 	}
-}
-
-// paintDrainGrate: an iron grate over a street drain.
-func paintDrainGrate() *Img {
-	img := e.NewImage(12, 8)
-	dark, iron := e.Hex(0x2a2a2e), e.Hex(0x6a6a72)
-	img.FillRect(0, 0, 12, 8, iron)
-	for x := 1; x < 12; x += 2 {
-		img.FillRect(x, 1, 1, 6, dark)
-	}
-	return img
 }
 
 // ---------------------------------------------------------------------------

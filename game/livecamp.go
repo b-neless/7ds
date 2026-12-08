@@ -86,7 +86,7 @@ func (w *World) layCamp(f *TownFacts, id string, homes []*LiveHome) *Map {
 	store.Name, store.Town = "The common store", "store"
 	// what the work has got to
 	if f.Stage >= 1 {
-		pile := w.put(m, OProp, cx-6, cy-4, 2, 1, single(PaintCrate(), 9, 20))
+		pile := w.put(m, OProp, cx-6, cy-4, 2, 1, nativeArt(7, 14, paintCrateN(uint32(cx+cy)%4)))
 		pile.Name = "Timber and tools"
 	}
 	if f.Stage >= 3 {
@@ -127,7 +127,7 @@ func (w *World) layCamp(f *TownFacts, id string, homes []*LiveHome) *Map {
 			o := w.put(m, OProp, x, y, 1, 1, TreeArt(r.Intn(3), uint32(r.Intn(1<<20))))
 			o.Name = "Tree"
 		} else {
-			o := w.put(m, OProp, x, y, 0, 0, single(PaintBush(uint32(r.Intn(1<<20)), false), 17, 25))
+			o := w.put(m, OProp, x, y, 0, 0, bushArt(uint32(r.Intn(1<<20)), false))
 			o.Name = "Bush"
 		}
 		i++

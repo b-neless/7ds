@@ -195,6 +195,9 @@ func (w *World) furnArt(o *Object) *Art {
 	case OFence:
 		rotten := o.Var != fenceWorld && o.MaxHP > 0 && o.HP < o.MaxHP*0.3
 		v := o.Var
+		if v == fenceWorld && o.Name == "Palisade" {
+			v = fencePalisade // the town's stockade
+		}
 		return furnCached(fmt.Sprint("fence", v, rotten), func() *Art {
 			img := paintFenceN(v, rotten)
 			return nativeArt(img.W/2, img.H-2, img)

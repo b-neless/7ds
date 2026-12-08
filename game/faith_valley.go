@@ -118,7 +118,7 @@ func (w *World) mayBuildAt(p *Actor, tx, ty int) bool {
 
 // placeFaithSite: the house itself.
 func (w *World) placeFaithSite(s *FaithSite) *Object {
-	o := w.put(w.Over, OShrine, s.TX, s.TY, 1, 1, single(paintFaithHouse(s.Faith), 14, 34))
+	o := w.put(w.Over, OShrine, s.TX, s.TY, 1, 1, faithHouseArt(s.Faith))
 	o.Name = capFirst(valleyHouses[s.Faith].Name)
 	o.Var = -100 // not the wayside shrine's own
 	if s.Faith == "fires" || s.Faith == "ember" {

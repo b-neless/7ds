@@ -78,17 +78,17 @@ func (w *World) makeCampPiece(m *Map, id ItemID, tx, ty int) *Object {
 		o.Name = "Workbench"
 		o.useBelow()
 	case IFireRingKit:
-		o = w.put(m, OFireRing, tx, ty, 0, 0, single(paintFireRing(), 14, 10))
+		o = w.put(m, OFireRing, tx, ty, 0, 0, nativeArt(7, 5, paintFireRingN()))
 		o.Flat = true
 	case ITentKit:
 		o = w.put(m, OTent, tx, ty, 0, 0, tentArt())
 	case IRainCoverKit:
-		o = w.put(m, ORainCover, tx, ty, 0, 0, single(paintRainCover(), 24, 34))
+		o = w.put(m, ORainCover, tx, ty, 0, 0, nativeArt(12, 17, paintRainCoverN()))
 	case IDryRackKit:
 		o = w.put(m, ODryRack, tx, ty, 1, 1, dryRackArt(0))
 		o.Items = map[ItemID]int{}
 	case IReedMat:
-		o = w.put(m, OReedMat, tx, ty, 0, 0, single(paintReedMat(), 16, 8))
+		o = w.put(m, OReedMat, tx, ty, 0, 0, nativeArt(8, 4, paintReedMatN()))
 		o.Flat = true
 		o.addSpot(0, 0, DirDown, SpSit)
 	case ISignKit:
@@ -96,10 +96,10 @@ func (w *World) makeCampPiece(m *Map, id ItemID, tx, ty int) *Object {
 	case ICairnKit:
 		o = w.put(m, OCairn, tx, ty, 1, 1, cairnArt())
 	case IBarkBox:
-		o = w.put(m, OBarkBox, tx, ty, 1, 1, single(paintBarkBox(), 9, 13))
+		o = w.put(m, OBarkBox, tx, ty, 1, 1, nativeArt(4, 6, paintBarkBoxN()))
 		o.Items = map[ItemID]int{}
 	case IBundle:
-		o = w.put(m, OBundle, tx, ty, 0, 0, single(paintBundle(), 8, 12))
+		o = w.put(m, OBundle, tx, ty, 0, 0, nativeArt(4, 6, paintBundleN()))
 		o.Items = map[ItemID]int{}
 	default:
 		return nil

@@ -15,8 +15,9 @@ One file for Windows 10/11 (64-bit). Nothing to install, unzip or configure, and
 3. The file is **not code-signed**, so Windows may warn you the first time:
    - your browser may say the file "isn't commonly downloaded": choose *Keep*;
    - SmartScreen may say "Windows protected your PC": choose *More info → Run anyway*.
+   - If Microsoft Defender or another antivirus flags or quarantines it, that is a false positive on an unsigned, rarely downloaded program. The game doesn't download or run other programs, doesn't change itself and only goes online when you press *Check for updates*. You can restore it from *Windows Security → Protection history*, and report it to Microsoft at <https://www.microsoft.com/en-us/wdsi/filesubmission> (choose *Incorrectly detected as malware*) so the detection is removed for everyone.
 
-**Updating:** on the title screen choose **Check for updates**. If a newer build is out, the game downloads it, replaces itself and restarts; your saves carry over. (A copy downloaded before this button existed needs downloading again once, from the link above.) The game only goes online when you press that button.
+**Updating:** on the title screen choose **Check for updates**. It tells you whether a newer build is out and can open its download page in your browser; download the new `Everwoven.exe` and put it in place of the old one. Your saves carry over. The game only goes online when you press that button, and it never downloads or replaces program files itself.
 
 Saves, settings, screenshots and crash logs go to `%APPDATA%\Everwoven\`. Saves from the earlier *Legends of Hearthmoor* builds are copied over automatically the first time you run Everwoven (the old folder is left untouched).
 
@@ -145,7 +146,7 @@ You need Go 1.24 or newer. There are no other dependencies.
 
 ```sh
 # Windows executable (works from any OS)
-GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-H windowsgui -s -w" -o Everwoven.exe ./cmd/everwoven
+GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-H windowsgui" -o Everwoven.exe ./cmd/everwoven
 
 # Headless simulation + screenshots (Linux/macOS)
 go run ./cmd/everwoven -script tour -out shots

@@ -973,13 +973,7 @@ func ghostArt(id ItemID) *Art {
 		if ic == nil {
 			return nil
 		}
-		big := e.NewImage(ic.W*2, ic.H*2)
-		for y := 0; y < big.H; y++ {
-			for x := 0; x < big.W; x++ {
-				big.Pix[y*big.W+x] = ic.Pix[(y/2)*ic.W+x/2]
-			}
-		}
-		a = single(big, big.W/2, big.H-1)
+		a = nativeArt(ic.W/2, ic.H-1, ic) // the item's own picture, at its size
 	}
 	ghostArtCache[id] = a
 	return a

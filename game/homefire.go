@@ -3,8 +3,6 @@ package game
 import (
 	"fmt"
 	"math"
-
-	e "github.com/b-neless/7ds/engine"
 )
 
 // The home fire. In a house of your own, the stove only warms the place
@@ -120,15 +118,7 @@ func stoveArt(lit bool) *Art {
 		i = 1
 	}
 	if stoveArts[i] == nil {
-		m := PaintStove(0)
-		if !lit {
-			// the firebox dark, a little grey ash
-			m.FillRect(10, 32, 16, 4, e.Hex(0x2a2224))
-			for _, x := range []int{12, 15, 19, 23} {
-				m.Set(x, 35, e.Hex(0x8a8480))
-			}
-		}
-		stoveArts[i] = single(m, 18, 46)
+		stoveArts[i] = nativeArt(9, 22, paintStoveN(lit)) // the firebox dark when it's out (furniture.go)
 	}
 	return stoveArts[i]
 }

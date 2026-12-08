@@ -764,7 +764,7 @@ func (w *World) decorateYards(m *Map, forge, post, farm, wen, cabin, chapel *Bui
 	}
 	w.ensureChampionsBoard()
 	// smithy yard
-	wp := w.put(m, OWoodpile, 80, 39, 1, 1, single(PaintCharcoalHeap(), 16, 23))
+	wp := w.put(m, OWoodpile, 80, 39, 1, 1, nativeArt(8, 11, paintCharcoalHeapN()))
 	wp.Name = "Charcoal heap"
 	// farm: fields of wheat and cabbages
 	for y := 62; y <= 71; y++ {
@@ -851,8 +851,7 @@ func (w *World) decorateYards(m *Map, forge, post, farm, wen, cabin, chapel *Bui
 	}
 	// woodcutter's stumps and log pile
 	for _, p := range [][2]int{{36, 13}, {26, 16}} {
-		s := w.put(m, OStump, p[0], p[1], 1, 1, single(PaintRock(9, 0, false), 16, 24))
-		s.Art = single(paintStump(), 11, 15)
+		s := w.put(m, OStump, p[0], p[1], 1, 1, nativeArt(6, 8, paintStumpN()))
 		s.Kind = OWoodpile
 		s.Name = "Chopping stump"
 		s.useBelow()
@@ -1019,7 +1018,7 @@ func (w *World) wilderness(m *Map, sd uint32) {
 			}
 			switch {
 			case v < 0.012:
-				o := w.put(m, OBush, x, y, 1, 1, withPlant(single(PaintBush(uint32(x*7+y), r.Chance(0.3)), 17, 25), plantBush))
+				o := w.put(m, OBush, x, y, 1, 1, withPlant(bushArt(uint32(x*7+y), r.Chance(0.3)), plantBush))
 				o.Var = 0
 			case v < 0.018:
 				o := w.put(m, ORock, x, y, 1, 1, single(PaintRock(uint32(x*3+y), 0, false), 16, 25))

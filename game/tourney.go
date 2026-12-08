@@ -813,22 +813,11 @@ func (w *World) ringSpot(side int) (float64, float64) {
 }
 
 func ringArt() *Art {
-	m := e.NewImage(112, 66)
-	m.FillEllipse(0, 0, 112, 66, e.Hex(0xc8a868))
-	m.FillEllipse(6, 4, 100, 58, e.Hex(0xd8bc80))
-	for i := 0; i < 90; i++ {
-		x, y := (i*37)%104+4, (i*53)%58+4
-		m.Set(x, y, e.Hex(0xb89858))
-	}
-	return single(m, 56, 33)
+	return nativeArt(28, 16, paintRingN())
 }
 
 func stakeArt() *Art {
-	m := e.NewImage(6, 22)
-	m.FillRect(2, 2, 3, 20, e.Hex(0x7a5232))
-	m.FillRect(1, 2, 5, 3, e.Hex(0xb83c3c))
-	m.Outline(cOutline)
-	return single(m, 3, 21)
+	return nativeArt(1, 10, paintRingStakeN())
 }
 
 func (w *World) ringUp(t *Tourney) {
@@ -2237,18 +2226,7 @@ func (w *World) tourneyTalk(npc *Actor) string {
 // ---------------------------------------------------------------------------
 // The roll of champions
 
-func championsBoardArt() *Art {
-	m := e.NewImage(26, 34)
-	m.FillRect(11, 18, 4, 16, e.Hex(0x6a4428))
-	m.FillRect(1, 1, 24, 19, e.Hex(0x8a5a32))
-	m.FillRect(3, 3, 20, 15, e.Hex(0xc8a060))
-	for y := 5; y < 17; y += 3 {
-		m.HLine(5, 20, y, e.Hex(0x6a4a22))
-	}
-	m.FillCircle(13, 2, 2, e.Hex(0xe0c050))
-	m.Outline(cOutline)
-	return single(m, 13, 33)
-}
+func championsBoardArt() *Art { return nativeArt(7, 17, paintChampionsBoardN()) }
 
 // ensureChampionsBoard: the board in the yard (old saves get one too).
 func (w *World) ensureChampionsBoard() {

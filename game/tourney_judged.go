@@ -5,8 +5,6 @@ import (
 	"math"
 	"sort"
 	"strings"
-
-	e "github.com/b-neless/7ds/engine"
 )
 
 // Contests of skill. Not every competition is a fight. Three more come round
@@ -118,18 +116,7 @@ func (w *World) presentSpot(t *Tourney) (*Map, float64, float64) {
 	return m, x, y
 }
 
-func judgingTableArt() *Art {
-	m := e.NewImage(40, 30)
-	wood, dark := e.Hex(0x8a5a32), e.Hex(0x5a3a1e)
-	m.FillRect(5, 16, 3, 13, dark)
-	m.FillRect(32, 16, 3, 13, dark)
-	m.FillRect(2, 11, 36, 6, wood)
-	m.FillRect(2, 16, 36, 5, e.Hex(0x3a7a4a)) // the cloth
-	m.FillRect(8, 4, 8, 7, e.Hex(0xd8d0b8))   // a slate of marks
-	m.FillCircle(28, 8, 3, e.Hex(0xd8b048))   // a rosette
-	m.Outline(cOutline)
-	return single(m, 20, 29)
-}
+func judgingTableArt() *Art { return nativeArt(10, 15, paintJudgingTableN()) }
 
 // tableUp: the judge's table goes out in the square for the Craft Fair.
 func (w *World) tableUp(t *Tourney) {

@@ -321,7 +321,7 @@ func (w *World) scrubAt(tx, ty int) {
 			return
 		}
 	}
-	b := w.put(m, OBush, tx, ty, 0, 0, withPlant(single(PaintBush(uint32(tx*7+ty), false), 17, 25), plantBush))
+	b := w.put(m, OBush, tx, ty, 0, 0, withPlant(bushArt(uint32(tx*7+ty), false), plantBush))
 	b.Name = "Scrub"
 }
 

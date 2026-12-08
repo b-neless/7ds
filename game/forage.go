@@ -177,6 +177,11 @@ func forageSprite(id ItemID) *Art {
 		forageArt[id] = ov
 		return ov
 	}
+	if im, ok := paintForageN(id); ok {
+		a := nativeArt(7, 10, im) // (propsart3.go)
+		forageArt[id] = a
+		return a
+	}
 	// painted at the props' double scale: a clump on the ground
 	m := e.NewImage(28, 22)
 	if paintWildFind(m, id) {

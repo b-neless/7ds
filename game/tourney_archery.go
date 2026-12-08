@@ -3,8 +3,6 @@ package game
 import (
 	"fmt"
 	"math"
-
-	e "github.com/b-neless/7ds/engine"
 )
 
 // The Summer Archery (LIFE §52). Six arrows each from the line in the
@@ -60,17 +58,7 @@ func (w *World) buttUp(r *tourneyRing) {
 
 // buttArt: a straw boss on a trestle, the rings painted on its face.
 func buttArt() *Art {
-	m := e.NewImage(30, 36)
-	wood := e.Hex(0x7a5a36)
-	m.ThickLine(6, 35, 10, 22, 2, wood)
-	m.ThickLine(24, 35, 20, 22, 2, wood)
-	m.FillEllipse(2, 2, 26, 24, e.Hex(0xc8a85a)) // straw
-	for i, c := range []uint32{0xe8e0d0, 0x3a6ab8, 0xc83a32, 0xe8c040} {
-		r := 11 - i*3
-		m.FillEllipse(15-r, 14-r, 2*r, 2*r, e.Hex(c))
-	}
-	m.Set(15, 14, e.Hex(0x1a1a1a))
-	return single(m, 15, 34)
+	return nativeArt(7, 17, paintArcheryButtN())
 }
 
 // ringScore: what an arrow scores by how far from the middle it struck.

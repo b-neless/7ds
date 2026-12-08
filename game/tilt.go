@@ -3,8 +3,6 @@ package game
 import (
 	"fmt"
 	"math"
-
-	e "github.com/b-neless/7ds/engine"
 )
 
 // The Midsummer Tilt (LIFE §45, §52): jousting at the lists, held by the
@@ -221,21 +219,7 @@ func (w *World) listsUp(r *tourneyRing) {
 }
 
 // tiltBarrierArt: a length of the low plank barrier, hung with cloth.
-func tiltBarrierArt(stripe bool) *Art {
-	m := e.NewImage(32, 22)
-	wood, dark := e.Hex(0x8a5a32), e.Hex(0x5a3a1e)
-	m.FillRect(2, 6, 3, 16, dark)
-	m.FillRect(27, 6, 3, 16, dark)
-	m.FillRect(0, 4, 32, 4, wood)
-	cloth := e.Hex(0xc8b070)
-	if stripe {
-		cloth = e.Hex(0x3a6a4a)
-	}
-	m.FillRect(0, 8, 32, 9, cloth)
-	m.HLine(0, 31, 16, dark)
-	m.Outline(cOutline)
-	return single(m, 16, 21)
-}
+func tiltBarrierArt(stripe bool) *Art { return nativeArt(8, 10, paintTiltBarrierN(stripe)) } // (propsart3.go)
 
 // toLists: a villager answers the call to their end of the lists.
 func (w *World) toLists(t *Tourney, x *Actor, side int) {
