@@ -132,6 +132,11 @@ func (w *World) ageLabel(a *Actor) string {
 	if a.NPC != nil && a.P == nil {
 		y = w.AgeOf(a)
 	}
+	return w.yearsLabel(y)
+}
+
+// yearsLabel: an age in years, as people say it.
+func (w *World) yearsLabel(y float64) string {
 	days := y * DaysPerYear
 	switch {
 	case days < 1:

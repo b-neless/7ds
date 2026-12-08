@@ -2,6 +2,20 @@
 
 ## 0.3.0-pre — the living realm
 
+Born anywhere in the world (your request)
+- There's no starting valley any more. A new life is one of the world's real pregnancies, chosen from all of them alike: the valley's, every settlement's and every founding camp's. Most lives now begin out in the realm, in its capitals, towns, villages and hamlets, in proportion to where the pregnancies are; the valley gets its share and no more.
+- The world goes on until her time comes. If her household moves meanwhile, the child is born where they went; if she dies, the world waits for another.
+- Her place is made real around her household: laid out from what the realm knows of it (its size, wealth, market, kingdom), and kept from then on. The household steps out of the records as themselves: the same names, ages, parents and marriages. They live in what they had: their own house, rented rooms, a corner of the street with bedrolls and a bundle, or a tent in a founding's camp. Nothing is given them; what's in the house follows how many they are and their means.
+- People living out in the realm live their own days. Parents go to work by their trade and hours (through the gate to the fields, into a workshop, to a market stall, into the inn's kitchen) and come home with pay, by their trade and the place's wealth. They buy bread at the market or the inn at the town's own grain price, eat at home, draw water at the well and see their own physician (paid for). They spend an evening at the inn when they've the coin. Settlers in a camp work at the common work and eat from a store the founding's funds keep. The valley's bells, fairs and shops don't reach them.
+- The town's other people walk its streets around you. Its buildings show in the flat view too.
+- A child out in the realm gets their own place's chores (water from the town's well), meals, and places to ask to go. On coming of age they take up a parent's trade.
+- The family tree shows relatives who live elsewhere in the place, kept only in the realm's records (grandparents, aunts and uncles).
+- A little child doesn't know where they are: the HUD and the map say "Home" until about three. The realm map shows a baby nothing, then home, then (as they grow) the places near home, their own kingdom's towns and the great cities, as their own place knows them, and anywhere they've been. The map's local page is "Here", and it draws a town's buildings.
+- The title shows a city's streets, a village's lanes and a valley in turn, and no longer calls the game a valley's slice. Making the world speaks of the world's families and days.
+- SIN: /births (the world's birth registry: every pregnancy by kind of place, kingdom and home, the next due, births on record), /live (places lived in) and /realm person <name> (to anyone living in the realm).
+- Two babies crying at once no longer pull one mother back and forth so that neither is fed: a carer sets one little one down to take the other, and a hungry newborn comes first. A baby isn't carried off to the fields when there's someone at home to take them. A mother lying in gets up to eat.
+- The realm's records space a mother's births as nursing mothers' were. Any household may be the one that moves, not always the longest-settled. Families out founding a place have children too.
+
 Growing up in the family (your requests)
 - Names over people's heads as a baby too, and your family marked as yours: "Elsie · Mum", "Bram · Dad", "Bea · Sister", with a little house beside the name, shown from further off than strangers'. At any age, aunts, uncles, cousins, grandparents, children and grandchildren are named as such.
 - A family tree: in the baby's journal (a new Family page) and from the grown-up journal's Family page (Enter). Grandparents, parents and their brothers and sisters, you with your brothers and sisters and whoever you married, and your children, each with their face, name, what they are to you and their age, or that they've died.

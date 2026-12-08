@@ -171,6 +171,11 @@ func (w *World) buildingNamed(name string) *Building {
 			return b
 		}
 	}
+	for _, b := range w.Buildings {
+		if b.Name == name && b.Map != nil && b.Map.Town != "" {
+			return b // a home in a place out in the realm (liveplace.go)
+		}
+	}
 	return nil
 }
 

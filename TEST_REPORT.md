@@ -89,6 +89,15 @@ Environment:
 | The furniture inspector notices a piece placed over another, and reports what it is, its footprint, whose it is and how it's placed | `TestFurnitureInspector` | **Passed** |
 | A baby knows their family: Mum and Dad named as such, in the family tree; their age reads in days, then months; the baby HUD and the family tree pages draw | `TestBabyKnowsTheirFamily` | **Passed** |
 | A content baby held a good while at home is put down to play, somewhere safe, on the floor; on the floor they can roll and scoot, and the next milestone shows | `TestBabyPutDownToPlay` | **Passed** |
+| Births across the realm (controlled): a capital, a village, hill country, a desert town, rented rooms, a family with no roof, a founding's camp; each the real household's child at their real home, nobody made up, the valley's people not told, the baby fed there | `TestBirthsAcrossTheRealm` | **Passed** |
+| Births follow the people: 3 worlds, 120 births chosen day by day from 52,092 eligible pregnancies; by kind of place, home and kingdom within 4σ of the pregnancies' own shares; valley chosen 0 times, expected 0.0 | `TestBirthsFollowThePeople` | **Passed** |
+| The birth is where she is: a household moved to another kingdom before her time has the child there; the place left is never made live | `TestTheBirthIsWhereSheIs` | **Passed** |
+| A place never walked, made live for a birth: its people as the realm had them that morning, nobody added, laid out as it stood, grandparents on the tree, the child counted next day | `TestTheirPlaceIsAsItWas` | **Passed** |
+| Born abroad, saved and loaded: same baby, same family in the same house, store kept, place laid out the same, life going on there | `TestABirthAbroadSavesAndLoads` | **Passed** |
+| A family abroad lives its days: to work and back with pay, food bought, meals at home, nobody off to the valley | `TestAFamilyAbroadLivesItsDays` | **Passed** |
+| The title is the world: no valley named, no region to choose, several kinds of place in its scenery | `TestTheTitleIsTheWorld` | **Passed** |
+| SIN sees the world's births: /births, /live, /realm person | `TestSinSeesTheWorldsBirths` | **Passed** |
+| A child learns the world: nothing as a baby, home by four, more by twelve but never all; anywhere they've been | `TestAChildLearnsTheWorld` | **Passed** |
 | One seed, one world for a fortnight: two worlds of the same seed, compared every day for fourteen days, match in every person's place, health, coins and belongings and every shop's stock | `TestOneSeedOneFortnight` | **Passed** |
 
 ## Camera and rendering stability (CAMERA)

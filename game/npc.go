@@ -275,7 +275,10 @@ type NPCLife struct {
 	Frozen       bool // SIN: frozen in place
 	Immortal     bool
 	Fate         []*Fate
-	Extra        bool // not part of the original roster (born, arrived or created)
+	Extra        bool   // not part of the original roster (born, arrived or created)
+	Region       string `json:",omitempty"` // the place out in the realm they live in ("" the valley: liveplace.go)
+	Occupation   string `json:",omitempty"` // their work there, as the realm's records have it
+	House        int    `json:",omitempty"` // their household there
 	Magic        MagicProfile
 	Sick         *Illness             `json:",omitempty"`
 	Companion    bool                 `json:",omitempty"`

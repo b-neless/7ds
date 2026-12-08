@@ -251,7 +251,7 @@ func (w *World) medicineDay() {
 	spring := w.Season() == 0
 	for _, a := range w.Actors {
 		n := a.NPC
-		if n == nil || n.Dead || a.Removed || n.Away != "" || a == w.Caravan {
+		if n == nil || n.Dead || a.Removed || n.Away != "" || n.Region != "" || a == w.Caravan {
 			continue
 		}
 		hk := fmt.Sprintf("%d:%d", a.ID, today)

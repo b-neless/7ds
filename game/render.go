@@ -245,7 +245,7 @@ func (g *Game) collectLights(m *Map, vx0, vy0, vw, vh float64) {
 		add(o.X, o.Y-20, o.Light, o.LightC, in*strength)
 	}
 	if !m.Indoor && night > 0.2 {
-		for _, b := range w.Buildings {
+		for _, b := range w.bldsFor(m) {
 			if b.Map != m || b.Ext == nil || b == pb {
 				continue
 			}
@@ -557,7 +557,7 @@ func (g *Game) DrawWorld(fb *Img) {
 			R.draws = append(R.draws, drawable{y: o.Y + 0.5, img: halfImg(o.Over, art == o.Art), x: x, iy: y})
 		}
 	}
-	for _, b := range w.Buildings {
+	for _, b := range w.bldsFor(m) {
 		if b.Map != m {
 			continue
 		}

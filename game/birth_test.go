@@ -14,8 +14,29 @@ import (
 // bornGame: a new world made and lived until the birth, as a new game does.
 func bornGame(t *testing.T, seed uint64) *Game {
 	t.Helper()
+	return bornGameWhere(t, seed, nil)
+}
+
+// bornInValley: a controlled birth (WORLD BIRTH §24): the world made the
+// same, but the life chosen from the valley's pregnancies only, for the
+// tests of what's particular to the valley (its bakery, its archive, its
+// houses to move between).
+func bornInValley(t *testing.T, seed uint64) *Game {
+	t.Helper()
+	return bornGameWhere(t, seed, func(w *World, p Pregnancy) bool { return p.Valley })
+}
+
+// bornGameWhere: a birth chosen only among the pregnancies allowed.
+func bornGameWhere(t *testing.T, seed uint64, only func(w *World, p Pregnancy) bool) *Game {
+	t.Helper()
+	return bornGameHow(t, seed, only, nil)
+}
+
+// bornGameHow: the same, with a circumstance set up in the made world first.
+func bornGameHow(t *testing.T, seed uint64, only func(w *World, p Pregnancy) bool, prepare func(w *World)) *Game {
+	t.Helper()
 	g := NewGame(DefaultSettings(), t.TempDir(), nil)
-	m := &BirthLoading{seed: seed, years: 30}
+	m := &BirthLoading{seed: seed, years: 30, only: only, prepare: prepare}
 	g.UI.open(m)
 	for i := 0; i < 40000 && g.State != StPlay; i++ {
 		if m.errMsg != "" {
@@ -261,6 +282,15 @@ func TestBabiesAreCaredFor(t *testing.T) {
 	// one comes home: she hears and walks over
 	x := far[0]
 	x.NPC.Act = nil
+	for _, o := range w.Actors {
+		if oc := w.careOf(o); o != p && oc != nil && o.NPC != nil {
+			// a brother or sister in the cradle too: content just now, so
+			// the one crying is the one heard
+			oc.Hunger, oc.Comfort, oc.Clean, oc.Energy, oc.Crying, oc.Asked = 100, 100, 100, 100, false, 0
+		}
+	}
+	w.StandUp(x)
+	x.Sleeping = false // coming in from outside: awake
 	w.Teleport(x, p.Map, p.X+5*TS, p.Y)
 	d0 := dist(x.X, x.Y, p.X, p.Y)
 	w.careTick()
@@ -968,7 +998,7 @@ func TestSchooling(t *testing.T) {
 // or out after dark; and a child's pastimes turn into something they'd
 // like to be.
 func TestAskingAndAmbitions(t *testing.T) {
-	g := bornGame(t, 777)
+	g := bornInValley(t, 777)
 	w := g.W
 	p := w.Player
 	if p.CarriedBy != nil {
@@ -1100,7 +1130,7 @@ func TestParentsActOnASign(t *testing.T) {
 // baby has to go to work, the baby goes to someone at home who can mind
 // them; with nobody at home, the baby comes along to the work.
 func TestWorkAndParenting(t *testing.T) {
-	g := bornGame(t, 5) // a smith's baby: the forge is down the lane
+	g := bornInValley(t, 2) // a smith's baby: the forge is down the lane
 	w := g.W
 	p := w.Player
 	w.LyingIn = nil
@@ -1225,7 +1255,7 @@ func TestLeavingAndComingBack(t *testing.T) {
 // them, has done their chore, picked up something of the trade, and
 // remembers it.
 func TestHelpingAtWork(t *testing.T) {
-	g := bornGame(t, 5)
+	g := bornInValley(t, 2) // to the Ironvales: a smith of the valley, at the forge
 	w := g.W
 	p := w.Player
 	if p.CarriedBy != nil {

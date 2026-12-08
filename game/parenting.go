@@ -205,7 +205,7 @@ func (w *World) parentsInvestDay() {
 	}
 	for _, c := range w.Actors {
 		n := c.NPC
-		if n == nil || c.Removed || n.Dead || n.Away != "" || n.Role != RoleChild || w.AgeOf(c) < 6 {
+		if n == nil || c.Removed || n.Dead || n.Away != "" || n.Region != "" || n.Role != RoleChild || w.AgeOf(c) < 6 {
 			continue
 		}
 		for _, p := range w.livingParents(c) {

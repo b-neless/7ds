@@ -313,12 +313,29 @@ func (w *World) answerCrying(a *Actor, c *InfantCare) {
 	c.Tender = 0
 	var who *Actor
 	carers := w.carersOf(a)
-	if cr := a.CarriedBy; cr != nil && cr.NPC != nil {
+	// someone seeing to another little one finishes that first (two babies
+	// crying at once pulled one mother back and forth between them, each
+	// call undoing the other, and neither was ever fed)
+	busy := func(x *Actor) bool {
+		act := x.NPC.Act
+		if act == nil || act.Kind != ActRespond || act.Target == nil || act.Target == a || act.Done || act.Failed {
+			return false
+		}
+		// a younger one crying with hunger comes before an older one's
+		// fretting (and never the other way, so they don't pull back and forth)
+		if c.CryWhy == "hungry" && w.ageYears(a) < w.ageYears(act.Target) {
+			if oc := w.careOf(act.Target); oc == nil || oc.CryWhy != "hungry" {
+				return false
+			}
+		}
+		return true
+	}
+	if cr := a.CarriedBy; cr != nil && cr.NPC != nil && !busy(cr) {
 		who = cr // in someone's arms: they see to it
 	}
 	if who == nil {
 		for _, x := range carers {
-			if x.ID == c.Minder && w.hears(x, a) {
+			if x.ID == c.Minder && w.hears(x, a) && !busy(x) {
 				who = x
 			}
 		}
@@ -326,7 +343,7 @@ func (w *World) answerCrying(a *Actor, c *InfantCare) {
 	if who == nil {
 		best := math.Inf(1)
 		for _, x := range carers {
-			if !w.hears(x, a) || x.NPC.Act != nil && !x.NPC.Act.Interruptible && x.NPC.Act.Kind != ActSleep {
+			if !w.hears(x, a) || busy(x) || x.NPC.Act != nil && !x.NPC.Act.Interruptible && x.NPC.Act.Kind != ActSleep {
 				continue
 			}
 			if x.Sleeping && !w.wakesToCrying(x, a, c) {
@@ -413,6 +430,14 @@ func (w *World) guessOrder(x, a *Actor, c *InfantCare) []string {
 func (w *World) planTend(x, a *Actor) *Activity {
 	c := w.ensureCare(a)
 	steps := []*Step{}
+	if o := x.CarryingActor; o != nil && o != a && w.careAge(o) {
+		// arms full with another little one: set them down first (nobody
+		// picks up a second baby with the first still in their arms)
+		steps = append(steps, fxS(func(w *World, x *Actor) bool {
+			w.putDownOther(x, o)
+			return true
+		}))
+	}
 	if cr := w.cradleOf(a); a.CarriedBy != x && c.Cradle && cr != nil && cr.Map == a.Map {
 		// to the side of the cradle, and reach in
 		steps = append(steps, goTo(cr.Map, cr.X, cr.Y+14))
@@ -588,6 +613,15 @@ func (w *World) takeFromHome(x, a *Actor, ids ...ItemID) bool {
 
 // buyMilk: a carer with a coin buys milk at the store (if it has any).
 func (w *World) buyMilk(x *Actor) bool {
+	if lp := w.livePlace(regionOf(x)); lp != nil {
+		// out in the realm: from whoever keeps a cow or goats in the place
+		price := max(1, Items[IMilk].Price)
+		if x.Coins < price {
+			return false
+		}
+		x.Coins -= price
+		return true
+	}
 	b := w.BuildingByKind(BStore)
 	if b == nil || b.Stock[IMilk] <= 0 {
 		return false
@@ -658,8 +692,19 @@ func (w *World) takeFromHomeChest(a *Actor, id ItemID) bool {
 // handTo: a child passed from one to another (both have to be willing:
 // the other takes them only if their arms are free).
 func (w *World) handTo(from, a, to *Actor) bool {
-	if to == nil || to.CarryingActor != nil || to.Hauling != nil || to.Sleeping {
+	if to == nil || to.Hauling != nil || to.Sleeping {
 		return false
+	}
+	if o := to.CarryingActor; o != nil && o != a {
+		if !w.careAge(o) || to.Map != from.Map || dist(to.X, to.Y, from.X, from.Y) > armsReach {
+			if !w.careAge(o) {
+				return false
+			}
+			// arms full with another little one: they'll set them down when
+			// they come over (below)
+		} else if !w.putDownOther(to, o) {
+			return false
+		}
 	}
 	if to.Map != from.Map && w.portalRoute(from.Map, to.Map) == nil {
 		return false
@@ -670,6 +715,12 @@ func (w *World) handTo(from, a, to *Actor) bool {
 		// birth, couldn't reach her bed, and the baby went unfed for hours;
 		// the one being fetched knows the way from where they are)
 		w.SetActivity(to, newAct(ActRespond, "coming for "+littleName(a),
+			fxS(func(w *World, x *Actor) bool {
+				if o := x.CarryingActor; o != nil && o != a {
+					w.putDownOther(x, o) // the other little one set down first
+				}
+				return true
+			}),
 			&Step{Kind: SFollow, Who: from, Dur: 30, Fx: func(w *World, x *Actor) bool { return dist(x.X, x.Y, from.X, from.Y) < 1.5*TS }},
 			fxS(func(w *World, x *Actor) bool {
 				if a.CarriedBy == from && w.handTo(from, a, x) {
@@ -809,7 +860,7 @@ func (w *World) carePlan(a *Actor, blk ActKind) *Activity {
 	}
 	// carrying a little one: off to work or to bed, hand them on first
 	if c := a.CarryingActor; c != nil && w.careAge(c) {
-		if blk == ActWork || blk == ActSleep || n.Needs[NEnergy] < 6 {
+		if blk == ActWork && !w.lyingIn(a) || blk == ActSleep || n.Needs[NEnergy] < 6 {
 			if act := w.planHandOn(a, c, blk); act != nil {
 				return act
 			}
@@ -826,6 +877,8 @@ func (w *World) carePlan(a *Actor, blk ActKind) *Activity {
 	if d, ok := w.LyingIn[a.ID]; ok {
 		if w.dayIndex() > d {
 			delete(w.LyingIn, a.ID)
+		} else if eat := w.lyingInMeal(a, blk); eat != nil {
+			return eat // up for something to eat (she has to eat to feed the baby)
 		} else if home := n.Home; home != nil {
 			// lying in after the birth: resting at home, the baby with her
 			x, y := home.Center()
@@ -842,6 +895,21 @@ func (w *World) carePlan(a *Actor, blk ActKind) *Activity {
 		}
 	}
 	return nil
+}
+
+// lyingInMeal: a mother lying in still eats: what's in the house.
+func (w *World) lyingInMeal(a *Actor, blk ActKind) *Activity {
+	n := a.NPC
+	if n.Needs[NHunger] >= 35 || blk == ActSleep {
+		return nil
+	}
+	if n.Region != "" {
+		if lp := w.livePlace(n.Region); lp != nil {
+			return w.regionEat(a, lp)
+		}
+		return nil
+	}
+	return w.planEat(a)
 }
 
 // planPutDown: a baby who's fallen asleep in a carer's arms, at home, is
@@ -872,21 +940,7 @@ func (w *World) planPutDown(x, c *Actor) *Activity {
 // them at home, or into the cradle asleep; if nobody's there, they come too.
 func (w *World) planHandOn(x, c *Actor, blk ActKind) *Activity {
 	cc := w.ensureCare(c)
-	home := w.homeOfChild(c)
-	var minder *Actor
-	for _, o := range w.carersOf(c) {
-		if o == x || o.Sleeping || o.CarryingActor != nil {
-			continue
-		}
-		ob := o.NPC.BlockAt(w.Hour())
-		if ob == ActWork && o.NPC.Work != nil && o.NPC.Work != home {
-			continue // they're off to their own work
-		}
-		if home != nil && o.Map == home.Map {
-			minder = o
-			break
-		}
-	}
+	minder := w.handOnMinder(x, c)
 	if c.Sleeping || blk == ActSleep {
 		// bedtime: into the cradle, not into another pair of tired arms
 		if cr := w.cradleOf(c); cr != nil {
@@ -912,6 +966,56 @@ func (w *World) planHandOn(x, c *Actor, blk ActKind) *Activity {
 	}
 	cc.Minder = x.ID // nobody else: the child comes along
 	return nil
+}
+
+// handOnMinder: someone at home who could take a little one from x (nil if
+// nobody: then the child goes along with them).
+func (w *World) handOnMinder(x, c *Actor) *Actor {
+	home := w.homeOfChild(c)
+	for _, o := range w.carersOf(c) {
+		if o == x || o.Sleeping || o.CarryingActor != nil {
+			continue
+		}
+		ob := o.NPC.BlockAt(w.Hour())
+		if ob == ActWork && o.NPC.Work != nil && o.NPC.Work != home {
+			continue // they're off to their own work
+		}
+		if ob == ActWork && o.NPC.Region != "" && o.NPC.Occupation != "" && o.NPC.Occupation != "none" && !w.lyingIn(o) && !w.IsRestDay() {
+			continue // out in the realm, off to their trade
+		}
+		if home != nil && o.Map == home.Map || home == nil && o.Map == x.Map && dist(o.X, o.Y, x.X, x.Y) < 12*TS {
+			return o
+		}
+	}
+	return nil
+}
+
+// putDownOther: a little one set down out of someone's arms to free them
+// (into the cradle if it's free and they're asleep; on the floor by them
+// to play otherwise).
+func (w *World) putDownOther(x, o *Actor) bool {
+	if x.CarryingActor != o {
+		return true
+	}
+	if o.Sleeping && w.layDown(x, o) {
+		return true
+	}
+	if w.setDownToPlay(x, o) {
+		return true
+	}
+	x.CarryingActor, o.CarriedBy, o.Cuddled = nil, nil, false
+	o.Map, o.X, o.Y = x.Map, x.X, x.Y+10
+	w.Unstick(o)
+	if oc := w.careOf(o); oc != nil {
+		oc.Carrier = 0
+	}
+	return true
+}
+
+// lyingIn: a mother resting after a birth.
+func (w *World) lyingIn(a *Actor) bool {
+	d, ok := w.LyingIn[a.ID]
+	return ok && w.dayIndex() <= d
 }
 
 // minderCheck, every half hour or so: whoever's minding a child they

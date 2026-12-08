@@ -86,7 +86,7 @@ func (w *World) everydayShopping() {
 	}
 	for _, a := range w.Actors {
 		n := a.NPC
-		if n == nil || a.Removed || n.Dead || n.Jailed || n.Role == RoleChild || a.Coins < 8 {
+		if n == nil || a.Removed || n.Dead || n.Jailed || n.Role == RoleChild || a.Coins < 8 || n.Region != "" {
 			continue
 		}
 		saving := n.Goal != nil && !n.Goal.Done && (n.Goal.Kind == GoalSave || n.Goal.Kind == GoalOpenShop || n.Goal.Kind == GoalTravel)
@@ -331,7 +331,7 @@ func (w *World) goalsDay() {
 	today := w.Day()
 	for _, a := range w.Actors {
 		n := a.NPC
-		if n == nil || n.Dead || n.Jailed {
+		if n == nil || n.Dead || n.Jailed || n.Region != "" {
 			continue
 		}
 		if n.Goal == nil && n.Role != RoleChild && n.Ambition != "" {

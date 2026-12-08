@@ -14,10 +14,23 @@ import (
 
 type treeNode struct {
 	a    *Actor
+	f    *Folk  // a relative kept in the realm's records (not living near you)
+	sh   *Sheet // their likeness, drawn from the record
 	id   int
 	kin  string
 	you  bool
 	x, y int
+}
+
+// parents: the node's mother and father.
+func (n *treeNode) parents() [2]int {
+	if n.a != nil {
+		return parentIDs(n.a)
+	}
+	if n.f != nil {
+		return n.f.Parents
+	}
+	return [2]int{}
 }
 
 // familyTree: the generations, oldest first.
@@ -28,6 +41,14 @@ func (w *World) familyTree(p *Actor) [][]*treeNode {
 		}
 		a := w.actorByID(id)
 		if a == nil {
+			if f := w.folkIdx().byID[id]; f != nil {
+				// a relative out in the realm's records: their grandparents,
+				// aunts and uncles in other households of the place
+				if kin == "" {
+					kin = folkKinWord(f.Fem, kin)
+				}
+				return &treeNode{f: f, id: id, kin: kin, sh: NewSheet(w.folkLook(f, w.dayIndex()))}
+			}
 			return &treeNode{id: id, kin: kin}
 		}
 		if kin == "" {
@@ -51,7 +72,22 @@ func (w *World) familyTree(p *Actor) [][]*treeNode {
 		}
 		gp := parentIDs(par)
 		for _, g := range gp {
-			add(&gps, node(g, ""))
+			kin := ""
+			if f := w.folkIdx().byID[g]; f != nil && w.actorByID(g) == nil {
+				kin = map[bool]string{true: "Gran", false: "Grandad"}[f.Fem]
+			}
+			add(&gps, node(g, kin))
+		}
+		// brothers and sisters of theirs kept in the realm's records
+		if par.NPC != nil && par.NPC.Region != "" && gp != [2]int{} {
+			for _, f := range w.Folk {
+				if f.ID == pid || w.actorByID(f.ID) != nil || len(pars) >= 6 {
+					continue
+				}
+				if sh, _ := shareParent(gp, f.Parents); sh {
+					add(&pars, node(f.ID, map[bool]string{true: "Aunt", false: "Uncle"}[f.Fem]))
+				}
+			}
 		}
 		_ = i
 		add(&pars, node(pid, ""))
@@ -117,7 +153,7 @@ func (g *Game) drawFamilyTree(fb *Img, x0, y0, W, H int) {
 	for ri := 0; ri+1 < len(rows); ri++ {
 		for _, up := range rows[ri] {
 			for _, dn := range rows[ri+1] {
-				if dn.a != nil && hasParent(parentIDs(dn.a), up.id) {
+				if (dn.a != nil || dn.f != nil) && hasParent(dn.parents(), up.id) {
 					ux, uy := up.x+nw/2, up.y+nh
 					dx, dy := dn.x+nw/2, dn.y
 					my := (uy + dy) / 2
@@ -144,10 +180,14 @@ func (g *Game) drawTreeNode(fb *Img, n *treeNode, nw, nh int) {
 	}
 	fb.FillRect(x-1, y-1, nw+2, nh+2, uiFrameD)
 	fb.FillRect(x, y, nw, nh, bg)
-	dead := n.a == nil || n.a.NPC != nil && n.a.NPC.Dead
-	if n.a != nil && n.a.Sheet != nil {
+	dead := n.a == nil && (n.f == nil || n.f.Died != 0) || n.a != nil && n.a.NPC != nil && n.a.NPC.Dead
+	sh := n.sh
+	if n.a != nil {
+		sh = n.a.Sheet
+	}
+	if sh != nil {
 		fb.FillRect(x+2, y+2, 22, 22, e.Mix(bg, uiFrameD, 0.25))
-		fb.DrawRegion(n.a.Sheet.PortraitSmall(), 9, 7, 22, 22, x+2, y+2)
+		fb.DrawRegion(sh.PortraitSmall(), 9, 7, 22, 22, x+2, y+2)
 		if dead {
 			fb.BlendRect(x+2, y+2, 22, 22, 0x70806850)
 		}
@@ -155,11 +195,17 @@ func (g *Game) drawTreeNode(fb *Img, n *treeNode, nw, nh int) {
 	name := "?"
 	if n.a != nil {
 		name = firstName(n.a.Name)
+	} else if n.f != nil {
+		name = firstName(n.f.Name)
 	}
 	fb.Text(x+27, y+3, name, uiInk, 1)
 	fb.Text(x+27, y+13, n.kin, uiSel, 1)
 	age := ""
 	switch {
+	case n.a == nil && n.f != nil && n.f.Died == 0:
+		age = w.yearsLabel(w.folkAge(n.f, w.dayIndex()))
+	case n.a == nil && n.f != nil:
+		age = "died"
 	case n.a == nil:
 		age = "long gone"
 	case dead:
@@ -195,4 +241,13 @@ func (m *FamilyTreeMenu) Draw(g *Game, fb *Img) {
 	header(fb, 36, 32, "Your family")
 	g.drawFamilyTree(fb, 36, 62, 568, 250)
 	fb.Text(36, 320, "Enter or Esc: back", uiInk2, 1)
+}
+
+// folkKinWord: a relative in the records, by sex, when nothing more is
+// known of how they're related.
+func folkKinWord(fem bool, kin string) string {
+	if kin != "" {
+		return kin
+	}
+	return map[bool]string{true: "Kinswoman", false: "Kinsman"}[fem]
 }

@@ -527,27 +527,35 @@ func (w *World) foundingsDay(day int, rng *e.Rand) {
 		if busy > 0 {
 			continue
 		}
-		for t := 0; t < 40; t++ {
-			x, y := k.CX+rng.Intn(23)-11, k.CY+rng.Intn(23)-11
-			if !w.goodLand(x, y) || r.OwnerAt(x, y) != k {
-				continue
-			}
-			h := &histGen{w: w, r: rng}
-			f := &Founding{Name: h.name(2), Kingdom: k.Name, From: k.Capital, X: x, Y: y, Founder: h.person(), Began: day, Settlers: 4 + rng.Intn(5)}
-			// the families really leave the capital
-			if from := r.S(k.Capital); from != nil {
-				f.Settlers = min(f.Settlers, max(0, (from.Pop-60)/familySize))
-				from.Pop -= f.Settlers * familySize
-				w.folkMove(from.Name, f.Name, f.Settlers*familySize)
-			}
-			if f.Settlers < 2 {
-				break // no one to spare
-			}
-			r.Foundings = append(r.Foundings, f)
-			w.realmNews(day, r.S(k.Capital), 0.2, HFounding, fmt.Sprintf("%s led settlers out of %s to found a new place; they're %s.", f.Founder, k.Capital, f.stageName()))
-			break
-		}
+		w.sendSettlers(k, day, rng)
 	}
+}
+
+// sendSettlers: a crown sends families out of its capital to found a new
+// place on good land of its own (nil if there's none, or none to spare).
+func (w *World) sendSettlers(k *Kingdom, day int, rng *e.Rand) *Founding {
+	r := w.Realm
+	for t := 0; t < 40; t++ {
+		x, y := k.CX+rng.Intn(23)-11, k.CY+rng.Intn(23)-11
+		if !w.goodLand(x, y) || r.OwnerAt(x, y) != k {
+			continue
+		}
+		h := &histGen{w: w, r: rng}
+		f := &Founding{Name: h.name(2), Kingdom: k.Name, From: k.Capital, X: x, Y: y, Founder: h.person(), Began: day, Settlers: 4 + rng.Intn(5)}
+		// the families really leave the capital
+		if from := r.S(k.Capital); from != nil {
+			f.Settlers = min(f.Settlers, max(0, (from.Pop-60)/familySize))
+			from.Pop -= f.Settlers * familySize
+			w.folkMove(from.Name, f.Name, f.Settlers*familySize)
+		}
+		if f.Settlers < 2 {
+			return nil // no one to spare
+		}
+		r.Foundings = append(r.Foundings, f)
+		w.realmNews(day, r.S(k.Capital), 0.2, HFounding, fmt.Sprintf("%s led settlers out of %s to found a new place; they're %s.", f.Founder, k.Capital, f.stageName()))
+		return f
+	}
+	return nil
 }
 
 // familySize: the people in a settling family.

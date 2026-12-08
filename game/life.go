@@ -307,6 +307,16 @@ func (w *World) lifeDay() {
 			w.PlayerJustDied = true
 		}
 	}
+	// the valley's own: who courts whom, moves house, takes up work there
+	// (the people of places out in the realm live their own: liveplace.go)
+	all := alive
+	alive = alive[:0:0]
+	for _, a := range all {
+		if a.NPC.Region == "" {
+			alive = append(alive, a)
+		}
+	}
+	defer w.liveDay()
 	w.courtship(alive)
 	w.homesChangeDay(alive)  // the dead off the roll, crowded families spreading out (family_care.go)
 	w.familyMoveDay()        // and your own family's move, on its day (family_move.go)
@@ -317,7 +327,7 @@ func (w *World) lifeDay() {
 	w.takenDay(alive)        // a child taken by a desperate, hard person, and what comes of it (taken.go)
 	w.fosterDay(alive)       // a child left with nobody is taken in
 	w.eldersMoveInDay(alive) // and an old widowed parent goes to their children
-	w.births(alive, today)
+	w.births(all, today)
 	w.migration(alive)
 	w.emigration(alive)
 }
@@ -367,6 +377,23 @@ func (w *World) comeOfAge(a *Actor) {
 	}
 	n.Role = role
 	n.Title = RoleTitles[role]
+	if n.Region != "" {
+		// out in the realm: a parent's trade, as the place has it (or what
+		// work there is)
+		occ := "labourer"
+		for _, pid := range n.Parents {
+			if p := w.actorByID(pid); p != nil && p.NPC != nil && p.NPC.Occupation != "" && p.NPC.Occupation != "none" {
+				occ = p.NPC.Occupation
+				break
+			}
+		}
+		n.Occupation, n.Work = occ, nil
+		n.Role, n.Title = tradeRole(occ), strings.Title(occ)
+		if f := w.folkIdx().byID[a.ID]; f != nil {
+			f.Work = occ
+		}
+		role = n.Role
+	}
 	if journeyman {
 		n.Title = "Journeyman " + strings.ToLower(RoleTitles[role])
 		n.Remember(w, MemQuestDone, 0, 0.9, "achieved: finished my apprenticeship")
@@ -630,8 +657,13 @@ func (w *World) Birth(mother, father *Actor) *Actor {
 		sur = surnames[w.Rng.Intn(len(surnames))]
 	}
 	name := w.freeName(func() string { return givenNames[w.Rng.Intn(len(givenNames))] + " " + sur })
-	c := w.SpawnPerson(PersonSpec{Name: name, Look: l, Role: RoleChild, Home: mother.NPC.Home, Born: w.dayIndex(), Surname: sur})
+	spec := PersonSpec{Name: name, Look: l, Role: RoleChild, Home: mother.NPC.Home, Born: w.dayIndex(), Surname: sur, Region: mother.NPC.Region}
+	if spec.Home == nil {
+		spec.Map, spec.X, spec.Y = mother.Map, mother.X, mother.Y+8 // no roof: born where she is
+	}
+	c := w.SpawnPerson(spec)
 	cn := c.NPC
+	cn.House = mother.NPC.House
 	cn.Parents[0] = mother.ID
 	if father != nil {
 		cn.Parents[1] = father.ID
@@ -725,6 +757,7 @@ type PersonSpec struct {
 	Faction string
 	Map     *Map
 	X, Y    float64
+	Region  string // a place out in the realm they're of ("" the valley)
 }
 
 // SpawnPerson creates a fully simulated, persistent person.
@@ -771,9 +804,11 @@ func (w *World) SpawnPerson(s PersonSpec) *Actor {
 		a.Map, a.X, a.Y = s.Map, s.X, s.Y
 		w.Unstick(a)
 	}
-	// everyone in the village has at least heard of each other
+	n.Region = s.Region
+	// everyone in the village has at least heard of each other (and in a
+	// place out in the realm, everyone living there)
 	for _, b := range w.Actors {
-		if b.NPC != nil && b != a {
+		if b.NPC != nil && b != a && b.NPC.Region == s.Region {
 			r := n.R(b.ID)
 			r.Fam, r.Aff = 15, 5
 			r2 := b.NPC.R(a.ID)
@@ -785,6 +820,9 @@ func (w *World) SpawnPerson(s PersonSpec) *Actor {
 
 // addGrave marks a death with a headstone in the chapel yard.
 func (w *World) addGrave(a *Actor) {
+	if regionOf(a) != "" {
+		return // buried where they lived, out in the realm (not in the valley's yard)
+	}
 	m := w.Over
 	for i := 0; i < 40; i++ {
 		x, y := 76+i%6, 7+i/6

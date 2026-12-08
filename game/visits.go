@@ -41,7 +41,7 @@ func (w *World) visitsDay() {
 	var friends []*Actor
 	for _, a := range w.Actors {
 		n := a.NPC
-		if n == nil || a.Kind != KNPC || a.Removed || n.Dead || n.Away != "" || n.Role == RoleChild || n.Companion {
+		if n == nil || a.Kind != KNPC || a.Removed || n.Dead || n.Away != "" || n.Region != "" || n.Role == RoleChild || n.Companion {
 			continue
 		}
 		if r := n.Rel[p.ID]; r != nil && r.Aff >= 50 && w.homeOfSpouse(p) != n.Home {

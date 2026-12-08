@@ -51,6 +51,7 @@ type Game struct {
 	Headless             bool
 	menuW                *World
 	menuCam              Camera
+	menuViews            []*Map // the title's scenes: places of a world (WORLD BIRTH §12)
 	skipTo               float64
 	sfxRng               *e.Rand // which variant of a sound, at what pitch: not the world's dice
 	skipMsg              string
@@ -119,6 +120,7 @@ func (g *Game) toTitle() {
 		w.DayLen = 24 * 60
 		g.menuW = w
 		g.menuCam = Camera{Zoom: 1, TZoom: 1}
+		g.menuViews = titleViews(w)
 	}
 	g.W = g.menuW
 	g.W.applySeason(true)
@@ -216,6 +218,23 @@ func (g *Game) Update() {
 		g.menuCam.Zoom = 1
 		g.menuCam.X = 60*TS + math.Sin(g.Time*0.05)*14*TS
 		g.menuCam.Y = 40*TS + math.Cos(g.Time*0.04)*6*TS
+		if len(g.menuViews) > 0 && g.W.Player != nil {
+			// the world's places in turn: a city's streets, a village's
+			// lanes, a valley (none of them anyone's birthplace)
+			m := g.menuViews[int(g.Time/titleSceneSecs)%len(g.menuViews)]
+			if g.W.Player.Map != m {
+				g.W.Player.Map = m
+				g.fade = 1
+			}
+			if m != g.W.Over {
+				g.menuCam.X = float64(m.W/2*TS) + math.Sin(g.Time*0.05)*float64(m.W/4*TS)
+				g.menuCam.Y = m.townSpawn[1] - 3*TS + math.Cos(g.Time*0.04)*2*TS
+			}
+			g.W.Player.X, g.W.Player.Y = g.menuCam.X, g.menuCam.Y
+		}
+		if g.fade > 0 {
+			g.fade = math.Max(0, g.fade-dt*1.5)
+		}
 		g.Cam = g.menuCam
 		g.UI.Update()
 		return
@@ -824,7 +843,7 @@ func (g *Game) updatePlayer(dt float64, modal bool) {
 	}
 	// portals (stairs, mine)
 	tx, ty := a.TileXY()
-	if p := a.Map.PortalAt(tx, ty); p != nil && g.portalCD <= 0 {
+	if p := a.Map.PortalAt(tx, ty); p != nil && !p.NPCOnly && g.portalCD <= 0 {
 		x, y := tileCenter(p.ToX, p.ToY)
 		w.Teleport(a, p.To, x, y)
 		a.Dir = p.Dir
@@ -1415,6 +1434,9 @@ func (g *Game) Draw(fb *Img) {
 	switch g.State {
 	case StTitle:
 		g.DrawWorld(fb)
+		if g.fade > 0 {
+			fb.BlendRect(0, 0, ScreenW, ScreenH, e.WithAlpha(0x000000, uint8(e.Clamp(g.fade*255, 0, 255))))
+		}
 		g.UI.Draw(fb)
 		return
 	case StCreate:

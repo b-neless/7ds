@@ -59,8 +59,8 @@ func paintCradleKitIcon(m *Img) {
 func (w *World) readyForBaby() {
 	for _, a := range w.Actors {
 		n := a.NPC
-		if n == nil || n.Dead || a.Removed || n.Home == nil {
-			continue
+		if n == nil || n.Dead || a.Removed || n.Home == nil || n.Region != "" {
+			continue // (a family out in the realm readies what it can: liveplace.go)
 		}
 		expecting := n.Expecting > 0
 		baby := false

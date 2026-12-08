@@ -53,7 +53,7 @@ func (w *World) villagersLendDay() {
 	var hard []*Actor
 	for _, a := range w.Actors {
 		n := a.NPC
-		if n == nil || a.Kind != KNPC || a.Removed || n.Dead || isChild(a) || n.Away != "" || a.Coins >= 4 {
+		if n == nil || a.Kind != KNPC || a.Removed || n.Dead || isChild(a) || n.Away != "" || n.Region != "" || a.Coins >= 4 {
 			continue
 		}
 		if w.owesAnyone(a.ID) {

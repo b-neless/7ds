@@ -54,12 +54,33 @@ func (w *World) walkingTown() bool {
 	return p != nil && p.P != nil && p.P.Walking != "" && p.Map != nil && p.Map.ID == townMapID
 }
 
-// townHere: the settlement whose streets you're walking.
+// townHere: the settlement whose streets you're walking (passing through,
+// or the place you live in out in the realm: liveplace.go).
 func (w *World) townHere() *Settlement {
-	if !w.walkingTown() || w.Realm == nil {
+	if w.Realm == nil || w.Player == nil {
+		return nil
+	}
+	if lp := w.livePlaceOf(w.Player.Map); lp != nil {
+		return w.Realm.S(lp.Name)
+	}
+	if !w.walkingTown() {
 		return nil
 	}
 	return w.Realm.S(w.Player.P.Walking)
+}
+
+// streetsMap: the streets whose people are out walking now: a town you're
+// passing through, or the one you live in when you're there.
+func (w *World) streetsMap() *Map {
+	if m := w.Maps[townMapID]; m != nil {
+		return m
+	}
+	if p := w.Player; p != nil {
+		if lp := w.livePlaceOf(p.Map); lp != nil {
+			return w.liveMap(lp)
+		}
+	}
+	return nil
 }
 
 // WalkTown: out of the inn yard and into the streets.
@@ -71,6 +92,19 @@ func (w *World) WalkTown() string {
 	s := w.Realm.S(p.P.Away)
 	if s == nil || s.Home {
 		return "You're not in a town."
+	}
+	if lp := w.livePlace(s.Name); lp != nil {
+		// a place someone lives in is kept: back into its own streets
+		m := w.liveMap(lp)
+		if m == nil {
+			m = w.raisePlace(lp)
+		}
+		p.P.Away, p.P.Walking = "", ""
+		x, y := m.townSpawn[0], m.townSpawn[1]
+		w.Teleport(p, m, x, y)
+		p.Invisible = 0
+		w.peopleTheTown(m, s)
+		return w.townGreeting(s)
 	}
 	m := w.buildTown(s)
 	x, y := m.townSpawn[0], m.townSpawn[1]
@@ -121,6 +155,9 @@ func (w *World) dropTownMap() {
 		w.Toast("You pick up what you'd put down before you go.", 0xe0d0b0)
 	}
 	m.Objects = nil
+	if w.folkMap == m {
+		w.folkMap = nil
+	}
 	delete(w.Maps, townMapID)
 	for i, x := range w.MapList {
 		if x == m {
@@ -131,6 +168,22 @@ func (w *World) dropTownMap() {
 	w.droppedFac = append(w.droppedFac, m.Facades...)
 	delete(scratch, m)
 	w.townFolk = nil
+}
+
+// childAtService: a child of the place at one of its doors: what they
+// see, and why it isn't for them yet.
+func (w *World) childAtService(a *Actor, o *Object, s *Settlement) string {
+	switch o.Town {
+	case "market":
+		return "The stalls, the shouting, the smell of the grain sacks. You've no business here on your own, and no coin for it."
+	case "inn":
+		return "Noise and warmth through the door, and the smell of ale. The innkeeper shoos you off: no children in the taproom."
+	case "coach":
+		return "Coaches and carts going out along the road. Nobody takes a child on their own."
+	case "physician":
+		return "Herbs hanging in the window. You'd be brought here if you were ill."
+	}
+	return "Grown folk's business, behind that door."
 }
 
 // townGreeting: what strikes you as you come out into the streets.
@@ -195,8 +248,78 @@ func townArenaH(s *Settlement) int {
 // other town's).
 func (w *World) buildTown(s *Settlement) *Map {
 	w.dropTownMap()
-	r := w.townRng(s)
+	return w.layTown(w.townFacts(s), townMapID, true, nil)
+}
+
+// TownFacts: everything a town's streets are laid out from, as it stood
+// on one day. A town walked in passing is laid out from today's; a town
+// someone lives in keeps the facts it was first laid out from, so it's
+// laid out the same on every loading (liveplace.go).
+type TownFacts struct {
+	S       Settlement
+	Goods   []string   `json:",omitempty"` // what its market trades, sorted
+	Faith   string     `json:",omitempty"` // its kingdom's faith
+	Capital bool       `json:",omitempty"`
+	KName   string     `json:",omitempty"`
+	KColor  uint32     `json:",omitempty"`
+	Guilds  []TownSeat `json:",omitempty"` // guilds seated there
+	Houses  []TownSeat `json:",omitempty"` // houses of the faiths there
+	// a founding's camp (livecamp.go): how far its work had got, and where
+	// its settlers came from
+	Stage int    `json:",omitempty"`
+	From  string `json:",omitempty"`
+}
+
+// TownSeat: a guild or a faith's house in a town (I: its index in the
+// realm's list, which its sign names).
+type TownSeat struct {
+	I                 int
+	Name, Kind, Faith string `json:",omitempty"`
+}
+
+// townFacts: a town as it stands today.
+func (w *World) townFacts(s *Settlement) *TownFacts {
+	f := &TownFacts{S: *s}
+	f.S.Laws, f.S.Dispute = nil, nil
 	k := w.Realm.K(s.Kingdom)
+	if k != nil {
+		f.KName, f.KColor, f.Capital = k.Name, k.Color, k.Capital == s.Name
+	}
+	f.Faith = w.faithOfKingdom(k)
+	if mk := w.econ().Markets[s.Name]; mk != nil {
+		for g := range mk.Stock {
+			if goodItem[g] != INone {
+				f.Goods = append(f.Goods, g)
+			}
+		}
+		sort.Strings(f.Goods)
+	}
+	for i, gd := range w.Realm.Guilds {
+		if gd.Seat == s.Name {
+			f.Guilds = append(f.Guilds, TownSeat{I: i, Name: gd.Name})
+		}
+	}
+	for i, h := range w.Realm.FaithHouses {
+		if h.Where == s.Name && h.Closed == 0 {
+			f.Houses = append(f.Houses, TownSeat{I: i, Kind: h.Kind, Faith: h.Faith})
+		}
+	}
+	return f
+}
+
+// layTown: a town's streets from its facts, as a map of the given ID:
+// passing through (transient, laid out again each visit) or lived in (kept),
+// with the homes of anyone living there as real houses you can go into.
+func (w *World) layTown(f *TownFacts, id string, transient bool, homes []*LiveHome) *Map {
+	s := &f.S
+	r := w.townRng(s)
+	var k *Kingdom
+	if f.KName != "" {
+		k = &Kingdom{Name: f.KName, Color: f.KColor}
+		if f.Capital {
+			k.Capital = s.Name
+		}
+	}
 	// a lane of houses behind the street the place fronts, at the least
 	streets := map[string]int{"hamlet": 2, "village": 2, "town": 3, "city": 4}[s.Kind]
 	if streets == 0 {
@@ -220,16 +343,16 @@ func (w *World) buildTown(s *Settlement) *Map {
 	if arenaH > 0 {
 		W = max(W, 50)
 	}
-	m := NewMap(townMapID, s.Name, W, H, TGrass)
+	m := NewMap(id, s.Name, W, H, TGrass)
 	m.Seed = uint32(r.Intn(1 << 30))
-	m.Transient = true
+	m.Transient = transient
 	m.Town = s.Name
 	m.facAt = make([]int16, W*H)
 	for i := range m.facAt {
 		m.facAt[i] = -1
 	}
 	w.AddMap(m)
-	tl := &townLay{w: w, m: m, s: s, k: k, r: r, mainY: mainY}
+	tl := &townLay{w: w, m: m, s: s, k: k, r: r, mainY: mainY, f: f}
 	paved := TDirt
 	if s.Kind == "town" || s.Kind == "city" {
 		paved = TCobble
@@ -247,10 +370,8 @@ func (w *World) buildTown(s *Settlement) *Map {
 		m.Fill(x, firstStreet, 2, mainY-firstStreet, paved)
 	}
 	// the market square, cut into the houses north of the main street
-	ec := w.econ()
-	mk := ec.Markets[s.Name]
 	cx := W / 2
-	if mk != nil || s.Kind == "town" || s.Kind == "city" {
+	if len(f.Goods) > 0 || s.Kind == "town" || s.Kind == "city" {
 		tl.square = [4]int{cx - 7, mainY - 9, 14, 9}
 		m.Fill(cx-7, mainY-9, 14, 9, paved)
 		if paved == TDirt {
@@ -258,7 +379,8 @@ func (w *World) buildTown(s *Settlement) *Map {
 		}
 	}
 	tl.walls()
-	tl.square3(mk)
+	tl.square3(f.Goods)
+	tl.homes(homes) // the homes of anyone living here (liveplace.go)
 	tl.specials()
 	tl.houses()
 	tl.sanitation()
@@ -292,6 +414,7 @@ type townLay struct {
 	square  [4]int
 	plots   [][4]int // x, y, w, h of each building put up
 	nHouses int
+	f       *TownFacts
 }
 
 // free: whether a rectangle of tiles is open grass.
@@ -450,7 +573,7 @@ func (tl *townLay) walls() {
 
 // square3: the market square: a stall for each good, the well or the
 // fountain, and the notice board.
-func (tl *townLay) square3(mk *Market) {
+func (tl *townLay) square3(goods []string) {
 	w, m := tl.w, tl.m
 	sq := tl.square
 	if sq[2] == 0 {
@@ -461,14 +584,7 @@ func (tl *townLay) square3(mk *Market) {
 		return
 	}
 	x0, y0 := sq[0], sq[1]
-	if mk != nil {
-		var goods []string
-		for g := range mk.Stock {
-			if goodItem[g] != INone {
-				goods = append(goods, g)
-			}
-		}
-		sort.Strings(goods)
+	if len(goods) > 0 {
 		cols := []uint32{0xb83c3c, 0x3c6eb8, 0xd0a040, 0x4a8a4a, 0x8a4ab8, 0xc86a30}
 		for i, g := range goods {
 			if i >= 6 {
@@ -504,7 +620,7 @@ func (tl *townLay) specials() {
 	inn := tl.place(tl.innName(), BTavern, 10, 8, SignMug, "inn", true)
 	_ = inn
 	tl.place(fmt.Sprintf("The %s", careNames[min(max(s.Care, 0), 3)]), BHerbalist, 7, 6, SignHerb, "physician", true)
-	faith := w.faithOfKingdom(k)
+	faith := tl.f.Faith
 	if f := faithDef(faith); f != nil && s.Kind != "hamlet" {
 		name := "Chapel of " + strings.TrimPrefix(f.Name, "the ")
 		if s.Kind == "city" {
@@ -539,16 +655,10 @@ func (tl *townLay) specials() {
 	if s.MedSchool {
 		tl.place("School of physicians", BLibrary, 9, 7, SignBook, "school", false)
 	}
-	for i, gd := range w.Realm.Guilds {
-		if gd.Seat == s.Name {
-			b := tl.place(gd.Name+" hall", BStore, 8, 7, SignCoin, fmt.Sprintf("guild:%d", i), false)
-			_ = b
-		}
+	for _, gd := range tl.f.Guilds {
+		tl.place(gd.Name+" hall", BStore, 8, 7, SignCoin, fmt.Sprintf("guild:%d", gd.I), false)
 	}
-	for i, h := range w.Realm.FaithHouses {
-		if h.Where != s.Name || h.Closed != 0 {
-			continue
-		}
+	for _, h := range tl.f.Houses {
 		f := faithDef(h.Faith)
 		if f == nil {
 			continue
@@ -558,7 +668,7 @@ func (tl *townLay) specials() {
 		if h.Kind == "almshouse" || h.Kind == "school" {
 			kind, bw, bh = BLibrary, 8, 7
 		}
-		tl.place(fmt.Sprintf("%s of %s", strings.Title(h.Kind), strings.TrimPrefix(f.Name, "the ")), kind, bw, bh, 0, fmt.Sprintf("faith:%d", i), false)
+		tl.place(fmt.Sprintf("%s of %s", strings.Title(h.Kind), strings.TrimPrefix(f.Name, "the ")), kind, bw, bh, 0, fmt.Sprintf("faith:%d", h.I), false)
 	}
 	if s.Works >= 2 {
 		b := tl.place("Bathhouse", BChapel, 9, 7, 0, "bath", true)
@@ -1096,7 +1206,7 @@ func paintDrainGrate() *Img {
 
 // townTick: the town's lamps at dusk.
 func (w *World) townTick() {
-	m := w.Maps[townMapID]
+	m := w.streetsMap()
 	if m == nil {
 		return
 	}
@@ -1121,6 +1231,8 @@ func (w *World) townAction(a *Actor, o *Object) string {
 	p := a.P
 	need := p.Relief >= 15 || p.Bowel >= 15
 	switch {
+	case o.Town == "gate" && w.livePlaceOf(a.Map) != nil:
+		return "The road out of town"
 	case o.Town == "gate":
 		return "Back to the inn yard"
 	case o.Town == "market":
@@ -1200,10 +1312,24 @@ func (w *World) UseTown(a *Actor, o *Object) string {
 		return ""
 	}
 	p := a.P
+	live := w.livePlaceOf(a.Map) != nil
 	switch {
+	case o.Town == "gate" && live:
+		if w.isMinor(a) {
+			return "The road out of town. Your family wouldn't have you go off along it on your own."
+		}
+		p.Away = s.Name // out to the inn yard, as anyone setting off is
+		w.parkPlayer()
+		return ""
 	case o.Town == "gate":
 		w.leaveStreets()
 		return ""
+	case live && w.isMinor(a) && (o.Town == "market" || o.Town == "inn" || o.Town == "coach" || o.Town == "court" || o.Town == "school" || o.Town == "physician"):
+		return w.childAtService(a, o, s)
+	case live && (o.Town == "market" || o.Town == "inn" || o.Town == "notices" || o.Town == "physician" || o.Town == "court" || o.Town == "school" || o.Town == "coach" || o.Town == "arena"):
+		p.Away = s.Name // the town's services, as its menu has them; back to the streets from there
+		w.parkPlayer()
+		return "town:" + o.Town
 	case o.Town == "market", o.Town == "inn", o.Town == "notices", o.Town == "physician", o.Town == "court", o.Town == "school", o.Town == "coach", o.Town == "arena":
 		return "town:" + o.Town
 	case o.Town == "temple":
@@ -1239,6 +1365,10 @@ func (w *World) UseTown(a *Actor, o *Object) string {
 		}
 		p.washBlood(0.6)
 		w.Emit(a.Map, PSplash, o.X, o.Y-30, 10, 6, 0xa0d0ff)
+		if live {
+			w.choreDone("water") // the day's water, for home
+			return "You drink, and draw water for home."
+		}
 		return "You drink, and splash the road off your face."
 	case o.Town == "bath":
 		if a.Coins < bathFee {
@@ -1412,6 +1542,17 @@ func (w *World) townNuisance(a *Actor, s *Settlement) string {
 func (w *World) bldsFor(m *Map) []*Building {
 	if m != nil && m.Transient {
 		return m.Facades
+	}
+	if m != nil && len(m.Facades) > 0 {
+		// a live place: its town's buildings, and the homes lived in
+		out := make([]*Building, 0, len(m.Facades)+4)
+		out = append(out, m.Facades...)
+		for _, b := range w.Buildings {
+			if b.Map == m {
+				out = append(out, b)
+			}
+		}
+		return out
 	}
 	return w.Buildings
 }

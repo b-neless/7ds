@@ -40,6 +40,20 @@ func init() {
 	reg("Life", "world", "world", "The world's people: how many living, by kingdom, in founding camps, children, expecting; how they're housed; births in settlements and in camps (world_folk.go).", false, func(c *sinCtx, a []string) (string, error) {
 		return c.w.worldCensus(), nil
 	})
+	reg("Life", "births", "births", "The world's birth registry: every pregnancy now, by kind of place, kingdom and home; the next due, and where; births on record by where they happened (birthreg.go). Hidden from ordinary play.", false, func(c *sinCtx, a []string) (string, error) {
+		return c.w.birthRegistry(), nil
+	})
+	reg("Life", "live", "live", "Places out in the realm where a life is lived (liveplace.go): their homes, who lives in them, the insides people go into.", false, func(c *sinCtx, a []string) (string, error) {
+		return c.w.liveReport(), nil
+	})
+	reg("Teleport", "realm person", "realm person <name>", "Go to anyone living in the realm by name (their place is made live, with their household, as it is).", true, func(c *sinCtx, a []string) (string, error) {
+		who, err := c.w.goToFolk(strings.Join(a, " "))
+		if err != nil {
+			return "", err
+		}
+		c.g.Cam.init = false
+		return "Teleported to " + who + ".", nil
+	})
 	reg("Life", "missing", "missing", "Everyone missing or taken for dead, what their families know, and the truth (missing.go); children taken in or minded, and by whom.", false, func(c *sinCtx, a []string) (string, error) {
 		return c.w.missingDirectory(), nil
 	})

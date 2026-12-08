@@ -407,7 +407,7 @@ func (g *Game) drawClockPanel(fb *Img) (int, int, int, int) {
 		drawMoon(fb, mx+mw-6, 13, 4, w.MoonPhase())
 	}
 	g.drawMinimap(fb, mx, my, mw, mh)
-	fb.TextShadow(mx, my+mh+3, w.WeatherLabel()+" · "+p.Map.Name, e.Hex(0xc8d0e0), e.Hex(0x140e14), 1)
+	fb.TextShadow(mx, my+mh+3, w.WeatherLabel()+" · "+w.whereLabel(p), e.Hex(0xc8d0e0), e.Hex(0x140e14), 1)
 	return mx, my, mw, mh
 }
 

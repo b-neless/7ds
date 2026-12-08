@@ -237,7 +237,7 @@ func (w *World) censusDay() {
 	homes := map[*Building]bool{}
 	for _, a := range w.Actors {
 		n := a.NPC
-		if n == nil || a.Removed || n.Dead || n.Away != "" || a.Kind != KNPC {
+		if n == nil || a.Removed || n.Dead || n.Away != "" || n.Region != "" || a.Kind != KNPC {
 			continue
 		}
 		c.People++

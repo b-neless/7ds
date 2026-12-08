@@ -397,7 +397,7 @@ func (m *TitleMenu) Draw(g *Game, fb *Img) {
 		sx := x + int(math.Mod(g.Time*60+float64(i)*170, float64(w)))
 		fb.FillRect(sx, y+4+i*13, 2, 2, e.Hex(0xffffff))
 	}
-	fb.TextCentered(ScreenW/2, y+52, "Pre-alpha · the Thistledown slice", e.Hex(0xf0e0c0), 1)
+	fb.TextCentered(ScreenW/2, y+52, "Pre-alpha · a living medieval realm, and one life in it", e.Hex(0xf0e0c0), 1)
 	panel(fb, ScreenW/2-66, 194, 132, 132)
 	m.l.draw(fb, uiInk)
 	fb.Text(6, ScreenH-12, "v0.2.0 pre-alpha · "+BuildLabel()+" · original fantasy RPG · single-player", e.Hex(0xc8b898), 1)
@@ -2797,7 +2797,7 @@ func (m *MapMenu) Update(g *Game) bool {
 }
 
 func (m *MapMenu) tabs(fb *Img) {
-	for i, t := range []string{"Valley", "Realm"} {
+	for i, t := range []string{"Here", "Realm"} {
 		bg := uiParch2
 		if (i == 1) == m.realm {
 			bg = uiGold
@@ -2860,7 +2860,7 @@ func (m *MapMenu) Draw(g *Game, fb *Img) {
 	W, H := mp.W*sc, mp.H*sc
 	fb.BlendRect(0, 0, ScreenW, ScreenH, 0xa0000000)
 	panel(fb, x0-10, y0-22, W+20, H+32)
-	fb.Text(x0, y0-14, mp.Name+" — "+w.TimeString()+", day "+itoa(w.Day()), uiInk, 1)
+	fb.Text(x0, y0-14, w.whereLabel(p)+" — "+w.TimeString()+", day "+itoa(w.Day()), uiInk, 1)
 	for ty := 0; ty < mp.H; ty++ {
 		for tx := 0; tx < mp.W; tx++ {
 			c := e.Hex(tileMapColor(mp.At(tx, ty)))
@@ -2875,7 +2875,7 @@ func (m *MapMenu) Draw(g *Game, fb *Img) {
 			fb.FillRect(x0+int(o.X)/TS*sc, y0+(int(o.Y)-1)/TS*sc, sc, sc, e.Hex(0x2a6a34))
 		}
 	}
-	for _, b := range w.Buildings {
+	for _, b := range w.bldsFor(mp) {
 		if b.Map != mp {
 			continue
 		}

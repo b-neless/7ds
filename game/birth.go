@@ -3,7 +3,6 @@ package game
 import (
 	"fmt"
 	"math"
-	"sort"
 	"strings"
 	"time"
 
@@ -34,9 +33,9 @@ var worldOptions = []string{"World seed", "History", "Realm size", "Peoples", "P
 var worldOptionDesc = map[string]string{
 	"World seed": "The number the whole world is made from: the same seed makes the same world, and the same birth.",
 	"History":    "How many years the realm has already lived before your birth: its rulers, wars, plagues and foundings. Longer takes longer to make.",
-	"Realm size": "How much land there is beyond the valley.",
+	"Realm size": "How much land the realm holds: its kingdoms, settlements and wild country.",
 	"Peoples":    "How the realm's peoples are spread: one people mostly, or many.",
-	"Population": "How full the valley is.",
+	"Population": "How crowded Thistledown's valley is (one region among the realm's many; the rest grow by their own history).",
 	"Difficulty": "How hard hunger, thirst, sleep, cleanliness and cold press (off, gentle, normal, harsh).",
 	"Magic":      "How rare a gift for the weave is in the world.",
 	"Disasters":  "How often floods, fires, plagues and storms come.",
@@ -200,10 +199,17 @@ type BirthLoading struct {
 	years  int
 	w      *World // an existing world, for another life; or the one being made
 	stage  int
-	waited int // days the valley has lived through, waiting for the birth
+	waited int // days the world has lived through, waiting for the birth
 	mother *Actor
-	errMsg string
-	t      float64
+	preg   *Pregnancy // the pregnancy chosen (birthreg.go)
+	// only: a controlled birth (tests: WORLD BIRTH §24): only pregnancies
+	// this allows are chosen. Never set by an ordinary new game.
+	only func(w *World, p Pregnancy) bool
+	// prepare: a controlled circumstance set up in the made world before
+	// the days go by (tests only)
+	prepare func(w *World)
+	errMsg  string
+	t       float64
 }
 
 func (m *BirthLoading) Name() string { return "birthloading" }
@@ -260,24 +266,47 @@ func (m *BirthLoading) step(g *Game) bool {
 		w.Clock = 6.5 * 60
 		w.unbornPlayer()
 		m.stage = 3
-	case 3: // the days go by until a child is due
+	case 3: // the days go by until a child is on the way, anywhere in the world
 		w := m.w
-		if mo := w.pickBirth(); mo != nil {
-			m.mother = mo
+		if m.prepare != nil {
+			m.prepare(w)
+			m.prepare = nil
+		}
+		if pg := w.pickPregnancyWhere(m.only); pg != nil {
+			m.preg = pg
+			if pg.Valley {
+				m.mother = w.actorByID(pg.Mother)
+			} else {
+				w.heldBirth = pg.Mother
+			}
 			m.stage = 4
 			return false
 		}
 		if m.waited >= birthWaitDays {
-			m.errMsg = "No child has been born in the valley in all this time: it may be too small, or too old, for families. Try another world, or a fuller valley."
+			m.errMsg = "No child has been born anywhere in the world in all this time: there may be nobody left to have children. Try another world."
 			return false
 		}
 		w.preBirthDay()
 		m.waited++
 	case 4: // until she's due
 		w := m.w
+		if m.preg != nil && !m.preg.Valley {
+			f := w.heldFolk()
+			if f == nil {
+				m.preg, w.heldBirth, m.stage = nil, 0, 3 // it wasn't to be: the world waits on
+				return false
+			}
+			if f.Due > w.dayIndex() {
+				w.preBirthDay()
+				m.waited++
+				return false
+			}
+			m.stage = 5
+			return false
+		}
 		mo := m.mother
-		if mo.NPC == nil || mo.NPC.Dead || mo.Removed || mo.NPC.Expecting <= 0 {
-			m.mother, m.stage = nil, 3 // it wasn't to be: the world waits on
+		if mo == nil || mo.NPC == nil || mo.NPC.Dead || mo.Removed || mo.NPC.Expecting <= 0 {
+			m.mother, m.preg, m.stage = nil, nil, 3 // it wasn't to be: the world waits on
 			return false
 		}
 		if mo.NPC.Expecting > 1440 {
@@ -286,11 +315,18 @@ func (m *BirthLoading) step(g *Game) bool {
 			return false
 		}
 		m.stage = 5
-	case 5: // the birth
+	case 5: // the birth, where she is
 		w := m.w
-		baby := w.deliverPlayer(m.mother)
+		var baby *Actor
+		if m.preg != nil && !m.preg.Valley {
+			if f := w.heldFolk(); f != nil {
+				baby = w.deliverAbroad(f)
+			}
+		} else {
+			baby = w.deliverPlayer(m.mother)
+		}
 		if baby == nil {
-			m.mother, m.stage = nil, 3
+			m.mother, m.preg, w.heldBirth, m.stage = nil, nil, 0, 3
 			return false
 		}
 		g.beginBornLife(w)
@@ -306,35 +342,7 @@ func (m *BirthLoading) Draw(g *Game, fb *Img) {
 		title = "The world goes on"
 	}
 	fb.TextCentered(ScreenW/2, 110, title, e.Hex(0xffd870), 2)
-	lines := []string{}
-	w := m.w
-	switch m.stage {
-	case 0:
-		lines = append(lines, "Shaping the land: the valley, the coasts, the kingdoms and their roads.")
-	case 1:
-		done := 0
-		if w != nil && m.years > 0 {
-			done = int(float64(w.prehistDay-w.prehistStart) / DaysPerYear)
-		}
-		lines = append(lines, fmt.Sprintf("The realm's history: %d of %d years lived (rulers, wars, plagues, foundings).", done, m.years))
-	case 2:
-		lines = append(lines, "Settling the valley's families in their homes, with their own pasts.")
-	case 3, 4:
-		lines = append(lines, "Days go by in the valley. People work, marry, fall ill and get well.")
-		if w != nil {
-			lines = append(lines, "It is now "+w.DateString()+".")
-		}
-		if m.stage == 4 {
-			lines = append(lines, "A child is due in the valley.")
-		} else {
-			lines = append(lines, "No child is due yet.")
-		}
-		if m.waited > 0 {
-			lines = append(lines, fmt.Sprintf("%d days lived through so far.", m.waited))
-		}
-	case 5:
-		lines = append(lines, "Preparing the next life.")
-	}
+	lines := m.drawLines(m.w)
 	if m.errMsg != "" {
 		lines = []string{m.errMsg, "", "Press Enter to go back."}
 	}
@@ -351,6 +359,39 @@ func (m *BirthLoading) Draw(g *Game, fb *Img) {
 	}
 }
 
+// drawLines: what the waiting screen says at this stage.
+func (m *BirthLoading) drawLines(w *World) []string {
+	lines := []string{}
+	switch m.stage {
+	case 0:
+		lines = append(lines, "Shaping the land: the kingdoms, their settlements, the coasts and the roads between.")
+	case 1:
+		done := 0
+		if w != nil && m.years > 0 {
+			done = int(float64(w.prehistDay-w.prehistStart) / DaysPerYear)
+		}
+		lines = append(lines, fmt.Sprintf("The realm's history: %d of %d years lived (rulers, wars, plagues, foundings).", done, m.years))
+	case 2:
+		lines = append(lines, "Settling the world's families in their homes, each with their own past.")
+	case 3, 4:
+		lines = append(lines, "Days go by across the world. People work, marry, fall ill and get well.")
+		if w != nil {
+			lines = append(lines, "It is now "+w.DateString()+".")
+		}
+		if m.stage == 4 {
+			lines = append(lines, "Somewhere in the world, a child is due.")
+		} else {
+			lines = append(lines, "No child is due yet.")
+		}
+		if m.waited > 0 {
+			lines = append(lines, fmt.Sprintf("%d days lived through so far.", m.waited))
+		}
+	case 5:
+		lines = append(lines, "Preparing the next life.")
+	}
+	return lines
+}
+
 // unbornPlayer: the world needs its player record from the start; until
 // the birth it's no one, nowhere (the systems that look for you find
 // you away).
@@ -363,25 +404,6 @@ func (w *World) unbornPlayer() *Actor {
 	w.Player = p
 	w.Actors = append(w.Actors, p)
 	return p
-}
-
-// pickBirth: of the valley's pregnancies now, the one that will be you:
-// any of them as likely as any other, by the world's seed.
-func (w *World) pickBirth() *Actor {
-	var mothers []*Actor
-	for _, a := range w.Actors {
-		n := a.NPC
-		if n == nil || n.Dead || a.Removed || n.Away != "" || n.Expecting <= 0 || n.Home == nil {
-			continue
-		}
-		mothers = append(mothers, a)
-	}
-	if len(mothers) == 0 {
-		return nil
-	}
-	sort.Slice(mothers, func(i, j int) bool { return mothers[i].ID < mothers[j].ID })
-	h := hash01(fmt.Sprintf("birth:%d:%d:%d", w.Seed, w.dayIndex(), len(mothers)))
-	return mothers[int(h*float64(len(mothers)))%len(mothers)]
 }
 
 // preBirthDay: one day of the valley's life, before you're born (the same
@@ -569,7 +591,7 @@ func (w *World) bindNewborn(c, mother *Actor) *Actor {
 		d.Familiar[f.ID] = 0.25
 	}
 	w.revealAround(p)
-	w.ChronicleKind(HPlayer, 2, fmt.Sprintf("%s's life began: born to %s%s in %s.", p.Name, mother.Name, andName(w.actorByID(cn.Parents[1])), w.homeName()), p.ID, mother.ID)
+	w.ChronicleKind(HPlayer, 2, fmt.Sprintf("%s's life began: born to %s%s in %s.", p.Name, mother.Name, andName(w.actorByID(cn.Parents[1])), w.livingPlace(mother)), p.ID, mother.ID)
 	return p
 }
 

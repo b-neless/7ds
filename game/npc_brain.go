@@ -368,6 +368,10 @@ func (w *World) chooseActivity(a *Actor) {
 		w.SetActivity(a, ca) // a baby's day, lying in, a child handed on (infancy.go)
 		return
 	}
+	if n.Region != "" {
+		w.SetActivity(a, w.regionPlan(a, blk)) // their own day, out in the realm (live_life.go)
+		return
+	}
 	var act *Activity
 	rest := w.IsRestDay()
 	switch {
@@ -510,6 +514,10 @@ func (w *World) reconsider(a *Actor) {
 	n := a.NPC
 	cur := n.Act
 	if cur == nil || !cur.Interruptible {
+		return
+	}
+	if n.Region != "" {
+		w.reconsiderRegion(a) // their own day's reasons only (live_life.go)
 		return
 	}
 	h := w.Hour()

@@ -813,6 +813,7 @@ type Permission struct {
 
 type askPlace struct {
 	key, label string
+	m          *Map // the map it's on (nil: the valley's)
 	x, y       float64
 	danger     float64 // 0 safe .. 1 dangerous for a child
 	far        bool    // out of the valley
@@ -821,6 +822,9 @@ type askPlace struct {
 
 // askPlaces: where a child might ask to go, from where they are.
 func (w *World) askPlaces(p *Actor) []askPlace {
+	if lp := w.familyPlace(p); lp != nil {
+		return w.askPlacesIn(p, lp) // a child out in the realm asks after its own place
+	}
 	var out []askPlace
 	// a friend's house
 	var best *Actor
@@ -869,6 +873,59 @@ func (w *World) askPlaces(p *Actor) []askPlace {
 	return out
 }
 
+// familyPlace: the live place out in the realm a child's family lives in
+// (nil for the valley).
+func (w *World) familyPlace(p *Actor) *LivePlace {
+	if p == nil || p.P == nil {
+		return nil
+	}
+	for _, id := range p.P.Parents {
+		if a := w.actorByID(id); a != nil && a.NPC != nil && a.NPC.Region != "" {
+			return w.livePlace(a.NPC.Region)
+		}
+	}
+	return w.livePlaceOf(p.Map)
+}
+
+// askPlacesIn: where a child out in the realm might ask to go: a friend's
+// (a child of the place living there), round the market or the square,
+// out past the gate, or to another town.
+func (w *World) askPlacesIn(p *Actor, lp *LivePlace) []askPlace {
+	var out []askPlace
+	m := w.liveMap(lp)
+	if m == nil {
+		return nil
+	}
+	var best *Actor
+	bf := 30.0
+	for _, a := range w.Actors {
+		if a.NPC == nil || a.NPC.Dead || a.Removed || !w.isChildNPC(a) || a.NPC.Home == nil || a.NPC.Region != lp.Name || w.isSibling(a) {
+			continue
+		}
+		if r := a.NPC.R(p.ID); r.Fam > bf {
+			best, bf = a, r.Fam
+		}
+	}
+	if best != nil {
+		dx, dy := best.NPC.Home.DoorTile(0)
+		x, y := tileCenter(dx, dy+1)
+		out = append(out, askPlace{key: "friend", label: "to play at " + firstName(best.Name) + "'s", m: m, x: x, y: y, friend: best})
+	}
+	if st := w.foodStall(m); st != nil {
+		out = append(out, askPlace{key: "market", label: "round the market", m: m, x: st.X, y: st.Y, danger: 0.15})
+	} else if wl := w.townWell(m); wl != nil {
+		out = append(out, askPlace{key: "market", label: "down to the well", m: m, x: wl.X, y: wl.Y, danger: 0.1})
+	}
+	gx, gy := tileCenter(2, m.townSpawnY())
+	d := 0.6
+	if w.wolvesAbout() {
+		d = 0.95
+	}
+	out = append(out, askPlace{key: "woods", label: "out past the gate", m: m, x: gx, y: gy, danger: d})
+	out = append(out, askPlace{key: "town", label: "to the next town", far: true, danger: 0.7})
+	return out
+}
+
 // askOptions: the child's "Can I go...?" at the top of talking to a parent.
 func (w *World) askOptions(npc *Actor) []wheelOpt {
 	p := w.Player
@@ -911,7 +968,11 @@ func (w *World) mayGo(par, p *Actor, pl askPlace) (bool, string) {
 	if pl.far {
 		score -= 1.2
 	}
-	known := pl.far == false && w.Over.Explored[(int(pl.y)/TS)*w.Over.W+int(pl.x)/TS]
+	am := pl.m
+	if am == nil {
+		am = w.Over
+	}
+	known := pl.far == false && am.In(int(pl.x)/TS, int(pl.y)/TS) && am.Explored[(int(pl.y)/TS)*am.W+int(pl.x)/TS]
 	if known {
 		score += 0.15
 	}

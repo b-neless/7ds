@@ -42,8 +42,9 @@ func (w *World) folkBand() int {
 // peopleTheTown: as many folk as are about, out in the streets.
 func (w *World) peopleTheTown(m *Map, s *Settlement) {
 	w.townFolk = nil
+	w.folkMap = m
 	w.folkBandNow = w.folkBand()
-	n := map[string]int{"hamlet": 4, "village": 7, "town": 12, "city": 18}[s.Kind]
+	n := map[string]int{"hamlet": 4, "village": 7, "town": 12, "city": 18, "camp": 5}[s.Kind]
 	n = []int{max(1, n/6), max(2, n/2), n}[w.folkBandNow]
 	if s.Plague > 0 {
 		n = max(1, n/3) // the sick keep in, and the well keep away
@@ -58,6 +59,9 @@ func (w *World) peopleTheTown(m *Map, s *Settlement) {
 	day := w.dayIndex()
 	var pool []*Folk
 	for _, f := range w.folkIdx().living(s.Name) {
+		if f.Live {
+			continue // living in the world as themselves (liveplace.go)
+		}
 		if w.folkBandNow == 2 || w.folkAge(f, day) >= adultAge(f.Race) {
 			pool = append(pool, f)
 		}
@@ -130,12 +134,16 @@ func townStreetTiles(m *Map) []pt {
 
 // folkTick: the townsfolk go about their business.
 func (w *World) folkTick(dt float64) {
-	m := w.Maps[townMapID]
+	m := w.streetsMap()
 	if m == nil {
 		return
 	}
-	if s := w.townHere(); s != nil && w.folkBand() != w.folkBandNow {
-		w.peopleTheTown(m, s) // the hour's changed who's out
+	s := w.Realm.S(m.Town)
+	if lp := w.livePlace(m.Town); s == nil && lp != nil {
+		s = &lp.Facts.S // a founding's camp: its settlers about the clearing
+	}
+	if s != nil && (w.folkBand() != w.folkBandNow || w.folkMap != m) {
+		w.peopleTheTown(m, s) // the hour's changed who's out (or you've come out into them)
 	}
 	var spots []pt
 	for _, a := range w.townFolk {
@@ -194,6 +202,13 @@ func (w *World) actorsFor(m *Map) []*Actor {
 		if w.Player != nil && w.Player.Map == m {
 			out = append(out, w.Player)
 		}
+		return append(out, w.townFolk...)
+	}
+	if m != nil && m == w.folkMap && len(w.townFolk) > 0 {
+		// a live place: the people living there, and its other people out
+		// in the streets
+		out := make([]*Actor, 0, len(w.Actors)+len(w.townFolk))
+		out = append(out, w.Actors...)
 		return append(out, w.townFolk...)
 	}
 	return w.Actors

@@ -106,7 +106,7 @@ func (w *World) settlersDay() {
 	}
 	for _, a := range w.Actors {
 		n := a.NPC
-		if n == nil {
+		if n == nil || n.Region != "" {
 			continue
 		}
 		if d := w.dwellingOf(a); d != nil {

@@ -234,9 +234,10 @@ type SaveData struct {
 	DayOffset                   int
 	History                     []*HistEntry
 	Realm                       *Realm
-	FolkZ                       []byte  `json:",omitempty"` // the realm's people, gzipped JSON (world_folk.go)
-	BirdsZ                      []byte  `json:",omitempty"` // every bird of the valley, gzipped JSON (birdfolk.go)
-	Books                       []*Book `json:",omitempty"`
+	FolkZ                       []byte       `json:",omitempty"` // the realm's people, gzipped JSON (world_folk.go)
+	Live                        []*LivePlace `json:",omitempty"` // places out in the realm lives are lived in (liveplace.go)
+	BirdsZ                      []byte       `json:",omitempty"` // every bird of the valley, gzipped JSON (birdfolk.go)
+	Books                       []*Book      `json:",omitempty"`
 }
 
 // buildSave captures the whole world as save data.
@@ -248,6 +249,7 @@ func (g *Game) buildSave() (*SaveData, error) {
 	p := w.Player
 	sd := &SaveData{Version: SaveVersion, Seed: w.Seed, Clock: w.Clock, StartPop: w.startPop, FestJudged: w.FestJudged, NextID: w.nextID, Weather: *w.Weather, Tiles: map[string]string{},
 		Events: w.Events, Quests: w.Quests, Crime: *w.Crime, Notices: w.Notices, DayOffset: w.DayOffset, History: w.History, Admin: w.Admin, Realm: w.Realm, Books: w.WrittenBooks}
+	sd.Live = w.Live
 	if len(w.Folk) > 0 {
 		z, err := packFolk(w.Folk)
 		if err != nil {
@@ -502,6 +504,14 @@ func (g *Game) loadSave(sd *SaveData) error {
 	w.applyInventions()
 	w.Legacies = sd.Legacies
 	w.Lineage, w.ChronicleLost = sd.Lineage, sd.ChronLost
+	// places out in the realm someone lives in, laid out again as they
+	// were first laid out (their own things and changes restored over them
+	// below, like the valley's), with fresh numbers for what's in them
+	if sd.NextID > w.nextID {
+		w.nextID = sd.NextID
+	}
+	w.Live = sd.Live
+	w.raiseLive()
 	// restore tiles before baking
 	for id, s := range sd.Tiles {
 		m := w.Maps[id]
@@ -751,6 +761,7 @@ func (g *Game) loadSave(sd *SaveData) error {
 			w.Unstick(a)
 		}
 	}
+	w.relinkLive() // a roofless household back to its bedrolls (liveplace.go)
 	// the player keeps their saved identity too
 	pid := sd.Player.ID
 	if pid == 0 {

@@ -124,14 +124,31 @@ func (w *World) nearPlague() (*Settlement, int) {
 func (w *World) diseaseDay() {
 	today := w.dayIndex()
 	var people []*Actor
+	byPlace := map[string][]*Actor{}
 	for _, a := range w.Actors {
 		if a.NPC != nil && !a.NPC.Dead && !a.Removed && a != w.Caravan {
+			if r := a.NPC.Region; r != "" {
+				byPlace[r] = append(byPlace[r], a) // a place out in the realm keeps its own sickness
+				continue
+			}
 			people = append(people, a)
 		}
 	}
-	if len(people) == 0 {
-		return
+	if len(people) > 0 {
+		w.diseaseAmong(people, nil, today)
 	}
+	for _, lp := range w.Live {
+		if ps := byPlace[lp.Name]; len(ps) > 0 {
+			w.diseaseAmong(ps, lp, today)
+		}
+	}
+	w.playerDiseaseDay(today)
+}
+
+// diseaseAmong: a day of sickness among one community's people: the
+// valley's (with its fevers off the road and its herbalist and priest), or
+// a place out in the realm's (lp: its own physician, paid for).
+func (w *World) diseaseAmong(people []*Actor, lp *LivePlace, today int) {
 	// colds in the cold half of the year
 	if s := w.Season(); s == 2 || s == 3 {
 		for _, a := range people {
@@ -145,7 +162,7 @@ func (w *World) diseaseDay() {
 		}
 	}
 	// fever up the road from a sick town
-	if town, d := w.nearPlague(); town != nil && d <= 3 {
+	if town, d := w.nearPlague(); lp == nil && town != nil && d <= 3 {
 		p := 0.012
 		caravan := w.Caravan != nil || w.CaravanDay >= today-1
 		if caravan {
@@ -195,17 +212,24 @@ func (w *World) diseaseDay() {
 	for _, b := range newCases {
 		w.Sicken(b, w.sourceKind(b), "a neighbour")
 	}
-	// the healers make their rounds
+	// the healers make their rounds (out in the realm: the place's own
+	// physician, by what it keeps, for a fee from the household's purse)
 	healers := 0
 	for _, a := range people {
 		if (a.NPC.Role == RoleHerbalist || a.NPC.Role == RolePriest) && !a.NPC.Sick.bedridden() {
 			healers += 3
 		}
 	}
+	if lp != nil {
+		healers = 2 + 2*lp.Facts.S.Care
+	}
 	for _, a := range people {
 		s := a.NPC.Sick
 		if s == nil || healers == 0 {
 			continue
+		}
+		if lp != nil && !w.payPhysician(a, lp) {
+			continue // no coin in the house for the physician
 		}
 		healers--
 		s.Treated = true
@@ -284,9 +308,13 @@ func (w *World) diseaseDay() {
 			n.Emo.Happy = math.Min(1, n.Emo.Happy+0.3)
 		}
 	}
-	if sickNow >= 4 && w.Day()%5 == 0 {
+	if sickNow >= 4 && w.Day()%5 == 0 && lp == nil {
 		w.ChronicleKind(HDisaster, 2, fmt.Sprintf("Sickness in Thistledown: %d people are ill.", sickNow))
 	}
+}
+
+// playerDiseaseDay: your own sickness, a day on.
+func (w *World) playerDiseaseDay(today int) {
 	// the player
 	if p := w.Player; p != nil && p.P != nil {
 		pd := p.P
@@ -381,4 +409,21 @@ func (w *World) sickAmbient(a *Actor) {
 	} else {
 		a.Say(pickStr(w, "*cough*", "Ugh... my head...", "*shivers*"), 1.8)
 	}
+}
+
+// payPhysician: a day's physic for someone of a live place, from their
+// own purse or a grown-up of their household's (false if nobody can).
+func (w *World) payPhysician(a *Actor, lp *LivePlace) bool {
+	fee := 1 + lp.Facts.S.Care
+	if a.Coins >= fee {
+		a.Coins -= fee
+		return true
+	}
+	for _, b := range w.Actors {
+		if b.NPC != nil && b.NPC.Region == lp.Name && b.NPC.House == a.NPC.House && !b.NPC.Dead && b.Coins >= fee {
+			b.Coins -= fee
+			return true
+		}
+	}
+	return false
 }

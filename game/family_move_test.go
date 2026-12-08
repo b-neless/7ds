@@ -7,7 +7,7 @@ import "testing"
 // go to the new house and you're walked there; the new neighbours come to
 // say hello; the old house and its people stay.
 func TestYourFamilyMoves(t *testing.T) {
-	g := bornGame(t, 3) // born to the Ironvales, in a house
+	g := bornInValley(t, 3) // born to the Ironvales, in a house
 	w := g.W
 	p := w.Player
 	a, b := w.actorByID(p.P.Parents[0]), w.actorByID(p.P.Parents[1])

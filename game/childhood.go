@@ -317,6 +317,9 @@ func (w *World) childMorning() {
 	pd := p.P
 	home := w.homeOfParents(p)
 	kinds := []string{"water", "firewood", "bread"}
+	if w.familyPlace(p) != nil {
+		kinds = []string{"water"} // out in the realm: the town's well (its own woodpile and baker aren't walked)
+	}
 	if home != nil && home.Dirt >= 0.05 {
 		kinds = append(kinds, "sweep")
 	}
@@ -415,6 +418,24 @@ func (w *World) childTick() {
 			}
 		}
 		// nothing in: whoever has the coin sends out for something
+		if lp := w.familyPlace(p); lp != nil {
+			// out in the realm: a loaf from the market or the inn, paid for
+			price := w.breadPrice(lp)
+			for _, x := range pars {
+				if x.Coins >= price {
+					x.Coins -= price
+					pd.Needs.Hunger = math.Min(100, pd.Needs.Hunger+45)
+					where := "the inn"
+					if m := w.liveMap(lp); m != nil && w.foodStall(m) != nil {
+						where = "the market"
+					}
+					w.Toast(fmt.Sprintf("The pantry's bare, so %s fetches a loaf from %s. \"Here. Eat.\"", firstName(x.Name), where), 0xe0c0a0)
+					return
+				}
+			}
+			w.Toast(firstName(par.Name)+": \"The pantry's bare and the purse is empty, love. We'll manage.\"", 0xe0c0a0)
+			return
+		}
 		for _, x := range pars {
 			if bak := w.BuildingByKind(BBakery); bak != nil && x.Coins >= 4 && bak.Stock[IBread] > 0 {
 				x.Coins -= 4

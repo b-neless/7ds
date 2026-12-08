@@ -654,8 +654,11 @@ func (w *World) realmDayAt(day int) {
 	rng := w.realmRand(day)
 	w.realmToday = day
 	idx := w.folkToday(day)
-	w.seedFolk(idx)                                   // its people, once (world_folk.go)
-	w.folkBirthsDue(idx)                              // babies born today, wherever their mothers are
+	w.seedFolk(idx)      // its people, once (world_folk.go)
+	w.folkBirthsDue(idx) // babies born today, wherever their mothers are
+	if r.FolkSet {
+		w.folkCampsDay(idx, w.realmRand(day*31+11)) // and conceptions in the founding camps
+	}
 	defer w.folkReconcile(idx, w.realmRand(day*13+9)) // counts made people at the day's end
 	if (idx%DaysPerYear+DaysPerYear)%DaysPerYear == 0 {
 		defer w.folkPrune(idx) // yearly
@@ -1439,29 +1442,36 @@ func (w *World) drawRealmMap(g *Game, fb *Img) {
 		fb.Line(mx-3, my+4, mx+5, my-4, red)
 	}
 	var hover *Settlement
+	home := w.playerHome()
 	for _, s := range r.Settlements {
-		if !s.Known || s.Abandoned {
+		if !w.playerKnowsPlace(s) {
 			continue
 		}
 		sx, sy := x0+s.X*cs+cs/2, y0+s.Y*cs+cs/2
 		sz := map[string]int{"hamlet": 1, "village": 2, "town": 3, "city": 4}[s.Kind]
 		fb.FillRect(sx-sz/2-1, sy-sz/2-1, sz+2, sz+2, uiDark)
 		col := cWhite
-		if s.Home {
+		if s.Name == home {
 			col = e.Hex(0xff3030)
 			if int(g.Time*3)%2 == 0 {
 				col = e.Hex(0xffe060)
 			}
 		}
 		fb.FillRect(sx-sz/2, sy-sz/2, sz, sz, col)
-		if s.Kind == "city" || s.Home {
+		if s.Kind == "city" || s.Name == home {
 			fb.TextShadow(sx-e.TextWidth(s.Name)/2, sy+4, s.Name, cWhite, uiDark, 1)
 		}
 		if mouseIn(g, sx-5, sy-5, 10, 10) {
 			hover = s
 		}
 	}
-	fb.Text(x0, y0+r.H*cs+6, "Only places and news that have reached Thistledown are shown.", uiInk2, 1)
+	if lp := w.familyPlace(w.Player); lp != nil && lp.Facts.S.Kind == "camp" && w.playerKnowsAnything() {
+		// a founding's camp, home: on no map yet but yours
+		sx, sy := x0+lp.Facts.S.X*cs+cs/2, y0+lp.Facts.S.Y*cs+cs/2
+		fb.FillRect(sx-2, sy-2, 4, 4, e.Hex(0xff3030))
+		fb.TextShadow(sx-e.TextWidth(lp.Name)/2, sy+4, lp.Name, cWhite, uiDark, 1)
+	}
+	fb.Text(x0, y0+r.H*cs+6, w.realmMapNote(), uiInk2, 1)
 	// side panel
 	px := x0 + r.W*cs + 18
 	panel(fb, px, 26, ScreenW-px-10, ScreenH-36)
@@ -1469,7 +1479,7 @@ func (w *World) drawRealmMap(g *Game, fb *Img) {
 	header(fb, px+8, y-4, "Kingdoms")
 	y += 16
 	for _, k := range r.Kingdoms {
-		if k.Fallen {
+		if k.Fallen || !w.playerKnowsKingdom(k) {
 			continue
 		}
 		fb.FillRect(px+8, y+1, 6, 6, e.Hex(k.Color))
@@ -1520,7 +1530,7 @@ func (w *World) drawRealmMap(g *Game, fb *Img) {
 		if k != nil && hover.Name == k.Capital {
 			lines[1] = "capital of " + k.Name
 		}
-		if hover.Home {
+		if hover.Name == home {
 			lines[1] = "home"
 		}
 		mx, my := g.In.MouseX+10, g.In.MouseY+6

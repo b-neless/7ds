@@ -920,7 +920,7 @@ func (w *World) legacyFact(lg *Legacy) string {
 func (w *World) villageLifeDay() {
 	var grown []*Actor
 	for _, a := range w.Actors {
-		if a.NPC != nil && !a.NPC.Dead && !a.Removed && !a.NPC.Jailed && a.NPC.Away == "" && a.Sheet != nil && !a.Sheet.Look.Child {
+		if a.NPC != nil && !a.NPC.Dead && !a.Removed && !a.NPC.Jailed && a.NPC.Away == "" && a.NPC.Region == "" && a.Sheet != nil && !a.Sheet.Look.Child {
 			grown = append(grown, a)
 		}
 	}

@@ -44,6 +44,8 @@ type Folk struct {
 	Died    int    `json:"x,omitempty"` // day index of death +1
 	Cause   string `json:"c,omitempty"`
 	BornAt  string `json:"z,omitempty"` // where they were born, when born in the world
+	Live    bool   `json:"v,omitempty"` // living in the world as a person now (liveplace.go): not lived by the records
+	Last    int    `json:"y,omitempty"` // the day she last gave birth (+1)
 }
 
 // BirthRecord: a birth out in the realm, where it really happened.
@@ -265,14 +267,14 @@ func (w *World) folkNatural(s *Settlement, g float64, day int, rng *e.Rand) int 
 	wed := stochRound(0.016/DaysPerYear*pop, rng)
 	for tries := 0; wed > 0 && tries < wed*30+10; tries++ {
 		a := ix.pick(s.Name, rng)
-		if a == nil || !w.folkMarriageable(a, day) {
+		if a == nil || a.Live || !w.folkMarriageable(a, day) {
 			continue
 		}
 		// someone for them: of their people, the other sex, free, not kin
 		var b *Folk
 		for k := 0; k < 300 && b == nil; k++ {
 			c := ix.pick(s.Name, rng)
-			if c != nil && c != a && c.Fem != a.Fem && c.Race == a.Race && w.folkMarriageable(c, day) && !folkKin(a, c) {
+			if c != nil && c != a && !c.Live && c.Fem != a.Fem && c.Race == a.Race && w.folkMarriageable(c, day) && !folkKin(a, c) {
 				b = c
 			}
 		}
@@ -317,11 +319,11 @@ func (w *World) folkNatural(s *Settlement, g float64, day int, rng *e.Rand) int 
 		if f == nil {
 			break
 		}
-		if !f.Fem || f.Spouse == 0 || f.Due != 0 {
+		if !f.Fem || f.Spouse == 0 || f.Due != 0 || f.Live {
 			continue
 		}
-		if !w.folkFertile(f, day) {
-			continue
+		if !w.folkFertile(f, day) || f.Last != 0 && day-(f.Last-1) < folkBirthGap {
+			continue // (a mother nursing a baby seldom conceives again before it's weaned)
 		}
 		f.Due = day + 8
 		ix.due[f.Due] = append(ix.due[f.Due], f)
@@ -336,6 +338,9 @@ func (w *World) folkNatural(s *Settlement, g float64, day int, rng *e.Rand) int 
 			f := ix.pick(s.Name, rng)
 			if f == nil {
 				break
+			}
+			if f.Live {
+				continue // living themselves: their deaths are the world's
 			}
 			if wgt := w.folkAge(f, day)/lifespan(f.Race) + rng.Float()*0.3; wgt > bw {
 				best, bw = f, wgt
@@ -355,10 +360,11 @@ func (w *World) folkBirthsDue(day int) {
 	mothers := ix.due[day]
 	delete(ix.due, day)
 	for _, m := range mothers {
-		if m.Died != 0 || m.Due != day {
-			continue
+		if m.Died != 0 || m.Due != day || m.Live || m.ID == w.heldBirth {
+			continue // (one living herself gives birth in the world; the one you'll be born to, when her time comes: birthreg.go)
 		}
 		m.Due = 0
+		m.Last = day + 1
 		var dad *Folk
 		if m.Spouse != 0 {
 			dad = ix.byID[m.Spouse]
@@ -410,36 +416,59 @@ func (w *World) folkMove(from, to string, n int) {
 	}
 	byHouse := map[int][]*Folk{}
 	var houses []int
+	livingHere := map[int]bool{}
 	for _, f := range people {
+		if f.Live {
+			livingHere[f.House] = true // a household living itself goes by its own choice, not the records'
+		}
+	}
+	for _, f := range people {
+		if livingHere[f.House] {
+			continue
+		}
 		if _, ok := byHouse[f.House]; !ok {
 			houses = append(houses, f.House)
 		}
 		byHouse[f.House] = append(byHouse[f.House], f)
 	}
-	sort.Ints(houses)
+	// which households go: any of them, not always the longest-settled
+	// (a fixed shuffle by the day, so the same world moves the same people)
+	day := w.realmToday
+	sort.Slice(houses, func(i, j int) bool {
+		return hash01(fmt.Sprintf("move:%d:%d", houses[i], day)) < hash01(fmt.Sprintf("move:%d:%d", houses[j], day))
+	})
 	moved := 0
 	for _, h := range houses {
 		if moved >= n {
 			break
 		}
-		for _, f := range byHouse[h] {
-			ix.live[f.At]--
-			f.At = to
-			if to == "" {
-				f.Died, f.Cause = w.dayIndex()+1, "left the realm's roads" // gone beyond: no longer counted
-				moved++
-				continue
-			}
-			ix.at[to] = append(ix.at[to], f)
-			ix.live[to]++
-			if w.Realm.S(to) == nil {
-				f.Lodging = "camp" // a founding's camp
-			} else if f.Lodging == "camp" {
-				f.Lodging = "house"
-			}
-			moved++
-		}
+		moved += w.folkMoveHousehold(byHouse[h], to)
 	}
+}
+
+// folkMoveHousehold: a household goes to another place, all together
+// (to "": beyond the realm's roads, and gone from its count).
+func (w *World) folkMoveHousehold(fs []*Folk, to string) int {
+	ix := w.folkIdx()
+	moved := 0
+	for _, f := range fs {
+		ix.live[f.At]--
+		f.At = to
+		if to == "" {
+			f.Died, f.Cause = w.dayIndex()+1, "left the realm's roads" // gone beyond: no longer counted
+			moved++
+			continue
+		}
+		ix.at[to] = append(ix.at[to], f)
+		ix.live[to]++
+		if w.Realm.S(to) == nil {
+			f.Lodging = "camp" // a founding's camp
+		} else if f.Lodging == "camp" {
+			f.Lodging = "house"
+		}
+		moved++
+	}
+	return moved
 }
 
 // folkReconcile: at the day's end, a settlement's count is its people.
@@ -465,12 +494,16 @@ func (w *World) folkReconcile(day int, rng *e.Rand) {
 			case s.Lesson != "":
 				cause = s.Lesson
 			}
-			for i := 0; i < -diff; i++ {
+			for i, tries := 0, 0; i < -diff && tries < -diff*20+20; tries++ {
 				f := ix.pick(s.Name, rng)
 				if f == nil {
 					break
 				}
+				if f.Live {
+					continue // living themselves (liveplace.go)
+				}
 				w.folkDies(f, day, cause)
+				i++
 			}
 		case diff > 0 && !s.Abandoned:
 			for n := 0; n < diff; {
@@ -549,8 +582,8 @@ func (w *World) worldCensus() string {
 	}
 	valley := 0
 	for _, a := range w.Actors {
-		if a.NPC != nil && !a.NPC.Dead && !a.Removed {
-			valley++
+		if a.NPC != nil && !a.NPC.Dead && !a.Removed && a.NPC.Region == "" {
+			valley++ // (those living in places out in the realm are counted there)
 		}
 	}
 	total := valley
@@ -618,4 +651,38 @@ func folkKin(a, b *Folk) bool {
 		}
 	}
 	return b.Parents[0] == a.ID || b.Parents[1] == a.ID
+}
+
+// folkBirthGap: days after a birth before a mother of the records conceives
+// again (a year and a half, as nursing mothers mostly did).
+const folkBirthGap = DaysPerYear * 3 / 2
+
+// folkCampsDay: the families out in a founding's camp have children too,
+// at the realm's own base rate (WORLD BIRTH §4, §7): married women of an
+// age to, among the settlers.
+func (w *World) folkCampsDay(day int, rng *e.Rand) {
+	if w.Realm == nil {
+		return
+	}
+	ix := w.folkIdx()
+	const birthBase = 0.035 / DaysPerYear
+	for _, fd := range w.Realm.Foundings {
+		if fd.Fate != "" {
+			continue
+		}
+		people := ix.living(fd.Name)
+		if len(people) == 0 {
+			continue
+		}
+		want := stochRound(birthBase*float64(len(people)), rng)
+		for tries := 0; want > 0 && tries < 40; tries++ {
+			f := people[rng.Intn(len(people))]
+			if !f.Fem || f.Spouse == 0 || f.Due != 0 || f.Live || !w.folkFertile(f, day) || f.Last != 0 && day-(f.Last-1) < folkBirthGap {
+				continue
+			}
+			f.Due = day + 8
+			ix.due[f.Due] = append(ix.due[f.Due], f)
+			want--
+		}
+	}
 }

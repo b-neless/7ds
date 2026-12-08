@@ -163,7 +163,7 @@ func (w *World) invitationsDay() {
 	var friends []*Actor
 	for _, a := range w.Actors {
 		n := a.NPC
-		if n == nil || a.Kind != KNPC || a.Removed || n.Dead || n.Away != "" || isChild(a) || n.Companion {
+		if n == nil || a.Kind != KNPC || a.Removed || n.Dead || n.Away != "" || n.Region != "" || isChild(a) || n.Companion {
 			continue
 		}
 		if r := n.Rel[p.ID]; r != nil && r.Aff >= 55 && w.meetingWith(a.ID) == nil {
